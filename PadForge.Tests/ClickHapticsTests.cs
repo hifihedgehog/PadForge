@@ -120,14 +120,6 @@ namespace PadForge.Tests
             var s = TouchpadGestureSettings.Default();
             Assert.False(s.EnableClickHaptics);
             Assert.Equal(0.5f, s.ClickHapticsIntensity);
-            Assert.False(TouchpadGestureSettings.IsConfigured(s));
-        }
-
-        [Fact]
-        public void EitherField_MarksThePadConfigured()
-        {
-            Assert.True(TouchpadGestureSettings.IsConfigured(new TouchpadGestureSettings { EnableClickHaptics = true }));
-            Assert.True(TouchpadGestureSettings.IsConfigured(new TouchpadGestureSettings { ClickHapticsIntensity = 0.8f }));
         }
 
         [Fact]

@@ -114,16 +114,52 @@ namespace PadForge.Tests
             Assert.Equal(222, TouchpadGestureSettings.ResolveForPad(entries, Dev, 1).CooldownMs);
         }
 
+        /// <summary>The reported case (2026-12-01): a Steam Controller 2026
+        /// with Click Haptics and Swipe Haptics turned on for the selected pad
+        /// clicked and ticked on both, because a pad with no entry of its own
+        /// borrowed the device's first one. A pad with no entry reads the
+        /// defaults.</summary>
         [Fact]
-        public void AProfileWrittenBeforeTheSplitStillAppliesToEveryPad()
+        public void APadWithNoEntryOfItsOwn_ReadsTheDefaults_NeverAnotherPads()
         {
-            // Migration: one entry, no pad-specific siblings. It must keep
-            // applying everywhere until the user tunes a pad apart, or an
-            // upgrade would silently reset every pad but one.
-            var entries = new[] { Entry(0, s => s.EnableSwipeHaptics = true) };
-            Assert.True(TouchpadGestureSettings.ResolveForPad(entries, Dev, 0).EnableSwipeHaptics);
-            Assert.True(TouchpadGestureSettings.ResolveForPad(entries, Dev, 1).EnableSwipeHaptics);
-            Assert.True(TouchpadGestureSettings.ResolveForPad(entries, Dev, 2).EnableSwipeHaptics);
+            foreach (int own in new[] { 0, 1 })
+            {
+                var entries = new[] { Entry(own, s => { s.EnableClickHaptics = true; s.EnableSwipeHaptics = true; }) };
+                int other = 1 - own;
+                Assert.True(TouchpadGestureSettings.ResolveForPad(entries, Dev, own).EnableClickHaptics);
+                Assert.True(TouchpadGestureSettings.ResolveForPad(entries, Dev, own).EnableSwipeHaptics);
+                Assert.Null(TouchpadGestureSettings.ResolveEntryForPad(entries, Dev, other));
+                Assert.False(TouchpadGestureSettings.ResolveForPad(entries, Dev, other).EnableClickHaptics);
+                Assert.False(TouchpadGestureSettings.ResolveForPad(entries, Dev, other).EnableSwipeHaptics);
+            }
+        }
+
+        /// <summary>The same for every setting on the class: a value set on
+        /// one pad never reaches a pad that has no entry, so a setting added
+        /// later is covered without editing this test.</summary>
+        [Fact]
+        public void EverySettingOfOnePad_StaysOffAPadWithNoEntry()
+        {
+            var props = typeof(TouchpadGestureSettings)
+                .GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                .Where(p => p.CanRead && p.CanWrite)
+                .Where(p => p.GetCustomAttributes(typeof(System.Xml.Serialization.XmlAttributeAttribute), false).Any())
+                .Where(p => !p.Name.StartsWith("PointerStretch", StringComparison.Ordinal))
+                .ToList();
+            Assert.True(props.Count >= 40, $"only {props.Count} persisted settings found");
+
+            var defaults = TouchpadGestureSettings.Default();
+            foreach (var p in props)
+            {
+                var e0 = Entry(0, _ => { });
+                object perturbed = Perturb(p, p.GetValue(e0.Settings));
+                if (perturbed == null) continue;
+                p.SetValue(e0.Settings, perturbed);
+
+                var got1 = p.GetValue(TouchpadGestureSettings.ResolveForPad(new[] { e0 }, Dev, 1));
+                Assert.True(Equals(got1, p.GetValue(defaults)),
+                    $"{p.Name}: pad 1 read pad 0's value with no entry of its own");
+            }
         }
 
         [Fact]
@@ -170,74 +206,5 @@ namespace PadForge.Tests
             Assert.Equal(1, got.Settings.RegionSchema);
         }
 
-        [Fact]
-        public void APadConfiguredOnlyWithGlideBeatsAPristineSibling()
-        {
-            // IsConfigured decides the winner when ResolveEntryForPad falls
-            // back to the device. Its doc says "any mouse / pointer / haptic
-            // tuning moved off its default" counts, and momentum / jitter were
-            // the only Mouse* fields it did not compare, so a pad the user set
-            // up with nothing but a glide read as pristine and lost.
-            var pristine = new TouchpadSettingsEntry
-            {
-                DeviceGuid = Dev,
-                TouchpadIndex = 0,
-                Settings = TouchpadGestureSettings.Default(),
-            };
-            var glideOnly = new TouchpadSettingsEntry
-            {
-                DeviceGuid = Dev,
-                TouchpadIndex = 1,
-                Settings = TouchpadGestureSettings.Default(),
-            };
-            glideOnly.Settings.MouseMomentum = !glideOnly.Settings.MouseMomentum;
-
-            // Pad 2 has no entry, so this exercises the device fallback.
-            var got = TouchpadGestureSettings.ResolveEntryForPad(
-                new[] { pristine, glideOnly }, Dev, 2);
-
-            Assert.Equal(1, got.TouchpadIndex);
-        }
-
-        [Fact]
-        public void PositiveControl_LowestIndexWinsWhenNeitherIsConfigured()
-        {
-            // Proves the test above measures IsConfigured and not merely the
-            // array order: with both pristine, the tie-break picks index 0.
-            var a = new TouchpadSettingsEntry { DeviceGuid = Dev, TouchpadIndex = 0,
-                Settings = TouchpadGestureSettings.Default() };
-            var b = new TouchpadSettingsEntry { DeviceGuid = Dev, TouchpadIndex = 1,
-                Settings = TouchpadGestureSettings.Default() };
-            Assert.Equal(0, TouchpadGestureSettings.ResolveEntryForPad(
-                new[] { a, b }, Dev, 2).TouchpadIndex);
-        }
-
-        [Fact]
-        public void NoProviderStillResolvesPerDevice()
-        {
-            // Grep-as-a-test. The three engine seams (gesture snapshot, mouse
-            // provider, pointer region) all read per pad now; a new one added
-            // against ResolveForDevice would reintroduce exactly the swipe
-            // haptics bug, silently.
-            var svc = System.IO.Path.Combine(RepoRoot(), "PadForge.App", "Services", "InputService.cs");
-            var text = System.IO.File.ReadAllText(svc);
-            var offending = text.Split('\n')
-                .Select((l, i) => (Line: l, No: i + 1))
-                .Where(t => (t.Line.Contains("ResolveForDevice") || t.Line.Contains("ResolveEntryForDevice"))
-                            && !t.Line.TrimStart().StartsWith("//"))
-                .ToList();
-            Assert.True(offending.Count == 0,
-                "InputService resolves touchpad settings per DEVICE at: "
-                + string.Join(", ", offending.Select(t => t.No)));
-        }
-
-        private static string RepoRoot()
-        {
-            var d = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
-            while (d != null && !System.IO.File.Exists(System.IO.Path.Combine(d.FullName, "PadForge.sln")))
-                d = d.Parent;
-            Assert.NotNull(d);
-            return d.FullName;
-        }
     }
 }

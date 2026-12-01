@@ -5,13 +5,12 @@ using Xunit;
 namespace PadForge.Tests
 {
     /// <summary>
-    /// The pointer region is the ONE touchpad setting that resolves per pad.
-    /// Everything else on TouchpadGestureSettings describes a user's hands and
-    /// stays device-wide. A region is where on screen one particular pad
-    /// points, and a config routinely gives two pads two different rectangles:
-    /// AOE II's Steam Deck layout maps the left pad to the bottom-left menu
-    /// (center 0.09/0.90, size 0.11 x 0.07) and the right pad to a wide
-    /// shallow band. Collapsing those to one device rectangle loses the layout.
+    /// The pointer region resolves per pad, as every touchpad setting does.
+    /// A region is where on screen one particular pad points, and a config
+    /// routinely gives two pads two different rectangles: AOE II's Steam Deck
+    /// layout maps the left pad to the bottom-left menu (center 0.09/0.90,
+    /// size 0.11 x 0.07) and the right pad to a wide shallow band. Collapsing
+    /// those to one device rectangle loses the layout.
     /// </summary>
     public class PointerRegionPerPadTests
     {
@@ -70,18 +69,17 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void AnUnauthoredPadFallsBackToTheDeviceEntry_NotToAnotherPadsRegion()
+        public void APadWithNoEntry_NeverReadsAnotherPadsRegion()
         {
-            // A device that never had a per-pad region authored must behave
-            // exactly as it did before, and pad 1 must never inherit pad 0's
-            // rectangle by accident.
+            // Pad 1 has no entry of its own: it reads no rectangle, and the
+            // seed fills its card from the profile, never from pad 0.
             var entries = new[]
             {
                 Entry(0, authored: true, sizeX: 0.4f),
             };
-            var p1 = TouchpadGestureSettings.ResolveEntryForPad(entries, Dev, 1);
-            Assert.NotNull(p1);
-            Assert.Equal(0, p1.TouchpadIndex);
+            Assert.Null(TouchpadGestureSettings.ResolveEntryForPad(entries, Dev, 1));
+            Assert.Equal(1f, TouchpadGestureSettings.ResolveForPad(entries, Dev, 1).PointerRegionSizeX);
+            Assert.False(TouchpadGestureSettings.ResolveForPad(entries, Dev, 1).PointerRegionAuthored);
         }
 
         [Fact]

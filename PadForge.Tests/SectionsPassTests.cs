@@ -507,7 +507,7 @@ namespace PadForge.Tests
             // Driven by, which the 30 Hz lane hands the view model for the
             // device picked and for none. Which pad it draws and what a
             // switch clears are tested on the view model
-            // (TouchpadPerDeviceSyncTests.TheCardsLiveView_*). A stop of the
+            // (TouchpadPerPadSyncTests.TheCardsLiveView_*). A stop of the
             // engine lifts the fingers (ClearLiveReadings).
             string service = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
             Assert.Equal(2, Regex.Matches(service, @"padVm\.ShowDeviceTouchpad\(").Count);

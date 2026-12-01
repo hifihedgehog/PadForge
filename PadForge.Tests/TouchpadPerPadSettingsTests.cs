@@ -11,107 +11,23 @@ using Xunit;
 namespace PadForge.Tests
 {
     /// <summary>
-    /// Touchpad gesture / gating settings collapse from per-(device, pad)
-    /// to per-DEVICE: enabling a setting applies to every touchpad the
-    /// device enumerates (a Steam Controller has 2 pads). The per-pad
-    /// distinction survives only in the output descriptor strings the user
-    /// picks in the mapping grid ("Touchpad 0 StickX" vs "Touchpad 1
-    /// StickX"). These pin the shared resolver, its configured-beats-default
-    /// coalesce, and the end-to-end picker contract that both pads light up.
+    /// The mapping grid's touchpad rows follow each pad's own settings
+    /// (InputService's picker reads them per pad): a pad whose joystick output
+    /// is on offers its stick, and a pad with no entry of its own offers none,
+    /// whatever the other pad has.
     /// </summary>
-    public class TouchpadPerDeviceSettingsTests
+    public class TouchpadPerPadChoiceTests
     {
         private const string G = "11111111-2222-3333-4444-555555555555";
 
         private static TouchpadSettingsEntry Entry(string guid, int idx, TouchpadGestureSettings s)
             => new TouchpadSettingsEntry { DeviceGuid = guid, TouchpadIndex = idx, Settings = s };
 
-        // ── 1: one per-device entry lights up every pad ──
-
-        [Fact]
-        public void ResolveForDevice_ReturnsEnabledForEveryPad()
+        /// <summary>The descriptors the grid offers a two-pad device with no
+        /// live wrapper: numPads comes from the persisted
+        /// CapTouchpadCount.</summary>
+        private static string[] Descriptors(TouchpadSettingsEntry[] entries)
         {
-            var entries = new[]
-            {
-                Entry(G, 0, new TouchpadGestureSettings { Enabled = true, EnableJoystickOutput = true }),
-            };
-
-            // Pre-change, the per-pad matcher returned Default() (disabled)
-            // for any pad index other than the stored one. Now a single
-            // per-device entry resolves the same enabled bundle no matter
-            // which pad the picker asks about.
-            var resolved = TouchpadGestureSettings.ResolveForDevice(entries, G);
-            Assert.True(resolved.Enabled);
-            Assert.True(resolved.EnableJoystickOutput);
-            Assert.Same(entries[0].Settings, resolved);
-
-            // The resolver has no pad key: repeated calls yield the same
-            // stored bundle (what pad 0 and pad 1 both see).
-            var again = TouchpadGestureSettings.ResolveForDevice(entries, G);
-            Assert.Same(resolved, again);
-
-            // A different device guid never matches this entry.
-            var miss = TouchpadGestureSettings.ResolveForDevice(entries, "99999999-0000-0000-0000-000000000000");
-            Assert.False(miss.Enabled);
-            Assert.False(miss.EnableJoystickOutput);
-        }
-
-        // ── 2: legacy per-pad array coalesces (configured wins) ──
-
-        [Fact]
-        public void ResolveForDevice_CoalescesLegacyPerPadEntries()
-        {
-            var entries = new[]
-            {
-                Entry(G, 0, TouchpadGestureSettings.Default()),                                          // pad 0: untouched
-                Entry(G, 1, new TouchpadGestureSettings { Enabled = true, EnableJoystickOutput = true }), // pad 1: configured
-            };
-
-            var resolved = TouchpadGestureSettings.ResolveForDevice(entries, G);
-            Assert.True(resolved.Enabled);
-            Assert.True(resolved.EnableJoystickOutput);
-            Assert.Same(entries[1].Settings, resolved);
-
-            // Order-independent: the configured entry still wins when it is
-            // first in the array.
-            var swapped = new[] { entries[1], entries[0] };
-            Assert.Same(entries[1].Settings, TouchpadGestureSettings.ResolveForDevice(swapped, G));
-        }
-
-        // ── 3: mouse-only tuning counts as configured (CORRECTION 2) ──
-
-        [Fact]
-        public void ResolveForDevice_PrefersMouseConfiguredOverDefault()
-        {
-            // Pad 1's masters are all OFF; it differs from Default only in
-            // mouse sensitivity. IsConfigured must still flag it so it beats
-            // the pristine pad-0 entry (a pad set up mouse-only must win).
-            var entries = new[]
-            {
-                Entry(G, 0, TouchpadGestureSettings.Default()),
-                Entry(G, 1, new TouchpadGestureSettings { MouseSensitivityX = 2.0f }),
-            };
-
-            var resolved = TouchpadGestureSettings.ResolveForDevice(entries, G);
-            Assert.Same(entries[1].Settings, resolved);
-            Assert.Equal(2.0f, resolved.MouseSensitivityX);
-            Assert.False(resolved.Enabled); // masters stay off; it still won
-
-            // Every off-default lane counts as configured; a pristine Default does not.
-            Assert.True(TouchpadGestureSettings.IsConfigured(new TouchpadGestureSettings { MouseInvertY = true }));
-            Assert.True(TouchpadGestureSettings.IsConfigured(new TouchpadGestureSettings { PointerStretchX = 1.5f }));
-            Assert.True(TouchpadGestureSettings.IsConfigured(new TouchpadGestureSettings { SwipeHapticsIntensity = 0.8f }));
-            Assert.True(TouchpadGestureSettings.IsConfigured(new TouchpadGestureSettings { SwipeDistanceThreshold = 0.30f }));
-            Assert.False(TouchpadGestureSettings.IsConfigured(TouchpadGestureSettings.Default()));
-        }
-
-        // ── 5: end-to-end, both pads surface StickX (CORRECTION 4) ──
-
-        [Fact]
-        public void BuildInputChoices_LightsUpEveryPad_ThroughTheResolver()
-        {
-            // A 2-pad device with no live wrapper: numPads comes from the
-            // persisted CapTouchpadCount (MappingDisplayResolver.cs:1453).
             var ud = new UserDevice
             {
                 InstanceGuid = Guid.Parse(G),
@@ -120,41 +36,47 @@ namespace PadForge.Tests
                 HasTouchpad = true,
                 CapTouchpadCount = 2,
             };
+            return (MappingDisplayResolver.BuildInputChoices(ud, pad => TouchpadGestureSettings.ResolveForPad(entries, G, pad), null)
+                    ?? Array.Empty<InputChoice>())
+                .Select(c => c.Descriptor).ToArray();
+        }
 
-            // The production picker delegate resolves per-device and ignores
-            // the pad index (InputService seam A). One stored entry therefore
-            // enables joystick output on BOTH pads.
-            var entries = new[]
+        [Fact]
+        public void EachPadOffersItsStick_ByItsOwnSettings()
+        {
+            var both = Descriptors(new[]
             {
                 Entry(G, 0, new TouchpadGestureSettings { Enabled = true, EnableJoystickOutput = true }),
-            };
-            Func<int, TouchpadGestureSettings> settingsForPad =
-                _ => TouchpadGestureSettings.ResolveForDevice(entries, G);
+                Entry(G, 1, new TouchpadGestureSettings { Enabled = true, EnableJoystickOutput = true }),
+            });
+            Assert.Contains("Touchpad 0 StickX", both);
+            Assert.Contains("Touchpad 1 StickX", both);
 
-            var choices = MappingDisplayResolver.BuildInputChoices(ud, settingsForPad, null)
-                          ?? System.Array.Empty<InputChoice>();
-            var descriptors = choices.Select(c => c.Descriptor).ToArray();
-
-            Assert.Contains("Touchpad 0 StickX", descriptors);
-            Assert.Contains("Touchpad 1 StickX", descriptors);
+            // One pad set up: its stick alone. The other pad has no entry and
+            // reads the defaults.
+            var one = Descriptors(new[]
+            {
+                Entry(G, 0, new TouchpadGestureSettings { Enabled = true, EnableJoystickOutput = true }),
+            });
+            Assert.Contains("Touchpad 0 StickX", one);
+            Assert.DoesNotContain("Touchpad 1 StickX", one);
         }
     }
 
     /// <summary>
-    /// Write-side canonicalization (CORRECTION 3 + prune): the Touchpad group
-    /// pushes settings per DEVICE, so however many legacy per-pad entries a
-    /// device carried, a save leaves exactly ONE entry for it stamped index
-    /// 0. Runs serialized because it swaps SettingsManager statics.
+    /// The Touchpad group writes and reads the settings of the pad its
+    /// selector picks, and its live view draws that pad. Runs serialized
+    /// because it swaps SettingsManager statics.
     /// </summary>
     [Collection("SettingsManagerStatics")]
-    public class TouchpadPerDeviceSyncTests : IDisposable
+    public class TouchpadPerPadSyncTests : IDisposable
     {
         private static readonly Guid Dev = new("dddddddd-eeee-ffff-0000-111111111111");
 
         private readonly SettingsCollection _savedSettings;
         private readonly DeviceCollection _savedDevices;
 
-        public TouchpadPerDeviceSyncTests()
+        public TouchpadPerPadSyncTests()
         {
             _savedSettings = SettingsManager.UserSettings;
             _savedDevices = SettingsManager.UserDevices;
@@ -311,6 +233,37 @@ namespace PadForge.Tests
             Assert.False(ps.TouchpadSettings.Single(e => e.TouchpadIndex == 0).Settings.EnableTaps);
         }
 
+        /// <summary>The reported case (2026-12-01): a Steam Controller 2026
+        /// assigned fresh, Click Haptics and Swipe Haptics turned on for the
+        /// pad the selector picks. They stay on that pad. The other pad shows
+        /// them off and plays none, since the engine reads each pad the same
+        /// way.</summary>
+        [Theory]
+        [InlineData(0)]
+        [InlineData(1)]
+        public void HapticsTurnedOnForOnePad_StayOnThatPad(int picked)
+        {
+            var ps = Arrange(null);
+            var vm = new PadViewModel(0);
+            vm.LoadTouchpadGestureSettingsForActiveDevice();
+            vm.SelectedTouchpadIndex = picked;
+            vm.TouchpadClickHapticsEnabled = true;
+            vm.TouchpadSwipeHapticsEnabled = true;
+
+            string g = Dev.ToString();
+            int other = 1 - picked;
+            Assert.True(TouchpadGestureSettings.ResolveForPad(ps.TouchpadSettings, g, picked).EnableClickHaptics);
+            Assert.True(TouchpadGestureSettings.ResolveForPad(ps.TouchpadSettings, g, picked).EnableSwipeHaptics);
+            Assert.False(TouchpadGestureSettings.ResolveForPad(ps.TouchpadSettings, g, other).EnableClickHaptics);
+            Assert.False(TouchpadGestureSettings.ResolveForPad(ps.TouchpadSettings, g, other).EnableSwipeHaptics);
+
+            vm.SelectedTouchpadIndex = other;
+            Assert.False(vm.TouchpadClickHapticsEnabled);
+            Assert.False(vm.TouchpadSwipeHapticsEnabled);
+            vm.SelectedTouchpadIndex = picked;
+            Assert.True(vm.TouchpadClickHapticsEnabled);
+            Assert.True(vm.TouchpadSwipeHapticsEnabled);
+        }
         [Fact]
         public void PositiveControl_BothPadEntriesSurviveAPush()
         {

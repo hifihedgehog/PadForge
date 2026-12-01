@@ -595,58 +595,20 @@ namespace PadForge.Engine.Touchpad
 
         public static TouchpadGestureSettings Default() => new TouchpadGestureSettings();
 
-        // ─── Per-device resolution ─────────────────────────────────────
-        //
-        // Touchpad gesture / gating settings are per-DEVICE: enabling a
-        // setting applies to every touchpad the device enumerates (a Steam
-        // Controller has 2 pads). The per-pad distinction survives only in
-        // the output descriptor strings ("Touchpad 0 StickX" vs "Touchpad 1
-        // StickX") the user picks in the mapping grid. The on-disk shape
-        // keeps the TouchpadIndex attribute (no schema break); these
-        // selectors collapse the array to one winner per device so every
-        // read seam agrees mid-migration with legacy per-pad arrays.
+        // ─── Per-pad resolution ────────────────────────────────────────
 
-        /// <summary>Winner-selection shared by every read seam. Among the
-        /// entries whose DeviceGuid matches <paramref name="guidStr"/>, a
-        /// user-configured entry beats a fresh <see cref="Default"/> one.
-        /// Ties break to the lowest <c>TouchpadIndex</c>. Owner-accepted
-        /// merge policy: two pads configured differently collapse to the
-        /// lowest-index tuning, and the higher pad's tuning is dropped.
-        /// Returns null when no entry matches.</summary>
-        public static TouchpadSettingsEntry ResolveEntryForDevice(TouchpadSettingsEntry[] entries, string guidStr)
-        {
-            if (entries == null || string.IsNullOrEmpty(guidStr)) return null;
-            TouchpadSettingsEntry best = null;
-            foreach (var e in entries)
-            {
-                if (e?.Settings == null) continue;
-                if (!string.Equals(e.DeviceGuid, guidStr, System.StringComparison.OrdinalIgnoreCase)) continue;
-                if (best == null) { best = e; continue; }
-                bool eCfg = IsConfigured(e.Settings), bCfg = IsConfigured(best.Settings);
-                if (eCfg != bCfg) { if (eCfg) best = e; }
-                else if (e.TouchpadIndex < best.TouchpadIndex) best = e;
-            }
-            return best;
-        }
-
-        /// <summary>The resolved settings bundle for a device, or
-        /// <see cref="Default"/> when no entry matches. Every runtime read
-        /// seam (gesture provider, mouse provider, VM loader, picker)
-        /// funnels through this so they agree on which pad's tuning a
-        /// device uses.</summary>
-        public static TouchpadGestureSettings ResolveForDevice(TouchpadSettingsEntry[] entries, string guidStr)
-            => ResolveEntryForDevice(entries, guidStr)?.Settings ?? Default();
-
-        /// <summary><para>The entry governing one specific pad.</para>
+        /// <summary><para>The entry governing one specific pad, or null when
+        /// the pad has none.</para>
         /// <para>EVERY setting on this class is per (device, pad): a
         /// controller's left and right pads are different pieces of hardware
         /// in different places under different thumbs, so gesture thresholds,
-        /// mouse feel and the screen region all belong to the pad rather than
-        /// to the device.</para>
-        /// <para>Falls back to the device's lowest-indexed entry when the
-        /// exact pad has none, which is what carries a profile written before
-        /// the split: its single entry keeps applying to every pad until the
-        /// user tunes one of them apart.</para></summary>
+        /// mouse feel, the screen region and the haptics all belong to the pad
+        /// rather than to the device. A pad with no entry of its own reads
+        /// the defaults. It never borrows another pad's entry: an earlier cut
+        /// fell back to the device's first configured entry, to carry the
+        /// device-wide settings of 2026-07-14 to 07-29, and so a Steam
+        /// Controller 2026 with Click Haptics turned on for one pad clicked on
+        /// both.</para></summary>
         public static TouchpadSettingsEntry ResolveEntryForPad(
             TouchpadSettingsEntry[] entries, string guidStr, int padIdx)
         {
@@ -668,9 +630,7 @@ namespace PadForge.Engine.Touchpad
                     return e;
                 }
             }
-            var fallback = ResolveEntryForDevice(entries, guidStr);
-            fallback?.Settings?.RepairRegionSchema();
-            return fallback;
+            return null;
         }
 
         /// <summary>Settings for one pad, or <see cref="Default"/> on a
@@ -678,82 +638,5 @@ namespace PadForge.Engine.Touchpad
         public static TouchpadGestureSettings ResolveForPad(
             TouchpadSettingsEntry[] entries, string guidStr, int padIdx)
             => ResolveEntryForPad(entries, guidStr, padIdx)?.Settings ?? Default();
-
-        /// <summary>True when <paramref name="s"/> differs from
-        /// <see cref="Default"/> in any user-facing way: any enable toggle
-        /// on, any mouse / pointer / haptic tuning moved off its default,
-        /// any threshold retuned. A configured entry outranks a pristine
-        /// Default entry when the resolver picks a winner, so a pad the user
-        /// set up mouse-only (masters off) still beats an untouched sibling.</summary>
-        internal static bool IsConfigured(TouchpadGestureSettings s)
-        {
-            if (s == null) return false;
-            var d = Default();
-            return s.Enabled != d.Enabled
-                || !string.Equals(s.Mode, d.Mode, System.StringComparison.Ordinal)
-                || s.CooldownMs != d.CooldownMs
-                || s.SwipeDistanceThreshold != d.SwipeDistanceThreshold
-                || s.SwipeTimeWindowMs != d.SwipeTimeWindowMs
-                || s.EnableFourWaySwipes != d.EnableFourWaySwipes
-                || s.EnableEightWaySwipes != d.EnableEightWaySwipes
-                || s.EnableRadialZones != d.EnableRadialZones
-                || s.RadialZoneCount != d.RadialZoneCount
-                || s.RadialCenterDeadzone != d.RadialCenterDeadzone
-                || s.EnableTouchSpots != d.EnableTouchSpots
-                || s.EnableTaps != d.EnableTaps
-                || s.TapTimeWindowMs != d.TapTimeWindowMs
-                || s.TapMaxMotion != d.TapMaxMotion
-                || s.MultiTapGapMs != d.MultiTapGapMs
-                || s.EnableLongPress != d.EnableLongPress
-                || s.LongPressTimeWindowMs != d.LongPressTimeWindowMs
-                || s.LongPressMaxMotion != d.LongPressMaxMotion
-                || s.EnableTwoFingerSwipes != d.EnableTwoFingerSwipes
-                || s.TwoFingerSwipeAngularTolerance != d.TwoFingerSwipeAngularTolerance
-                || s.EnablePinchSpread != d.EnablePinchSpread
-                || s.PinchThreshold != d.PinchThreshold
-                || s.EnableRotate != d.EnableRotate
-                || s.RotateThresholdDegrees != d.RotateThresholdDegrees
-                || s.EnableThreeFingerGestures != d.EnableThreeFingerGestures
-                || s.EnableFourFingerGestures != d.EnableFourFingerGestures
-                || s.EnableFiveFingerGestures != d.EnableFiveFingerGestures
-                || s.EnableShapeGestures != d.EnableShapeGestures
-                || s.GestureMatchThreshold != d.GestureMatchThreshold
-                || s.EnableJoystickOutput != d.EnableJoystickOutput
-                || s.JoystickMaxRadius != d.JoystickMaxRadius
-                || s.JoystickInnerDeadzone != d.JoystickInnerDeadzone
-                || !string.Equals(s.JoystickDPadMode, d.JoystickDPadMode, System.StringComparison.Ordinal)
-                || s.JoystickDPadActivationThreshold != d.JoystickDPadActivationThreshold
-                || s.MouseSensitivityX != d.MouseSensitivityX
-                || s.MouseSensitivityY != d.MouseSensitivityY
-                || s.MouseInvertX != d.MouseInvertX
-                || s.MouseInvertY != d.MouseInvertY
-                // Momentum and jitter are mouse tuning too. This method's own
-                // doc says "any mouse / pointer / haptic tuning moved off its
-                // default" counts, and these three were the only Mouse* fields
-                // it did not compare, so a pad configured with nothing but a
-                // glide setting read as pristine and lost the winner
-                // comparison to an untouched sibling.
-                || s.MouseMomentum != d.MouseMomentum
-                || s.MouseMomentumDecay != d.MouseMomentumDecay
-                || s.MouseMomentumMaxSpeed != d.MouseMomentumMaxSpeed
-                || s.MouseMomentumMinLift != d.MouseMomentumMinLift
-                || s.MouseMomentumFlingGain != d.MouseMomentumFlingGain
-                || s.MouseMomentumStacking != d.MouseMomentumStacking
-                || s.MouseJitterReduction != d.MouseJitterReduction
-                || s.MouseAcceleration != d.MouseAcceleration
-                || !string.Equals(s.PointerResponse, d.PointerResponse, System.StringComparison.Ordinal)
-                || s.TrackpadThresholdMmPerSec != d.TrackpadThresholdMmPerSec
-                || s.TrackpadPadWidthMm != d.TrackpadPadWidthMm
-                || s.PointerRegionSizeX != d.PointerRegionSizeX
-                || s.PointerRegionSizeY != d.PointerRegionSizeY
-                || s.PointerRegionAuthored != d.PointerRegionAuthored
-                || s.RegionSchema != d.RegionSchema
-                || s.PointerRegionCenterX != d.PointerRegionCenterX
-                || s.PointerRegionCenterY != d.PointerRegionCenterY
-                || s.EnableSwipeHaptics != d.EnableSwipeHaptics
-                || s.SwipeHapticsIntensity != d.SwipeHapticsIntensity
-                || s.EnableClickHaptics != d.EnableClickHaptics
-                || s.ClickHapticsIntensity != d.ClickHapticsIntensity;
-        }
     }
 }

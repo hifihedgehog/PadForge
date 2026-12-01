@@ -245,6 +245,40 @@ public sealed class HapticConnectionLifetimeTests : IDisposable
         Assert.True(SpinWait.SpinUntil(() => { lock (queueGate) return pending.Count == 0; }, 5000));
     }
 
+    /// <summary>#621: every 0x8F pulse PadForge sends a 2015 Steam
+    /// Controller leaves as the whole MsgFireHapticPulse with +6 dB, read at
+    /// the feature write after SteamSendBlob's raw path: length 0x0A, gain
+    /// 06 00 in bytes 10 and 11 of the 65-byte report, priority 0 in byte
+    /// 12. The Deck in the same test keeps the 7-byte form.</summary>
+    [Theory]
+    [InlineData(0x1102, true)]
+    [InlineData(0x1205, false)]
+    public void A2015PadsPulsesCarryTheWholeMessageWithItsGain(int productId, bool whole)
+    {
+        SettingsManager.UserSettings.Items.Clear();
+        device.ProdId = (ushort)productId;
+        var reports = new ConcurrentQueue<byte[]>();
+        var native = HapticToneService.FeatureReportWriter;
+        HapticToneService.FeatureReportWriter = (handle, bytes, count) =>
+        {
+            reports.Enqueue(bytes.Take(count).ToArray());
+            return native(handle, bytes, count);
+        };
+        static bool Sounding(byte[] b) => b.Length > 12 && b[1] == 0x8f && (b[8] != 0 || b[9] != 0);
+        HapticToneService.ApplyRemoteTone(device, 200, .5f);
+        WaitRemoteBuild();
+        Assert.True(SpinWait.SpinUntil(() => reports.Count(Sounding) >= 2, 30000));
+        var tones = reports.Where(Sounding).ToArray();
+        output.WriteLine($"product=0x{productId:X4} soundingWrites={tones.Length} firstRaw={Convert.ToHexString(tones[0])}");
+        foreach (var b in tones)
+        {
+            Assert.Equal(whole ? 0x0A : 0x07, b[2]);
+            Assert.Equal(whole ? 0x06 : 0x00, b[10]);
+            Assert.Equal(0x00, b[11]);
+            Assert.Equal(0x00, b[12]);
+        }
+    }
+
     [Fact]
     public void RemoteToneReconnectReplacesTheOwnersRawHandle()
     {

@@ -196,6 +196,57 @@ namespace PadForge.Tests
             Assert.Equal(0, blob[8]);
         }
 
+        // ─── Steam Controller 2015: the whole MsgFireHapticPulse (#621) ───
+
+        /// <summary>The stamp fills Valve's dBgain and priority after the
+        /// short form's fields (controller_structs.h:72-80, packed): length
+        /// 0x0A, +6 dB as 06 00 in bytes 9 and 10 (hid-steam.c:487 gives the
+        /// -24 to +6 range), priority HAPTIC_PULSE_NORMAL 0 in byte 11, and
+        /// every byte before 9 as the encoder wrote it.</summary>
+        [Theory]
+        [InlineData("tone")]
+        [InlineData("stop")]
+        [InlineData("pulse")]
+        public void Steam2015Stamp_WritesTheWholePulseWithItsGain(string kind)
+        {
+            byte[] blob = kind switch
+            {
+                "tone" => HapticToneEncoder.EncodeSteamClassic(440f, -1.0, haptic: 1),
+                "stop" => HapticToneEncoder.EncodeSteamClassic(0f, 0.0, haptic: 0),
+                _ => HapticToneEncoder.EncodeSteamClassicPulse(HapticToneEncoder.SteamPulsePadRight, 700, 600, 1),
+            };
+            byte[] before = (byte[])blob.Clone();
+            HapticToneEncoder.StampSteam2015Gain(blob);
+            Assert.Equal(0x8F, blob[0]);
+            Assert.Equal(0x0A, blob[1]);
+            for (int i = 2; i <= 8; i++) Assert.Equal(before[i], blob[i]);
+            Assert.Equal(0x06, blob[9]);
+            Assert.Equal(0x00, blob[10]);
+            Assert.Equal(0x00, blob[11]);
+            for (int i = 12; i < 64; i++) Assert.Equal(0, blob[i]);
+        }
+
+        /// <summary>A blob that is not 0x8F, and one too short to hold the
+        /// priority byte, come back unchanged.</summary>
+        [Fact]
+        public void Steam2015Stamp_LeavesOtherBlobsAlone()
+        {
+            var other = new byte[64];
+            other[0] = 0x83;
+            other[1] = 0x07;
+            other[9] = 0x55;
+            byte[] otherBefore = (byte[])other.Clone();
+            HapticToneEncoder.StampSteam2015Gain(other);
+            Assert.Equal(otherBefore, other);
+
+            var tooShort = new byte[11];
+            tooShort[0] = 0x8F;
+            tooShort[1] = 0x07;
+            byte[] shortBefore = (byte[])tooShort.Clone();
+            HapticToneEncoder.StampSteam2015Gain(tooShort);
+            Assert.Equal(shortBefore, tooShort);
+        }
+
         // ─── Steam Controller 2026 / Triton: 0x83 LFO-tone OUTPUT report ───
         // Byte for byte against SteamHapticsSinger main.cpp:252-285:
         // [0]=0x83, [1]=actuator index, [2]=signed velocity gain (amp*255-128),

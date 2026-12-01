@@ -181,7 +181,9 @@ namespace PadForge.Engine.Haptics
         //  then amplitude u16 LE, period u16 LE, count u16 LE. Fields
         //  match Valve's MsgFireHapticPulse (SDL controller_structs.h
         //  :72-80: which_pad, pulse_duration, pulse_interval,
-        //  pulse_count; the trailing dBgain/priority stay zero). The
+        //  pulse_count). This encoder leaves the trailing dBgain and
+        //  priority at zero, and a 2015 pad's send path fills them with
+        //  StampSteam2015Gain below. The
         //  side codes agree with SteamControllerSinger's own comment
         //  ("Trackpad select : 0x01 = left, 0x00 = right", main.cpp:102).
         //  Unlike the tone path above, the reference writes clean
@@ -235,6 +237,49 @@ namespace PadForge.Engine.Haptics
             blob[7] = (byte)(count & 0xFF);
             blob[8] = (byte)(count >> 8);
             return blob;
+        }
+
+        // ─────────────────────────────────────────────────────────────
+        //  Steam Controller 2015: the whole MsgFireHapticPulse (#621)
+        //  Valve's message for 0x8F (SDL steam/controller_structs.h:72-80,
+        //  packed by the pragma at :24) carries which_pad, pulse_duration,
+        //  pulse_interval and pulse_count, then short dBgain and unsigned
+        //  char priority. The encoders above stop after pulse_count, the
+        //  short form, which leaves the gain unset. Linux's hid-steam
+        //  documents the gain as decibels "ranging from -24 to +6"
+        //  (drivers/hid/hid-steam.c:487), and the SDL fork's rumble sends
+        //  +6 since hifihedgehog/SDL#64. The 2015 pad's only haptic command
+        //  is 0x8F: Valve's list puts 0xEA and 0xEB under "Deck only"
+        //  (controller_constants.h:108-110).
+        // ─────────────────────────────────────────────────────────────
+
+        /// <summary>The gain in dB every 0x8F pulse to a 2015 Steam
+        /// Controller carries: +6, the top of hid-steam's documented
+        /// range, the same gain the SDL fork's rumble sends.</summary>
+        public const sbyte Steam2015PulseGainDb = 6;
+
+        /// <summary>The payload length of the whole MsgFireHapticPulse:
+        /// which_pad 1, pulse_duration 2, pulse_interval 2, pulse_count 2,
+        /// dBgain 2, priority 1.</summary>
+        public const byte SteamFullPulseLength = 0x0A;
+
+        /// <summary>Turns a 0x8F blob (the 64 bytes after the report ID)
+        /// into the whole MsgFireHapticPulse for a 2015 Steam Controller:
+        /// length 0x0A, dBgain <see cref="Steam2015PulseGainDb"/> little-endian
+        /// in bytes 9 and 10, priority HAPTIC_PULSE_NORMAL (0) in byte 11.
+        /// The pad, on, off and count fields stay as they are. A blob that is
+        /// not 0x8F, or too short to hold the priority, is left alone. The
+        /// bytes 06 00 00 read +6 dB at normal priority whether the firmware
+        /// takes the gain as one byte, as hid-steam sends it, or as Valve's
+        /// two-byte field.</summary>
+        public static void StampSteam2015Gain(Span<byte> blob)
+        {
+            if (blob.Length < 12 || blob[0] != 0x8F) return;
+            short gain = Steam2015PulseGainDb;
+            blob[1] = SteamFullPulseLength;
+            blob[9] = (byte)(gain & 0xFF);
+            blob[10] = (byte)((gain >> 8) & 0xFF);
+            blob[11] = 0; // HAPTIC_PULSE_NORMAL (controller_constants.h:549)
         }
 
         // ─────────────────────────────────────────────────────────────

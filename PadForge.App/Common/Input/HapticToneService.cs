@@ -42,6 +42,9 @@ namespace PadForge.Common.Input
     /// commands and the firmware plays ONE command per actuator, last write
     /// wins, so a tone cue supersedes an active rumble train on that
     /// actuator until the core's 2-second rumble keep-alive re-sends it.
+    /// Both lanes send the whole MsgFireHapticPulse with +6 dB to a 2015
+    /// pad (hifihedgehog/SDL#64 for the rumble, SteamSendBlob here, #621),
+    /// so neither plays at a different gain from the other.
     ///
     /// Switch 2 is deliberately NOT here: no reference plays an audible tone on a
     /// Switch 2 actuator (controller.py defines en_tone/lf_freq/hf_freq but never
@@ -683,7 +686,8 @@ namespace PadForge.Common.Input
             public float SteamLastFreq;
             // Last amplitude sent on the gain-carrying paths (Triton 0x83), so a
             // sustained note re-arms when the envelope steps, not every tick. The
-            // 0x8f square (2015 + Deck) has no working gain, so it ignores this.
+            // 0x8f square (2015 + Deck) encodes pitch only, so it ignores this. A
+            // 2015 pad's square carries a fixed +6 dB (SteamSendBlob, #621).
             public float SteamLastAmp;
             // SInput (#584): the pad holds the last type 1 frame it was sent
             // ("SInput sends the state to hold, not a stream of grains",
@@ -2210,7 +2214,11 @@ namespace PadForge.Common.Input
         // Only the 2015 (Family.Steam) uses this now. The Triton drives its own raw
         // handle (TritonSend). SteamControllerSinger sends the 64-byte 0x8F blob via
         // libusb SET_REPORT (feature, id 0); on Windows HID that is the report-id
-        // byte (0x00) prepended, a 65-byte feature report.
+        // byte (0x00) prepended, a 65-byte feature report. Every 0x8F the 2015 pad
+        // gets from PadForge (tones, their stop, touchpad pulses) passes here, so
+        // the whole MsgFireHapticPulse with +6 dB goes in here once, on both paths
+        // (StampSteam2015Gain, #621). The Deck's pulses go through
+        // SteamFeatureWrite and keep the 7-byte form.
         private static void SteamSendBlob(Sink s, byte[] blob64)
         {
             if (s.GamepadHandle != IntPtr.Zero)
@@ -2225,6 +2233,7 @@ namespace PadForge.Common.Input
                 var eff = new byte[65];
                 eff[0] = 0x00;
                 Array.Copy(blob64, 0, eff, 1, Math.Min(blob64.Length, eff.Length - 1));
+                HapticToneEncoder.StampSteam2015Gain(eff.AsSpan(1));
                 try { SDL3.SDL.SDL_SendGamepadEffect(s.GamepadHandle, eff, 0, eff.Length); } catch { }
                 return;
             }
@@ -2235,6 +2244,7 @@ namespace PadForge.Common.Input
             var buf = new byte[n];
             buf[0] = 0x00;
             Array.Copy(blob64, 0, buf, 1, Math.Min(blob64.Length, n - 1));
+            HapticToneEncoder.StampSteam2015Gain(buf.AsSpan(1));
             try { FeatureReportWriter(s.Handle, buf, buf.Length); } catch { }
         }
 
@@ -3106,8 +3116,9 @@ namespace PadForge.Common.Input
             // The 0x8F square wave sustains (repeat 0x7FFF), so re-arm only on an
             // on->off / off->on edge or a pitch shift, not every tick. The 2015 pad
             // has TWO haptics (left + right grip); SteamHapticsSinger drives channels
-            // 0 and 1, so play the tone on both for full output (the 0x8F square has
-            // no working gain, so amplitude is not encoded -- pitch only).
+            // 0 and 1, so play the tone on both for full output. The square encodes
+            // pitch only: amplitude is not encoded, and SteamSendBlob gives every
+            // pulse the same +6 dB gain (#621).
             if (streaming)
             {
                 bool firstArm = !s.SteamOn;
@@ -3272,7 +3283,8 @@ namespace PadForge.Common.Input
             // report id 0, byte-identical to SteamControllerSinger's
             // libusb_control_transfer(0x21,9,0x0300,2,blob,64)). NOT SDL -- the Deck's
             // SDL driver (SDL_hidapi_steamdeck.c) only forwards 0xEB rumble, not 0x8F.
-            // The 0x8F square is pitch-only (no working gain), so amp just gates.
+            // The Deck's 0x8F square goes out in the 7-byte form with no gain, pitch
+            // only, so amp just gates.
             if (streaming)
             {
                 bool firstArm = !s.SteamOn;

@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Cincin, grid atau bar sesuatu menu semasa ia terbuka.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Nama lapisan apabila lapisan shift dihidupkan, selama masa yang ditetapkan oleh lapisan itu.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Nama profil apabila profil bertukar.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Sama ada pengawal maya baru sahaja dihidupkan atau dimatikan, daripada pintasan atau makro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Sama ada pengawal maya baru sahaja dihidupkan atau dimatikan, daripada pintasan atau makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Nama peranti yang dipetakan apabila ia terputus.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nama peranti yang dipetakan apabila ia bersambung.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Salin Alamat</value></data>
@@ -5104,9 +5104,9 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Penunjuk atas skrin yang dipaparkan PadForge semasa anda bermain. Mematikan satu tidak pernah mengubah tingkah laku, hanya sama ada ia dipaparkan.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Tetingkap Timbul Lapisan Alih</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Tindihan Tukar Profil</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Pengawal Hidup atau Mati</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Nota Peranti Terputus</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Nota Peranti Bersambung</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Pengawal Hidup atau Mati</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nota Peranti Terputus</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nota Peranti Bersambung</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Tunjukkan cincin atau grid atas skrin semasa menu jejari atau sentuh diaktifkan. Menu masih dicetuskan apabila tindihan dimatikan.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu atas skrin dicipta ({0} sel terikat)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu atas skrin dicipta ({0} sel terikat)</value></data>

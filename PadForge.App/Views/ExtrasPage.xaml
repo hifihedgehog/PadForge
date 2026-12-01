@@ -233,7 +233,7 @@
              48 grid. Their grounds, lines and pale marks are the overlays'
              own fixed colors. The menu's arc and the profile's flame are in
              the theme's accent, as the overlays draw them. The clear
-             rectangle keeps the bounds. The two device notes after them are
+             rectangle keeps the bounds. The two device overlays after them are
              drawn the same way. -->
         <DrawingImage x:Key="OverlaysPreviewMenu">
             <DrawingImage.Drawing>
@@ -280,7 +280,7 @@
                 </DrawingGroup>
             </DrawingImage.Drawing>
         </DrawingImage>
-        <!-- The two device notes (#600), in the profile flyout's own pill,
+        <!-- The two device overlays (#600), in the profile flyout's own pill,
              since they show in its window: the offline line's triangle in
              its amber for a device that disconnects, and the check in the
              flyout's green for one that connects. Both colors are the
@@ -322,7 +322,7 @@
                 </DrawingGroup>
             </DrawingImage.Drawing>
         </DrawingImage>
-        <!-- The controllers on or off note (#600 item 42), in the same pill:
+        <!-- The controllers on or off overlay (#600 item 42), in the same pill:
              the power glyph the flyout draws for controllers turned off, in
              its red. -->
         <DrawingImage x:Key="OverlaysPreviewControllers">
@@ -1750,9 +1750,9 @@
             </StackPanel>
 
             <!-- ═══ Overlays (menu #9 B-17, shift layer, profile switch,
-                 device notes #600) ═══
+                 device overlays #600) ═══
                  E700 is Segoe MDL2 GlobalNavButton, the canonical menu glyph. The
-                 three overlays, the two device notes and the controllers on
+                 three overlays, the two device overlays and the controllers on
                  or off note have a switch each and no single one, so the page's switch is on while any of
                  them is (DashboardViewModel.OverlaysAnyEnabled). Each row
                  shows a drawing of what it turns on, its name and what it
@@ -1852,42 +1852,42 @@
                                 <controls:DecorativeImage FlowDirection="LeftToRight" Source="{StaticResource OverlaysPreviewControllers}" Stretch="Uniform"/>
                             </Border>
                             <StackPanel controls:SettingRow.Fills="True" Margin="14,0,14,0" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Dashboard_ControllersNote, Source={x:Static strings:Strings.Instance}}" TextWrapping="Wrap"
+                                <TextBlock Text="{Binding Dashboard_ControllersOverlay, Source={x:Static strings:Strings.Instance}}" TextWrapping="Wrap"
                                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                                <TextBlock Text="{Binding Extras_Overlays_ControllersNoteHint, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraSmall}" Margin="0"/>
+                                <TextBlock Text="{Binding Extras_Overlays_ControllersOverlayHint, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraSmall}" Margin="0"/>
                             </StackPanel>
                             <CheckBox Style="{StaticResource SwitchCheckBox}"
-                                      Content="{Binding Dashboard_ControllersNote, Source={x:Static strings:Strings.Instance}}"
-                                      IsChecked="{Binding EnableControllersNote}"/>
-                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="EnableControllersNote" SettingLabel="{Binding Dashboard_ControllersNote, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_EnableControllersNote_2039" Margin="14,0,0,0"/>
+                                      Content="{Binding Dashboard_ControllersOverlay, Source={x:Static strings:Strings.Instance}}"
+                                      IsChecked="{Binding EnableControllersOverlay}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="EnableControllersOverlay" SettingLabel="{Binding Dashboard_ControllersOverlay, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_EnableControllersOverlay_2039" Margin="14,0,0,0"/>
                         </controls:SettingRow>
                         <controls:SettingRow MinHeight="64">
                             <Border Style="{StaticResource OverlaysPreviewWell}">
                                 <controls:DecorativeImage FlowDirection="LeftToRight" Source="{StaticResource OverlaysPreviewDeviceDisconnected}" Stretch="Uniform"/>
                             </Border>
                             <StackPanel controls:SettingRow.Fills="True" Margin="14,0,14,0" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Dashboard_DeviceDisconnectedNote, Source={x:Static strings:Strings.Instance}}" TextWrapping="Wrap"
+                                <TextBlock Text="{Binding Dashboard_DeviceDisconnectedOverlay, Source={x:Static strings:Strings.Instance}}" TextWrapping="Wrap"
                                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                 <TextBlock Text="{Binding Extras_Overlays_DeviceDisconnectedHint, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraSmall}" Margin="0"/>
                             </StackPanel>
                             <CheckBox Style="{StaticResource SwitchCheckBox}"
-                                      Content="{Binding Dashboard_DeviceDisconnectedNote, Source={x:Static strings:Strings.Instance}}"
-                                      IsChecked="{Binding EnableDeviceDisconnectedNote}"/>
-                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="EnableDeviceDisconnectedNote" SettingLabel="{Binding Dashboard_DeviceDisconnectedNote, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_EnableDeviceDisconnectedNote_2032" Margin="14,0,0,0"/>
+                                      Content="{Binding Dashboard_DeviceDisconnectedOverlay, Source={x:Static strings:Strings.Instance}}"
+                                      IsChecked="{Binding EnableDeviceDisconnectedOverlay}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="EnableDeviceDisconnectedOverlay" SettingLabel="{Binding Dashboard_DeviceDisconnectedOverlay, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_EnableDeviceDisconnectedOverlay_2032" Margin="14,0,0,0"/>
                         </controls:SettingRow>
                         <controls:SettingRow MinHeight="64">
                             <Border Style="{StaticResource OverlaysPreviewWell}">
                                 <controls:DecorativeImage FlowDirection="LeftToRight" Source="{StaticResource OverlaysPreviewDeviceConnected}" Stretch="Uniform"/>
                             </Border>
                             <StackPanel controls:SettingRow.Fills="True" Margin="14,0,14,0" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding Dashboard_DeviceConnectedNote, Source={x:Static strings:Strings.Instance}}" TextWrapping="Wrap"
+                                <TextBlock Text="{Binding Dashboard_DeviceConnectedOverlay, Source={x:Static strings:Strings.Instance}}" TextWrapping="Wrap"
                                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                 <TextBlock Text="{Binding Extras_Overlays_DeviceConnectedHint, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraSmall}" Margin="0"/>
                             </StackPanel>
                             <CheckBox Style="{StaticResource SwitchCheckBox}"
-                                      Content="{Binding Dashboard_DeviceConnectedNote, Source={x:Static strings:Strings.Instance}}"
-                                      IsChecked="{Binding EnableDeviceConnectedNote}"/>
-                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="EnableDeviceConnectedNote" SettingLabel="{Binding Dashboard_DeviceConnectedNote, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_EnableDeviceConnectedNote_2035" Margin="14,0,0,0"/>
+                                      Content="{Binding Dashboard_DeviceConnectedOverlay, Source={x:Static strings:Strings.Instance}}"
+                                      IsChecked="{Binding EnableDeviceConnectedOverlay}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="EnableDeviceConnectedOverlay" SettingLabel="{Binding Dashboard_DeviceConnectedOverlay, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_EnableDeviceConnectedOverlay_2035" Margin="14,0,0,0"/>
                         </controls:SettingRow>
                     </StackPanel>
                 </Border>

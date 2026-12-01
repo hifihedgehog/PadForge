@@ -4433,7 +4433,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Izay aseho</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Ny anaran'ny layer rehefa mandeha ny layer shift, mandritra ny fotoana napetrak'io layer io.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Ny anaran'ny profil rehefa miova ny profil.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Raha vao nirehitra na maty ny contrôleur virtoaly, avy amin'ny raccourci na macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Raha vao nirehitra na maty ny contrôleur virtoaly, avy amin'ny raccourci na macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Ny anaran'ny fitaovana misy mapping rehefa tapaka izy.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ny anaran'ny fitaovana misy mapping rehefa mifandray izy.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Adikao ny adiresy</value></data>

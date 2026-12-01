@@ -52,15 +52,15 @@ namespace PadForge.Tests
                 SettingsManager.UserSettings = new SettingsCollection();
                 Main.Dashboard.EnableMenuOverlay = false;
                 Main.Dashboard.EnableShiftLayerFlyout = false;
-                Main.Dashboard.EnableDeviceDisconnectedNote = false;
-                Main.Dashboard.EnableDeviceConnectedNote = false;
+                Main.Dashboard.EnableDeviceDisconnectedOverlay = false;
+                Main.Dashboard.EnableDeviceConnectedOverlay = false;
                 Service = new InputService(Main);
                 typeof(InputManager).GetField("_running", Private)!.SetValue(Engine, true);
                 Set(Service, "_inputManager", Engine);
                 Timer = new DispatcherTimer(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(InputService.ParkedIntervalMs) };
                 Set(Service, "_uiTimer", Timer);
                 Set(Service, "_uiTimerParked", true);
-                Set(Service, "_deviceNotesQuiet", true);
+                Set(Service, "_deviceOverlaysQuiet", true);
                 Service.WindowCannotRender = () => true;
                 Action wake = Service.RequestUiPass;
                 Set(Service, "_uiWakeTarget", wake);
@@ -157,13 +157,13 @@ namespace PadForge.Tests
             // With the notes on, the return's pass owes the notes a walk:
             // it walks at once on a quarter second of the clock, else the
             // timer takes its full rate for the walk at the next one.
-            b.Main.Dashboard.EnableDeviceDisconnectedNote = true;
-            b.Main.Dashboard.EnableDeviceConnectedNote = true;
+            b.Main.Dashboard.EnableDeviceDisconnectedOverlay = true;
+            b.Main.Dashboard.EnableDeviceConnectedOverlay = true;
             Assert.True(b.Service.UiTimerParked);
             pad.IsOnline = true;
             b.Pump();
             Assert.False(b.Engine.IsIdle);
-            var notes = Get<DeviceNoteDirector>(b.Service, "_deviceNotes");
+            var notes = Get<DeviceOverlayDirector>(b.Service, "_deviceOverlays");
             Assert.True(!b.Service.UiTimerParked || notes.Knows(pad.InstanceGuid));
         });
 

@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>I gor, i raew egor i rib narth, lo i narth edrannen.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Eneth i dalan ir talan gwistad echuida, an i lû sesta i talan hen.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Eneth i banu ir gwista i banu.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Echuidad egor lorthad i maethais nem, o i ledil ferui egor carthas.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Echuidad egor lorthad i maethais nem, o i ledil ferui egor carthas.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Eneth carf sestannen ir dannoda.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Eneth carf sestannen ir ianna.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Lammo i sad</value></data>
@@ -5239,9 +5239,9 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Taith bo cenedril i tana PadForge lo i telias lín. Lorthad min ú gwista carthas, ero i tanad.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Esgal gwistad talan</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Esgal gwistad panu</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Maethais cui egor lorn</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Têw carf dannodannen</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Têw carf iannannen</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Maethais cui egor lorn</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Têw carf dannodannen</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Têw carf iannannen</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Tano i rind egor raew bo cenedril lo narth cui. Narth echuidar eno ir i esgal lorn.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>narth bo cenedril carnen ({0} sad sestannen)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>narth bo cenedril carnen ({0} sad sestannen)</value></data>

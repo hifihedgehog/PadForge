@@ -2452,7 +2452,7 @@ namespace PadForge.Common.Input
                     var ud = FindFirstDeviceByInstanceGuid(kvp.Value.InstanceGuid);
                     if (ud != null)
                     {
-                        // PadForge's own close: no connection note (#600 item 42).
+                        // PadForge's own close: no connection overlay (#600 item 42).
                         PadForge.Engine.OwnDrops.Row(ud.InstanceGuid);
                         ud.IsOnline = false;
                         ud.Device = null;
@@ -2517,7 +2517,7 @@ namespace PadForge.Common.Input
                     if (ud != null)
                     {
                         // The endpoint is still there and the sweep opens it
-                        // again: PadForge's own drop, with no connection note
+                        // again: PadForge's own drop, with no connection overlay
                         // (#600 item 42).
                         PadForge.Engine.OwnDrops.Row(ud.InstanceGuid);
                         ud.IsOnline = false;
@@ -2558,7 +2558,7 @@ namespace PadForge.Common.Input
                     if (ud != null)
                     {
                         // PadForge's own endpoint, closed by PadForge: no
-                        // connection note (#600 item 42).
+                        // connection overlay (#600 item 42).
                         PadForge.Engine.OwnDrops.Row(ud.InstanceGuid);
                         ud.IsOnline = false;
                         ud.Device = null;
@@ -4208,7 +4208,7 @@ namespace PadForge.Common.Input
                         if (ud != null)
                         {
                             // The feature switched off is PadForge's own
-                            // work: no connection note (#600 item 42).
+                            // work: no connection overlay (#600 item 42).
                             if (!enabled) PadForge.Engine.OwnDrops.Row(ud.InstanceGuid);
                             ud.IsOnline = false;
                             ud.Device = null;

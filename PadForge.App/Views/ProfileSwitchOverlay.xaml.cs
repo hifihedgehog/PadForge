@@ -41,15 +41,15 @@ namespace PadForge.Views
         private static readonly Color OfflineAmber = Color.FromRgb(0xFF, 0xB9, 0x00);
         private static readonly Color EnabledGreen = Color.FromRgb(0x37, 0xC8, 0x52);
 
-        /// <summary>How long a note stays (#600 item 42): a drop, the note
-        /// that matters more, four seconds, and every other note two.</summary>
+        /// <summary>How long an overlay stays (#600 item 42): a drop, the overlay
+        /// that matters more, four seconds, and every other overlay two.</summary>
         internal static readonly TimeSpan NoteTime = TimeSpan.FromSeconds(2);
         internal static readonly TimeSpan DropNoteTime = TimeSpan.FromSeconds(4);
 
-        /// <summary>How long a device note stays: a device that connected
+        /// <summary>How long a device overlay stays: a device that connected
         /// two seconds, a drop, a burst of drops or a device that keeps
         /// disconnecting four.</summary>
-        internal static TimeSpan DeviceNoteTime(bool connected) => connected ? NoteTime : DropNoteTime;
+        internal static TimeSpan DeviceOverlayTime(bool connected) => connected ? NoteTime : DropNoteTime;
 
         // The monitor the flyout was last put on, for a window WPF sizes
         // again on a monitor of another scale.
@@ -64,7 +64,7 @@ namespace PadForge.Views
         /// the window has slid away and is hidden. A profile switch keeps
         /// its state through Initializing, Forging and the offline
         /// line.</summary>
-        private enum Showing { Nothing, Profile, VirtualControllers, DeviceNote }
+        private enum Showing { Nothing, Profile, VirtualControllers, DeviceOverlay }
 
         private Showing _showing;
 
@@ -79,8 +79,8 @@ namespace PadForge.Views
         /// <summary>Whether the flyout shows anything.</summary>
         public bool IsUp => _showing != Showing.Nothing;
 
-        /// <summary>Whether what it shows is a device note (#600).</summary>
-        public bool IsShowingDeviceNote => _showing == Showing.DeviceNote;
+        /// <summary>Whether what it shows is a device overlay (#600).</summary>
+        public bool IsShowingDeviceOverlay => _showing == Showing.DeviceOverlay;
 
         public Func<(bool anyInitializing, bool allReady)> CheckInitState { get; set; }
         public Func<bool> CheckAnyOffline { get; set; }
@@ -122,7 +122,7 @@ namespace PadForge.Views
             // theme and then colors its own glyph, and the first load arrives
             // inside that state's ShowFlyout. A theme applied here took the
             // color away again: the first time the controllers were turned
-            // on or off, and the first device note, drew a plain glyph.
+            // on or off, and the first device overlay, drew a plain glyph.
         }
 
         private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
@@ -232,15 +232,15 @@ namespace PadForge.Views
         /// <summary>Shows one line about a mapped device (#600): a device
         /// that disconnects under the offline line's glyph in its amber for
         /// four seconds, one that connects under the check in the green of
-        /// Virtual Controllers Enabled for two (<see cref="DeviceNoteTime"/>).
+        /// Virtual Controllers Enabled for two (<see cref="DeviceOverlayTime"/>).
         /// InputService words the line and shows one at a time, while the
         /// flyout shows nothing else.</summary>
-        public void ShowDeviceNote(string text, bool connected)
+        public void ShowDeviceOverlay(string text, bool connected)
         {
             _dismissTimer.Stop();
             _initMonitorTimer.Stop();
             _showingInitializing = false;
-            _showing = Showing.DeviceNote;
+            _showing = Showing.DeviceOverlay;
 
             ApplyTheme();
             StatusIcon.BeginAnimation(OpacityProperty, null);
@@ -255,24 +255,24 @@ namespace PadForge.Views
             _dismissTimer.Tick -= OnDismissThenMonitorInit;
             _dismissTimer.Tick -= OnDismissThenCheckOffline;
             _dismissTimer.Tick += OnDismissThenClose;
-            _dismissTimer.Interval = DeviceNoteTime(connected);
+            _dismissTimer.Interval = DeviceOverlayTime(connected);
             _dismissTimer.Start();
         }
 
-        /// <summary>Changes the device note on screen in place (#600 item
+        /// <summary>Changes the device overlay on screen in place (#600 item
         /// 42): a device it names came back ("is back", the check in green),
         /// dropped again, or dropped once more on its count. The window does
-        /// not slide in again. <paramref name="restartTime"/> gives the note
-        /// its full time from now, as the new state's own note would have,
+        /// not slide in again. <paramref name="restartTime"/> gives the overlay
+        /// its full time from now, as the new state's own overlay would have,
         /// and false keeps the time it has left, for a count that grew. A
-        /// note that was sliding away stands again where it shows, and the
-        /// end of that slide hides nothing. With no device note up, it is
+        /// overlay that was sliding away stands again where it shows, and the
+        /// end of that slide hides nothing. With no device overlay up, it is
         /// shown as a new one.</summary>
-        public void UpdateDeviceNote(string text, bool connected, bool restartTime)
+        public void UpdateDeviceOverlay(string text, bool connected, bool restartTime)
         {
-            if (_showing != Showing.DeviceNote)
+            if (_showing != Showing.DeviceOverlay)
             {
-                ShowDeviceNote(text, connected);
+                ShowDeviceOverlay(text, connected);
                 return;
             }
             if (_slidingAway)
@@ -294,7 +294,7 @@ namespace PadForge.Views
             _dismissTimer.Tick -= OnDismissThenMonitorInit;
             _dismissTimer.Tick -= OnDismissThenCheckOffline;
             _dismissTimer.Tick += OnDismissThenClose;
-            _dismissTimer.Interval = DeviceNoteTime(connected);
+            _dismissTimer.Interval = DeviceOverlayTime(connected);
             _dismissTimer.Start();
         }
 

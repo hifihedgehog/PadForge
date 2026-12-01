@@ -2474,9 +2474,9 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Menu_NotRecorded" xml:space="preserve"><value>(hin qindoofne)</value></data>
   <data name="Dashboard_MenuOverlay" xml:space="preserve"><value>Oovarleeyii baafataa</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Oovarleeyii jijjiirraa piroofaayilii</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Kontirolaawwan banaa ykn cufaa</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Beeksisa meeshaan wal qunnamtii kute</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Beeksisa meeshaan wal qunname</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontirolaawwan banaa ykn cufaa</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Beeksisa meeshaan wal qunnamtii kute</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Beeksisa meeshaan wal qunname</value></data>
   <data name="Pad_Tab_Output" xml:space="preserve"><value>Bahiinsa</value></data>
   <data name="Pad_Section_KeysMouse" xml:space="preserve"><value>Furtuuwwan fi maawusii</value></data>
   <data name="Pad_Section_NotesControls" xml:space="preserve"><value>Noota fi to'annoowwan</value></data>
@@ -3218,7 +3218,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Waan mul'atu</value></data>
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Geengoo, kaarqaa ykn baarii meenuu yeroo inni banamee jiru.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Maqaa piroofaayilii yeroo piroofaayiliin jijjiiramu.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Kontirolaawwan fakkeessaa amma banamuu ykn cufamuu isaanii, karaa gabaabaa ykn maakroo irraa.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Kontirolaawwan fakkeessaa amma banamuu ykn cufamuu isaanii, karaa gabaabaa ykn maakroo irraa.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Maqaa meeshaa walqabsiifamee yeroo inni wal qunnamtii kutu.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Maqaa meeshaa walqabsiifamee yeroo inni wal qunnamu.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Teessoo garagalchi</value></data>

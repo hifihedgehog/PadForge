@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Hringur, rist eða stika valmyndar á meðan hún er opin.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Heiti lagsins þegar skiptilag verður virkt, í þann tíma sem lagið ákveður.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Heiti sniðsins þegar sniðið breytist.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Hvort sýndarstýringarnar kveiknuðu eða slokknuðu, með flýtilykli eða fjölva.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Hvort sýndarstýringarnar kveiknuðu eða slokknuðu, með flýtilykli eða fjölva.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Heiti tækis sem varpað er á þegar það aftengist.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Heiti tækis sem varpað er á þegar það tengist.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Afrita vistfang</value></data>
@@ -5218,9 +5218,9 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Vísar á skjánum sem PadForge sýnir á meðan þú spilar. Þótt slökkt sé á einum breytir það aldrei virkni, aðeins því hvort hún er sýnd.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Sprettigluggi lags</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Yfirlag við sniðaskipti</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Kveikt eða slökkt á stýringum</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Tilkynning um aftengt tæki</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Tilkynning um tengt tæki</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kveikt eða slökkt á stýringum</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Tilkynning um aftengt tæki</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Tilkynning um tengt tæki</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Sýna hringinn eða hnitanetið á skjánum á meðan hring- eða snertivalmynd er virk. Valmyndir virkjast samt þótt slökkt sé á yfirlaginu.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>valmynd á skjá búin til ({0} bundnir reitir)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>valmynd á skjá búin til ({0} bundinn reitur)</value></data>

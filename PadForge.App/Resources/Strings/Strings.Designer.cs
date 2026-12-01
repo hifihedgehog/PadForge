@@ -657,7 +657,7 @@ public class Strings : INotifyPropertyChanged
     public string Extras_Overlays_MenuHint => Get("Extras_Overlays_MenuHint");
     public string Extras_Overlays_ShiftLayerHint => Get("Extras_Overlays_ShiftLayerHint");
     public string Extras_Overlays_ProfileHint => Get("Extras_Overlays_ProfileHint");
-    public string Extras_Overlays_ControllersNoteHint => Get("Extras_Overlays_ControllersNoteHint");
+    public string Extras_Overlays_ControllersOverlayHint => Get("Extras_Overlays_ControllersOverlayHint");
     public string Extras_Overlays_DeviceDisconnectedHint => Get("Extras_Overlays_DeviceDisconnectedHint");
     public string Extras_Overlays_DeviceConnectedHint => Get("Extras_Overlays_DeviceConnectedHint");
     public string Extras_CopyAddress => Get("Extras_CopyAddress");
@@ -5569,9 +5569,9 @@ public class Strings : INotifyPropertyChanged
     public string Dashboard_OverlaysDescription => Get("Dashboard_OverlaysDescription");
     public string Dashboard_ShiftLayerFlyout => Get("Dashboard_ShiftLayerFlyout");
     public string Dashboard_ProfileOverlay => Get("Dashboard_ProfileOverlay");
-    public string Dashboard_ControllersNote => Get("Dashboard_ControllersNote");
-    public string Dashboard_DeviceDisconnectedNote => Get("Dashboard_DeviceDisconnectedNote");
-    public string Dashboard_DeviceConnectedNote => Get("Dashboard_DeviceConnectedNote");
+    public string Dashboard_ControllersOverlay => Get("Dashboard_ControllersOverlay");
+    public string Dashboard_DeviceDisconnectedOverlay => Get("Dashboard_DeviceDisconnectedOverlay");
+    public string Dashboard_DeviceConnectedOverlay => Get("Dashboard_DeviceConnectedOverlay");
     public string Workshop_Tr_MenuEmitted => Get("Workshop_Tr_MenuEmitted");
     public string Workshop_Tr_MenuEmitted_One => Get("Workshop_Tr_MenuEmitted_One");
     public string Workshop_Tr_MenuEmpty => Get("Workshop_Tr_MenuEmpty");

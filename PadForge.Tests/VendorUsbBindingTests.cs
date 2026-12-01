@@ -391,8 +391,8 @@ namespace PadForge.Tests
         public void ANodeWithoutPadForgesInterface_IsNotBound()
             => Assert.False(VendorUsbDriverInstaller.HasActiveInterface(@"USB\VID_0000&PID_0000\0&0&0"));
 
-        /// <summary>A settle makes the connection notes believe no device
-        /// for seconds (OwnDrops.Settle, DeviceNoteDirector.Mark), so it is
+        /// <summary>A settle makes the connection overlays believe no device
+        /// for seconds (OwnDrops.Settle, DeviceOverlayDirector.Mark), so it is
         /// stamped only once a driver or the radio is about to change: below
         /// every refusal of the bind, the take-back and the two radio
         /// restarts, and above the first call that changes something. The

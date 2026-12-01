@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>მენიუს რგოლი, ბადე ან ზოლი, სანამ ის ღიაა.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>შრის სახელი, როცა Shift-შრე ირთვება, იმ დროის განმავლობაში, რომელსაც ეს შრე განსაზღვრავს.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>პროფილის სახელი, როცა პროფილი იცვლება.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>ვირტუალური კონტროლერები ახლახან ჩაირთო თუ გამოირთო, მალსახმობით ან მაკროთი.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ვირტუალური კონტროლერები ახლახან ჩაირთო თუ გამოირთო, მალსახმობით ან მაკროთი.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>მიბმული მოწყობილობის სახელი, როცა ის გაითიშება.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>მიბმული მოწყობილობის სახელი, როცა ის დაკავშირდება.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>მისამართის კოპირება</value></data>
@@ -5102,9 +5102,9 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>ეკრანული ინდიკატორები, რომლებსაც PadForge თამაშისას აჩვენებს. ერთის გამორთვა ქცევას არასდროს ცვლის, მხოლოდ იმას, გამოჩნდება თუ არა.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift-შრის ამომხტარი პანელი</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>პროფილის გადართვის გადაფარვა</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>კონტროლერები ჩართულია ან გამორთულია</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>მოწყობილობის გათიშვის შენიშვნა</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>მოწყობილობის დაკავშირების შენიშვნა</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>კონტროლერები ჩართულია ან გამორთულია</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>მოწყობილობის გათიშვის შენიშვნა</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>მოწყობილობის დაკავშირების შენიშვნა</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>აჩვენებს ეკრანულ რგოლს ან ბადეს, სანამ რადიალური ან სენსორული მენიუ ჩართულია. გადაფარვის გამორთვისასაც მენიუები მუშაობს.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ეკრანული მენიუ შეიქმნა ({0} მიბმული უჯრა)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ეკრანული მენიუ შეიქმნა ({0} მიბმული უჯრა)</value></data>

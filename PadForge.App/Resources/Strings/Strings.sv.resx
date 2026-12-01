@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Menyns ring, rutnät eller fält medan den är öppen.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Lagrets namn när ett skiftlager slås på, under den tid som lagret anger.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profilens namn när profilen byts.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Om de virtuella handkontrollerna nyss slogs på eller av, från genvägen eller ett makro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Om de virtuella handkontrollerna nyss slogs på eller av, från genvägen eller ett makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Namnet på en mappad enhet när den kopplas från.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Namnet på en mappad enhet när den ansluts.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiera adress</value></data>
@@ -5218,9 +5218,9 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indikatorer som PadForge visar på skärmen medan du spelar. Att stänga av en ändrar aldrig beteendet, bara om den visas.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Utfällbar ruta för skiftlager</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Överlägg vid profilbyte</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Handkontroller på eller av</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Notis om frånkopplad enhet</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Notis om ansluten enhet</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Handkontroller på eller av</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Notis om frånkopplad enhet</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Notis om ansluten enhet</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Visa ringen eller rutnätet på skärmen medan en radiell meny eller pekmeny är aktiv. Menyer utlöses även när överlägget är av.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>skärmmeny skapad ({0} bundna celler)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>skärmmeny skapad ({0} bunden cell)</value></data>

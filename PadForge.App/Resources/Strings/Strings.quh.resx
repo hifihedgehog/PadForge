@@ -4428,8 +4428,8 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol servidor cliente ima, asistente tinkiypa PadForge.exe --mcp nisqapa qhipanpi, Model Context Protocol a Series of LF Projects, LLC ruwasqan.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions ima, MCP C# SDK nisqap tiyanan, Microsoft ruwasqan.</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Dispositivo t'aqakusqa willakuy</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Dispositivo tinkikusqa willakuy</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Dispositivo t'aqakusqa willakuy</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Dispositivo tinkikusqa willakuy</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Radial utaq llamiy menú hap'ichisqa kashaqtin pantallapi anillota utaq grillata rikuchiy. Overlay wañuchisqa kaqtinpas menúkuna ruwakullankupuni.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>pantalla menú ruwasqa ({0} asignasqa celda)</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menúqa mana asignasqa celdayuqchu</value></data>
@@ -4437,7 +4437,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Workshop_Tr_MenuIconUnresolved" xml:space="preserve"><value>menú celda icono mana riqsisqachu ({0}), chayrayku celdaqa qillqa etiquetanta waqaychan</value></data>
   <data name="Pad_Tab_Output" xml:space="preserve"><value>Lluqsiy</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Programa</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Control virtualkuna kunallan hap'ichikurqanchus utaq wañuchikurqanchus, atajomanta utaq macromanta.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Control virtualkuna kunallan hap'ichikurqanchus utaq wañuchikurqanchus, atajomanta utaq macromanta.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>{0} nisqap yapasqan.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>{0} nisqap configuraciónninkuna</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Akllay</value></data>
@@ -4481,7 +4481,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>IR k'anchay</value></data>
   <data name="Mapping_RingConSqueeze" xml:space="preserve"><value>Ring-Con ñit'iy</value></data>
   <data name="Mapping_RingConPull" xml:space="preserve"><value>Ring-Con aysay</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controlkuna hap'ichisqa utaq wañuchisqa</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controlkuna hap'ichisqa utaq wañuchisqa</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Pantallaqa mana tinkisqa asignasqa dispositivokunata Dispositivokuna paginap rikuchisqan sutikunawan willan, mana mayqinpas pisiqtintaq Tukuy tinkisqa nin.</value></data>
   <data name="KeyboardScreen_PictureFilter" xml:space="preserve"><value>Rikch'aykuna (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Llapan archivokuna (*.*)|*.*</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlayqa mana tinkisqa asignasqa dispositivokunata Dispositivokuna paginap rikuchisqan sutikunawan willan, mana mayqinpas pisiqtintaq Tukuy tinkisqa nin.</value></data>

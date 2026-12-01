@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Valikon rengas, ruudukko tai palkki sen ollessa auki.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Kerroksen nimi, kun vaihtokerros kytkeytyy päälle, sen ajan, jonka kerros määrittää.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profiilin nimi, kun profiili vaihtuu.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Se, kytkeytyivätkö virtuaaliohjaimet juuri päälle vai pois, pikanäppäimestä tai makrosta.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Se, kytkeytyivätkö virtuaaliohjaimet juuri päälle vai pois, pikanäppäimestä tai makrosta.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Määritetyn laitteen nimi, kun sen yhteys katkeaa.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Määritetyn laitteen nimi, kun se yhdistetään.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopioi osoite</value></data>
@@ -5218,9 +5218,9 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Näytöllä näkyvät ilmaisimet, joita PadForge näyttää pelatessasi. Ilmaisimen poistaminen käytöstä ei koskaan muuta toimintaa, vain sen, näytetäänkö se.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Vaihtokerroksen ponnahdusikkuna</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profiilinvaihdon peittokuva</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Ohjaimet päälle tai pois</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Laitteen yhteyden katkeamisen ilmoitus</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Laitteen yhdistämisen ilmoitus</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Ohjaimet päälle tai pois</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Laitteen yhteyden katkeamisen ilmoitus</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Laitteen yhdistämisen ilmoitus</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Näytä näytöllä rengas tai ruudukko, kun säteittäinen tai kosketusvalikko on aktiivinen. Valikot laukeavat myös peittokuvan ollessa pois päältä.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>näyttövalikko luotu (sidottuja soluja: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>näyttövalikko luotu (sidottuja soluja: {0})</value></data>

@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Prsten, mreža ili traka izbornika dok je otvoren.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Naziv sloja kad se sloj promjene uključi, onoliko dugo koliko taj sloj odredi.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Naziv profila kad se profil promijeni.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Jesu li se virtualni kontroleri upravo uključili ili isključili, preko prečaca ili makroa.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Jesu li se virtualni kontroleri upravo uključili ili isključili, preko prečaca ili makroa.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Naziv mapiranog uređaja kad se odspoji.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Naziv mapiranog uređaja kad se poveže.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiraj adresu</value></data>
@@ -5106,9 +5106,9 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Pokazatelji na zaslonu koje PadForge prikazuje dok igrate. Isključivanje nekog od njih nikad ne mijenja ponašanje, nego samo hoće li se prikazati.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Skočni prozor sloja</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Prekrivni prikaz promjene profila</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Uključivanje ili isključivanje kontrolera</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Napomena o odspajanju uređaja</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Napomena o povezivanju uređaja</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Uključivanje ili isključivanje kontrolera</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Napomena o odspajanju uređaja</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Napomena o povezivanju uređaja</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Prikazuje prsten ili mrežu na zaslonu dok je radijalni izbornik ili izbornik na dodir uključen. Izbornici se aktiviraju i kada je prekrivni prikaz isključen.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>stvoren je izbornik na zaslonu (povezanih ćelija: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>stvoren je izbornik na zaslonu (povezanih ćelija: {0})</value></data>

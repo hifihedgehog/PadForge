@@ -1314,7 +1314,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>The release says when it last cycled a port, on its tick
-        /// clock. The device notes (#597) read it, so a controller that
+        /// clock. The device overlays (#597) read it, so a controller that
         /// PadForge's own cycle drops and brings back raises no note. A
         /// controller that is skipped, or held back by the cooldown, moves
         /// nothing.</summary>

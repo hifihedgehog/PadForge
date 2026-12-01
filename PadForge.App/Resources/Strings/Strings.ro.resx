@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Inelul, grila sau bara unui meniu cât timp este deschis.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Numele stratului când se activează un strat de comutare, pe durata stabilită de acel strat.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Numele profilului când se schimbă profilul.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Dacă controlerele virtuale tocmai s-au pornit sau oprit, din comandă rapidă sau dintr-o macrocomandă.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Dacă controlerele virtuale tocmai s-au pornit sau oprit, din comandă rapidă sau dintr-o macrocomandă.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Numele unui dispozitiv mapat când se deconectează.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Numele unui dispozitiv mapat când se conectează.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copiere adresă</value></data>
@@ -5218,9 +5218,9 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indicatoare pe ecran pe care PadForge le afișează în timp ce jucați. Dezactivarea unuia nu schimbă niciodată comportamentul, ci doar dacă acesta este afișat.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Panou flotant strat de comutare</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Suprapunere schimbare profil</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controlere pornite sau oprite</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Notă deconectare dispozitiv</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Notă conectare dispozitiv</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controlere pornite sau oprite</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Notă deconectare dispozitiv</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Notă conectare dispozitiv</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Afișează inelul sau grila pe ecran cât timp un meniu radial sau tactil este activ. Meniurile se declanșează și cu suprapunerea dezactivată.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>meniu pe ecran creat ({0} celule legate)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>meniu pe ecran creat ({0} celulă legată)</value></data>

@@ -944,7 +944,7 @@ namespace PadForge.Common.Input
         /// <see cref="DevicesEnumerated"/> is false. A reader that knows a
         /// moment before which the rows were old (an engine start, a wake
         /// from sleep) learns from it that the rows were read after that
-        /// moment. The device notes wait on it (#600).
+        /// moment. The device overlays wait on it (#600).
         /// </summary>
         public long DevicesEnumeratedSince
             => DevicesEnumerated ? System.Threading.Volatile.Read(ref _enumerationBegan) : -1;
@@ -1632,7 +1632,7 @@ namespace PadForge.Common.Input
                 for (int i = 0; i < 8 && !_disposed; i++)
                 {
                     // SDL closes and reopens the Wii devices: PadForge's own
-                    // drop, with no connection note (#600 item 42).
+                    // drop, with no connection overlay (#600 item 42).
                     PadForge.Engine.OwnDrops.Every();
                     SDL_SetHint(SDL_HINT_JOYSTICK_HIDAPI_WII, "0");
                     Thread.Sleep(200);
@@ -1700,7 +1700,7 @@ namespace PadForge.Common.Input
         private static bool WriteFlydigiHintUnderJoystickLock(string value)
         {
             // The driver's hint callback closes and reopens its devices:
-            // PadForge's own drop, with no connection note (#600 item 42).
+            // PadForge's own drop, with no connection overlay (#600 item 42).
             PadForge.Engine.OwnDrops.Every();
             try
             {
@@ -1871,7 +1871,7 @@ namespace PadForge.Common.Input
         internal static void AdvanceUsioReopen(long owner) => AdvanceUsioReopen(owner, value =>
         {
             // The board closes and reopens: PadForge's own drop, with no
-            // connection note (#600 item 42).
+            // connection overlay (#600 item 42).
             PadForge.Engine.OwnDrops.Every();
             return WriteHintUnderJoystickLock(SDL_HINT_JOYSTICK_HIDAPI_USIO, value);
         });
@@ -1938,7 +1938,7 @@ namespace PadForge.Common.Input
         public static bool HoldXbox360HidapiDriver(bool off)
         {
             // Its pads close and reopen: PadForge's own drop, with no
-            // connection note (#600 item 42).
+            // connection overlay (#600 item 42).
             PadForge.Engine.OwnDrops.Every();
             bool accepted = WriteHintUnderJoystickLock(SDL_HINT_JOYSTICK_HIDAPI_XBOX_360, off ? "0" : "1");
             Engine.SdlDiagLog.WriteLine($"XBOX360 hint {SDL_HINT_JOYSTICK_HIDAPI_XBOX_360}={(off ? 0 : 1)} accepted={accepted}");

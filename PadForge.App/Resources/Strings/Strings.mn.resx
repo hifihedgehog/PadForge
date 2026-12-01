@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Цэс нээлттэй үед түүний цагираг, тор эсвэл зурвас.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Сэлгэх давхарга идэвхжихэд тухайн давхаргын тохируулсан хугацаанд түүний нэр.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Профайл солигдоход профайлын нэр.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Виртуал контроллерууд товчлол эсвэл макроор дөнгөж асаагдсан эсвэл унтарсан эсэх.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Виртуал контроллерууд товчлол эсвэл макроор дөнгөж асаагдсан эсвэл унтарсан эсэх.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Оноосон төхөөрөмж салгагдахад түүний нэр.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Оноосон төхөөрөмж холбогдоход түүний нэр.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Хаягийг хуулах</value></data>
@@ -5106,9 +5106,9 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Таныг тоглож байхад PadForge-ийн харуулах дэлгэц дээрх заагчууд. Аль нэгийг унтраах нь ажиллагааг өөрчлөхгүй, зөвхөн харагдах эсэхийг өөрчилнө.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Давхарга сэлгэх гарч ирэх цонх</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Профайл солих оверлей</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Контроллерууд асаалттай эсвэл унтраалттай</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Төхөөрөмж салгагдсан тухай мэдэгдэл</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Төхөөрөмж холбогдсон тухай мэдэгдэл</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Контроллерууд асаалттай эсвэл унтраалттай</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Төхөөрөмж салгагдсан тухай мэдэгдэл</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Төхөөрөмж холбогдсон тухай мэдэгдэл</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Радиал эсвэл мэдрэгч цэс идэвхтэй үед дэлгэц дээрх цагираг эсвэл торыг харуулна. Оверлей унтраалттай байсан ч цэс ажилласаар байна.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>дэлгэц дээрх цэс үүсгэсэн ({0} холбоостой нүд)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>дэлгэц дээрх цэс үүсгэсэн ({0} холбоостой нүд)</value></data>

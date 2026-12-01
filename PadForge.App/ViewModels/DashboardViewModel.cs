@@ -1642,38 +1642,38 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _enableProfileOverlay, value);
         }
 
-        private bool _enableDeviceDisconnectedNote;
+        private bool _enableDeviceDisconnectedOverlay;
 
         /// <summary>Whether the flyout names a mapped device when it
         /// disconnects (#600). Default off, as every new notice is. Display
         /// only: the device and its mappings are read the same either
         /// way.</summary>
-        public bool EnableDeviceDisconnectedNote
+        public bool EnableDeviceDisconnectedOverlay
         {
-            get => _enableDeviceDisconnectedNote;
-            set => SetProperty(ref _enableDeviceDisconnectedNote, value);
+            get => _enableDeviceDisconnectedOverlay;
+            set => SetProperty(ref _enableDeviceDisconnectedOverlay, value);
         }
 
-        private bool _enableDeviceConnectedNote;
+        private bool _enableDeviceConnectedOverlay;
 
         /// <summary>Whether the flyout names a mapped device when it connects
         /// (#600). Default off.</summary>
-        public bool EnableDeviceConnectedNote
+        public bool EnableDeviceConnectedOverlay
         {
-            get => _enableDeviceConnectedNote;
-            set => SetProperty(ref _enableDeviceConnectedNote, value);
+            get => _enableDeviceConnectedOverlay;
+            set => SetProperty(ref _enableDeviceConnectedOverlay, value);
         }
 
-        private bool _enableControllersNote = true;
+        private bool _enableControllersOverlay = true;
 
         /// <summary>Whether the flyout says the virtual controllers just
         /// turned on or off, from the shortcut or a macro (#600 item 42).
         /// Default on: the note showed before it had a switch. Display only:
         /// the controllers turn on or off either way.</summary>
-        public bool EnableControllersNote
+        public bool EnableControllersOverlay
         {
-            get => _enableControllersNote;
-            set => SetProperty(ref _enableControllersNote, value);
+            get => _enableControllersOverlay;
+            set => SetProperty(ref _enableControllersOverlay, value);
         }
 
         private double _touchpadOverlayOpacity = 0.25;

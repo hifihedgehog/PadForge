@@ -3508,9 +3508,9 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Le server ma le client Model Context Protocol i tua o le fesoʻotaʻiga ma fesoasoani ma PadForge.exe --mcp, saunia e Model Context Protocol a Series of LF Projects, LLC.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ma DependencyInjection.Abstractions, lea ua fausia ai le MCP C# SDK, saunia e Microsoft.</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Faʻailo o le Motusia o se Masini</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Faʻailo o le Fesoʻotaʻi o se Masini</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Pe faʻatoʻā ki pe tape masini taʻalo faʻafoliga, mai le ala puʻupuʻu poʻo se macro.</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Faʻailo o le Motusia o se Masini</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Faʻailo o le Fesoʻotaʻi o se Masini</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Pe faʻatoʻā ki pe tape masini taʻalo faʻafoliga, mai le ala puʻupuʻu poʻo se macro.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Na faʻaopoopo e {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Faʻatulagaga o {0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Filifili</value></data>
@@ -3595,7 +3595,7 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>Susulu o le IR</value></data>
   <data name="Mapping_MouseMotionX" xml:space="preserve"><value>Gaioiga o le mouse X</value></data>
   <data name="Mapping_MouseMotionY" xml:space="preserve"><value>Gaioiga o le mouse Y</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Ki pe Tape Masini Taʻalo</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Ki pe Tape Masini Taʻalo</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>E lisi e le lau masini ua tofia e le o fesoʻotaʻi, i igoa o loʻo faʻaali i le itulau Masini, ma fai mai Ua fesoʻotaʻi uma pe a leai se mea e misi.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>E lisi e le overlay masini ua tofia e le o fesoʻotaʻi, i igoa o loʻo faʻaali i le itulau Masini, ma fai mai Ua fesoʻotaʻi uma pe a leai se mea e misi.</value></data>
   <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>E leai se ata ua filifilia.</value></data>

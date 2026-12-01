@@ -17,7 +17,7 @@ namespace PadForge.Tests
     /// ahead of the drop, and the census of every site that takes a row
     /// offline, so a new one has to be classed on purpose.
     /// </summary>
-    public class DeviceNoteOwnWorkTests
+    public class DeviceOverlayOwnWorkTests
     {
         // ── the stamps ─────────────────────────────────────────────────
 
@@ -139,7 +139,7 @@ namespace PadForge.Tests
         /// a HIDMaestro controller, or a Keyboard + Mouse slot on a virtual
         /// keyboard or mouse. A VR controller registers SteamVR's driver and
         /// a Keyboard + Mouse slot on Windows input makes no device, so a
-        /// real controller that drops beside either one gets its note.</summary>
+        /// real controller that drops beside either one gets its overlay.</summary>
         [Fact]
         public void OnlyACreateThatBringsUpAHidDevice_CountsAsOwnWork()
         {
@@ -165,7 +165,7 @@ namespace PadForge.Tests
         /// method, with how many it holds there and what it is (the census
         /// in the lane report). A site added, moved or removed fails here
         /// until it is classed: a real removal is said, PadForge's own work
-        /// is stamped (<see cref="OwnDrops"/>), and a row that raises no note
+        /// is stamped (<see cref="OwnDrops"/>), and a row that raises no overlay
         /// needs neither.</summary>
         private static readonly Dictionary<string, (int Count, string Class)> Census = new()
         {

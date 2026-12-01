@@ -4155,7 +4155,7 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>L'anneau, la grille ou la barre d'un menu tant qu'il est ouvert.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Le nom de la couche à l'activation d'une couche Shift, pendant la durée que cette couche définit.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Le nom du profil quand le profil change.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Si les manettes virtuelles viennent d'être activées ou désactivées, par le raccourci ou une macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Si les manettes virtuelles viennent d'être activées ou désactivées, par le raccourci ou une macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Le nom d'un appareil mappé quand il se déconnecte.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Le nom d'un appareil mappé quand il se connecte.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copier l'adresse</value></data>
@@ -5162,9 +5162,9 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indicateurs affichés par PadForge pendant le jeu. En désactiver un ne change jamais le comportement, seulement son affichage.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Info-bulle de couche Shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Superposition de changement de profil</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Manettes activées ou désactivées</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Note de déconnexion d'appareil</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Note de connexion d'appareil</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Manettes activées ou désactivées</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Note de déconnexion d'appareil</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Note de connexion d'appareil</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Affiche l'anneau ou la grille à l'écran tant qu'un menu radial ou tactile est actif. Les menus se déclenchent même si la superposition est désactivée.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu à l'écran créé ({0} cases affectées)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu à l'écran créé ({0} case affectée)</value></data>

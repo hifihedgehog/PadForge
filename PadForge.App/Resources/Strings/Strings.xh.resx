@@ -3096,9 +3096,9 @@ I-PadForge ayikwazanga ukubhala iinkcukacha kwi-crash.log ecaleni kwe-PadForge.e
   <data name="Dashboard_Overlays" xml:space="preserve"><value>Ii-overlay</value></data>
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Izikhombisi ezisesikrinini i-PadForge ezibonisayo ngelixa udlala. Ukucima esinye akuze kutshintshe indlela esebenza ngayo, kuphela nokuba siyaboniswa na.</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>I-overlay yokutshintsha iprofayile</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Izilawuli zivuliwe okanye zicinyiwe</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Isaziso sesixhobo esinqanyuliweyo</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Isaziso sesixhobo esiqhagamshelweyo</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Izilawuli zivuliwe okanye zicinyiwe</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Isaziso sesixhobo esinqanyuliweyo</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Isaziso sesixhobo esiqhagamshelweyo</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Bonisa isangqa okanye igridi esesikrinini ngelixa imenyu isebenza. Iimenyu ziyasebenza nangona i-overlay icinyiwe.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>imenyu esesikrinini yenziwe (iiseli ezinesenzo: {0})</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>imenyu ayinazo iiseli ezinesenzo</value></data>
@@ -3844,7 +3844,7 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Okubonakalayo</value></data>
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Isangqa, igridi okanye ibha yemenyu xa ivuliwe.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Igama leprofayile xa iprofayile itshintsha.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Nokuba izilawuli ezibonakalayo zisandula ukuvulwa okanye ukucinywa, ngesinqumleli okanye nge-macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Nokuba izilawuli ezibonakalayo zisandula ukuvulwa okanye ukucinywa, ngesinqumleli okanye nge-macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Igama lesixhobo esinemephu xa sinqanyuka.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Igama lesixhobo esinemephu xa siqhagamshela.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopa idilesi</value></data>

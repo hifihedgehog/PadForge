@@ -35,7 +35,7 @@ namespace PadForge.Tests
         internal static readonly string[] Sections =
         {
             "UiTimer_Tick", "TickCrosshairs", "TickTouchController", "TickBlissBox", "TickKeyboardScreens", "UpdatePadMirrors", "UpdateHomeHeld",
-            "UpdateGravityEstimates", "UpdateDeviceNotes", "UpdateShiftLayerFlyout", "UpdateMenuOverlayWindow",
+            "UpdateGravityEstimates", "UpdateDeviceOverlays", "UpdateShiftLayerFlyout", "UpdateMenuOverlayWindow",
             "UpdateOnScreenKeyboard", "UpdatePageLanes", "UpdateBatteryIndicators", "ApplyGuideLeds",
             "UpdateMacroTriggerRecording", "UpdateExpressionVariableRecording", "UpdateMacroActionAxisRecording",
             "SyncViewModelToPadSettings", "SyncExtendedConfigToSlot", "SyncMacroSnapshots", "UpdateIdleState",
@@ -85,7 +85,7 @@ namespace PadForge.Tests
                 "InputManager.RatePick.cs|Interlocked.CompareExchange(ref _ratePick, null, run) == run)",
                 "InputManager.RatePick.cs|Interlocked.Exchange(ref _ratePick, null)",
             }),
-            ["engine.DevicesEnumeratedSince"] = (Live, new[] { "!_deviceNotesQuiet" }),
+            ["engine.DevicesEnumeratedSince"] = (Live, new[] { "!_deviceOverlaysQuiet" }),
 
             ["engine.TakeOnScreenKeyboardMove"] = (Live, new[] { "_oskOwnerSlot >= 0" }),
             ["engine.CombinedOutputStates"] = (Live, new[] { "_recordingMacro != null" }),

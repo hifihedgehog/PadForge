@@ -2269,7 +2269,7 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Dashboard_Overlays" xml:space="preserve"><value>Maoverlay</value></data>
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Zviratidzo zviri pasikirini zvinoratidzwa ne-PadForge paunenge uchitamba. Kudzima chimwe hakumbochinji maitiro, kunongochinja kuti chinoratidzwa here.</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Overlay yekuchinja purofaira</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Makontiroura akabatidzwa kana kudzimwa</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Makontiroura akabatidzwa kana kudzimwa</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ratidza mhete kana grid pasikirini menyu yeradial kana yetouch ichishanda. Menyu dzinoramba dzichipfura kunyange overlay yakadzimwa.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menyu yepasikirini yagadzirwa (maseru akabatanidzwa: {0})</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menyu haina maseru akabatanidzwa</value></data>

@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>រង្វង់ ក្រឡា ឬរបាររបស់ម៉ឺនុយ ខណៈវាកំពុងបើក។</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>ឈ្មោះស្រទាប់ នៅពេលស្រទាប់ប្ដូរបើក សម្រាប់រយៈពេលដែលស្រទាប់នោះកំណត់។</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>ឈ្មោះប្រូហ្វាល់ នៅពេលប្រូហ្វាល់ផ្លាស់ប្ដូរ។</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>ថាតើឧបករណ៍បញ្ជានិម្មិតទើបតែបើក ឬបិទ ពីផ្លូវកាត់ ឬម៉ាក្រូ។</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ថាតើឧបករណ៍បញ្ជានិម្មិតទើបតែបើក ឬបិទ ពីផ្លូវកាត់ ឬម៉ាក្រូ។</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>ឈ្មោះឧបករណ៍ដែលបានម៉ាប នៅពេលវាផ្ដាច់។</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ឈ្មោះឧបករណ៍ដែលបានម៉ាប នៅពេលវាភ្ជាប់។</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>ចម្លងអាសយដ្ឋាន</value></data>
@@ -5102,9 +5102,9 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>សូចនាករលើអេក្រង់ដែល PadForge បង្ហាញខណៈអ្នកលេង។ ការបិទមួយមិនដែលផ្លាស់ប្ដូរឥរិយាបថទេ គ្រាន់តែថាតើវាត្រូវបានបង្ហាញឬអត់ប៉ុណ្ណោះ។</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>ផ្ទាំងលេចឡើងស្រទាប់ប្ដូរ</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>ផ្ទាំងត្រួតការប្ដូរប្រូហ្វាល់</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>ឧបករណ៍បញ្ជាបើក ឬបិទ</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>សារឧបករណ៍បានផ្ដាច់</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>សារឧបករណ៍បានភ្ជាប់</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>ឧបករណ៍បញ្ជាបើក ឬបិទ</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>សារឧបករណ៍បានផ្ដាច់</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>សារឧបករណ៍បានភ្ជាប់</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>បង្ហាញរង្វង់ ឬក្រឡាចត្រង្គលើអេក្រង់ ខណៈម៉ឺនុយរង្វង់ ឬម៉ឺនុយប៉ះកំពុងសកម្ម។ ម៉ឺនុយនៅតែដំណើរការពេលបិទផ្ទាំងត្រួត។</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>បានបង្កើតម៉ឺនុយលើអេក្រង់ (ក្រឡាដែលបានភ្ជាប់ {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>បានបង្កើតម៉ឺនុយលើអេក្រង់ (ក្រឡាដែលបានភ្ជាប់ {0})</value></data>

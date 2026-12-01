@@ -6,7 +6,7 @@ namespace PadForge.ViewModels
     /// <summary>
     /// The Extras catalog's switches for the four extras that have several
     /// switches and no single one (#574): Head Tracking's three inputs, the
-    /// three overlays, the two device notes (#600) and the controllers on or
+    /// three overlays, the two device overlays (#600) and the controllers on or
     /// off note (#600 item 42), the Screen Overlay list and the crosshair
     /// list (#585).
     ///
@@ -30,19 +30,19 @@ namespace PadForge.ViewModels
         internal const int HeadTrackingStartingSources = HeadTrackingUdpBit | HeadTrackingFreeTrackBit;
 
         /// <summary>The overlays as bits: menu, shift layer, profile switch,
-        /// the two device notes (#600) and the controllers on or off note
+        /// the two device overlays (#600) and the controllers on or off overlay
         /// (#600 item 42).</summary>
         internal const int MenuOverlayBit = 1, ShiftLayerFlyoutBit = 2, ProfileOverlayBit = 4,
-            DeviceDisconnectedNoteBit = 8, DeviceConnectedNoteBit = 16, ControllersNoteBit = 32;
+            DeviceDisconnectedOverlayBit = 8, DeviceConnectedOverlayBit = 16, ControllersOverlayBit = 32;
 
         /// <summary>What the Overlays switch turns on the first time: the
-        /// four a new settings file starts with. The device notes ship off
+        /// four a new settings file starts with. The device overlays ship off
         /// and wait to be chosen, so they are not in it.</summary>
-        internal const int OverlaysStartingSet = MenuOverlayBit | ShiftLayerFlyoutBit | ProfileOverlayBit | ControllersNoteBit;
+        internal const int OverlaysStartingSet = MenuOverlayBit | ShiftLayerFlyoutBit | ProfileOverlayBit | ControllersOverlayBit;
 
         /// <summary>Every row the Overlays switch can turn off and bring
-        /// back: the starting four and the two device notes.</summary>
-        internal const int OverlaysAllBits = OverlaysStartingSet | DeviceDisconnectedNoteBit | DeviceConnectedNoteBit;
+        /// back: the starting four and the two device overlays.</summary>
+        internal const int OverlaysAllBits = OverlaysStartingSet | DeviceDisconnectedOverlayBit | DeviceConnectedOverlayBit;
 
         // ─────────────────────────────────────────────
         //  Head Tracking
@@ -123,9 +123,9 @@ namespace PadForge.ViewModels
             (_enableMenuOverlay ? MenuOverlayBit : 0)
             | (_enableShiftLayerFlyout ? ShiftLayerFlyoutBit : 0)
             | (_enableProfileOverlay ? ProfileOverlayBit : 0)
-            | (_enableDeviceDisconnectedNote ? DeviceDisconnectedNoteBit : 0)
-            | (_enableDeviceConnectedNote ? DeviceConnectedNoteBit : 0)
-            | (_enableControllersNote ? ControllersNoteBit : 0);
+            | (_enableDeviceDisconnectedOverlay ? DeviceDisconnectedOverlayBit : 0)
+            | (_enableDeviceConnectedOverlay ? DeviceConnectedOverlayBit : 0)
+            | (_enableControllersOverlay ? ControllersOverlayBit : 0);
 
         private int _overlaysLastShown;
 
@@ -151,9 +151,9 @@ namespace PadForge.ViewModels
                 EnableMenuOverlay = (mask & MenuOverlayBit) != 0;
                 EnableShiftLayerFlyout = (mask & ShiftLayerFlyoutBit) != 0;
                 EnableProfileOverlay = (mask & ProfileOverlayBit) != 0;
-                EnableDeviceDisconnectedNote = (mask & DeviceDisconnectedNoteBit) != 0;
-                EnableDeviceConnectedNote = (mask & DeviceConnectedNoteBit) != 0;
-                EnableControllersNote = (mask & ControllersNoteBit) != 0;
+                EnableDeviceDisconnectedOverlay = (mask & DeviceDisconnectedOverlayBit) != 0;
+                EnableDeviceConnectedOverlay = (mask & DeviceConnectedOverlayBit) != 0;
+                EnableControllersOverlay = (mask & ControllersOverlayBit) != 0;
             }
         }
 
@@ -161,7 +161,7 @@ namespace PadForge.ViewModels
 
         /// <summary>The reset beside the Overlays switch: each row back to
         /// its default, which is on for the three overlays and the
-        /// controllers on or off note and off for the two device
+        /// controllers on or off overlay and off for the two device
         /// notes.</summary>
         public RelayCommand ResetOverlaysCommand =>
             _resetOverlaysCommand ??= new RelayCommand(() =>
@@ -169,9 +169,9 @@ namespace PadForge.ViewModels
                 ResetSettingCommand.Execute(nameof(EnableMenuOverlay));
                 ResetSettingCommand.Execute(nameof(EnableShiftLayerFlyout));
                 ResetSettingCommand.Execute(nameof(EnableProfileOverlay));
-                ResetSettingCommand.Execute(nameof(EnableDeviceDisconnectedNote));
-                ResetSettingCommand.Execute(nameof(EnableDeviceConnectedNote));
-                ResetSettingCommand.Execute(nameof(EnableControllersNote));
+                ResetSettingCommand.Execute(nameof(EnableDeviceDisconnectedOverlay));
+                ResetSettingCommand.Execute(nameof(EnableDeviceConnectedOverlay));
+                ResetSettingCommand.Execute(nameof(EnableControllersOverlay));
             });
 
         // ─────────────────────────────────────────────
@@ -290,9 +290,9 @@ namespace PadForge.ViewModels
                 case nameof(EnableMenuOverlay):
                 case nameof(EnableShiftLayerFlyout):
                 case nameof(EnableProfileOverlay):
-                case nameof(EnableDeviceDisconnectedNote):
-                case nameof(EnableDeviceConnectedNote):
-                case nameof(EnableControllersNote):
+                case nameof(EnableDeviceDisconnectedOverlay):
+                case nameof(EnableDeviceConnectedOverlay):
+                case nameof(EnableControllersOverlay):
                     base.OnPropertyChanged(new PropertyChangedEventArgs(nameof(OverlaysAnyEnabled)));
                     break;
                 case nameof(ScreenOverlays):

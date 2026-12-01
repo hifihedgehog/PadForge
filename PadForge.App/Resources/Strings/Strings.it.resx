@@ -4177,7 +4177,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>L'anello, la griglia o la barra di un menu mentre è aperto.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Il nome del livello quando un livello shift si attiva, per il tempo impostato da quel livello.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Il nome del profilo quando il profilo cambia.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Se i controller virtuali si sono appena attivati o disattivati, dalla scorciatoia o da una macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Se i controller virtuali si sono appena attivati o disattivati, dalla scorciatoia o da una macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Il nome di un dispositivo mappato quando si scollega.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Il nome di un dispositivo mappato quando si collega.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copia indirizzo</value></data>
@@ -5184,9 +5184,9 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indicatori a schermo che PadForge mostra durante il gioco. Disattivarne uno non cambia mai il comportamento, solo se viene mostrato.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Riquadro livello Shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Sovrapposizione cambio profilo</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controller attivi o disattivi</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Nota di dispositivo scollegato</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Nota di dispositivo collegato</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controller attivi o disattivi</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nota di dispositivo scollegato</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nota di dispositivo collegato</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Mostra l'anello o la griglia su schermo mentre un menu radiale o touch è attivo. I menu si attivano anche con l'overlay disattivato.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu su schermo creato ({0} celle assegnate)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu su schermo creato ({0} cella assegnata)</value></data>

@@ -3231,9 +3231,9 @@
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Screen pe indicator jon PadForge tum khele time dikhaawe hai. Ek ke band kare se behavior kabhi nahi badle, khali ki uu dikhe ya nahi.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift layer flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profile switch overlay</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controller chalu ya band</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Device disconnect hoe ke note</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Device connect hoe ke note</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controller chalu ya band</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Device disconnect hoe ke note</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Device connect hoe ke note</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Jab radial ya touch menu lagaa hai tab screen pe ring ya grid dikhao. Overlay band rahe pe bhi menu chale hai.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>screen menu banaa ({0} bound cell)</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menu me koi bound cell nahi hai</value></data>
@@ -5523,7 +5523,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions aur DependencyInjection.Abstractions, jon pe MCP C# SDK banaa hai, Microsoft ke banaawa.</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Program</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Virtual controller abhi on bhais ki off, shortcut ya macro se.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Virtual controller abhi on bhais ki off, shortcut ya macro se.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>{0} ke add karaa.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>{0} ke setting</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Chuno</value></data>

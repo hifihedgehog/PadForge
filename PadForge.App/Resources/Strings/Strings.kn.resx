@@ -472,7 +472,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>ತೆರೆದಿರುವಾಗ ಮೆನುವಿನ ರಿಂಗ್, ಗ್ರಿಡ್ ಅಥವಾ ಬಾರ್.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>ಶಿಫ್ಟ್ ಲೇಯರ್ ಆನ್ ಆದಾಗ, ಆ ಲೇಯರ್ ನಿಗದಿಪಡಿಸಿದ ಅವಧಿಗೆ ಲೇಯರ್‌ನ ಹೆಸರು.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್ ಬದಲಾದಾಗ ಪ್ರೊಫೈಲ್‌ನ ಹೆಸರು.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗಳು ಈಗಷ್ಟೇ ಆನ್ ಅಥವಾ ಆಫ್ ಆದವೇ ಎಂಬುದು, ಶಾರ್ಟ್‌ಕಟ್ ಅಥವಾ ಮ್ಯಾಕ್ರೋದಿಂದ.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗಳು ಈಗಷ್ಟೇ ಆನ್ ಅಥವಾ ಆಫ್ ಆದವೇ ಎಂಬುದು, ಶಾರ್ಟ್‌ಕಟ್ ಅಥವಾ ಮ್ಯಾಕ್ರೋದಿಂದ.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>ಮ್ಯಾಪ್ ಮಾಡಿದ ಸಾಧನದ ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಾಗ ಅದರ ಹೆಸರು.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ಮ್ಯಾಪ್ ಮಾಡಿದ ಸಾಧನ ಸಂಪರ್ಕಗೊಂಡಾಗ ಅದರ ಹೆಸರು.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>ವಿಳಾಸ ನಕಲಿಸಿ</value></data>
@@ -5096,9 +5096,9 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>ನೀವು ಆಡುವಾಗ PadForge ತೋರಿಸುವ ಪರದೆಯ ಮೇಲಿನ ಸೂಚಕಗಳು. ಒಂದನ್ನು ಆಫ್ ಮಾಡುವುದು ನಡವಳಿಕೆಯನ್ನು ಎಂದಿಗೂ ಬದಲಿಸುವುದಿಲ್ಲ, ಅದು ತೋರಿಸಲ್ಪಡುತ್ತದೆಯೇ ಎಂಬುದನ್ನು ಮಾತ್ರ ಬದಲಿಸುತ್ತದೆ.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>ಶಿಫ್ಟ್ ಲೇಯರ್ ಫ್ಲೈಔಟ್</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್ ಬದಲಾವಣೆ ಓವರ್‌ಲೇ</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್‌ಗಳು ಆನ್ ಅಥವಾ ಆಫ್</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>ಸಾಧನ ಸಂಪರ್ಕ ಕಡಿತದ ಟಿಪ್ಪಣಿ</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>ಸಾಧನ ಸಂಪರ್ಕದ ಟಿಪ್ಪಣಿ</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್‌ಗಳು ಆನ್ ಅಥವಾ ಆಫ್</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ಸಾಧನ ಸಂಪರ್ಕ ಕಡಿತದ ಟಿಪ್ಪಣಿ</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ಸಾಧನ ಸಂಪರ್ಕದ ಟಿಪ್ಪಣಿ</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>ರೇಡಿಯಲ್ ಅಥವಾ ಟಚ್ ಮೆನು ತೊಡಗಿರುವಾಗ ಪರದೆಯ ಮೇಲಿನ ರಿಂಗ್ ಅಥವಾ ಗ್ರಿಡ್ ತೋರಿಸಿ. ಓವರ್‌ಲೇ ಆಫ್ ಆಗಿದ್ದರೂ ಮೆನುಗಳು ನಡೆಯುತ್ತವೆ.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ಪರದೆಯ ಮೇಲಿನ ಮೆನು ರಚಿಸಲಾಗಿದೆ ({0} ಬೈಂಡ್ ಆದ ಕೋಶಗಳು)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ಪರದೆಯ ಮೇಲಿನ ಮೆನು ರಚಿಸಲಾಗಿದೆ ({0} ಬೈಂಡ್ ಆದ ಕೋಶ)</value></data>

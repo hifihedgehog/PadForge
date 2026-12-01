@@ -4662,7 +4662,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions àti DependencyInjection.Abstractions, tí a kọ́ MCP C# SDK lé lórí, láti ọwọ́ Microsoft.</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Ìṣàfilọ́lẹ̀</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Bóyá àwọn ẹ̀rọ ìdarí àfarawé ṣẹ̀ṣẹ̀ tàn tàbí kú, láti ọ̀nà àbùjá tàbí macro kan.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Bóyá àwọn ẹ̀rọ ìdarí àfarawé ṣẹ̀ṣẹ̀ tàn tàbí kú, láti ọ̀nà àbùjá tàbí macro kan.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>{0} ni ó fi kún un.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Ètò {0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Yan</value></data>

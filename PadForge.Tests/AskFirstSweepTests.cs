@@ -256,7 +256,7 @@ namespace PadForge.Tests
                 "the DSU server (DsuMotionServer)"),
             ("GameMods", "EnableGameModServer", new[] { "EnableGameModServer" }, ReachClass.Asks, ReachReason.Network,
                 "the game mod server and PadForge's own DSX stand-in (GameModServer, DsxStandIn)"),
-            ("Overlays", "OverlaysAnyEnabled", new[] { "OverlaysAnyEnabled", "EnableMenuOverlay", "EnableShiftLayerFlyout", "EnableProfileOverlay", "EnableDeviceDisconnectedNote", "EnableDeviceConnectedNote", "EnableControllersNote" }, ReachClass.Free, ReachReason.None,
+            ("Overlays", "OverlaysAnyEnabled", new[] { "OverlaysAnyEnabled", "EnableMenuOverlay", "EnableShiftLayerFlyout", "EnableProfileOverlay", "EnableDeviceDisconnectedOverlay", "EnableDeviceConnectedOverlay", "EnableControllersOverlay" }, ReachClass.Free, ReachReason.None,
                 "PadForge's own windows over the screen"),
             ("TouchpadOverlay", "EnableTouchpadOverlay", new[] { "EnableTouchpadOverlay" }, ReachClass.Free, ReachReason.None,
                 "PadForge's own window over the screen"),

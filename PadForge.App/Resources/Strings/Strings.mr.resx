@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>मेनू उघडा असताना त्याची रिंग, ग्रिड किंवा बार.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>शिफ्ट लेयर चालू झाल्यावर लेयरचे नाव, त्या लेयरने ठरवलेल्या वेळेपर्यंत.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>प्रोफाइल बदलल्यावर प्रोफाइलचे नाव.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>व्हर्च्युअल कंट्रोलर आत्ताच चालू किंवा बंद झाले का, शॉर्टकटवरून किंवा मॅक्रोवरून.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>व्हर्च्युअल कंट्रोलर आत्ताच चालू किंवा बंद झाले का, शॉर्टकटवरून किंवा मॅक्रोवरून.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>मॅप केलेले डिव्हाइस डिस्कनेक्ट झाल्यावर त्याचे नाव.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>मॅप केलेले डिव्हाइस कनेक्ट झाल्यावर त्याचे नाव.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>पत्ता कॉपी करा</value></data>
@@ -5103,9 +5103,9 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>तुम्ही खेळत असताना PadForge दाखवत असलेले ऑन-स्क्रीन निर्देशक. एक बंद केल्याने वर्तन कधीही बदलत नाही, फक्त ते दाखवले जाते की नाही ते बदलते.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>शिफ्ट लेयर फ्लायआउट</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>प्रोफाइल स्विच ओव्हरले</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>कंट्रोलर चालू किंवा बंद</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>डिव्हाइस डिस्कनेक्ट सूचना</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>डिव्हाइस कनेक्ट सूचना</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>कंट्रोलर चालू किंवा बंद</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>डिव्हाइस डिस्कनेक्ट सूचना</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>डिव्हाइस कनेक्ट सूचना</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>रेडियल किंवा टच मेनू सक्रिय असताना ऑन-स्क्रीन रिंग किंवा ग्रिड दाखवा. ओव्हरले बंद असतानाही मेनू चालतात.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ऑन-स्क्रीन मेनू तयार केला ({0} बाइंड सेल)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ऑन स्क्रीन मेनू तयार केला ({0} बाइंड सेल)</value></data>

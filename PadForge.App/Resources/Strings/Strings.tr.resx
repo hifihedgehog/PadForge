@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Açıkken bir menünün halkası, ızgarası veya çubuğu.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Bir shift katmanı açıldığında katmanın adı, o katmanın belirlediği süre boyunca.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profil değiştiğinde profilin adı.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Sanal kontrolcülerin kısayol ya da makro ile az önce açıldığı veya kapandığı.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Sanal kontrolcülerin kısayol ya da makro ile az önce açıldığı veya kapandığı.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Eşlenmiş bir cihazın bağlantısı kesildiğinde adı.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Eşlenmiş bir cihaz bağlandığında adı.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Adresi kopyala</value></data>
@@ -5218,9 +5218,9 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Oynarken PadForge'un gösterdiği ekran göstergeleri. Birini kapatmak davranışı asla değiştirmez, yalnızca gösterilip gösterilmeyeceğini değiştirir.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift katmanı açılır bildirimi</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profil değiştirme kaplaması</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Kontrolcüler açık veya kapalı</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Cihaz bağlantısı kesildi notu</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Cihaz bağlandı notu</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrolcüler açık veya kapalı</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Cihaz bağlantısı kesildi notu</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Cihaz bağlandı notu</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Dairesel veya dokunmatik bir menü devredeyken ekrandaki halkayı veya ızgarayı gösterir. Kaplama kapalıyken de menüler tetiklenir.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ekran menüsü oluşturuldu ({0} atanmış hücre)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ekran menüsü oluşturuldu ({0} atanmış hücre)</value></data>

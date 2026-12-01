@@ -103,21 +103,21 @@
   },
   {
     "File": "PadForge.App/Views/ExtrasPage.xaml",
-    "Id": "Reset_DashboardViewModel_EnableControllersNote_2039",
+    "Id": "Reset_DashboardViewModel_EnableControllersOverlay_2039",
     "Owner": "PadForge.ViewModels.DashboardViewModel",
-    "Property": "EnableControllersNote"
+    "Property": "EnableControllersOverlay"
   },
   {
     "File": "PadForge.App/Views/ExtrasPage.xaml",
-    "Id": "Reset_DashboardViewModel_EnableDeviceDisconnectedNote_2032",
+    "Id": "Reset_DashboardViewModel_EnableDeviceDisconnectedOverlay_2032",
     "Owner": "PadForge.ViewModels.DashboardViewModel",
-    "Property": "EnableDeviceDisconnectedNote"
+    "Property": "EnableDeviceDisconnectedOverlay"
   },
   {
     "File": "PadForge.App/Views/ExtrasPage.xaml",
-    "Id": "Reset_DashboardViewModel_EnableDeviceConnectedNote_2035",
+    "Id": "Reset_DashboardViewModel_EnableDeviceConnectedOverlay_2035",
     "Owner": "PadForge.ViewModels.DashboardViewModel",
-    "Property": "EnableDeviceConnectedNote"
+    "Property": "EnableDeviceConnectedOverlay"
   },
   {
     "File": "PadForge.App/Views/ExtrasPage.xaml",

@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Menu baten eraztuna, sareta edo barra irekita dagoen bitartean.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Geruzaren izena, aldaketa-geruza bat aktibatzen denean, geruza horrek ezartzen duen denboran zehar.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profilaren izena, profila aldatzen denean.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Kontrolagailu birtualak aktibatu edo desaktibatu berri diren, lasterbidetik edo makro batetik.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Kontrolagailu birtualak aktibatu edo desaktibatu berri diren, lasterbidetik edo makro batetik.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Esleitutako gailu baten izena, deskonektatzen denean.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Esleitutako gailu baten izena, konektatzen denean.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiatu helbidea</value></data>
@@ -5101,9 +5101,9 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>PadForge-k jokatzen duzun bitartean pantailan erakusten dituen adierazleak. Bat desaktibatzeak ez du inoiz portaera aldatzen, pantailan erakusten den ala ez baizik.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Aldaketa-geruzaren oharra</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profil-aldaketaren gainjartzea</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Kontrolagailuak aktibatuta edo desaktibatuta</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Gailu deskonektatuaren oharra</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Gailu konektatuaren oharra</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrolagailuak aktibatuta edo desaktibatuta</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Gailu deskonektatuaren oharra</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Gailu konektatuaren oharra</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Erakutsi pantailako eraztuna edo sareta menu erradial edo ukitu bidezko bat aktibo dagoenean. Menuek gainjartzea desaktibatuta ere jarraitzen dute funtzionatzen.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>pantailako menua sortu da ({0} gelaxka esleituta)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>pantailako menua sortu da ({0} gelaxka esleituta)</value></data>

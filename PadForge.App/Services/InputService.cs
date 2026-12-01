@@ -586,7 +586,7 @@ namespace PadForge.Services
             _mainVm = mainVm ?? throw new ArgumentNullException(nameof(mainVm));
             _dispatcher = Dispatcher.CurrentDispatcher;
             _controllerRelease.RowsPending = EngineIsListing;
-            _deviceNotes.Silenced = LogDeviceNoteSilence;
+            _deviceOverlays.Silenced = LogDeviceOverlaySilence;
             TouchController = new PadForge.Services.TouchController.TouchControllerService(_mainVm, _dispatcher);
             _mainVm.Dashboard.TouchControllerPage.Attach(new ViewModels.TouchControllerServiceActions(TouchController, _mainVm));
 
@@ -1025,9 +1025,9 @@ namespace PadForge.Services
             // restart re-baselines instead of offering every pad at once.
             _assignOfferBaselinePending = true;
             _assignOfferBaselineKnown.Clear();
-            // The device notes (#600) start over too, so the devices a run
+            // The device overlays (#600) start over too, so the devices a run
             // finds connected raise none.
-            StartDeviceNotes();
+            StartDeviceOverlays();
 
             // NFC tag registry (issue #150): when a tag is registered/removed,
             // rebuild every pad's input picker so the named tag appears/disappears
@@ -2713,8 +2713,8 @@ namespace PadForge.Services
                     _switchOverlay.Close();
                     _switchOverlay = null;
                 }
-                // The device notes (#600) end with the window they show on.
-                StopDeviceNotes();
+                // The device overlays (#600) end with the window they show on.
+                StopDeviceOverlays();
                 if (_shiftLayerFlyout != null)
                 {
                     _shiftLayerFlyout.Close();
@@ -3541,7 +3541,7 @@ namespace PadForge.Services
                         }
                         // Display only, behind its own row under Overlays
                         // (#600 item 42). The controllers turned either way.
-                        if (_mainVm.Dashboard.EnableControllersNote)
+                        if (_mainVm.Dashboard.EnableControllersOverlay)
                             ShowVCsToggleOverlay(anyEnabled);
                     }
                 }
@@ -3621,11 +3621,11 @@ namespace PadForge.Services
                 }
                 UiThreadMeter.Lap(ref lap, "dashboard");
 
-                // ── Device notes (#600): a mapped device that disconnects or
+                // ── Device overlays (#600): a mapped device that disconnects or
                 //    connects, each behind its own switch. Ahead of the layer
                 //    flyout, which stands in the same place and gives a note
                 //    its two seconds.
-                UpdateDeviceNotes(_mainVm.Dashboard.EnableDeviceDisconnectedNote, _mainVm.Dashboard.EnableDeviceConnectedNote);
+                UpdateDeviceOverlays(_mainVm.Dashboard.EnableDeviceDisconnectedOverlay, _mainVm.Dashboard.EnableDeviceConnectedOverlay);
 
                 UiThreadMeter.Lap(ref lap, "devicenotes");
 
@@ -14915,13 +14915,13 @@ namespace PadForge.Services
             // having no mapping sets. Display only, so the engaged layer and
             // every row that resolves against it are unaffected.
             //
-            // A device note (#600) takes the flyout down the same way for
+            // A device overlay (#600) takes the flyout down the same way for
             // as long as it is up. The two windows stand in one place, and
             // the one shown last would lie over the other (seen 2026-11-23
             // with two topmost windows that take no focus). The director
             // forgets, so a layer still on when the note has left reads as
             // one that just turned on and shows again.
-            if (!_mainVm.Dashboard.EnableShiftLayerFlyout || sets == null || DeviceNoteIsUp)
+            if (!_mainVm.Dashboard.EnableShiftLayerFlyout || sets == null || DeviceOverlayIsUp)
             {
                 if (_layerFlyoutDirector.Reset()) _shiftLayerFlyout?.HideFlyout();
                 return;
@@ -15119,7 +15119,7 @@ namespace PadForge.Services
 
         /// <summary>The flyout's window, made the first time anything
         /// shows on it: a profile switch, the controllers turned on or off,
-        /// or a device note (#600).</summary>
+        /// or a device overlay (#600).</summary>
         private Views.ProfileSwitchOverlay SwitchOverlay()
         {
             if (_switchOverlay == null)
@@ -21206,9 +21206,9 @@ namespace PadForge.Services
                 EnableMenuOverlay = _mainVm.Dashboard.EnableMenuOverlay,
                 EnableShiftLayerFlyout = _mainVm.Dashboard.EnableShiftLayerFlyout,
                 EnableProfileOverlay = _mainVm.Dashboard.EnableProfileOverlay,
-                EnableDeviceDisconnectedNote = _mainVm.Dashboard.EnableDeviceDisconnectedNote,
-                EnableDeviceConnectedNote = _mainVm.Dashboard.EnableDeviceConnectedNote,
-                EnableControllersNote = _mainVm.Dashboard.EnableControllersNote,
+                EnableDeviceDisconnectedOverlay = _mainVm.Dashboard.EnableDeviceDisconnectedOverlay,
+                EnableDeviceConnectedOverlay = _mainVm.Dashboard.EnableDeviceConnectedOverlay,
+                EnableControllersOverlay = _mainVm.Dashboard.EnableControllersOverlay,
                 TouchpadOverlayOpacity = _mainVm.Dashboard.TouchpadOverlayOpacity,
                 TouchpadOverlayMonitor = _mainVm.Dashboard.TouchpadOverlayMonitor,
                 TouchpadOverlayLeft = _mainVm.Dashboard.TouchpadOverlayLeft,
@@ -21800,7 +21800,7 @@ namespace PadForge.Services
             // A profile changes which devices are mapped, so the device
             // notes (#600) read each one as for the first time and say
             // nothing of the switch.
-            _deviceNotes.Reset();
+            _deviceOverlays.Reset();
 
             // Clear shift-activator runtime state (toggle latches, was-down
             // markers, engagement stack, custom-layer state) so the new
@@ -22272,9 +22272,9 @@ namespace PadForge.Services
             _mainVm.Dashboard.EnableMenuOverlay = profile.EnableMenuOverlay;
             _mainVm.Dashboard.EnableShiftLayerFlyout = profile.EnableShiftLayerFlyout;
             _mainVm.Dashboard.EnableProfileOverlay = profile.EnableProfileOverlay;
-            _mainVm.Dashboard.EnableDeviceDisconnectedNote = profile.EnableDeviceDisconnectedNote;
-            _mainVm.Dashboard.EnableDeviceConnectedNote = profile.EnableDeviceConnectedNote;
-            _mainVm.Dashboard.EnableControllersNote = profile.EnableControllersNote;
+            _mainVm.Dashboard.EnableDeviceDisconnectedOverlay = profile.EnableDeviceDisconnectedOverlay;
+            _mainVm.Dashboard.EnableDeviceConnectedOverlay = profile.EnableDeviceConnectedOverlay;
+            _mainVm.Dashboard.EnableControllersOverlay = profile.EnableControllersOverlay;
             _mainVm.Dashboard.TouchpadOverlayOpacity = profile.TouchpadOverlayOpacity;
             _mainVm.Dashboard.TouchpadOverlayMonitor = profile.TouchpadOverlayMonitor;
             _mainVm.Dashboard.TouchpadOverlayLeft = profile.TouchpadOverlayLeft;
@@ -22647,9 +22647,9 @@ namespace PadForge.Services
                     profile.EnableMenuOverlay = snapshot.EnableMenuOverlay;
                     profile.EnableShiftLayerFlyout = snapshot.EnableShiftLayerFlyout;
                     profile.EnableProfileOverlay = snapshot.EnableProfileOverlay;
-                    profile.EnableDeviceDisconnectedNote = snapshot.EnableDeviceDisconnectedNote;
-                    profile.EnableDeviceConnectedNote = snapshot.EnableDeviceConnectedNote;
-                    profile.EnableControllersNote = snapshot.EnableControllersNote;
+                    profile.EnableDeviceDisconnectedOverlay = snapshot.EnableDeviceDisconnectedOverlay;
+                    profile.EnableDeviceConnectedOverlay = snapshot.EnableDeviceConnectedOverlay;
+                    profile.EnableControllersOverlay = snapshot.EnableControllersOverlay;
                     profile.TouchpadOverlayOpacity = snapshot.TouchpadOverlayOpacity;
                     profile.TouchpadOverlayMonitor = snapshot.TouchpadOverlayMonitor;
                     profile.TouchpadOverlayLeft = snapshot.TouchpadOverlayLeft;

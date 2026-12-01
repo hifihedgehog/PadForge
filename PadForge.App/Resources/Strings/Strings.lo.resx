@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>ວົງ, ຕາຕະລາງ ຫຼື ແຖບຂອງເມນູໃນຂະນະທີ່ມັນເປີດຢູ່.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>ຊື່ຂອງຊັ້ນເມື່ອປ່ຽນຊັ້ນ, ຕາມໄລຍະເວລາທີ່ຊັ້ນນັ້ນກຳນົດ.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>ຊື່ຂອງໂປຣໄຟລ໌ເມື່ອໂປຣໄຟລ໌ປ່ຽນ.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນຫາກໍເປີດ ຫຼື ປິດ, ຈາກປຸ່ມລັດ ຫຼື ມາໂຄຣ.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນຫາກໍເປີດ ຫຼື ປິດ, ຈາກປຸ່ມລັດ ຫຼື ມາໂຄຣ.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>ຊື່ຂອງອຸປະກອນທີ່ແມັບໄວ້ເມື່ອມັນຕັດການເຊື່ອມຕໍ່.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ຊື່ຂອງອຸປະກອນທີ່ແມັບໄວ້ເມື່ອມັນເຊື່ອມຕໍ່.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>ສຳເນົາທີ່ຢູ່</value></data>
@@ -5089,9 +5089,9 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>ຕົວບົ່ງຊີ້ເທິງໜ້າຈໍທີ່ PadForge ສະແດງໃນຂະນະທີ່ທ່ານຫຼິ້ນ. ການປິດອັນໃດອັນໜຶ່ງບໍ່ປ່ຽນການເຮັດວຽກ, ພຽງແຕ່ບໍ່ສະແດງມັນເທົ່ານັ້ນ.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>ປ້າຍແຈ້ງການປ່ຽນຊັ້ນ</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>ໂອເວີເລການປ່ຽນໂປຣໄຟລ໌</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>ຕົວຄວບຄຸມເປີດ ຫຼື ປິດ</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>ແຈ້ງເຕືອນອຸປະກອນຕັດການເຊື່ອມຕໍ່</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>ແຈ້ງເຕືອນອຸປະກອນເຊື່ອມຕໍ່</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>ຕົວຄວບຄຸມເປີດ ຫຼື ປິດ</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ແຈ້ງເຕືອນອຸປະກອນຕັດການເຊື່ອມຕໍ່</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ແຈ້ງເຕືອນອຸປະກອນເຊື່ອມຕໍ່</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>ສະແດງວົງ ຫຼື ຕາຕະລາງເທິງໜ້າຈໍ ໃນຂະນະທີ່ເມນູວົງມົນ ຫຼື ເມນູສຳຜັດກຳລັງເຮັດວຽກ. ເມນູຍັງທຳງານເຖິງວ່າຈະປິດໂອເວີເລ.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ສ້າງເມນູເທິງໜ້າຈໍແລ້ວ ({0} ເຊວທີ່ຜູກໄວ້)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ສ້າງເມນູເທິງໜ້າຈໍແລ້ວ ({0} ເຊວທີ່ຜູກໄວ້)</value></data>

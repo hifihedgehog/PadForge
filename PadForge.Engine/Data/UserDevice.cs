@@ -735,7 +735,7 @@ namespace PadForge.Engine.Data
         /// Whether this device is currently online (physically connected and opened).
         /// A return (offline to online) ends the row's own-drop stamp
         /// (<see cref="OwnDrops.Back"/>), so the stamp covers only the absence it
-        /// was made for, whether or not the connection notes read the row away.
+        /// was made for, whether or not the connection overlays read the row away.
         /// </summary>
         [XmlIgnore]
         public bool IsOnline
@@ -754,7 +754,7 @@ namespace PadForge.Engine.Data
 
         /// <summary>Raised on the writer's thread when any row's
         /// <see cref="IsOnline"/> changes: the app's UI timer, which reads the
-        /// rows for the engine's idle state and the device notes, takes a pass
+        /// rows for the engine's idle state and the device overlays, takes a pass
         /// for it, and the voice worker reconciles. Each handler runs in its
         /// own try, so one that throws reaches neither the writer nor a later
         /// handler. Handlers must not block.</summary>

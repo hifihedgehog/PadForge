@@ -5272,8 +5272,8 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="About_McpSdkDesc" xml:space="preserve"><value>An server ngan client han Model Context Protocol nga aada ha luyo han koneksyon han assistant ngan han PadForge.exe --mcp, han Model Context Protocol a Series of LF Projects, LLC.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ngan DependencyInjection.Abstractions, nga gintukoran han MCP C# SDK, han Microsoft.</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Pahibaro han nadiskonek nga device</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Pahibaro han nakakonek nga device</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Pahibaro han nadiskonek nga device</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Pahibaro han nakakonek nga device</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ipakita an on-screen nga ring o grid samtang aktibo an radial o touch nga menu. Nagagana pa an mga menu bisan patay an overlay.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>nahimo an menu ha screen ({0} nga mga cell nga may binding)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>nahimo an menu ha screen ({0} nga cell nga may binding)</value></data>
@@ -5293,7 +5293,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="MacroAction_Type_TriggerEffectStop" xml:space="preserve"><value>Undanga an adaptive trigger nga epekto</value></data>
   <data name="MacroAction_TriggerEffect_Tooltip" xml:space="preserve"><value>Nagtotokar hin DualSense adaptive trigger nga epekto ha mga trigger hini nga slot. An mga epekto amo an ginpapadara han mga game mod para ha DSX.</value></data>
   <data name="MacroAction_TriggerEffectStop_Tooltip" xml:space="preserve"><value>Gintatapos an adaptive trigger nga epekto nga ginkukuptan han macro ha napili nga trigger. Iparis ini ha epekto nga nagpapadayon tubtob maundang.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Kun nabukas o nasarado pa la an mga virtual nga controller, tikang ha shortcut o ha macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Kun nabukas o nasarado pa la an mga virtual nga controller, tikang ha shortcut o ha macro.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Gindugang han {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Mga setting han {0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Pilia</value></data>
@@ -5360,7 +5360,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Pilia an {0}.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Limpyoha an kahon han pagbiling.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Markahi an recording</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Bukas o sarado an mga controller</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Bukas o sarado an mga controller</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ginlilista han screen an mga device nga gin-assign nga diri nakakonek, ha mga ngaran nga ginpapakita han pahina han Mga device, ngan nasiring hin Ngatanan nakakonek kun waray nawawara.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Ginlilista han overlay an mga device nga gin-assign nga diri nakakonek, ha mga ngaran nga ginpapakita han pahina han Mga device, ngan nasiring hin Ngatanan nakakonek kun waray nawawara.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Overlay han screen {0}</value></data>

@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Мәзір ашық кезіндегі оның сақинасы, торы немесе жолағы.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Ауыстыру қабаты қосылғанда қабаттың аты, сол қабат белгілеген уақыт бойы.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Профиль ауысқанда профильдің аты.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Виртуалды контроллерлердің жаңа ғана қосылғаны немесе өшірілгені, жылдам пернеден немесе макростан.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Виртуалды контроллерлердің жаңа ғана қосылғаны немесе өшірілгені, жылдам пернеден немесе макростан.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Тағайындалған құрылғының аты, ол ажыратылғанда.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Тағайындалған құрылғының аты, ол қосылғанда.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Мекенжайды көшіру</value></data>
@@ -5105,9 +5105,9 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>PadForge ойын кезінде көрсететін экрандағы көрсеткіштер. Біреуін өшіру жұмысты өзгертпейді, тек ол көрсетілетінін ғана өзгертеді.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Қабатты ауыстырудың қалқымалы терезесі</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Профильді ауыстыру оверлейі</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Контроллерлерді қосу немесе өшіру</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Құрылғы ажыратылды хабары</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Құрылғы қосылды хабары</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Контроллерлерді қосу немесе өшіру</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Құрылғы ажыратылды хабары</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Құрылғы қосылды хабары</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Радиалды немесе сенсорлық мәзір белсенді болғанда экрандағы сақинаны немесе торды көрсету. Оверлей өшірулі болса да мәзірлер жұмыс істейді.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>экрандағы мәзір жасалды (байланған ұяшықтар: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>экрандағы мәзір жасалды (байланған ұяшықтар: {0})</value></data>

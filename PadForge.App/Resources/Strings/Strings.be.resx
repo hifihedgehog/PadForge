@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Кола, сетка або панэль меню, пакуль яно адкрыта.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Назва слоя, калі слой зруху ўключаецца, на час, які задае гэты слой.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Назва профілю, калі профіль змяняецца.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Ці толькі што ўключыліся або выключыліся віртуальныя кантролеры, праз спалучэнне клавіш або макрас.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ці толькі што ўключыліся або выключыліся віртуальныя кантролеры, праз спалучэнне клавіш або макрас.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Назва прызначанай прылады, калі яна адключаецца.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Назва прызначанай прылады, калі яна падключаецца.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Капіраваць адрас</value></data>
@@ -5218,9 +5218,9 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Экранныя індыкатары, якія PadForge паказвае падчас гульні. Выключэнне індыкатара ніколі не змяняе паводзіны, толькі тое, ці паказваецца ён.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Усплывае слой зруху</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Накладка пераключэння профілю</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Кантролеры ўключаны або выключаны</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Апавяшчэнне пра адключэнне прылады</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Апавяшчэнне пра падключэнне прылады</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Кантролеры ўключаны або выключаны</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Апавяшчэнне пра адключэнне прылады</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Апавяшчэнне пра падключэнне прылады</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Паказваць экраннае кола або сетку, пакуль актыўнае радыяльнае або сэнсарнае меню. Меню спрацоўваюць і пры выключанай накладцы.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>экраннае меню створана (прывязаных ячэек: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>экраннае меню створана (прывязаных ячэек: {0})</value></data>

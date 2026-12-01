@@ -4175,7 +4175,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>De ring, het raster of de balk van een menu zolang het open is.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>De naam van de laag wanneer een shift-laag aangaat, zolang als die laag instelt.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>De naam van het profiel wanneer het profiel wisselt.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Of de virtuele controllers net aan of uit zijn gegaan, via de sneltoets of een macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Of de virtuele controllers net aan of uit zijn gegaan, via de sneltoets of een macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>De naam van een gekoppeld apparaat wanneer de verbinding wordt verbroken.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>De naam van een gekoppeld apparaat wanneer het verbinding maakt.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Adres kopiëren</value></data>
@@ -5182,9 +5182,9 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Schermaanduidingen die PadForge tijdens het spelen toont. Uitschakelen verandert nooit het gedrag, alleen of het wordt getoond.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift-laag flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profielwissel-overlay</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controllers aan of uit</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Melding apparaat losgekoppeld</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Melding apparaat verbonden</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controllers aan of uit</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Melding apparaat losgekoppeld</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Melding apparaat verbonden</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Toont de ring of het raster op het scherm zolang een radiaal of touch-menu actief is. Menu's vuren ook met de overlay uit.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu op het scherm gemaakt ({0} toegewezen cellen)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu op het scherm gemaakt ({0} toegewezen cel)</value></data>

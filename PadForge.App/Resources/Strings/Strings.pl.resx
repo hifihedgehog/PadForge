@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Pierścień, siatka lub pasek menu, gdy jest otwarte.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Nazwa warstwy, gdy włącza się warstwa Shift, przez czas ustawiony dla tej warstwy.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Nazwa profilu, gdy profil się zmienia.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Czy wirtualne kontrolery właśnie się włączyły, czy wyłączyły, ze skrótu lub z makra.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Czy wirtualne kontrolery właśnie się włączyły, czy wyłączyły, ze skrótu lub z makra.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Nazwa zmapowanego urządzenia, gdy zostaje rozłączone.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nazwa zmapowanego urządzenia, gdy zostaje połączone.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiuj adres</value></data>
@@ -5218,9 +5218,9 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Wskaźniki ekranowe, które PadForge pokazuje podczas gry. Wyłączenie któregoś nigdy nie zmienia działania, a jedynie to, czy jest ono pokazywane.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Wysuwane okienko warstwy Shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Nakładka przełączania profilu</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Kontrolery włączone lub wyłączone</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Powiadomienie o rozłączeniu urządzenia</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Powiadomienie o połączeniu urządzenia</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrolery włączone lub wyłączone</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Powiadomienie o rozłączeniu urządzenia</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Powiadomienie o połączeniu urządzenia</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Pokazuje ekranowy pierścień lub siatkę, gdy aktywne jest menu promieniowe lub dotykowe. Menu działają także przy wyłączonej nakładce.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>utworzono menu ekranowe (powiązane komórki: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>utworzono menu ekranowe (powiązane komórki: {0})</value></data>

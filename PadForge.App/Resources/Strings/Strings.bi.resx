@@ -3749,7 +3749,7 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="Dashboard_Overlays" xml:space="preserve"><value>Ol saen long skrin</value></data>
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Ol saen long skrin we PadForge i soem taem yu plei. Sapos yu ofem wan, i no jenisim wanem i hapen, hem i jenisim nomo sapos i soem o no.</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Saen blong jenisim profael</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Ol kontrola i on o of</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Ol kontrola i on o of</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Soem ring o grid long skrin taem wan raon menu o taj menu i wok. Ol menu oli wok yet taem saen ia i of.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>i mekem menu long skrin (sel we i gat binding: {0})</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menu i no gat sel we i gat binding</value></data>
@@ -5490,7 +5490,7 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions mo DependencyInjection.Abstractions, we MCP C# SDK i bildim antap long olgeta, blong Microsoft.</value></data>
   <data name="Macro_ScriptValue" xml:space="preserve"><value>Value blong Skript</value></data>
   <data name="Macro_DeviceConnection" xml:space="preserve"><value>Konekson blong divaes</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Sapos ol virtual kontrola oli jes on o of, long sotkat o long wan makro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Sapos ol virtual kontrola oli jes on o of, long sotkat o long wan makro.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>{0} i putum.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Seting blong {0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Jusum</value></data>

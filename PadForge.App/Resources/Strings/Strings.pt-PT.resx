@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>O anel, a grelha ou a barra de um menu enquanto está aberto.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>O nome da camada quando uma camada de shift é ativada, durante o tempo que essa camada define.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>O nome do perfil quando o perfil muda.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Se os comandos virtuais acabaram de ser ligados ou desligados, a partir do atalho ou de uma macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Se os comandos virtuais acabaram de ser ligados ou desligados, a partir do atalho ou de uma macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>O nome de um dispositivo mapeado quando se desliga.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>O nome de um dispositivo mapeado quando se liga.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copiar endereço</value></data>
@@ -5106,9 +5106,9 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indicadores no ecrã que o PadForge mostra enquanto joga. Desligar um deles nunca altera o comportamento, apenas se este é mostrado.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Painel flutuante da camada de shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Sobreposição de mudança de perfil</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Comandos ligados ou desligados</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Nota de dispositivo desligado</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Nota de dispositivo ligado</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Comandos ligados ou desligados</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nota de dispositivo desligado</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nota de dispositivo ligado</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Mostra o anel ou a grelha no ecrã enquanto um menu radial ou tátil está ativo. Os menus continuam a disparar com a sobreposição desligada.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu no ecrã criado ({0} células associadas)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu no ecrã criado ({0} célula associada)</value></data>

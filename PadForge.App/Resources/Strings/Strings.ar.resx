@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>حلقة القائمة أو شبكتها أو شريطها ما دامت مفتوحة.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>اسم الطبقة عند تفعيل طبقة تحويل، للمدة التي تحددها تلك الطبقة.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>اسم ملف التعريف عند تغيّره.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>هل تم تشغيل وحدات التحكم الظاهرية أو إيقافها للتو، من الاختصار أو من ماكرو.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>هل تم تشغيل وحدات التحكم الظاهرية أو إيقافها للتو، من الاختصار أو من ماكرو.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>اسم جهاز معين عند انقطاع اتصاله.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>اسم جهاز معين عند اتصاله.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>نسخ العنوان</value></data>
@@ -5105,9 +5105,9 @@
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>مؤشرات على الشاشة يعرضها PadForge أثناء اللعب. إيقاف أحدها لا يغيّر السلوك أبدا، بل يحدد فقط هل يتم عرضه.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>النافذة المنبثقة لطبقة Shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>تراكب تبديل ملف التعريف</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>تشغيل وحدات التحكم أو إيقافها</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>ملاحظة انقطاع اتصال الجهاز</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>ملاحظة اتصال الجهاز</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>تشغيل وحدات التحكم أو إيقافها</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ملاحظة انقطاع اتصال الجهاز</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ملاحظة اتصال الجهاز</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>إظهار الحلقة أو الشبكة على الشاشة ما دامت قائمة شعاعية أو قائمة لمس مفعلة. القوائم تظل تنطلق والتراكب متوقف.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>تم إنشاء قائمة على الشاشة (الخلايا المرتبطة: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>تم إنشاء قائمة على الشاشة (الخلايا المرتبطة: {0})</value></data>

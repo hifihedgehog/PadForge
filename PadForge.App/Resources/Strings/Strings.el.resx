@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Ο δακτύλιος, το πλέγμα ή η γραμμή ενός μενού όσο είναι ανοιχτό.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Το όνομα του επιπέδου όταν ενεργοποιείται ένα επίπεδο shift, για τον χρόνο που ορίζει το επίπεδο.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Το όνομα του προφίλ όταν αλλάζει το προφίλ.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Αν τα εικονικά χειριστήρια μόλις ενεργοποιήθηκαν ή απενεργοποιήθηκαν, από τη συντόμευση ή από μια μακροεντολή.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Αν τα εικονικά χειριστήρια μόλις ενεργοποιήθηκαν ή απενεργοποιήθηκαν, από τη συντόμευση ή από μια μακροεντολή.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Το όνομα μιας αντιστοιχισμένης συσκευής όταν αποσυνδέεται.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Το όνομα μιας αντιστοιχισμένης συσκευής όταν συνδέεται.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Αντιγραφή διεύθυνσης</value></data>
@@ -5218,9 +5218,9 @@
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Ενδείξεις στην οθόνη που εμφανίζει το PadForge ενώ παίζετε. Η απενεργοποίηση μιας ένδειξης δεν αλλάζει ποτέ τη συμπεριφορά, μόνο το αν εμφανίζεται.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Αναδυόμενο πλαίσιο επιπέδου shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Επικάλυψη αλλαγής προφίλ</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Ενεργοποίηση ή απενεργοποίηση χειριστηρίων</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Σημείωση αποσύνδεσης συσκευής</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Σημείωση σύνδεσης συσκευής</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Ενεργοποίηση ή απενεργοποίηση χειριστηρίων</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Σημείωση αποσύνδεσης συσκευής</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Σημείωση σύνδεσης συσκευής</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Εμφανίζει τον δακτύλιο ή το πλέγμα στην οθόνη όσο είναι ενεργό ένα ακτινικό μενού ή μενού αφής. Τα μενού εκτελούνται ακόμη και με την επικάλυψη απενεργοποιημένη.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>δημιουργήθηκε μενού οθόνης ({0} κελιά με αντιστοίχιση)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>δημιουργήθηκε μενού οθόνης ({0} κελί με αντιστοίχιση)</value></data>

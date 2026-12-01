@@ -16,7 +16,7 @@ namespace PadForge.Services
         /// and no duty asks for its full rate. The dashboard lane's 1 s gate
         /// for a window that cannot render, which carries the server port
         /// retries, the 5 s battery and 30 s Guide LED lanes and the device
-        /// notes' walk all fall on these passes.</summary>
+        /// overlays' walk all fall on these passes.</summary>
         internal const int ParkedIntervalMs = 1000;
 
         private bool _uiTimerParked;
@@ -152,8 +152,8 @@ namespace PadForge.Services
             // Web Menus phones.
             if (_webServer != null) return true;
             if (_magCalGuid != Guid.Empty) return true;
-            // Device notes with a decision still counting.
-            if (!_deviceNotesQuiet) return true;
+            // Device overlays with a decision still counting.
+            if (!_deviceOverlaysQuiet) return true;
             // A layer set to stay keeps its flyout up each tick.
             if (_layerFlyoutDirector.Holding) return true;
             // The radial menu's HUD and the On-Screen Keyboard while up.
@@ -238,7 +238,7 @@ namespace PadForge.Services
             _uiWakeTarget = RequestUiPass;
             UiWake.Attach(_uiWakeTarget);
             // A row going online or offline, from any writer: the idle state
-            // and the device notes read it.
+            // and the device overlays read it.
             PadForge.Engine.Data.UserDevice.OnlineNotice += _uiWakeTarget;
             HookForegroundChanges();
             // The engine reads every device until each reader outside it has

@@ -471,7 +471,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>De Rank, d'Gitter oder d'Leescht vun engem Menü, soulaang en op ass.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Den Numm vun der Schicht, wann eng Shift-Schicht aktiv gëtt, fir d'Zäit, déi dës Schicht festleet.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Den Numm vum Profil, wann d'Profil wiesselt.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Ob déi virtuell Controller grad ugaange oder ausgaange sinn, duerch d'Tastekombinatioun oder duerch e Macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ob déi virtuell Controller grad ugaange oder ausgaange sinn, duerch d'Tastekombinatioun oder duerch e Macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Den Numm vun engem zougeuerdenten Apparat, wann e getrennt gëtt.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Den Numm vun engem zougeuerdenten Apparat, wann e verbonne gëtt.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Adress kopéieren</value></data>
@@ -5084,9 +5084,9 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indikatoren um Bildschierm, déi PadForge weist, wärend Dir spillt. Wann Dir een ausschalt, ännert dat ni d'Verhalen, just ob et ugewise gëtt.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Ëmschaltschicht-Flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profilwiessel-Overlay</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controller un oder aus</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Notiz bei Apparattrennung</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Notiz bei Apparatverbindung</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controller un oder aus</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Notiz bei Apparattrennung</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Notiz bei Apparatverbindung</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Weist de Rank oder de Raster um Bildschierm, soulaang e Radial- oder Touch-Menü aktiv ass. Menüe léisen och mat ausgeschaltem Overlay aus.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>Menü um Bildschierm erstallt ({0} belegt Zellen)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>Menü um Bildschierm erstallt ({0} belegt Zell)</value></data>

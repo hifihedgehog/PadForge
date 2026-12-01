@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 using PadForge.Services;
 using PadForge.ViewModels;
 using Xunit;
-using Kind = PadForge.Services.DeviceNoteKind;
+using Kind = PadForge.Services.DeviceOverlayKind;
 
 namespace PadForge.Tests
 {
@@ -16,7 +16,7 @@ namespace PadForge.Tests
     /// for a pass (UiWake). These pin the rule, the change tests that keep
     /// the engine's slot arrays and macro snapshots from being rewritten,
     /// and, side by side with a director walked every quarter second, that
-    /// device notes walked only while they count down say the same.
+    /// device overlays walked only while they count down say the same.
     /// </summary>
     public class UiTimerParkTests
     {
@@ -80,13 +80,13 @@ namespace PadForge.Tests
         /// shows on (a drop four seconds, a return two) and what it said.</summary>
         private sealed class Side
         {
-            public readonly DeviceNoteDirector Director = new();
+            public readonly DeviceOverlayDirector Director = new();
             public readonly List<(long At, string Line)> Said = new();
-            private long _upUntil = DeviceNoteDirector.Never;
+            private long _upUntil = DeviceOverlayDirector.Never;
             public long LastWalk = long.MinValue / 2;
             public bool Quiet;
 
-            public void Walk(long now, List<DeviceNoteReading> mapped)
+            public void Walk(long now, List<DeviceOverlayReading> mapped)
             {
                 LastWalk = now;
                 bool shown = now < _upUntil;
@@ -114,7 +114,7 @@ namespace PadForge.Tests
             var random = new Random(seed);
             var devices = Enumerable.Range(0, 3).Select(_ => Guid.NewGuid()).ToArray();
             var online = devices.Select(_ => true).ToArray();
-            List<DeviceNoteReading> Readings() => devices.Select((d, i) => new DeviceNoteReading(d, online[i], 1, true)).ToList();
+            List<DeviceOverlayReading> Readings() => devices.Select((d, i) => new DeviceOverlayReading(d, online[i], 1, true)).ToList();
 
             // Changes at whole milliseconds over twenty minutes, some close
             // together (flaps, bursts), some far apart (rate, silence).
@@ -137,23 +137,23 @@ namespace PadForge.Tests
                     online[flip] = !online[flip];
                     changeAsked = true;
                 }
-                if (now % DeviceNoteDirector.WalkMs == 0) old.Walk(now, Readings());
+                if (now % DeviceOverlayDirector.WalkMs == 0) old.Walk(now, Readings());
 
                 // The new side: a parked timer while the director is quiet,
                 // its tick once a second from the park, a pass at once for a
                 // change, and the timer at its rate otherwise.
                 bool parked = fresh.Quiet;
-                InputService.NoteWalk step;
+                InputService.OverlayWalk step;
                 if (changeAsked) { step = InputService.WhenToWalk(now, next, parked, fresh.Quiet, timerTick: false); changeAsked = false; }
                 else if (parked && now >= heartbeatAt) { step = InputService.WhenToWalk(now, next, parked, fresh.Quiet, timerTick: true); heartbeatAt = now + InputService.ParkedIntervalMs; }
                 else if (!parked) step = InputService.WhenToWalk(now, next, parked, fresh.Quiet, timerTick: true);
                 else continue;
-                if (step == InputService.NoteWalk.WaitAtFullRate)
+                if (step == InputService.OverlayWalk.WaitAtFullRate)
                 {
                     next = InputService.NextQuarter(now);
                     fresh.Quiet = false;
                 }
-                else if (step == InputService.NoteWalk.Walk)
+                else if (step == InputService.OverlayWalk.Walk)
                 {
                     fresh.Walk(now, Readings());
                     next = InputService.NextQuarter(now);
@@ -204,13 +204,13 @@ namespace PadForge.Tests
         public void Each_live_duty_alone_keeps_the_full_rate()
         {
             var service = new InputService(new MainViewModel());
-            Set(service, "_deviceNotesQuiet", true);
+            Set(service, "_deviceOverlaysQuiet", true);
             if (ProblemRecorder.Instance.IsCapturing) return;
             Assert.False(service.UiDutyLive());
             foreach (var (field, on, off) in new (string, object, object)[]
             {
                 ("_magCalGuid", Guid.NewGuid(), Guid.Empty),
-                ("_deviceNotesQuiet", false, true),
+                ("_deviceOverlaysQuiet", false, true),
                 ("_magnifierHeld", true, false),
                 ("_mcuPadOnline", true, false),
                 ("_idleTeardownPending", true, false),

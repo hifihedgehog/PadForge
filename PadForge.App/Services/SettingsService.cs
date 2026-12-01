@@ -2960,9 +2960,9 @@ namespace PadForge.Services
             _mainVm.Dashboard.EnableMenuOverlay = appSettings.EnableMenuOverlay;
             _mainVm.Dashboard.EnableShiftLayerFlyout = appSettings.EnableShiftLayerFlyout;
             _mainVm.Dashboard.EnableProfileOverlay = appSettings.EnableProfileOverlay;
-            _mainVm.Dashboard.EnableDeviceDisconnectedNote = appSettings.EnableDeviceDisconnectedNote;
-            _mainVm.Dashboard.EnableDeviceConnectedNote = appSettings.EnableDeviceConnectedNote;
-            _mainVm.Dashboard.EnableControllersNote = appSettings.EnableControllersNote;
+            _mainVm.Dashboard.EnableDeviceDisconnectedOverlay = appSettings.EnableDeviceDisconnectedOverlay;
+            _mainVm.Dashboard.EnableDeviceConnectedOverlay = appSettings.EnableDeviceConnectedOverlay;
+            _mainVm.Dashboard.EnableControllersOverlay = appSettings.EnableControllersOverlay;
             _mainVm.Dashboard.TouchpadOverlayOpacity = appSettings.TouchpadOverlayOpacity;
             _mainVm.Dashboard.TouchpadOverlayMonitor = appSettings.TouchpadOverlayMonitor;
             _mainVm.Dashboard.TouchpadOverlayLeft = appSettings.TouchpadOverlayLeft;
@@ -4780,9 +4780,9 @@ namespace PadForge.Services
                 _mainVm.Dashboard.EnableMenuOverlay = active.EnableMenuOverlay;
                 _mainVm.Dashboard.EnableShiftLayerFlyout = active.EnableShiftLayerFlyout;
                 _mainVm.Dashboard.EnableProfileOverlay = active.EnableProfileOverlay;
-                _mainVm.Dashboard.EnableDeviceDisconnectedNote = active.EnableDeviceDisconnectedNote;
-                _mainVm.Dashboard.EnableDeviceConnectedNote = active.EnableDeviceConnectedNote;
-                _mainVm.Dashboard.EnableControllersNote = active.EnableControllersNote;
+                _mainVm.Dashboard.EnableDeviceDisconnectedOverlay = active.EnableDeviceDisconnectedOverlay;
+                _mainVm.Dashboard.EnableDeviceConnectedOverlay = active.EnableDeviceConnectedOverlay;
+                _mainVm.Dashboard.EnableControllersOverlay = active.EnableControllersOverlay;
                 _mainVm.Dashboard.TouchpadOverlayOpacity = active.TouchpadOverlayOpacity;
                 _mainVm.Dashboard.TouchpadOverlayMonitor = active.TouchpadOverlayMonitor;
                 _mainVm.Dashboard.TouchpadOverlayLeft = active.TouchpadOverlayLeft;
@@ -4969,9 +4969,9 @@ namespace PadForge.Services
             profile.EnableMenuOverlay = _mainVm.Dashboard.EnableMenuOverlay;
             profile.EnableShiftLayerFlyout = _mainVm.Dashboard.EnableShiftLayerFlyout;
             profile.EnableProfileOverlay = _mainVm.Dashboard.EnableProfileOverlay;
-            profile.EnableDeviceDisconnectedNote = _mainVm.Dashboard.EnableDeviceDisconnectedNote;
-            profile.EnableDeviceConnectedNote = _mainVm.Dashboard.EnableDeviceConnectedNote;
-            profile.EnableControllersNote = _mainVm.Dashboard.EnableControllersNote;
+            profile.EnableDeviceDisconnectedOverlay = _mainVm.Dashboard.EnableDeviceDisconnectedOverlay;
+            profile.EnableDeviceConnectedOverlay = _mainVm.Dashboard.EnableDeviceConnectedOverlay;
+            profile.EnableControllersOverlay = _mainVm.Dashboard.EnableControllersOverlay;
             // The service toggles are AUTHORED nullable legs (see
             // ProfileData.EnableHeadTracking): refresh a recorded opinion
             // from the live value, never invent one here. The live value
@@ -5582,9 +5582,9 @@ namespace PadForge.Services
                 EnableMenuOverlay = _mainVm.Dashboard.EnableMenuOverlay,
                 EnableShiftLayerFlyout = _mainVm.Dashboard.EnableShiftLayerFlyout,
                 EnableProfileOverlay = _mainVm.Dashboard.EnableProfileOverlay,
-                EnableDeviceDisconnectedNote = _mainVm.Dashboard.EnableDeviceDisconnectedNote,
-                EnableDeviceConnectedNote = _mainVm.Dashboard.EnableDeviceConnectedNote,
-                EnableControllersNote = _mainVm.Dashboard.EnableControllersNote,
+                EnableDeviceDisconnectedOverlay = _mainVm.Dashboard.EnableDeviceDisconnectedOverlay,
+                EnableDeviceConnectedOverlay = _mainVm.Dashboard.EnableDeviceConnectedOverlay,
+                EnableControllersOverlay = _mainVm.Dashboard.EnableControllersOverlay,
                 TouchpadOverlayOpacity = _mainVm.Dashboard.TouchpadOverlayOpacity,
                 TouchpadOverlayMonitor = _mainVm.Dashboard.TouchpadOverlayMonitor,
                 TouchpadOverlayLeft = _mainVm.Dashboard.TouchpadOverlayLeft,
@@ -8435,29 +8435,31 @@ namespace PadForge.Services
 
         /// <summary>Whether the flyout names a mapped device when it
         /// disconnects (#600). Default off, so a file from before it reads
-        /// off.</summary>
-        [XmlElement]
-        public bool EnableDeviceDisconnectedNote { get; set; }
+        /// off. Saved under the name files have held since #600.</summary>
+        [XmlElement("EnableDeviceDisconnectedNote")]
+        public bool EnableDeviceDisconnectedOverlay { get; set; }
 
         /// <summary>Whether the flyout names a mapped device when it connects
-        /// (#600). Default off.</summary>
-        [XmlElement]
-        public bool EnableDeviceConnectedNote { get; set; }
+        /// (#600). Default off. Saved under the name files have held since
+        /// #600.</summary>
+        [XmlElement("EnableDeviceConnectedNote")]
+        public bool EnableDeviceConnectedOverlay { get; set; }
 
         /// <summary>Whether the flyout says the virtual controllers just
         /// turned on or off, from the shortcut or a macro (#600 item 42).
         /// Default on, as the note always showed before it had a switch. A
         /// file from before it takes it from its Overlays switch
         /// (<see cref="MigrateLegacySchema"/>): on only where Overlays was
-        /// on, so a user who turned Overlays off keeps it off.</summary>
-        [XmlElement]
-        public bool EnableControllersNote { get; set; } = true;
+        /// on, so a user who turned Overlays off keeps it off. Saved under the
+        /// name files have held since #600.</summary>
+        [XmlElement("EnableControllersNote")]
+        public bool EnableControllersOverlay { get; set; } = true;
 
         /// <summary>Read by XmlSerializer: set when the file holds the
         /// switch above. Always written.</summary>
         [XmlIgnore]
-        public bool EnableControllersNoteSpecified { get => true; set => _controllersNoteRead = value; }
-        private bool _controllersNoteRead;
+        public bool EnableControllersOverlaySpecified { get => true; set => _controllersOverlayRead = value; }
+        private bool _controllersOverlayRead;
 
         /// <summary>Default profile's custom touchpad gestures.
         /// Named profiles store theirs under each profile's
@@ -8737,10 +8739,10 @@ namespace PadForge.Services
             // A file from before the Controllers On or Off row (#600) has no
             // value for it: the row is on only where Overlays was on, since
             // a new note never turns itself on for a user who had them off.
-            if (!_controllersNoteRead)
-                EnableControllersNote = EnableMenuOverlay || EnableShiftLayerFlyout || EnableProfileOverlay
-                    || EnableDeviceDisconnectedNote || EnableDeviceConnectedNote;
-            _controllersNoteRead = true;
+            if (!_controllersOverlayRead)
+                EnableControllersOverlay = EnableMenuOverlay || EnableShiftLayerFlyout || EnableProfileOverlay
+                    || EnableDeviceDisconnectedOverlay || EnableDeviceConnectedOverlay;
+            _controllersOverlayRead = true;
             DefaultProfileSnapshot?.MigrateLegacySchema();
         }
 
@@ -9524,10 +9526,10 @@ namespace PadForge.Services
             LegacyPollingIntervalOverrideMs = 0;
             // A profile from before the Controllers On or Off row (#600):
             // on only where its Overlays switch was on.
-            if (!_controllersNoteRead)
-                EnableControllersNote = EnableMenuOverlay || EnableShiftLayerFlyout || EnableProfileOverlay
-                    || EnableDeviceDisconnectedNote || EnableDeviceConnectedNote;
-            _controllersNoteRead = true;
+            if (!_controllersOverlayRead)
+                EnableControllersOverlay = EnableMenuOverlay || EnableShiftLayerFlyout || EnableProfileOverlay
+                    || EnableDeviceDisconnectedOverlay || EnableDeviceConnectedOverlay;
+            _controllersOverlayRead = true;
         }
 
         /// <summary>
@@ -9665,27 +9667,30 @@ namespace PadForge.Services
 
         /// <summary>Whether the flyout names a mapped device when it
         /// disconnects (#600), the profile's own copy. Default off, so a
-        /// profile saved before it reads off.</summary>
-        [XmlElement]
-        public bool EnableDeviceDisconnectedNote { get; set; }
+        /// profile saved before it reads off. Saved under the name profiles
+        /// have held since #600.</summary>
+        [XmlElement("EnableDeviceDisconnectedNote")]
+        public bool EnableDeviceDisconnectedOverlay { get; set; }
 
         /// <summary>Whether the flyout names a mapped device when it connects
-        /// (#600), the profile's own copy. Default off.</summary>
-        [XmlElement]
-        public bool EnableDeviceConnectedNote { get; set; }
+        /// (#600), the profile's own copy. Default off. Saved under the name
+        /// profiles have held since #600.</summary>
+        [XmlElement("EnableDeviceConnectedNote")]
+        public bool EnableDeviceConnectedOverlay { get; set; }
 
         /// <summary>Whether the flyout says the virtual controllers just
         /// turned on or off (#600 item 42), the profile's own copy. Default
         /// on. A profile saved before it takes it from its own Overlays
-        /// switch (<see cref="MigrateLegacySchema"/>).</summary>
-        [XmlElement]
-        public bool EnableControllersNote { get; set; } = true;
+        /// switch (<see cref="MigrateLegacySchema"/>). Saved under the name
+        /// profiles have held since #600.</summary>
+        [XmlElement("EnableControllersNote")]
+        public bool EnableControllersOverlay { get; set; } = true;
 
         /// <summary>Read by XmlSerializer: set when the profile holds the
         /// switch above. Always written.</summary>
         [XmlIgnore]
-        public bool EnableControllersNoteSpecified { get => true; set => _controllersNoteRead = value; }
-        private bool _controllersNoteRead;
+        public bool EnableControllersOverlaySpecified { get => true; set => _controllersOverlayRead = value; }
+        private bool _controllersOverlayRead;
 
         /// <summary>The profile's Razer Chroma lightbar mirror opinion (#373)
         /// as files before #494 saved it. Read once by

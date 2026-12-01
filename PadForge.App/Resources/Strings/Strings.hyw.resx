@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Ցանկի մը օղակը, ցանցը կամ գօտին, մինչ ան բաց է։</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Շերտին անունը, երբ լրացուցիչ շերտ մը գործօն դառնայ, այն տեւողութեամբ, որ այդ շերտը կը սահմանէ։</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Փրոֆիլին անունը, երբ փրոֆիլը կը փոխուի։</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Վիրթուալ կառավարիչներուն միացումը կամ անջատումը՝ դիւրանցումով կամ մաքրօյով։</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Վիրթուալ կառավարիչներուն միացումը կամ անջատումը՝ դիւրանցումով կամ մաքրօյով։</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Համապատասխանեցուած սարքին անունը, երբ ան կ՚անջատուի։</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Համապատասխանեցուած սարքին անունը, երբ ան կը միանայ։</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Պատճէնել հասցէն</value></data>
@@ -5077,9 +5077,9 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Պաստառի վրայի ցուցիչներ, որոնք PadForge կը ցուցադրէ խաղալու ընթացքին։ Անոնցմէ մէկը անջատելը երբեք չի փոխեր վարքը, միայն այն, թէ արդեօք ան կը ցուցադրուի։</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Շերտի ելնող պատուհան</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Փրոֆիլի փոխման վերադիր</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Կառավարիչները միացած կամ անջատուած</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Սարքի անջատման ծանուցում</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Սարքի միացման ծանուցում</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Կառավարիչները միացած կամ անջատուած</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Սարքի անջատման ծանուցում</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Սարքի միացման ծանուցում</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ցուցադրել պաստառի վրայի օղակը կամ ցանցը, մինչ շրջանաձեւ կամ հպման ցանկ մը գործօն է։ Ցանկերը կը գործեն նաեւ վերադիրը անջատուած ատեն։</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>պաստառի վրայ ցանկ ստեղծուեցաւ ({0} կապուած բջիջ)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>պաստառի վրայ ցանկ ստեղծուեցաւ ({0} կապուած բջիջ)</value></data>

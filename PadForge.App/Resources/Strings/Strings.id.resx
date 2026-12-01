@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Cincin, kisi, atau bilah menu saat terbuka.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Nama lapisan saat lapisan shift aktif, selama waktu yang diatur lapisan itu.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Nama profil saat profil berganti.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Apakah kontroler virtual baru saja dinyalakan atau dimatikan, dari pintasan atau makro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Apakah kontroler virtual baru saja dinyalakan atau dimatikan, dari pintasan atau makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Nama perangkat yang dipetakan saat terputus.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nama perangkat yang dipetakan saat tersambung.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Salin alamat</value></data>
@@ -5218,9 +5218,9 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indikator di layar yang ditampilkan PadForge selagi Anda bermain. Mematikan salah satunya tidak pernah mengubah perilaku, hanya menentukan apakah indikator itu muncul.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Flyout lapisan shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Overlay pergantian profil</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Kontroler nyala atau mati</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Catatan perangkat terputus</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Catatan perangkat tersambung</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontroler nyala atau mati</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Catatan perangkat terputus</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Catatan perangkat tersambung</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Tampilkan cincin atau kisi di layar selama menu radial atau menu sentuh aktif. Menu tetap berfungsi saat overlay nonaktif.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu di layar dibuat ({0} sel terikat)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu di layar dibuat ({0} sel terikat)</value></data>

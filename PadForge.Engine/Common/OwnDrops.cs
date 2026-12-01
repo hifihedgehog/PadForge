@@ -6,10 +6,10 @@ namespace PadForge.Engine
 {
     /// <summary>
     /// When PadForge's own work last took a device row offline, or could
-    /// have (#600 item 42). The connection notes say nothing of such a drop
-    /// and count it toward nothing (DeviceNoteDirector). Each cause stamps
+    /// have (#600 item 42). The connection overlays say nothing of such a drop
+    /// and count it toward nothing (DeviceOverlayDirector). Each cause stamps
     /// before it can take a row away, on <see cref="Environment.TickCount64"/>,
-    /// the clock the notes' walk reads, so a walk that reads the row away has
+    /// the clock the overlays' walk reads, so a walk that reads the row away has
     /// already seen the stamp. Work that lasts stamps again when it ends.
     ///
     /// <para>Three kinds. A row's own stamp: PadForge closed that row (a

@@ -2309,7 +2309,7 @@ namespace PadForge.Tests
         /// reads a device's connection, and a Screen Overlay showing Offline
         /// Devices.</summary>
         [Fact]
-        public void DrawNotes()
+        public void DrawDeviceOverlays()
         {
             Run("notes", drawing =>
             {
@@ -2350,7 +2350,7 @@ namespace PadForge.Tests
                     // ground: a burst, and one pad's drop, its turn in place
                     // to the return and its count (#600 item 42).
                     var words = PadForge.Resources.Strings.Strings.Instance;
-                    void Note(string file, Action<ProfileSwitchOverlay> show)
+                    void Line(string file, Action<ProfileSwitchOverlay> show)
                     {
                         var flyout = new ProfileSwitchOverlay();
                         show(flyout);
@@ -2363,17 +2363,17 @@ namespace PadForge.Tests
                         flyout.Close();
                         drawing.PictureControl(content, file);
                     }
-                    Note("notes-flyout-burst.png", f => f.ShowDeviceNote(string.Format(words.Main_DevicesDisconnectedNamed_Format, 2, "DualSense, T.16000M"), connected: false));
-                    Note("notes-flyout-drop.png", f => f.ShowDeviceNote(string.Format(words.Main_DeviceDisconnected_Format, "DualSense"), connected: false));
-                    Note("notes-flyout-back.png", f =>
+                    Line("overlays-flyout-burst.png", f => f.ShowDeviceOverlay(string.Format(words.Main_DevicesDisconnectedNamed_Format, 2, "DualSense, T.16000M"), connected: false));
+                    Line("overlays-flyout-drop.png", f => f.ShowDeviceOverlay(string.Format(words.Main_DeviceDisconnected_Format, "DualSense"), connected: false));
+                    Line("overlays-flyout-back.png", f =>
                     {
-                        f.ShowDeviceNote(string.Format(words.Main_DeviceDisconnected_Format, "DualSense"), connected: false);
-                        f.UpdateDeviceNote(string.Format(words.Main_DeviceIsBack_Format, "DualSense"), connected: true, restartTime: true);
+                        f.ShowDeviceOverlay(string.Format(words.Main_DeviceDisconnected_Format, "DualSense"), connected: false);
+                        f.UpdateDeviceOverlay(string.Format(words.Main_DeviceIsBack_Format, "DualSense"), connected: true, restartTime: true);
                     });
-                    Note("notes-flyout-count.png", f =>
+                    Line("overlays-flyout-count.png", f =>
                     {
-                        f.ShowDeviceNote(string.Format(words.Main_DeviceDisconnected_Format, "DualSense"), connected: false);
-                        f.UpdateDeviceNote(string.Format(words.Main_DeviceKeepsDisconnecting_Format, "DualSense", 3), connected: false, restartTime: true);
+                        f.ShowDeviceOverlay(string.Format(words.Main_DeviceDisconnected_Format, "DualSense"), connected: false);
+                        f.UpdateDeviceOverlay(string.Format(words.Main_DeviceKeepsDisconnecting_Format, "DualSense", 3), connected: false, restartTime: true);
                     });
 
                     // The Custom Expression variable that reads the pad's

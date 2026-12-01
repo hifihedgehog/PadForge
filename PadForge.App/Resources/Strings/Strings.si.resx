@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>මෙනුවක් විවෘතව ඇති අතරතුර එහි වළල්ල, ජාලකය හෝ තීරුව.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>මාරු ස්ථරයක් ක්‍රියාත්මක වන විට, එම ස්ථරය සකසන කාලය සඳහා එම ස්ථරයේ නම.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>පැතිකඩ මාරු වන විට පැතිකඩෙහි නම.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>කෙටිමඟෙන් හෝ මැක්‍රෝවකින් අතථ්‍ය පාලක දැන් ක්‍රියාත්මක වූයේද ක්‍රියාවිරහිත වූයේද යන්න.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>කෙටිමඟෙන් හෝ මැක්‍රෝවකින් අතථ්‍ය පාලක දැන් ක්‍රියාත්මක වූයේද ක්‍රියාවිරහිත වූයේද යන්න.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>සිතියම්ගත උපාංගයක් විසන්ධි වන විට එහි නම.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>සිතියම්ගත උපාංගයක් සම්බන්ධ වන විට එහි නම.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>ලිපිනය පිටපත් කරන්න</value></data>
@@ -5089,9 +5089,9 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>ඔබ ක්‍රීඩා කරන අතරතුර PadForge තිරය මත පෙන්වන දර්ශක. එකක් අක්‍රිය කිරීම කිසිවිටෙක හැසිරීම වෙනස් නොකරයි, එය පෙන්වනවාද යන්න පමණි.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>මාරු ස්ථර උත්පතනය</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>පැතිකඩ මාරු ඕවර්ලේ</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>පාලක ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>උපාංගය විසන්ධි වීමේ සටහන</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>උපාංගය සම්බන්ධ වීමේ සටහන</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>පාලක ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>උපාංගය විසන්ධි වීමේ සටහන</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>උපාංගය සම්බන්ධ වීමේ සටහන</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>රේඩියල් හෝ ස්පර්ශ මෙනුවක් සක්‍රිය අතරතුර තිරයේ වළල්ල හෝ ජාලකය පෙන්වන්න. ඕවර්ලේ අක්‍රිය වුවද මෙනු ක්‍රියාත්මක වේ.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>තිරය මත මෙනුවක් සාදන ලදී (බැඳි කොටු {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>තිරය මත මෙනුවක් සාදන ලදී (බැඳි කොටු {0})</value></data>

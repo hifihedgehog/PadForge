@@ -4155,7 +4155,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>メニューを開いている間のリング、グリッド、バー</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>シフトレイヤーがオンになったときのレイヤー名、表示時間はレイヤーごとの設定に従います</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>プロファイルが切り替わったときのプロファイル名</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>ショートカットまたはマクロで、仮想コントローラーがオンまたはオフになったかどうか。</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ショートカットまたはマクロで、仮想コントローラーがオンまたはオフになったかどうか。</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>マッピングされたデバイスが切断されたときのデバイス名</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>マッピングされたデバイスが接続されたときのデバイス名</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>アドレスをコピー</value></data>
@@ -5162,9 +5162,9 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>プレイ中に PadForge が表示する画面インジケーター。オフにしても動作は変わらず、画面に表示されるかどうかだけが変わります。</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>シフト レイヤー フライアウト</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>プロファイル切り替えオーバーレイ</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>コントローラーのオンとオフ</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>デバイス切断通知</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>デバイス接続通知</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>コントローラーのオンとオフ</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>デバイス切断通知</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>デバイス接続通知</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>ラジアルメニューまたはタッチメニューが作動している間、画面上のリングまたはグリッドを表示します。オーバーレイがオフでもメニューは発動します。</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>画面上メニューを作成 ({0} 個の割り当て済みセル)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>画面上メニューを作成 ({0} 個の割り当て済みセル)</value></data>

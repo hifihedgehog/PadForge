@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Obroč, mreža ali vrstica menija, medtem ko je odprt.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Ime plasti ob vklopu preklopne plasti, za čas, ki ga določi ta plast.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Ime profila ob zamenjavi profila.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Ali so se navidezni krmilniki pravkar vklopili ali izklopili, s bližnjico ali makrom.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ali so se navidezni krmilniki pravkar vklopili ali izklopili, s bližnjico ali makrom.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Ime preslikane naprave ob prekinitvi povezave.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ime preslikane naprave ob vzpostavitvi povezave.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiraj naslov</value></data>
@@ -5218,9 +5218,9 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Zaslonski kazalniki, ki jih PadForge prikazuje med igranjem. Izklop kazalnika nikoli ne spremeni delovanja, le to, ali je prikazan.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Pojavno okno preklopne plasti</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Prekrivni prikaz zamenjave profila</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Krmilniki vklopljeni ali izklopljeni</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Obvestilo o odklopu naprave</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Obvestilo o povezavi naprave</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Krmilniki vklopljeni ali izklopljeni</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Obvestilo o odklopu naprave</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Obvestilo o povezavi naprave</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Prikaži zaslonski obroč ali mrežo, ko je vklopljen radialni meni ali meni na dotik. Meniji se sprožijo tudi, ko je prekrivni prikaz izklopljen.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ustvarjen zaslonski meni (povezane celice: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ustvarjen zaslonski meni (povezane celice: {0})</value></data>

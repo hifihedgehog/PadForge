@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Die ring, rooster of balk van 'n kieslys terwyl dit oop is.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Die laag se naam wanneer 'n skuiflaag aangaan, vir die tyd wat daardie laag instel.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Die profiel se naam wanneer die profiel verander.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Of die virtuele controllers pas aan of af geskakel is, deur die kortpad of 'n makro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Of die virtuele controllers pas aan of af geskakel is, deur die kortpad of 'n makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Die naam van 'n toegewysde toestel wanneer dit ontkoppel.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Die naam van 'n toegewysde toestel wanneer dit koppel.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopieer adres</value></data>
@@ -5034,9 +5034,9 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Aanwysers op die skerm wat PadForge wys terwyl jy speel. Om een af te skakel verander nooit gedrag nie, net of dit gewys word.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift-laag-flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profielwissel-overlay</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controllers aan of af</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Nota oor ontkoppelde toestel</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Nota oor gekoppelde toestel</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controllers aan of af</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nota oor ontkoppelde toestel</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nota oor gekoppelde toestel</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Wys die ring of rooster op die skerm solank ’n radiale of raakkieslys aktief is. Kieslyste vuur steeds met die overlay af.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>kieslys op die skerm geskep ({0} toegewysde selle)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>kieslys op die skerm geskep ({0} toegewysde sel)</value></data>

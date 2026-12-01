@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>ምናሌ ክፍት ሆኖ ሳለ ቀለበቱ፣ ፍርግርጉ ወይም አሞሌው።</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>የሺፍት ንብርብር ሲበራ፣ ያ ንብርብር ለወሰነው ጊዜ የንብርብሩ ስም።</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>መገለጫው ሲቀየር የመገለጫው ስም።</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያዎቹ ከአቋራጩ ወይም ከማክሮ አሁን መብራታቸውን ወይም መጥፋታቸውን።</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያዎቹ ከአቋራጩ ወይም ከማክሮ አሁን መብራታቸውን ወይም መጥፋታቸውን።</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>የተዛመደ መሣሪያ ግንኙነቱ ሲቋረጥ የመሣሪያው ስም።</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>የተዛመደ መሣሪያ ሲገናኝ የመሣሪያው ስም።</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>አድራሻ ቅዳ</value></data>
@@ -5081,9 +5081,9 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>በሚጫወቱበት ጊዜ PadForge የሚያሳያቸው የማያ ላይ አመልካቾች። አንዱን ማጥፋት ባህሪን በፍጹም አይቀይርም፣ የሚቀይረው መታየት አለመታየቱን ብቻ ነው።</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>የሺፍት ንብርብር ብቅ-ባይ</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>የመገለጫ መቀየሪያ ተደራቢ</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>መቆጣጠሪያዎች በርተዋል ወይም ጠፍተዋል</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>የመሣሪያ ግንኙነት መቋረጥ ማስታወሻ</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>የመሣሪያ መገናኘት ማስታወሻ</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>መቆጣጠሪያዎች በርተዋል ወይም ጠፍተዋል</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>የመሣሪያ ግንኙነት መቋረጥ ማስታወሻ</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>የመሣሪያ መገናኘት ማስታወሻ</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>ክብ ወይም የመንካት ምናሌ ሲነቃ የማያ ላይ ቀለበቱን ወይም ፍርግርጉን አሳይ። ተደራቢው ጠፍቶም ምናሌዎች ይፈጸማሉ።</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>የማያ ላይ ምናሌ ተፈጥሯል ({0} የተያያዙ ሕዋሶች)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>የማያ ላይ ምናሌ ተፈጥሯል ({0} የተያያዘ ሕዋስ)</value></data>

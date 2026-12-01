@@ -7,7 +7,7 @@ namespace PadForge.Views
 {
     /// <summary>
     /// Where the flyout family stands (#600 item 42): the profile flyout, the
-    /// controllers on or off note, the device notes and the shift-layer
+    /// controllers on or off overlay, the device overlays and the shift-layer
     /// flyout. Each shows at the bottom center of the work area of the
     /// monitor that holds the window in front, so a game on a second monitor
     /// gets its note there, not on the primary one. The menu overlay and the

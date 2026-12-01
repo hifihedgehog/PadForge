@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>মেনু খোলা থাকাকালীন তার রিং, গ্রিড বা বার।</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>শিফট লেয়ার চালু হলে লেয়ারের নাম, সেই লেয়ারের ঠিক করা সময় ধরে।</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>প্রোফাইল বদলালে প্রোফাইলের নাম।</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>ভার্চুয়াল কন্ট্রোলার এইমাত্র চালু বা বন্ধ হয়েছে কি না, শর্টকাট বা ম্যাক্রো থেকে।</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ভার্চুয়াল কন্ট্রোলার এইমাত্র চালু বা বন্ধ হয়েছে কি না, শর্টকাট বা ম্যাক্রো থেকে।</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>ম্যাপ করা কোনো ডিভাইসের সংযোগ বিচ্ছিন্ন হলে তার নাম।</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ম্যাপ করা কোনো ডিভাইস সংযুক্ত হলে তার নাম।</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>ঠিকানা কপি করুন</value></data>
@@ -5218,9 +5218,9 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>খেলার সময় PadForge যেসব অন-স্ক্রিন সংকেত দেখায়। কোনোটি বন্ধ করলে আচরণ কখনো বদলায় না, কেবল সেটি দেখানো হবে কি না তা বদলায়।</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>শিফট লেয়ার ফ্লাইআউট</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>প্রোফাইল বদলের ওভারলে</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>কন্ট্রোলার চালু বা বন্ধ</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>ডিভাইস সংযোগ বিচ্ছিন্ন হওয়ার নোট</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>ডিভাইস সংযুক্ত হওয়ার নোট</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>কন্ট্রোলার চালু বা বন্ধ</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ডিভাইস সংযোগ বিচ্ছিন্ন হওয়ার নোট</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ডিভাইস সংযুক্ত হওয়ার নোট</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>রেডিয়াল বা টাচ মেনু সক্রিয় থাকা অবস্থায় অন-স্ক্রিন রিং বা গ্রিড দেখায়। ওভারলে বন্ধ থাকলেও মেনু কাজ করে।</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>অন-স্ক্রিন মেনু তৈরি হয়েছে ({0}টি বাইন্ড করা সেল)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>অন-স্ক্রিন মেনু তৈরি হয়েছে ({0}টি বাইন্ড করা সেল)</value></data>

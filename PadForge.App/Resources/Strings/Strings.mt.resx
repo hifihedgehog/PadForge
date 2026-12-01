@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>L-anell, il-griglja jew il-bar ta' menu waqt li jkun miftuħ.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>L-isem tas-saff meta saff shift jinxtegħel, għall-ħin li jistabbilixxi dak is-saff.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>L-isem tal-profil meta l-profil jinbidel.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Jekk il-kontrolluri virtwali nxtegħlu jew intfew, mill-shortcut jew minn makro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Jekk il-kontrolluri virtwali nxtegħlu jew intfew, mill-shortcut jew minn makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>L-isem ta' apparat immappjat meta ma jibqax imqabbad.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>L-isem ta' apparat immappjat meta jitqabbad.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Ikkopja l-indirizz</value></data>
@@ -5076,9 +5076,9 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indikaturi fuq l-iskrin li PadForge juri waqt li tilgħab. It-tifi ta' wieħed minnhom qatt ma jbiddel kif jaħdem il-programm, biss jekk l-indikatur jintwera.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Avviż tas-saff tax-shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Overlay tal-bidla tal-profil</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Kontrolluri mixgħulin jew mitfijin</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Nota tal-apparat mhux imqabbad</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Nota tal-apparat imqabbad</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrolluri mixgħulin jew mitfijin</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nota tal-apparat mhux imqabbad</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nota tal-apparat imqabbad</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Uri ċ-ċirku jew il-grilja fuq l-iskrin waqt li menu radjali jew tal-mess ikun attiv. Il-menus jibqgħu jattivaw bl-overlay mitfi.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu fuq l-iskrin maħluq ({0} ċelloli marbuta)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu fuq l-iskrin maħluq ({0} ċellola marbuta)</value></data>

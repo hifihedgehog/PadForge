@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Menüü ring, ruudustik või riba, kui see on avatud.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Kihi nimi, kui Shift-kiht sisse lülitub, selleks ajaks, mille see kiht määrab.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profiili nimi, kui profiil vahetub.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Kas virtuaalsed kontrollerid lülitati just sisse või välja, otseteega või makrost.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Kas virtuaalsed kontrollerid lülitati just sisse või välja, otseteega või makrost.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Vastendatud seadme nimi, kui selle ühendus katkeb.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Vastendatud seadme nimi, kui see ühendatakse.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopeeri aadress</value></data>
@@ -5101,9 +5101,9 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Ekraanil kuvatavad näidikud, mida PadForge mängimise ajal näitab. Ühe väljalülitamine ei muuda kunagi käitumist, vaid ainult seda, kas seda näidatakse.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift-kihi hüpikpaan</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profiilivahetuse ülekate</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Kontrollerid sees või väljas</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Seadme ühenduse katkemise märge</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Seadme ühendamise märge</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrollerid sees või väljas</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Seadme ühenduse katkemise märge</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Seadme ühendamise märge</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Kuvab ekraanil ringi või ruudustiku, kui radiaal- või puutemenüü on aktiivne. Menüüd käivituvad ka siis, kui ülekate on väljas.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>loodi ekraanimenüü (seotud lahtreid: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>loodi ekraanimenüü (seotud lahtreid: {0})</value></data>

@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Прстенот, мрежата или лентата на менито додека е отворено.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Името на слојот кога ќе се вклучи слој за префрлање, за времето што го одредува тој слој.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Името на профилот кога профилот се менува.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Дали виртуелните контролери штотуку се вклучиле или исклучиле, од кратенката или од макро.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Дали виртуелните контролери штотуку се вклучиле или исклучиле, од кратенката или од макро.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Името на мапираниот уред кога ќе се исклучи.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Името на мапираниот уред кога ќе се поврзе.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Копирај адреса</value></data>
@@ -5218,9 +5218,9 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Индикатори на екранот што PadForge ги прикажува додека играте. Исклучувањето на некој од нив никогаш не го менува однесувањето, само дали тоа се прикажува.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Скокачки прозорец за слојот</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Оверлеј при менување профил</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Контролери вклучени или исклучени</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Белешка за исклучен уред</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Белешка за поврзан уред</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Контролери вклучени или исклучени</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Белешка за исклучен уред</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Белешка за поврзан уред</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Го прикажува прстенот или мрежата на екранот додека е вклучено радијално мени или мени на допир. Менијата се извршуваат и кога оверлејот е исклучен.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>создадено е мени на екранот (поврзани ќелии: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>создадено е мени на екранот (поврзани ќелии: {0})</value></data>

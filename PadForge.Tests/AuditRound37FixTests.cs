@@ -409,11 +409,11 @@ namespace PadForge.Tests
         /// than per line, which is what catches a missed snapshot, apply, save,
         /// load, dirty-marker or XAML binding.</para>
         ///
-        /// <para>The two device notes (#597) are rows of the same card and
+        /// <para>The two device overlays (#597) are rows of the same card and
         /// joined the family, so they cross the same legs: the view model's
         /// catalog switch, Home's count and the reset commands too. So did
         /// Controllers On or Off (#600 item 42). A name counts only where it
-        /// ends, so its XmlSerializer companion, EnableControllersNoteSpecified,
+        /// ends, so its XmlSerializer companion, EnableControllersOverlaySpecified,
         /// which no sibling needs, is no leg.</para></summary>
         [Fact]
         public void EveryOverlayToggle_CrossesTheSameLegsAsItsSibling()
@@ -445,9 +445,9 @@ namespace PadForge.Tests
 
                 Assert.Equal(spec, Count(file, "EnableShiftLayerFlyout"));
                 Assert.Equal(spec, Count(file, "EnableProfileOverlay"));
-                Assert.Equal(spec, Count(file, "EnableDeviceDisconnectedNote"));
-                Assert.Equal(spec, Count(file, "EnableDeviceConnectedNote"));
-                Assert.Equal(spec, Count(file, "EnableControllersNote"));
+                Assert.Equal(spec, Count(file, "EnableDeviceDisconnectedOverlay"));
+                Assert.Equal(spec, Count(file, "EnableDeviceConnectedOverlay"));
+                Assert.Equal(spec, Count(file, "EnableControllersOverlay"));
             }
         }
 

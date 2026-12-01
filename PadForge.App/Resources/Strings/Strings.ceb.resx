@@ -4294,9 +4294,9 @@ Dili masulat sa PadForge ang mga detalye sa crash.log tupad sa PadForge.exe. Aro
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Mga timailhan sa screen nga gipakita sa PadForge samtang nagdula ka. Ang pag-off sa usa dili gayud mousab sa pamatasan, kung gipakita lang kini o dili.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Flyout sa shift layer</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Overlay sa pagbalhin og profile</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Na-on o na-off ang mga controller</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Pahibalo sa nadiskonektar nga device</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Pahibalo sa nakakonektar nga device</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Na-on o na-off ang mga controller</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Pahibalo sa nadiskonektar nga device</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Pahibalo sa nakakonektar nga device</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ipakita ang ring o grid sa screen samtang aktibo ang radial o touch nga menu. Mo-fire gihapon ang mga menu bisan naka-off ang overlay.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>nahimo ang menu sa screen ({0} ka cell nga na-bind)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>nahimo ang menu sa screen ({0} ka cell nga na-bind)</value></data>
@@ -5571,7 +5571,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Ang ring, grid o bar sa usa ka menu samtang abli kini.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Ang ngalan sa layer kung mo-on ang shift layer, sulod sa oras nga gitakda sa maong layer.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Ang ngalan sa profile kung mausab ang profile.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Kung bag-o lang na-on o na-off ang mga virtual nga controller, gikan sa shortcut o sa usa ka macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Kung bag-o lang na-on o na-off ang mga virtual nga controller, gikan sa shortcut o sa usa ka macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Ang ngalan sa device nga gi-mapping kung madiskonektar kini.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ang ngalan sa device nga gi-mapping kung makonektar kini.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopyaha ang address</value></data>

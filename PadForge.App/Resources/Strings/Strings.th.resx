@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>วงแหวน ตาราง หรือแถบของเมนูขณะที่เมนูเปิดอยู่</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>ชื่อของเลเยอร์เมื่อเลเยอร์ชิฟต์เปิดทำงาน ตามระยะเวลาที่เลเยอร์นั้นกำหนด</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>ชื่อของโปรไฟล์เมื่อโปรไฟล์เปลี่ยน</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>บอกว่าคอนโทรลเลอร์เสมือนเพิ่งเปิดหรือปิด จากปุ่มลัดหรือมาโคร</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>บอกว่าคอนโทรลเลอร์เสมือนเพิ่งเปิดหรือปิด จากปุ่มลัดหรือมาโคร</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>ชื่อของอุปกรณ์ที่แมปไว้เมื่อตัดการเชื่อมต่อ</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ชื่อของอุปกรณ์ที่แมปไว้เมื่อเชื่อมต่อ</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>คัดลอกที่อยู่</value></data>
@@ -5218,9 +5218,9 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>ตัวบ่งชี้บนหน้าจอที่ PadForge แสดงขณะคุณเล่น การปิดตัวใดตัวหนึ่งไม่เปลี่ยนการทำงาน เปลี่ยนเพียงว่าจะแสดงหรือไม่</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>หน้าต่างลอยเลเยอร์ชิฟต์</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>โอเวอร์เลย์การสลับโปรไฟล์</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>คอนโทรลเลอร์เปิดหรือปิด</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>ข้อความอุปกรณ์ตัดการเชื่อมต่อ</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>ข้อความอุปกรณ์เชื่อมต่อ</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>คอนโทรลเลอร์เปิดหรือปิด</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ข้อความอุปกรณ์ตัดการเชื่อมต่อ</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ข้อความอุปกรณ์เชื่อมต่อ</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>แสดงวงแหวนหรือตารางบนหน้าจอขณะที่เมนูวงแหวนหรือเมนูสัมผัสทำงานอยู่ เมนูยังคงทำงานแม้ปิดโอเวอร์เลย์</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>สร้างเมนูบนหน้าจอแล้ว (เซลล์ที่ผูกไว้ {0} เซลล์)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>สร้างเมนูบนหน้าจอแล้ว (เซลล์ที่ผูกไว้ {0} เซลล์)</value></data>

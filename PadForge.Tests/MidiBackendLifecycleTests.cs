@@ -622,7 +622,7 @@ namespace PadForge.Tests
 
         /// <summary>The drop of the inputs on a new backend is PadForge's
         /// own (#600 item 42): each row is stamped before it goes offline,
-        /// so its connection note says nothing of it. The stamp lasts while
+        /// so its connection overlay says nothing of it. The stamp lasts while
         /// the row is away, here on a backend whose inputs do not open, and
         /// the row's return ends it.</summary>
         [Fact]

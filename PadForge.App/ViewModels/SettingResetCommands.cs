@@ -340,9 +340,9 @@ namespace PadForge.ViewModels
             nameof(EnableProfileOverlay) or
             nameof(EnableAutomation) or
             nameof(AutomationLevel) or
-            nameof(EnableDeviceDisconnectedNote) or
-            nameof(EnableDeviceConnectedNote) or
-            nameof(EnableControllersNote) or
+            nameof(EnableDeviceDisconnectedOverlay) or
+            nameof(EnableDeviceConnectedOverlay) or
+            nameof(EnableControllersOverlay) or
             nameof(EnablePlugins) or
             nameof(TestControllerOn) or
             nameof(ReplayOn) or
@@ -456,21 +456,21 @@ namespace PadForge.ViewModels
                     AutomationLevel = PadForge.Services.Automation.AutomationLevel.Commands;
                     break;
                 }
-                case nameof(EnableDeviceDisconnectedNote):
+                case nameof(EnableDeviceDisconnectedOverlay):
                 {
-                    EnableDeviceDisconnectedNote = false;
+                    EnableDeviceDisconnectedOverlay = false;
                     break;
                 }
-                case nameof(EnableDeviceConnectedNote):
+                case nameof(EnableDeviceConnectedOverlay):
                 {
-                    EnableDeviceConnectedNote = false;
+                    EnableDeviceConnectedOverlay = false;
                     break;
                 }
-                case nameof(EnableControllersNote):
+                case nameof(EnableControllersOverlay):
                 {
                     // On, as the note showed before it had a switch
                     // (#600 item 42).
-                    EnableControllersNote = true;
+                    EnableControllersOverlay = true;
                     break;
                 }
                 case nameof(EnablePlugins):

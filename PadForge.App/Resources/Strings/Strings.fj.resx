@@ -1947,7 +1947,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Na ringi, grid se bar ni dua na menu ni sa dolavi tiko.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Na yaca ni layer ni vakacilavi e dua na shift layer, ena gauna e lewa na layer oqo.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Na yaca ni profile ni veisau na profile.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Ke ra sa qai vakacilavi se vakamatei na controller vakaivakarau, mai na shortcut se dua na macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ke ra sa qai vakacilavi se vakamatei na controller vakaivakarau, mai na shortcut se dua na macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Na yaca ni dua na iyaya e map ni sa sega ni semati.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Na yaca ni dua na iyaya e map ni sema.</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Semata e dua na talevoni</value></data>

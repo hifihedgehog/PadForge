@@ -5508,8 +5508,8 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Servidor i klienti di Model Context Protocol ki sta pa trás di konekson ku asistenti i di PadForge.exe --mcp, di Model Context Protocol a Series of LF Projects, LLC.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions i DependencyInjection.Abstractions, ki MCP C# SDK ta konstruídu riba es, di Microsoft.</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Avizu di dispozitivu dizkonektadu</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Avizu di dispozitivu konektadu</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Avizu di dispozitivu dizkonektadu</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Avizu di dispozitivu konektadu</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Mostra anel o grelha na ekrã timenti un menu radial o di toki sta ativu. Menus ta dispara mésmu ku sobreposison disligadu.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu na ekrã kriadu ({0} sélula ligadu)</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menu ka ten nenhun sélula ligadu</value></data>
@@ -5683,7 +5683,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Ta abri o fitxa menu ora ki Ta abri ku e karegadu dós bes dentu di janela di karga.</value></data>
   <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Ta abri o fitxa menu ora ki Ta abri ku e karegadu tres bes dentu di janela di karga.</value></data>
   <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Ta abri o fitxa menu ora ki janela di karga ta kaba dipôs di un karga di Ta abri ku. Un sugundu karga dentu di janela ta kansela-l.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Si komandus virtual akaba di liga o disliga, pa atalhu o pa un macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Si komandus virtual akaba di liga o disliga, pa atalhu o pa un macro.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Adisionadu pa {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Konfigurason di {0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Skodji</value></data>
@@ -5720,7 +5720,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Skodje {0}.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Limpa kaxa di buska.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Marka gravason</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Komandus ligadu o disligadu</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Komandus ligadu o disligadu</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ekran ta lista dispozitivus mapiadu ki ka sta konektadu, ku nómi ki página Dispozitivus ta mostra, i ta fla Tudu konektadu kantu ka falta nenhun.</value></data>
   <data name="KeyboardScreen_PictureFilter" xml:space="preserve"><value>Imajens (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Tudu fixerus (*.*)|*.*</value></data>
   <data name="KeyboardScreen_Pan_Label" xml:space="preserve"><value>Muvi</value></data>

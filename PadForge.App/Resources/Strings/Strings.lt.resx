@@ -472,7 +472,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Meniu žiedas, tinklelis ar juosta, kol jis atidarytas.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Sluoksnio pavadinimas, kai įjungiamas lygiavertis sluoksnis, tiek laiko, kiek nustato tas sluoksnis.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profilio pavadinimas, kai profilis pasikeičia.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Ar virtualūs valdikliai ką tik buvo įjungti ar išjungti spartuoju klavišu arba makrokomanda.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ar virtualūs valdikliai ką tik buvo įjungti ar išjungti spartuoju klavišu arba makrokomanda.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Priskirto įrenginio pavadinimas, kai jis atsijungia.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Priskirto įrenginio pavadinimas, kai jis prisijungia.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopijuoti adresą</value></data>
@@ -5092,9 +5092,9 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Ekrane rodomi indikatoriai, kuriuos „PadForge“ rodo jums žaidžiant. Išjungus kurį nors, veikimas nesikeičia, tik tai, ar jis rodomas.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Perjungimo sluoksnio iššokantis skydelis</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profilio perjungimo perdanga</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Valdikliai įjungti ar išjungti</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Įrenginio atsijungimo pranešimas</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Įrenginio prisijungimo pranešimas</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Valdikliai įjungti ar išjungti</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Įrenginio atsijungimo pranešimas</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Įrenginio prisijungimo pranešimas</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Rodyti ekrane žiedą arba tinklelį, kol įjungtas radialinis ar lietimo meniu. Meniu suveikia ir išjungus perdangą.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>sukurtas ekrano meniu (priskirtų langelių: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>sukurtas ekrano meniu (priskirtas langelis: {0})</value></data>

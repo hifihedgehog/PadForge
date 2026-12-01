@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Unaza, rrjeta ose shiriti i një menuje ndërsa është e hapur.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Emri i shtresës kur aktivizohet një shtresë ndërrimi, për kohën që cakton ajo shtresë.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Emri i profilit kur ndryshon profili.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Nëse kontrolluesit virtualë sapo u ndezën ose u fikën, nga shkurtorja ose një makro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Nëse kontrolluesit virtualë sapo u ndezën ose u fikën, nga shkurtorja ose një makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Emri i një pajisjeje të hartëzuar kur shkëputet.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Emri i një pajisjeje të hartëzuar kur lidhet.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopjo adresën</value></data>
@@ -5065,9 +5065,9 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Treguesit në ekran që PadForge shfaq ndërsa luani. Fikja e njërit prej tyre nuk e ndryshon kurrë sjelljen, vetëm nëse ajo shfaqet.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Dalja e shtresës së ndërrimit</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Mbivendosja e ndërrimit të profilit</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Kontrolluesit aktivë ose joaktivë</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Njoftimi i shkëputjes së pajisjes</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Njoftimi i lidhjes së pajisjes</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrolluesit aktivë ose joaktivë</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Njoftimi i shkëputjes së pajisjes</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Njoftimi i lidhjes së pajisjes</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Shfaq unazën ose rrjetën në ekran ndërsa një meny radiale ose me prekje është e aktivizuar. Menytë nisin edhe kur mbivendosja është e fikur.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>u krijua meny në ekran ({0} qeliza të caktuara)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>u krijua meny në ekran ({0} qelizë e caktuar)</value></data>

@@ -4459,13 +4459,13 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Sava na onye ahịa Model Context Protocol dị n'azụ njikọ assistant na PadForge.exe --mcp, nke Model Context Protocol a Series of LF Projects, LLC mere.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, nke e wuru MCP C# SDK na ha, nke Microsoft mere.</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Ọkwa ngwaọrụ kwụsịrị njikọ</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Ọkwa ngwaọrụ jikọrọ</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Ọkwa ngwaọrụ kwụsịrị njikọ</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Ọkwa ngwaọrụ jikọrọ</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Gosi ring ma ọ bụ grid na ihuenyo mgbe menu gburugburu ma ọ bụ menu mmetụ na-arụ ọrụ. Menu ka na-arụ ọrụ mgbe overlay gbanyụrụ.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>e mepụtara menu na ihuenyo ({0} cell ejikọrọ)</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menu enweghị cell ejikọrọ</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Mmemme</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Ma controller virtual ndị ahụ ka gbanyere ma ọ bụ gbanyụọ, site na shortcut ma ọ bụ macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ma controller virtual ndị ahụ ka gbanyere ma ọ bụ gbanyụọ, site na shortcut ma ọ bụ macro.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>{0} tinyere ya.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Ntọala {0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Họrọ</value></data>
@@ -4520,7 +4520,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>Brightness IR</value></data>
   <data name="Mapping_MouseMotionX" xml:space="preserve"><value>Mmegharị mouse X</value></data>
   <data name="Mapping_MouseMotionY" xml:space="preserve"><value>Mmegharị mouse Y</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controller gbanyere ma ọ bụ gbanyụrụ</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controller gbanyere ma ọ bụ gbanyụrụ</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ihuenyo ahụ na-edepụta ngwaọrụ e kenyere na-ejikọghị, site n'aha ibe Ngwaọrụ na-egosi, ma na-ekwu Ejikọla niile mgbe ọ dịghị nke na-efu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay ahụ na-edepụta ngwaọrụ e kenyere na-ejikọghị, site n'aha ibe Ngwaọrụ na-egosi, ma na-ekwu Ejikọla niile mgbe ọ dịghị nke na-efu.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Overlay ihuenyo {0}</value></data>

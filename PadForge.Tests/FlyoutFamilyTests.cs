@@ -18,7 +18,7 @@ namespace PadForge.Tests
 {
     /// <summary>
     /// The flyout family of #600 item 42: the profile flyout, the
-    /// controllers on or off note, the device notes and the shift-layer
+    /// controllers on or off overlay, the device overlays and the shift-layer
     /// flyout show on the monitor of the window in front, let clicks pass
     /// through, stay long enough to be read, and the controllers on or off
     /// note has its own row under Overlays, What Shows.
@@ -166,94 +166,94 @@ namespace PadForge.Tests
         // ── How long a note stays ──
 
         [Fact]
-        public void ADrop_StaysFourSeconds_AndEveryOtherNoteTwo()
+        public void ADrop_StaysFourSeconds_AndEveryOtherOverlayTwo()
         {
-            Assert.Equal(TimeSpan.FromSeconds(4), ProfileSwitchOverlay.DeviceNoteTime(connected: false));
-            Assert.Equal(TimeSpan.FromSeconds(2), ProfileSwitchOverlay.DeviceNoteTime(connected: true));
+            Assert.Equal(TimeSpan.FromSeconds(4), ProfileSwitchOverlay.DeviceOverlayTime(connected: false));
+            Assert.Equal(TimeSpan.FromSeconds(2), ProfileSwitchOverlay.DeviceOverlayTime(connected: true));
             Assert.Equal(TimeSpan.FromSeconds(2), ProfileSwitchOverlay.NoteTime);
 
             // A drop, a burst of drops and a device that keeps disconnecting
             // are all shown as drops.
-            string notes = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.DeviceNotes.cs");
-            Assert.Contains("SwitchOverlay().ShowDeviceNote(text, note.Kind == DeviceNoteKind.Connected);", notes, StringComparison.Ordinal);
+            string notes = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.DeviceOverlays.cs");
+            Assert.Contains("SwitchOverlay().ShowDeviceOverlay(text, note.Kind == DeviceOverlayKind.Connected);", notes, StringComparison.Ordinal);
             string overlay = ExtrasPageTests.RepoText("PadForge.App", "Views", "ProfileSwitchOverlay.xaml.cs");
-            Assert.Contains("_dismissTimer.Interval = DeviceNoteTime(connected);", overlay, StringComparison.Ordinal);
+            Assert.Contains("_dismissTimer.Interval = DeviceOverlayTime(connected);", overlay, StringComparison.Ordinal);
         }
 
-        // ── The controllers on or off note's row ──
+        // ── The controllers on or off overlay's row ──
 
         [Fact]
-        public void TheControllersNote_IsOnByDefault_InTheAppTheSettingsFileAndAProfile()
+        public void TheControllersOverlay_IsOnByDefault_InTheAppTheSettingsFileAndAProfile()
         {
             var vm = new DashboardViewModel();
-            Assert.True(vm.EnableControllersNote);
-            Assert.True(new AppSettingsData().EnableControllersNote);
-            Assert.True(new ProfileData().EnableControllersNote);
+            Assert.True(vm.EnableControllersOverlay);
+            Assert.True(new AppSettingsData().EnableControllersOverlay);
+            Assert.True(new ProfileData().EnableControllersOverlay);
 
-            vm.EnableControllersNote = false;
+            vm.EnableControllersOverlay = false;
             var raised = new List<string>();
             vm.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
-            Assert.True(DashboardViewModel.CanResetSetting(nameof(DashboardViewModel.EnableControllersNote)));
-            vm.ResetSettingCommand.Execute(nameof(DashboardViewModel.EnableControllersNote));
-            Assert.True(vm.EnableControllersNote);
-            Assert.Contains(nameof(DashboardViewModel.EnableControllersNote), raised);
+            Assert.True(DashboardViewModel.CanResetSetting(nameof(DashboardViewModel.EnableControllersOverlay)));
+            vm.ResetSettingCommand.Execute(nameof(DashboardViewModel.EnableControllersOverlay));
+            Assert.True(vm.EnableControllersOverlay);
+            Assert.Contains(nameof(DashboardViewModel.EnableControllersOverlay), raised);
             Assert.Contains(nameof(DashboardViewModel.OverlaysAnyEnabled), raised);
         }
 
         /// <summary>The switch round-trips for the app and a profile, and a
         /// file or a profile from before it, with Overlays on as these are,
         /// reads on, so the note shows as it always did. One with Overlays
-        /// off reads off (ControllersNoteOldFileTests).</summary>
+        /// off reads off (ControllersOverlayOldFileTests).</summary>
         [Fact]
-        public void AFileFromBeforeTheRow_ReadsTheNoteOn()
+        public void AFileFromBeforeTheRow_ReadsTheOverlayOn()
         {
             var app = new XmlSerializer(typeof(AppSettingsData));
             foreach (bool on in new[] { false, true })
             {
                 var written = new StringWriter();
-                app.Serialize(written, new AppSettingsData { EnableControllersNote = on });
-                Assert.Equal(on, ((AppSettingsData)app.Deserialize(new StringReader(written.ToString()))).EnableControllersNote);
+                app.Serialize(written, new AppSettingsData { EnableControllersOverlay = on });
+                Assert.Equal(on, ((AppSettingsData)app.Deserialize(new StringReader(written.ToString()))).EnableControllersOverlay);
             }
             var oldApp = new StringWriter();
-            app.Serialize(oldApp, new AppSettingsData { EnableControllersNote = false });
+            app.Serialize(oldApp, new AppSettingsData { EnableControllersOverlay = false });
             string before = Regex.Replace(oldApp.ToString(), @"\s*<EnableControllersNote>false</EnableControllersNote>", "");
             Assert.DoesNotContain("EnableControllersNote", before, StringComparison.Ordinal);
-            Assert.True(((AppSettingsData)app.Deserialize(new StringReader(before))).EnableControllersNote);
+            Assert.True(((AppSettingsData)app.Deserialize(new StringReader(before))).EnableControllersOverlay);
 
             var profile = new XmlSerializer(typeof(ProfileData));
             var written2 = new StringWriter();
-            profile.Serialize(written2, new ProfileData { Id = "p", Name = "Game", EnableControllersNote = false });
-            Assert.False(((ProfileData)profile.Deserialize(new StringReader(written2.ToString()))).EnableControllersNote);
+            profile.Serialize(written2, new ProfileData { Id = "p", Name = "Game", EnableControllersOverlay = false });
+            Assert.False(((ProfileData)profile.Deserialize(new StringReader(written2.ToString()))).EnableControllersOverlay);
             string old = Regex.Replace(written2.ToString(), @"\s*<EnableControllersNote>false</EnableControllersNote>", "");
             Assert.DoesNotContain("EnableControllersNote", old, StringComparison.Ordinal);
-            Assert.True(((ProfileData)profile.Deserialize(new StringReader(old))).EnableControllersNote);
+            Assert.True(((ProfileData)profile.Deserialize(new StringReader(old))).EnableControllersOverlay);
         }
 
         /// <summary>The switch gates the note and nothing else: the
         /// controllers turn on or off either way. The profile's copy follows
         /// the app's at every place its siblings do.</summary>
         [Fact]
-        public void TheRow_GatesTheNote_AndTheProfileKeepsItsOwnCopy()
+        public void TheRow_GatesTheOverlay_AndTheProfileKeepsItsOwnCopy()
         {
             string input = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
             int toggled = input.IndexOf("ToggleVCsDisabled?.Invoke();", StringComparison.Ordinal);
-            int gate = input.IndexOf("if (_mainVm.Dashboard.EnableControllersNote)", toggled, StringComparison.Ordinal);
+            int gate = input.IndexOf("if (_mainVm.Dashboard.EnableControllersOverlay)", toggled, StringComparison.Ordinal);
             int shown = input.IndexOf("ShowVCsToggleOverlay(anyEnabled);", toggled, StringComparison.Ordinal);
             Assert.True(toggled > 0 && gate > toggled && shown > gate);
             foreach (string place in new[]
             {
-                "EnableControllersNote = _mainVm.Dashboard.EnableControllersNote,",
-                "_mainVm.Dashboard.EnableControllersNote = profile.EnableControllersNote;",
-                "profile.EnableControllersNote = snapshot.EnableControllersNote;",
+                "EnableControllersOverlay = _mainVm.Dashboard.EnableControllersOverlay,",
+                "_mainVm.Dashboard.EnableControllersOverlay = profile.EnableControllersOverlay;",
+                "profile.EnableControllersOverlay = snapshot.EnableControllersOverlay;",
             })
                 Assert.Contains(place, input, StringComparison.Ordinal);
             string settings = ExtrasPageTests.RepoText("PadForge.App", "Services", "SettingsService.cs");
             foreach (string place in new[]
             {
-                "_mainVm.Dashboard.EnableControllersNote = appSettings.EnableControllersNote;",
-                "_mainVm.Dashboard.EnableControllersNote = active.EnableControllersNote;",
-                "profile.EnableControllersNote = _mainVm.Dashboard.EnableControllersNote;",
-                "EnableControllersNote = _mainVm.Dashboard.EnableControllersNote,",
+                "_mainVm.Dashboard.EnableControllersOverlay = appSettings.EnableControllersOverlay;",
+                "_mainVm.Dashboard.EnableControllersOverlay = active.EnableControllersOverlay;",
+                "profile.EnableControllersOverlay = _mainVm.Dashboard.EnableControllersOverlay;",
+                "EnableControllersOverlay = _mainVm.Dashboard.EnableControllersOverlay,",
             })
                 Assert.Contains(place, settings, StringComparison.Ordinal);
         }
@@ -264,10 +264,10 @@ namespace PadForge.Tests
             var markup = SearchSources.FileNames.ToDictionary(p => p.Key, p => ExtrasPageTests.RepoText("PadForge.App", "Views", p.Value));
             var entries = SearchIndexBuilder.Read(markup, PadPage.TabOfGroupName).Entries;
             var sibling = Assert.Single(entries, e => e.Kind == SearchKind.Setting && e.Label.Key == "Dashboard_ProfileOverlay" && e.ExtraKey == "Overlays");
-            var entry = Assert.Single(entries, e => e.Kind == SearchKind.Setting && e.Label.Key == "Dashboard_ControllersNote");
+            var entry = Assert.Single(entries, e => e.Kind == SearchKind.Setting && e.Label.Key == "Dashboard_ControllersOverlay");
             Assert.Equal(SearchPage.Extras, entry.Page);
             Assert.Equal("Overlays", entry.ExtraKey);
-            Assert.Equal("EnableControllersNote", entry.Value?.Path);
+            Assert.Equal("EnableControllersOverlay", entry.Value?.Path);
             Assert.Equal(SearchValueKind.Switch, entry.Value?.Kind);
             Assert.Equal(sibling.CardTitle, entry.CardTitle);
             Assert.True(entry.Order > sibling.Order);

@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Кольцо, сетка или полоса меню, пока оно открыто.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Название слоя, когда включается слой переключения, на время, которое задает этот слой.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Название профиля при его смене.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Сообщает, что виртуальные контроллеры только что включились или выключились по сочетанию клавиш или макросу.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Сообщает, что виртуальные контроллеры только что включились или выключились по сочетанию клавиш или макросу.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Название назначенного устройства, когда оно отключается.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Название назначенного устройства, когда оно подключается.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Копировать адрес</value></data>
@@ -5218,9 +5218,9 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Экранные индикаторы, которые PadForge показывает во время игры. Отключение индикатора никогда не меняет поведение, только то, показывается ли он.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Всплывающая панель слоя</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Оверлей переключения профиля</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Включение или выключение контроллеров</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Заметка об отключении устройства</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Заметка о подключении устройства</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Включение или выключение контроллеров</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Заметка об отключении устройства</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Заметка о подключении устройства</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Показывать экранное кольцо или сетку, пока активно радиальное или сенсорное меню. С выключенным оверлеем меню все равно срабатывают.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>создано экранное меню (ячеек с привязкой: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>создано экранное меню ({0} ячейка с привязкой)</value></data>

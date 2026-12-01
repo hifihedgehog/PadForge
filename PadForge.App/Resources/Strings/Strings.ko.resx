@@ -4155,7 +4155,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>메뉴가 열려 있는 동안의 링, 격자 또는 바.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>시프트 레이어가 켜질 때 레이어 이름, 해당 레이어가 정한 시간 동안.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>프로필이 바뀔 때 프로필 이름.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>단축키나 매크로로 가상 컨트롤러가 켜졌는지 꺼졌는지 알려 줍니다.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>단축키나 매크로로 가상 컨트롤러가 켜졌는지 꺼졌는지 알려 줍니다.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>연결이 끊어질 때 매핑된 장치의 이름.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>연결될 때 매핑된 장치의 이름.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>주소 복사</value></data>
@@ -5162,9 +5162,9 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>플레이 중 PadForge가 표시하는 화면 표시기입니다. 끄더라도 동작은 바뀌지 않고 화면에 나타나는지만 달라집니다.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>시프트 레이어 플라이아웃</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>프로필 전환 오버레이</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>컨트롤러 켜짐 또는 꺼짐</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>장치 연결 끊김 알림</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>장치 연결 알림</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>컨트롤러 켜짐 또는 꺼짐</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>장치 연결 끊김 알림</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>장치 연결 알림</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>방사형 또는 터치 메뉴가 활성화된 동안 화면에 링 또는 그리드를 표시합니다. 오버레이가 꺼져 있어도 메뉴는 실행됩니다.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>화면 메뉴 생성됨({0}개 할당된 셀)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>화면 메뉴 생성됨({0}개 할당된 셀)</value></data>

@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Ang ring, grid o bar ng isang menu habang bukas ito.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Ang pangalan ng layer kapag nag-on ang isang shift layer, sa haba ng oras na itinakda ng layer na iyon.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Ang pangalan ng profile kapag nagbago ang profile.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Kung ang mga virtual controller ay kaka-on o kaka-off lang, mula sa shortcut o isang macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Kung ang mga virtual controller ay kaka-on o kaka-off lang, mula sa shortcut o isang macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Ang pangalan ng naka-map na device kapag nadiskonekta ito.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ang pangalan ng naka-map na device kapag kumonekta ito.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopyahin ang Address</value></data>
@@ -4927,9 +4927,9 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Mga on-screen na indicator na ipinapakita ng PadForge habang naglalaro ka. Ang pag-off sa isa ay hindi kailanman nagbabago ng behavior, kung ipinapakita lang ito.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift Layer Flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profile Switch Overlay</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Pag-on o Pag-off ng mga Controller</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Abiso sa Pag-disconnect ng Device</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Abiso sa Pagkonekta ng Device</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Pag-on o Pag-off ng mga Controller</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Abiso sa Pag-disconnect ng Device</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Abiso sa Pagkonekta ng Device</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ipakita ang on-screen ring o grid habang naka-engage ang radial o touch menu. Gumagana pa rin ang mga menu kahit naka-off ang overlay.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>nagawa ang on-screen menu ({0} naka-bind na cell)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>nagawa ang on-screen menu ({0} naka-bind na cell)</value></data>

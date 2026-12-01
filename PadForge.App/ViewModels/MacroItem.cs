@@ -8429,7 +8429,7 @@ namespace PadForge.ViewModels
 
         /// <summary>The devices a Device Connection variable can read (#600
         /// item 43): every device a person plugs in or a program adds that
-        /// PadForge knows, connected or not, as the device notes count them,
+        /// PadForge knows, connected or not, as the device overlays count them,
         /// and the chosen
         /// one when it is no longer among them. Computed on read, so the
         /// list is fresh each time the editor shows it.</summary>
@@ -8446,7 +8446,7 @@ namespace PadForge.ViewModels
                     {
                         foreach (var ud in devices.Items)
                         {
-                            if (!Services.InputService.RaisesDeviceNotes(ud)) continue;
+                            if (!Services.InputService.RaisesDeviceOverlays(ud)) continue;
                             options.Add(new MacroDisconnectDeviceOption { Guid = ud.InstanceGuid, Name = ConnectionDeviceName(ud.InstanceGuid) });
                         }
                     }

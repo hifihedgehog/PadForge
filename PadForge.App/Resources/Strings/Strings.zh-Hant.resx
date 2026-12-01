@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>選單開啟時的環形、格狀或列狀介面。</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>切換層開啟時顯示該層的名稱，顯示時間由該層設定。</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>設定檔變更時顯示該設定檔的名稱。</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>虛擬控制器剛剛是開啟還是關閉，由快速鍵或巨集觸發。</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>虛擬控制器剛剛是開啟還是關閉，由快速鍵或巨集觸發。</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>已對應裝置中斷連接時顯示其名稱。</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>已對應裝置連接時顯示其名稱。</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>複製位址</value></data>
@@ -5218,9 +5218,9 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>PadForge 在您遊玩時顯示於螢幕上的指示。關閉其中一項絕不會改變行為，只會影響是否顯示。</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift 層飛出視窗</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>設定檔切換重疊介面</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>控制器開啟或關閉</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>裝置中斷連接通知</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>裝置連接通知</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>控制器開啟或關閉</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>裝置中斷連接通知</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>裝置連接通知</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>環形或觸控選單啟用期間，在螢幕上顯示環形或網格。重疊介面關閉時，選單仍會觸發。</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>已建立螢幕選單（{0} 個已繫結的格子）</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>已建立螢幕選單（{0} 個已繫結的格子）</value></data>

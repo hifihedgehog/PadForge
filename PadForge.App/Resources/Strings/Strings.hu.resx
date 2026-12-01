@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>A menü gyűrűje, rácsa vagy sávja, amíg nyitva van.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>A réteg neve, amikor egy váltóréteg bekapcsol, az adott réteg által megadott ideig.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>A profil neve, amikor a profil megváltozik.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Hogy a virtuális kontrollerek éppen bekapcsoltak vagy kikapcsoltak, a gyorsbillentyűből vagy egy makróból.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Hogy a virtuális kontrollerek éppen bekapcsoltak vagy kikapcsoltak, a gyorsbillentyűből vagy egy makróból.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>A hozzárendelt eszköz neve, amikor lecsatlakozik.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>A hozzárendelt eszköz neve, amikor csatlakozik.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Cím másolása</value></data>
@@ -5218,9 +5218,9 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>A PadForge által játék közben megjelenített képernyős jelzések. Kikapcsolásuk soha nem változtat a működésen, csak azon, hogy megjelennek-e.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Váltóréteg felugró panelje</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profilváltási átfedés</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Kontrollerek be- vagy kikapcsolása</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Eszköz lecsatlakozásának jelzése</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Eszköz csatlakozásának jelzése</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrollerek be- vagy kikapcsolása</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Eszköz lecsatlakozásának jelzése</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Eszköz csatlakozásának jelzése</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>A képernyőn megjelenő gyűrű vagy rács megjelenítése, amíg egy radiális vagy érintőmenü aktív. A menük az átfedés kikapcsolt állapotában is működnek.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>képernyős menü létrehozva ({0} hozzárendelt cella)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>képernyős menü létrehozva ({0} hozzárendelt cella)</value></data>

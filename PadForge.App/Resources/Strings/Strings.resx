@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>The ring, grid or bar of a menu while it is open.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>The layer’s name when a shift layer turns on, for the time that layer sets.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>The profile’s name when the profile changes.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Whether the virtual controllers just turned on or off, from the shortcut or a macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Whether the virtual controllers just turned on or off, from the shortcut or a macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>A mapped device’s name when it disconnects.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>A mapped device’s name when it connects.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copy Address</value></data>
@@ -5239,9 +5239,9 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>On-screen indicators PadForge shows while you play. Turning one off never changes behavior, only whether it is shown.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift Layer Flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profile Switch Overlay</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controllers On or Off</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Device Disconnected Note</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Device Connected Note</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controllers On or Off</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Device Disconnected Note</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Device Connected Note</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Show the on-screen ring or grid while a radial or touch menu is engaged. Menus still fire with the overlay off.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>on-screen menu created ({0} bound cells)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>on-screen menu created ({0} bound cell)</value></data>

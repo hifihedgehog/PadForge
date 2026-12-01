@@ -3907,9 +3907,9 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indikadónan riba pantaya ku PadForge ta mustra miéntras bo ta hunga. Desaktivá un di nan nunka ta kambia e funshonamentu, solamente si e ta wòrdu mustrá.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Panel di kapa di shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Overlay di kambio di perfil</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Kontrolnan sendé òf pagá</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Nota di aparato deskonektá</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Nota di aparato konektá</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrolnan sendé òf pagá</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nota di aparato deskonektá</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nota di aparato konektá</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Mustra e ring òf rooster riba pantaya miéntras un menu radial òf di toke ta aktivo. Menunan ta dispará tóg ku e overlay pagá.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu riba pantaya kreá ({0} selda asigná)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu riba pantaya kreá ({0} sel asigná)</value></data>
@@ -5050,7 +5050,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>E rondo, rooster òf bara di un menu miéntras e ta habrí.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>E nòmber di e kapa ora un kapa di shift ta aktivá, pa e tempu ku e kapa ei ta stipulá.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>E nòmber di e perfil ora e perfil kambia.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Si e kontrolnan virtual a sende òf paga djis awor, for di e atahó òf un makro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Si e kontrolnan virtual a sende òf paga djis awor, for di e atahó òf un makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>E nòmber di un aparato asigná ora e deskonektá.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>E nòmber di un aparato asigná ora e konektá.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiá adrès</value></data>

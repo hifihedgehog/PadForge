@@ -4155,7 +4155,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Ring, Raster oder Leiste eines Menüs, solange es geöffnet ist.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Der Name der Ebene, wenn eine Shift-Ebene aktiv wird, für die Dauer, die diese Ebene festlegt.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Der Name des Profils, wenn das Profil wechselt.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Ob die virtuellen Controller gerade ein- oder ausgeschaltet wurden, per Tastenkombination oder Makro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ob die virtuellen Controller gerade ein- oder ausgeschaltet wurden, per Tastenkombination oder Makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Der Name eines zugewiesenen Geräts, wenn es getrennt wird.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Der Name eines zugewiesenen Geräts, wenn es verbunden wird.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Adresse kopieren</value></data>
@@ -5162,9 +5162,9 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Bildschirmanzeigen, die PadForge während des Spielens einblendet. Das Deaktivieren ändert nie das Verhalten, sondern nur, ob sie angezeigt werden.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Umschaltebenen-Flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profilwechsel-Overlay</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controller an oder aus</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Hinweis Gerät getrennt</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Hinweis Gerät verbunden</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controller an oder aus</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Hinweis Gerät getrennt</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Hinweis Gerät verbunden</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Zeigt den Ring oder das Raster auf dem Bildschirm, solange ein Radial- oder Touch-Menü aktiv ist. Menüs lösen auch bei ausgeschaltetem Overlay aus.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>Bildschirmmenü erstellt ({0} belegte Felder)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>Bildschirmmenü erstellt ({0} belegtes Feld)</value></data>

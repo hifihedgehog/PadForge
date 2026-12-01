@@ -994,8 +994,8 @@ namespace PadForge.Tests
                 Shot("extras-gamemods.png", 680, () => page.Show("GameMods"));
                 ShotMore("GameMods", "extras-gamemods-more.png", 680);
 
-                // Five rows since the two device notes (#597), one of them on.
-                dash.EnableDeviceDisconnectedNote = true;
+                // Five rows since the two device overlays (#597), one of them on.
+                dash.EnableDeviceDisconnectedOverlay = true;
                 Shot("extras-overlays.png", 830, () => page.Show("Overlays"));
 
                 // The Web Controller serving, with its QR code.

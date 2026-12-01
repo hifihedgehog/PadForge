@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>ഒരു മെനു തുറന്നിരിക്കുമ്പോൾ അതിന്റെ റിംഗ്, ഗ്രിഡ് അല്ലെങ്കിൽ ബാർ.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>ഒരു ഷിഫ്റ്റ് ലെയർ ഓണാകുമ്പോൾ ആ ലെയർ നിശ്ചയിക്കുന്ന സമയത്തേക്ക് ആ ലെയറിന്റെ പേര്.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>പ്രൊഫൈൽ മാറുമ്പോൾ പ്രൊഫൈലിന്റെ പേര്.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>വെർച്വൽ കൺട്രോളറുകൾ ഇപ്പോൾ ഓണോ ഓഫോ ആയോ എന്ന്, ഷോർട്ട്കട്ടിൽ നിന്നോ മാക്രോയിൽ നിന്നോ.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>വെർച്വൽ കൺട്രോളറുകൾ ഇപ്പോൾ ഓണോ ഓഫോ ആയോ എന്ന്, ഷോർട്ട്കട്ടിൽ നിന്നോ മാക്രോയിൽ നിന്നോ.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>മാപ്പ് ചെയ്ത ഒരു ഉപകരണം ഡിസ്കണക്റ്റ് ആകുമ്പോൾ അതിന്റെ പേര്.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>മാപ്പ് ചെയ്ത ഒരു ഉപകരണം കണക്റ്റ് ആകുമ്പോൾ അതിന്റെ പേര്.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>വിലാസം പകർത്തുക</value></data>
@@ -5095,9 +5095,9 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>നിങ്ങൾ കളിക്കുമ്പോൾ PadForge കാണിക്കുന്ന ഓൺ-സ്ക്രീൻ സൂചകങ്ങൾ. ഒന്ന് ഓഫാക്കുന്നത് പെരുമാറ്റം മാറ്റില്ല, അത് കാണിക്കുമോ എന്നത് മാത്രമേ മാറൂ.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>ഷിഫ്റ്റ് ലെയർ ഫ്ലൈഔട്ട്</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>പ്രൊഫൈൽ സ്വിച്ച് ഓവർലേ</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>കൺട്രോളറുകൾ ഓൺ അല്ലെങ്കിൽ ഓഫ്</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>ഉപകരണം ഡിസ്കണക്റ്റ് ആയ അറിയിപ്പ്</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>ഉപകരണം കണക്റ്റ് ആയ അറിയിപ്പ്</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>കൺട്രോളറുകൾ ഓൺ അല്ലെങ്കിൽ ഓഫ്</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ഉപകരണം ഡിസ്കണക്റ്റ് ആയ അറിയിപ്പ്</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ഉപകരണം കണക്റ്റ് ആയ അറിയിപ്പ്</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>റേഡിയൽ അല്ലെങ്കിൽ ടച്ച് മെനു ഇടപഴകിയിരിക്കുമ്പോൾ ഓൺ-സ്ക്രീൻ റിംഗോ ഗ്രിഡോ കാണിക്കുക. ഓവർലേ ഓഫാണെങ്കിലും മെനുകൾ പ്രവർത്തിക്കും.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ഓൺ-സ്ക്രീൻ മെനു സൃഷ്ടിച്ചു ({0} ബൈൻഡ് ചെയ്ത സെല്ലുകൾ)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ഓൺ-സ്ക്രീൻ മെനു സൃഷ്ടിച്ചു ({0} ബൈൻഡ് ചെയ്ത സെൽ)</value></data>

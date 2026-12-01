@@ -5749,8 +5749,8 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="About_WiimoteLibDesc" xml:space="preserve"><value>Dokumentasyon sang behavior sang IR camera sang Wii kag sang Balance Board, hinimo ni Brian Peek.</value></data>
   <data name="About_JoyconSinger" xml:space="preserve"><value>joycon-singer</value></data>
   <data name="About_JoyconSingerDesc" xml:space="preserve"><value>Dokumentasyon sang wire format sang HD rumble sang Joy-Con, hinimo ni Sergey004. Ginbasa para sa mga detalye sang protocol lang.</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Pahibalo sang nag-disconnect nga device</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Pahibalo sang nag-connect nga device</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Pahibalo sang nag-disconnect nga device</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Pahibalo sang nag-connect nga device</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ipakita ang on-screen nga ring ukon grid samtang aktibo ang radial ukon touch nga menu. Nagapalupok pa gihapon ang mga menu bisan naka-off ang overlay.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>on-screen menu nga nahimo ({0} ka cell nga may binding)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>on-screen menu nga nahimo ({0} ka cell nga may binding)</value></data>
@@ -5758,7 +5758,7 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Workshop_Tr_MenuSurfaceNotSupported" xml:space="preserve"><value>wala ginasuportahan ang host surface sang menu ({0})</value></data>
   <data name="Workshop_Tr_MenuIconUnresolved" xml:space="preserve"><value>wala nakilala ang icon sang menu cell ({0}), gani ginapabilin sang cell ang iya text label</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Programa</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Kon nag-on ukon nag-off ang mga virtual controller, halin sa shortcut ukon sa macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Kon nag-on ukon nag-off ang mga virtual controller, halin sa shortcut ukon sa macro.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Gindugang sang {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Mga Setting sang {0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Magpili</value></data>
@@ -5850,7 +5850,7 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Bersyon sang app</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Runtime sang .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Bersyon sang SDL</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Naka-on ukon naka-off ang mga controller</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Naka-on ukon naka-off ang mga controller</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ginalista sang screen ang mga device nga may mapping nga wala naka-connect, sa mga ngalan nga ginapakita sang pahina nga Mga device, kag nagasiling Tanan naka-connect kon wala sing kulang.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Ginalista sang overlay ang mga device nga may mapping nga wala naka-connect, sa mga ngalan nga ginapakita sang pahina nga Mga device, kag nagasiling Tanan naka-connect kon wala sing kulang.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Overlay sa screen {0}</value></data>

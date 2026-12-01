@@ -5136,8 +5136,8 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol seva na klaien i stap bihain long konek bilong asistan na PadForge.exe --mcp, long Model Context Protocol a Series of LF Projects, LLC.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, we MCP C# SDK i sanap long en, long Microsoft.</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Tok taim masin i no konek moa</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Tok taim masin i konek</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Tok taim masin i no konek moa</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Tok taim masin i konek</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Soim ring o grid long skrin taim menu i raun o menu bilong tas i wok. Ol menu i kirap yet taim overlay i of.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu long skrin i kamap ({0} sel i gat mapin)</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menu i nogat sel i gat mapin</value></data>
@@ -5146,7 +5146,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Pad_Tab_Output" xml:space="preserve"><value>Aut</value></data>
   <data name="Macro_ScriptValue" xml:space="preserve"><value>Namba bilong skrip</value></data>
   <data name="Macro_DeviceConnection" xml:space="preserve"><value>Konek bilong masin</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Sapos ol virtual kontrola i on o of nau tasol, long shotkat o long makro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Sapos ol virtual kontrola i on o of nau tasol, long shotkat o long makro.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>{0} i putim dispela.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Ol seting bilong {0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Makim</value></data>
@@ -5204,7 +5204,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Mapping_RingConPull" xml:space="preserve"><value>Pulim Ring-Con</value></data>
   <data name="Mapping_MouseMotionX" xml:space="preserve"><value>Muv bilong maus X</value></data>
   <data name="Mapping_MouseMotionY" xml:space="preserve"><value>Muv bilong maus Y</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Kontrola i on o of</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrola i on o of</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay i soim ol masin i mapim we i no konek, long ol nem pes Ol masin i soim, na i tok Olgeta i konek taim i no gat wanpela i lus.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Overlay bilong skrin {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Putim overlay</value></data>

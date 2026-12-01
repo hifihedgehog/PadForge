@@ -472,7 +472,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>L'anell, la quadrícula o la barra d'un menú mentre és obert.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>El nom de la capa quan s'activa una capa, durant el temps que aquesta capa estableix.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>El nom del perfil quan canvia el perfil.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Si els comandaments virtuals s'acaben d'activar o desactivar, des de la drecera o una macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Si els comandaments virtuals s'acaben d'activar o desactivar, des de la drecera o una macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>El nom d'un dispositiu assignat quan es desconnecta.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>El nom d'un dispositiu assignat quan es connecta.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copia l'adreça</value></data>
@@ -5102,9 +5102,9 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indicadors en pantalla que PadForge mostra mentre jugues. Desactivar-ne un no canvia mai el comportament, només si es mostra.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Avís emergent de canvi de capa</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Superposició de canvi de perfil</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Comandaments activats o desactivats</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Avís de dispositiu desconnectat</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Avís de dispositiu connectat</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Comandaments activats o desactivats</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Avís de dispositiu desconnectat</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Avís de dispositiu connectat</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Mostra l'anell o la graella en pantalla mentre hi ha actiu un menú radial o tàctil. Els menús continuen funcionant amb la superposició desactivada.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menú en pantalla creat ({0} cel·les vinculades)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menú en pantalla creat ({0} cel·la vinculada)</value></data>

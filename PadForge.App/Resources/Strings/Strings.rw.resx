@@ -4005,7 +4005,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, MCP C# SDK yubakiyeho, byakozwe na Microsoft.</value></data>
   <data name="Macro_ScriptValue" xml:space="preserve"><value>Agaciro ka script</value></data>
   <data name="Macro_DeviceConnection" xml:space="preserve"><value>Guhuzwa kw'igikoresho</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Niba kontorola z'ikoranabuhanga zimaze gufungurwa cyangwa kuzimwa, biturutse ku nzira ya bugufi cyangwa kuri macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Niba kontorola z'ikoranabuhanga zimaze gufungurwa cyangwa kuzimwa, biturutse ku nzira ya bugufi cyangwa kuri macro.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Cyongeweho na {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Igenamiterere rya {0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Hitamo</value></data>

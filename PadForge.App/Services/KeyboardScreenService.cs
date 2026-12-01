@@ -941,14 +941,14 @@ namespace PadForge.Services
         // One walk's readings and the copy of the device list they are made
         // from, kept between passes so a pass makes neither again. The names
         // and the line a pass joins from them are new each pass.
-        private readonly List<DeviceNoteReading> _offlineReadings = new();
+        private readonly List<DeviceOverlayReading> _offlineReadings = new();
         private Engine.Data.UserDevice[] _offlineRows;
 
         /// <summary>The mapped devices that are not connected, by the name
         /// the Devices list shows, in the order they are assigned, or a line
-        /// that says none is (#600 item 43). "Mapped" is the device notes'
+        /// that says none is (#600 item 43). "Mapped" is the device overlays'
         /// own reading (<see cref="InputService.ReadMappedDevices"/>): a
-        /// device a person plugs in or a program adds, as the device notes
+        /// device a person plugs in or a program adds, as the device overlays
         /// count them, assigned to a controller that exists and is
         /// on.</summary>
         internal string OfflineDevicesText()
@@ -957,7 +957,7 @@ namespace PadForge.Services
             return OfflineDevicesText(_offlineReadings, device => InputService.LocalizedDeviceName(SettingsManager.FindDeviceByInstanceGuid(device)));
         }
 
-        internal static string OfflineDevicesText(IReadOnlyList<DeviceNoteReading> mapped, Func<Guid, string> nameOf)
+        internal static string OfflineDevicesText(IReadOnlyList<DeviceOverlayReading> mapped, Func<Guid, string> nameOf)
         {
             var names = new List<string>();
             foreach (var reading in mapped)

@@ -453,7 +453,7 @@ namespace PadForge.Services
                 }
                 string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "INF", inf);
                 // From here the device leaves and comes back on Windows'
-                // driver: the connection notes wait for it to settle (#600
+                // driver: the connection overlays wait for it to settle (#600
                 // item 42). A take-back refused above changed nothing.
                 PadForge.Engine.OwnDrops.Settle();
                 // Removing the package has Windows restart the node on its
@@ -679,7 +679,7 @@ namespace PadForge.Services
                 }
 
                 // From here the device leaves and comes back on another
-                // driver: the connection notes wait for it to settle (#600
+                // driver: the connection overlays wait for it to settle (#600
                 // item 42). A bind refused above changed nothing.
                 PadForge.Engine.OwnDrops.Settle();
 

@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>کھلے ہونے کے دوران مینیو کا رِنگ، گرڈ یا بار۔</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>شفٹ لیئر آن ہونے پر لیئر کا نام، اتنی دیر کے لیے جتنی وہ لیئر طے کرتی ہے۔</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>پروفائل بدلنے پر پروفائل کا نام۔</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>ورچوئل کنٹرولرز ابھی آن ہوئے یا آف، شارٹ کٹ یا میکرو سے۔</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ورچوئل کنٹرولرز ابھی آن ہوئے یا آف، شارٹ کٹ یا میکرو سے۔</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>میپ شدہ آلے کا نام جب وہ منقطع ہو۔</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>میپ شدہ آلے کا نام جب وہ منسلک ہو۔</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>پتہ کاپی کریں</value></data>
@@ -5218,9 +5218,9 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>اسکرین پر نظر آنے والے اشارے جو PadForge کھیلنے کے دوران دکھاتا ہے۔ کسی کو آف کرنے سے طرز عمل کبھی نہیں بدلتا، صرف یہ بدلتا ہے کہ وہ دکھایا جائے یا نہیں۔</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>شفٹ لیئر فلائی آؤٹ</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>پروفائل تبدیلی اوورلے</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>کنٹرولرز آن یا آف</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>آلہ منقطع ہونے کا نوٹ</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>آلہ منسلک ہونے کا نوٹ</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>کنٹرولرز آن یا آف</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>آلہ منقطع ہونے کا نوٹ</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>آلہ منسلک ہونے کا نوٹ</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>جب ریڈیل یا ٹچ مینو فعال ہو تو اسکرین پر حلقہ یا گرڈ دکھائیں۔ اوورلے آف ہونے پر بھی مینوز چلتے ہیں۔</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>اسکرین مینو بنایا گیا ({0} بندھے ہوئے خانے)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>اسکرین مینو بنایا گیا ({0} بندھا ہوا خانہ)</value></data>

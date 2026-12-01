@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Menuens ring, gitter eller bjælke, mens den er åben.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Lagets navn, når et skiftelag slås til, i den tid laget angiver.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profilens navn, når profilen skifter.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Om de virtuelle controllere netop er slået til eller fra, med genvejen eller en makro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Om de virtuelle controllere netop er slået til eller fra, med genvejen eller en makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>En tildelt enheds navn, når den kobles fra.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>En tildelt enheds navn, når den tilsluttes.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopier adresse</value></data>
@@ -5218,9 +5218,9 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indikatorer på skærmen, som PadForge viser, mens du spiller. At slå en fra ændrer aldrig funktionen, kun om den bliver vist.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Pop op-panel for skiftelag</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Overlay ved profilskift</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controllere slået til eller fra</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Note om frakoblet enhed</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Note om tilsluttet enhed</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controllere slået til eller fra</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Note om frakoblet enhed</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Note om tilsluttet enhed</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Vis ringen eller gitteret på skærmen, mens en radial menu eller berøringsmenu er aktiv. Menuer udløses stadig, når overlayet er slået fra.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu på skærmen oprettet ({0} bundne celler)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu på skærmen oprettet ({0} bundet celle)</value></data>

@@ -472,7 +472,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Duara, gridi au upau wa menyu ikiwa wazi.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Jina la tabaka linapowashwa tabaka la shift, kwa muda ambao tabaka hilo huweka.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Jina la wasifu unapobadilika.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Iwapo vidhibiti pepe vimewashwa au kuzimwa tu, kutoka kwa njia ya mkato au makro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Iwapo vidhibiti pepe vimewashwa au kuzimwa tu, kutoka kwa njia ya mkato au makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Jina la kifaa kilichoramaniwa kinapotenganishwa.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Jina la kifaa kilichoramaniwa kinapounganishwa.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Nakili Anwani</value></data>
@@ -5100,9 +5100,9 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Viashiria vya skrini ambavyo PadForge huonyesha unapocheza. Kuzima kimoja hakubadilishi tabia kamwe, ila tu kama kinaonyeshwa au la.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Dirisha la Tabaka la Shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Overlay ya Kubadilisha Wasifu</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Vidhibiti Vimewashwa au Kuzimwa</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Arifa ya Kifaa Kutenganishwa</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Arifa ya Kifaa Kuunganishwa</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Vidhibiti Vimewashwa au Kuzimwa</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Arifa ya Kifaa Kutenganishwa</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Arifa ya Kifaa Kuunganishwa</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Onyesha pete au gridi kwenye skrini wakati menyu ya mviringo au ya mguso inatumika. Menyu bado hutekelezwa ikiwa overlay imezimwa.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menyu ya skrini imeundwa (seli {0} zenye ramani)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menyu ya skrini imeundwa (seli {0} yenye ramani)</value></data>

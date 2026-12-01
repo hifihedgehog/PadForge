@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Prstenec, mriežka alebo lišta ponuky, kým je otvorená.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Názov vrstvy pri zapnutí vrstvy Shift na čas, ktorý si vrstva nastaví.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Názov profilu pri zmene profilu.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Či sa virtuálne ovládače práve zapli alebo vypli, skratkou alebo makrom.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Či sa virtuálne ovládače práve zapli alebo vypli, skratkou alebo makrom.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Názov namapovaného zariadenia pri jeho odpojení.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Názov namapovaného zariadenia pri jeho pripojení.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopírovať adresu</value></data>
@@ -5218,9 +5218,9 @@ PadForge nemohol zapísať podrobnosti do súboru crash.log vedľa súboru PadFo
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indikátory na obrazovke, ktoré PadForge zobrazuje počas hrania. Vypnutie niektorého z nich nikdy nemení správanie, iba to, či sa zobrazí.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Panel vrstvy Shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Prekrytie prepnutia profilu</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Zapnutie alebo vypnutie ovládačov</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Oznámenie o odpojení zariadenia</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Oznámenie o pripojení zariadenia</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Zapnutie alebo vypnutie ovládačov</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Oznámenie o odpojení zariadenia</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Oznámenie o pripojení zariadenia</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Zobrazuje kruh alebo mriežku na obrazovke, kým je aktívna kruhová alebo dotyková ponuka. Ponuky sa spúšťajú aj pri vypnutom prekrytí.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ponuka na obrazovke vytvorená (priradené bunky: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ponuka na obrazovke vytvorená (priradené bunky: {0})</value></data>

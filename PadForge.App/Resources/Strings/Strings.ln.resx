@@ -5493,7 +5493,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions mpe DependencyInjection.Abstractions, oyo MCP C# SDK etongami likolo na yango, na Microsoft.</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Programme</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Ezali koyebisa soki ba manette virtuelle epeli to ezimi sikoyo, uta na raccourci to na macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ezali koyebisa soki ba manette virtuelle epeli to ezimi sikoyo, uta na raccourci to na macro.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Ebakisami na {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Ba paramètre ya {0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Kopona</value></data>

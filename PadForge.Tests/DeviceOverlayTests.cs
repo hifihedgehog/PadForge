@@ -18,33 +18,33 @@ using PadForge.Services;
 using PadForge.ViewModels;
 using PadForge.Views;
 using Xunit;
-using Kind = PadForge.Services.DeviceNoteKind;
+using Kind = PadForge.Services.DeviceOverlayKind;
 using Strings = PadForge.Resources.Strings.Strings;
 
 namespace PadForge.Tests
 {
     /// <summary>
-    /// The rule for one device of the device notes (#597, #600 item 42),
-    /// <see cref="DeviceNoteDirector.Decide"/>: what is said of a mapped
+    /// The rule for one device of the device overlays (#597, #600 item 42),
+    /// <see cref="DeviceOverlayDirector.Decide"/>: what is said of a mapped
     /// device that disconnects or connects, and when. Pure, so each test
     /// names what a walk reads at each moment and reads what is said.
     /// </summary>
-    public class DeviceNoteDecisionTests
+    public class DeviceOverlayDecisionTests
     {
         /// <summary>One device read every quarter second, and what was said
         /// of it with the moment it was said. <see cref="Own"/> is the stamp
         /// of PadForge's own work that covers it, and <see cref="Screen"/>
-        /// what the note on screen says of it.</summary>
+        /// what the overlay on screen says of it.</summary>
         private sealed class Device
         {
-            public DeviceNoteState State;
+            public DeviceOverlayState State;
             public bool Drops = true, Returns = true, Waiting;
             public long Now;
-            public long Own = DeviceNoteDirector.Never, OwnRow = DeviceNoteDirector.Never;
-            public DeviceNoteScreen Screen;
+            public long Own = DeviceOverlayDirector.Never, OwnRow = DeviceOverlayDirector.Never;
+            public DeviceOverlayScreen Screen;
             public readonly List<string> Said = new List<string>();
 
-            public Device(bool online) => State = DeviceNoteState.Seed(online, 0);
+            public Device(bool online) => State = DeviceOverlayState.Seed(online, 0);
 
             /// <summary>Reads the device as online or not until the clock
             /// stands at <paramref name="untilMs"/>.</summary>
@@ -52,8 +52,8 @@ namespace PadForge.Tests
             {
                 while (Now < untilMs)
                 {
-                    Now += DeviceNoteDirector.WalkMs;
-                    var (next, note, inPlace) = DeviceNoteDirector.Decide(State, online, Now, Drops, Returns, Waiting, Own, Screen, OwnRow);
+                    Now += DeviceOverlayDirector.WalkMs;
+                    var (next, note, inPlace) = DeviceOverlayDirector.Decide(State, online, Now, Drops, Returns, Waiting, Own, Screen, OwnRow);
                     State = next;
                     if (note != Kind.None) Said.Add(Now + " " + note + (inPlace ? " in place" : ""));
                 }
@@ -84,14 +84,14 @@ namespace PadForge.Tests
             var device = new Device(online: false).Read(false, 60_000);
             Assert.Empty(device.Said);
             // That absence was never seen to begin, so it is no drop.
-            Assert.Equal(DeviceNoteDirector.Never, device.State.Drop1);
+            Assert.Equal(DeviceOverlayDirector.Never, device.State.Drop1);
 
             device.Read(true, 61_000);
             Assert.Equal(new[] { "60250 Connected" }, device.Said);
         }
 
-        /// <summary>One new note for a device in ten seconds. A return
-        /// inside that time, with no note on screen to change, is said when
+        /// <summary>One new overlay for a device in ten seconds. A return
+        /// inside that time, with no overlay on screen to change, is said when
         /// the time ends, so the last thing said of the device is
         /// true.</summary>
         [Fact]
@@ -108,7 +108,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>A return that ends inside the ten seconds is never said
-        /// as a new note: what the user was told last still stands. Its
+        /// as a new overlay: what the user was told last still stands. Its
         /// drop counts.</summary>
         [Fact]
         public void AChangeThatEndsInsideTheTenSeconds_IsNeverSaid_AndItsDropCounts()
@@ -131,7 +131,7 @@ namespace PadForge.Tests
                 "250 Disconnected", "10250 Connected", "20250 Disconnected", "30250 Connected", "40250 KeepsDisconnecting",
             }, device.Said);
             Assert.Equal(3, device.State.KeepsCount);
-            Assert.Equal(40_250 + DeviceNoteDirector.SilenceMs, device.State.SilentUntil);
+            Assert.Equal(40_250 + DeviceOverlayDirector.SilenceMs, device.State.SilentUntil);
 
             // Five minutes in which it comes and goes and nothing is said.
             device.Said.Clear();
@@ -157,13 +157,13 @@ namespace PadForge.Tests
             for (int i = 0; i < 5; i++)
                 device.Read(false, device.Now + 1000).Read(true, device.Now + 11_000);
             // The second drop falls inside the ten seconds of the return's
-            // note: counted, not said.
+            // overlay: counted, not said.
             Assert.Equal(new[] { "1250 Disconnected", "11250 Connected", "25250 KeepsDisconnecting" }, device.Said);
             Assert.Equal(3, device.State.KeepsCount);
         }
 
         [Fact]
-        public void ThreeDropsOverMoreThanAMinute_AreThreePlainNotes()
+        public void ThreeDropsOverMoreThanAMinute_AreThreePlainOverlays()
         {
             var device = new Device(online: true)
                 .Read(false, 2000).Read(true, 40_000)
@@ -171,11 +171,11 @@ namespace PadForge.Tests
                 .Read(false, 82_000);
             Assert.DoesNotContain(device.Said, s => s.EndsWith("KeepsDisconnecting", StringComparison.Ordinal));
             Assert.Equal(3, device.Said.Count(s => s.EndsWith(" Disconnected", StringComparison.Ordinal)));
-            Assert.Equal(DeviceNoteDirector.Never, device.State.SilentUntil);
+            Assert.Equal(DeviceOverlayDirector.Never, device.State.SilentUntil);
         }
 
-        /// <summary>The count is one note too, so a third drop that comes
-        /// inside the ten seconds of the last note is said when they end,
+        /// <summary>The count is one overlay too, so a third drop that comes
+        /// inside the ten seconds of the last overlay is said when they end,
         /// and a drop while it waits adds to the count.</summary>
         [Fact]
         public void TheCount_WaitsOutTheTenSeconds_AndGrowsWhileItWaits()
@@ -193,19 +193,19 @@ namespace PadForge.Tests
             Assert.Single(device.Said);
             device.Read(true, 11_000);
             Assert.Equal(new[] { "250 Disconnected", "10250 KeepsDisconnecting" }, device.Said);
-            Assert.Equal(10_250 + DeviceNoteDirector.SilenceMs, device.State.SilentUntil);
+            Assert.Equal(10_250 + DeviceOverlayDirector.SilenceMs, device.State.SilentUntil);
         }
 
-        /// <summary>A note that is off is taken as said: it uses up no ten
+        /// <summary>An overlay that is off is taken as said: it uses up no ten
         /// seconds, and nothing is owed when it is turned on.</summary>
         [Fact]
-        public void ANoteThatIsOff_IsTakenAsSaid()
+        public void AnOverlayThatIsOff_IsTakenAsSaid()
         {
             var returnsOnly = new Device(online: true) { Drops = false };
             returnsOnly.Read(false, 3000);
             Assert.Empty(returnsOnly.Said);
             Assert.False(returnsOnly.State.Told);
-            Assert.Equal(DeviceNoteDirector.Never, returnsOnly.State.LastNote);
+            Assert.Equal(DeviceOverlayDirector.Never, returnsOnly.State.LastNote);
             returnsOnly.Read(true, 4000);
             Assert.Equal(new[] { "3250 Connected" }, returnsOnly.Said);
 
@@ -213,17 +213,17 @@ namespace PadForge.Tests
             dropsOnly.Read(false, 2000).Read(true, 4000);
             Assert.Equal(new[] { "250 Disconnected" }, dropsOnly.Said);
             Assert.True(dropsOnly.State.Told);
-            // Turned on now, the note has nothing to say of that return.
+            // Turned on now, the overlay has nothing to say of that return.
             dropsOnly.Returns = true;
             dropsOnly.Read(true, 30_000);
             Assert.Single(dropsOnly.Said);
         }
 
-        /// <summary>With the Device Disconnected Note off, three drops in a
+        /// <summary>With the Device Disconnected Overlay off, three drops in a
         /// minute still quiet the device for five minutes, and no line
         /// shows.</summary>
         [Fact]
-        public void WithTheDisconnectedNoteOff_ThreeDropsQuietTheDeviceWithNoLine()
+        public void WithTheDisconnectedOverlayOff_ThreeDropsQuietTheDeviceWithNoLine()
         {
             var device = new Device(online: true) { Drops = false };
             device.Read(false, 2000).Read(true, 20_000)
@@ -240,7 +240,7 @@ namespace PadForge.Tests
         /// decided. A drop that outlasts the wait is said after it, and one
         /// that ends inside it never is.</summary>
         [Fact]
-        public void WhileNotesWait_AnAbsenceKeepsItsStart_AndNothingIsDecided()
+        public void WhileOverlaysWait_AnAbsenceKeepsItsStart_AndNothingIsDecided()
         {
             var outlasts = new Device(online: true) { Waiting = true };
             outlasts.Read(false, 6000);
@@ -256,7 +256,7 @@ namespace PadForge.Tests
             ends.Waiting = false;
             ends.Read(true, 30_000);
             Assert.Empty(ends.Said);
-            Assert.Equal(DeviceNoteDirector.Never, ends.State.Drop1);
+            Assert.Equal(DeviceOverlayDirector.Never, ends.State.Drop1);
         }
 
         // ── PadForge's own work ────────────────────────────────────────
@@ -275,7 +275,7 @@ namespace PadForge.Tests
                 device.Read(false, device.Now + 2000).Read(true, device.Now + 3000);
             }
             Assert.Empty(device.Said);
-            Assert.Equal(DeviceNoteDirector.Never, device.State.Drop1);
+            Assert.Equal(DeviceOverlayDirector.Never, device.State.Drop1);
             Assert.False(device.State.KeepsOwed);
             Assert.True(device.State.Told);
         }
@@ -314,7 +314,7 @@ namespace PadForge.Tests
         {
             var device = new Device(online: true) { OwnRow = 900 }.Read(true, 1000).Read(false, 61_000);
             Assert.Empty(device.Said);
-            Assert.Equal(DeviceNoteDirector.Never, device.State.Drop1);
+            Assert.Equal(DeviceOverlayDirector.Never, device.State.Drop1);
             device.Read(true, 62_000);
             Assert.Empty(device.Said);
 
@@ -333,7 +333,7 @@ namespace PadForge.Tests
         {
             var device = new Device(online: true) { OwnRow = 900 }.Read(true, 1000).Read(false, 2000);
             // The row's return ends the stamp (UserDevice.IsOnline).
-            device.OwnRow = DeviceNoteDirector.Never;
+            device.OwnRow = DeviceOverlayDirector.Never;
             device.Read(true, 3000).Read(false, 3250);
             Assert.Equal(new[] { "3250 Disconnected" }, device.Said);
             Assert.Equal(3250, device.State.Drop1);
@@ -355,7 +355,7 @@ namespace PadForge.Tests
             device.OwnRow = 2100;
             device.Read(true, 2250).Read(false, 2500);
             Assert.Empty(device.Said);
-            Assert.Equal(DeviceNoteDirector.Never, device.State.Drop1);
+            Assert.Equal(DeviceOverlayDirector.Never, device.State.Drop1);
         }
 
         /// <summary>A row that comes back ends its own-drop stamp even when
@@ -375,18 +375,18 @@ namespace PadForge.Tests
             Assert.Equal(PadForge.Engine.OwnDrops.Never, PadForge.Engine.OwnDrops.RowAt(row.InstanceGuid));
         }
 
-        // ── the note on screen ─────────────────────────────────────────
+        // ── the overlay on screen ─────────────────────────────────────────
 
-        /// <summary>While the note on screen names the device alone, the
-        /// note follows it in place with no ten seconds to wait: back, away
+        /// <summary>While the overlay on screen names the device alone, the
+        /// overlay follows it in place with no ten seconds to wait: back, away
         /// again, back, and the third drop turns it to the count, which
         /// then grows in place.</summary>
         [Fact]
-        public void TheNoteOnScreen_TurnsToTheReturn_BackToTheDrop_AndToTheCount()
+        public void TheOverlayOnScreen_TurnsToTheReturn_BackToTheDrop_AndToTheCount()
         {
             var device = new Device(online: true).Read(false, 250);
             Assert.Equal(new[] { "250 Disconnected" }, device.Said);
-            device.Screen = DeviceNoteScreen.Alone;
+            device.Screen = DeviceOverlayScreen.Alone;
             device.Read(false, 1000).Read(true, 1250);
             device.Read(true, 2000).Read(false, 2250);
             device.Read(false, 2500).Read(true, 2750);
@@ -396,33 +396,33 @@ namespace PadForge.Tests
                 "250 Disconnected", "1250 IsBack in place", "2250 Disconnected in place", "2750 IsBack in place", "3250 KeepsDisconnecting in place",
             }, device.Said);
             Assert.Equal(3, device.State.KeepsCount);
-            Assert.Equal(3250 + DeviceNoteDirector.SilenceMs, device.State.SilentUntil);
+            Assert.Equal(3250 + DeviceOverlayDirector.SilenceMs, device.State.SilentUntil);
 
             // Its count on screen grows with each drop, and its returns
             // leave it as it is.
-            device.Screen = DeviceNoteScreen.Keeps;
+            device.Screen = DeviceOverlayScreen.Keeps;
             device.Read(true, 3500).Read(false, 3750).Read(true, 4000);
             Assert.Equal("3750 KeepsDisconnecting in place", device.Said.Last());
             Assert.Equal(4, device.State.KeepsCount);
 
             // Gone from the screen: the silence.
-            device.Screen = DeviceNoteScreen.None;
+            device.Screen = DeviceOverlayScreen.None;
             device.Said.Clear();
             device.Read(false, 5000).Read(true, 6000);
             Assert.Empty(device.Said);
         }
 
-        /// <summary>The turn to "is back" belongs to the drop note, so the
-        /// Device Disconnected Note gates it, not the connected one.</summary>
+        /// <summary>The turn to "is back" belongs to the drop overlay, so the
+        /// Device Disconnected Overlay gates it, not the connected one.</summary>
         [Fact]
-        public void TheTurnInPlace_FollowsTheDisconnectedNote()
+        public void TheTurnInPlace_FollowsTheDisconnectedOverlay()
         {
             var noReturns = new Device(online: true) { Returns = false }.Read(false, 250);
-            noReturns.Screen = DeviceNoteScreen.Alone;
+            noReturns.Screen = DeviceOverlayScreen.Alone;
             noReturns.Read(true, 500);
             Assert.Equal(new[] { "250 Disconnected", "500 IsBack in place" }, noReturns.Said);
 
-            var noDrops = new Device(online: true) { Drops = false, Screen = DeviceNoteScreen.Alone };
+            var noDrops = new Device(online: true) { Drops = false, Screen = DeviceOverlayScreen.Alone };
             noDrops.Read(false, 250).Read(true, 500);
             Assert.DoesNotContain(noDrops.Said, s => s.EndsWith("in place", StringComparison.Ordinal));
         }
@@ -434,11 +434,11 @@ namespace PadForge.Tests
         public void ADeviceOfABurstOnScreen_TurnsInPlace_AndItsCountWaits()
         {
             var device = new Device(online: true).Read(false, 250);
-            device.Screen = DeviceNoteScreen.InBurst;
+            device.Screen = DeviceOverlayScreen.InBurst;
             device.Read(true, 500).Read(false, 750).Read(true, 1000).Read(false, 1250);
             Assert.Equal(new[] { "250 Disconnected", "500 IsBack in place", "750 Disconnected in place", "1000 IsBack in place", "1250 Disconnected in place" }, device.Said);
             Assert.True(device.State.KeepsOwed);
-            device.Screen = DeviceNoteScreen.None;
+            device.Screen = DeviceOverlayScreen.None;
             device.Read(false, 12_000);
             Assert.Equal("11250 KeepsDisconnecting", device.Said.Last());
         }
@@ -455,29 +455,29 @@ namespace PadForge.Tests
             // up to 9000.
             while (device.Now < 9000)
             {
-                device.Own = device.Now + DeviceNoteDirector.WalkMs;
-                device.Read(false, device.Now + DeviceNoteDirector.WalkMs);
+                device.Own = device.Now + DeviceOverlayDirector.WalkMs;
+                device.Read(false, device.Now + DeviceOverlayDirector.WalkMs);
             }
             // The bring-up ended at 9000. The row returns at 10000.
             device.Read(false, 9750).Read(true, 30_000);
             Assert.Empty(device.Said);
-            Assert.Equal(DeviceNoteDirector.Never, device.State.Drop1);
+            Assert.Equal(DeviceOverlayDirector.Never, device.State.Drop1);
         }
     }
 
     /// <summary>
-    /// The walk of the device notes (#597), <see cref="DeviceNoteDirector"/>,
+    /// The walk of the device overlays (#597), <see cref="DeviceOverlayDirector"/>,
     /// read with no window and no engine: what it says of the rows a test
     /// hands it, and all the times it says nothing.
     /// </summary>
-    public class DeviceNoteDirectorTests
+    public class DeviceOverlayDirectorTests
     {
         /// <summary>The mapped rows, the clock, what the flyout allows, and
         /// the lines the director answered with.</summary>
         private sealed class Stage
         {
-            public readonly DeviceNoteDirector Director = new DeviceNoteDirector();
-            public readonly List<DeviceNoteReading> Mapped = new List<DeviceNoteReading>();
+            public readonly DeviceOverlayDirector Director = new DeviceOverlayDirector();
+            public readonly List<DeviceOverlayReading> Mapped = new List<DeviceOverlayReading>();
             public readonly Dictionary<Guid, string> Names = new Dictionary<Guid, string>();
             public readonly List<string> Said = new List<string>();
             public readonly List<string> Quieted = new List<string>();
@@ -494,9 +494,9 @@ namespace PadForge.Tests
             /// or a count four seconds, a return two), the walk is told it is
             /// up, and a line in place gives it its time again unless only
             /// the count grew. Off, <see cref="Free"/> is set by hand and no
-            /// note is ever up.</summary>
+            /// overlay is ever up.</summary>
             public bool Screen;
-            private long _upUntil = DeviceNoteDirector.Never;
+            private long _upUntil = DeviceOverlayDirector.Never;
 
             public Stage() => Director.Silenced = (device, drops) => Quieted.Add(Names[device]);
 
@@ -504,17 +504,17 @@ namespace PadForge.Tests
             {
                 var device = Guid.NewGuid();
                 Names[device] = name;
-                Mapped.Add(new DeviceNoteReading(device, online, slots, raises));
+                Mapped.Add(new DeviceOverlayReading(device, online, slots, raises));
                 return device;
             }
 
             /// <summary>The device's row as the next walk reads it, with the
             /// stamps of PadForge's own work that cover every row and that
             /// name it.</summary>
-            public void Set(Guid device, bool online, long own = DeviceNoteDirector.Never, long ownRow = DeviceNoteDirector.Never)
+            public void Set(Guid device, bool online, long own = DeviceOverlayDirector.Never, long ownRow = DeviceOverlayDirector.Never)
             {
                 int at = Mapped.FindIndex(r => r.Device == device);
-                Mapped[at] = new DeviceNoteReading(device, online, Mapped[at].Slots, Mapped[at].RaisesNotes, own, ownRow);
+                Mapped[at] = new DeviceOverlayReading(device, online, Mapped[at].Slots, Mapped[at].RaisesNotes, own, ownRow);
             }
 
             public void Remove(Guid device) => Mapped.RemoveAll(r => r.Device == device);
@@ -545,7 +545,7 @@ namespace PadForge.Tests
             {
                 while (Now < untilMs)
                 {
-                    Now += DeviceNoteDirector.WalkMs;
+                    Now += DeviceOverlayDirector.WalkMs;
                     Tick();
                 }
                 return this;
@@ -587,7 +587,7 @@ namespace PadForge.Tests
             stage.Director.Mark(100_000);
 
             // The engine has listed nothing yet.
-            stage.RowsReadAt = DeviceNoteDirector.Never;
+            stage.RowsReadAt = DeviceOverlayDirector.Never;
             stage.Walk(100_500);
             Assert.False(stage.Director.Knows(pad));
 
@@ -638,7 +638,7 @@ namespace PadForge.Tests
 
         /// <summary>A profile switch changes what is mapped. Every device is
         /// read as for the first time, so the devices the new profile maps
-        /// raise no note for being connected or away.</summary>
+        /// raise no overlay for being connected or away.</summary>
         [Fact]
         public void AProfileSwitch_ReadsEveryDeviceAsForTheFirstTime()
         {
@@ -660,11 +660,11 @@ namespace PadForge.Tests
             Assert.Equal(new[] { "30750 Connected Wheel" }, stage.Said);
         }
 
-        /// <summary>While the profile flyout runs its own lines the notes
+        /// <summary>While the profile flyout runs its own lines the overlays
         /// wait: a drop that outlasts it is said once the flyout is free,
         /// and one that ends before then never is.</summary>
         [Fact]
-        public void WhileTheProfileFlyoutShows_NotesWait()
+        public void WhileTheProfileFlyoutShows_OverlaysWait()
         {
             var stage = new Stage();
             var pad = stage.Add("Pad", online: true, slots: 1);
@@ -751,7 +751,7 @@ namespace PadForge.Tests
             Assert.True(stage.Director.Knows(pad));
 
             stage.Now += 60_000;
-            long wake = stage.Now + DeviceNoteDirector.WalkMs;
+            long wake = stage.Now + DeviceOverlayDirector.WalkMs;
             stage.Set(pad, false);
             stage.RowsReadAt = 9000;
             stage.Walk(wake);
@@ -825,7 +825,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>The line names the controller a drop left with no
-        /// device connected. A row that raises no note of its own, such as
+        /// device connected. A row that raises no overlay of its own, such as
         /// a merged keyboard row, still counts as a device the controller
         /// has.</summary>
         [Fact]
@@ -859,29 +859,29 @@ namespace PadForge.Tests
         public void EmptiedSlot_IsTheLowestControllerLeftWithNoDeviceConnected()
         {
             Guid a = Guid.NewGuid(), b = Guid.NewGuid(), c = Guid.NewGuid();
-            var rows = new List<DeviceNoteReading>
+            var rows = new List<DeviceOverlayReading>
             {
-                new DeviceNoteReading(a, false, 0b0110, true),
-                new DeviceNoteReading(b, true, 0b0010, true),
-                new DeviceNoteReading(c, false, 0b0100, false),
+                new DeviceOverlayReading(a, false, 0b0110, true),
+                new DeviceOverlayReading(b, true, 0b0010, true),
+                new DeviceOverlayReading(c, false, 0b0100, false),
             };
             // Slot 1 has b. Slot 2 has only c, which is away too.
-            Assert.Equal(2, DeviceNoteDirector.EmptiedSlot(rows, a));
+            Assert.Equal(2, DeviceOverlayDirector.EmptiedSlot(rows, a));
             // With c online the device left nothing empty.
-            rows[2] = new DeviceNoteReading(c, true, 0b0100, false);
-            Assert.Equal(-1, DeviceNoteDirector.EmptiedSlot(rows, a));
+            rows[2] = new DeviceOverlayReading(c, true, 0b0100, false);
+            Assert.Equal(-1, DeviceOverlayDirector.EmptiedSlot(rows, a));
             // A device that is back has left nothing empty, and neither has
             // one that is mapped nowhere.
-            rows[0] = new DeviceNoteReading(a, true, 0b0110, true);
-            Assert.Equal(-1, DeviceNoteDirector.EmptiedSlot(rows, a));
-            Assert.Equal(-1, DeviceNoteDirector.EmptiedSlot(rows, Guid.NewGuid()));
+            rows[0] = new DeviceOverlayReading(a, true, 0b0110, true);
+            Assert.Equal(-1, DeviceOverlayDirector.EmptiedSlot(rows, a));
+            Assert.Equal(-1, DeviceOverlayDirector.EmptiedSlot(rows, Guid.NewGuid()));
         }
 
         /// <summary>The rows that are no connections: Twitch Chat, a
         /// microphone's voice phrases, Game Telemetry, a keyboard screen, an
         /// overlay. They come and go and nothing is said.</summary>
         [Fact]
-        public void ARowThatIsNoConnection_NeverRaisesANote()
+        public void ARowThatIsNoConnection_NeverRaisesAnOverlay()
         {
             var stage = new Stage();
             var chat = stage.Add("Twitch Chat", online: true, raises: false);
@@ -956,7 +956,7 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void WithBothNotesOff_NothingIsKept_AndANoteTurnedOnStartsFromWhatIsTrueThen()
+        public void WithBothOverlaysOff_NothingIsKept_AndAnOverlayTurnedOnStartsFromWhatIsTrueThen()
         {
             var stage = new Stage { Drops = false, Returns = false };
             var pad = stage.Add("Pad", online: true);
@@ -972,7 +972,7 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void ALineWhoseNoteWasTurnedOffWhileItWaited_IsNotSaid()
+        public void ALineWhoseOverlayWasTurnedOffWhileItWaited_IsNotSaid()
         {
             var stage = new Stage { Free = false };
             var pad = stage.Add("Pad", online: true);
@@ -987,7 +987,7 @@ namespace PadForge.Tests
 
         /// <summary>A device that keeps disconnecting gets its line once,
         /// with one word to the diagnostics log, and the same word with no
-        /// line while the Device Disconnected Note is off.</summary>
+        /// line while the Device Disconnected Overlay is off.</summary>
         [Fact]
         public void ADeviceThatKeepsDisconnecting_GetsOneLineAndOneWordToTheLog()
         {
@@ -1010,13 +1010,13 @@ namespace PadForge.Tests
             }
         }
 
-        // ── the note on screen and PadForge's own work ─────────────────
+        // ── the overlay on screen and PadForge's own work ─────────────────
 
         /// <summary>A drop is said half a second after the walk that reads
-        /// it, and while its note shows, the pad's return turns the same
-        /// note to "is back" with no new note (#600 item 42).</summary>
+        /// it, and while its overlay shows, the pad's return turns the same
+        /// overlay to "is back" with no new overlay (#600 item 42).</summary>
         [Fact]
-        public void TheNoteOnScreen_TurnsToTheReturnInPlace()
+        public void TheOverlayOnScreen_TurnsToTheReturnInPlace()
         {
             var stage = new Stage { Screen = true };
             var pad = stage.Add("DualSense", online: true);
@@ -1027,8 +1027,8 @@ namespace PadForge.Tests
             stage.Walk(30_000);
             Assert.Equal(new[] { "1750 Disconnected DualSense empties 0", "2500 IsBack DualSense in place" }, stage.Said);
 
-            // Once the note has left, a return waits out the ten seconds and
-            // is a note of its own.
+            // Once the overlay has left, a return waits out the ten seconds and
+            // is an overlay of its own.
             stage.Said.Clear();
             stage.Set(pad, false);
             stage.Walk(30_250);
@@ -1061,9 +1061,9 @@ namespace PadForge.Tests
             Assert.Equal("DualSense,T.16000M", stage.Named.Last());
         }
 
-        /// <summary>A pad that drops three times while its note shows turns
-        /// the note to the count, which grows in place without giving the
-        /// note more time.</summary>
+        /// <summary>A pad that drops three times while its overlay shows turns
+        /// the overlay to the count, which grows in place without giving the
+        /// overlay more time.</summary>
         [Fact]
         public void TheCount_ComesInPlace_AndGrows()
         {
@@ -1108,7 +1108,7 @@ namespace PadForge.Tests
             }
             Assert.Empty(stage.Said);
             Assert.Empty(stage.Quieted);
-            Assert.Equal(DeviceNoteDirector.Never, stage.Director.StateOf(pad).Drop1);
+            Assert.Equal(DeviceOverlayDirector.Never, stage.Director.StateOf(pad).Drop1);
 
             // The next drop with no stamp is said.
             stage.Set(pad, false);
@@ -1116,11 +1116,11 @@ namespace PadForge.Tests
             Assert.Single(stage.Said);
         }
 
-        /// <summary>A device's count of drops that waits behind another note
+        /// <summary>A device's count of drops that waits behind another overlay
         /// counts every drop while it waits, and shows the count it reached
         /// when its turn comes.</summary>
         [Fact]
-        public void ACountThatWaitsBehindANote_CountsEveryDropWhileItWaits()
+        public void ACountThatWaitsBehindAnOverlay_CountsEveryDropWhileItWaits()
         {
             var stage = new Stage();
             var pad = stage.Add("Pad", online: true);
@@ -1134,7 +1134,7 @@ namespace PadForge.Tests
             stage.Set(pad, true);
             stage.Walk(40_000);
 
-            // Another device's note is up. The third drop is decided and its
+            // Another device's overlay is up. The third drop is decided and its
             // line waits, and the pad drops a fourth time while it waits.
             stage.Free = false;
             stage.Set(pad, false);
@@ -1150,7 +1150,7 @@ namespace PadForge.Tests
             Assert.Equal("43250 KeepsDisconnecting Pad times 4", stage.Said.Last());
         }
 
-        /// <summary>A drop's line that waits behind another note names the
+        /// <summary>A drop's line that waits behind another overlay names the
         /// controller it left empty as that controller is when the line
         /// shows: a device that came online on it since leaves it named by
         /// nothing.</summary>
@@ -1213,11 +1213,11 @@ namespace PadForge.Tests
     }
 
     /// <summary>
-    /// The words of the device notes (#597). They read the string table, so
+    /// The words of the device overlays (#597). They read the string table, so
     /// they run with the tests that change the language.
     /// </summary>
     [Collection("CultureSwitching")]
-    public class DeviceNoteTextTests
+    public class DeviceOverlayTextTests
     {
         private static string English(string key)
         {
@@ -1236,23 +1236,23 @@ namespace PadForge.Tests
             // A burst names the devices it took (#600 item 42).
             Assert.Equal("{0} devices disconnected: {1}", English("Main_DevicesDisconnectedNamed_Format"));
             Assert.Equal("{0} devices connected: {1}", English("Main_DevicesConnectedNamed_Format"));
-            // The Notes board's words: the count grows in the same note
+            // The Overlays board's words: the count grows in the same overlay
             // (#600 item 42).
             Assert.Equal("{0} dropped {1} times in a minute", English("Main_DeviceKeepsDisconnecting_Format"));
             Assert.Equal("{0} is back", English("Main_DeviceIsBack_Format"));
             Assert.Equal("{0} devices are back: {1}", English("Main_DevicesAreBack_Format"));
-            Assert.Equal("Device Disconnected Note", English("Dashboard_DeviceDisconnectedNote"));
-            Assert.Equal("Device Connected Note", English("Dashboard_DeviceConnectedNote"));
+            Assert.Equal("Device Disconnected Note", English("Dashboard_DeviceDisconnectedOverlay"));
+            Assert.Equal("Device Connected Note", English("Dashboard_DeviceConnectedOverlay"));
         }
 
         [Fact]
-        public void ALine_TakesTheFormItsNoteCallsFor()
+        public void ALine_TakesTheFormItsOverlayCallsFor()
         {
             var s = Strings.Instance;
             var pad = Guid.NewGuid();
             var burst = new[] { "DualSense", "T.16000M", "G29" };
             string Text(Kind kind, int count, string controller = null, int battery = -1, int slot = -1)
-                => DeviceNoteDirector.Text(new DeviceNote(kind, count, count == 1 ? pad : Guid.Empty, slot) { Times = 3 }, count == 1 ? "DualSense" : null, controller, battery,
+                => DeviceOverlayDirector.Text(new DeviceOverlayLine(kind, count, count == 1 ? pad : Guid.Empty, slot) { Times = 3 }, count == 1 ? "DualSense" : null, controller, battery,
                     count == 1 ? null : burst.Take(count).ToArray());
 
             Assert.Equal(string.Format(s.Main_DeviceDisconnected_Format, "DualSense"), Text(Kind.Disconnected, 1));
@@ -1293,8 +1293,8 @@ namespace PadForge.Tests
                 System.Globalization.CultureInfo.CurrentUICulture = System.Globalization.CultureInfo.GetCultureInfo("ja");
                 string separator = Strings.Instance.Search_WhereSeparator;
                 Assert.NotEqual(", ", separator);
-                var note = new DeviceNote(Kind.Disconnected, 2, Guid.Empty, -1, new[] { Guid.NewGuid(), Guid.NewGuid() });
-                string line = DeviceNoteDirector.Text(note, null, null, -1, new[] { "DualSense", "G29" });
+                var note = new DeviceOverlayLine(Kind.Disconnected, 2, Guid.Empty, -1, new[] { Guid.NewGuid(), Guid.NewGuid() });
+                string line = DeviceOverlayDirector.Text(note, null, null, -1, new[] { "DualSense", "G29" });
                 Assert.Equal(string.Format(Strings.Instance.Main_DevicesDisconnectedNamed_Format, 2, "DualSense" + separator + "G29"), line);
             }
             finally
@@ -1305,13 +1305,13 @@ namespace PadForge.Tests
     }
 
     /// <summary>
-    /// The device notes (#597) in the app: which rows are mapped and which of
-    /// them raise a note, the two switches in the settings file and in a
+    /// The device overlays (#597) in the app: which rows are mapped and which of
+    /// them raise an overlay, the two switches in the settings file and in a
     /// profile, the Overlays switch that counts them, and the wiring of the
     /// walk, read from the source where no engine runs in a test.
     /// </summary>
     [Collection("SettingsManagerStatics")]
-    public class DeviceNoteWiringTests : IDisposable
+    public class DeviceOverlayWiringTests : IDisposable
     {
         private readonly SettingsCollection _savedSettings = SettingsManager.UserSettings;
         private readonly DeviceCollection _savedDevices = SettingsManager.UserDevices;
@@ -1394,7 +1394,7 @@ namespace PadForge.Tests
 
         // ── which rows ─────────────────────────────────────────────────
 
-        /// <summary>The rows that raise a note are the ones the Devices page
+        /// <summary>The rows that raise an overlay are the ones the Devices page
         /// counts as connected devices. A row PadForge or an extra feeds
         /// raises none, online or not.</summary>
         [Theory]
@@ -1416,34 +1416,34 @@ namespace PadForge.Tests
         [InlineData("aggregate://keyboards", InputDeviceType.Keyboard, false)]
         [InlineData("aggregate://mice", InputDeviceType.Mouse, false)]
         [InlineData(@"\\?\HID#VID_046D&PID_C33F&Col02#8&4&0&0001#{4d1e55b2-f16f-11cf-88cb-001111000030}", InputDeviceType.ConsumerControl, false)]
-        public void OnlyARowTheDevicesPageCountsAsADevice_RaisesANote(string path, int type, bool raises)
+        public void OnlyARowTheDevicesPageCountsAsADevice_RaisesAnOverlay(string path, int type, bool raises)
         {
             foreach (bool online in new[] { true, false })
             {
                 var ud = new UserDevice { InstanceGuid = Guid.NewGuid(), InstanceName = "Row", DevicePath = path, CapType = type, IsOnline = online };
-                Assert.Equal(raises, InputService.RaisesDeviceNotes(ud));
+                Assert.Equal(raises, InputService.RaisesDeviceOverlays(ud));
                 // The Devices page's own rule, which Home's count shares.
                 Assert.Equal(raises, DeviceRowViewModel.IsCountedDevice(path, PadForge.Common.DeviceTypeGlyph.KeyFor(type)));
             }
-            Assert.False(InputService.RaisesDeviceNotes(null));
-            Assert.False(InputService.RaisesDeviceNotes(new UserDevice { InstanceGuid = Guid.Empty, DevicePath = HidPath, CapType = InputDeviceType.Gamepad }));
+            Assert.False(InputService.RaisesDeviceOverlays(null));
+            Assert.False(InputService.RaisesDeviceOverlays(new UserDevice { InstanceGuid = Guid.Empty, DevicePath = HidPath, CapType = InputDeviceType.Gamepad }));
         }
 
         // ── a device a program adds ───────────────────────────────────
 
         /// <summary>Walks the director over the mapped rows for
         /// <paramref name="ms"/>, as the interface's timer does, and gives
-        /// each note it answers with.</summary>
-        private static List<(Kind Kind, Guid Device)> WalkNotes(DeviceNoteDirector director, ref long now, long ms,
+        /// each overlay it answers with.</summary>
+        private static List<(Kind Kind, Guid Device)> WalkNotes(DeviceOverlayDirector director, ref long now, long ms,
             bool drops, bool returns)
         {
             var said = new List<(Kind, Guid)>();
-            var read = new List<DeviceNoteReading>();
+            var read = new List<DeviceOverlayReading>();
             UserDevice[] rows = null;
             long until = now + ms;
             while (now < until)
             {
-                now += DeviceNoteDirector.WalkMs;
+                now += DeviceOverlayDirector.WalkMs;
                 InputService.ReadMappedDevices(read, ref rows);
                 var note = director.Tick(now, now, read, drops, returns, waiting: false, free: true, shown: false);
                 if (note.Kind != Kind.None) said.Add((note.Kind, note.Device));
@@ -1452,12 +1452,12 @@ namespace PadForge.Tests
         }
 
         /// <summary>A mapped device a plugin, a script, an assistant, the
-        /// Test Controller or a replay adds raises its notes as hardware
+        /// Test Controller or a replay adds raises its overlays as hardware
         /// does, each under its own switch. One on no controller raises
         /// none, nor does a virtual controller of PadForge's own, and the
         /// Devices page's count leaves both kinds out as before.</summary>
         [Fact]
-        public void AMappedProgramDevice_RaisesItsNotes_AsHardwareDoes()
+        public void AMappedProgramDevice_RaisesItsOverlays_AsHardwareDoes()
         {
             foreach (var (drops, returns) in new[] { (true, true), (true, false), (false, true) })
             {
@@ -1466,12 +1466,12 @@ namespace PadForge.Tests
                 var test = Device("Test Controller 1", "program://builtin/1a2b", online: true, InputDeviceType.Gamepad, 3);
                 var loose = Device("Loose Pad", "program://script/2c3d", online: true, InputDeviceType.Gamepad);
                 var output = Device("ViGEm Virtual Gamepad", HidPath, online: true, InputDeviceType.Gamepad, 0);
-                Assert.True(InputService.RaisesDeviceNotes(pad));
-                Assert.True(InputService.RaisesDeviceNotes(test));
-                Assert.False(InputService.RaisesDeviceNotes(output));
+                Assert.True(InputService.RaisesDeviceOverlays(pad));
+                Assert.True(InputService.RaisesDeviceOverlays(test));
+                Assert.False(InputService.RaisesDeviceOverlays(output));
                 Assert.False(DeviceRowViewModel.IsCountedDevice(pad.DevicePath, "Gamepad"));
 
-                var director = new DeviceNoteDirector();
+                var director = new DeviceOverlayDirector();
                 long now = Environment.TickCount64;
                 Assert.Empty(WalkNotes(director, ref now, 7000, drops, returns));
 
@@ -1535,7 +1535,7 @@ namespace PadForge.Tests
                 // The walk's clock starts behind the PC's, so the stamps of
                 // PadForge's own work, made on the PC's clock, are read as
                 // fresh once it is set to that clock below.
-                var director = new DeviceNoteDirector();
+                var director = new DeviceOverlayDirector();
                 long now = Environment.TickCount64 - 10_000;
                 Assert.Empty(WalkNotes(director, ref now, 7000, true, true));
 
@@ -1626,7 +1626,7 @@ namespace PadForge.Tests
             var ghost = Guid.NewGuid();
             SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = ghost, MapTo = 3 });
 
-            var read = new List<DeviceNoteReading> { new DeviceNoteReading(Guid.NewGuid(), true, 1, true) };
+            var read = new List<DeviceOverlayReading> { new DeviceOverlayReading(Guid.NewGuid(), true, 1, true) };
             UserDevice[] rows = null;
             InputService.ReadMappedDevices(read, ref rows);
 
@@ -1662,27 +1662,27 @@ namespace PadForge.Tests
             var s = Strings.Instance;
 
             Assert.Equal(string.Format(s.Main_DeviceDisconnected_Format, pad.ResolvedName),
-                svc.DeviceNoteText(new DeviceNote(Kind.Disconnected, 1, pad.InstanceGuid, -1)));
+                svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Disconnected, 1, pad.InstanceGuid, -1)));
             Assert.False(string.IsNullOrEmpty(vm.Pads[3].SlotLabel));
             Assert.Equal(string.Format(s.Main_DeviceDisconnectedLast_Format, pad.ResolvedName, vm.Pads[3].SlotLabel),
-                svc.DeviceNoteText(new DeviceNote(Kind.Disconnected, 1, pad.InstanceGuid, 3)));
+                svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Disconnected, 1, pad.InstanceGuid, 3)));
 
             // No level known, then one.
             Assert.Equal(string.Format(s.Main_DeviceConnected_Format, pad.ResolvedName),
-                svc.DeviceNoteText(new DeviceNote(Kind.Connected, 1, pad.InstanceGuid, -1)));
+                svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Connected, 1, pad.InstanceGuid, -1)));
             pad.InputState = new CustomInputState { BatteryPercent = 64 };
             Assert.Equal(string.Format(s.Main_DeviceConnectedBattery_Format, pad.ResolvedName, 64),
-                svc.DeviceNoteText(new DeviceNote(Kind.Connected, 1, pad.InstanceGuid, -1)));
+                svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Connected, 1, pad.InstanceGuid, -1)));
 
             // A name the user gave the device is the one the list shows.
             pad.DisplayName = "Player One";
             Assert.Equal(string.Format(s.Main_DeviceKeepsDisconnecting_Format, "Player One", 4),
-                svc.DeviceNoteText(new DeviceNote(Kind.KeepsDisconnecting, 1, pad.InstanceGuid, -1) { Times = 4 }));
+                svc.DeviceOverlayText(new DeviceOverlayLine(Kind.KeepsDisconnecting, 1, pad.InstanceGuid, -1) { Times = 4 }));
             Assert.Equal(string.Format(s.Main_DeviceIsBack_Format, "Player One"),
-                svc.DeviceNoteText(new DeviceNote(Kind.IsBack, 1, pad.InstanceGuid, -1) { InPlace = true }));
+                svc.DeviceOverlayText(new DeviceOverlayLine(Kind.IsBack, 1, pad.InstanceGuid, -1) { InPlace = true }));
 
             // A device with no row has no line.
-            Assert.Null(svc.DeviceNoteText(new DeviceNote(Kind.Disconnected, 1, Guid.NewGuid(), -1)));
+            Assert.Null(svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Disconnected, 1, Guid.NewGuid(), -1)));
 
             // A burst names each device it took, as the list does, and
             // leaves out one that has no row (#600 item 42). One left alone
@@ -1690,89 +1690,117 @@ namespace PadForge.Tests
             var stick = Device("T.16000M", "XInput#8", online: false, InputDeviceType.Joystick, 1);
             var gone = Guid.NewGuid();
             Assert.Equal(string.Format(s.Main_DevicesDisconnectedNamed_Format, 2, "Player One, T.16000M"),
-                svc.DeviceNoteText(new DeviceNote(Kind.Disconnected, 3, Guid.Empty, -1, new[] { pad.InstanceGuid, gone, stick.InstanceGuid })));
+                svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Disconnected, 3, Guid.Empty, -1, new[] { pad.InstanceGuid, gone, stick.InstanceGuid })));
             Assert.Equal(string.Format(s.Main_DevicesConnectedNamed_Format, 2, "T.16000M, Player One"),
-                svc.DeviceNoteText(new DeviceNote(Kind.Connected, 2, Guid.Empty, -1, new[] { stick.InstanceGuid, pad.InstanceGuid })));
+                svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Connected, 2, Guid.Empty, -1, new[] { stick.InstanceGuid, pad.InstanceGuid })));
             Assert.Equal(string.Format(s.Main_DeviceDisconnected_Format, "T.16000M"),
-                svc.DeviceNoteText(new DeviceNote(Kind.Disconnected, 2, Guid.Empty, -1, new[] { gone, stick.InstanceGuid })));
-            Assert.Null(svc.DeviceNoteText(new DeviceNote(Kind.Disconnected, 2, Guid.Empty, -1, new[] { gone, Guid.NewGuid() })));
+                svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Disconnected, 2, Guid.Empty, -1, new[] { gone, stick.InstanceGuid })));
+            Assert.Null(svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Disconnected, 2, Guid.Empty, -1, new[] { gone, Guid.NewGuid() })));
         }
 
         // ── the two switches ───────────────────────────────────────────
 
         [Fact]
-        public void BothNotesShipOff_InTheAppTheSettingsFileAndAProfile()
+        public void BothOverlaysShipOff_InTheAppTheSettingsFileAndAProfile()
         {
             var vm = new DashboardViewModel();
-            Assert.False(vm.EnableDeviceDisconnectedNote);
-            Assert.False(vm.EnableDeviceConnectedNote);
-            Assert.False(new AppSettingsData().EnableDeviceDisconnectedNote);
-            Assert.False(new AppSettingsData().EnableDeviceConnectedNote);
-            Assert.False(new ProfileData().EnableDeviceDisconnectedNote);
-            Assert.False(new ProfileData().EnableDeviceConnectedNote);
+            Assert.False(vm.EnableDeviceDisconnectedOverlay);
+            Assert.False(vm.EnableDeviceConnectedOverlay);
+            Assert.False(new AppSettingsData().EnableDeviceDisconnectedOverlay);
+            Assert.False(new AppSettingsData().EnableDeviceConnectedOverlay);
+            Assert.False(new ProfileData().EnableDeviceDisconnectedOverlay);
+            Assert.False(new ProfileData().EnableDeviceConnectedOverlay);
 
             // The reset puts each back to off, and tells the page so.
-            vm.EnableDeviceDisconnectedNote = true;
-            vm.EnableDeviceConnectedNote = true;
+            vm.EnableDeviceDisconnectedOverlay = true;
+            vm.EnableDeviceConnectedOverlay = true;
             var raised = new List<string>();
             vm.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
-            vm.ResetSettingCommand.Execute(nameof(DashboardViewModel.EnableDeviceDisconnectedNote));
-            Assert.False(vm.EnableDeviceDisconnectedNote);
-            Assert.True(vm.EnableDeviceConnectedNote);
-            vm.ResetSettingCommand.Execute(nameof(DashboardViewModel.EnableDeviceConnectedNote));
-            Assert.False(vm.EnableDeviceConnectedNote);
-            Assert.Contains(nameof(DashboardViewModel.EnableDeviceDisconnectedNote), raised);
-            Assert.Contains(nameof(DashboardViewModel.EnableDeviceConnectedNote), raised);
-            Assert.True(DashboardViewModel.CanResetSetting(nameof(DashboardViewModel.EnableDeviceDisconnectedNote)));
-            Assert.True(DashboardViewModel.CanResetSetting(nameof(DashboardViewModel.EnableDeviceConnectedNote)));
+            vm.ResetSettingCommand.Execute(nameof(DashboardViewModel.EnableDeviceDisconnectedOverlay));
+            Assert.False(vm.EnableDeviceDisconnectedOverlay);
+            Assert.True(vm.EnableDeviceConnectedOverlay);
+            vm.ResetSettingCommand.Execute(nameof(DashboardViewModel.EnableDeviceConnectedOverlay));
+            Assert.False(vm.EnableDeviceConnectedOverlay);
+            Assert.Contains(nameof(DashboardViewModel.EnableDeviceDisconnectedOverlay), raised);
+            Assert.Contains(nameof(DashboardViewModel.EnableDeviceConnectedOverlay), raised);
+            Assert.True(DashboardViewModel.CanResetSetting(nameof(DashboardViewModel.EnableDeviceDisconnectedOverlay)));
+            Assert.True(DashboardViewModel.CanResetSetting(nameof(DashboardViewModel.EnableDeviceConnectedOverlay)));
         }
 
         /// <summary>Each switch round-trips through the settings file, for
-        /// the app and inside a profile, and a file from before the notes
+        /// the app and inside a profile, and a file from before the overlays
         /// reads both off.</summary>
         [Fact]
-        public void TheSettingsFile_KeepsBothNotes_ForTheAppAndPerProfile()
+        public void TheSettingsFile_KeepsBothOverlays_ForTheAppAndPerProfile()
         {
             var app = new XmlSerializer(typeof(AppSettingsData));
             foreach (var (drops, returns) in new[] { (true, false), (false, true), (true, true), (false, false) })
             {
                 var written = new StringWriter();
-                app.Serialize(written, new AppSettingsData { EnableDeviceDisconnectedNote = drops, EnableDeviceConnectedNote = returns });
+                app.Serialize(written, new AppSettingsData { EnableDeviceDisconnectedOverlay = drops, EnableDeviceConnectedOverlay = returns });
                 var back = (AppSettingsData)app.Deserialize(new StringReader(written.ToString()));
-                Assert.Equal((drops, returns), (back.EnableDeviceDisconnectedNote, back.EnableDeviceConnectedNote));
+                Assert.Equal((drops, returns), (back.EnableDeviceDisconnectedOverlay, back.EnableDeviceConnectedOverlay));
             }
 
             var profile = new XmlSerializer(typeof(ProfileData));
             foreach (var (drops, returns) in new[] { (true, false), (false, true) })
             {
                 var written = new StringWriter();
-                profile.Serialize(written, new ProfileData { Id = "p", Name = "Game", EnableDeviceDisconnectedNote = drops, EnableDeviceConnectedNote = returns });
+                profile.Serialize(written, new ProfileData { Id = "p", Name = "Game", EnableDeviceDisconnectedOverlay = drops, EnableDeviceConnectedOverlay = returns });
                 var back = (ProfileData)profile.Deserialize(new StringReader(written.ToString()));
-                Assert.Equal((drops, returns), (back.EnableDeviceDisconnectedNote, back.EnableDeviceConnectedNote));
+                Assert.Equal((drops, returns), (back.EnableDeviceDisconnectedOverlay, back.EnableDeviceConnectedOverlay));
             }
 
-            // A file from before the notes: neither element, both off, and
+            // A file from before the overlays: neither element, both off, and
             // the three overlays as they were.
             var written3 = new StringWriter();
-            profile.Serialize(written3, new ProfileData { Id = "old", Name = "Old", EnableDeviceDisconnectedNote = true, EnableDeviceConnectedNote = true });
+            profile.Serialize(written3, new ProfileData { Id = "old", Name = "Old", EnableDeviceDisconnectedOverlay = true, EnableDeviceConnectedOverlay = true });
             string old = Regex.Replace(written3.ToString(), @"\s*<EnableDevice(Disconnected|Connected)Note>true</EnableDevice(Disconnected|Connected)Note>", "");
             Assert.DoesNotContain("DeviceDisconnectedNote", old, StringComparison.Ordinal);
             Assert.DoesNotContain("DeviceConnectedNote", old, StringComparison.Ordinal);
             var before = (ProfileData)profile.Deserialize(new StringReader(old));
-            Assert.False(before.EnableDeviceDisconnectedNote || before.EnableDeviceConnectedNote);
+            Assert.False(before.EnableDeviceDisconnectedOverlay || before.EnableDeviceConnectedOverlay);
             Assert.True(before.EnableMenuOverlay && before.EnableShiftLayerFlyout && before.EnableProfileOverlay);
+        }
+
+        /// <summary>The switches took the overlays' names in #623, and the
+        /// file kept the names it has held since #600, so every settings
+        /// file and profile saved before still loads its switches, and one
+        /// saved now opens in a build from before.</summary>
+        [Fact]
+        public void TheRenamedSwitches_KeepTheirSavedNames()
+        {
+            var app = new StringWriter();
+            new XmlSerializer(typeof(AppSettingsData)).Serialize(app, new AppSettingsData
+            {
+                EnableDeviceDisconnectedOverlay = true, EnableDeviceConnectedOverlay = true, EnableControllersOverlay = false,
+            });
+            var profile = new StringWriter();
+            new XmlSerializer(typeof(ProfileData)).Serialize(profile, new ProfileData
+            {
+                Id = "p", Name = "Game", EnableDeviceDisconnectedOverlay = true, EnableDeviceConnectedOverlay = true, EnableControllersOverlay = false,
+            });
+            foreach (string file in new[] { app.ToString(), profile.ToString() })
+            {
+                Assert.Contains("<EnableDeviceDisconnectedNote>true</EnableDeviceDisconnectedNote>", file, StringComparison.Ordinal);
+                Assert.Contains("<EnableDeviceConnectedNote>true</EnableDeviceConnectedNote>", file, StringComparison.Ordinal);
+                Assert.Contains("<EnableControllersNote>false</EnableControllersNote>", file, StringComparison.Ordinal);
+                Assert.DoesNotContain("<EnableDeviceDisconnectedOverlay>", file, StringComparison.Ordinal);
+                Assert.DoesNotContain("<EnableDeviceConnectedOverlay>", file, StringComparison.Ordinal);
+                Assert.DoesNotContain("<EnableControllersOverlay>", file, StringComparison.Ordinal);
+            }
         }
 
         /// <summary>The load, the save, the profile's three mirrors and the
         /// mark that the file changed. A field one of them drops is the
         /// failure a round trip of the data class alone cannot see.</summary>
         [Fact]
-        public void EveryLegOfTheSettingsPipeline_CarriesBothNotes()
+        public void EveryLegOfTheSettingsPipeline_CarriesBothOverlays()
         {
             string settings = ExtrasPageTests.RepoText("PadForge.App", "Services", "SettingsService.cs");
             string input = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
             string window = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs");
-            foreach (string name in new[] { "EnableDeviceDisconnectedNote", "EnableDeviceConnectedNote" })
+            foreach (string name in new[] { "EnableDeviceDisconnectedOverlay", "EnableDeviceConnectedOverlay" })
             {
                 // The app's part: load and save.
                 Assert.Contains("_mainVm.Dashboard." + name + " = appSettings." + name + ";", settings, StringComparison.Ordinal);
@@ -1792,45 +1820,45 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void AProfileSwitch_CarriesBothNotes()
+        public void AProfileSwitch_CarriesBothOverlays()
         {
             var (vm, svc) = Arrange();
             var profile = new ProfileData { Id = "p1", Name = "Game A" };
             SettingsManager.Profiles.Add(profile);
             SettingsManager.ActiveProfileId = "p1";
 
-            vm.Dashboard.EnableDeviceDisconnectedNote = true;
-            vm.Dashboard.EnableDeviceConnectedNote = false;
+            vm.Dashboard.EnableDeviceDisconnectedOverlay = true;
+            vm.Dashboard.EnableDeviceConnectedOverlay = false;
             svc.SaveActiveProfileState();
-            Assert.True(profile.EnableDeviceDisconnectedNote);
-            Assert.False(profile.EnableDeviceConnectedNote);
+            Assert.True(profile.EnableDeviceDisconnectedOverlay);
+            Assert.False(profile.EnableDeviceConnectedOverlay);
 
             var incoming = new ProfileData
             {
                 Id = "p2", Name = "Game B",
                 SlotCreated = (bool[])SettingsManager.SlotCreated.Clone(),
                 SlotEnabled = (bool[])SettingsManager.SlotEnabled.Clone(),
-                EnableDeviceDisconnectedNote = false,
-                EnableDeviceConnectedNote = true,
+                EnableDeviceDisconnectedOverlay = false,
+                EnableDeviceConnectedOverlay = true,
             };
             svc.ApplyProfile(incoming);
-            Assert.False(vm.Dashboard.EnableDeviceDisconnectedNote);
-            Assert.True(vm.Dashboard.EnableDeviceConnectedNote);
+            Assert.False(vm.Dashboard.EnableDeviceDisconnectedOverlay);
+            Assert.True(vm.Dashboard.EnableDeviceConnectedOverlay);
         }
 
-        /// <summary>A profile switch forgets what the notes knew, so the
+        /// <summary>A profile switch forgets what the overlays knew, so the
         /// devices the new profile maps are read as for the first
         /// time.</summary>
         [Fact]
-        public void AProfileSwitch_ForgetsWhatTheNotesKnew()
+        public void AProfileSwitch_ForgetsWhatTheOverlaysKnew()
         {
             var (_, svc) = Arrange();
             var pad = Device("Pad", HidPath, online: true, InputDeviceType.Gamepad, 0);
-            var read = new List<DeviceNoteReading>();
+            var read = new List<DeviceOverlayReading>();
             UserDevice[] rows = null;
             InputService.ReadMappedDevices(read, ref rows);
-            svc.DeviceNotes.Tick(1000, 1000, read, noteDrops: true, noteReturns: true, waiting: false, free: true);
-            Assert.True(svc.DeviceNotes.Knows(pad.InstanceGuid));
+            svc.DeviceOverlays.Tick(1000, 1000, read, noteDrops: true, noteReturns: true, waiting: false, free: true);
+            Assert.True(svc.DeviceOverlays.Knows(pad.InstanceGuid));
 
             svc.ApplyProfile(new ProfileData
             {
@@ -1838,78 +1866,78 @@ namespace PadForge.Tests
                 SlotCreated = (bool[])SettingsManager.SlotCreated.Clone(),
                 SlotEnabled = (bool[])SettingsManager.SlotEnabled.Clone(),
             });
-            Assert.False(svc.DeviceNotes.Knows(pad.InstanceGuid));
+            Assert.False(svc.DeviceOverlays.Knows(pad.InstanceGuid));
         }
 
         // ── the Overlays switch ────────────────────────────────────────
 
-        /// <summary>The Overlays switch counts the two notes: it is on while
+        /// <summary>The Overlays switch counts the two overlays: it is on while
         /// any of the five rows is, and it brings back the rows it turned
         /// off. The first time, with nothing remembered, it turns on the
-        /// three overlays and neither note.</summary>
+        /// three overlays and neither overlay.</summary>
         [Fact]
-        public void TheOverlaysSwitch_CountsTheNotes_AndStillStartsWithTheThreeOverlays()
+        public void TheOverlaysSwitch_CountsTheOverlays_AndStillStartsWithTheThreeOverlays()
         {
-            // The controllers on or off note (#600 item 42) starts on, as
+            // The controllers on or off overlay (#600 item 42) starts on, as
             // the three overlays do.
             Assert.Equal(39, DashboardViewModel.OverlaysStartingSet);
             Assert.Equal(63, DashboardViewModel.OverlaysAllBits);
-            Assert.Equal(8, DashboardViewModel.DeviceDisconnectedNoteBit);
-            Assert.Equal(16, DashboardViewModel.DeviceConnectedNoteBit);
-            Assert.Equal(32, DashboardViewModel.ControllersNoteBit);
+            Assert.Equal(8, DashboardViewModel.DeviceDisconnectedOverlayBit);
+            Assert.Equal(16, DashboardViewModel.DeviceConnectedOverlayBit);
+            Assert.Equal(32, DashboardViewModel.ControllersOverlayBit);
 
-            // On with one note alone.
-            var vm = new DashboardViewModel { EnableMenuOverlay = false, EnableShiftLayerFlyout = false, EnableProfileOverlay = false, EnableControllersNote = false };
+            // On with one overlay alone.
+            var vm = new DashboardViewModel { EnableMenuOverlay = false, EnableShiftLayerFlyout = false, EnableProfileOverlay = false, EnableControllersOverlay = false };
             Assert.False(vm.OverlaysAnyEnabled);
             var raised = new List<string>();
             vm.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
-            vm.EnableDeviceConnectedNote = true;
+            vm.EnableDeviceConnectedOverlay = true;
             Assert.True(vm.OverlaysAnyEnabled);
             Assert.Contains(nameof(DashboardViewModel.OverlaysAnyEnabled), raised);
             // Home's count of the extras in use follows it.
             Assert.Contains(nameof(DashboardViewModel.ExtrasInUseCount), raised);
 
-            // Off remembers the note, and on brings back that row alone.
+            // Off remembers the overlay, and on brings back that row alone.
             vm.OverlaysAnyEnabled = false;
-            Assert.False(vm.EnableDeviceConnectedNote);
-            Assert.Equal(DashboardViewModel.DeviceConnectedNoteBit, vm.OverlaysLastShown);
+            Assert.False(vm.EnableDeviceConnectedOverlay);
+            Assert.Equal(DashboardViewModel.DeviceConnectedOverlayBit, vm.OverlaysLastShown);
             vm.OverlaysAnyEnabled = true;
-            Assert.True(vm.EnableDeviceConnectedNote);
-            Assert.False(vm.EnableDeviceDisconnectedNote || vm.EnableMenuOverlay || vm.EnableShiftLayerFlyout || vm.EnableProfileOverlay || vm.EnableControllersNote);
+            Assert.True(vm.EnableDeviceConnectedOverlay);
+            Assert.False(vm.EnableDeviceDisconnectedOverlay || vm.EnableMenuOverlay || vm.EnableShiftLayerFlyout || vm.EnableProfileOverlay || vm.EnableControllersOverlay);
 
             // All six, off and on again.
-            vm.EnableMenuOverlay = vm.EnableShiftLayerFlyout = vm.EnableProfileOverlay = vm.EnableDeviceDisconnectedNote = vm.EnableControllersNote = true;
+            vm.EnableMenuOverlay = vm.EnableShiftLayerFlyout = vm.EnableProfileOverlay = vm.EnableDeviceDisconnectedOverlay = vm.EnableControllersOverlay = true;
             vm.OverlaysAnyEnabled = false;
             Assert.Equal(DashboardViewModel.OverlaysAllBits, vm.OverlaysLastShown);
-            Assert.False(vm.EnableDeviceDisconnectedNote || vm.EnableDeviceConnectedNote);
+            Assert.False(vm.EnableDeviceDisconnectedOverlay || vm.EnableDeviceConnectedOverlay);
             vm.OverlaysAnyEnabled = true;
             Assert.True(vm.EnableMenuOverlay && vm.EnableShiftLayerFlyout && vm.EnableProfileOverlay
-                && vm.EnableDeviceDisconnectedNote && vm.EnableDeviceConnectedNote && vm.EnableControllersNote);
+                && vm.EnableDeviceDisconnectedOverlay && vm.EnableDeviceConnectedOverlay && vm.EnableControllersOverlay);
 
             // With nothing remembered: the three overlays and the
-            // controllers note, and no device note.
-            var fresh = new DashboardViewModel { EnableMenuOverlay = false, EnableShiftLayerFlyout = false, EnableProfileOverlay = false, EnableControllersNote = false };
+            // controllers overlay, and no device overlay.
+            var fresh = new DashboardViewModel { EnableMenuOverlay = false, EnableShiftLayerFlyout = false, EnableProfileOverlay = false, EnableControllersOverlay = false };
             Assert.Equal(0, fresh.OverlaysLastShown);
             fresh.OverlaysAnyEnabled = true;
-            Assert.True(fresh.EnableMenuOverlay && fresh.EnableShiftLayerFlyout && fresh.EnableProfileOverlay && fresh.EnableControllersNote);
-            Assert.False(fresh.EnableDeviceDisconnectedNote || fresh.EnableDeviceConnectedNote);
+            Assert.True(fresh.EnableMenuOverlay && fresh.EnableShiftLayerFlyout && fresh.EnableProfileOverlay && fresh.EnableControllersOverlay);
+            Assert.False(fresh.EnableDeviceDisconnectedOverlay || fresh.EnableDeviceConnectedOverlay);
 
             // What is remembered is held to the six rows.
             fresh.OverlaysLastShown = 0xFF;
             Assert.Equal(63, fresh.OverlaysLastShown);
 
             // The reset beside the switch: each row at its default.
-            vm.EnableControllersNote = false;
+            vm.EnableControllersOverlay = false;
             vm.ResetOverlaysCommand.Execute(null);
-            Assert.True(vm.EnableMenuOverlay && vm.EnableShiftLayerFlyout && vm.EnableProfileOverlay && vm.EnableControllersNote);
-            Assert.False(vm.EnableDeviceDisconnectedNote || vm.EnableDeviceConnectedNote);
+            Assert.True(vm.EnableMenuOverlay && vm.EnableShiftLayerFlyout && vm.EnableProfileOverlay && vm.EnableControllersOverlay);
+            Assert.False(vm.EnableDeviceDisconnectedOverlay || vm.EnableDeviceConnectedOverlay);
         }
 
         // ── the page ───────────────────────────────────────────────────
 
         /// <summary>What Shows holds five rows in order, each a preview, a
         /// name over a line on what it shows, a switch and a reset. The two
-        /// notes come after Profile Switch Overlay.</summary>
+        /// overlays come after Profile Switch Overlay.</summary>
         [Fact]
         public void WhatShows_HasFiveRowsInOrder_EachWithItsPreviewSwitchAndReset()
         {
@@ -1927,9 +1955,9 @@ namespace PadForge.Tests
                 ("OverlaysPreviewMenu", "Dashboard_MenuOverlay", "Extras_Overlays_MenuHint", "EnableMenuOverlay"),
                 ("OverlaysPreviewShift", "Dashboard_ShiftLayerFlyout", "Extras_Overlays_ShiftLayerHint", "EnableShiftLayerFlyout"),
                 ("OverlaysPreviewProfile", "Dashboard_ProfileOverlay", "Extras_Overlays_ProfileHint", "EnableProfileOverlay"),
-                ("OverlaysPreviewControllers", "Dashboard_ControllersNote", "Extras_Overlays_ControllersNoteHint", "EnableControllersNote"),
-                ("OverlaysPreviewDeviceDisconnected", "Dashboard_DeviceDisconnectedNote", "Extras_Overlays_DeviceDisconnectedHint", "EnableDeviceDisconnectedNote"),
-                ("OverlaysPreviewDeviceConnected", "Dashboard_DeviceConnectedNote", "Extras_Overlays_DeviceConnectedHint", "EnableDeviceConnectedNote"),
+                ("OverlaysPreviewControllers", "Dashboard_ControllersOverlay", "Extras_Overlays_ControllersOverlayHint", "EnableControllersOverlay"),
+                ("OverlaysPreviewDeviceDisconnected", "Dashboard_DeviceDisconnectedOverlay", "Extras_Overlays_DeviceDisconnectedHint", "EnableDeviceDisconnectedOverlay"),
+                ("OverlaysPreviewDeviceConnected", "Dashboard_DeviceConnectedOverlay", "Extras_Overlays_DeviceConnectedHint", "EnableDeviceConnectedOverlay"),
             };
             Assert.Equal(expected.Length, rows.Count);
             var resources = doc.Root.Elements().Single(e => e.Name.LocalName == "UserControl.Resources");
@@ -1968,7 +1996,7 @@ namespace PadForge.Tests
                 Assert.StartsWith("Reset_DashboardViewModel_" + property + "_", (string)parts[3].Attribute("AutomationProperties.AutomationId"));
             }
 
-            // The two notes are drawn in the profile flyout's pill, which
+            // The two overlays are drawn in the profile flyout's pill, which
             // is the window they show in.
             string Pill(string key) => resources.Elements().Single(e => (string)e.Attribute(x + "Key") == key)
                 .Descendants().First(e => e.Name.LocalName == "RectangleGeometry").Attribute("Rect").Value;
@@ -1981,7 +2009,7 @@ namespace PadForge.Tests
         /// a switch named by its row, as it finds the row they stand
         /// under.</summary>
         [Fact]
-        public void Search_FindsBothNotes()
+        public void Search_FindsBothOverlays()
         {
             var markup = SearchSources.FileNames.ToDictionary(p => p.Key, p => ExtrasPageTests.RepoText("PadForge.App", "Views", p.Value));
             var entries = SearchIndexBuilder.Read(markup, PadPage.TabOfGroupName).Entries;
@@ -1991,8 +2019,8 @@ namespace PadForge.Tests
             int order = sibling.Order;
             foreach (var (label, property) in new[]
             {
-                ("Dashboard_DeviceDisconnectedNote", "EnableDeviceDisconnectedNote"),
-                ("Dashboard_DeviceConnectedNote", "EnableDeviceConnectedNote"),
+                ("Dashboard_DeviceDisconnectedOverlay", "EnableDeviceDisconnectedOverlay"),
+                ("Dashboard_DeviceConnectedOverlay", "EnableDeviceConnectedOverlay"),
             })
             {
                 var entry = Assert.Single(entries, e => e.Kind == SearchKind.Setting && e.Label.Key == label);
@@ -2031,71 +2059,71 @@ namespace PadForge.Tests
         public void TheWalk_StartsWithTheEngine_EndsWithIt_AndRunsAheadOfTheLayerFlyout()
         {
             string service = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs").Replace("\r", "");
-            string notes = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.DeviceNotes.cs").Replace("\r", "");
+            string notes = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.DeviceOverlays.cs").Replace("\r", "");
 
             // Start, before the engine's thread does.
             string start = Body(service, "        public void Start()\n");
-            int begin = start.IndexOf("StartDeviceNotes();", StringComparison.Ordinal);
+            int begin = start.IndexOf("StartDeviceOverlays();", StringComparison.Ordinal);
             int engine = start.IndexOf("_inputManager.Start();", StringComparison.Ordinal);
             Assert.True(begin > 0 && engine > begin, "the notes are not started over before the engine's thread starts");
-            string started = Body(notes, "        private void StartDeviceNotes()\n");
-            Assert.Contains("_deviceNotes.Mark(Environment.TickCount64);", started);
-            Assert.Contains("SystemEvents.PowerModeChanged += OnDeviceNotePowerMode;", started);
+            string started = Body(notes, "        private void StartDeviceOverlays()\n");
+            Assert.Contains("_deviceOverlays.Mark(Environment.TickCount64);", started);
+            Assert.Contains("SystemEvents.PowerModeChanged += OnDeviceOverlayPowerMode;", started);
 
-            // Stop, with the window the notes show on.
+            // Stop, with the window the overlays show on.
             string stop = Body(service, "        public void Stop()\n");
             int closed = stop.IndexOf("_switchOverlay = null;", StringComparison.Ordinal);
-            int ended = stop.IndexOf("StopDeviceNotes();", StringComparison.Ordinal);
+            int ended = stop.IndexOf("StopDeviceOverlays();", StringComparison.Ordinal);
             Assert.True(closed > 0 && ended > closed);
-            string stopped = Body(notes, "        private void StopDeviceNotes()\n");
-            Assert.Contains("SystemEvents.PowerModeChanged -= OnDeviceNotePowerMode;", stopped);
-            Assert.Contains("_deviceNotes.Reset();", stopped);
+            string stopped = Body(notes, "        private void StopDeviceOverlays()\n");
+            Assert.Contains("SystemEvents.PowerModeChanged -= OnDeviceOverlayPowerMode;", stopped);
+            Assert.Contains("_deviceOverlays.Reset();", stopped);
 
             // Sleep, at both ends, on the interface's thread.
-            string power = Body(notes, "        private void OnDeviceNotePowerMode(object sender, PowerModeChangedEventArgs e)\n");
+            string power = Body(notes, "        private void OnDeviceOverlayPowerMode(object sender, PowerModeChangedEventArgs e)\n");
             Assert.Contains("if (e.Mode != PowerModes.Suspend && e.Mode != PowerModes.Resume) return;", power);
-            Assert.Contains("_dispatcher.BeginInvoke(new Action(() => _deviceNotes.Mark(Environment.TickCount64)));", power);
+            Assert.Contains("_dispatcher.BeginInvoke(new Action(() => _deviceOverlays.Mark(Environment.TickCount64)));", power);
 
-            // The tick: the notes, then the layer flyout, which gives a
-            // note its place.
+            // The tick: the overlays, then the layer flyout, which gives a
+            // overlay its place.
             string tick = Body(service, "        private void UiTimer_Tick(object sender, EventArgs e)\n");
-            int walk = tick.IndexOf("UpdateDeviceNotes(_mainVm.Dashboard.EnableDeviceDisconnectedNote, _mainVm.Dashboard.EnableDeviceConnectedNote);", StringComparison.Ordinal);
+            int walk = tick.IndexOf("UpdateDeviceOverlays(_mainVm.Dashboard.EnableDeviceDisconnectedOverlay, _mainVm.Dashboard.EnableDeviceConnectedOverlay);", StringComparison.Ordinal);
             int layer = tick.IndexOf("UpdateShiftLayerFlyout();", StringComparison.Ordinal);
             Assert.True(walk > 0 && layer > walk, "the notes do not run ahead of the layer flyout");
             string flyout = Body(service, "        private void UpdateShiftLayerFlyout()\n");
-            Assert.Contains("if (!_mainVm.Dashboard.EnableShiftLayerFlyout || sets == null || DeviceNoteIsUp)", flyout);
-            Assert.Contains("private bool DeviceNoteIsUp => _switchOverlay != null && _switchOverlay.IsShowingDeviceNote;", notes);
+            Assert.Contains("if (!_mainVm.Dashboard.EnableShiftLayerFlyout || sets == null || DeviceOverlayIsUp)", flyout);
+            Assert.Contains("private bool DeviceOverlayIsUp => _switchOverlay != null && _switchOverlay.IsShowingDeviceOverlay;", notes);
 
             // The walk itself: four times a second, a port PadForge cycled
             // and its other settling work marked before the rows are read,
             // the engine's own word on when its rows were read, the
             // flyout's word on what it shows, and a line in place changing
-            // the note on screen without showing it again (#600 item 42).
-            string update = Body(notes, "        private void UpdateDeviceNotes(bool noteDrops, bool noteReturns)\n");
-            Assert.Contains("? WhenToWalk(now, _nextDeviceNoteWalk, UiTimerParked, _deviceNotesQuiet, _uiPassIsTimerTick)", update);
+            // the overlay on screen without showing it again (#600 item 42).
+            string update = Body(notes, "        private void UpdateDeviceOverlays(bool noteDrops, bool noteReturns)\n");
+            Assert.Contains("? WhenToWalk(now, _nextDeviceOverlayWalk, UiTimerParked, _deviceOverlaysQuiet, _uiPassIsTimerTick)", update);
             Assert.Contains("long cycled = _controllerRelease.LastCycleAt;", update);
-            Assert.Contains("_deviceNotes.Mark(cycled);", update);
+            Assert.Contains("_deviceOverlays.Mark(cycled);", update);
             int settled = update.IndexOf("long settled = OwnDrops.SettleAt;", StringComparison.Ordinal);
-            int read = update.IndexOf("ReadMappedDevices(_deviceNoteReadings, ref _deviceNoteRows);", StringComparison.Ordinal);
+            int read = update.IndexOf("ReadMappedDevices(_deviceOverlayReadings, ref _deviceOverlayRows);", StringComparison.Ordinal);
             Assert.True(settled > 0 && read > settled, "a settle is not marked before the rows are read");
-            Assert.Contains("_deviceNotes.Mark(settled);", update);
-            Assert.Contains("_inputManager?.DevicesEnumeratedSince ?? DeviceNoteDirector.Never,", update);
-            Assert.Contains("bool shown = up && _switchOverlay.IsShowingDeviceNote;", update);
+            Assert.Contains("_deviceOverlays.Mark(settled);", update);
+            Assert.Contains("_inputManager?.DevicesEnumeratedSince ?? DeviceOverlayDirector.Never,", update);
+            Assert.Contains("bool shown = up && _switchOverlay.IsShowingDeviceOverlay;", update);
             Assert.Contains("waiting: up && !shown, free: !up, shown: shown);", update);
-            int inPlace = update.IndexOf("SwitchOverlay().UpdateDeviceNote(text, note.Kind == DeviceNoteKind.IsBack, restartTime: !note.Grows);", StringComparison.Ordinal);
-            int shows = update.IndexOf("SwitchOverlay().ShowDeviceNote(text, note.Kind == DeviceNoteKind.Connected);", StringComparison.Ordinal);
+            int inPlace = update.IndexOf("SwitchOverlay().UpdateDeviceOverlay(text, note.Kind == DeviceOverlayKind.IsBack, restartTime: !note.Grows);", StringComparison.Ordinal);
+            int shows = update.IndexOf("SwitchOverlay().ShowDeviceOverlay(text, note.Kind == DeviceOverlayKind.Connected);", StringComparison.Ordinal);
             Assert.True(inPlace > 0 && shows > inPlace, "a line in place is not handed to the note on screen");
             Assert.Contains("OwnDrops.EveryAt, OwnDrops.RowAt(ud.InstanceGuid));", notes);
 
             // A profile switch, and the one line to the diagnostics log.
-            Assert.Contains("_deviceNotes.Reset();", Body(service, "        public void ApplyProfile(ProfileData profile)\n"));
-            Assert.Contains("_deviceNotes.Silenced = LogDeviceNoteSilence;", service);
-            Assert.Contains("PadForge.Engine.SdlDiagLog.WriteLine(", Body(notes, "        private void LogDeviceNoteSilence(Guid device, int drops)\n"));
+            Assert.Contains("_deviceOverlays.Reset();", Body(service, "        public void ApplyProfile(ProfileData profile)\n"));
+            Assert.Contains("_deviceOverlays.Silenced = LogDeviceOverlaySilence;", service);
+            Assert.Contains("PadForge.Engine.SdlDiagLog.WriteLine(", Body(notes, "        private void LogDeviceOverlaySilence(Guid device, int drops)\n"));
         }
 
         /// <summary>The engine says when the enumeration its rows come from
         /// began, for the run that is current, and -1 while it has listed
-        /// nothing. Step 1 notes the start before it notes the
+        /// nothing. Step 1 overlays the start before it overlays the
         /// enumeration.</summary>
         [Fact]
         public void TheEngineSaysWhenItsRowsWereRead()
@@ -2152,12 +2180,12 @@ namespace PadForge.Tests
     }
 
     /// <summary>
-    /// The device notes on screen (#597): the Overlays page laid out with its
-    /// five previews, and the flyout's window showing a note. Both need the
+    /// The device overlays on screen (#597): the Overlays page laid out with its
+    /// five previews, and the flyout's window showing an overlay. Both need the
     /// app's resources.
     /// </summary>
     [Collection("WpfApplicationSingleton")]
-    public class DeviceNoteScreenTests
+    public class DeviceOverlayScreenTests
     {
         private static IEnumerable<T> Under<T>(DependencyObject root) where T : DependencyObject
         {
@@ -2180,7 +2208,7 @@ namespace PadForge.Tests
 
         /// <summary>The Overlays page draws five rows, one under another in
         /// order, each with its preview drawn in a well of 84 by 48 and its
-        /// switch. Both notes read off on a new settings file.</summary>
+        /// switch. Both overlays read off on a new settings file.</summary>
         [Fact]
         public void TheOverlaysPage_DrawsSixRowsInOrder_WithTheirPreviews()
         {
@@ -2215,9 +2243,9 @@ namespace PadForge.Tests
                         ("OverlaysPreviewMenu", Strings.Instance.Dashboard_MenuOverlay, true),
                         ("OverlaysPreviewShift", Strings.Instance.Dashboard_ShiftLayerFlyout, true),
                         ("OverlaysPreviewProfile", Strings.Instance.Dashboard_ProfileOverlay, true),
-                        ("OverlaysPreviewControllers", Strings.Instance.Dashboard_ControllersNote, true),
-                        ("OverlaysPreviewDeviceDisconnected", Strings.Instance.Dashboard_DeviceDisconnectedNote, false),
-                        ("OverlaysPreviewDeviceConnected", Strings.Instance.Dashboard_DeviceConnectedNote, false),
+                        ("OverlaysPreviewControllers", Strings.Instance.Dashboard_ControllersOverlay, true),
+                        ("OverlaysPreviewDeviceDisconnected", Strings.Instance.Dashboard_DeviceDisconnectedOverlay, false),
+                        ("OverlaysPreviewDeviceConnected", Strings.Instance.Dashboard_DeviceConnectedOverlay, false),
                     };
                     double last = double.NegativeInfinity;
                     for (int i = 0; i < rows.Count; i++)
@@ -2248,8 +2276,8 @@ namespace PadForge.Tests
 
                     // A switch on the page writes the setting.
                     Under<CheckBox>(rows[4]).Single().IsChecked = true;
-                    Assert.True(dash.EnableDeviceDisconnectedNote);
-                    Assert.False(dash.EnableDeviceConnectedNote);
+                    Assert.True(dash.EnableDeviceDisconnectedOverlay);
+                    Assert.False(dash.EnableDeviceConnectedOverlay);
                 }
                 finally
                 {
@@ -2259,8 +2287,8 @@ namespace PadForge.Tests
         }
 
         /// <summary>The flyout shows a drop for four seconds and any other
-        /// note for two (#600 item 42), and is free
-        /// again once it has slid away. A state shown while the note slides
+        /// overlay for two (#600 item 42), and is free
+        /// again once it has slid away. A state shown while the overlay slides
         /// away keeps the window: the end of the old slide, which still
         /// arrives, hides nothing. The window is moved off every screen as
         /// soon as it is shown, before it is drawn.</summary>
@@ -2287,16 +2315,16 @@ namespace PadForge.Tests
                     }
 
                     Assert.False(flyout.IsUp);
-                    Assert.False(flyout.IsShowingDeviceNote);
+                    Assert.False(flyout.IsShowingDeviceOverlay);
 
                     // A device that disconnected: the offline glyph in amber,
                     // on the window's first show too, when it is loaded.
                     Assert.False(flyout.IsLoaded);
-                    flyout.ShowDeviceNote("DualSense disconnected", connected: false);
+                    flyout.ShowDeviceOverlay("DualSense disconnected", connected: false);
                     OffScreen();
                     Assert.True(flyout.IsLoaded);
                     Assert.True(flyout.IsUp);
-                    Assert.True(flyout.IsShowingDeviceNote);
+                    Assert.True(flyout.IsShowingDeviceOverlay);
                     Assert.True(flyout.IsVisible);
                     Assert.Equal("DualSense disconnected", flyout.StatusText.Text);
                     Assert.Equal("\uE7BA", flyout.StatusIcon.Text);
@@ -2313,13 +2341,13 @@ namespace PadForge.Tests
                     Assert.True(Until(() => !flyout.IsVisible, 9000), "the note never left");
                     Assert.True(clock.ElapsedMilliseconds >= 3900, "a drop's note left after " + clock.ElapsedMilliseconds + " ms");
                     Assert.False(flyout.IsUp);
-                    Assert.False(flyout.IsShowingDeviceNote);
+                    Assert.False(flyout.IsShowingDeviceOverlay);
 
                     // A device that connected: the check, in the green of
                     // the controllers turned on.
-                    flyout.ShowDeviceNote("DualSense connected, battery 80%", connected: true);
+                    flyout.ShowDeviceOverlay("DualSense connected, battery 80%", connected: true);
                     OffScreen();
-                    Assert.True(flyout.IsShowingDeviceNote);
+                    Assert.True(flyout.IsShowingDeviceOverlay);
                     Assert.Equal("\uE73E", flyout.StatusIcon.Text);
                     Assert.Equal("DualSense connected, battery 80%", flyout.StatusText.Text);
                     Assert.Equal(Color.FromRgb(0x37, 0xC8, 0x52), Assert.IsType<SolidColorBrush>(flyout.StatusIcon.Foreground).Color);
@@ -2333,8 +2361,8 @@ namespace PadForge.Tests
                     flyout.ShowVCsToggle(true);
                     OffScreen();
                     Assert.True(flyout.IsUp);
-                    Assert.False(flyout.IsShowingDeviceNote);
-                    // Well past the end of the note's slide: the window is
+                    Assert.False(flyout.IsShowingDeviceOverlay);
+                    // Well past the end of the overlay's slide: the window is
                     // still up for what was shown since.
                     Pump(dispatcher, 800);
                     Assert.True(flyout.IsVisible, "the note's slide hid the state shown while it ran");
@@ -2361,7 +2389,7 @@ namespace PadForge.Tests
                     first.Left = -32000;
                     first.Top = -32000;
                     Assert.True(first.IsUp);
-                    Assert.False(first.IsShowingDeviceNote);
+                    Assert.False(first.IsShowingDeviceOverlay);
                     Assert.Equal(Color.FromRgb(0xE8, 0x1B, 0x1C), Assert.IsType<SolidColorBrush>(first.StatusIcon.Foreground).Color);
                 }
                 finally
@@ -2372,14 +2400,14 @@ namespace PadForge.Tests
             }, TimeSpan.FromMinutes(2), "The flyout test timed out.");
         }
 
-        /// <summary>A note changed in place (#600 item 42) keeps its place on
+        /// <summary>An overlay changed in place (#600 item 42) keeps its place on
         /// screen: it does not slide in again, its glyph and words turn to
         /// the return, and it takes the return's two seconds from then. A
-        /// count that grows keeps the time left. A note changed while it
+        /// count that grows keeps the time left. An overlay changed while it
         /// slides away stands again, and the end of that slide hides
         /// nothing.</summary>
         [Fact]
-        public void TheNote_ChangesInPlace_WithNoSlide()
+        public void TheOverlay_ChangesInPlace_WithNoSlide()
         {
             PageRenderDumpPages.WithApp((app, dispatcher) =>
             {
@@ -2398,18 +2426,18 @@ namespace PadForge.Tests
                         return done();
                     }
 
-                    flyout.ShowDeviceNote("DualSense disconnected", connected: false);
+                    flyout.ShowDeviceOverlay("DualSense disconnected", connected: false);
                     OffScreen();
                     Assert.True(Until(() => slide.Y == 0, 3000), "the note never slid in");
 
-                    // The pad is back: the same note, in place.
+                    // The pad is back: the same overlay, in place.
                     var clock = System.Diagnostics.Stopwatch.StartNew();
-                    flyout.UpdateDeviceNote("DualSense is back", connected: true, restartTime: true);
+                    flyout.UpdateDeviceOverlay("DualSense is back", connected: true, restartTime: true);
                     OffScreen();
                     Assert.Equal(0, slide.Y);
                     Pump(dispatcher, 100);
                     Assert.Equal(0, slide.Y);
-                    Assert.True(flyout.IsShowingDeviceNote);
+                    Assert.True(flyout.IsShowingDeviceOverlay);
                     Assert.Equal("DualSense is back", flyout.StatusText.Text);
                     Assert.Equal("\uE73E", flyout.StatusIcon.Text);
                     Assert.Equal(Color.FromRgb(0x37, 0xC8, 0x52), Assert.IsType<SolidColorBrush>(flyout.StatusIcon.Foreground).Color);
@@ -2420,31 +2448,31 @@ namespace PadForge.Tests
 
                     // Changed while it slides away: it stands again where it
                     // shows, and stays past the end of that slide.
-                    flyout.UpdateDeviceNote("DualSense disconnected", connected: false, restartTime: false);
+                    flyout.UpdateDeviceOverlay("DualSense disconnected", connected: false, restartTime: false);
                     OffScreen();
                     Assert.Equal(0, slide.Y);
                     Pump(dispatcher, 600);
                     Assert.True(flyout.IsVisible, "the old slide hid the note changed while it ran");
-                    Assert.True(flyout.IsShowingDeviceNote);
+                    Assert.True(flyout.IsShowingDeviceOverlay);
                     Assert.Equal(0, slide.Y);
                     Assert.Equal("\uE7BA", flyout.StatusIcon.Text);
 
-                    // A count that grows keeps the time the note has left.
-                    flyout.UpdateDeviceNote("DualSense dropped 3 times in a minute", connected: false, restartTime: true);
+                    // A count that grows keeps the time the overlay has left.
+                    flyout.UpdateDeviceOverlay("DualSense dropped 3 times in a minute", connected: false, restartTime: true);
                     OffScreen();
                     var count = System.Diagnostics.Stopwatch.StartNew();
                     Pump(dispatcher, 2000);
-                    flyout.UpdateDeviceNote("DualSense dropped 4 times in a minute", connected: false, restartTime: false);
+                    flyout.UpdateDeviceOverlay("DualSense dropped 4 times in a minute", connected: false, restartTime: false);
                     OffScreen();
                     Assert.True(Until(() => slide.Y > 1, 5000), "the count never left");
                     Assert.True(count.ElapsedMilliseconds < 3500 + 1500, "the count's growth gave it more time: " + count.ElapsedMilliseconds + " ms");
                     Assert.Equal("DualSense dropped 4 times in a minute", flyout.StatusText.Text);
                     Assert.True(Until(() => !flyout.IsVisible, 3000), "the note never left");
 
-                    // With no device note up, a change in place is a new note.
-                    flyout.UpdateDeviceNote("DualSense is back", connected: true, restartTime: true);
+                    // With no device overlay up, a change in place is a new overlay.
+                    flyout.UpdateDeviceOverlay("DualSense is back", connected: true, restartTime: true);
                     OffScreen();
-                    Assert.True(flyout.IsShowingDeviceNote);
+                    Assert.True(flyout.IsShowingDeviceOverlay);
                     Assert.Equal(80, slide.Y);
                 }
                 finally

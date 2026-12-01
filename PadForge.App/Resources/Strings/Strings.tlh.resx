@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>poStaHvIS HIDjolev, HIDjolev Qeb ghap tlhat ghap naQ ghap.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>choHwI' patlh chu'DI', patlh pong, qaStaHvIS poH cherbogh patlhvetlh.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>choHDI' tu'qom, tu'qom pong.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>SeHjan velqa'mey chu'lu'DI' pagh chu'Ha'lu'DI', qIgh ghap mIw lo'lu'mo'.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>SeHjan velqa'mey chu'lu'DI' pagh chu'Ha'lu'DI', qIgh ghap mIw lo'lu'mo'.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>rarHa'DI', neltaHghach jan pong.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>rarDI', neltaHghach jan pong.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>SIr'o' Daq velqa' yIchenmoH</value></data>
@@ -5239,9 +5239,9 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>bIQujtaHvIS jIHDaq ghaSwI'mey 'ang PadForge. wa' Dachu'Ha'DI', not choH mIw. 'anglu'chugh neH choH.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>patlh choHwI' HIDjolev</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>tu'qom choHwI' Dung HaSta</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>SeHjanmey chu' chu'Ha' joq</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>jan rarHa' QIn</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>jan rar QIn</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>SeHjanmey chu' chu'Ha' joq</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>jan rarHa' QIn</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>jan rar QIn</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Qeb HIDjolev Hot HIDjolev ghap chu'lu'taHvIS, jIHDaq Qeb tlhat ghap yI'ang. Dung HaSta chu'Ha'lu'DI' je baH HIDjolevmey.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>jIH HIDjolev chenmoHlu'pu' ({0} HanDI' nellu'pu'bogh)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>jIH HIDjolev chenmoHlu'pu' ({0} HanDI' nellu'pu'bogh)</value></data>

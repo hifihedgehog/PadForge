@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Ընտրացանկի օղակը, ցանցը կամ գոտին՝ բաց լինելու ժամանակ։</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Շերտի անունը, երբ տեղաշարժի շերտը միանում է, այդ շերտի սահմանած ժամանակով։</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Պրոֆիլի անունը, երբ պրոֆիլը փոխվում է։</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Վիրտուալ կառավարիչների հենց նոր միանալը կամ անջատվելը՝ դյուրանցումից կամ մակրոյից։</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Վիրտուալ կառավարիչների հենց նոր միանալը կամ անջատվելը՝ դյուրանցումից կամ մակրոյից։</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Կապակցված սարքի անունը, երբ այն անջատվում է։</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Կապակցված սարքի անունը, երբ այն միանում է։</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Պատճենել հասցեն</value></data>
@@ -5069,9 +5069,9 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Էկրանային ցուցիչներ, որոնք PadForge-ը ցուցադրում է խաղալու ընթացքում։ Մեկն անջատելը երբեք չի փոխում վարքը, միայն այն, թե արդյոք այն ցուցադրվում է։</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Շիֆթ շերտի ծանուցում</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Պրոֆիլի փոխարկման վերադիր</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Կառավարիչները միացված կամ անջատված</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Սարքի անջատման ծանուցում</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Սարքի միացման ծանուցում</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Կառավարիչները միացված կամ անջատված</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Սարքի անջատման ծանուցում</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Սարքի միացման ծանուցում</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ցուցադրել էկրանային օղակը կամ ցանցը, երբ շառավղային կամ հպման ընտրացանկը ներգրավված է։ Ընտրացանկերը դարձյալ գործարկվում են վերադիրն անջատված ժամանակ։</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>էկրանային ընտրացանկը ստեղծվեց ({0} կապակցված բջիջ)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>էկրանային ընտրացանկը ստեղծվեց ({0} կապակցված բջիջ)</value></data>

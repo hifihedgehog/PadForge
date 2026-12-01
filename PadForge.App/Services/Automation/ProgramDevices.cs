@@ -719,7 +719,7 @@ namespace PadForge.Services.Automation
 
         /// <summary>Takes devices offline. A device PadForge takes away
         /// itself (<paramref name="own"/>, or its session ended by PadForge)
-        /// is stamped first, so its connection note says nothing
+        /// is stamped first, so its connection overlay says nothing
         /// (OwnDrops).</summary>
         private void TakeOffline(List<Entry> entries, bool own = false)
         {

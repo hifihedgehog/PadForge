@@ -476,7 +476,7 @@
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Пръстенът, мрежата или лентата на менюто, докато е отворено.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Името на слоя, когато слоят се включи, за времето, което слоят задава.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Името на профила, когато профилът се смени.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Дали виртуалните контролери току-що са се включили или изключили, от клавишната комбинация или от макрос.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Дали виртуалните контролери току-що са се включили или изключили, от клавишната комбинация или от макрос.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Името на съпоставено устройство, когато се разкачи.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Името на съпоставено устройство, когато се свърже.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Копирай адреса</value></data>
@@ -5218,9 +5218,9 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Екранни индикатори, които PadForge показва, докато играете. Изключването на някой от тях никога не променя поведението, а само дали се показва.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Изскачащ панел за слоя</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Наслагване при смяна на профила</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Включване или изключване на контролерите</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Бележка за разкачено устройство</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Бележка за свързано устройство</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Включване или изключване на контролерите</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Бележка за разкачено устройство</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Бележка за свързано устройство</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Показва екранния пръстен или мрежа, докато радиално или сензорно меню е активно. Менютата работят и при изключено наслагване.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>създадено е екранно меню (клетки с присвояване: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>създадено е екранно меню (клетки с присвояване: {0})</value></data>

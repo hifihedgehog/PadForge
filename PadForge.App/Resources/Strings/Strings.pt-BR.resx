@@ -4149,7 +4149,7 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>O anel, a grade ou a barra de um menu enquanto ele está aberto.</value></data>
   <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>O nome da camada quando uma camada shift é ativada, pelo tempo que essa camada define.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>O nome do perfil quando o perfil muda.</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Se os controles virtuais acabaram de ser ativados ou desativados, pelo atalho ou por uma macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Se os controles virtuais acabaram de ser ativados ou desativados, pelo atalho ou por uma macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>O nome de um dispositivo mapeado quando ele se desconecta.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>O nome de um dispositivo mapeado quando ele se conecta.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copiar Endereço</value></data>
@@ -5156,9 +5156,9 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Indicadores na tela que o PadForge mostra enquanto você joga. Desativar um nunca muda o comportamento, apenas se ele é exibido.</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Aviso de Camada Shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Sobreposição de Troca de Perfil</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controles Ativados ou Desativados</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Aviso de Dispositivo Desconectado</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Aviso de Dispositivo Conectado</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controles Ativados ou Desativados</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Aviso de Dispositivo Desconectado</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Aviso de Dispositivo Conectado</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Mostra o anel ou a grade na tela enquanto um menu radial ou de toque está ativo. Os menus ainda disparam com a sobreposição desligada.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu na tela criado ({0} células atribuídas)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu na tela criado ({0} célula atribuída)</value></data>

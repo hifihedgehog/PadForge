@@ -5024,8 +5024,8 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>An server asin client kan Model Context Protocol sa likod kan koneksyon kan assistant asin PadForge.exe --mcp, gibo kan Model Context Protocol a Series of LF Projects, LLC.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions asin DependencyInjection.Abstractions, na pinagtugdokan kan MCP C# SDK, gibo kan Microsoft.</value></data>
-  <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Abiso nin naputol na device</value></data>
-  <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Abiso nin nakonektar na device</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Abiso nin naputol na device</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Abiso nin nakonektar na device</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ipahiling an ring o grid sa screen mantang naka-engage an radial o touch na menu. Gumagana pa man an mga menu maski patay an overlay.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>nagibo an menu sa screen (mga naka-bind na cell: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>nagibo an menu sa screen ({0} naka-bind na cell)</value></data>
@@ -5034,7 +5034,7 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Workshop_Tr_MenuIconUnresolved" xml:space="preserve"><value>dai nabisto an icon kan cell kan menu ({0}), kaya an teksto na label an nananatili sa cell</value></data>
   <data name="Pad_Tab_Output" xml:space="preserve"><value>Output</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Programa</value></data>
-  <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Kun bagong nabuksan o napatay an mga virtual na controller, hale sa shortcut o sa sarong macro.</value></data>
+  <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Kun bagong nabuksan o napatay an mga virtual na controller, hale sa shortcut o sa sarong macro.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Idinugang kan {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Mga setting kan {0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Pilion</value></data>
@@ -5145,7 +5145,7 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Mapping_RingConPull" xml:space="preserve"><value>Guyod kan Ring-Con</value></data>
   <data name="Mapping_MouseMotionX" xml:space="preserve"><value>Hiro kan mouse X</value></data>
   <data name="Mapping_MouseMotionY" xml:space="preserve"><value>Hiro kan mouse Y</value></data>
-  <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Bukas o patay an mga controller</value></data>
+  <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Bukas o patay an mga controller</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Inililista kan screen an mga naka-map na device na dai nakakonektar, sa mga pangaran na ipinapahiling kan pahina na Mga device, asin sinasabi kaini an Gabos nakakonektar kun mayong nawawara.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Inililista kan overlay an mga naka-map na device na dai nakakonektar, sa mga pangaran na ipinapahiling kan pahina na Mga device, asin sinasabi kaini an Gabos nakakonektar kun mayong nawawara.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Overlay sa screen {0}</value></data>

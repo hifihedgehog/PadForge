@@ -2963,6 +2963,10 @@ namespace PadForge.Services
             _mainVm.Dashboard.EnableDeviceDisconnectedOverlay = appSettings.EnableDeviceDisconnectedOverlay;
             _mainVm.Dashboard.EnableDeviceConnectedOverlay = appSettings.EnableDeviceConnectedOverlay;
             _mainVm.Dashboard.EnableControllersOverlay = appSettings.EnableControllersOverlay;
+            _mainVm.Dashboard.EnableUnmappedDeviceOverlay = appSettings.EnableUnmappedDeviceOverlay;
+            _mainVm.Dashboard.UnmappedDeviceOverlayKinds = appSettings.UnmappedDeviceOverlayKinds;
+            _mainVm.Dashboard.OverlayDurationSeconds = appSettings.OverlayDurationSeconds;
+            _mainVm.Dashboard.OverlayOutputIndex = appSettings.OverlayOutput;
             _mainVm.Dashboard.TouchpadOverlayOpacity = appSettings.TouchpadOverlayOpacity;
             _mainVm.Dashboard.TouchpadOverlayMonitor = appSettings.TouchpadOverlayMonitor;
             _mainVm.Dashboard.TouchpadOverlayLeft = appSettings.TouchpadOverlayLeft;
@@ -4783,6 +4787,10 @@ namespace PadForge.Services
                 _mainVm.Dashboard.EnableDeviceDisconnectedOverlay = active.EnableDeviceDisconnectedOverlay;
                 _mainVm.Dashboard.EnableDeviceConnectedOverlay = active.EnableDeviceConnectedOverlay;
                 _mainVm.Dashboard.EnableControllersOverlay = active.EnableControllersOverlay;
+                _mainVm.Dashboard.EnableUnmappedDeviceOverlay = active.EnableUnmappedDeviceOverlay;
+                _mainVm.Dashboard.UnmappedDeviceOverlayKinds = active.UnmappedDeviceOverlayKinds;
+                _mainVm.Dashboard.OverlayDurationSeconds = active.OverlayDurationSeconds;
+                _mainVm.Dashboard.OverlayOutputIndex = active.OverlayOutput;
                 _mainVm.Dashboard.TouchpadOverlayOpacity = active.TouchpadOverlayOpacity;
                 _mainVm.Dashboard.TouchpadOverlayMonitor = active.TouchpadOverlayMonitor;
                 _mainVm.Dashboard.TouchpadOverlayLeft = active.TouchpadOverlayLeft;
@@ -4972,6 +4980,10 @@ namespace PadForge.Services
             profile.EnableDeviceDisconnectedOverlay = _mainVm.Dashboard.EnableDeviceDisconnectedOverlay;
             profile.EnableDeviceConnectedOverlay = _mainVm.Dashboard.EnableDeviceConnectedOverlay;
             profile.EnableControllersOverlay = _mainVm.Dashboard.EnableControllersOverlay;
+            profile.EnableUnmappedDeviceOverlay = _mainVm.Dashboard.EnableUnmappedDeviceOverlay;
+            profile.UnmappedDeviceOverlayKinds = _mainVm.Dashboard.UnmappedDeviceOverlayKinds;
+            profile.OverlayDurationSeconds = _mainVm.Dashboard.OverlayDurationSeconds;
+            profile.OverlayOutput = _mainVm.Dashboard.OverlayOutputIndex;
             // The service toggles are AUTHORED nullable legs (see
             // ProfileData.EnableHeadTracking): refresh a recorded opinion
             // from the live value, never invent one here. The live value
@@ -5585,6 +5597,10 @@ namespace PadForge.Services
                 EnableDeviceDisconnectedOverlay = _mainVm.Dashboard.EnableDeviceDisconnectedOverlay,
                 EnableDeviceConnectedOverlay = _mainVm.Dashboard.EnableDeviceConnectedOverlay,
                 EnableControllersOverlay = _mainVm.Dashboard.EnableControllersOverlay,
+                EnableUnmappedDeviceOverlay = _mainVm.Dashboard.EnableUnmappedDeviceOverlay,
+                UnmappedDeviceOverlayKinds = _mainVm.Dashboard.UnmappedDeviceOverlayKinds,
+                OverlayDurationSeconds = _mainVm.Dashboard.OverlayDurationSeconds,
+                OverlayOutput = _mainVm.Dashboard.OverlayOutputIndex,
                 TouchpadOverlayOpacity = _mainVm.Dashboard.TouchpadOverlayOpacity,
                 TouchpadOverlayMonitor = _mainVm.Dashboard.TouchpadOverlayMonitor,
                 TouchpadOverlayLeft = _mainVm.Dashboard.TouchpadOverlayLeft,
@@ -8461,6 +8477,30 @@ namespace PadForge.Services
         public bool EnableControllersOverlaySpecified { get => true; set => _controllersOverlayRead = value; }
         private bool _controllersOverlayRead;
 
+        /// <summary>Whether the flyout names a device no virtual controller
+        /// uses when it connects (#623). Default off, so a file from before it
+        /// reads off.</summary>
+        [XmlElement]
+        public bool EnableUnmappedDeviceOverlay { get; set; }
+
+        /// <summary>The kinds the Unmapped Device Overlay names, a bit for
+        /// each of the Devices page's groups
+        /// (DashboardViewModel.UnmappedKindBit). A file from before it reads
+        /// Gamepad, Joystick and Wheel. Zero is a choice of its own.</summary>
+        [XmlElement]
+        public int UnmappedDeviceOverlayKinds { get; set; } = ViewModels.DashboardViewModel.UnmappedKindsStartingSet;
+
+        /// <summary>How long the overlays stay, in seconds (#623). A file from
+        /// before it reads two, the time the overlays always took.</summary>
+        [XmlElement]
+        public int OverlayDurationSeconds { get; set; } = ViewModels.DashboardViewModel.OverlayDurationStart;
+
+        /// <summary>Where the overlays show (#623), as the number of
+        /// <see cref="PadForge.Services.OverlayOutput"/>. A file from before it
+        /// reads PadForge's window.</summary>
+        [XmlElement]
+        public int OverlayOutput { get; set; }
+
         /// <summary>Default profile's custom touchpad gestures.
         /// Named profiles store theirs under each profile's
         /// <c>ProfileData.TouchpadGestures</c>; when the default profile
@@ -9691,6 +9731,26 @@ namespace PadForge.Services
         [XmlIgnore]
         public bool EnableControllersOverlaySpecified { get => true; set => _controllersOverlayRead = value; }
         private bool _controllersOverlayRead;
+
+        /// <summary>The Unmapped Device Overlay's switch (#623), the profile's
+        /// own copy. Default off.</summary>
+        [XmlElement]
+        public bool EnableUnmappedDeviceOverlay { get; set; }
+
+        /// <summary>The kinds it names, the profile's own copy. A profile
+        /// saved before it reads Gamepad, Joystick and Wheel.</summary>
+        [XmlElement]
+        public int UnmappedDeviceOverlayKinds { get; set; } = ViewModels.DashboardViewModel.UnmappedKindsStartingSet;
+
+        /// <summary>How long the overlays stay, the profile's own copy (#623).
+        /// A profile saved before it reads two seconds.</summary>
+        [XmlElement]
+        public int OverlayDurationSeconds { get; set; } = ViewModels.DashboardViewModel.OverlayDurationStart;
+
+        /// <summary>Where the overlays show, the profile's own copy (#623). A
+        /// profile saved before it reads PadForge's window.</summary>
+        [XmlElement]
+        public int OverlayOutput { get; set; }
 
         /// <summary>The profile's Razer Chroma lightbar mirror opinion (#373)
         /// as files before #494 saved it. Read once by

@@ -148,6 +148,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Àwọn ẹ̀rọ ìdarí àfarawé ń ṣiṣẹ́</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>A ti dá àwọn ẹ̀rọ ìdarí àfarawé dúró</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Ẹ̀rọ ìdarí kan tàbí jù bẹ́ẹ̀ lọ kò sopọ̀</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profaili: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Ìpele: {0}</value></data>
 
   <!-- ═══ MainWindow Status Messages ═══ -->
   <data name="Status_OperationCanceled" xml:space="preserve"><value>Olùlò ti fagilé iṣẹ́ náà.</value></data>
@@ -4424,8 +4426,12 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="BlissBoxPak_RestoreMessage_Format" xml:space="preserve"><value>Àkóónú fáìlì náà yóò rọ́pò gbogbo ohun tí a fi pamọ́ sórí Controller Pak ní pọ́ọ̀tì {0}.</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} kò sopọ̀ mọ́</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} kò sopọ̀ mọ́. {1} kò ní ẹ̀rọ kankan mọ́.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} ti sopọ̀</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} ti sopọ̀, bátìrì {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} ti sopọ̀. Ó ń darí {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} ti sopọ̀, bátìrì {1}%. Ó ń darí {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} ti sopọ̀. Kò sí ẹ̀rọ ìdarí àfarawé kankan tí ń lò ó.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} ti sopọ̀, bátìrì {1}%. Kò sí ẹ̀rọ ìdarí àfarawé kankan tí ń lò ó.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (kò sí ẹ̀rọ ìdarí àfarawé)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Ẹ̀rọ {0} kò sopọ̀ mọ́: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Ẹ̀rọ {0} ti sopọ̀: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} já kúrò ní ìgbà {1} láàárín ìṣẹ́jú kan</value></data>
@@ -4454,7 +4460,19 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Fi àwọn ẹ̀rọ tí àwọn ìṣàfilọ́lẹ̀ pèsè kún un.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Pọ́ọ̀tì, HTTP lásán, kóòdù ìwọlé</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Orúkọ ẹ̀rọ tí a so pọ̀ nígbà tí kò bá sopọ̀ mọ́.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Orúkọ ẹ̀rọ tí a so pọ̀ nígbà tí ó bá sopọ̀.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Orúkọ ẹ̀rọ tí a so pọ̀ àti àwọn ẹ̀rọ ìdarí àfarawé tí ó ń darí, nígbà tí ó bá sopọ̀.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Orúkọ ẹ̀rọ kan nígbà tí ó bá sopọ̀ tí kò sì sí ẹ̀rọ ìdarí àfarawé kankan tí ń lò ó.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Irú ẹ̀rọ</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Àkókò àti ìjáde</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Àkókò</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Bí àwọn overlay profaili, ẹ̀rọ ìdarí àti ẹ̀rọ ṣe ń pẹ́ tó. Overlay ẹ̀rọ tí kò sopọ̀ mọ́ ń pẹ́ ní ìlọ́po méjì, Shift Layer Flyout sì ń pẹ́ fún àkókò tí ìpele rẹ̀ ṣètò.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ìjáde</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Fèrèsé PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Méjèèjì</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ń ya àwọn overlay sínú eré, títí kan exclusive fullscreen. Overlay mẹ́nù máa ń hàn nínú fèrèsé PadForge nígbà gbogbo.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server kò ṣiṣẹ́. Àwọn overlay yóò hàn níbẹ̀ nígbà tí ó bá bẹ̀rẹ̀ sí ṣiṣẹ́.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Gbogbo ètò ojú ewé yìí ni a ń fi pamọ́ sínú profaili, nítorí náà profaili eré kọ̀ọ̀kan ń pa tirẹ̀ mọ́.</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Gba àwọn ìṣàfilọ́lẹ̀ láti òde láàyè</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ohun tí àwọn ìṣàfilọ́lẹ̀ lè ṣe</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Ìpele</value></data>
@@ -5344,4 +5362,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Ó ń ṣí àkójọ àṣàyàn nígbà tí a bá di Ṣí pẹ̀lú mú, ó sì ń pa á dé nígbà tí a bá fi sílẹ̀.</value></data>
   <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Ó ń ṣí àkójọ àṣàyàn tàbí pa á dé nígbà tí a bá tẹ Ṣí pẹ̀lú lẹ́ẹ̀mejì láàrin àkókò títẹ̀.</value></data>
   <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Ó ń ṣí àkójọ àṣàyàn tàbí pa á dé nígbà tí a bá tẹ Ṣí pẹ̀lú lẹ́ẹ̀mẹ́ta láàrin àkókò títẹ̀.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ẹ̀rọ tí a kò so pọ̀</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ẹ̀rọ tí kò sopọ̀ mọ́</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ẹ̀rọ tí ó sopọ̀</value></data>
 </root>

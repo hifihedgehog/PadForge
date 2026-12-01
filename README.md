@@ -763,9 +763,9 @@ The media row on a keyboard, a media remote, a headset's transport buttons: PadF
 
 Every wireless pad that reports a battery shows its charge on the Devices page, with a charging glyph while it tops up. Set an Idle Disconnect timer and a Bluetooth controller drops its link after a few quiet minutes, so it sleeps instead of draining on the coffee table. A Disconnect Controller macro turns one off on command, from a chord or a button.
 
-### A note when a pad drops.
+### Know when a pad drops, even in fullscreen.
 
-Turn on the connection notes in Overlays and a mapped device that disconnects puts its name on screen for four seconds, and says so when it comes back, with its battery level when it comes back alone and reports one. A burst names every device it took, a pad that keeps dropping is said once and then left quiet for five minutes, and nothing is said at startup or across sleep. Every flyout shows on the monitor of the window in front and lets clicks through. A macro can read a device's connection as a value, and keyboard screens and the Screen Overlay can list the mapped devices that are offline. See [Connection Notes](https://padforge.org/docs/features/connection-notes/).
+Turn on the device overlays in Overlays and a mapped device that disconnects puts its name over the game. One that connects names the virtual controllers it drives, with its battery level when it reports one. The Unmapped Device Overlay names a device that connects with no virtual controller using it, for the kinds you pick. A burst names every device it took, a pad that keeps dropping is said once and then left quiet for five minutes, and nothing is said at startup or across sleep. The overlays stay 1 to 10 seconds, a disconnect twice as long, and show in PadForge's window on the monitor of the window in front, through RivaTuner Statistics Server inside a game in exclusive fullscreen, or both. A macro can read a device's connection as a value, and keyboard screens and the Screen Overlay can list the mapped devices that are offline. See [Connection Overlays](https://padforge.org/docs/features/connection-overlays/).
 
 ![A device's battery and its Settings card on the Devices page](screenshots/devices.jpg)
 

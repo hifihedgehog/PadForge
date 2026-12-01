@@ -962,7 +962,7 @@ namespace PadForge.Services
             var names = new List<string>();
             foreach (var reading in mapped)
             {
-                if (!reading.RaisesNotes || reading.Online) continue;
+                if (!reading.RaisesOverlays || reading.Online) continue;
                 string name = nameOf(reading.Device);
                 if (!string.IsNullOrEmpty(name)) names.Add(name);
             }

@@ -587,6 +587,11 @@ namespace PadForge.Services
             _dispatcher = Dispatcher.CurrentDispatcher;
             _controllerRelease.RowsPending = EngineIsListing;
             _deviceOverlays.Silenced = LogDeviceOverlaySilence;
+            // RivaTuner's one entry for both flyouts, and the Overlays page's
+            // question whether RivaTuner runs, asked when it shows and when
+            // the Output changes (#623).
+            _rtssLines = new RtssLines(_rtssWriter);
+            _mainVm.Dashboard.RivaTunerRunningCheck = _rtssWriter.IsRunning;
             TouchController = new PadForge.Services.TouchController.TouchControllerService(_mainVm, _dispatcher);
             _mainVm.Dashboard.TouchControllerPage.Attach(new ViewModels.TouchControllerServiceActions(TouchController, _mainVm));
 
@@ -1028,6 +1033,9 @@ namespace PadForge.Services
             // The device overlays (#600) start over too, so the devices a run
             // finds connected raise none.
             StartDeviceOverlays();
+            // An entry in RivaTuner that a crash of PadForge left behind goes
+            // (#623).
+            _rtssLines.ClearAll();
 
             // NFC tag registry (issue #150): when a tag is registered/removed,
             // rebuild every pad's input picker so the named tag appears/disappears
@@ -2722,6 +2730,8 @@ namespace PadForge.Services
                 }
                 // The window is gone, so nothing is shown any more.
                 _layerFlyoutDirector.Reset();
+                // RivaTuner's line goes with the windows (#623).
+                _rtssLines.ClearAll();
                 if (_menuOverlay != null)
                 {
                     _menuOverlay.Close();
@@ -3622,10 +3632,12 @@ namespace PadForge.Services
                 UiThreadMeter.Lap(ref lap, "dashboard");
 
                 // ── Device overlays (#600): a mapped device that disconnects or
-                //    connects, each behind its own switch. Ahead of the layer
-                //    flyout, which stands in the same place and gives a note
-                //    its two seconds.
-                UpdateDeviceOverlays(_mainVm.Dashboard.EnableDeviceDisconnectedOverlay, _mainVm.Dashboard.EnableDeviceConnectedOverlay);
+                //    connects, and a device no controller uses that connects
+                //    (#623), each behind its own switch. Ahead of the layer
+                //    flyout, which stands in the same place and gives an
+                //    overlay its time.
+                UpdateDeviceOverlays(_mainVm.Dashboard.EnableDeviceDisconnectedOverlay, _mainVm.Dashboard.EnableDeviceConnectedOverlay,
+                    _mainVm.Dashboard.EnableUnmappedDeviceOverlay ? _mainVm.Dashboard.UnmappedDeviceOverlayKinds : 0);
 
                 UiThreadMeter.Lap(ref lap, "devicenotes");
 
@@ -12254,7 +12266,11 @@ namespace PadForge.Services
 
         private void OnDashboardPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(DashboardViewModel.EnableDsuMotionServer))
+            if (e.PropertyName == nameof(DashboardViewModel.OverlayOutput))
+            {
+                OnOverlayOutputChanged();
+            }
+            else if (e.PropertyName == nameof(DashboardViewModel.EnableDsuMotionServer))
             {
                 if (_mainVm.Dashboard.EnableDsuMotionServer)
                     StartDsuServerIfEnabled();
@@ -14938,7 +14954,7 @@ namespace PadForge.Services
                     // A layer set to stay keeps its flyout up. If the window
                     // let it go anyway (its timer can run out while the UI
                     // thread is held up), the layer is shown again.
-                    if (_shiftLayerFlyout == null || !_shiftLayerFlyout.KeepAlive())
+                    if (_shiftLayerFlyout == null || !LayerFlyout().KeepAlive())
                         ShowLayerOnFlyout(sets, decision.Slot, decision.Mask);
                     break;
                 case LayerFlyoutDirector.Step.Hide:
@@ -14982,9 +14998,17 @@ namespace PadForge.Services
                 }
             }
 
-            if (_shiftLayerFlyout == null)
-                _shiftLayerFlyout = new Views.ShiftLayerFlyout();
-            _shiftLayerFlyout.ShowLayer(layerName, color, icon);
+            LayerFlyout().ShowLayer(layerName, color, icon);
+        }
+
+        /// <summary>The shift layer's window, made the first time a layer
+        /// shows, with the Output and the RivaTuner entry of the moment
+        /// (#623).</summary>
+        private Views.ShiftLayerFlyout LayerFlyout()
+        {
+            _shiftLayerFlyout ??= new Views.ShiftLayerFlyout { Rtss = _rtssLines };
+            _shiftLayerFlyout.Output = _mainVm.Dashboard.OverlayOutput;
+            return _shiftLayerFlyout;
         }
 
         private void ShowTouchpadOverlay()
@@ -15117,9 +15141,16 @@ namespace PadForge.Services
 
         private Views.ProfileSwitchOverlay _switchOverlay;
 
+        // RivaTuner's on-screen display, and the one entry the two flyouts
+        // share in it (#623). Opened for each write and let go after, so
+        // nothing stays open while no overlay shows.
+        private readonly RtssOverlay _rtssWriter = new RtssOverlay();
+        private readonly RtssLines _rtssLines;
+
         /// <summary>The flyout's window, made the first time anything
         /// shows on it: a profile switch, the controllers turned on or off,
-        /// or a device overlay (#600).</summary>
+        /// or a device overlay (#600). Each show takes the Duration and the
+        /// Output of the moment (#623).</summary>
         private Views.ProfileSwitchOverlay SwitchOverlay()
         {
             if (_switchOverlay == null)
@@ -15127,8 +15158,22 @@ namespace PadForge.Services
                 _switchOverlay = new Views.ProfileSwitchOverlay();
                 _switchOverlay.CheckInitState = CheckAllSlotsInitState;
                 _switchOverlay.CheckAnyOffline = CheckAnyControllerOffline;
+                _switchOverlay.Rtss = _rtssLines;
             }
+            _switchOverlay.Duration = TimeSpan.FromSeconds(_mainVm.Dashboard.OverlayDurationSeconds);
+            _switchOverlay.Output = _mainVm.Dashboard.OverlayOutput;
             return _switchOverlay;
+        }
+
+        /// <summary>The Output changed (#623): a line RivaTuner no longer
+        /// shows goes, and a window RivaTuner alone no longer uses goes at
+        /// once. What is up runs out its time where it still shows.</summary>
+        private void OnOverlayOutputChanged()
+        {
+            var output = _mainVm.Dashboard.OverlayOutput;
+            _switchOverlay?.FollowOutput(output);
+            _shiftLayerFlyout?.FollowOutput(output);
+            if (output == OverlayOutput.Window) _rtssLines.ClearAll();
         }
 
         private void ShowProfileSwitchOverlay(string profileId)
@@ -21209,6 +21254,10 @@ namespace PadForge.Services
                 EnableDeviceDisconnectedOverlay = _mainVm.Dashboard.EnableDeviceDisconnectedOverlay,
                 EnableDeviceConnectedOverlay = _mainVm.Dashboard.EnableDeviceConnectedOverlay,
                 EnableControllersOverlay = _mainVm.Dashboard.EnableControllersOverlay,
+                EnableUnmappedDeviceOverlay = _mainVm.Dashboard.EnableUnmappedDeviceOverlay,
+                UnmappedDeviceOverlayKinds = _mainVm.Dashboard.UnmappedDeviceOverlayKinds,
+                OverlayDurationSeconds = _mainVm.Dashboard.OverlayDurationSeconds,
+                OverlayOutput = _mainVm.Dashboard.OverlayOutputIndex,
                 TouchpadOverlayOpacity = _mainVm.Dashboard.TouchpadOverlayOpacity,
                 TouchpadOverlayMonitor = _mainVm.Dashboard.TouchpadOverlayMonitor,
                 TouchpadOverlayLeft = _mainVm.Dashboard.TouchpadOverlayLeft,
@@ -21798,7 +21847,7 @@ namespace PadForge.Services
             _settingsService?.InvalidateAssignmentSnapshot();
 
             // A profile changes which devices are mapped, so the device
-            // notes (#600) read each one as for the first time and say
+            // overlays (#600) read each one as for the first time and say
             // nothing of the switch.
             _deviceOverlays.Reset();
 
@@ -22275,6 +22324,10 @@ namespace PadForge.Services
             _mainVm.Dashboard.EnableDeviceDisconnectedOverlay = profile.EnableDeviceDisconnectedOverlay;
             _mainVm.Dashboard.EnableDeviceConnectedOverlay = profile.EnableDeviceConnectedOverlay;
             _mainVm.Dashboard.EnableControllersOverlay = profile.EnableControllersOverlay;
+            _mainVm.Dashboard.EnableUnmappedDeviceOverlay = profile.EnableUnmappedDeviceOverlay;
+            _mainVm.Dashboard.UnmappedDeviceOverlayKinds = profile.UnmappedDeviceOverlayKinds;
+            _mainVm.Dashboard.OverlayDurationSeconds = profile.OverlayDurationSeconds;
+            _mainVm.Dashboard.OverlayOutputIndex = profile.OverlayOutput;
             _mainVm.Dashboard.TouchpadOverlayOpacity = profile.TouchpadOverlayOpacity;
             _mainVm.Dashboard.TouchpadOverlayMonitor = profile.TouchpadOverlayMonitor;
             _mainVm.Dashboard.TouchpadOverlayLeft = profile.TouchpadOverlayLeft;
@@ -22650,6 +22703,10 @@ namespace PadForge.Services
                     profile.EnableDeviceDisconnectedOverlay = snapshot.EnableDeviceDisconnectedOverlay;
                     profile.EnableDeviceConnectedOverlay = snapshot.EnableDeviceConnectedOverlay;
                     profile.EnableControllersOverlay = snapshot.EnableControllersOverlay;
+                    profile.EnableUnmappedDeviceOverlay = snapshot.EnableUnmappedDeviceOverlay;
+                    profile.UnmappedDeviceOverlayKinds = snapshot.UnmappedDeviceOverlayKinds;
+                    profile.OverlayDurationSeconds = snapshot.OverlayDurationSeconds;
+                    profile.OverlayOutput = snapshot.OverlayOutput;
                     profile.TouchpadOverlayOpacity = snapshot.TouchpadOverlayOpacity;
                     profile.TouchpadOverlayMonitor = snapshot.TouchpadOverlayMonitor;
                     profile.TouchpadOverlayLeft = snapshot.TouchpadOverlayLeft;

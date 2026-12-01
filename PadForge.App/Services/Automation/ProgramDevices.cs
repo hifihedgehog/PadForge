@@ -640,7 +640,7 @@ namespace PadForge.Services.Automation
         /// says PadForge ended it (a plugin it stopped or restarted, a web
         /// assistant or network client whose access was revoked, Automation
         /// turned off, a level lowered or consent revoked), so the connection
-        /// notes say nothing of the drop.</summary>
+        /// overlays say nothing of the drop.</summary>
         internal void SessionEnded(AutomationSession session, bool now, bool own = false)
         {
             List<Entry> offline = null;

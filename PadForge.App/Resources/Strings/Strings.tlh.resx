@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>SeHjan velqa'mey chu'lu'pu'</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>SeHjan velqa'mey chu'Ha'lu'pu'</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>wa' SeHjan pagh latlh rarbe'</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>tu'qom: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>patlh: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>rarHa'pu' {0}</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>rarHa'pu' {0}. jan ghajbe'choH {1}.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>rarpu' {0}</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>rarpu' {0}, 'ul 'aplo' {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>rarpu' {0}. {1} SeH.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>rarpu' {0}, 'ul 'aplo' {1}%. {2} SeH.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>rarpu' {0}. 'oH lo'bogh SeHjan velqa' tu'lu'be'.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>rarpu' {0}, 'ul 'aplo' {1}%. 'oH lo'bogh SeHjan velqa' tu'lu'be'.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (SeHjan velqa' pagh)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>rarHa'pu' {0} jan: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>rarpu' {0} jan: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>wa' tupDaq rarHa'pu' {0}: {1}logh</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>choHDI' tu'qom, tu'qom pong.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>SeHjan velqa'mey chu'lu'DI' pagh chu'Ha'lu'DI', qIgh ghap mIw lo'lu'mo'.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>rarHa'DI', neltaHghach jan pong.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>rarDI', neltaHghach jan pong.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>rarDI', neltaHghach jan pong, SeHbogh SeHjan velqa'mey je.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>rarDI' 'ej SeHjan velqa' ghajbe'DI', jan pong.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>jan Seghmey</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>poH mejmoHghach je</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>poH</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>tu'qom, SeHjan, jan je Dung HaStamey 'anglu'meH poH. jan rarHa'DI', cha'logh nI' poHvetlh. qaStaHvIS poH cherbogh patlhDaj, patlh choHwI' HIDjolev 'anglu'.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>mejmoHghach</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge Qorwagh</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>cha'</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>Quj qoDDaq Dung HaStamey 'ang RivaTuner Statistics Server, jIH Hoch 'uchbogh QujDaq je. reH PadForge QorwaghDaq 'anglu' HIDjolev Dung HaSta.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>QaptaHbe' RivaTuner Statistics Server. QaptaHDI', pa' Dung HaStamey 'anglu'.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>tu'qomDaq tenwalvam DuHmey Hoch pollu', vaj DuHmeyDaj ghaj Hoch Quj tu'qom.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>SIr'o' Daq velqa' yIchenmoH</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>jIHDaq yIlan</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>QumwI' yIrar</value></data>
@@ -5240,8 +5258,9 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>patlh choHwI' HIDjolev</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>tu'qom choHwI' Dung HaSta</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>SeHjanmey chu' chu'Ha' joq</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>jan rarHa' QIn</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>jan rar QIn</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>jan rarHa' Dung HaSta</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>jan rar Dung HaSta</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>nellu'be'bogh jan Dung HaSta</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Qeb HIDjolev Hot HIDjolev ghap chu'lu'taHvIS, jIHDaq Qeb tlhat ghap yI'ang. Dung HaSta chu'Ha'lu'DI' je baH HIDjolevmey.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>jIH HIDjolev chenmoHlu'pu' ({0} HanDI' nellu'pu'bogh)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>jIH HIDjolev chenmoHlu'pu' ({0} HanDI' nellu'pu'bogh)</value></data>

@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Виртуелни контролери су омогућени</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Виртуелни контролери су онемогућени</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Бар један контролер је ван мреже</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Профил: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Слој: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>Прекинута веза: {0}</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Прекинута веза: {0}. {1} нема ниједан уређај.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>Повезано: {0}</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>Повезано: {0}, батерија {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>Повезано: {0}. Управља: {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>Повезано: {0}, батерија {1}%. Управља: {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>Повезано: {0}. Ниједан виртуелни контролер га не користи.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>Повезано: {0}, батерија {1}%. Ниједан виртуелни контролер га не користи.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (без виртуелног контролера)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Прекинута веза за уређаје ({0}): {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Повезани уређаји ({0}): {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0}: број прекида везе у минуту: {1}</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Назив профила када се профил промени.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Да ли су се виртуелни контролери управо укључили или искључили, преко пречице или макроа.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Назив мапираног уређаја када се веза прекине.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Назив мапираног уређаја када се повеже.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Назив мапираног уређаја и виртуелних контролера којима управља, када се повеже.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Назив уређаја када се повеже, а ниједан виртуелни контролер га не користи.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Врсте уређаја</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Трајање и излаз</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Трајање</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Колико дуго остају оверлеји профила, контролера и уређаја. Прекид везе остаје дупло дуже, а Искачући панел слоја остаје онолико колико зада његов слој.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Излаз</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Прозор PadForge-а</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Оба</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server исцртава оверлеје унутар игре, укључујући и ексклузивни режим целог екрана. Оверлеј менија се увек приказује у прозору PadForge-а.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server није покренут. Оверлеји се приказују у њему чим се покрене.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Свако подешавање на овој страници чува се у профилу, тако да профил сваке игре задржава своја.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Копирај адресу</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Положај на екрану</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Повежите телефон</value></data>
@@ -5219,8 +5237,9 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Искачући панел слоја</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Оверлеј промене профила</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Укључивање или искључивање контролера</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Обавештење о прекиду везе уређаја</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Обавештење о повезивању уређаја</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Оверлеј прекида везе уређаја</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Оверлеј повезивања уређаја</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Оверлеј немапираног уређаја</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Приказује прстен или мрежу на екрану док је радијални мени или мени на додир активан. Менији раде и када је оверлеј искључен.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>направљен је мени на екрану (повезаних ћелија: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>направљен је мени на екрану (повезаних ћелија: {0})</value></data>

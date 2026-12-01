@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>کۆنترۆڵەرە مەجازییەکان چالاکن</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>کۆنترۆڵەرە مەجازییەکان ناچالاکن</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>یەک یان زیاتر لە کۆنترۆڵەرەکان دەرهێڵن</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>پرۆفایل: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>چین: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} پەیوەندیی پچڕا</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} پەیوەندیی پچڕا. {1} هیچ ئامێرێکی بۆ نەماوە.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} پەیوەست بوو</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} پەیوەست بوو، پاتری {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} پەیوەست بوو. ئەم ئامێرە {1} دەجوڵێنێت.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} پەیوەست بوو، پاتری {1}%. ئەم ئامێرە {2} دەجوڵێنێت.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} پەیوەست بوو. هیچ کۆنترۆڵەرێکی مەجازی بەکاری ناهێنێت.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} پەیوەست بوو، پاتری {1}%. هیچ کۆنترۆڵەرێکی مەجازی بەکاری ناهێنێت.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (بێ کۆنترۆڵەری مەجازی)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} ئامێر پەیوەندییان پچڕا: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} ئامێر پەیوەست بوون: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} لە خولەکێکدا {1} جار پەیوەندیی پچڕا</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>ناوی پرۆفایلەکە کاتێک پرۆفایل دەگۆڕێت.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ئایا کۆنترۆڵەرە مەجازییەکان ئێستا هەڵکران یان کوژانەوە، لە ڕێی کورتەڕێگاکە یان ماکرۆیەکەوە.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>ناوی ئامێرێکی بەستراو کاتێک پەیوەندیی دەپچڕێت.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ناوی ئامێرێکی بەستراو کاتێک پەیوەست دەبێت.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ناوی ئامێرێکی بەستراو و ئەو کۆنترۆڵەرە مەجازییانەی دەیانجوڵێنێت، کاتێک پەیوەست دەبێت.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>ناوی ئامێرێک کاتێک پەیوەست دەبێت و هیچ کۆنترۆڵەرێکی مەجازی بەکاری ناهێنێت.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>جۆرەکانی ئامێر</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ماوە و دەرچوون</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ماوە</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>ماوەی مانەوەی ئۆڤەرلەیەکانی پرۆفایل، کۆنترۆڵەر و ئامێر. ئۆڤەرلەی پچڕانی پەیوەندی دوو هێندە دەمێنێتەوە، و پەنجەرە بچووکەی چینی شیفت بە ئەندازەی ئەو ماوەیە دەمێنێتەوە کە چینەکەی دیاری دەکات.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>دەرچوون</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>پەنجەرەی PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>هەردووکیان</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ئۆڤەرلەیەکان لەناو یارییەکدا دەکێشێت، تەنانەت لە دۆخی تەواوی شاشەی تایبەتیشدا. ئۆڤەرلەی مێنیو هەمیشە لە پەنجەرەی PadForge پیشان دەدرێت.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server کار ناکات. ئۆڤەرلەیەکان لەوێ پیشان دەدرێن هەر کە کار بکات.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>هەموو ڕێکخستنێکی ئەم پەڕەیە لە پرۆفایلەکەدا پاشەکەوت دەکرێت، بۆیە پرۆفایلی هەر یارییەک ڕێکخستنەکانی خۆی دەپارێزێت.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>لەبەرگرتنەوەی ناونیشان</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>شوێن لەسەر شاشە</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>پەیوەستکردنی مۆبایلێک</value></data>
@@ -5091,8 +5109,9 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>پەنجەرە بچووکەی چینی شیفت</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>ئۆڤەرلەی گۆڕینی پرۆفایل</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>کۆنترۆڵەرەکان هەڵکران یان کوژانەوە</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>تێبینیی پچڕانی ئامێر</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>تێبینیی پەیوەستبوونی ئامێر</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ئۆڤەرلەی پچڕانی ئامێر</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ئۆڤەرلەی پەیوەستبوونی ئامێر</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>ئۆڤەرلەی ئامێری نەبەستراو</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>ئەڵقە یان تۆڕەکەی سەر شاشە پیشان بدە لە کاتێکدا مێنیوێکی بازنەیی یان دەستلێدان چالاکە. مێنیوەکان بە کوژاوەیی ئۆڤەرلەیەکەش هەر جێبەجێ دەبن.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>مێنیوی سەر شاشە دروستکرا ({0} خانەی بەستراو)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>مێنیوی سەر شاشە دروستکرا ({0} خانەی بەستراو)</value></data>

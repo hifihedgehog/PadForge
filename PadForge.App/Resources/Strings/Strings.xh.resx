@@ -3097,8 +3097,9 @@ I-PadForge ayikwazanga ukubhala iinkcukacha kwi-crash.log ecaleni kwe-PadForge.e
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Izikhombisi ezisesikrinini i-PadForge ezibonisayo ngelixa udlala. Ukucima esinye akuze kutshintshe indlela esebenza ngayo, kuphela nokuba siyaboniswa na.</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>I-overlay yokutshintsha iprofayile</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Izilawuli zivuliwe okanye zicinyiwe</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Isaziso sesixhobo esinqanyuliweyo</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Isaziso sesixhobo esiqhagamshelweyo</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>I-overlay yesixhobo esinqanyuliweyo</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>I-overlay yesixhobo esiqhagamshelweyo</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>I-overlay yesixhobo esingenamephu</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Bonisa isangqa okanye igridi esesikrinini ngelixa imenyu isebenza. Iimenyu ziyasebenza nangona i-overlay icinyiwe.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>imenyu esesikrinini yenziwe (iiseli ezinesenzo: {0})</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>imenyu ayinazo iiseli ezinesenzo</value></data>
@@ -3846,7 +3847,19 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Igama leprofayile xa iprofayile itshintsha.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Nokuba izilawuli ezibonakalayo zisandula ukuvulwa okanye ukucinywa, ngesinqumleli okanye nge-macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Igama lesixhobo esinemephu xa sinqanyuka.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Igama lesixhobo esinemephu xa siqhagamshela.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Igama lesixhobo esinemephu nezilawuli ezibonakalayo esiziqhubayo, xa siqhagamshela.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Igama lesixhobo xa siqhagamshela kwaye akukho silawuli sibonakalayo sisisebenzisayo.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Iintlobo zezixhobo</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Ubude bexesha nesiphumo</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Ubude bexesha</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ixesha ezihlala ngalo ii-overlay zeprofayile, zezilawuli nezezixhobo. I-overlay yesixhobo esinqanyukayo ihlala ixesha eliphindwe kabini, kwaye i-Shift Layer Flyout ihlala ixesha elisetwa ngumaleko wayo.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Isiphumo</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Ifestile ye-PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Zombini</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>I-RivaTuner Statistics Server izoba ii-overlay ngaphakathi emdlalweni, kuquka nomdlalo okwisikrini esipheleleyo esizimeleyo. I-overlay yemenyu ihlala ibonakala kwifestile ye-PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>I-RivaTuner Statistics Server ayisebenzi. Ii-overlay ziya kubonakala apho xa isebenza.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Zonke iisetingi kweli phepha zigcinwa kwiprofayile, ngoko iprofayile yomdlalo ngamnye igcina ezayo.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopa idilesi</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Beka esikrinini</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Qhagamshela ifowuni</value></data>
@@ -4068,6 +4081,8 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Izilawuli ezibonakalayo zivuliwe</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Izilawuli ezibonakalayo zivaliwe</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Isilawuli esinye nangaphezulu asikho</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Iprofayile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Umaleko: {0}</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>Cima u {0}?</value></data>
   <data name="Profiles_DeleteConfirmGames" xml:space="preserve"><value>Iprofayile nomthetho wayo wokutshintsha ngokuzenzekelayo ziyasuswa. Oku akunakubuyiselwa umva.</value></data>
   <data name="Profiles_DeleteConfirmNoGames" xml:space="preserve"><value>Iprofayile iyasuswa. Oku akunakubuyiselwa umva.</value></data>
@@ -4306,8 +4321,12 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="BlissBoxPak_RestoreMessage_Format" xml:space="preserve"><value>Yonke into egciniweyo kwi-Controller Pak ekwizibuko {0} ithathelwa indawo ngumxholo wefayile.</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} inqanyuliwe</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} inqanyuliwe. {1} asisenaso isixhobo.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} iqhagamshelwe</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} iqhagamshelwe, ibhetri {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} iqhagamshelwe. Iqhuba {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} iqhagamshelwe, ibhetri {1}%. Iqhuba {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} iqhagamshelwe. Akukho silawuli sibonakalayo siyisebenzisayo.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} iqhagamshelwe, ibhetri {1}%. Akukho silawuli sibonakalayo siyisebenzisayo.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (akukho silawuli sibonakalayo)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Izixhobo ezinqanyuliweyo ({0}): {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Izixhobo eziqhagamshelweyo ({0}): {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} inqanyuke kumzuzu omnye, amaxesha: {1}</value></data>

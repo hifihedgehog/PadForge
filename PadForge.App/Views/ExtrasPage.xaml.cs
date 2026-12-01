@@ -52,7 +52,7 @@ namespace PadForge.Views
             CommandBindings.Add(new CommandBinding(BackCommand,
                 (_, e) => { ShowCatalog(); e.Handled = true; },
                 (_, e) => { e.CanExecute = CurrentExtra != null; e.Handled = true; }));
-            IsVisibleChanged += (_, _) => { FollowDisplays(); FollowShellDrop(); FollowTouchController(); };
+            IsVisibleChanged += (_, _) => { FollowDisplays(); FollowShellDrop(); FollowTouchController(); FollowOverlays(); };
             DataContextChanged += (_, _) => FollowTouchController();
             // The Scripts card keeps its own rows, checked each time it
             // shows (#600 item 26).
@@ -103,9 +103,19 @@ namespace PadForge.Views
             FollowDisplays();
             FollowShellDrop();
             FollowTouchController();
+            FollowOverlays();
             RefreshAutomationPage();
             ExtraShown?.Invoke(this, EventArgs.Empty);
             return true;
+        }
+
+        /// <summary>The Overlays page asks whether RivaTuner runs each time
+        /// it shows, for the line under its Output choice (#623). Nothing
+        /// asks on a timer.</summary>
+        private void FollowOverlays()
+        {
+            if (IsVisible && CurrentExtra == "Overlays")
+                (DataContext as ViewModels.DashboardViewModel)?.RefreshRivaTunerStatus();
         }
 
         private void Tile_OpenRequested(object sender, RoutedEventArgs e)

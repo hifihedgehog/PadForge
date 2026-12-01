@@ -142,6 +142,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kua whakahohea ngā controller mariko</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kua monokia ngā controller mariko</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Kāore i te tūhono tētahi controller, nui ake rānei</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Kōtaha: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Paparanga: {0}</value></data>
 
   <!-- ═══ MainWindow Status Messages ═══ -->
   <data name="Status_InstallingHidHide" xml:space="preserve"><value>E tāuta ana i HidHide…</value></data>
@@ -3898,7 +3900,19 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Ngā mea e whakaaturia ana</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Te ingoa o te kōtaha ina panoni te kōtaha.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Te ingoa o tētahi pūrere kua maheretia ina momotu ia.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Te ingoa o tētahi pūrere kua maheretia ina hono ia.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Te ingoa o tētahi pūrere kua maheretia me ngā controller mariko e whakahaerehia ana e ia, ina hono ia.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Te ingoa o tētahi pūrere ina hono ia, ā, kāore he controller mariko e whakamahi ana i a ia.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ngā momo pūrere</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Te roanga me te putanga</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Roanga</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Te roanga e noho ai ngā whakaaturanga kōtaha, controller, pūrere hoki. Ka rua whakarea te roanga o tētahi momotu, ā, ka noho te Shift Layer Flyout mō te roanga e tautuhia ana e tōna paparanga.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Putanga</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Te matapihi o PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Ngā mea e rua</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>Ka tuhi a RivaTuner Statistics Server i ngā whakaaturanga ki roto i tētahi kēmu, tae atu ki te mata katoa motuhake. Ka whakaatu tonu te Whakaaturanga tahua i te matapihi o PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>Kāore a RivaTuner Statistics Server e rere ana. Ka puta ngā whakaaturanga ki reira ina rere ia.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Ka tiakina ia tautuhinga o tēnei whārangi ki te kōtaha, nō reira ka pupuri te kōtaha o ia kēmu i ōna ake.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Tāruatia te wāhitau</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Tūnga ki te mata</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Honoa tētahi waea</value></data>
@@ -4259,8 +4273,12 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="ThemeBuilder_ArtUnreadable" xml:space="preserve"><value>Kāore e taea e PadForge te pānui i te pikitia a Steam mō tēnei kēmu.</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>Kua momotu a {0}</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Kua momotu a {0}. Kāore he pūrere e toe ana ki a {1}.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>Kua hono a {0}</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>Kua hono a {0}, pūhiko {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>Kua hono a {0}. Ka whakahaere ia i a {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>Kua hono a {0}, pūhiko {1}%. Ka whakahaere ia i a {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>Kua hono a {0}. Kāore he controller mariko e whakamahi ana i a ia.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>Kua hono a {0}, pūhiko {1}%. Kāore he controller mariko e whakamahi ana i a ia.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (kāore he controller mariko)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>E {0} ngā pūrere kua momotu: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>E {0} ngā pūrere kua hono: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>E {1} ngā wā i momotu ai a {0} i roto i te meneti kotahi</value></data>
@@ -5063,4 +5081,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Tautuhi anō i te Whakahohea ngā haptics pāwhiri</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Tautuhi anō i te Kaha pāwhiri</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Te kaha o ia pao. I te 100% ka pao tētahi Steam Controller 2026 kia rite te kaha ki tāna ake. I tētahi DualSense, DualShock 4 rānei, ka tiri te pao i ngā mōta ki te wiri kēmu, ā, ka pūrei te mea kaha ake o ngā mea e rua.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Whakaaturanga pūrere kāore i maheretia</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Whakaaturanga momotu pūrere</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Whakaaturanga hono pūrere</value></data>
 </root>

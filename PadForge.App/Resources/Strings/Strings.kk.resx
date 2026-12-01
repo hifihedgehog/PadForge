@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Виртуалды контроллерлер қосулы</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Виртуалды контроллерлер өшірулі</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Бір немесе бірнеше контроллер желіден тыс</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Профиль: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Қабат: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ажыратылды</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ажыратылды. {1} үшін құрылғы қалмады.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} қосылды</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} қосылды, батарея {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} қосылды. Ол {1} басқарады.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} қосылды, батарея {1}%. Ол {2} басқарады.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} қосылды. Оны ешбір виртуалды контроллер пайдаланбайды.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} қосылды, батарея {1}%. Оны ешбір виртуалды контроллер пайдаланбайды.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (виртуалды контроллерсіз)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Ажыратылған құрылғылар ({0}): {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Қосылған құрылғылар ({0}): {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} бір минутта {1} рет ажырады</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Профиль ауысқанда профильдің аты.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Виртуалды контроллерлердің жаңа ғана қосылғаны немесе өшірілгені, жылдам пернеден немесе макростан.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Тағайындалған құрылғының аты, ол ажыратылғанда.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Тағайындалған құрылғының аты, ол қосылғанда.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Тағайындалған құрылғының аты және ол басқаратын виртуалды контроллерлер, ол қосылғанда.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Құрылғының аты, ол қосылғанда және оны ешбір виртуалды контроллер пайдаланбағанда.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Құрылғы түрлері</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Ұзақтығы және шығару</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Ұзақтығы</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Профиль, контроллер және құрылғы оверлейлерінің қанша уақыт тұратыны. Ажыратылу екі есе ұзақ көрсетіледі, ал Қабатты ауыстырудың қалқымалы терезесі өз қабаты белгілеген уақыт бойы тұрады.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Шығару</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-тың терезесі</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Екеуі де</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server оверлейлерді ойынның ішінде, эксклюзивті толық экран режимінде де салады. Мәзір оверлейі әрқашан PadForge-тың терезесінде көрсетіледі.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server жұмыс істемей тұр. Ол іске қосылғанда оверлейлер сонда көрсетіледі.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Осы беттегі әрбір параметр профильде сақталады, сондықтан әр ойынның профилі өз параметрлерін сақтайды.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Мекенжайды көшіру</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Экрандағы орны</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Телефонды қосу</value></data>
@@ -5106,8 +5124,9 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Қабатты ауыстырудың қалқымалы терезесі</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Профильді ауыстыру оверлейі</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Контроллерлерді қосу немесе өшіру</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Құрылғы ажыратылды хабары</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Құрылғы қосылды хабары</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Құрылғы ажыратылды оверлейі</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Құрылғы қосылды оверлейі</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Тағайындалмаған құрылғы оверлейі</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Радиалды немесе сенсорлық мәзір белсенді болғанда экрандағы сақинаны немесе торды көрсету. Оверлей өшірулі болса да мәзірлер жұмыс істейді.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>экрандағы мәзір жасалды (байланған ұяшықтар: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>экрандағы мәзір жасалды (байланған ұяшықтар: {0})</value></data>

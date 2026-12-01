@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Navidezni krmilniki so omogočeni</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Navidezni krmilniki so onemogočeni</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Vsaj en krmilnik ni povezan</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Plast: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0}: odklopljeno</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0}: odklopljeno. {1} nima več nobene naprave.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0}: povezano</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0}: povezano, baterija {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0}: povezano. Krmili {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0}: povezano, baterija {1}%. Krmili {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0}: povezano. Ni dodeljena nobenemu navideznemu krmilniku.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0}: povezano, baterija {1}%. Ni dodeljena nobenemu navideznemu krmilniku.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (brez navideznega krmilnika)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Odklopljenih naprav: {0} ({1})</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Povezanih naprav: {0} ({1})</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>Naprava {0} se je v minuti odklopila {1}-krat</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Ime profila ob zamenjavi profila.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ali so se navidezni krmilniki pravkar vklopili ali izklopili, s bližnjico ali makrom.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Ime preslikane naprave ob prekinitvi povezave.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ime preslikane naprave ob vzpostavitvi povezave.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ime preslikane naprave in navidezni krmilniki, ki jih krmili, ob vzpostavitvi povezave.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Ime naprave ob vzpostavitvi povezave, če je ne uporablja noben navidezni krmilnik.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Vrste naprav</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Trajanje in izhod</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Trajanje</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kako dolgo ostanejo prekrivni prikazi profila, krmilnikov in naprav. Prekinitev povezave ostane dvakrat dlje, Pojavno okno preklopne plasti pa toliko, kot določi njegova plast.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Izhod</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Okno programa PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Oboje</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server izrisuje prekrivne prikaze znotraj igre, tudi v izključnem celozaslonskem načinu. Prekrivni prikaz menija se vedno prikaže v oknu programa PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ni zagnan. Prekrivni prikazi se tam prikažejo, ko se zažene.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Vse nastavitve na tej strani se shranijo v profil, zato ima profil vsake igre svoje.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiraj naslov</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Mesto na zaslonu</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Poveži telefon</value></data>
@@ -5219,8 +5237,9 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Pojavno okno preklopne plasti</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Prekrivni prikaz zamenjave profila</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Krmilniki vklopljeni ali izklopljeni</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Obvestilo o odklopu naprave</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Obvestilo o povezavi naprave</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Prekrivni prikaz odklopa naprave</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Prekrivni prikaz povezave naprave</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Prekrivni prikaz nepreslikane naprave</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Prikaži zaslonski obroč ali mrežo, ko je vklopljen radialni meni ali meni na dotik. Meniji se sprožijo tudi, ko je prekrivni prikaz izklopljen.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ustvarjen zaslonski meni (povezane celice: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ustvarjen zaslonski meni (povezane celice: {0})</value></data>

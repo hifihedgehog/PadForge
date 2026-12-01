@@ -46,7 +46,7 @@ A new overlay takes the lowest free number, and an overlay keeps its number when
 | **Chosen Picture** | A picture you choose with **Choose Picture…**, such as a PNG, JPEG, BMP or GIF. |
 | **Stopwatch** | The stopwatch the Stopwatch macro starts, pauses and resets, the same one every keyboard screen shows. |
 | **Lightbar Color** | The color of the lightbar on the DualShock 4 or DualSense in the slot chosen in the **Slot** box, or with **Lowest Slot with a Color**, the lowest slot that has one. This is the default. |
-| **Offline Devices** | The mapped devices that are not connected, by the names the Devices page shows, or **All connected** when none is missing. See [Connection Notes](connection-notes.md#offline-devices-on-a-screen). |
+| **Offline Devices** | The mapped devices that are not connected, by the names the Devices page shows, or **All connected** when none is missing. See [Connection Overlays](connection-overlays.md#offline-devices-on-a-screen). |
 
 Text is white on a black field, as large as the window holds, on as many lines as the words need. A picture scales up or down until it touches the window's edges, with its proportions and its transparency kept, so the parts of a PNG with no color show what is underneath. A lightbar color fills the window. Until a color has reached a lightbar, a **Lightbar Color** overlay shows nothing.
 

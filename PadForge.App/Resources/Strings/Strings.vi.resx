@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Đã bật tay cầm ảo</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Đã tắt tay cầm ảo</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Một hoặc nhiều tay cầm đang ngoại tuyến</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Hồ sơ: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Lớp: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} đã ngắt kết nối</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} đã ngắt kết nối. {1} không còn thiết bị nào.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} đã kết nối</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} đã kết nối, pin {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} đã kết nối. Nó điều khiển {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} đã kết nối, pin {1}%. Nó điều khiển {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} đã kết nối. Không có tay cầm ảo nào dùng nó.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} đã kết nối, pin {1}%. Không có tay cầm ảo nào dùng nó.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (không có tay cầm ảo)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} thiết bị đã ngắt kết nối: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} thiết bị đã kết nối: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} đã ngắt {1} lần trong một phút</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Tên của hồ sơ khi hồ sơ thay đổi.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Cho biết tay cầm ảo vừa bật hay tắt, từ phím tắt hoặc macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Tên thiết bị đã ánh xạ khi nó ngắt kết nối.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Tên thiết bị đã ánh xạ khi nó kết nối.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Tên thiết bị đã ánh xạ và các tay cầm ảo mà nó điều khiển, khi nó kết nối.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Tên thiết bị khi nó kết nối và không có tay cầm ảo nào dùng nó.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Loại thiết bị</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Thời lượng và đầu ra</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Thời lượng</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Thời gian các lớp phủ hồ sơ, tay cầm và thiết bị được giữ lại. Lớp phủ ngắt kết nối được giữ lâu gấp đôi, còn Cửa sổ bật lên của lớp shift được giữ theo thời gian mà lớp đó đặt.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Đầu ra</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Cửa sổ của PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Cả hai</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server vẽ các lớp phủ ngay trong trò chơi, kể cả chế độ toàn màn hình độc quyền. Lớp phủ menu luôn hiển thị trong cửa sổ của PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server chưa chạy. Các lớp phủ sẽ hiển thị ở đó khi nó chạy.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Mọi thiết lập trên trang này đều được lưu trong hồ sơ, nên hồ sơ của mỗi trò chơi giữ thiết lập riêng.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Sao chép địa chỉ</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Vị trí trên màn hình</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Kết nối điện thoại</value></data>
@@ -5219,8 +5237,9 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Cửa sổ bật lên của lớp shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Lớp phủ chuyển hồ sơ</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Tay cầm bật hoặc tắt</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Ghi chú thiết bị ngắt kết nối</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Ghi chú thiết bị kết nối</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Lớp phủ thiết bị ngắt kết nối</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Lớp phủ thiết bị kết nối</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Lớp phủ thiết bị chưa ánh xạ</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Hiện vòng tròn hoặc lưới trên màn hình khi một menu vòng tròn hoặc menu cảm ứng đang hoạt động. Menu vẫn kích hoạt khi lớp phủ tắt.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>đã tạo menu trên màn hình ({0} ô đã gán)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>đã tạo menu trên màn hình ({0} ô đã gán)</value></data>

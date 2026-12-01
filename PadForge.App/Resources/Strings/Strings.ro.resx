@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Controlere virtuale activate</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Controlere virtuale dezactivate</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Unul sau mai multe controlere deconectate</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Strat: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} s-a deconectat</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} s-a deconectat. {1} nu mai are niciun dispozitiv.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} s-a conectat</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} s-a conectat, baterie {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} s-a conectat. Controlează {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} s-a conectat, baterie {1}%. Controlează {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} s-a conectat. Niciun controler virtual nu îl folosește.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} s-a conectat, baterie {1}%. Niciun controler virtual nu îl folosește.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (niciun controler virtual)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Dispozitive deconectate ({0}): {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Dispozitive conectate ({0}): {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} s-a deconectat într-un minut. Număr de deconectări: {1}</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Numele profilului când se schimbă profilul.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Dacă controlerele virtuale tocmai s-au pornit sau oprit, din comandă rapidă sau dintr-o macrocomandă.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Numele unui dispozitiv mapat când se deconectează.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Numele unui dispozitiv mapat când se conectează.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Numele unui dispozitiv mapat și controlerele virtuale pe care le controlează, când se conectează.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Numele unui dispozitiv când se conectează și niciun controler virtual nu îl folosește.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipuri de dispozitive</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Durată și ieșire</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Durată</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Cât timp rămân suprapunerile pentru profil, controlere și dispozitive. O deconectare rămâne de două ori mai mult, iar Panou flotant strat de comutare rămâne pe durata stabilită de stratul său.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ieșire</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Fereastra PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Ambele</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server desenează suprapunerile în interiorul unui joc, inclusiv în ecran complet exclusiv. Suprapunere meniu se afișează întotdeauna în fereastra PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server nu rulează. Suprapunerile se afișează acolo după ce pornește.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Fiecare setare de pe această pagină se salvează în profil, astfel încât profilul fiecărui joc își păstrează setările proprii.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copiere adresă</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Poziție pe ecran</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Conectare telefon</value></data>
@@ -5219,8 +5237,9 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Panou flotant strat de comutare</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Suprapunere schimbare profil</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controlere pornite sau oprite</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Notă deconectare dispozitiv</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Notă conectare dispozitiv</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Suprapunere deconectare dispozitiv</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Suprapunere conectare dispozitiv</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Suprapunere dispozitiv nemapat</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Afișează inelul sau grila pe ecran cât timp un meniu radial sau tactil este activ. Meniurile se declanșează și cu suprapunerea dezactivată.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>meniu pe ecran creat ({0} celule legate)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>meniu pe ecran creat ({0} celulă legată)</value></data>

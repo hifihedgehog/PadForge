@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Վիրթուալ կառավարիչները միացուած են</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Վիրթուալ կառավարիչները անջատուած են</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Մէկ կամ աւելի կառավարիչներ անցանց են</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Փրոֆիլ՝ {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Շերտ՝ {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} անջատուեցաւ</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} անջատուեցաւ։ {1}՝ սարք չմնաց։</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} միացաւ</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} միացաւ, մարտկոց {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} միացաւ։ Կը վարէ՝ {1}։</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} միացաւ, մարտկոց {1}%։ Կը վարէ՝ {2}։</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} միացաւ։ Ոչ մէկ վիրթուալ կառավարիչ զայն կը գործածէ։</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} միացաւ, մարտկոց {1}%։ Ոչ մէկ վիրթուալ կառավարիչ զայն կը գործածէ։</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (առանց վիրթուալ կառավարիչի)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} սարք անջատուեցաւ՝ {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} սարք միացաւ՝ {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} մէկ վայրկեանի մէջ անջատուեցաւ {1} անգամ</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Փրոֆիլին անունը, երբ փրոֆիլը կը փոխուի։</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Վիրթուալ կառավարիչներուն միացումը կամ անջատումը՝ դիւրանցումով կամ մաքրօյով։</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Համապատասխանեցուած սարքին անունը, երբ ան կ՚անջատուի։</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Համապատասխանեցուած սարքին անունը, երբ ան կը միանայ։</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Համապատասխանեցուած սարքին անունը եւ այն վիրթուալ կառավարիչները, որոնք ան կը վարէ, երբ ան կը միանայ։</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Սարքի մը անունը, երբ ան կը միանայ եւ ոչ մէկ վիրթուալ կառավարիչ զայն կը գործածէ։</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Սարքերու տեսակներ</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Տեւողութիւն եւ ելք</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Տեւողութիւն</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Որքան ատեն կը մնան փրոֆիլի, կառավարիչի եւ սարքի վերադիրները։ Անջատման վերադիրը կը մնայ երկու անգամ աւելի երկար, իսկ Շերտի ելնող պատուհանը կը մնայ այնքան, որքան իր շերտը կը սահմանէ։</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ելք</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-ի պատուհան</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Երկուքն ալ</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server վերադիրները կը գծէ խաղին ներսը, նաեւ բացառիկ ամբողջական պաստառի ռեժիմով։ Ցանկի վերադիրը միշտ կը ցուցադրուի PadForge-ի պատուհանին մէջ։</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server չի գործեր։ Վերադիրները հոն կը ցուցադրուին, երբ ան սկսի գործել։</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Այս էջին բոլոր կարգաւորումները կը պահուին փրոֆիլին մէջ, ուստի իւրաքանչիւր խաղի փրոֆիլ կը պահէ իր սեփականը։</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Պատճէնել հասցէն</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Տեղը պաստառին վրայ</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Միացնել հեռախօս մը</value></data>
@@ -5078,8 +5096,9 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Շերտի ելնող պատուհան</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Փրոֆիլի փոխման վերադիր</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Կառավարիչները միացած կամ անջատուած</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Սարքի անջատման ծանուցում</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Սարքի միացման ծանուցում</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Սարքի անջատման վերադիր</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Սարքի միացման վերադիր</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Չհամապատասխանեցուած սարքի վերադիր</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ցուցադրել պաստառի վրայի օղակը կամ ցանցը, մինչ շրջանաձեւ կամ հպման ցանկ մը գործօն է։ Ցանկերը կը գործեն նաեւ վերադիրը անջատուած ատեն։</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>պաստառի վրայ ցանկ ստեղծուեցաւ ({0} կապուած բջիջ)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>պաստառի վրայ ցանկ ստեղծուեցաւ ({0} կապուած բջիջ)</value></data>

@@ -162,6 +162,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Ba manette virtuelle epelisami</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Ba manette virtuelle ezimisami</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Manette moko to koleka ekangani te</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Couche: {0}</value></data>
   <data name="Main_Xbox_Max_Format" xml:space="preserve"><value>Xbox (max {0})</value></data>
   <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (max {0})</value></data>
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (max {0})</value></data>
@@ -5207,8 +5209,12 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Settings_KeepCloaksBetweenLaunchesTooltip" xml:space="preserve"><value>Ebatelaka ba cloak ya HidHide kati na ba session ya PadForge. Esalisaka soki application mosusu (na ndakisa, Steam) ezali koluka ba manette tango PadForge ekangami mpe olingi ete emona naino ba appareil ya solo lokola ebombami. Ezimami na ebandeli. Kozimisa commutateur monene oyo ezali likolo na kati ya session ezongisaka ba appareil mbala moko.</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ekatani</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ekatani. {1} etikali na appareil moko te.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} ekangani</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} ekangani, batterie {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} ekangani. Ezali kotambwisa {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} ekangani, batterie {1}%. Ezali kotambwisa {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} ekangani. Manette virtuelle moko te ezali kosalela yango.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} ekangani, batterie {1}%. Manette virtuelle moko te ezali kosalela yango.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (manette virtuelle te)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Ba appareil {0} ekatani: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Ba appareil {0} ekangani: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} ekatani mbala {1} na minute moko</value></data>
@@ -5220,7 +5226,19 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Bakisa ba appareil oyo ba programme epesaka.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP kaka, code ya kokota</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Nkombo ya appareil oyo ezali na assignation ntango ekatani.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nkombo ya appareil oyo ezali na assignation ntango ekangani.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nkombo ya appareil oyo ezali na assignation mpe ba manette virtuelle oyo ezali kotambwisa, ntango ekangani.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Nkombo ya appareil ntango ekangani mpe manette virtuelle moko te ezali kosalela yango.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ba lolenge ya appareil</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Ntango mpe sortie</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Ntango</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ntango oyo ba overlay ya profil, ya manette mpe ya appareil etikalaka. Overlay ya appareil oyo ekatani etikalaka ntango mbala mibale, mpe Shift Layer Flyout etikalaka ntango oyo couche na yango etii.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Sortie</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Fenêtre ya PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Nyonso mibale</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server elakisaka ba overlay kati na lisano, ata na plein écran exclusif. Overlay ya menu emonanaka ntango nyonso na fenêtre ya PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ezali kosala te. Ba overlay ekomonana kuna ntango ekobanda kosala.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Paramètre nyonso ya page oyo ebombamaka na profil, yango wana profil ya lisano moko moko ebatelaka oyo na yango.</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Kondima ba programme ya libanda</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Oyo ba programme ekoki kosala</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Niveau</value></data>
@@ -6248,4 +6266,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Kobongola pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Appareil ezali te</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Ba paramètre</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ya appareil oyo ezali na assignation te</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ya appareil oyo ekatani</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya appareil oyo ekangani</value></data>
 </root>

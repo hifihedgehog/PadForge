@@ -490,6 +490,9 @@ namespace PadForge.Tests
             public long? RowsReadAt;
             public bool Drops = true, Returns = true, Waiting, Free = true;
 
+            /// <summary>The Unmapped Device Overlay's switch (#623).</summary>
+            public bool Unmapped;
+
             /// <summary>Plays the flyout: a line shows for its time (a drop
             /// or a count four seconds, a return two), the walk is told it is
             /// up, and a line in place gives it its time again unless only
@@ -514,16 +517,43 @@ namespace PadForge.Tests
             public void Set(Guid device, bool online, long own = DeviceOverlayDirector.Never, long ownRow = DeviceOverlayDirector.Never)
             {
                 int at = Mapped.FindIndex(r => r.Device == device);
-                Mapped[at] = new DeviceOverlayReading(device, online, Mapped[at].Slots, Mapped[at].RaisesNotes, own, ownRow);
+                Mapped[at] = new DeviceOverlayReading(device, online, Mapped[at].Slots, Mapped[at].RaisesOverlays, own, ownRow);
+            }
+
+            /// <summary>A device whose row joins the list now, as one plugged
+            /// in for the first time or the Test Controller does: the next
+            /// walk reads it as joined, and the walks after it as any row
+            /// (#623).</summary>
+            public Guid Join(string name, bool online, int slots = 1)
+            {
+                var device = Guid.NewGuid();
+                Names[device] = name;
+                Mapped.Add(new DeviceOverlayReading(device, online, slots, true, joined: true));
+                return device;
             }
 
             public void Remove(Guid device) => Mapped.RemoveAll(r => r.Device == device);
+
+            /// <summary>The controllers the device drives as the next walk
+            /// reads it, 0 for none (#623).</summary>
+            public void Map(Guid device, int slots)
+            {
+                int at = Mapped.FindIndex(r => r.Device == device);
+                var r = Mapped[at];
+                Mapped[at] = new DeviceOverlayReading(device, r.Online, slots, r.RaisesOverlays, r.OwnEveryAt, r.OwnRowAt);
+            }
 
             public void Tick()
             {
                 bool shown = Screen && Now < _upUntil;
                 if (Screen) Free = !shown;
-                var note = Director.Tick(Now, RowsReadAt ?? Now, Mapped, Drops, Returns, Waiting, Free, shown);
+                var note = Director.Tick(Now, RowsReadAt ?? Now, Mapped, Drops, Returns, Waiting, Free, shown, Unmapped);
+                // A row has joined the list for one walk only.
+                for (int i = 0; i < Mapped.Count; i++)
+                {
+                    var r = Mapped[i];
+                    if (r.Joined) Mapped[i] = new DeviceOverlayReading(r.Device, r.Online, r.Slots, r.RaisesOverlays, r.OwnEveryAt, r.OwnRowAt);
+                }
                 if (note.Kind == Kind.None) return;
                 if (Screen && !note.Grows)
                     _upUntil = Now + (note.Kind is Kind.Connected or Kind.IsBack ? 2000 : 4000);
@@ -1210,6 +1240,231 @@ namespace PadForge.Tests
             Assert.Single(stage.Said);
             Assert.Contains("Connected Pad", stage.Said[0], StringComparison.Ordinal);
         }
+        // ── Devices no controller uses (#623) ──
+
+        /// <summary>A device no controller uses says only that it
+        /// connected, and only while the Unmapped Device Overlay is on. Its
+        /// drop says nothing, whatever the Device Disconnected Overlay
+        /// says.</summary>
+        [Fact]
+        public void AnUnmappedDevice_SaysOnlyThatItConnected_WhileItsOverlayIsOn()
+        {
+            var stage = new Stage { Unmapped = true };
+            var wheel = stage.Add("G29", online: true, slots: 0);
+            stage.Walk(1000);
+            stage.Set(wheel, false);
+            stage.Walk(12000);
+            Assert.Empty(stage.Said);
+
+            stage.Set(wheel, true);
+            stage.Walk(14000);
+            Assert.Single(stage.Said, s => s.EndsWith(" Connected G29", StringComparison.Ordinal));
+
+            // With its overlay off, a return says nothing.
+            stage.Said.Clear();
+            stage.Unmapped = false;
+            stage.Set(wheel, false);
+            stage.Walk(26000);
+            stage.Set(wheel, true);
+            stage.Walk(40000);
+            Assert.Empty(stage.Said);
+        }
+
+        /// <summary>An unmapped device's line on screen does not turn to its
+        /// drop in place: the drop of a device no controller uses says
+        /// nothing, the Device Disconnected Overlay on or not.</summary>
+        [Fact]
+        public void AnUnmappedDevicesLineOnScreen_DoesNotTurnToItsDrop()
+        {
+            var stage = new Stage { Unmapped = true, Screen = true };
+            var wheel = stage.Add("G29", online: false, slots: 0);
+            stage.Walk(1000);
+            stage.Set(wheel, true);
+            stage.Walk(2000);
+            Assert.Single(stage.Said, s => s.EndsWith(" Connected G29", StringComparison.Ordinal));
+            stage.Set(wheel, false);
+            stage.Walk(3000);
+            Assert.Single(stage.Said);
+        }
+        /// <summary>A mapped and an unmapped device that connect together
+        /// share one line while both overlays are on. With the Device
+        /// Connected Overlay off, the line names the unmapped one
+        /// alone.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AMappedAndAnUnmappedDevice_ConnectingTogether(bool returns)
+        {
+            var stage = new Stage { Unmapped = true, Returns = returns };
+            var pad = stage.Add("DualSense", online: false, slots: 1);
+            var wheel = stage.Add("G29", online: false, slots: 0);
+            stage.Walk(1000);
+            stage.Set(pad, true);
+            stage.Set(wheel, true);
+            stage.Walk(3000);
+            if (returns)
+            {
+                Assert.Single(stage.Said, s => s.EndsWith(" Connected x2", StringComparison.Ordinal));
+                Assert.Equal(new[] { "DualSense,G29" }, stage.Named);
+            }
+            else
+            {
+                Assert.Equal(new[] { "G29" }, stage.Said.Select(s => s.Substring(s.LastIndexOf(' ') + 1)));
+                Assert.Single(stage.Said, s => s.EndsWith(" Connected G29", StringComparison.Ordinal));
+            }
+        }
+
+        /// <summary>Whether a device is mapped is read when its line shows. A
+        /// pad assigned while its connect waits is said as a mapped device,
+        /// so with the Device Connected Overlay off it is not said at
+        /// all.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AConnect_IsDecidedWhenItsLineShows(bool returns)
+        {
+            var stage = new Stage { Unmapped = true, Returns = returns, Free = false };
+            var pad = stage.Add("DualSense", online: false, slots: 0);
+            stage.Walk(1000);
+            stage.Set(pad, true);
+            stage.Walk(2000);
+            stage.Map(pad, 1);
+            stage.Free = true;
+            stage.Walk(3000);
+            if (returns) Assert.Single(stage.Said, s => s.EndsWith(" Connected DualSense", StringComparison.Ordinal));
+            else Assert.Empty(stage.Said);
+        }
+
+        /// <summary>A drop is said only of a device a controller still uses:
+        /// one taken off its controller while its drop waits is not
+        /// said.</summary>
+        [Fact]
+        public void ADrop_OfADeviceTakenOffItsController_IsNotSaid()
+        {
+            var stage = new Stage { Unmapped = true, Free = false };
+            var pad = stage.Add("DualSense", online: true, slots: 1);
+            stage.Walk(1000);
+            stage.Set(pad, false);
+            stage.Walk(2000);
+            stage.Map(pad, 0);
+            stage.Free = true;
+            stage.Walk(3000);
+            Assert.Empty(stage.Said);
+        }
+
+        /// <summary>An unmapped device that keeps dropping counts its drops
+        /// and goes quiet as a mapped one does, with no line.</summary>
+        [Fact]
+        public void AnUnmappedDeviceThatKeepsDropping_GoesQuiet()
+        {
+            var stage = new Stage { Unmapped = true, Drops = false, Returns = false };
+            var wheel = stage.Add("G29", online: true, slots: 0);
+            stage.Walk(1000);
+            long t = 1000;
+            for (int i = 0; i < 3; i++)
+            {
+                stage.Set(wheel, false);
+                stage.Walk(t += 1000);
+                stage.Set(wheel, true);
+                stage.Walk(t += 1000);
+            }
+            Assert.Contains("G29", stage.Quieted);
+            Assert.DoesNotContain(stage.Said, s => s.Contains("KeepsDisconnecting", StringComparison.Ordinal));
+        }
+
+        /// <summary>A device plugged in for the first time has no row until
+        /// it connects, and the Test Controller's row is made when it is
+        /// turned on. A row that joins the list after a walk read the rows is
+        /// said to connect, mapped or not (#623). Before, its first read was
+        /// taken as what is known, and nothing was said.</summary>
+        [Theory]
+        [InlineData(0)]
+        [InlineData(1)]
+        public void ADeviceWhoseRowJoinsTheList_IsSaidToConnect(int slots)
+        {
+            var stage = new Stage { Unmapped = true };
+            stage.Add("DualSense", online: true);
+            stage.Walk(1000);
+            stage.Join("Test Controller", online: true, slots: slots);
+            stage.Walk(2000);
+            Assert.Single(stage.Said);
+            Assert.EndsWith(" Connected Test Controller", stage.Said[0], StringComparison.Ordinal);
+
+            // Once said, it is a device like any other: its drop and return
+            // follow the usual rules.
+            Assert.True(stage.Director.Knows(stage.Mapped[^1].Device));
+            Assert.True(stage.Director.StateOf(stage.Mapped[^1].Device).Told);
+        }
+
+        /// <summary>A joined row is what is known while no walk has read the
+        /// rows since everything was forgotten: at the first walk, after the
+        /// overlays were all off, and after a mark. With its overlay off it
+        /// says nothing either.</summary>
+        [Fact]
+        public void AJoinedRow_SaysNothing_BeforeAWalkReadTheRows_OrWithItsOverlayOff()
+        {
+            var first = new Stage { Unmapped = true };
+            first.Join("Test Controller", online: true, slots: 0);
+            first.Walk(2000);
+            Assert.Empty(first.Said);
+
+            var allOff = new Stage { Unmapped = true };
+            allOff.Add("DualSense", online: true);
+            allOff.Walk(1000);
+            allOff.Drops = allOff.Returns = allOff.Unmapped = false;
+            allOff.Walk(2000);
+            allOff.Drops = allOff.Returns = allOff.Unmapped = true;
+            allOff.Join("Test Controller", online: true, slots: 0);
+            allOff.Walk(3000);
+            Assert.Empty(allOff.Said);
+
+            // Joined at the walk that ends the settle after a mark.
+            var marked = new Stage { Unmapped = true };
+            marked.Add("DualSense", online: true);
+            marked.Walk(1000);
+            marked.Director.Mark(1000);
+            marked.Walk(1000 + DeviceOverlayDirector.SettleMs - DeviceOverlayDirector.WalkMs);
+            marked.Join("Test Controller", online: true, slots: 0);
+            marked.Walk(10_000);
+            Assert.Empty(marked.Said);
+
+            var overlayOff = new Stage { Unmapped = false, Returns = false };
+            overlayOff.Add("DualSense", online: true);
+            overlayOff.Walk(1000);
+            overlayOff.Join("Wheel", online: true, slots: 0);
+            overlayOff.Join("Pad", online: true, slots: 1);
+            overlayOff.Walk(2000);
+            Assert.Empty(overlayOff.Said);
+
+            // A row that joins away is no connect until it comes.
+            var away = new Stage { Unmapped = true };
+            away.Add("DualSense", online: true);
+            away.Walk(1000);
+            var late = away.Join("Test Controller", online: false, slots: 0);
+            away.Walk(2000);
+            Assert.Empty(away.Said);
+            away.Set(late, true);
+            away.Walk(3000);
+            Assert.Single(away.Said, s => s.EndsWith(" Connected Test Controller", StringComparison.Ordinal));
+        }
+
+        /// <summary>With every overlay off the director forgets every device,
+        /// the unmapped one included, and its quiet check says
+        /// so.</summary>
+        [Fact]
+        public void EveryOverlayOff_ForgetsEveryDevice()
+        {
+            var stage = new Stage { Unmapped = true, Drops = false, Returns = false };
+            var wheel = stage.Add("G29", online: true, slots: 0);
+            stage.Walk(1000);
+            Assert.True(stage.Director.Knows(wheel));
+            Assert.False(stage.Director.QuietAfter(new[] { new DeviceOverlayReading(Guid.NewGuid(), true, 0, true) }, stage.Now, false, false, unmapped: true));
+            Assert.True(stage.Director.QuietAfter(stage.Mapped, stage.Now, false, false, unmapped: true));
+            stage.Unmapped = false;
+            stage.Walk(1250);
+            Assert.False(stage.Director.Knows(wheel));
+            Assert.True(stage.Director.QuietAfter(stage.Mapped, stage.Now, false, false, unmapped: false));
+        }
     }
 
     /// <summary>
@@ -1231,8 +1486,14 @@ namespace PadForge.Tests
         {
             Assert.Equal("{0} disconnected", English("Main_DeviceDisconnected_Format"));
             Assert.Equal("{0} disconnected. {1} has no device left.", English("Main_DeviceDisconnectedLast_Format"));
-            Assert.Equal("{0} connected", English("Main_DeviceConnected_Format"));
-            Assert.Equal("{0} connected, battery {1}%", English("Main_DeviceConnectedBattery_Format"));
+            // A connect names the controllers the device drives, or says no
+            // controller uses it (#623).
+            Assert.Equal("{0} connected. It drives {1}.", English("Main_DeviceConnectedDrives_Format"));
+            Assert.Equal("{0} connected, battery {1}%. It drives {2}.", English("Main_DeviceConnectedBatteryDrives_Format"));
+            Assert.Equal("{0} connected. No virtual controller uses it.", English("Main_DeviceConnectedUnused_Format"));
+            Assert.Equal("{0} connected, battery {1}%. No virtual controller uses it.", English("Main_DeviceConnectedBatteryUnused_Format"));
+            Assert.Equal("{0} ({1})", English("Main_DeviceDrivesNamed_Format"));
+            Assert.Equal("{0} (no virtual controller)", English("Main_DeviceUnusedNamed_Format"));
             // A burst names the devices it took (#600 item 42).
             Assert.Equal("{0} devices disconnected: {1}", English("Main_DevicesDisconnectedNamed_Format"));
             Assert.Equal("{0} devices connected: {1}", English("Main_DevicesConnectedNamed_Format"));
@@ -1241,8 +1502,12 @@ namespace PadForge.Tests
             Assert.Equal("{0} dropped {1} times in a minute", English("Main_DeviceKeepsDisconnecting_Format"));
             Assert.Equal("{0} is back", English("Main_DeviceIsBack_Format"));
             Assert.Equal("{0} devices are back: {1}", English("Main_DevicesAreBack_Format"));
-            Assert.Equal("Device Disconnected Note", English("Dashboard_DeviceDisconnectedOverlay"));
-            Assert.Equal("Device Connected Note", English("Dashboard_DeviceConnectedOverlay"));
+            // The options are overlays (#623).
+            Assert.Equal("Device Disconnected Overlay", English("Dashboard_DeviceDisconnectedOverlay"));
+            Assert.Equal("Device Connected Overlay", English("Dashboard_DeviceConnectedOverlay"));
+            Assert.Equal("Unmapped Device Overlay", English("Dashboard_UnmappedDeviceOverlay"));
+            Assert.Equal("Profile: {0}", English("Main_ProfileLine_Format"));
+            Assert.Equal("Layer: {0}", English("Main_LayerLine_Format"));
         }
 
         [Fact]
@@ -1251,9 +1516,9 @@ namespace PadForge.Tests
             var s = Strings.Instance;
             var pad = Guid.NewGuid();
             var burst = new[] { "DualSense", "T.16000M", "G29" };
-            string Text(Kind kind, int count, string controller = null, int battery = -1, int slot = -1)
+            string Text(Kind kind, int count, string controller = null, int battery = -1, int slot = -1, string drives = null)
                 => DeviceOverlayDirector.Text(new DeviceOverlayLine(kind, count, count == 1 ? pad : Guid.Empty, slot) { Times = 3 }, count == 1 ? "DualSense" : null, controller, battery,
-                    count == 1 ? null : burst.Take(count).ToArray());
+                    count == 1 ? null : burst.Take(count).ToArray(), drives);
 
             Assert.Equal(string.Format(s.Main_DeviceDisconnected_Format, "DualSense"), Text(Kind.Disconnected, 1));
             Assert.Equal(string.Format(s.Main_DeviceDisconnectedLast_Format, "DualSense", "Virtual Controller 2"),
@@ -1261,11 +1526,23 @@ namespace PadForge.Tests
             Assert.Equal(string.Format(s.Main_DevicesDisconnectedNamed_Format, 3, "DualSense, T.16000M, G29"), Text(Kind.Disconnected, 3));
             Assert.Equal("3 devices disconnected: DualSense, T.16000M, G29", Text(Kind.Disconnected, 3));
 
-            // The battery form only when the level is known. Zero is a level.
-            Assert.Equal(string.Format(s.Main_DeviceConnected_Format, "DualSense"), Text(Kind.Connected, 1));
-            Assert.Equal(string.Format(s.Main_DeviceConnectedBattery_Format, "DualSense", 80), Text(Kind.Connected, 1, battery: 80));
-            Assert.Equal(string.Format(s.Main_DeviceConnectedBattery_Format, "DualSense", 0), Text(Kind.Connected, 1, battery: 0));
+            // A connect names the controllers the device drives, or says no
+            // controller uses it (#623). The battery form only when the level
+            // is known. Zero is a level.
+            const string drives = "Virtual Controller 1";
+            Assert.Equal(string.Format(s.Main_DeviceConnectedDrives_Format, "DualSense", drives), Text(Kind.Connected, 1, drives: drives));
+            Assert.Equal("DualSense connected. It drives Virtual Controller 1.", Text(Kind.Connected, 1, drives: drives));
+            Assert.Equal(string.Format(s.Main_DeviceConnectedBatteryDrives_Format, "DualSense", 80, drives), Text(Kind.Connected, 1, battery: 80, drives: drives));
+            Assert.Equal("DualSense connected, battery 80%. It drives Virtual Controller 1.", Text(Kind.Connected, 1, battery: 80, drives: drives));
+            Assert.Equal(string.Format(s.Main_DeviceConnectedBatteryDrives_Format, "DualSense", 0, drives), Text(Kind.Connected, 1, battery: 0, drives: drives));
+            Assert.Equal(string.Format(s.Main_DeviceConnectedUnused_Format, "DualSense"), Text(Kind.Connected, 1));
+            Assert.Equal("DualSense connected. No virtual controller uses it.", Text(Kind.Connected, 1));
+            Assert.Equal(string.Format(s.Main_DeviceConnectedBatteryUnused_Format, "DualSense", 80), Text(Kind.Connected, 1, battery: 80));
             Assert.Equal(string.Format(s.Main_DevicesConnectedNamed_Format, 2, "DualSense, T.16000M"), Text(Kind.Connected, 2, battery: 80));
+            // A device in a burst of connects carries its controllers.
+            Assert.Equal("DualSense (Virtual Controller 1, Virtual Controller 2)",
+                DeviceOverlayDirector.ConnectedName("DualSense", "Virtual Controller 1, Virtual Controller 2"));
+            Assert.Equal("G29 (no virtual controller)", DeviceOverlayDirector.ConnectedName("G29", null));
 
             Assert.Equal(string.Format(s.Main_DeviceKeepsDisconnecting_Format, "DualSense", 3), Text(Kind.KeepsDisconnecting, 1));
             Assert.Equal("DualSense dropped 3 times in a minute", Text(Kind.KeepsDisconnecting, 1));
@@ -1392,6 +1669,261 @@ namespace PadForge.Tests
             return ud;
         }
 
+        // ── Devices no controller uses, and the Overlays page's new settings (#623) ──
+
+        /// <summary>The rows of devices no controller uses are read in the
+        /// walk's one pass over the rows, only while asked, and only of the
+        /// picked kinds. A device whose controller is off is one no
+        /// controller uses, and one hidden from the Devices list (#611) is
+        /// never read.</summary>
+        [Fact]
+        public void UnmappedDevices_AreReadOfThePickedKinds_AndOnlyWhileAsked()
+        {
+            Arrange();
+            var mapped = Device("DualSense", "XInput#1", online: true, InputDeviceType.Gamepad, 0);
+            var free = Device("Xbox", "XInput#2", online: true, InputDeviceType.Gamepad);
+            var parked = Device("Wheel", "XInput#3", online: false, InputDeviceType.Driving, 1);
+            var keyboard = Device("Keyboard", @"\\?\HID#VID_046D&PID_C33F#8&4&0&0000#{884b96c3-56ef-11d1-bc8c-00a0c91405dd}", online: true, InputDeviceType.Keyboard);
+            var hidden = Device("Hidden", "XInput#4", online: true, InputDeviceType.Gamepad);
+            hidden.HiddenFromList = true;
+            var read = new List<DeviceOverlayReading>();
+            UserDevice[] rows = null;
+
+            InputService.ReadDevices(read, ref rows, 0);
+            Assert.Equal(new[] { mapped.InstanceGuid }, read.Select(r => r.Device));
+
+            int gamepads = DashboardViewModel.UnmappedKindBit(DeviceFilter.Gamepad);
+            int wheels = DashboardViewModel.UnmappedKindBit(DeviceFilter.Wheel);
+            InputService.ReadDevices(read, ref rows, gamepads | wheels);
+            Assert.Equal(new[] { mapped.InstanceGuid, free.InstanceGuid, parked.InstanceGuid }.OrderBy(g => g), read.Select(r => r.Device).OrderBy(g => g));
+            Assert.All(read.Where(r => r.Device != mapped.InstanceGuid), r => Assert.Equal(0, r.Slots));
+            Assert.Equal(1, read.Single(r => r.Device == mapped.InstanceGuid).Slots);
+            Assert.True(read.Single(r => r.Device == free.InstanceGuid).RaisesOverlays);
+            Assert.False(read.Single(r => r.Device == parked.InstanceGuid).Online);
+
+            InputService.ReadDevices(read, ref rows, DashboardViewModel.UnmappedKindBit(DeviceFilter.Keyboard));
+            Assert.Contains(read, r => r.Device == keyboard.InstanceGuid);
+            Assert.DoesNotContain(read, r => r.Device == free.InstanceGuid);
+
+            InputService.ReadDevices(read, ref rows, DashboardViewModel.UnmappedKindsAll);
+            Assert.DoesNotContain(read, r => r.Device == hidden.InstanceGuid);
+
+            // The Keyboard Screen's list reads the mapped devices alone, as
+            // before.
+            InputService.ReadMappedDevices(read, ref rows);
+            Assert.Equal(new[] { mapped.InstanceGuid }, read.Select(r => r.Device));
+        }
+
+        /// <summary>The walk tells a row that joined the device list since
+        /// the walk before, for that walk only. The first walk, and the first
+        /// after a walk that read no rows, have nothing to compare with. A
+        /// row the walk saw but did not read, of a kind not asked for, is no
+        /// join when its kind is asked for later (#623).</summary>
+        [Fact]
+        public void ARowThatJoinsTheList_IsReadAsJoined_ForOneWalk()
+        {
+            Arrange();
+            var mapped = Device("DualSense", "XInput#1", online: true, InputDeviceType.Gamepad, 0);
+            var read = new List<DeviceOverlayReading>();
+            UserDevice[] rows = null;
+            var seen = new InputService.SeenRows();
+            int gamepads = DashboardViewModel.UnmappedKindBit(DeviceFilter.Gamepad);
+
+            InputService.ReadDevices(read, ref rows, gamepads, seen);
+            Assert.DoesNotContain(read, r => r.Joined);
+
+            var test = Device("Test Controller", "program://test/1", online: true, InputDeviceType.Gamepad);
+            InputService.ReadDevices(read, ref rows, gamepads, seen);
+            Assert.True(read.Single(r => r.Device == test.InstanceGuid).Joined);
+            Assert.True(read.Single(r => r.Device == test.InstanceGuid).RaisesOverlays);
+            Assert.False(read.Single(r => r.Device == mapped.InstanceGuid).Joined);
+
+            InputService.ReadDevices(read, ref rows, gamepads, seen);
+            Assert.DoesNotContain(read, r => r.Joined);
+
+            // Seen while its kind was not asked for.
+            var keyboard = Device("Keyboard", @"\\?\HID#VID_046D&PID_C33F#8&4&0&0000#{884b96c3-56ef-11d1-bc8c-00a0c91405dd}", online: true, InputDeviceType.Keyboard);
+            InputService.ReadDevices(read, ref rows, gamepads, seen);
+            Assert.DoesNotContain(read, r => r.Device == keyboard.InstanceGuid);
+            InputService.ReadDevices(read, ref rows, gamepads | DashboardViewModel.UnmappedKindBit(DeviceFilter.Keyboard), seen);
+            Assert.False(read.Single(r => r.Device == keyboard.InstanceGuid).Joined);
+
+            // A walk that reads no rows: no mapped device and no kind asked.
+            SettingsManager.UserSettings.Items.Clear();
+            InputService.ReadDevices(read, ref rows, 0, seen);
+            Assert.Empty(read);
+            Device("Xbox", "XInput#2", online: true, InputDeviceType.Gamepad);
+            InputService.ReadDevices(read, ref rows, gamepads, seen);
+            Assert.NotEmpty(read);
+            Assert.DoesNotContain(read, r => r.Joined);
+        }
+
+        /// <summary>The bits of the kinds are the Devices page's groups in its
+        /// order.</summary>
+        [Fact]
+        public void TheKindsBits_AreTheDevicesPagesGroups()
+        {
+            Assert.Equal(new[] { 1, 2, 4, 8, 16, 32 }, DevicesViewModel.Parts.Select(DashboardViewModel.UnmappedKindBit));
+            Assert.Equal(0, DashboardViewModel.UnmappedKindBit(DeviceFilter.All));
+            Assert.Equal(DashboardViewModel.UnmappedKindsAll, DevicesViewModel.Parts.Aggregate(0, (a, p) => a | DashboardViewModel.UnmappedKindBit(p)));
+        }
+
+        [Fact]
+        public void TheNewSettings_StartAsTheIssueSays_Clamp_AndRoundTrip()
+        {
+            var vm = new DashboardViewModel();
+            Assert.False(vm.EnableUnmappedDeviceOverlay);
+            Assert.Equal(DashboardViewModel.UnmappedKindsStartingSet, vm.UnmappedDeviceOverlayKinds);
+            Assert.True(vm.UnmappedOverlayGamepads && vm.UnmappedOverlayJoysticks && vm.UnmappedOverlayWheels);
+            Assert.False(vm.UnmappedOverlayKeyboards || vm.UnmappedOverlayMice || vm.UnmappedOverlayOthers);
+            Assert.Equal(2, vm.OverlayDurationSeconds);
+            Assert.Equal(OverlayOutput.Window, vm.OverlayOutput);
+            Assert.Equal(3, vm.OverlayOutputNames.Count);
+            var app0 = new AppSettingsData();
+            Assert.Equal((false, 7, 2, 0), (app0.EnableUnmappedDeviceOverlay, app0.UnmappedDeviceOverlayKinds, app0.OverlayDurationSeconds, app0.OverlayOutput));
+            var profile0 = new ProfileData();
+            Assert.Equal((false, 7, 2, 0), (profile0.EnableUnmappedDeviceOverlay, profile0.UnmappedDeviceOverlayKinds, profile0.OverlayDurationSeconds, profile0.OverlayOutput));
+
+            // Held to their ranges.
+            vm.OverlayDurationSeconds = 0;
+            Assert.Equal(1, vm.OverlayDurationSeconds);
+            vm.OverlayDurationSeconds = 11;
+            Assert.Equal(10, vm.OverlayDurationSeconds);
+            vm.OverlayOutputIndex = 7;
+            Assert.Equal(OverlayOutput.Window, vm.OverlayOutput);
+            vm.OverlayOutputIndex = 1;
+            Assert.Equal(OverlayOutput.RivaTuner, vm.OverlayOutput);
+            vm.UnmappedDeviceOverlayKinds = 0xFF;
+            Assert.Equal(DashboardViewModel.UnmappedKindsAll, vm.UnmappedDeviceOverlayKinds);
+
+            // Each box is its group's bit, and none picked is kept.
+            vm.UnmappedDeviceOverlayKinds = 0;
+            var raised = new List<string>();
+            vm.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            vm.UnmappedOverlayMice = true;
+            Assert.Equal(DashboardViewModel.UnmappedKindBit(DeviceFilter.Mouse), vm.UnmappedDeviceOverlayKinds);
+            Assert.Contains(nameof(DashboardViewModel.UnmappedOverlayMice), raised);
+            vm.UnmappedOverlayMice = false;
+            Assert.Equal(0, vm.UnmappedDeviceOverlayKinds);
+
+            // A file round-trips them, zero kinds included, and a file from
+            // before them reads their defaults.
+            foreach (var type in new[] { typeof(AppSettingsData), typeof(ProfileData) })
+            {
+                var serializer = new XmlSerializer(type);
+                object data = type == typeof(AppSettingsData)
+                    ? new AppSettingsData { EnableUnmappedDeviceOverlay = true, UnmappedDeviceOverlayKinds = 0, OverlayDurationSeconds = 7, OverlayOutput = 2 }
+                    : new ProfileData { Id = "p", Name = "Game", EnableUnmappedDeviceOverlay = true, UnmappedDeviceOverlayKinds = 0, OverlayDurationSeconds = 7, OverlayOutput = 2 };
+                var written = new StringWriter();
+                serializer.Serialize(written, data);
+                (bool, int, int, int) Read(string xml)
+                {
+                    object back = serializer.Deserialize(new StringReader(xml));
+                    return back is AppSettingsData a
+                        ? (a.EnableUnmappedDeviceOverlay, a.UnmappedDeviceOverlayKinds, a.OverlayDurationSeconds, a.OverlayOutput)
+                        : (((ProfileData)back).EnableUnmappedDeviceOverlay, ((ProfileData)back).UnmappedDeviceOverlayKinds,
+                           ((ProfileData)back).OverlayDurationSeconds, ((ProfileData)back).OverlayOutput);
+                }
+                Assert.Equal((true, 0, 7, 2), Read(written.ToString()));
+                string old = Regex.Replace(written.ToString(), @"\s*<(EnableUnmappedDeviceOverlay|UnmappedDeviceOverlayKinds|OverlayDurationSeconds|OverlayOutput)>\w+</\1>", "");
+                Assert.DoesNotContain("OverlayDurationSeconds", old, StringComparison.Ordinal);
+                Assert.Equal((false, 7, 2, 0), Read(old));
+            }
+        }
+
+        [Fact]
+        public void TheNewSettings_Reset_AndEachCardsResetAllTakesItsOwn()
+        {
+            var vm = new DashboardViewModel
+            {
+                EnableUnmappedDeviceOverlay = true, UnmappedDeviceOverlayKinds = 8, OverlayDurationSeconds = 9, OverlayOutput = OverlayOutput.Both,
+            };
+            foreach (string name in new[] { "EnableUnmappedDeviceOverlay", "UnmappedDeviceOverlayKinds", "OverlayDurationSeconds", "OverlayOutputIndex" })
+                Assert.True(DashboardViewModel.CanResetSetting(name), name);
+
+            vm.ResetOverlayTimingCommand.Execute(null);
+            Assert.Equal(2, vm.OverlayDurationSeconds);
+            Assert.Equal(OverlayOutput.Window, vm.OverlayOutput);
+            Assert.True(vm.EnableUnmappedDeviceOverlay);
+            Assert.Equal(8, vm.UnmappedDeviceOverlayKinds);
+
+            vm.ResetOverlaysCommand.Execute(null);
+            Assert.False(vm.EnableUnmappedDeviceOverlay);
+            Assert.Equal(DashboardViewModel.UnmappedKindsStartingSet, vm.UnmappedDeviceOverlayKinds);
+        }
+
+        /// <summary>The load, the save, the profile's three mirrors and the
+        /// mark that the file changed, for the four settings of
+        /// #623.</summary>
+        [Fact]
+        public void EveryLegOfTheSettingsPipeline_CarriesTheNewSettings()
+        {
+            string settings = ExtrasPageTests.RepoText("PadForge.App", "Services", "SettingsService.cs");
+            string input = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
+            string window = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs");
+            foreach (var (name, view) in new[]
+            {
+                ("EnableUnmappedDeviceOverlay", "EnableUnmappedDeviceOverlay"), ("UnmappedDeviceOverlayKinds", "UnmappedDeviceOverlayKinds"),
+                ("OverlayDurationSeconds", "OverlayDurationSeconds"), ("OverlayOutput", "OverlayOutputIndex"),
+            })
+            {
+                Assert.Contains("_mainVm.Dashboard." + view + " = appSettings." + name + ";", settings, StringComparison.Ordinal);
+                Assert.Contains("                " + name + " = _mainVm.Dashboard." + view + ",", settings, StringComparison.Ordinal);
+                Assert.Contains("_mainVm.Dashboard." + view + " = active." + name + ";", settings, StringComparison.Ordinal);
+                Assert.Contains("profile." + name + " = _mainVm.Dashboard." + view + ";", settings, StringComparison.Ordinal);
+                Assert.Contains("                " + name + " = _mainVm.Dashboard." + view + ",", input, StringComparison.Ordinal);
+                Assert.Contains("profile." + name + " = snapshot." + name + ";", input, StringComparison.Ordinal);
+                Assert.Contains("_mainVm.Dashboard." + view + " = profile." + name + ";", input, StringComparison.Ordinal);
+                Assert.Contains("or nameof(DashboardViewModel." + name + ")", window, StringComparison.Ordinal);
+            }
+        }
+
+        /// <summary>RivaTuner's entry is cleared at an engine start, which
+        /// takes one a crash left, and at its stop, after the windows close.
+        /// Each show takes the Duration and the Output of the moment, and an
+        /// Output that leaves RivaTuner clears its line (#623).</summary>
+        [Fact]
+        public void RivaTunersEntry_FollowsTheEngine_AndTheOutput()
+        {
+            string service = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs").Replace("\r", "");
+            string start = Body(service, "        public void Start()\n");
+            Assert.True(start.IndexOf("_rtssLines.ClearAll();", StringComparison.Ordinal) > start.IndexOf("StartDeviceOverlays();", StringComparison.Ordinal));
+            string stop = Body(service, "        public void Stop()\n");
+            int closed = stop.IndexOf("_shiftLayerFlyout = null;", StringComparison.Ordinal);
+            Assert.True(closed > 0 && stop.IndexOf("_rtssLines.ClearAll();", StringComparison.Ordinal) > closed);
+            Assert.Contains("_switchOverlay.Duration = TimeSpan.FromSeconds(_mainVm.Dashboard.OverlayDurationSeconds);", service, StringComparison.Ordinal);
+            Assert.Contains("_switchOverlay.Output = _mainVm.Dashboard.OverlayOutput;", service, StringComparison.Ordinal);
+            Assert.Contains("_shiftLayerFlyout.Output = _mainVm.Dashboard.OverlayOutput;", service, StringComparison.Ordinal);
+            Assert.Contains("_mainVm.Dashboard.RivaTunerRunningCheck = _rtssWriter.IsRunning;", service, StringComparison.Ordinal);
+            string changed = Body(service, "        private void OnOverlayOutputChanged()\n");
+            Assert.Contains("if (output == OverlayOutput.Window) _rtssLines.ClearAll();", changed, StringComparison.Ordinal);
+            string handler = Body(service, "        private void OnDashboardPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)\n");
+            Assert.Contains("OnOverlayOutputChanged();", handler, StringComparison.Ordinal);
+        }
+
+        /// <summary>The status line under the Output choice asks whether
+        /// RivaTuner runs only when the Output includes it, and a test with
+        /// no check shows no line.</summary>
+        [Fact]
+        public void TheRivaTunerLine_ShowsOnlyForAnOutputWithRivaTuner_ThatFindsNone()
+        {
+            var vm = new DashboardViewModel();
+            int asked = 0;
+            bool running = false;
+            vm.RivaTunerRunningCheck = () => { asked++; return running; };
+            vm.RefreshRivaTunerStatus();
+            Assert.False(vm.RivaTunerMissing);
+            Assert.Equal(0, asked);
+            vm.OverlayOutput = OverlayOutput.RivaTuner;
+            Assert.True(vm.RivaTunerMissing);
+            running = true;
+            vm.RefreshRivaTunerStatus();
+            Assert.False(vm.RivaTunerMissing);
+            vm.RivaTunerRunningCheck = null;
+            running = false;
+            vm.RefreshRivaTunerStatus();
+            Assert.False(vm.RivaTunerMissing);
+        }
         // ── which rows ─────────────────────────────────────────────────
 
         /// <summary>The rows that raise an overlay are the ones the Devices page
@@ -1632,10 +2164,10 @@ namespace PadForge.Tests
 
             Assert.Equal(new[] { pad.InstanceGuid, wheel.InstanceGuid, chat.InstanceGuid, ghost }.OrderBy(g => g), read.Select(r => r.Device).OrderBy(g => g));
             var byDevice = read.ToDictionary(r => r.Device);
-            Assert.Equal((true, 0b0001, true), (byDevice[pad.InstanceGuid].Online, byDevice[pad.InstanceGuid].Slots, byDevice[pad.InstanceGuid].RaisesNotes));
-            Assert.Equal((false, 0b1001, true), (byDevice[wheel.InstanceGuid].Online, byDevice[wheel.InstanceGuid].Slots, byDevice[wheel.InstanceGuid].RaisesNotes));
-            Assert.Equal((true, 0b0001, false), (byDevice[chat.InstanceGuid].Online, byDevice[chat.InstanceGuid].Slots, byDevice[chat.InstanceGuid].RaisesNotes));
-            Assert.Equal((false, 0b1000, false), (byDevice[ghost].Online, byDevice[ghost].Slots, byDevice[ghost].RaisesNotes));
+            Assert.Equal((true, 0b0001, true), (byDevice[pad.InstanceGuid].Online, byDevice[pad.InstanceGuid].Slots, byDevice[pad.InstanceGuid].RaisesOverlays));
+            Assert.Equal((false, 0b1001, true), (byDevice[wheel.InstanceGuid].Online, byDevice[wheel.InstanceGuid].Slots, byDevice[wheel.InstanceGuid].RaisesOverlays));
+            Assert.Equal((true, 0b0001, false), (byDevice[chat.InstanceGuid].Online, byDevice[chat.InstanceGuid].Slots, byDevice[chat.InstanceGuid].RaisesOverlays));
+            Assert.Equal((false, 0b1000, false), (byDevice[ghost].Online, byDevice[ghost].Slots, byDevice[ghost].RaisesOverlays));
 
             // A controller turned off holds no mapped device.
             SettingsManager.SlotEnabled[0] = false;
@@ -1667,12 +2199,21 @@ namespace PadForge.Tests
             Assert.Equal(string.Format(s.Main_DeviceDisconnectedLast_Format, pad.ResolvedName, vm.Pads[3].SlotLabel),
                 svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Disconnected, 1, pad.InstanceGuid, 3)));
 
-            // No level known, then one.
-            Assert.Equal(string.Format(s.Main_DeviceConnected_Format, pad.ResolvedName),
+            // A connect names the controllers the device drives now, as the
+            // interface names them (#623). No level known, then one.
+            string drives = vm.Pads[0].SlotLabel + s.Search_WhereSeparator + vm.Pads[3].SlotLabel;
+            Assert.Equal(string.Format(s.Main_DeviceConnectedDrives_Format, pad.ResolvedName, drives),
                 svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Connected, 1, pad.InstanceGuid, -1)));
             pad.InputState = new CustomInputState { BatteryPercent = 64 };
-            Assert.Equal(string.Format(s.Main_DeviceConnectedBattery_Format, pad.ResolvedName, 64),
+            Assert.Equal(string.Format(s.Main_DeviceConnectedBatteryDrives_Format, pad.ResolvedName, 64, drives),
                 svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Connected, 1, pad.InstanceGuid, -1)));
+
+            // A device assigned only to a controller that is off drives
+            // nothing: no controller uses it.
+            var parked = Device("Wheel", "XInput#9", online: true, InputDeviceType.Driving, 1);
+            Assert.Equal(0, InputService.SlotsOf(parked.InstanceGuid));
+            Assert.Equal(string.Format(s.Main_DeviceConnectedUnused_Format, parked.ResolvedName),
+                svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Connected, 1, parked.InstanceGuid, -1)));
 
             // A name the user gave the device is the one the list shows.
             pad.DisplayName = "Player One";
@@ -1691,7 +2232,11 @@ namespace PadForge.Tests
             var gone = Guid.NewGuid();
             Assert.Equal(string.Format(s.Main_DevicesDisconnectedNamed_Format, 2, "Player One, T.16000M"),
                 svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Disconnected, 3, Guid.Empty, -1, new[] { pad.InstanceGuid, gone, stick.InstanceGuid })));
-            Assert.Equal(string.Format(s.Main_DevicesConnectedNamed_Format, 2, "T.16000M, Player One"),
+            // A burst of connects names each device with its controllers
+            // (#623): the stick's only controller is off, so none uses it.
+            Assert.Equal(string.Format(s.Main_DevicesConnectedNamed_Format, 2,
+                    DeviceOverlayDirector.ConnectedName("T.16000M", null) + s.Search_WhereSeparator
+                    + DeviceOverlayDirector.ConnectedName("Player One", drives)),
                 svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Connected, 2, Guid.Empty, -1, new[] { stick.InstanceGuid, pad.InstanceGuid })));
             Assert.Equal(string.Format(s.Main_DeviceDisconnected_Format, "T.16000M"),
                 svc.DeviceOverlayText(new DeviceOverlayLine(Kind.Disconnected, 2, Guid.Empty, -1, new[] { gone, stick.InstanceGuid })));
@@ -1857,7 +2402,7 @@ namespace PadForge.Tests
             var read = new List<DeviceOverlayReading>();
             UserDevice[] rows = null;
             InputService.ReadMappedDevices(read, ref rows);
-            svc.DeviceOverlays.Tick(1000, 1000, read, noteDrops: true, noteReturns: true, waiting: false, free: true);
+            svc.DeviceOverlays.Tick(1000, 1000, read, drops: true, returns: true, waiting: false, free: true);
             Assert.True(svc.DeviceOverlays.Knows(pad.InstanceGuid));
 
             svc.ApplyProfile(new ProfileData
@@ -1881,10 +2426,13 @@ namespace PadForge.Tests
             // The controllers on or off overlay (#600 item 42) starts on, as
             // the three overlays do.
             Assert.Equal(39, DashboardViewModel.OverlaysStartingSet);
-            Assert.Equal(63, DashboardViewModel.OverlaysAllBits);
+            Assert.Equal(127, DashboardViewModel.OverlaysAllBits);
             Assert.Equal(8, DashboardViewModel.DeviceDisconnectedOverlayBit);
             Assert.Equal(16, DashboardViewModel.DeviceConnectedOverlayBit);
             Assert.Equal(32, DashboardViewModel.ControllersOverlayBit);
+            // The unmapped device overlay (#623), off at first as the other
+            // two device overlays are.
+            Assert.Equal(64, DashboardViewModel.UnmappedDeviceOverlayBit);
 
             // On with one overlay alone.
             var vm = new DashboardViewModel { EnableMenuOverlay = false, EnableShiftLayerFlyout = false, EnableProfileOverlay = false, EnableControllersOverlay = false };
@@ -1905,14 +2453,16 @@ namespace PadForge.Tests
             Assert.True(vm.EnableDeviceConnectedOverlay);
             Assert.False(vm.EnableDeviceDisconnectedOverlay || vm.EnableMenuOverlay || vm.EnableShiftLayerFlyout || vm.EnableProfileOverlay || vm.EnableControllersOverlay);
 
-            // All six, off and on again.
+            // All seven, off and on again.
             vm.EnableMenuOverlay = vm.EnableShiftLayerFlyout = vm.EnableProfileOverlay = vm.EnableDeviceDisconnectedOverlay = vm.EnableControllersOverlay = true;
+            vm.EnableUnmappedDeviceOverlay = true;
             vm.OverlaysAnyEnabled = false;
             Assert.Equal(DashboardViewModel.OverlaysAllBits, vm.OverlaysLastShown);
-            Assert.False(vm.EnableDeviceDisconnectedOverlay || vm.EnableDeviceConnectedOverlay);
+            Assert.False(vm.EnableDeviceDisconnectedOverlay || vm.EnableDeviceConnectedOverlay || vm.EnableUnmappedDeviceOverlay);
             vm.OverlaysAnyEnabled = true;
             Assert.True(vm.EnableMenuOverlay && vm.EnableShiftLayerFlyout && vm.EnableProfileOverlay
-                && vm.EnableDeviceDisconnectedOverlay && vm.EnableDeviceConnectedOverlay && vm.EnableControllersOverlay);
+                && vm.EnableDeviceDisconnectedOverlay && vm.EnableDeviceConnectedOverlay && vm.EnableControllersOverlay
+                && vm.EnableUnmappedDeviceOverlay);
 
             // With nothing remembered: the three overlays and the
             // controllers overlay, and no device overlay.
@@ -1920,11 +2470,11 @@ namespace PadForge.Tests
             Assert.Equal(0, fresh.OverlaysLastShown);
             fresh.OverlaysAnyEnabled = true;
             Assert.True(fresh.EnableMenuOverlay && fresh.EnableShiftLayerFlyout && fresh.EnableProfileOverlay && fresh.EnableControllersOverlay);
-            Assert.False(fresh.EnableDeviceDisconnectedOverlay || fresh.EnableDeviceConnectedOverlay);
+            Assert.False(fresh.EnableDeviceDisconnectedOverlay || fresh.EnableDeviceConnectedOverlay || fresh.EnableUnmappedDeviceOverlay);
 
-            // What is remembered is held to the six rows.
+            // What is remembered is held to the seven rows.
             fresh.OverlaysLastShown = 0xFF;
-            Assert.Equal(63, fresh.OverlaysLastShown);
+            Assert.Equal(127, fresh.OverlaysLastShown);
 
             // The reset beside the switch: each row at its default.
             vm.EnableControllersOverlay = false;
@@ -1935,20 +2485,24 @@ namespace PadForge.Tests
 
         // ── the page ───────────────────────────────────────────────────
 
-        /// <summary>What Shows holds five rows in order, each a preview, a
-        /// name over a line on what it shows, a switch and a reset. The two
-        /// overlays come after Profile Switch Overlay.</summary>
+        /// <summary>What Shows holds seven rows in order, each a preview, a
+        /// name over a line on what it shows, a switch and a reset. The device
+        /// overlays come after Profile Switch Overlay, and the Unmapped Device
+        /// Overlay's kinds follow its row (#623).</summary>
         [Fact]
-        public void WhatShows_HasFiveRowsInOrder_EachWithItsPreviewSwitchAndReset()
+        public void WhatShows_HasSevenRowsInOrder_EachWithItsPreviewSwitchAndReset()
         {
             const string S = ", Source={x:Static strings:Strings.Instance}}";
             XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
             var doc = XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "Views", "ExtrasPage.xaml"));
             var page = doc.Descendants().Single(e => (string)e.Attribute(x + "Name") == "OverlaysPage");
-            var card = page.Elements().Single(e => e.Name.LocalName == "Border" && (string)e.Attribute("Style") == "{StaticResource ExtraCard}");
+            var cards = page.Elements().Where(e => e.Name.LocalName == "Border" && (string)e.Attribute("Style") == "{StaticResource ExtraCard}").ToList();
+            Assert.Equal(2, cards.Count);
+            var card = cards[0];
             Assert.Equal("{Binding Extras_Overlays_WhatShows" + S,
                 (string)card.Descendants().First(e => (string)e.Attribute("Style") == "{StaticResource ExtraCardTitle}").Attribute("Text"));
-            var rows = card.Elements().Single().Elements().Where(e => e.Name.LocalName == "SettingRow").ToList();
+            var all = card.Elements().Single().Elements().Where(e => e.Name.LocalName == "SettingRow").ToList();
+            var rows = all.Where(r => (string)r.Elements().First().Attribute("Style") == "{StaticResource OverlaysPreviewWell}").ToList();
 
             var expected = new[]
             {
@@ -1958,8 +2512,10 @@ namespace PadForge.Tests
                 ("OverlaysPreviewControllers", "Dashboard_ControllersOverlay", "Extras_Overlays_ControllersOverlayHint", "EnableControllersOverlay"),
                 ("OverlaysPreviewDeviceDisconnected", "Dashboard_DeviceDisconnectedOverlay", "Extras_Overlays_DeviceDisconnectedHint", "EnableDeviceDisconnectedOverlay"),
                 ("OverlaysPreviewDeviceConnected", "Dashboard_DeviceConnectedOverlay", "Extras_Overlays_DeviceConnectedHint", "EnableDeviceConnectedOverlay"),
+                ("OverlaysPreviewDeviceUnmapped", "Dashboard_UnmappedDeviceOverlay", "Extras_Overlays_UnmappedDeviceHint", "EnableUnmappedDeviceOverlay"),
             };
             Assert.Equal(expected.Length, rows.Count);
+            Assert.Equal(expected.Length + 1, all.Count);
             var resources = doc.Root.Elements().Single(e => e.Name.LocalName == "UserControl.Resources");
             for (int i = 0; i < rows.Count; i++)
             {
@@ -1973,7 +2529,7 @@ namespace PadForge.Tests
                 var image = parts[0].Elements().Single();
                 Assert.Equal("DecorativeImage", image.Name.LocalName);
                 Assert.Equal("{StaticResource " + preview + "}", (string)image.Attribute("Source"));
-                // Drawn on the board's 84 by 48 grid, as all five are.
+                // Drawn on the board's 84 by 48 grid, as all seven are.
                 var drawing = resources.Elements().Single(e => (string)e.Attribute(x + "Key") == preview);
                 Assert.Equal("DrawingImage", drawing.Name.LocalName);
                 Assert.Equal("M0,0 H84 V48 H0 Z", (string)drawing.Descendants().First(e => e.Name.LocalName == "GeometryDrawing").Attribute("Geometry"));
@@ -1996,13 +2552,39 @@ namespace PadForge.Tests
                 Assert.StartsWith("Reset_DashboardViewModel_" + property + "_", (string)parts[3].Attribute("AutomationProperties.AutomationId"));
             }
 
-            // The two overlays are drawn in the profile flyout's pill, which
-            // is the window they show in.
+            // The kinds, right under the Unmapped Device Overlay's row: the
+            // Devices page's six groups in its own words, each box bound to
+            // its kind, and a reset of their own.
+            var kinds = all[all.IndexOf(rows[6]) + 1];
+            var kindParts = kinds.Elements().ToList();
+            Assert.Equal(new[] { "Border", "StackPanel", "SettingResetButton" }, kindParts.Select(p => p.Name.LocalName));
+            Assert.Equal("84", (string)kindParts[0].Attribute("Width"));
+            Assert.Equal("{Binding Extras_Overlays_UnmappedKinds" + S, (string)kindParts[1].Elements().First().Attribute("Text"));
+            var boxes = kindParts[1].Descendants().Where(e => e.Name.LocalName == "CheckBox").ToList();
+            Assert.Equal(new[]
+            {
+                ("DeviceType_Gamepad", "UnmappedOverlayGamepads"), ("DeviceType_Joystick", "UnmappedOverlayJoysticks"),
+                ("DeviceType_Wheel", "UnmappedOverlayWheels"), ("DeviceType_Keyboard", "UnmappedOverlayKeyboards"),
+                ("DeviceType_Mouse", "UnmappedOverlayMice"), ("Devices_Filter_Other", "UnmappedOverlayOthers"),
+            }.Select(k => ("{Binding " + k.Item1 + S, "{Binding " + k.Item2 + ", Mode=TwoWay}")),
+                boxes.Select(b => ((string)b.Attribute("Content"), (string)b.Attribute("IsChecked"))));
+            Assert.Equal("UnmappedDeviceOverlayKinds", (string)kindParts[2].Attribute("CommandParameter"));
+
+            // The device overlays are drawn in the profile flyout's pill,
+            // which is the window they show in.
             string Pill(string key) => resources.Elements().Single(e => (string)e.Attribute(x + "Key") == key)
                 .Descendants().First(e => e.Name.LocalName == "RectangleGeometry").Attribute("Rect").Value;
             Assert.Equal(Pill("OverlaysPreviewProfile"), Pill("OverlaysPreviewDeviceDisconnected"));
             Assert.Equal(Pill("OverlaysPreviewProfile"), Pill("OverlaysPreviewDeviceConnected"));
             Assert.Equal(Pill("OverlaysPreviewProfile"), Pill("OverlaysPreviewControllers"));
+            Assert.Equal(Pill("OverlaysPreviewProfile"), Pill("OverlaysPreviewDeviceUnmapped"));
+
+            // The second card: how long the overlays stay and where they show.
+            var timing = cards[1];
+            Assert.Equal("{Binding Extras_Overlays_DurationOutput" + S,
+                (string)timing.Descendants().First(e => (string)e.Attribute("Style") == "{StaticResource ExtraCardTitle}").Attribute("Text"));
+            var resets = timing.Descendants().Where(e => e.Name.LocalName == "SettingResetButton").Select(e => (string)e.Attribute("CommandParameter"));
+            Assert.Equal(new[] { "OverlayDurationSeconds", "OverlayOutputIndex" }, resets);
         }
 
         /// <summary>Search finds both settings on the Overlays page, each
@@ -2068,6 +2650,7 @@ namespace PadForge.Tests
             Assert.True(begin > 0 && engine > begin, "the notes are not started over before the engine's thread starts");
             string started = Body(notes, "        private void StartDeviceOverlays()\n");
             Assert.Contains("_deviceOverlays.Mark(Environment.TickCount64);", started);
+            Assert.Contains("_deviceOverlaySeen.Forget();", started);
             Assert.Contains("SystemEvents.PowerModeChanged += OnDeviceOverlayPowerMode;", started);
 
             // Stop, with the window the overlays show on.
@@ -2078,6 +2661,7 @@ namespace PadForge.Tests
             string stopped = Body(notes, "        private void StopDeviceOverlays()\n");
             Assert.Contains("SystemEvents.PowerModeChanged -= OnDeviceOverlayPowerMode;", stopped);
             Assert.Contains("_deviceOverlays.Reset();", stopped);
+            Assert.Contains("_deviceOverlaySeen.Forget();", stopped);
 
             // Sleep, at both ends, on the interface's thread.
             string power = Body(notes, "        private void OnDeviceOverlayPowerMode(object sender, PowerModeChangedEventArgs e)\n");
@@ -2087,9 +2671,10 @@ namespace PadForge.Tests
             // The tick: the overlays, then the layer flyout, which gives a
             // overlay its place.
             string tick = Body(service, "        private void UiTimer_Tick(object sender, EventArgs e)\n");
-            int walk = tick.IndexOf("UpdateDeviceOverlays(_mainVm.Dashboard.EnableDeviceDisconnectedOverlay, _mainVm.Dashboard.EnableDeviceConnectedOverlay);", StringComparison.Ordinal);
+            int walk = tick.IndexOf("UpdateDeviceOverlays(_mainVm.Dashboard.EnableDeviceDisconnectedOverlay, _mainVm.Dashboard.EnableDeviceConnectedOverlay,\n"
+                + "                    _mainVm.Dashboard.EnableUnmappedDeviceOverlay ? _mainVm.Dashboard.UnmappedDeviceOverlayKinds : 0);", StringComparison.Ordinal);
             int layer = tick.IndexOf("UpdateShiftLayerFlyout();", StringComparison.Ordinal);
-            Assert.True(walk > 0 && layer > walk, "the notes do not run ahead of the layer flyout");
+            Assert.True(walk > 0 && layer > walk, "the overlays do not run ahead of the layer flyout");
             string flyout = Body(service, "        private void UpdateShiftLayerFlyout()\n");
             Assert.Contains("if (!_mainVm.Dashboard.EnableShiftLayerFlyout || sets == null || DeviceOverlayIsUp)", flyout);
             Assert.Contains("private bool DeviceOverlayIsUp => _switchOverlay != null && _switchOverlay.IsShowingDeviceOverlay;", notes);
@@ -2099,21 +2684,24 @@ namespace PadForge.Tests
             // the engine's own word on when its rows were read, the
             // flyout's word on what it shows, and a line in place changing
             // the overlay on screen without showing it again (#600 item 42).
-            string update = Body(notes, "        private void UpdateDeviceOverlays(bool noteDrops, bool noteReturns)\n");
+            string update = Body(notes, "        private void UpdateDeviceOverlays(bool drops, bool returns, int unmappedKinds)\n");
             Assert.Contains("? WhenToWalk(now, _nextDeviceOverlayWalk, UiTimerParked, _deviceOverlaysQuiet, _uiPassIsTimerTick)", update);
             Assert.Contains("long cycled = _controllerRelease.LastCycleAt;", update);
             Assert.Contains("_deviceOverlays.Mark(cycled);", update);
             int settled = update.IndexOf("long settled = OwnDrops.SettleAt;", StringComparison.Ordinal);
-            int read = update.IndexOf("ReadMappedDevices(_deviceOverlayReadings, ref _deviceOverlayRows);", StringComparison.Ordinal);
+            int read = update.IndexOf("if (any) ReadDevices(_deviceOverlayReadings, ref _deviceOverlayRows, unmappedKinds, _deviceOverlaySeen);", StringComparison.Ordinal);
             Assert.True(settled > 0 && read > settled, "a settle is not marked before the rows are read");
+            // With every overlay off no row is read, and the walk after has
+            // none to compare with (#623).
+            Assert.True(update.IndexOf("_deviceOverlaySeen.Forget();", read, StringComparison.Ordinal) > read);
             Assert.Contains("_deviceOverlays.Mark(settled);", update);
             Assert.Contains("_inputManager?.DevicesEnumeratedSince ?? DeviceOverlayDirector.Never,", update);
             Assert.Contains("bool shown = up && _switchOverlay.IsShowingDeviceOverlay;", update);
-            Assert.Contains("waiting: up && !shown, free: !up, shown: shown);", update);
-            int inPlace = update.IndexOf("SwitchOverlay().UpdateDeviceOverlay(text, note.Kind == DeviceOverlayKind.IsBack, restartTime: !note.Grows);", StringComparison.Ordinal);
-            int shows = update.IndexOf("SwitchOverlay().ShowDeviceOverlay(text, note.Kind == DeviceOverlayKind.Connected);", StringComparison.Ordinal);
-            Assert.True(inPlace > 0 && shows > inPlace, "a line in place is not handed to the note on screen");
-            Assert.Contains("OwnDrops.EveryAt, OwnDrops.RowAt(ud.InstanceGuid));", notes);
+            Assert.Contains("waiting: up && !shown, free: !up, shown: shown, unmapped: unmapped);", update);
+            int inPlace = update.IndexOf("SwitchOverlay().UpdateDeviceOverlay(text, line.Kind == DeviceOverlayKind.IsBack, restartTime: !line.Grows);", StringComparison.Ordinal);
+            int shows = update.IndexOf("SwitchOverlay().ShowDeviceOverlay(text, line.Kind == DeviceOverlayKind.Connected);", StringComparison.Ordinal);
+            Assert.True(inPlace > 0 && shows > inPlace, "a line in place is not handed to the overlay on screen");
+            Assert.Contains("OwnDrops.EveryAt, OwnDrops.RowAt(ud.InstanceGuid), joined);", notes);
 
             // A profile switch, and the one line to the diagnostics log.
             Assert.Contains("_deviceOverlays.Reset();", Body(service, "        public void ApplyProfile(ProfileData profile)\n"));
@@ -2206,11 +2794,14 @@ namespace PadForge.Tests
             timer.Stop();
         }
 
-        /// <summary>The Overlays page draws five rows, one under another in
+        /// <summary>The Overlays page draws seven rows, one under another in
         /// order, each with its preview drawn in a well of 84 by 48 and its
-        /// switch. Both overlays read off on a new settings file.</summary>
+        /// switch. The three device overlays read off on a new settings file.
+        /// The Unmapped Device Overlay's kinds take their boxes from its
+        /// switch, and the Duration and Output card shows the setting's own
+        /// values (#623).</summary>
         [Fact]
-        public void TheOverlaysPage_DrawsSixRowsInOrder_WithTheirPreviews()
+        public void TheOverlaysPage_DrawsSevenRowsInOrder_WithTheirPreviews()
         {
             PageRenderDumpPages.WithApp((app, dispatcher) =>
             {
@@ -2226,8 +2817,8 @@ namespace PadForge.Tests
                     void Lay()
                     {
                         PageRenderDump.Flush(ground);
-                        ground.Measure(new Size(1031, 900));
-                        ground.Arrange(new Rect(0, 0, 1031, 900));
+                        ground.Measure(new Size(1031, 1400));
+                        ground.Arrange(new Rect(0, 0, 1031, 1400));
                         ground.UpdateLayout();
                     }
                     Lay();
@@ -2235,8 +2826,8 @@ namespace PadForge.Tests
                     Lay();
 
                     var panel = (FrameworkElement)page.FindName("OverlaysPage");
-                    var rows = Under<SettingRow>(panel).ToList();
-                    Assert.Equal(6, rows.Count);
+                    var rows = Under<SettingRow>(panel).Where(r => Under<DecorativeImage>(r).Any()).ToList();
+                    Assert.Equal(7, rows.Count);
 
                     var expected = new[]
                     {
@@ -2246,6 +2837,7 @@ namespace PadForge.Tests
                         ("OverlaysPreviewControllers", Strings.Instance.Dashboard_ControllersOverlay, true),
                         ("OverlaysPreviewDeviceDisconnected", Strings.Instance.Dashboard_DeviceDisconnectedOverlay, false),
                         ("OverlaysPreviewDeviceConnected", Strings.Instance.Dashboard_DeviceConnectedOverlay, false),
+                        ("OverlaysPreviewDeviceUnmapped", Strings.Instance.Dashboard_UnmappedDeviceOverlay, false),
                     };
                     double last = double.NegativeInfinity;
                     for (int i = 0; i < rows.Count; i++)
@@ -2271,13 +2863,37 @@ namespace PadForge.Tests
                         Assert.Equal(name, toggle.Content);
                         Assert.Equal(on, toggle.IsChecked);
                     }
-                    // The six previews are six drawings.
-                    Assert.Equal(6, rows.Select(r => Under<DecorativeImage>(r).Single().Source).Distinct().Count());
+                    // The seven previews are seven drawings.
+                    Assert.Equal(7, rows.Select(r => Under<DecorativeImage>(r).Single().Source).Distinct().Count());
 
                     // A switch on the page writes the setting.
                     Under<CheckBox>(rows[4]).Single().IsChecked = true;
                     Assert.True(dash.EnableDeviceDisconnectedOverlay);
                     Assert.False(dash.EnableDeviceConnectedOverlay);
+
+                    // The kinds: six boxes under the Unmapped Device Overlay's
+                    // row, Gamepad, Joystick and Wheel ticked, all of them
+                    // waiting on its switch.
+                    var kindsRow = Under<SettingRow>(panel).Single(r => Under<CheckBox>(r).Count() == 6);
+                    var boxes = Under<CheckBox>(kindsRow).ToList();
+                    Assert.Equal(new[] { true, true, true, false, false, false }, boxes.Select(b => b.IsChecked == true));
+                    Assert.All(boxes, b => Assert.False(b.IsEnabled));
+                    Under<CheckBox>(rows[6]).Single().IsChecked = true;
+                    Lay();
+                    Assert.All(boxes, b => Assert.True(b.IsEnabled));
+                    boxes[3].IsChecked = true;
+                    Assert.Equal(DashboardViewModel.UnmappedKindsStartingSet | DashboardViewModel.UnmappedKindBit(DeviceFilter.Keyboard),
+                        dash.UnmappedDeviceOverlayKinds);
+
+                    // Duration and Output: the slider and the list show the
+                    // settings, two seconds and PadForge's window.
+                    var slider = Under<Slider>(panel).Single(s => System.Windows.Automation.AutomationProperties.GetAutomationId(s) == "Overlays_Duration");
+                    Assert.Equal(2, slider.Value);
+                    var output = Under<ComboBox>(panel).Single(c => System.Windows.Automation.AutomationProperties.GetAutomationId(c) == "Overlays_Output");
+                    Assert.Equal(0, output.SelectedIndex);
+                    Assert.Equal(3, output.Items.Count);
+                    output.SelectedIndex = 2;
+                    Assert.Equal(PadForge.Services.OverlayOutput.Both, dash.OverlayOutput);
                 }
                 finally
                 {
@@ -2286,6 +2902,103 @@ namespace PadForge.Tests
             }, TimeSpan.FromMinutes(2), "The Overlays page test timed out.");
         }
 
+        /// <summary>With RivaTuner alone (#623) the flyouts show no window,
+        /// their lines go to RivaTuner's entry, the profile window's line over
+        /// the layer's, and each state runs out its time with no slide. The
+        /// entry is empty once both are gone.</summary>
+        [Fact]
+        public void WithRivaTunerAlone_TheLinesGoToRivaTuner_AndNoWindowShows()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                using var rtss = new RtssOverlayTests.FakeRtss();
+                var lines = new RtssLines(rtss.Writer());
+                var flyout = new ProfileSwitchOverlay { Rtss = lines, Output = OverlayOutput.RivaTuner, Duration = TimeSpan.FromMilliseconds(300) };
+                var layer = new ShiftLayerFlyout { Rtss = lines, Output = OverlayOutput.RivaTuner };
+                try
+                {
+                    bool Until(Func<bool> done, int limitMs)
+                    {
+                        for (int waited = 0; waited < limitMs && !done(); waited += 10) Pump(dispatcher, 10);
+                        return done();
+                    }
+
+                    flyout.ShowDeviceOverlay("DualSense connected. It drives Virtual Controller 1.", connected: true);
+                    Assert.True(flyout.IsUp);
+                    Assert.True(flyout.IsShowingDeviceOverlay);
+                    Assert.False(flyout.IsVisible);
+                    Assert.Equal("<C=37C852>DualSense connected. It drives Virtual Controller 1.<C>", rtss.TextEx2Of(1));
+
+                    string aim = string.Format(Strings.Instance.Main_LayerLine_Format, "Aim");
+                    layer.ShowLayer("Aim", "#FF6B2C", "");
+                    Assert.False(layer.IsVisible);
+                    Assert.True(layer.KeepAlive());
+                    Assert.Equal("<C=37C852>DualSense connected. It drives Virtual Controller 1.<C>\n<C=FF6B2C>" + aim + "<C>", rtss.TextEx2Of(1));
+
+                    // The overlay's time ends with no window to slide away.
+                    Assert.True(Until(() => !flyout.IsUp, 3000), "the overlay never ended");
+                    Assert.Equal("<C=FF6B2C>" + aim + "<C>", rtss.TextEx2Of(1));
+                    layer.HideFlyout();
+                    Assert.False(layer.KeepAlive());
+                    Assert.Equal("", rtss.OwnerOf(1));
+
+                    // The profile line names itself, as RivaTuner has no icon
+                    // to stand beside the name, and the timers' stop takes it.
+                    flyout.ShowProfileName("Racing");
+                    Assert.Equal(string.Format(Strings.Instance.Main_ProfileLine_Format, "Racing"), rtss.TextEx2Of(1));
+                    flyout.StopTimers();
+                    Assert.Equal("", rtss.OwnerOf(1));
+                }
+                finally
+                {
+                    flyout.StopTimers();
+                    flyout.Close();
+                    layer.Close();
+                }
+            }, TimeSpan.FromMinutes(2), "The RivaTuner flyout test timed out.");
+        }
+
+        /// <summary>With both outputs the window shows and RivaTuner has the
+        /// line. A device no controller uses shows its kind, a wheel's
+        /// drawing here, in the flyout's gold. The Output leaving the window
+        /// takes it down at once while the overlay runs on (#623).</summary>
+        [Fact]
+        public void WithBoth_TheWindowShowsAndRivaTunerHasTheLine()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                using var rtss = new RtssOverlayTests.FakeRtss();
+                var flyout = new ProfileSwitchOverlay { Rtss = new RtssLines(rtss.Writer()), Output = OverlayOutput.Both };
+                try
+                {
+                    flyout.ShowDeviceOverlay("G29 connected. No virtual controller uses it.", connected: true,
+                        kindGlyph: PadForge.Common.DeviceTypeGlyph.For(InputDeviceType.Driving),
+                        kindShape: PadForge.Common.DeviceTypeGlyph.ShapeFor(InputDeviceType.Driving));
+                    flyout.Left = -32000;
+                    flyout.Top = -32000;
+                    Assert.True(flyout.IsVisible);
+                    Assert.Equal(Visibility.Visible, flyout.KindIcon.Visibility);
+                    Assert.Equal(Visibility.Collapsed, flyout.StatusIcon.Visibility);
+                    Assert.NotNull(flyout.KindIcon.Shape);
+                    Assert.Equal(Color.FromRgb(0xFF, 0xB9, 0x00), Assert.IsType<SolidColorBrush>(flyout.KindIcon.Foreground).Color);
+                    Assert.Equal("<C=FFB900>G29 connected. No virtual controller uses it.<C>", rtss.TextEx2Of(1));
+
+                    // The next line in place puts the glyph back.
+                    flyout.UpdateDeviceOverlay("G29 is back", connected: true, restartTime: true);
+                    Assert.Equal(Visibility.Collapsed, flyout.KindIcon.Visibility);
+                    Assert.Equal(Visibility.Visible, flyout.StatusIcon.Visibility);
+
+                    flyout.FollowOutput(OverlayOutput.RivaTuner);
+                    Assert.False(flyout.IsVisible);
+                    Assert.True(flyout.IsUp);
+                }
+                finally
+                {
+                    flyout.StopTimers();
+                    flyout.Close();
+                }
+            }, TimeSpan.FromMinutes(2), "The flyout output test timed out.");
+        }
         /// <summary>The flyout shows a drop for four seconds and any other
         /// overlay for two (#600 item 42), and is free
         /// again once it has slid away. A state shown while the overlay slides

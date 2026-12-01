@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontrolluesit virtualë janë aktivizuar</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontrolluesit virtualë janë çaktivizuar</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Një ose më shumë kontrollues janë jashtë linje</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profili: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Shtresa: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} u shkëput</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} u shkëput. {1} nuk ka më asnjë pajisje.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} u lidh</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} u lidh, bateria {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} u lidh. Drejton {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} u lidh, bateria {1}%. Drejton {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} u lidh. Asnjë kontrollues virtual nuk e përdor.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} u lidh, bateria {1}%. Asnjë kontrollues virtual nuk e përdor.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (pa kontrollues virtual)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} pajisje u shkëputën: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} pajisje u lidhën: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} u shkëput {1} herë brenda një minute</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Emri i profilit kur ndryshon profili.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Nëse kontrolluesit virtualë sapo u ndezën ose u fikën, nga shkurtorja ose një makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Emri i një pajisjeje të hartëzuar kur shkëputet.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Emri i një pajisjeje të hartëzuar kur lidhet.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Emri i një pajisjeje të hartëzuar dhe kontrolluesit virtualë që drejton, kur lidhet.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Emri i një pajisjeje kur lidhet dhe asnjë kontrollues virtual nuk e përdor.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Llojet e pajisjeve</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kohëzgjatja dhe dalja</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kohëzgjatja</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Sa kohë qëndrojnë mbivendosjet e profilit, të kontrolluesve dhe të pajisjeve. Një shkëputje qëndron dy herë më gjatë, ndërsa Dalja e shtresës së ndërrimit qëndron aq sa e cakton shtresa e saj.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Dalja</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Dritarja e PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Të dyja</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server i vizaton mbivendosjet brenda lojës, edhe në ekran të plotë ekskluziv. Mbivendosja e menysë shfaqet gjithmonë në dritaren e PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server nuk është duke punuar. Mbivendosjet shfaqen aty sapo të niset.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Çdo cilësim në këtë faqe ruhet në profil, kështu që profili i çdo loje mban cilësimet e veta.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopjo adresën</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Vendi në ekran</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Lidh një telefon</value></data>
@@ -5066,8 +5084,9 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Dalja e shtresës së ndërrimit</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Mbivendosja e ndërrimit të profilit</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrolluesit aktivë ose joaktivë</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Njoftimi i shkëputjes së pajisjes</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Njoftimi i lidhjes së pajisjes</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Mbivendosja e shkëputjes së pajisjes</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Mbivendosja e lidhjes së pajisjes</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Mbivendosja e pajisjes së pahartëzuar</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Shfaq unazën ose rrjetën në ekran ndërsa një meny radiale ose me prekje është e aktivizuar. Menytë nisin edhe kur mbivendosja është e fikur.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>u krijua meny në ekran ({0} qeliza të caktuara)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>u krijua meny në ekran ({0} qelizë e caktuar)</value></data>

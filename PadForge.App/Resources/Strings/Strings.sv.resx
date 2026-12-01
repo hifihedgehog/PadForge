@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuella handkontroller aktiverade</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuella handkontroller inaktiverade</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>En eller flera handkontroller är offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Lager: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} kopplades från</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} kopplades från. {1} har ingen enhet kvar.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} anslöts</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} anslöts, batteri {1} %</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} anslöts. Den styr {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} anslöts, batteri {1} %. Den styr {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} anslöts. Ingen virtuell handkontroll använder den.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} anslöts, batteri {1} %. Ingen virtuell handkontroll använder den.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ingen virtuell handkontroll)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} enheter kopplades från: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} enheter anslöts: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} kopplades från {1} gånger på en minut</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profilens namn när profilen byts.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Om de virtuella handkontrollerna nyss slogs på eller av, från genvägen eller ett makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Namnet på en mappad enhet när den kopplas från.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Namnet på en mappad enhet när den ansluts.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Namnet på en mappad enhet och de virtuella handkontroller den styr, när den ansluts.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Namnet på en enhet när den ansluts och ingen virtuell handkontroll använder den.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Enhetstyper</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Varaktighet och utdata</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Varaktighet</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hur länge överläggen för profil, handkontroller och enheter visas. Ett överlägg vid frånkoppling visas dubbelt så länge, och Utfällbar ruta för skiftlager visas så länge som lagret anger.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Utdata</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-fönstret</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Båda</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ritar överläggen inne i spelet, även i exklusivt helskärmsläge. Menyöverlägg visas alltid i PadForge-fönstret.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server körs inte. Överläggen visas där så snart det körs.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Varje inställning på den här sidan sparas i profilen, så varje spels profil behåller sina egna.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiera adress</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Placering på skärmen</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Anslut en telefon</value></data>
@@ -5219,8 +5237,9 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Utfällbar ruta för skiftlager</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Överlägg vid profilbyte</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Handkontroller på eller av</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Notis om frånkopplad enhet</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Notis om ansluten enhet</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Överlägg om frånkopplad enhet</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Överlägg om ansluten enhet</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Överlägg för omappad enhet</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Visa ringen eller rutnätet på skärmen medan en radiell meny eller pekmeny är aktiv. Menyer utlöses även när överlägget är av.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>skärmmeny skapad ({0} bundna celler)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>skärmmeny skapad ({0} bunden cell)</value></data>

@@ -142,6 +142,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Naka-on dagiti virtual controller</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Naka-off dagiti virtual controller</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Adda maysa wenno ad-adu a controller nga offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Status_RemovingHIDMaestro" xml:space="preserve"><value>Ik-ikkaten ti HIDMaestro…</value></data>
   <data name="Status_HIDMaestroRemoved" xml:space="preserve"><value>Naikkaten ti HIDMaestro.</value></data>
   <data name="Status_HIDMaestroRemovedRestart" xml:space="preserve"><value>Naikkaten ti HIDMaestro. Leppasen ti Windows ti panangikkat inton sumaruno a panagrugina.</value></data>
@@ -4173,7 +4175,19 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Ti ring, grid wenno bar ti menu bayat a nakalukat.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Ti nagan ti profile no agbaliw ti profile.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Ti nagan ti na-map a device no madiskonekta.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ti nagan ti na-map a device no makakonekta.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ti nagan ti na-map a device ken dagiti virtual controller a paandarenna, no makakonekta.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Ti nagan ti device no makakonekta ken awan ti virtual controller a mangus-usar iti daytoy.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Kita ti device</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kaatiddog ken output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kaatiddog</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>No kasano kaatiddog nga agtalinaed dagiti overlay ti profile, controller ken device. Mamindua ti kaatiddog ti overlay ti panagdiskonekta, ken agtalinaed ti Shift Layer Flyout iti kaatiddog nga ikabil ti layer-na.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Window ti PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Agpada</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>Iparang ti RivaTuner Statistics Server dagiti overlay iti uneg ti game, uray iti exclusive fullscreen. Kanayon nga agparang ti Overlay ti menu iti window ti PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>Saan nga agtartaray ti RivaTuner Statistics Server. Agparang sadiay dagiti overlay no agtartarayen.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Maidulin iti profile ti tunggal setting iti daytoy a panid, isu nga adda bukod a setting ti profile ti tunggal game.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiaen ti address</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Puesto iti screen</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Ikonekta ti telepono</value></data>
@@ -4688,8 +4702,12 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="BlissBoxPak_DefaultFileName_Format" xml:space="preserve"><value>Controller Pak ti port {0}.mpk</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>Naiddiskonekta ti {0}</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Naiddiskonekta ti {0}. Awanen ti nabati a device ti {1}.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>Naikonekta ti {0}</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>Naikonekta ti {0}, baterya {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>Naikonekta ti {0}. Paandarenna ti {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>Naikonekta ti {0}, baterya {1}%. Paandarenna ti {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>Naikonekta ti {0}. Awan ti virtual controller a mangus-usar iti daytoy.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>Naikonekta ti {0}, baterya {1}%. Awan ti virtual controller a mangus-usar iti daytoy.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (awan ti virtual controller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Naiddiskonekta ti {0} a device: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Naikonekta ti {0} a device: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>Naiddiskonekta ti {0} iti {1} a daras iti maysa a minuto</value></data>
@@ -5641,4 +5659,7 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ti pad ket ti row a Touch Controller iti [Dagiti device], a mai-map a kas iti aniaman a controller.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ti Toggle Touch Controller, Show Touch Controller Pad ken Touch Controller (While Held) ket dagiti addang iti [Dagiti macro ken menu] ti maysa a controller.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automasion</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ti saan a na-map a device</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ti panagdiskonekta ti device</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ti panagkonekta ti device</value></data>
 </root>

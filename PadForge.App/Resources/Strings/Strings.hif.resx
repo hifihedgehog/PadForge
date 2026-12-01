@@ -156,6 +156,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtual controller chalu</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtual controller band</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Ek ya jaada controller offline hai</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Status_BthPS3Removed" xml:space="preserve"><value>BthPS3 uninstall hoe gaya.</value></data>
   <data name="Status_BthPS3RemovedRestart" xml:space="preserve"><value>BthPS3 hata diya gaya. Windows agla baar shuru hoe pe hatana pura kari.</value></data>
   <data name="Status_BthPS3RemovalBlocked_Format" xml:space="preserve"><value>BthPS3 uninstall ruk gaya. {0}</value></data>
@@ -3232,8 +3234,9 @@
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift layer flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profile switch overlay</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controller chalu ya band</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Device disconnect hoe ke note</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Device connect hoe ke note</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Device disconnect hoe ke overlay</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Device connect hoe ke overlay</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Bina mapping wala device overlay</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Jab radial ya touch menu lagaa hai tab screen pe ring ya grid dikhao. Overlay band rahe pe bhi menu chale hai.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>screen menu banaa ({0} bound cell)</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menu me koi bound cell nahi hai</value></data>
@@ -5099,8 +5102,12 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="BlissBoxPak_RestoreMessage_Format" xml:space="preserve"><value>Port {0} me Controller Pak ke har save file ke cheez se badal jaai.</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} disconnect hoe gais</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} disconnect hoe gais. {1} me koi device nai bachaa.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} connect hoe gais</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} connect hoe gais, battery {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} connect hoe gais. {1} ke uu chalaawe hai.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} connect hoe gais, battery {1}%. {2} ke uu chalaawe hai.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} connect hoe gais. Koi virtual controller isse use nai kare hai.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} connect hoe gais, battery {1}%. Koi virtual controller isse use nai kare hai.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (koi virtual controller nai)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} device disconnect hoe gais: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} device connect hoe gais: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} ek minute me {1} baar disconnect bhais</value></data>
@@ -5144,7 +5151,19 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, saadha HTTP, access code</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Auto-Reconnect, port, pairing identity, address se connect</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Mapping wala device ke naam jab uu disconnect hoe.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Mapping wala device ke naam jab uu connect hoe.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Mapping wala device ke naam aur jon virtual controller ke uu chalaawe hai, jab uu connect hoe.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Device ke naam jab uu connect hoe aur koi virtual controller isse use nai kare.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Device ke kisam</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kitna der aur output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kitna der</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Profile, controller aur device ke overlay kitna der rahe. Disconnect wala dugna der rahe, aur Shift layer flyout utna der rahe jitna uske layer set kare hai.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge ke window</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Dono</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server overlay ke game ke bhitar dikhaawe hai, exclusive fullscreen bhi. Menu overlay hamesha PadForge ke window me dikhe hai.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server nai chale hai. Jab uu chale tab overlay uhan dikhi.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Ii page ke sab setting profile me save hota, toh har game ke profile apan setting rakhe hai.</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Assistant</value></data>
   <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>Add karo PadForge ke, uske skill ke saathe, uu assistant me rakhe hai. Phir uu upar wala level pe kaam kare hai, aur uske baat uske naam ke niche dikhe hai, jon cheez pe uu point kare hai uske bagal me.</value></data>
   <data name="Extras_Automation_Card_Scripts" xml:space="preserve"><value>Script</value></data>

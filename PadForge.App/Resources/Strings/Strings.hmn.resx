@@ -140,6 +140,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Cov controller virtual qhib lawm</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Cov controller virtual kaw lawm</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Ib lub los sis ntau lub controller tsis txuas</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
 
   <!-- ═══ MainWindow Status Messages ═══ -->
   <data name="Status_SteamVRInstallFailed_Format" xml:space="preserve"><value>Nruab SteamVR tsis tau: {0}</value></data>
@@ -3838,7 +3840,19 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Lub npe ntawm lub profile thaum lub profile hloov.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Seb cov controller virtual nyuam qhuav qhib los sis kaw, los ntawm shortcut los sis ib lub macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Lub npe ntawm ib lub khoom siv uas map lawm thaum nws txiav txuas.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Lub npe ntawm ib lub khoom siv uas map lawm thaum nws txuas.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Lub npe ntawm ib lub khoom siv uas map lawm thiab cov controller virtual uas nws tswj, thaum nws txuas.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Lub npe ntawm ib lub khoom siv thaum nws txuas thiab tsis muaj controller virtual siv nws.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Hom khoom siv</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Sij hawm thiab qhov chaw tso tawm</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Sij hawm</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Cov overlay profile, controller thiab khoom siv nyob ntev npaum li cas. Ib qho txiav txuas nyob ntev ob npaug, thiab Flyout layer shift nyob ntev npaum li nws lub layer teeb.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Qhov chaw tso tawm</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Lub qhov rais PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Ob qho</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server kos cov overlay rau hauv ib qho kev ua si, suav nrog exclusive fullscreen. Overlay menu yeej ib txwm tshwm hauv lub qhov rais PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server tsis tau khiav. Cov overlay yuav tshwm nyob ntawd thaum nws khiav.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Txhua qhov chaw teeb tsa ntawm nplooj no khaws rau hauv lub profile, yog li txhua qhov kev ua si lub profile khaws nws tus kheej li.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Theej chaw nyob</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Muab tso rau saum lub vijtsam</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Txuas ib lub xov tooj</value></data>
@@ -4395,8 +4409,12 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Devices_GunWindowCalibrated" xml:space="preserve"><value>Range tsom uas kho kom raug lawm: X {0} txog {1}, Y {2} txog {3}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} tsis txuas lawm</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} tsis txuas lawm. {1} tsis muaj khoom siv tshuav lawm.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} txuas lawm</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} txuas lawm, roj teeb {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} txuas lawm. Nws tswj {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} txuas lawm, roj teeb {1}%. Nws tswj {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} txuas lawm. Tsis muaj controller virtual siv nws.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} txuas lawm, roj teeb {1}%. Tsis muaj controller virtual siv nws.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (tsis muaj controller virtual)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} lub khoom siv tsis txuas lawm: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} lub khoom siv txuas lawm: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} tu txuas {1} zaug hauv ib feeb</value></data>
@@ -4807,8 +4825,9 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Lub server thiab client Model Context Protocol uas nyob tom qab kev txuas assistant thiab PadForge.exe --mcp, los ntawm Model Context Protocol a Series of LF Projects, LLC.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions thiab DependencyInjection.Abstractions, uas MCP C# SDK tsim rau saum, los ntawm Microsoft.</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Ntawv ceeb toom khoom siv tsis txuas</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Ntawv ceeb toom khoom siv txuas</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay khoom siv tsis txuas</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay khoom siv txuas</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay khoom siv uas tsis tau map</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Qhia lub nplhaib lossis grid ntawm screen thaum siv ib lub menu radial lossis menu kov. Menu tseem ua haujlwm thaum overlay kaw.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>tsim menu ntawm screen lawm (cell muaj binding: {0})</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menu tsis muaj cell uas muaj binding</value></data>

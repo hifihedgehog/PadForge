@@ -206,6 +206,7 @@ namespace PadForge.Tests
         private const string GameModFiles = Services + "GameModPortFiles.cs";
         private const string Telemetry = Input + "Telemetry/GameTelemetryDevice.cs";
         private const string Kunos = Input + "Telemetry/KunosSharedMemory.cs";
+        private const string Rtss = Services + "RtssOverlay.cs";
         private const string OwnLighting = Input + "Peripherals/OwnLightingChannels.cs";
         private const string AuraSdk = Input + "Peripherals/AuraSdk.cs";
         private const string MysticLight = Input + "Peripherals/MysticLightSdk.cs";
@@ -564,6 +565,11 @@ namespace PadForge.Tests
             // The ASUS Aura SDK's COM server and MSI's Mystic Light library (#557).
             new object[] { AuraSdk, "public bool Open(out string detail)", VendorRefuses + ")" },
             new object[] { MysticLight, "public bool TryLoad(out string detail)", VendorRefuses + ")" },
+            // RivaTuner Statistics Server's on-screen display (#623): its own
+            // memory refused, a test's own name opened.
+            new object[] { Rtss, "private bool Refused", "PadForge.Engine.Common.VendorProgramGate.Refuses && _mappingName == MappingName;" },
+            new object[] { Rtss, "internal bool IsRunning()", "if (Refused) return false;" },
+            new object[] { Rtss, "private bool Use(Work work)", "if (Refused) return false;" },
             new object[] { VendorGate, "public static bool Refuses", "OffLimitsForTest;" },
 
             // What is sent beyond this PC.

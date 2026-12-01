@@ -5,6 +5,8 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
+using PadForge.Resources.Strings;
+using PadForge.Services;
 
 namespace PadForge.Views
 {
@@ -60,6 +62,26 @@ namespace PadForge.Views
         // The monitor the flyout was last put on, for a window WPF sizes
         // again on a monitor of another scale.
         private FlyoutPlacement.WorkArea? _placedOn;
+
+        /// <summary>Where the overlays show (#623): this window, RivaTuner,
+        /// or both. InputService sets it before each show.</summary>
+        internal OverlayOutput Output { get; set; } = OverlayOutput.Window;
+
+        /// <summary>The RivaTuner entry the two flyouts share, or null in a
+        /// test.</summary>
+        internal RtssLines Rtss { get; set; }
+
+        private bool UsesWindow => Output != OverlayOutput.RivaTuner;
+
+        private bool UsesRivaTuner => Output != OverlayOutput.Window;
+
+        // A layer shows, in the window, in RivaTuner or in both, from
+        // ShowLayer until its time ends or HideFlyout ends it. With RivaTuner
+        // alone the window is never shown, so its visibility cannot say.
+        private bool _up;
+
+        // RivaTuner holds this flyout's line.
+        private bool _mirrored;
 
         public ShiftLayerFlyout()
         {
@@ -174,6 +196,7 @@ namespace PadForge.Views
         public void ShowLayer(string layerName, string colorHex, string icon)
         {
             _shows++;
+            _up = true;
             ApplyTheme();
             var image = Common.MenuIconResolver.ResolveLayerIcon(icon, out string glyph);
             StatusImage.Source = image;
@@ -181,7 +204,9 @@ namespace PadForge.Views
             StatusIcon.Visibility = image != null ? Visibility.Collapsed : Visibility.Visible;
             StatusIcon.Text = glyph;
             LayerNameText.Text = string.IsNullOrEmpty(layerName) ? "" : layerName;
-            ColorDot.Fill = ParseColor(colorHex) ?? new SolidColorBrush(Color.FromRgb(0x88, 0x88, 0x88));
+            var dot = ParseColor(colorHex);
+            ColorDot.Fill = dot ?? new SolidColorBrush(Color.FromRgb(0x88, 0x88, 0x88));
+            Mirror(dot?.Color);
 
             // A layer shown mid-slide-out, as when the user engages one
             // right as the dismiss timer fires: the outbound animation is
@@ -189,15 +214,24 @@ namespace PadForge.Views
             // screen. The animation taken off its property still reports
             // its end, and the show count keeps that end from hiding this
             // show (HideFlyout).
-            if (_isSlidingOut)
+            if (!UsesWindow)
             {
-                _isSlidingOut = false;
-                _slideTransform.BeginAnimation(TranslateTransform.YProperty, null);
-                _slideTransform.Y = 0;
+                // RivaTuner alone: no window, and one an earlier Output left
+                // up goes (#623).
+                if (Visibility == Visibility.Visible) HideWindowNow();
             }
+            else
+            {
+                if (_isSlidingOut)
+                {
+                    _isSlidingOut = false;
+                    _slideTransform.BeginAnimation(TranslateTransform.YProperty, null);
+                    _slideTransform.Y = 0;
+                }
 
-            if (Visibility != Visibility.Visible)
-                ShowFlyout();
+                if (Visibility != Visibility.Visible)
+                    ShowFlyout();
+            }
 
             // Always (re-)arm the dismiss timer — even on a content-only
             // refresh between layer transitions.
@@ -219,7 +253,11 @@ namespace PadForge.Views
         /// thread comes back.</para></summary>
         public bool KeepAlive()
         {
-            if (_isSlidingOut || Visibility != Visibility.Visible) return false;
+            if (!_up || _isSlidingOut) return false;
+            // The Output changed while the layer stayed: false, so the
+            // caller shows it again where it goes now (#623).
+            if (UsesWindow != (Visibility == Visibility.Visible)) return false;
+            if (Rtss != null && UsesRivaTuner != _mirrored) return false;
             _autoDismissTimer.Stop();
             _autoDismissTimer.Start();
             return true;
@@ -234,7 +272,19 @@ namespace PadForge.Views
         public void HideFlyout()
         {
             _autoDismissTimer.Stop();
-            if (Visibility != Visibility.Visible || _isSlidingOut)
+            // RivaTuner draws no slide: its line goes at once (#623).
+            if (_mirrored)
+            {
+                Rtss?.SetLayer(null);
+                _mirrored = false;
+            }
+            if (Visibility != Visibility.Visible)
+            {
+                // With RivaTuner alone there is no window to slide.
+                _up = false;
+                return;
+            }
+            if (_isSlidingOut)
                 return;
             _isSlidingOut = true;
             int shows = _shows;
@@ -242,8 +292,51 @@ namespace PadForge.Views
             {
                 if (shows != _shows) return;
                 _isSlidingOut = false;
+                _up = false;
                 Hide();
             });
+        }
+
+        /// <summary>The Output choice changed while a layer may show
+        /// (#623): a window RivaTuner alone no longer uses goes at once, and
+        /// a line RivaTuner no longer shows is taken back.</summary>
+        internal void FollowOutput(OverlayOutput output)
+        {
+            Output = output;
+            if (!UsesWindow && Visibility == Visibility.Visible) HideWindowNow();
+            if (!UsesRivaTuner && _mirrored)
+            {
+                Rtss?.SetLayer(null);
+                _mirrored = false;
+            }
+        }
+
+        /// <summary>Hands the layer's name to RivaTuner while the Output
+        /// includes it, in the layer's color, and takes it back while it does
+        /// not. RivaTuner has no icon to stand beside the name (#623).</summary>
+        private void Mirror(Color? color)
+        {
+            if (Rtss == null) return;
+            if (!UsesRivaTuner)
+            {
+                if (_mirrored) Rtss.SetLayer(null);
+                _mirrored = false;
+                return;
+            }
+            Rtss.SetLayer(new RtssLine(string.Format(Strings.Instance.Main_LayerLine_Format, LayerNameText.Text),
+                color is Color c ? (c.R << 16) | (c.G << 8) | c.B : null));
+            _mirrored = true;
+        }
+
+        /// <summary>The window goes with no slide, while the layer's time
+        /// runs on.</summary>
+        private void HideWindowNow()
+        {
+            _shows++;
+            _isSlidingOut = false;
+            _slideTransform.BeginAnimation(TranslateTransform.YProperty, null);
+            _slideTransform.Y = SlideTravel;
+            Hide();
         }
 
         private void ShowFlyout()

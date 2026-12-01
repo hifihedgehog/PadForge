@@ -6699,7 +6699,7 @@
     "under_more": false
   },
   {
-    "id": "extras/Overlays/OverlaysPage/Dashboard_ControllersNote",
+    "id": "extras/Overlays/OverlaysPage/Dashboard_ControllersOverlay",
     "page": "Extras",
     "place": "Overlays",
     "card": "What Shows",
@@ -6710,23 +6710,78 @@
     "under_more": false
   },
   {
-    "id": "extras/Overlays/OverlaysPage/Dashboard_DeviceDisconnectedNote",
+    "id": "extras/Overlays/OverlaysPage/Dashboard_DeviceDisconnectedOverlay",
     "page": "Extras",
     "place": "Overlays",
     "card": "What Shows",
-    "words": "Device Disconnected Note",
+    "words": "Device Disconnected Overlay",
     "kind": "switch",
     "reach": "free",
     "why": null,
     "under_more": false
   },
   {
-    "id": "extras/Overlays/OverlaysPage/Dashboard_DeviceConnectedNote",
+    "id": "extras/Overlays/OverlaysPage/Dashboard_DeviceConnectedOverlay",
     "page": "Extras",
     "place": "Overlays",
     "card": "What Shows",
-    "words": "Device Connected Note",
+    "words": "Device Connected Overlay",
     "kind": "switch",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "extras/Overlays/OverlaysPage/Dashboard_UnmappedDeviceOverlay",
+    "page": "Extras",
+    "place": "Overlays",
+    "card": "What Shows",
+    "words": "Unmapped Device Overlay",
+    "kind": "switch",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "extras/Overlays/OverlaysPage/Extras_Overlays_UnmappedKinds",
+    "page": "Extras",
+    "place": "Overlays",
+    "card": "What Shows",
+    "words": "Device Kinds",
+    "kind": "setting",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "extras.card/Overlays/OverlaysPage/Extras_Overlays_DurationOutput",
+    "page": "Extras",
+    "place": "Overlays",
+    "card": null,
+    "words": "Duration and Output",
+    "kind": "card",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "extras/Overlays/OverlaysPage/Extras_Overlays_Duration",
+    "page": "Extras",
+    "place": "Overlays",
+    "card": "Duration and Output",
+    "words": "Duration",
+    "kind": "number",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "extras/Overlays/OverlaysPage/Extras_Overlays_Output",
+    "page": "Extras",
+    "place": "Overlays",
+    "card": "Duration and Output",
+    "words": "Output",
+    "kind": "choice",
     "reach": "free",
     "why": null,
     "under_more": false

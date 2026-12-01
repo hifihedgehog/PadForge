@@ -162,10 +162,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Ol virtual kontrola i on</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Ol virtual kontrola i of</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Wan o moa kontrola i oflaen</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profael: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} i no konekt moa</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} i no konekt moa. {1} i no gat divaes i stap.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} i konekt</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} i konekt, bateri {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} i konekt. Hem i draevem {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} i konekt, bateri {1}%. Hem i draevem {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} i konekt. I no gat virtual kontrola i yusum.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} i konekt, bateri {1}%. I no gat virtual kontrola i yusum.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (i no gat virtual kontrola)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} divaes oli no konekt moa: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} divaes oli konekt: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} i lusum konek {1} taem insaed long wan minit</value></data>
@@ -3750,6 +3756,8 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Ol saen long skrin we PadForge i soem taem yu plei. Sapos yu ofem wan, i no jenisim wanem i hapen, hem i jenisim nomo sapos i soem o no.</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Saen blong jenisim profael</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Ol kontrola i on o of</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Saen blong divaes we i no konekt moa</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Saen blong divaes we i konekt</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Soem ring o grid long skrin taem wan raon menu o taj menu i wok. Ol menu oli wok yet taem saen ia i of.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>i mekem menu long skrin (sel we i gat binding: {0})</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menu i no gat sel we i gat binding</value></data>
@@ -5319,7 +5327,19 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="Extras_PageLine_GameTelemetry" xml:space="preserve"><value>Mapem spid, ol pedol mo ol gia we wan gem blong draev i sendem, olsem eni input.</value></data>
   <data name="Extras_PageLine_MotionServer" xml:space="preserve"><value>Sendem muvmen blong kontrola i go long ol emuleta we oli ridim wan sos blong muvmen blong DSU.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Nem blong wan divaes we i mapim, taem hem i no konekt moa.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nem blong wan divaes we i mapim, taem hem i konekt.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nem blong wan divaes we i mapim mo ol virtual kontrola we hem i draevem, taem hem i konekt.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Nem blong wan divaes taem hem i konekt mo i no gat virtual kontrola i yusum.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ol kaen divaes</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Taem mo ples blong soem</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Taem</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hamas taem ol saen blong profael, kontrola mo divaes oli stap. Saen blong wan divaes we i no konekt moa i stap tu taem longfala moa, mo Shift Layer Flyout i stap blong taem we lea blong hem i putum.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ples blong soem</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Windo blong PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Tufala</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server i soem ol saen insaed long wan gem, wetem gem we i tekem fulskrin blong hem nomo. Menu long skrin i soem oltaem long windo blong PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server i no ron. Ol saen bambae oli soem long hem taem hem i ron.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Evri seting long pej ia oli stap long profael, olsem nao profael blong evri gem i holem seting blong hem.</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Letem Ol Program Aotsaed</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Wanem ol program oli save mekem</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Level</value></data>
@@ -6207,4 +6227,5 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ia i stap long lain Taj kontrola long [Ol divaes], mo yu mapem olsem eni narafala kontrola.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad mo Touch Controller (While Held) oli ol step long seksen [Makro mo menu] blong wan kontrola.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad i soem antap long ol gem long windo mo borderless. Wan gem long exclusive fulskrin i haedem, ale ranem long windo o borderless.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Saen blong divaes we i no mapim</value></data>
 </root>

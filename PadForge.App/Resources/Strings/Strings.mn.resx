@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Виртуал контроллерүүд идэвхтэй</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Виртуал контроллерүүд идэвхгүй</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Нэг буюу хэд хэдэн контроллер офлайн байна</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Профайл: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Давхарга: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} салгагдсан</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} салгагдсан. {1}: төхөөрөмж үлдээгүй.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} холбогдсон</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} холбогдсон, батерей {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} холбогдсон. Удирддаг: {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} холбогдсон, батерей {1}%. Удирддаг: {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} холбогдсон. Үүнийг ямар ч виртуал контроллер ашиглахгүй байна.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} холбогдсон, батерей {1}%. Үүнийг ямар ч виртуал контроллер ашиглахгүй байна.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (виртуал контроллергүй)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} төхөөрөмж салгагдсан: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} төхөөрөмж холбогдсон: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} нэг минутад {1} удаа салгагдсан</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Профайл солигдоход профайлын нэр.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Виртуал контроллерууд товчлол эсвэл макроор дөнгөж асаагдсан эсвэл унтарсан эсэх.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Оноосон төхөөрөмж салгагдахад түүний нэр.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Оноосон төхөөрөмж холбогдоход түүний нэр.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Оноосон төхөөрөмж холбогдоход түүний нэр болон түүний удирддаг виртуал контроллерууд.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Төхөөрөмж холбогдоход түүнийг ямар ч виртуал контроллер ашиглахгүй бол түүний нэр.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Төхөөрөмжийн төрлүүд</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Үргэлжлэх хугацаа ба гаралт</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Үргэлжлэх хугацаа</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Профайл, контроллер, төхөөрөмжийн оверлейнүүд хэр удаан харагдах. Салгагдсан тухай оверлей хоёр дахин удаан харагдах ба Давхарга сэлгэх гарч ирэх цонх нь давхаргынхаа тохируулсан хугацаанд харагдана.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Гаралт</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-ийн цонх</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Хоёулаа</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server оверлейнүүдийг тоглоом дотор, тэр дундаа онцгой бүтэн дэлгэцийн горимд зурна. Цэсний оверлей үргэлж PadForge-ийн цонхонд харагдана.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ажиллахгүй байна. Түүнийг ажиллаж эхэлмэгц оверлейнүүд тэнд харагдана.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Энэ хуудасны бүх тохиргоо профайлд хадгалагддаг тул тоглоом бүрийн профайл өөрийн тохиргоотой байна.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Хаягийг хуулах</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Дэлгэц дээрх байрлал</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Утас холбох</value></data>
@@ -5107,8 +5125,9 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Давхарга сэлгэх гарч ирэх цонх</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Профайл солих оверлей</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Контроллерууд асаалттай эсвэл унтраалттай</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Төхөөрөмж салгагдсан тухай мэдэгдэл</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Төхөөрөмж холбогдсон тухай мэдэгдэл</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Төхөөрөмж салгагдсан тухай оверлей</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Төхөөрөмж холбогдсон тухай оверлей</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Оноогоогүй төхөөрөмжийн оверлей</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Радиал эсвэл мэдрэгч цэс идэвхтэй үед дэлгэц дээрх цагираг эсвэл торыг харуулна. Оверлей унтраалттай байсан ч цэс ажилласаар байна.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>дэлгэц дээрх цэс үүсгэсэн ({0} холбоостой нүд)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>дэлгэц дээрх цэс үүсгэсэн ({0} холбоостой нүд)</value></data>

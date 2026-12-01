@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>వర్చువల్ కంట్రోలర్లు ప్రారంభించబడ్డాయి</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>వర్చువల్ కంట్రోలర్లు నిలిపివేయబడ్డాయి</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>ఒకటి లేదా అంతకంటే ఎక్కువ కంట్రోలర్లు ఆఫ్‌లైన్‌లో ఉన్నాయి</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>ప్రొఫైల్: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>లేయర్: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} డిస్కనెక్ట్ అయింది</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} డిస్కనెక్ట్ అయింది. {1} లో ఇక పరికరం ఏదీ లేదు.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} కనెక్ట్ అయింది</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} కనెక్ట్ అయింది, బ్యాటరీ {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} కనెక్ట్ అయింది. ఇది {1} ను నడుపుతుంది.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} కనెక్ట్ అయింది, బ్యాటరీ {1}%. ఇది {2} ను నడుపుతుంది.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} కనెక్ట్ అయింది. ఏ వర్చువల్ కంట్రోలర్ దీన్ని ఉపయోగించదు.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} కనెక్ట్ అయింది, బ్యాటరీ {1}%. ఏ వర్చువల్ కంట్రోలర్ దీన్ని ఉపయోగించదు.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (వర్చువల్ కంట్రోలర్ లేదు)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} పరికరాలు డిస్కనెక్ట్ అయ్యాయి: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} పరికరాలు కనెక్ట్ అయ్యాయి: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} ఒక నిమిషంలో {1} సార్లు డిస్కనెక్ట్ అయింది</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>ప్రొఫైల్ మారినప్పుడు ప్రొఫైల్ పేరు.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>షార్ట్‌కట్ లేదా మాక్రో వల్ల వర్చువల్ కంట్రోలర్లు ఆన్ లేదా ఆఫ్ అయినప్పుడు, ఆ విషయం.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>మ్యాప్ చేసిన పరికరం డిస్కనెక్ట్ అయినప్పుడు దాని పేరు.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>మ్యాప్ చేసిన పరికరం కనెక్ట్ అయినప్పుడు దాని పేరు.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>మ్యాప్ చేసిన పరికరం కనెక్ట్ అయినప్పుడు దాని పేరు, అది నడిపే వర్చువల్ కంట్రోలర్లు.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>ఏ వర్చువల్ కంట్రోలర్ ఉపయోగించని పరికరం కనెక్ట్ అయినప్పుడు దాని పేరు.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>పరికరం రకాలు</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>వ్యవధి, అవుట్‌పుట్</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>వ్యవధి</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>ప్రొఫైల్, కంట్రోలర్, పరికరం ఓవర్లేలు ఎంతసేపు ఉంటాయో ఇది సెట్ చేస్తుంది. డిస్కనెక్ట్ ఓవర్లే రెండింతలు ఉంటుంది, షిఫ్ట్ లేయర్ ఫ్లైఅవుట్ ఆ లేయర్ సెట్ చేసిన సమయం పాటు ఉంటుంది.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>అవుట్‌పుట్</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge విండో</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>రెండూ</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ఓవర్లేలను గేమ్ లోపల చూపిస్తుంది, ఎక్స్‌క్లూజివ్ ఫుల్‌స్క్రీన్ కూడా. మెను ఓవర్లే ఎల్లప్పుడూ PadForge విండోలోనే కనిపిస్తుంది.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server నడవడం లేదు. అది నడిచిన తర్వాత ఓవర్లేలు అక్కడ కనిపిస్తాయి.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>ఈ పేజీలోని ప్రతి సెట్టింగ్ ప్రొఫైల్‌లో సేవ్ అవుతుంది, కాబట్టి ప్రతి గేమ్ ప్రొఫైల్ దాని సొంతవి ఉంచుకుంటుంది.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>చిరునామా కాపీ చేయి</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>తెరపై స్థానం</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>ఫోన్‌ను కనెక్ట్ చేయండి</value></data>
@@ -5219,8 +5237,9 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>షిఫ్ట్ లేయర్ ఫ్లైఅవుట్</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>ప్రొఫైల్ మార్పు ఓవర్లే</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>కంట్రోలర్లు ఆన్ లేదా ఆఫ్</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>పరికరం డిస్కనెక్ట్ నోట్</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>పరికరం కనెక్ట్ నోట్</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>పరికరం డిస్కనెక్ట్ ఓవర్లే</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>పరికరం కనెక్ట్ ఓవర్లే</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>మ్యాప్ చేయని పరికరం ఓవర్లే</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>రేడియల్ లేదా టచ్ మెను ఎంగేజ్ అయినప్పుడు స్క్రీన్పై రింగ్ లేదా గ్రిడ్ను చూపుతుంది. ఓవర్లే ఆఫ్లో ఉన్నా మెనూలు అమలవుతాయి.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>స్క్రీన్పై మెను సృష్టించబడింది ({0} బైండ్ చేసిన సెల్లు)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>స్క్రీన్పై మెను సృష్టించబడింది ({0} బైండ్ చేసిన సెల్)</value></data>

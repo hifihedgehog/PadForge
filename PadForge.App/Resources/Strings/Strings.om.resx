@@ -170,6 +170,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontirolaawwan fakkeessaa banameera</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontirolaawwan fakkeessaa cufameera</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Kontirolaan tokko ykn isaa ol walqunnamtii hin qabu</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Piroofaayilii: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Sadarkaa: {0}</value></data>
   <data name="Main_Xbox_Max_Format" xml:space="preserve"><value>Xbox (hanga {0})</value></data>
   <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (hanga {0})</value></data>
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (hanga {0})</value></data>
@@ -2475,8 +2477,9 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Dashboard_MenuOverlay" xml:space="preserve"><value>Oovarleeyii baafataa</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Oovarleeyii jijjiirraa piroofaayilii</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontirolaawwan banaa ykn cufaa</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Beeksisa meeshaan wal qunnamtii kute</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Beeksisa meeshaan wal qunname</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Oovarleeyii meeshaan wal qunnamtii kute</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Oovarleeyii meeshaan wal qunname</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Oovarleeyii meeshaa hin walqabsiifamne</value></data>
   <data name="Pad_Tab_Output" xml:space="preserve"><value>Bahiinsa</value></data>
   <data name="Pad_Section_KeysMouse" xml:space="preserve"><value>Furtuuwwan fi maawusii</value></data>
   <data name="Pad_Section_NotesControls" xml:space="preserve"><value>Noota fi to'annoowwan</value></data>
@@ -3220,7 +3223,19 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Maqaa piroofaayilii yeroo piroofaayiliin jijjiiramu.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Kontirolaawwan fakkeessaa amma banamuu ykn cufamuu isaanii, karaa gabaabaa ykn maakroo irraa.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Maqaa meeshaa walqabsiifamee yeroo inni wal qunnamtii kutu.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Maqaa meeshaa walqabsiifamee yeroo inni wal qunnamu.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Maqaa meeshaa walqabsiifamee fi kontirolaawwan fakkeessaa inni oofu, yeroo inni wal qunnamu.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Maqaa meeshaa yeroo inni wal qunnamuu fi kontirolaan fakkeessaa tokkollee isa hin fayyadamne.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Gosoota meeshaa</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Turtii fi bahaa</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Turtii</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Oovarleeyiiwwan piroofaayilii, kontirolaa fi meeshaa hammam akka turan. Kan wal qunnamtii kutuu yeroo lama dheeratee tura, Shift Layer Flyout immoo hamma sadarkaan isaa murteessu tura.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Bahaa</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Foddaa PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Lamaanuu</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server oovarleeyiiwwan tapha keessatti agarsiisa, iskiriinii guutuu addaa dabalatee. Oovarleeyii baafataa yeroo hunda foddaa PadForge keessatti mul'ata.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server hojjechaa hin jiru. Erga inni hojjechuu jalqabee booda oovarleeyiiwwan achitti mul'atu.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Qindaa'inni fuula kanaa hundi piroofaayilii keessatti kuufama, kanaafuu piroofaayiliin tapha hundaa kan mataa isaa qaba.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Teessoo garagalchi</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Iskiriinii irra kaa'i</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Bilbila walqabsiisi</value></data>
@@ -3521,8 +3536,12 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="BlissBoxPak_RestoreMessage_Format" xml:space="preserve"><value>Olkaa'umsi Controller Pak poortii {0} keessa jiru hundi qabiyyee faayilichaatiin bakka bu'ama.</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} wal qunnamtii kuteera</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} wal qunnamtii kuteera. {1} meeshaan itti hafe hin jiru.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} wal qunnameera</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} wal qunnameera, baatirii {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} wal qunnameera. Inni {1} oofa.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} wal qunnameera, baatirii {1}%. Inni {2} oofa.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} wal qunnameera. Kontirolaan fakkeessaa tokkollee isa hin fayyadamu.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} wal qunnameera, baatirii {1}%. Kontirolaan fakkeessaa tokkollee isa hin fayyadamu.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (kontirolaa fakkeessaa hin qabu)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Meeshaaleen {0} wal qunnamtii kutaniiru: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Meeshaaleen {0} wal qunnamaniiru: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} daqiiqaa tokko keessatti si'a {1} wal qunnamtii kuteera</value></data>

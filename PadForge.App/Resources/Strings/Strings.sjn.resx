@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Maethais nem echuiannen</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Maethais nem lorthannen</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Maethas min egor am ú-iannannen</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Panu: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Talan: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} dannodannen</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} dannodannen. {1} ú-gar carf iannannen.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} iannannen</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} iannannen, tund {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} iannannen. Anna minnad na {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} iannannen, tund {1}%. Anna minnad na {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} iannannen. Pen maethas nem maetha hon.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} iannannen, tund {1}%. Pen maethas nem maetha hon.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (pen maethas nem)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} cerf dannodannen: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} cerf iannannen: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} dannodant {1} lû vi luig er</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Eneth i banu ir gwista i banu.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Echuidad egor lorthad i maethais nem, o i ledil ferui egor carthas.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Eneth carf sestannen ir dannoda.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Eneth carf sestannen ir ianna.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Eneth carf sestannen a i maethais nem i anna minnad na hain, ir ianna.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Eneth carf ir ianna a pen maethas nem maetha hon.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Cant cerf</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Lû tanad a etholad</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Lû tanad</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>I lû ir dartha in esgail panu, maethais a cherf. Esgal carf dannodannen dartha anann tad lû, a Esgal gwistad talan dartha an i lû sesta i talan în.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Etholad</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Henneth PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Tad mi lû</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server teitha in esgail mi telias, ah telias i gar i cenedril pân. Esgal narth tana anuir mi henneth PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ú-car. In esgail tanar ennas ir car.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Ilphen cilith bo i balt hen haudhannen mi i banu, sui i banu pân telias heb i cilith în.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Lammo i sad</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Panno na genedril</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Ianno carf palan</value></data>
@@ -5240,8 +5258,9 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Esgal gwistad talan</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Esgal gwistad panu</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Maethais cui egor lorn</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Têw carf dannodannen</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Têw carf iannannen</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Esgal carf dannodannen</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Esgal carf iannannen</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Esgal carf pen theinas</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Tano i rind egor raew bo cenedril lo narth cui. Narth echuidar eno ir i esgal lorn.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>narth bo cenedril carnen ({0} sad sestannen)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>narth bo cenedril carnen ({0} sad sestannen)</value></data>

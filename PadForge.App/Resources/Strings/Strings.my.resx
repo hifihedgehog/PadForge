@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာများ ဖွင့်ထားသည်</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာများ ပိတ်ထားသည်</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>ကွန်ထရိုလာ တစ်ခု သို့မဟုတ် တစ်ခုထက်ပို၍ အော့ဖ်လိုင်းဖြစ်နေသည်</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>ပရိုဖိုင်: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>အလွှာ: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ချိတ်ဆက်မှု ပြတ်သွားသည်</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ချိတ်ဆက်မှု ပြတ်သွားသည်။ {1} တွင် စက်ပစ္စည်း မကျန်တော့ပါ။</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} ချိတ်ဆက်လာသည်</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} ချိတ်ဆက်လာသည်၊ ဘက်ထရီ {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} ချိတ်ဆက်လာသည်။ ၎င်းသည် {1} ကို မောင်းနှင်သည်။</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} ချိတ်ဆက်လာသည်၊ ဘက်ထရီ {1}%။ ၎င်းသည် {2} ကို မောင်းနှင်သည်။</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} ချိတ်ဆက်လာသည်။ ၎င်းကို မည်သည့် ဗာချွယ်ကွန်ထရိုလာကမျှ မသုံးပါ။</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} ချိတ်ဆက်လာသည်၊ ဘက်ထရီ {1}%။ ၎င်းကို မည်သည့် ဗာချွယ်ကွန်ထရိုလာကမျှ မသုံးပါ။</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ဗာချွယ်ကွန်ထရိုလာ မရှိ)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>စက်ပစ္စည်း {0} ခု ချိတ်ဆက်မှု ပြတ်သွားသည်: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>စက်ပစ္စည်း {0} ခု ချိတ်ဆက်လာသည်: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} သည် တစ်မိနစ်အတွင်း {1} ကြိမ် ချိတ်ဆက်မှု ပြတ်သွားသည်</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>ပရိုဖိုင် ပြောင်းသည့်အခါ ပရိုဖိုင်၏ အမည်။</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာများကို ဖြတ်လမ်းခလုတ် သို့မဟုတ် မက်ခရိုဖြင့် ယခုလေးတင် ဖွင့်လိုက်သည် သို့မဟုတ် ပိတ်လိုက်သည်။</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>မက်ပင်းလုပ်ထားသော စက်ပစ္စည်း ချိတ်ဆက်မှု ပြတ်သွားသည့်အခါ ၎င်း၏ အမည်။</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>မက်ပင်းလုပ်ထားသော စက်ပစ္စည်း ချိတ်ဆက်လာသည့်အခါ ၎င်း၏ အမည်။</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>မက်ပင်းလုပ်ထားသော စက်ပစ္စည်း ချိတ်ဆက်လာသည့်အခါ ၎င်း၏ အမည်နှင့် ၎င်း မောင်းနှင်သော ဗာချွယ်ကွန်ထရိုလာများ။</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>မည်သည့် ဗာချွယ်ကွန်ထရိုလာကမျှ မသုံးသော စက်ပစ္စည်း ချိတ်ဆက်လာသည့်အခါ ၎င်း၏ အမည်။</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>စက်ပစ္စည်း အမျိုးအစားများ</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ကြာချိန်နှင့် ပြသမည့်နေရာ</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ကြာချိန်</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>ပရိုဖိုင်၊ ကွန်ထရိုလာနှင့် စက်ပစ္စည်း အုပ်ထပ်ပြကွက်များ ပြသနေမည့် ကြာချိန်။ ချိတ်ဆက်မှု ပြတ်ကြောင်း အုပ်ထပ်ပြကွက်သည် နှစ်ဆ ကြာကြာ ပြသပြီး ရှစ်ဖ် အလွှာ ပေါ်လာကွက်သည် ၎င်း၏ အလွှာ သတ်မှတ်ထားသည့် ကြာချိန်အတိုင်း ပြသသည်။</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>ပြသမည့်နေရာ</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge ၏ ဝင်းဒိုး</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>နှစ်ခုလုံး</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server သည် အုပ်ထပ်ပြကွက်များကို သီးသန့် မျက်နှာပြင်အပြည့် အပါအဝင် ဂိမ်းအတွင်း၌ ဆွဲပြသည်။ မီနူး အုပ်ထပ်ပြကွက်သည် PadForge ၏ ဝင်းဒိုးတွင် အမြဲ ပြသည်။</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server အလုပ်မလုပ်နေပါ။ ၎င်း အလုပ်လုပ်သည်နှင့် အုပ်ထပ်ပြကွက်များ ထိုတွင် ပြသမည်။</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>ဤစာမျက်နှာရှိ ဆက်တင်တိုင်းကို ပရိုဖိုင်တွင် သိမ်းဆည်းသဖြင့် ဂိမ်းတစ်ခုစီ၏ ပရိုဖိုင်သည် ၎င်း၏ ကိုယ်ပိုင် ဆက်တင်များကို ထိန်းထားသည်။</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>လိပ်စာ ကူးယူရန်</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>မျက်နှာပြင်ပေါ်ရှိ နေရာ</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>ဖုန်းတစ်လုံး ချိတ်ဆက်ရန်</value></data>
@@ -5101,8 +5119,9 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>ရှစ်ဖ် အလွှာ ပေါ်လာကွက်</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>ပရိုဖိုင် ပြောင်းခြင်း အုပ်ထပ်ပြကွက်</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>ကွန်ထရိုလာများ ဖွင့် သို့မဟုတ် ပိတ်</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>စက်ပစ္စည်း ချိတ်ဆက်မှု ပြတ်ကြောင်း မှတ်စု</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>စက်ပစ္စည်း ချိတ်ဆက်ကြောင်း မှတ်စု</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>စက်ပစ္စည်း ချိတ်ဆက်မှု ပြတ်ကြောင်း အုပ်ထပ်ပြကွက်</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>စက်ပစ္စည်း ချိတ်ဆက်ကြောင်း အုပ်ထပ်ပြကွက်</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>မက်ပင်းမလုပ်ထားသော စက်ပစ္စည်း အုပ်ထပ်ပြကွက်</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>စက်ဝိုင်း သို့မဟုတ် ထိ မီနူး အသက်ဝင်နေစဉ် ဖန်သားပြင်ပေါ်ရှိ ကွင်း သို့မဟုတ် ဇယားကွက်ကို ပြပါ။ အုပ်ထပ်ပြကွက် ပိတ်ထားလည်း မီနူးများ အလုပ်လုပ်ဆဲ ဖြစ်သည်။</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ဖန်သားပြင်ပေါ် မီနူး ဖန်တီးပြီး (ဘိုင်းဒင်းပါ အကွက် {0} ခု)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ဖန်သားပြင်ပေါ် မီနူး ဖန်တီးပြီး (ဘိုင်းဒင်းပါ အကွက် {0} ခု)</value></data>

@@ -44,19 +44,22 @@ namespace PadForge.Services
         Queued,
     }
 
-    /// <summary>One device assigned to a virtual controller that exists and
-    /// is on, as one walk reads it.</summary>
+    /// <summary>One device as one walk reads it: a device assigned to a
+    /// virtual controller that exists and is on, or, while the Unmapped
+    /// Device Overlay is on, a device of its kinds that no such controller
+    /// uses, whose <see cref="Slots"/> are 0 (#623).</summary>
     internal readonly struct DeviceOverlayReading
     {
-        public DeviceOverlayReading(Guid device, bool online, int slots, bool raisesNotes,
-            long ownEveryAt = DeviceOverlayDirector.Never, long ownRowAt = DeviceOverlayDirector.Never)
+        public DeviceOverlayReading(Guid device, bool online, int slots, bool raisesOverlays,
+            long ownEveryAt = DeviceOverlayDirector.Never, long ownRowAt = DeviceOverlayDirector.Never, bool joined = false)
         {
             Device = device;
             Online = online;
             Slots = slots;
-            RaisesNotes = raisesNotes;
+            RaisesOverlays = raisesOverlays;
             OwnEveryAt = ownEveryAt;
             OwnRowAt = ownRowAt;
+            Joined = joined;
         }
 
         public Guid Device { get; }
@@ -64,13 +67,13 @@ namespace PadForge.Services
         public bool Online { get; }
 
         /// <summary>The controllers it is assigned to, a bit for each
-        /// slot.</summary>
+        /// slot. None for a device no controller uses.</summary>
         public int Slots { get; }
 
         /// <summary>Whether the row is a connection. A row that PadForge or
         /// an extra feeds raises no overlay of its own, and still keeps a
         /// controller from reading as empty while it is online.</summary>
-        public bool RaisesNotes { get; }
+        public bool RaisesOverlays { get; }
 
         /// <summary>The latest stamp of PadForge's own work that can take
         /// any row offline (PadForge.Engine.OwnDrops.EveryAt), or
@@ -80,6 +83,12 @@ namespace PadForge.Services
         /// <summary>The latest stamp of PadForge's own work that took this
         /// row offline (PadForge.Engine.OwnDrops.RowAt), or Never.</summary>
         public long OwnRowAt { get; }
+
+        /// <summary>The device's row joined the device list since the walk
+        /// before: a device plugged in for the first time, or one a plugin,
+        /// a script, an assistant, the Test Controller or a replay just
+        /// added (#623). A row the walk before read never has it.</summary>
+        public bool Joined { get; }
     }
 
     /// <summary>What the walk keeps of one device between two reads. Made by
@@ -196,10 +205,11 @@ namespace PadForge.Services
 
     /// <summary>
     /// Decides when the flyout names a mapped device that disconnects or
-    /// connects (#600). A device has no event for either, and Step 2 of the
+    /// connects (#600), and a device no virtual controller uses when it
+    /// connects (#623). A device has no event for either, and Step 2 of the
     /// engine clears a row's online flag with no word to anyone, so InputService
-    /// reads every mapped row four times a second on the UI timer and hands
-    /// the readings here. This class holds no window and reads no device, so
+    /// reads the rows four times a second on the UI timer and hands the
+    /// readings here. This class holds no window and reads no device, so
     /// its rules run in a test with no screen, as
     /// <see cref="LayerFlyoutDirector"/>'s do. The rule for one device is
     /// <see cref="Decide"/>, a pure function in the form of the battery
@@ -211,7 +221,9 @@ namespace PadForge.Services
     /// <list type="bullet">
     /// <item>Nothing is said of a state the user never saw change. The first
     /// read of a device is what is known of it, at an engine start, after a
-    /// profile switch and for a device assigned since.</item>
+    /// profile switch and for a device assigned since. A device whose row
+    /// joined the device list since a walk that read the rows is the one
+    /// exception: it connected, and is decided as a return (#623).</item>
     /// <item>A drop PadForge's own work causes says nothing and counts
     /// toward nothing: an absence that begins within <see cref="OwnWorkMs"/>
     /// of a stamp of that work (PadForge.Engine.OwnDrops), until the row
@@ -233,6 +245,14 @@ namespace PadForge.Services
     /// the count, and the device says nothing for five minutes.</item>
     /// <item>Devices that change within half a second share one line,
     /// which names them.</item>
+    /// <item>A device no controller uses says only that it connected, and
+    /// only while the Unmapped Device Overlay is on (#623). Its drops still
+    /// count, so one that keeps dropping goes quiet as a mapped one
+    /// does.</item>
+    /// <item>Whether a device is mapped is read again when its line shows,
+    /// so a pad assigned a moment after it connects is named with its
+    /// controllers, and a drop is said only of a device a controller still
+    /// uses.</item>
     /// <item>Nothing is decided while the flyout shows a profile switch or
     /// the controllers turned on or off, so a change that ends before the
     /// flyout is free is never said. A line that is decided waits its turn
@@ -322,6 +342,11 @@ namespace PadForge.Services
 
         private long _lastTick = Never;
 
+        // Whether a walk has read the rows since everything was last
+        // forgotten. Until one has, a row that joined the list is part of
+        // what is known, as every row is at an engine start.
+        private bool _walked;
+
         /// <summary>Told of a device that went quiet for five minutes, with
         /// or without its line, and how many drops it counted. InputService
         /// writes the diagnostics line there.</summary>
@@ -345,6 +370,7 @@ namespace PadForge.Services
 
         private void Forget()
         {
+            _walked = false;
             _states.Clear();
             _dropped.Clear();
             _returned.Clear();
@@ -394,10 +420,14 @@ namespace PadForge.Services
         /// holds every decision while the flyout shows something else.
         /// <paramref name="free"/> says the flyout can take a line now.
         /// <paramref name="shown"/> says a device overlay is on screen, the last
-        /// one answered. The answer is a line, one that changes the overlay on
-        /// screen in place, or one whose kind is None.</summary>
-        internal DeviceOverlayLine Tick(long nowMs, long rowsReadAt, IReadOnlyList<DeviceOverlayReading> mapped,
-            bool noteDrops, bool noteReturns, bool waiting, bool free, bool shown = false)
+        /// one answered. <paramref name="drops"/> and
+        /// <paramref name="returns"/> are the Device Disconnected and Device
+        /// Connected Overlays' switches, <paramref name="unmapped"/> the
+        /// Unmapped Device Overlay's (#623). The answer is a line, one that
+        /// changes the overlay on screen in place, or one whose kind is
+        /// None.</summary>
+        internal DeviceOverlayLine Tick(long nowMs, long rowsReadAt, IReadOnlyList<DeviceOverlayReading> readings,
+            bool drops, bool returns, bool waiting, bool free, bool shown = false, bool unmapped = false)
         {
             bool stood = _lastTick != Never && nowMs - _lastTick > StallMs;
             _lastTick = nowMs;
@@ -410,28 +440,43 @@ namespace PadForge.Services
                 _settling = false;
             }
 
-            // Both overlays off: nothing is kept, so an overlay turned on later
-            // starts from what is true then.
-            if (!noteDrops && !noteReturns)
+            // Every overlay off: nothing is kept, so an overlay turned on
+            // later starts from what is true then.
+            if (!drops && !returns && !unmapped)
             {
                 Reset();
                 return default;
             }
 
             bool changed = false, grows = true;
+            bool believed = _walked;
+            _walked = true;
             _read.Clear();
-            for (int i = 0; i < mapped.Count; i++)
+            for (int i = 0; i < readings.Count; i++)
             {
-                var reading = mapped[i];
-                if (!reading.RaisesNotes) continue;
+                var reading = readings[i];
+                if (!reading.RaisesOverlays) continue;
                 _read.Add(reading.Device);
                 if (!_states.TryGetValue(reading.Device, out var state))
                 {
-                    _states[reading.Device] = DeviceOverlayState.Seed(reading.Online, nowMs, _keptConnected.Contains(reading.Device));
-                    continue;
+                    // A row that joined the list since a walk that read the
+                    // rows is a device that connected: one plugged in for the
+                    // first time, or one a plugin, a script or the Test
+                    // Controller added. It is read as away until now, so it is
+                    // decided as a return (#623). Any other first read is
+                    // what is known of the device and says nothing.
+                    if (!believed || !reading.Joined || !reading.Online)
+                    {
+                        _states[reading.Device] = DeviceOverlayState.Seed(reading.Online, nowMs, _keptConnected.Contains(reading.Device));
+                        continue;
+                    }
+                    state = DeviceOverlayState.Seed(false, nowMs);
                 }
-                var (next, note, inPlace) = Decide(state, reading.Online, nowMs, noteDrops, noteReturns, waiting,
-                    reading.OwnEveryAt, ScreenOf(reading.Device), reading.OwnRowAt);
+                // A device no controller uses says only that it connected
+                // (#623).
+                bool assigned = reading.Slots != 0;
+                var (next, note, inPlace) = Decide(state, reading.Online, nowMs, assigned && drops, assigned ? returns : unmapped,
+                    waiting, reading.OwnEveryAt, ScreenOf(reading.Device), reading.OwnRowAt);
                 _states[reading.Device] = next;
                 if (inPlace)
                 {
@@ -482,9 +527,10 @@ namespace PadForge.Services
             // kept across the marks.
             _keptConnected.Clear();
 
-            // A device that is no longer mapped is forgotten with what was
+            // A device that is no longer read is forgotten with what was
             // about to be said of it: its controller was deleted or turned
-            // off, or it was taken off it.
+            // off, it was taken off it, or it is a device no controller uses
+            // whose kind the Unmapped Device Overlay no longer names.
             _gone.Clear();
             foreach (var device in _states.Keys)
                 if (!_read.Contains(device)) _gone.Add(device);
@@ -497,38 +543,39 @@ namespace PadForge.Services
 
             if (_droppedSince != Never && nowMs - _droppedSince >= BurstMs)
             {
-                Line(DeviceOverlayKind.Disconnected, _dropped, mapped);
+                Line(DeviceOverlayKind.Disconnected, _dropped, readings);
                 _droppedSince = Never;
             }
             if (_returnedSince != Never && nowMs - _returnedSince >= BurstMs)
             {
-                Line(DeviceOverlayKind.Connected, _returned, mapped);
+                Line(DeviceOverlayKind.Connected, _returned, readings);
                 _returnedSince = Never;
             }
 
             // The overlay on screen changed: it is said again in place, ahead of
             // any line that waits.
-            if (changed) return OnScreen(mapped, grows);
+            if (changed) return OnScreen(readings, grows);
 
             while (free && _lines.Count > 0)
             {
                 var line = _lines[0];
                 _lines.RemoveAt(0);
-                // A line whose overlay was turned off while it waited, or whose
-                // device has left its controller since, is not said. A burst
-                // keeps the devices still mapped, and one left of it is said
-                // as its own line.
-                if (!(line.Kind == DeviceOverlayKind.Connected ? noteReturns : noteDrops)) continue;
-                if (line.Count == 1 && !_states.ContainsKey(line.Device)) continue;
+                // Each device a line names is said only while its overlay is
+                // on, and its mapping is read now (#623): a connect names a
+                // device assigned since with its controllers, and one taken
+                // off them as a device no controller uses, and a drop is said
+                // only of a device a controller still uses. A burst keeps the
+                // devices that pass, and one left of it is said as its own
+                // line.
+                var kept = new List<Guid>(line.Devices.Count);
+                foreach (var device in line.Devices)
+                    if (_states.ContainsKey(device) && Says(line.Kind, readings, device, drops, returns, unmapped)) kept.Add(device);
+                if (kept.Count == 0) continue;
                 if (line.Count > 1)
                 {
-                    var kept = new List<Guid>(line.Devices.Count);
-                    foreach (var device in line.Devices)
-                        if (_states.ContainsKey(device)) kept.Add(device);
-                    if (kept.Count == 0) continue;
                     if (kept.Count == 1)
                         return Shows(new DeviceOverlayLine(line.Kind, 1, kept[0],
-                            line.Kind == DeviceOverlayKind.Disconnected ? EmptiedSlot(mapped, kept[0]) : -1));
+                            line.Kind == DeviceOverlayKind.Disconnected ? EmptiedSlot(readings, kept[0]) : -1));
                     if (kept.Count < line.Count) return Shows(new DeviceOverlayLine(line.Kind, kept.Count, Guid.Empty, -1, kept));
                 }
                 // A count reads the drops counted while it waited, and a drop
@@ -536,10 +583,26 @@ namespace PadForge.Services
                 if (line.Kind == DeviceOverlayKind.KeepsDisconnecting)
                     line = new DeviceOverlayLine(line.Kind, 1, line.Device, -1) { Times = _states[line.Device].KeepsCount };
                 else if (line.Kind == DeviceOverlayKind.Disconnected && line.Count == 1)
-                    line = new DeviceOverlayLine(line.Kind, 1, line.Device, EmptiedSlot(mapped, line.Device));
+                    line = new DeviceOverlayLine(line.Kind, 1, line.Device, EmptiedSlot(readings, line.Device));
                 return Shows(line);
             }
             return default;
+        }
+
+        /// <summary>Whether a line of this kind still names the device: a
+        /// connect while the overlay of the device's mapping now is on, and
+        /// a drop or a count while the Device Disconnected Overlay is on and
+        /// a controller still uses the device.</summary>
+        private static bool Says(DeviceOverlayKind kind, IReadOnlyList<DeviceOverlayReading> readings, Guid device,
+            bool drops, bool returns, bool unmapped)
+        {
+            for (int i = 0; i < readings.Count; i++)
+            {
+                if (readings[i].Device != device) continue;
+                bool assigned = readings[i].Slots != 0;
+                return kind == DeviceOverlayKind.Connected ? (assigned ? returns : unmapped) : assigned && drops;
+            }
+            return false;
         }
 
         /// <summary>Whether another walk with the same readings, the same
@@ -550,14 +613,14 @@ namespace PadForge.Services
         /// or waits for PadForge's own work to bring it back. A device that
         /// changes, a switch, or the flyout is news the walk takes when it
         /// comes.</summary>
-        internal bool QuietAfter(IReadOnlyList<DeviceOverlayReading> mapped, long nowMs, bool noteDrops, bool noteReturns)
+        internal bool QuietAfter(IReadOnlyList<DeviceOverlayReading> readings, long nowMs, bool drops, bool returns, bool unmapped = false)
         {
-            if (!noteDrops && !noteReturns) return true;
+            if (!drops && !returns && !unmapped) return true;
             if (_settling || _droppedSince != Never || _returnedSince != Never || _lines.Count > 0) return false;
-            for (int i = 0; i < mapped.Count; i++)
+            for (int i = 0; i < readings.Count; i++)
             {
-                var reading = mapped[i];
-                if (!reading.RaisesNotes) continue;
+                var reading = readings[i];
+                if (!reading.RaisesOverlays) continue;
                 if (!_states.TryGetValue(reading.Device, out var s)) return false;
                 if (s.KeepsOwed) return false;
                 if (reading.Online)
@@ -607,7 +670,7 @@ namespace PadForge.Services
 
         /// <summary>The overlay on screen as it reads now: the count of drops,
         /// the devices it names that are still away, or all of them back.</summary>
-        private DeviceOverlayLine OnScreen(IReadOnlyList<DeviceOverlayReading> mapped, bool grows)
+        private DeviceOverlayLine OnScreen(IReadOnlyList<DeviceOverlayReading> readings, bool grows)
         {
             if (_screenKeeps)
                 return new DeviceOverlayLine(DeviceOverlayKind.KeepsDisconnecting, 1, _screen[0], -1) { Times = _screenTimes, InPlace = true, Grows = grows };
@@ -619,7 +682,7 @@ namespace PadForge.Services
             foreach (var device in _screen)
                 if (_screenAway.Contains(device)) away.Add(device);
             return away.Count == 1
-                ? new DeviceOverlayLine(DeviceOverlayKind.Disconnected, 1, away[0], EmptiedSlot(mapped, away[0])) { InPlace = true }
+                ? new DeviceOverlayLine(DeviceOverlayKind.Disconnected, 1, away[0], EmptiedSlot(readings, away[0])) { InPlace = true }
                 : new DeviceOverlayLine(DeviceOverlayKind.Disconnected, away.Count, Guid.Empty, -1, away) { InPlace = true };
         }
 
@@ -627,11 +690,11 @@ namespace PadForge.Services
         /// puts it behind the lines that wait. A line of the same kind that
         /// still waits there takes them in, so the flyout never falls
         /// behind what happened.</summary>
-        private void Line(DeviceOverlayKind kind, List<Guid> devices, IReadOnlyList<DeviceOverlayReading> mapped)
+        private void Line(DeviceOverlayKind kind, List<Guid> devices, IReadOnlyList<DeviceOverlayReading> readings)
         {
             if (devices.Count == 0) return;
             var line = devices.Count == 1
-                ? new DeviceOverlayLine(kind, 1, devices[0], kind == DeviceOverlayKind.Disconnected ? EmptiedSlot(mapped, devices[0]) : -1)
+                ? new DeviceOverlayLine(kind, 1, devices[0], kind == DeviceOverlayKind.Disconnected ? EmptiedSlot(readings, devices[0]) : -1)
                 : new DeviceOverlayLine(kind, devices.Count, Guid.Empty, -1, devices.ToArray());
             devices.Clear();
             int last = _lines.Count - 1;
@@ -688,7 +751,7 @@ namespace PadForge.Services
         /// it never is.</para>
         /// </summary>
         internal static (DeviceOverlayState Next, DeviceOverlayKind Note, bool InPlace) Decide(
-            DeviceOverlayState state, bool online, long nowMs, bool noteDrops, bool noteReturns, bool waiting,
+            DeviceOverlayState state, bool online, long nowMs, bool drops, bool returns, bool waiting,
             long ownEveryAt = Never, DeviceOverlayScreen screen = DeviceOverlayScreen.None, long ownRowAt = Never)
         {
             var s = state;
@@ -758,7 +821,7 @@ namespace PadForge.Services
             // The overlay on screen names the device: it follows the device in
             // place. A burst cannot become one device's count, so a third
             // drop there waits for its own line.
-            if (noteDrops && (screen == DeviceOverlayScreen.Alone || screen == DeviceOverlayScreen.InBurst))
+            if (drops && (screen == DeviceOverlayScreen.Alone || screen == DeviceOverlayScreen.InBurst))
             {
                 if (s.KeepsOwed && screen == DeviceOverlayScreen.Alone)
                 {
@@ -791,17 +854,17 @@ namespace PadForge.Services
             bool named = s.LastNote != Never && nowMs - s.LastNote < RateMs;
             if (s.KeepsOwed)
             {
-                if (noteDrops && named) return (s, DeviceOverlayKind.None, false);
+                if (drops && named) return (s, DeviceOverlayKind.None, false);
                 s.KeepsOwed = false;
                 s.SilentUntil = nowMs + SilenceMs;
                 s.Told = online;
-                if (!noteDrops) return (s, DeviceOverlayKind.Silenced, false);
+                if (!drops) return (s, DeviceOverlayKind.Silenced, false);
                 s.LastNote = nowMs;
                 return (s, DeviceOverlayKind.KeepsDisconnecting, false);
             }
 
             if (s.Told == online) return (s, DeviceOverlayKind.None, false);
-            if (!(online ? noteReturns : noteDrops))
+            if (!(online ? returns : drops))
             {
                 s.Told = online;
                 return (s, DeviceOverlayKind.None, false);
@@ -821,12 +884,12 @@ namespace PadForge.Services
         /// counts, a row that raises no overlay of its own included: a
         /// controller a merged keyboard row still drives has a device
         /// left.</summary>
-        internal static int EmptiedSlot(IReadOnlyList<DeviceOverlayReading> mapped, Guid device)
+        internal static int EmptiedSlot(IReadOnlyList<DeviceOverlayReading> readings, Guid device)
         {
             int own = 0, driven = 0;
-            for (int i = 0; i < mapped.Count; i++)
+            for (int i = 0; i < readings.Count; i++)
             {
-                var reading = mapped[i];
+                var reading = readings[i];
                 if (reading.Device == device)
                 {
                     // Back already: its controllers have it again.
@@ -846,14 +909,18 @@ namespace PadForge.Services
         /// the name the Devices list shows. <paramref name="controllerName"/>
         /// is the controller the drop emptied, or null.
         /// <paramref name="batteryPercent"/> is the returned device's level,
-        /// or negative when PadForge does not know it. A line for several
-        /// names each of <paramref name="deviceNames"/>, in the order they
-        /// changed (#600 item 42), joined by the language's own list
-        /// separator. A device that keeps disconnecting is said with its
-        /// count of drops, and an overlay turned to a return says the device is
-        /// back.</summary>
+        /// or negative when PadForge does not know it.
+        /// <paramref name="drives"/> is the virtual controllers a device that
+        /// connected drives, in the interface's names and the language's own
+        /// list separator, or null for a device no controller uses (#623). A
+        /// line for several names each of <paramref name="deviceNames"/>, in
+        /// the order they changed (#600 item 42), joined by that separator,
+        /// and a connect has each one's controllers in them
+        /// (<see cref="ConnectedName"/>). A device that keeps disconnecting is
+        /// said with its count of drops, and an overlay turned to a return
+        /// says the device is back.</summary>
         internal static string Text(DeviceOverlayLine note, string deviceName, string controllerName, int batteryPercent,
-            IReadOnlyList<string> deviceNames = null)
+            IReadOnlyList<string> deviceNames = null, string drives = null)
         {
             var s = Strings.Instance;
             string names = deviceNames == null ? string.Empty : string.Join(s.Search_WhereSeparator, deviceNames);
@@ -866,9 +933,13 @@ namespace PadForge.Services
                         : string.Format(s.Main_DeviceDisconnectedLast_Format, deviceName, controllerName);
                 case DeviceOverlayKind.Connected:
                     if (note.Count > 1) return string.Format(s.Main_DevicesConnectedNamed_Format, note.Count, names);
+                    if (string.IsNullOrEmpty(drives))
+                        return batteryPercent >= 0
+                            ? string.Format(s.Main_DeviceConnectedBatteryUnused_Format, deviceName, batteryPercent)
+                            : string.Format(s.Main_DeviceConnectedUnused_Format, deviceName);
                     return batteryPercent >= 0
-                        ? string.Format(s.Main_DeviceConnectedBattery_Format, deviceName, batteryPercent)
-                        : string.Format(s.Main_DeviceConnected_Format, deviceName);
+                        ? string.Format(s.Main_DeviceConnectedBatteryDrives_Format, deviceName, batteryPercent, drives)
+                        : string.Format(s.Main_DeviceConnectedDrives_Format, deviceName, drives);
                 case DeviceOverlayKind.KeepsDisconnecting:
                     return string.Format(s.Main_DeviceKeepsDisconnecting_Format, deviceName, note.Times);
                 case DeviceOverlayKind.IsBack:
@@ -879,5 +950,13 @@ namespace PadForge.Services
                     return string.Empty;
             }
         }
+
+        /// <summary>One device in a line for several that connected (#623):
+        /// its name and the controllers it drives, or its name and that no
+        /// controller uses it.</summary>
+        internal static string ConnectedName(string deviceName, string drives)
+            => string.IsNullOrEmpty(drives)
+                ? string.Format(Strings.Instance.Main_DeviceUnusedNamed_Format, deviceName)
+                : string.Format(Strings.Instance.Main_DeviceDrivesNamed_Format, deviceName, drives);
     }
 }

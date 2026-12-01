@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ເປີດໃຊ້ຕົວຄວບຄຸມສະເໝືອນແລ້ວ</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ປິດໃຊ້ຕົວຄວບຄຸມສະເໝືອນແລ້ວ</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>ຕົວຄວບຄຸມໜຶ່ງຕົວ ຫຼື ຫຼາຍກວ່ານັ້ນອອບລາຍ</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>ໂປຣໄຟລ໌: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>ຊັ້ນ: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ຕັດການເຊື່ອມຕໍ່ແລ້ວ</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ຕັດການເຊື່ອມຕໍ່ແລ້ວ. {1} ບໍ່ມີອຸປະກອນເຫຼືອແລ້ວ.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} ເຊື່ອມຕໍ່ແລ້ວ</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} ເຊື່ອມຕໍ່ແລ້ວ, ແບັດເຕີຣີ {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} ເຊື່ອມຕໍ່ແລ້ວ. ມັນຂັບເຄື່ອນ {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} ເຊື່ອມຕໍ່ແລ້ວ, ແບັດເຕີຣີ {1}%. ມັນຂັບເຄື່ອນ {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} ເຊື່ອມຕໍ່ແລ້ວ. ບໍ່ມີຕົວຄວບຄຸມສະເໝືອນໃດໃຊ້ມັນ.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} ເຊື່ອມຕໍ່ແລ້ວ, ແບັດເຕີຣີ {1}%. ບໍ່ມີຕົວຄວບຄຸມສະເໝືອນໃດໃຊ້ມັນ.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ບໍ່ມີຕົວຄວບຄຸມສະເໝືອນ)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>ອຸປະກອນ {0} ເຄື່ອງຕັດການເຊື່ອມຕໍ່ແລ້ວ: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>ອຸປະກອນ {0} ເຄື່ອງເຊື່ອມຕໍ່ແລ້ວ: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} ຫຼຸດການເຊື່ອມຕໍ່ {1} ຄັ້ງພາຍໃນ 1 ນາທີ</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>ຊື່ຂອງໂປຣໄຟລ໌ເມື່ອໂປຣໄຟລ໌ປ່ຽນ.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນຫາກໍເປີດ ຫຼື ປິດ, ຈາກປຸ່ມລັດ ຫຼື ມາໂຄຣ.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>ຊື່ຂອງອຸປະກອນທີ່ແມັບໄວ້ເມື່ອມັນຕັດການເຊື່ອມຕໍ່.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ຊື່ຂອງອຸປະກອນທີ່ແມັບໄວ້ເມື່ອມັນເຊື່ອມຕໍ່.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ຊື່ຂອງອຸປະກອນທີ່ແມັບໄວ້ ແລະ ຕົວຄວບຄຸມສະເໝືອນທີ່ມັນຂັບເຄື່ອນ, ເມື່ອມັນເຊື່ອມຕໍ່.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>ຊື່ຂອງອຸປະກອນເມື່ອມັນເຊື່ອມຕໍ່ ແລະ ບໍ່ມີຕົວຄວບຄຸມສະເໝືອນໃດໃຊ້ມັນ.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>ປະເພດອຸປະກອນ</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ໄລຍະເວລາ ແລະ ຜົນອອກ</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ໄລຍະເວລາ</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>ໄລຍະເວລາທີ່ໂອເວີເລໂປຣໄຟລ໌, ຕົວຄວບຄຸມ ແລະ ອຸປະກອນຢູ່ເທິງໜ້າຈໍ. ການຕັດການເຊື່ອມຕໍ່ຢູ່ດົນເປັນສອງເທົ່າ, ແລະ ປ້າຍແຈ້ງການປ່ຽນຊັ້ນຢູ່ດົນເທົ່າທີ່ຊັ້ນຂອງມັນກຳນົດ.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>ຜົນອອກ</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>ໜ້າຕ່າງຂອງ PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>ທັງສອງ</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ສະແດງໂອເວີເລພາຍໃນເກມ, ລວມທັງເຕັມຈໍແບບສະເພາະ. ໂອເວີເລເມນູສະແດງໃນໜ້າຕ່າງຂອງ PadForge ສະເໝີ.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ບໍ່ໄດ້ເຮັດວຽກຢູ່. ໂອເວີເລຈະສະແດງຢູ່ທີ່ນັ້ນເມື່ອມັນເຮັດວຽກ.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>ທຸກການຕັ້ງຄ່າໃນໜ້ານີ້ຖືກບັນທຶກໄວ້ໃນໂປຣໄຟລ໌, ສະນັ້ນໂປຣໄຟລ໌ຂອງແຕ່ລະເກມຈະມີການຕັ້ງຄ່າຂອງຕົນເອງ.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>ສຳເນົາທີ່ຢູ່</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>ຕຳແໜ່ງເທິງໜ້າຈໍ</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>ເຊື່ອມຕໍ່ໂທລະສັບ</value></data>
@@ -5090,8 +5108,9 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>ປ້າຍແຈ້ງການປ່ຽນຊັ້ນ</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>ໂອເວີເລການປ່ຽນໂປຣໄຟລ໌</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>ຕົວຄວບຄຸມເປີດ ຫຼື ປິດ</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ແຈ້ງເຕືອນອຸປະກອນຕັດການເຊື່ອມຕໍ່</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ແຈ້ງເຕືອນອຸປະກອນເຊື່ອມຕໍ່</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ໂອເວີເລອຸປະກອນຕັດການເຊື່ອມຕໍ່</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ໂອເວີເລອຸປະກອນເຊື່ອມຕໍ່</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>ໂອເວີເລອຸປະກອນທີ່ບໍ່ໄດ້ແມັບ</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>ສະແດງວົງ ຫຼື ຕາຕະລາງເທິງໜ້າຈໍ ໃນຂະນະທີ່ເມນູວົງມົນ ຫຼື ເມນູສຳຜັດກຳລັງເຮັດວຽກ. ເມນູຍັງທຳງານເຖິງວ່າຈະປິດໂອເວີເລ.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ສ້າງເມນູເທິງໜ້າຈໍແລ້ວ ({0} ເຊວທີ່ຜູກໄວ້)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ສ້າງເມນູເທິງໜ້າຈໍແລ້ວ ({0} ເຊວທີ່ຜູກໄວ້)</value></data>

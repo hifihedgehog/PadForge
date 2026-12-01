@@ -359,6 +359,7 @@ namespace PadForge.ViewModels
                 case nameof(EnableDeviceDisconnectedOverlay):
                 case nameof(EnableDeviceConnectedOverlay):
                 case nameof(EnableControllersOverlay):
+                case nameof(EnableUnmappedDeviceOverlay):
                 case nameof(EnableTouchpadOverlay):
                 case nameof(EnableTouchController):
                 case nameof(ScreenOverlays):

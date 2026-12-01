@@ -1736,7 +1736,19 @@
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Ebirabika</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Erinnya lya pulofayiro, pulofayiro bw'ekyuka.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Erinnya ly'ekyuma ekitekeddwako, bwe kisalibwako.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Erinnya ly'ekyuma ekitekeddwako, bwe kiyungibwa.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Erinnya ly'ekyuma ekitekeddwako ne virtual controller ze kifuga, bwe kiyungibwa.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Erinnya ly'ekyuma, bwe kiyungibwa nga tewali virtual controller ekikozesa.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ebika by'ebyuma</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Ebbanga n'ekifo we birabikira</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Ebbanga</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ebbanga overlay za profile, za controller n'ez'ebyuma lye zimala. Overlay y'ekyuma ekisaliddwako emala emirundi ebiri, ate Shift Layer Flyout emala ebbanga layer yaayo ly'eteekawo.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ekifo we birabikira</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Eddirisa lya PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Byombi</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server eraga overlay munda mu muzannyo, ne mu exclusive fullscreen. Menu Overlay bulijjo erabikira mu ddirisa lya PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server tekola. Overlay zirabikira omwo bw'etandika okukola.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Buli nsengeka ku lupapula luno eterekebwa mu profile, kale profile ya buli muzannyo ekuuma ezaayo.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Koppa endagiriro</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Teeka ku ssirini</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Yunga essimu</value></data>
@@ -2128,8 +2140,12 @@
   <data name="GunCalibration_WiiCancel" xml:space="preserve"><value>Esc oba Home esazaamu.</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} kisaliddwako</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} kisaliddwako. {1} tekikyalina kyuma.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} kiyungiddwa</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} kiyungiddwa, bbaatule {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} kiyungiddwa. Kifuga {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} kiyungiddwa, bbaatule {1}%. Kifuga {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} kiyungiddwa. Tewali virtual controller ekikozesa.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} kiyungiddwa, bbaatule {1}%. Tewali virtual controller ekikozesa.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (tewali virtual controller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Ebyuma {0} bisaliddwako: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Ebyuma {0} biyungiddwa: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} kisaliddwako emirundi {1} mu ddakiika emu</value></data>
@@ -2913,4 +2929,9 @@
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Zzaawo Kozesa okukankana kw'okunyiga</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Zzaawo amaanyi g'okunyiga</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Amaanyi ga buli kakankano. Ku 100%, Steam Controller 2026 ekankana n'amaanyi ge gamu nga bw'ekola yokka. Ku DualSense oba DualShock 4, akakankano kagabana motors n'okukankana kw'omuzannyo, era ekisinga amaanyi ku bibiri kye kikola.</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay y'ekyuma ekitatekeddwako</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay y'ekyuma ekisaliddwako</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay y'ekyuma ekiyungiddwa</value></data>
 </root>

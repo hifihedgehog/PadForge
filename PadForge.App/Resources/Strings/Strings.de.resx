@@ -187,10 +187,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuelle Controller aktiviert</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuelle Controller deaktiviert</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Ein oder mehrere Controller offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Ebene: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} getrennt</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} getrennt. {1} hat kein Gerät mehr.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} verbunden</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} verbunden, Akku {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} verbunden. Es steuert {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} verbunden, Akku {1}%. Es steuert {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} verbunden. Kein virtueller Controller nutzt es.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} verbunden, Akku {1}%. Kein virtueller Controller nutzt es.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (kein virtueller Controller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} Geräte getrennt: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} Geräte verbunden: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} wurde in einer Minute {1} Mal getrennt</value></data>
@@ -4157,7 +4163,19 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Der Name des Profils, wenn das Profil wechselt.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ob die virtuellen Controller gerade ein- oder ausgeschaltet wurden, per Tastenkombination oder Makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Der Name eines zugewiesenen Geräts, wenn es getrennt wird.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Der Name eines zugewiesenen Geräts, wenn es verbunden wird.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Der Name eines zugewiesenen Geräts und die virtuellen Controller, die es steuert, wenn es verbunden wird.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Der Name eines Geräts, wenn es verbunden wird und kein virtueller Controller es nutzt.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Gerätearten</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Dauer und Ausgabe</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Dauer</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Wie lange die Profil-, Controller- und Geräte-Overlays angezeigt bleiben. Ein Trennen bleibt doppelt so lange, und das Umschaltebenen-Flyout bleibt so lange, wie seine Ebene festlegt.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ausgabe</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-Fenster</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Beides</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server zeichnet die Overlays im Spiel, auch im exklusiven Vollbild. Das Menü-Overlay wird immer im PadForge-Fenster angezeigt.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server läuft nicht. Die Overlays werden dort angezeigt, sobald es läuft.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Jede Einstellung auf dieser Seite wird im Profil gespeichert, sodass das Profil jedes Spiels seine eigenen behält.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Adresse kopieren</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Position auf dem Bildschirm</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Smartphone verbinden</value></data>
@@ -5163,8 +5181,9 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Umschaltebenen-Flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profilwechsel-Overlay</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controller an oder aus</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Hinweis Gerät getrennt</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Hinweis Gerät verbunden</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay Gerät getrennt</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay Gerät verbunden</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay für nicht zugewiesenes Gerät</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Zeigt den Ring oder das Raster auf dem Bildschirm, solange ein Radial- oder Touch-Menü aktiv ist. Menüs lösen auch bei ausgeschaltetem Overlay aus.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>Bildschirmmenü erstellt ({0} belegte Felder)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>Bildschirmmenü erstellt ({0} belegtes Feld)</value></data>

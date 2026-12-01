@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Naka-enable ang mga virtual controller</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Naka-disable ang mga virtual controller</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>May isa o higit pang controller na offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>Nadiskonekta ang {0}</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Nadiskonekta ang {0}. Wala nang natitirang device ang {1}.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>Nakakonekta ang {0}</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>Nakakonekta ang {0}, baterya {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>Nakakonekta ang {0}. Pinapagana nito ang {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>Nakakonekta ang {0}, baterya {1}%. Pinapagana nito ang {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>Nakakonekta ang {0}. Walang virtual controller na gumagamit dito.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>Nakakonekta ang {0}, baterya {1}%. Walang virtual controller na gumagamit dito.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (walang virtual controller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} device ang nadiskonekta: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} device ang nakakonekta: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>Nadiskonekta ang {0} nang {1} beses sa loob ng isang minuto</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Ang pangalan ng profile kapag nagbago ang profile.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Kung ang mga virtual controller ay kaka-on o kaka-off lang, mula sa shortcut o isang macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Ang pangalan ng naka-map na device kapag nadiskonekta ito.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ang pangalan ng naka-map na device kapag kumonekta ito.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ang pangalan ng naka-map na device at ang mga virtual controller na pinapagana nito, kapag kumonekta ito.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Ang pangalan ng device kapag kumonekta ito at walang virtual controller na gumagamit dito.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mga Uri ng Device</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Tagal at Output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Tagal</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kung gaano katagal manatili ang mga overlay ng profile, controller at device. Dalawang beses na mas matagal ang pag-disconnect, at ang Shift Layer Flyout ay nananatili sa haba ng oras na itinakda ng layer nito.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Window ng PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Pareho</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>Ang RivaTuner Statistics Server ang gumuguhit ng mga overlay sa loob ng laro, kasama ang exclusive fullscreen. Ang Menu Overlay ay laging ipinapakita sa window ng PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>Hindi tumatakbo ang RivaTuner Statistics Server. Ipapakita roon ang mga overlay kapag tumakbo na ito.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Ang bawat setting sa pahinang ito ay naka-save sa profile, kaya may sariling setting ang profile ng bawat laro.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopyahin ang Address</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Ilagay sa Screen</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Ikonekta ang Telepono</value></data>
@@ -4928,8 +4946,9 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift Layer Flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profile Switch Overlay</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Pag-on o Pag-off ng mga Controller</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Abiso sa Pag-disconnect ng Device</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Abiso sa Pagkonekta ng Device</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay sa Pag-disconnect ng Device</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay sa Pagkonekta ng Device</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Unmapped Device Overlay</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ipakita ang on-screen ring o grid habang naka-engage ang radial o touch menu. Gumagana pa rin ang mga menu kahit naka-off ang overlay.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>nagawa ang on-screen menu ({0} naka-bind na cell)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>nagawa ang on-screen menu ({0} naka-bind na cell)</value></data>

@@ -141,6 +141,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontorola z'ikoranabuhanga zirakora</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontorola z'ikoranabuhanga zahagaritswe</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Kontorola imwe cyangwa nyinshi ntiziri ku murongo</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Umwirondoro: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Urwego: {0}</value></data>
 
   <!-- ═══ MainWindow Status Messages ═══ -->
   <data name="Status_InstallingHidHide" xml:space="preserve"><value>Gushyiramo HidHide…</value></data>
@@ -3760,8 +3762,12 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="BlissBoxPak_RestoreMessage_Format" xml:space="preserve"><value>Buri kintu cyabitswe kuri Controller Pak iri muri port {0} gisimburwa n'ibiri muri dosiye.</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} cyavanyweho</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} cyavanyweho. {1} nta gikoresho igisigaranye.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} cyahujwe</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} cyahujwe, bateri {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} cyahujwe. Kiyobora {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} cyahujwe, bateri {1}%. Kiyobora {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} cyahujwe. Nta kontorola y'ikoranabuhanga igikoresha.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} cyahujwe, bateri {1}%. Nta kontorola y'ikoranabuhanga igikoresha.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (nta kontorola y'ikoranabuhanga)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Ibikoresho {0} byavanyweho: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Ibikoresho {0} byahujwe: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} cyavuyeho inshuro {1} mu munota umwe</value></data>
@@ -3784,7 +3790,19 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Kongera guhuza byikora, port, umwirondoro wo guhuza, guhuza ukoresheje aderesi</value></data>
   <data name="Extras_More_Automation" xml:space="preserve"><value>Abandi bafasha, abafasha bo kuri interineti no kuri uyu muyoboro</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Izina ry'igikoresho gihujwe iyo kivuyeho.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Izina ry'igikoresho gihujwe iyo gihujwe.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Izina ry'igikoresho gihujwe n'amazina ya kontorola z'ikoranabuhanga kiyobora, iyo gihujwe.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Izina ry'igikoresho iyo gihujwe kandi nta kontorola y'ikoranabuhanga igikoresha.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ubwoko bw'ibikoresho</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Igihe n'aho bigaragara</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Igihe</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Igihe overlay z'umwirondoro, iza kontorola n'iz'ibikoresho zimara. Overlay y'igikoresho kivuyeho imara igihe gikubye kabiri, naho Shift Layer Flyout imara igihe urwego rwayo rushyiraho.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Aho bigaragara</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Idirishya rya PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Byombi</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ishushanya overlay imbere mu mukino, n'iyo umukino wihariye ecran yose. Menu Overlay ihora igaragara mu idirishya rya PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ntiri gukora. Overlay zizagaragara muri yo nimara gutangira gukora.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Igenamiterere ryose ryo kuri uru rupapuro ribikwa mu mwirondoro, bityo umwirondoro wa buri mukino ukagumana iryawo.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Andukura aderesi</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Shyira kuri ecran</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Huza telefone</value></data>
@@ -4433,4 +4451,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Subiza uko byari biri: fungura kunyeganyega ko gukanda</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Subiza uko byari biri: imbaraga zo gukanda</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Imbaraga za buri kanyeganyega. Kuri 100% Steam Controller 2026 inyeganyega cyane nk'uko inyeganyega ubwayo. Kuri DualSense cyangwa DualShock 4, akanyeganyega gasangira moteri no kunyeganyega kw'umukino, kandi igikomeye muri byombi ni cyo gikora.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay y'igikoresho kitagira kontorola</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay y'igikoresho cyavanyweho</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay y'igikoresho cyahujwe</value></data>
 </root>

@@ -343,6 +343,10 @@ namespace PadForge.ViewModels
             nameof(EnableDeviceDisconnectedOverlay) or
             nameof(EnableDeviceConnectedOverlay) or
             nameof(EnableControllersOverlay) or
+            nameof(EnableUnmappedDeviceOverlay) or
+            nameof(UnmappedDeviceOverlayKinds) or
+            nameof(OverlayDurationSeconds) or
+            nameof(OverlayOutputIndex) or
             nameof(EnablePlugins) or
             nameof(TestControllerOn) or
             nameof(ReplayOn) or
@@ -468,9 +472,30 @@ namespace PadForge.ViewModels
                 }
                 case nameof(EnableControllersOverlay):
                 {
-                    // On, as the note showed before it had a switch
+                    // On, as the overlay showed before it had a switch
                     // (#600 item 42).
                     EnableControllersOverlay = true;
+                    break;
+                }
+                case nameof(EnableUnmappedDeviceOverlay):
+                {
+                    EnableUnmappedDeviceOverlay = false;
+                    break;
+                }
+                case nameof(UnmappedDeviceOverlayKinds):
+                {
+                    // Gamepad, Joystick and Wheel (#623).
+                    UnmappedDeviceOverlayKinds = UnmappedKindsStartingSet;
+                    break;
+                }
+                case nameof(OverlayDurationSeconds):
+                {
+                    OverlayDurationSeconds = OverlayDurationStart;
+                    break;
+                }
+                case nameof(OverlayOutputIndex):
+                {
+                    OverlayOutput = PadForge.Services.OverlayOutput.Window;
                     break;
                 }
                 case nameof(EnablePlugins):

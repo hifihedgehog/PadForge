@@ -6,6 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using PadForge.Resources.Strings;
+using PadForge.Services;
 
 namespace PadForge.Views
 {
@@ -28,28 +29,46 @@ namespace PadForge.Views
         private const string InitializingIcon = "\uE895";
         private const string ActiveIcon = "\uE73E";
         private const string OfflineIcon = "\uE7BA";
-        private const string VCsEnabledIcon = "\uE73E";   // checkmark \u2014 same as ActiveIcon
+        private const string VCsEnabledIcon = "\uE73E";   // the checkmark ActiveIcon draws
         private const string VCsDisabledIcon = "\uE7E8";  // Cancel glyph
 
-        // Slide travel distance — enough to fully hide the flyout below the clip boundary.
+        // The slide's travel, which takes the flyout below the clip boundary.
         private const double SlideTravel = 80;
 
         // The amber of the offline line's glyph, which a device that
         // disconnects is drawn in too, and the green of the check for the
-        // controllers turned on, which a device that connects takes.
+        // controllers turned on, which a device that connects takes. A device
+        // no virtual controller uses shows its kind in the same gold (#623).
         // Green, gold and red are the app's colors for health.
         private static readonly Color OfflineAmber = Color.FromRgb(0xFF, 0xB9, 0x00);
         private static readonly Color EnabledGreen = Color.FromRgb(0x37, 0xC8, 0x52);
+        private static readonly Color DisabledRed = Color.FromRgb(0xE8, 0x1B, 0x1C);
 
-        /// <summary>How long an overlay stays (#600 item 42): a drop, the overlay
-        /// that matters more, four seconds, and every other overlay two.</summary>
-        internal static readonly TimeSpan NoteTime = TimeSpan.FromSeconds(2);
-        internal static readonly TimeSpan DropNoteTime = TimeSpan.FromSeconds(4);
+        /// <summary>How long a device overlay stays: one that connected the
+        /// Duration, and a drop, a burst of drops or a device that keeps
+        /// disconnecting, the overlay that matters more, twice as long (#600
+        /// item 42, #623).</summary>
+        internal static TimeSpan DeviceOverlayTime(bool connected, TimeSpan duration) => connected ? duration : duration + duration;
 
-        /// <summary>How long a device overlay stays: a device that connected
-        /// two seconds, a drop, a burst of drops or a device that keeps
-        /// disconnecting four.</summary>
-        internal static TimeSpan DeviceOverlayTime(bool connected) => connected ? NoteTime : DropNoteTime;
+        /// <summary>How long the profile, the controllers turned on or off
+        /// and a connect stay, from the Overlays page's Duration (#623).
+        /// InputService sets it before each show.</summary>
+        internal TimeSpan Duration { get; set; } = TimeSpan.FromSeconds(ViewModels.DashboardViewModel.OverlayDurationStart);
+
+        /// <summary>Where the overlays show (#623): this window, RivaTuner, or
+        /// both. InputService sets it before each show. With RivaTuner alone
+        /// the window stays hidden, and every state still runs its course on
+        /// the same timers, since the device overlays take turns by
+        /// them.</summary>
+        internal OverlayOutput Output { get; set; } = OverlayOutput.Window;
+
+        /// <summary>The RivaTuner entry the two flyouts share, or null in a
+        /// test.</summary>
+        internal RtssLines Rtss { get; set; }
+
+        private bool UsesWindow => Output != OverlayOutput.RivaTuner;
+
+        private bool UsesRivaTuner => Output != OverlayOutput.Window;
 
         // The monitor the flyout was last put on, for a window WPF sizes
         // again on a monitor of another scale.
@@ -61,9 +80,9 @@ namespace PadForge.Views
         private bool _showingInitializing;
 
         /// <summary>What the flyout shows, from the call that shows it until
-        /// the window has slid away and is hidden. A profile switch keeps
-        /// its state through Initializing, Forging and the offline
-        /// line.</summary>
+        /// the window has slid away and is hidden, or until its time ends
+        /// with RivaTuner alone. A profile switch keeps its state through
+        /// Initializing, Forging and the offline line.</summary>
         private enum Showing { Nothing, Profile, VirtualControllers, DeviceOverlay }
 
         private Showing _showing;
@@ -102,7 +121,7 @@ namespace PadForge.Views
             // it was put on.
             FlyoutPlacement.KeepPlace(this, (width, height, _) => _placedOn is { } area ? FlyoutPlacement.BottomCenterInPixels(area, width, height) : null);
 
-            _dismissTimer = new DispatcherTimer { Interval = NoteTime };
+            _dismissTimer = new DispatcherTimer { Interval = Duration };
             _initMonitorTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(33) };
             _initMonitorTimer.Tick += OnInitMonitorTick;
         }
@@ -190,17 +209,29 @@ namespace PadForge.Views
 
         // ── Public API ────────────────────────────────────────
 
+        /// <summary>The timers stop and RivaTuner's line goes: the engine
+        /// stops and the window closes.</summary>
         public void StopTimers()
         {
             _dismissTimer.Stop();
             _initMonitorTimer.Stop();
+            Rtss?.SetFlyout(null);
+        }
+
+        /// <summary>The Output choice changed while the flyout may be up
+        /// (#623): a window RivaTuner alone no longer uses goes at once, and
+        /// what is up runs out its time.</summary>
+        internal void FollowOutput(OverlayOutput output)
+        {
+            Output = output;
+            if (!UsesWindow && IsVisible) HideWindowNow();
         }
 
         /// <summary>Show the Win11-volume-OSD-style flyout for a bulk virtual-controller
-        /// enable/disable toggle (#91). 2-second slide-in + dismiss, no init monitoring.
-        /// Glyph reads at a glance even with sound off — green checkmark for
-        /// enabled, red Cancel glyph for disabled — matching the universal
-        /// traffic-light convention used in Windows system OSDs.</summary>
+        /// enable/disable toggle (#91), for the Duration, with no init monitoring.
+        /// The glyph reads at a glance even with the sound off. Enabled is a
+        /// green checkmark and disabled a red Cancel glyph, the traffic-light
+        /// convention of Windows' own on-screen displays.</summary>
         public void ShowVCsToggle(bool enabled)
         {
             _dismissTimer.Stop();
@@ -209,15 +240,16 @@ namespace PadForge.Views
             _showing = Showing.VirtualControllers;
 
             ApplyTheme();
+            ShowGlyph();
             StatusIcon.BeginAnimation(OpacityProperty, null);
             StatusIcon.Opacity = 1;
             StatusIcon.Text = enabled ? VCsEnabledIcon : VCsDisabledIcon;
-            StatusIcon.Foreground = enabled
-                ? new SolidColorBrush(EnabledGreen)                     // Fluent success green
-                : new SolidColorBrush(Color.FromRgb(0xE8, 0x1B, 0x1C)); // Fluent critical red
+            var color = enabled ? EnabledGreen : DisabledRed;
+            StatusIcon.Foreground = new SolidColorBrush(color);
             StatusText.Text = enabled
                 ? Strings.Instance.Main_VCsEnabled
                 : Strings.Instance.Main_VCsDisabled;
+            Mirror(StatusText.Text, color);
 
             ShowFlyout();
 
@@ -225,17 +257,20 @@ namespace PadForge.Views
             _dismissTimer.Tick -= OnDismissThenMonitorInit;
             _dismissTimer.Tick -= OnDismissThenCheckOffline;
             _dismissTimer.Tick += OnDismissThenClose;
-            _dismissTimer.Interval = TimeSpan.FromSeconds(2);
+            _dismissTimer.Interval = Duration;
             _dismissTimer.Start();
         }
 
-        /// <summary>Shows one line about a mapped device (#600): a device
-        /// that disconnects under the offline line's glyph in its amber for
-        /// four seconds, one that connects under the check in the green of
-        /// Virtual Controllers Enabled for two (<see cref="DeviceOverlayTime"/>).
-        /// InputService words the line and shows one at a time, while the
-        /// flyout shows nothing else.</summary>
-        public void ShowDeviceOverlay(string text, bool connected)
+        /// <summary>Shows one line about a device (#600): a device that
+        /// disconnects under the offline line's glyph in its amber for twice
+        /// the Duration, one that connects under the check in the green of
+        /// Virtual Controllers Enabled for the Duration
+        /// (<see cref="DeviceOverlayTime"/>). A device no virtual controller
+        /// uses shows its kind's icon, <paramref name="kindGlyph"/> or the
+        /// drawing <paramref name="kindShape"/>, in gold (#623). InputService
+        /// words the line and shows one at a time, while the flyout shows
+        /// nothing else.</summary>
+        public void ShowDeviceOverlay(string text, bool connected, string kindGlyph = null, Geometry kindShape = null)
         {
             _dismissTimer.Stop();
             _initMonitorTimer.Stop();
@@ -245,9 +280,21 @@ namespace PadForge.Views
             ApplyTheme();
             StatusIcon.BeginAnimation(OpacityProperty, null);
             StatusIcon.Opacity = 1;
-            StatusIcon.Text = connected ? VCsEnabledIcon : OfflineIcon;
-            StatusIcon.Foreground = new SolidColorBrush(connected ? EnabledGreen : OfflineAmber);
+            Color color;
+            if (kindGlyph != null || kindShape != null)
+            {
+                color = OfflineAmber;
+                ShowKind(kindGlyph, kindShape, color);
+            }
+            else
+            {
+                color = connected ? EnabledGreen : OfflineAmber;
+                ShowGlyph();
+                StatusIcon.Text = connected ? VCsEnabledIcon : OfflineIcon;
+                StatusIcon.Foreground = new SolidColorBrush(color);
+            }
             StatusText.Text = text;
+            Mirror(text, color);
 
             ShowFlyout();
 
@@ -255,7 +302,7 @@ namespace PadForge.Views
             _dismissTimer.Tick -= OnDismissThenMonitorInit;
             _dismissTimer.Tick -= OnDismissThenCheckOffline;
             _dismissTimer.Tick += OnDismissThenClose;
-            _dismissTimer.Interval = DeviceOverlayTime(connected);
+            _dismissTimer.Interval = DeviceOverlayTime(connected, Duration);
             _dismissTimer.Start();
         }
 
@@ -264,7 +311,7 @@ namespace PadForge.Views
         /// dropped again, or dropped once more on its count. The window does
         /// not slide in again. <paramref name="restartTime"/> gives the overlay
         /// its full time from now, as the new state's own overlay would have,
-        /// and false keeps the time it has left, for a count that grew. A
+        /// and false keeps the time it has left, for a count that grew. An
         /// overlay that was sliding away stands again where it shows, and the
         /// end of that slide hides nothing. With no device overlay up, it is
         /// shown as a new one.</summary>
@@ -284,9 +331,12 @@ namespace PadForge.Views
                 restartTime = true;
             }
 
+            var color = connected ? EnabledGreen : OfflineAmber;
+            ShowGlyph();
             StatusIcon.Text = connected ? VCsEnabledIcon : OfflineIcon;
-            StatusIcon.Foreground = new SolidColorBrush(connected ? EnabledGreen : OfflineAmber);
+            StatusIcon.Foreground = new SolidColorBrush(color);
             StatusText.Text = text;
+            Mirror(text, color);
             if (!restartTime) return;
 
             _dismissTimer.Stop();
@@ -294,7 +344,7 @@ namespace PadForge.Views
             _dismissTimer.Tick -= OnDismissThenMonitorInit;
             _dismissTimer.Tick -= OnDismissThenCheckOffline;
             _dismissTimer.Tick += OnDismissThenClose;
-            _dismissTimer.Interval = DeviceOverlayTime(connected);
+            _dismissTimer.Interval = DeviceOverlayTime(connected, Duration);
             _dismissTimer.Start();
         }
 
@@ -306,10 +356,13 @@ namespace PadForge.Views
             _showing = Showing.Profile;
 
             ApplyTheme();
+            ShowGlyph();
             StatusIcon.BeginAnimation(OpacityProperty, null);
             StatusIcon.Opacity = 1;
             StatusIcon.Text = ProfileIcon;
             StatusText.Text = profileName;
+            // RivaTuner has no icon to stand beside the name (#623).
+            Mirror(string.Format(Strings.Instance.Main_ProfileLine_Format, profileName), null);
 
             ShowFlyout();
 
@@ -321,7 +374,7 @@ namespace PadForge.Views
             // MonitorInit handler on the next tick.
             _dismissTimer.Tick -= OnDismissThenCheckOffline;
             _dismissTimer.Tick += OnDismissThenMonitorInit;
-            _dismissTimer.Interval = TimeSpan.FromSeconds(2);
+            _dismissTimer.Interval = Duration;
             _dismissTimer.Start();
         }
 
@@ -357,8 +410,10 @@ namespace PadForge.Views
         private void ShowInitializing()
         {
             _showingInitializing = true;
+            ShowGlyph();
             StatusIcon.Text = InitializingIcon;
             StatusText.Text = Strings.Instance.Main_Initializing;
+            Mirror(StatusText.Text, null);
 
             var flash = new DoubleAnimation(1.0, 0.3, TimeSpan.FromMilliseconds(600))
             {
@@ -373,11 +428,13 @@ namespace PadForge.Views
         private void ShowActive()
         {
             _showingInitializing = false;
+            ShowGlyph();
             StatusIcon.BeginAnimation(OpacityProperty, null);
             StatusIcon.Opacity = 1;
             StatusIcon.Text = ActiveIcon;
             StatusText.Text = Strings.Instance.Main_Active;
             StatusIcon.SetResourceReference(ForegroundProperty, "SystemAccentColorPrimaryBrush");
+            Mirror(StatusText.Text, null);
 
             ShowFlyout();
 
@@ -385,7 +442,7 @@ namespace PadForge.Views
             _dismissTimer.Tick -= OnDismissThenClose;
             _dismissTimer.Tick -= OnDismissThenCheckOffline;
             _dismissTimer.Tick += OnDismissThenCheckOffline;
-            _dismissTimer.Interval = TimeSpan.FromSeconds(2);
+            _dismissTimer.Interval = Duration;
             _dismissTimer.Start();
         }
 
@@ -402,18 +459,20 @@ namespace PadForge.Views
 
         private void ShowOffline()
         {
+            ShowGlyph();
             StatusIcon.BeginAnimation(OpacityProperty, null);
             StatusIcon.Opacity = 1;
             StatusIcon.Text = OfflineIcon;
             StatusText.Text = Strings.Instance.Main_ControllersOffline;
             StatusIcon.Foreground = new SolidColorBrush(OfflineAmber);
+            Mirror(StatusText.Text, OfflineAmber);
 
             ShowFlyout();
 
             _dismissTimer.Tick -= OnDismissThenMonitorInit;
             _dismissTimer.Tick -= OnDismissThenClose;
             _dismissTimer.Tick += OnDismissThenClose;
-            _dismissTimer.Interval = TimeSpan.FromSeconds(2);
+            _dismissTimer.Interval = Duration;
             _dismissTimer.Start();
         }
 
@@ -425,13 +484,56 @@ namespace PadForge.Views
             SlideAway();
         }
 
+        /// <summary>The line's glyph in its place, and the kind icon out of
+        /// it.</summary>
+        private void ShowGlyph()
+        {
+            KindIcon.Visibility = Visibility.Collapsed;
+            StatusIcon.Visibility = Visibility.Visible;
+        }
+
+        /// <summary>A device's kind in the glyph's place, in its color: the
+        /// kind's glyph, or its drawing for a wheel or a joystick
+        /// (#623).</summary>
+        private void ShowKind(string glyph, Geometry shape, Color color)
+        {
+            KindIcon.Glyph = glyph ?? string.Empty;
+            KindIcon.Shape = shape;
+            KindIcon.Foreground = new SolidColorBrush(color);
+            StatusIcon.Visibility = Visibility.Collapsed;
+            KindIcon.Visibility = Visibility.Visible;
+        }
+
+        /// <summary>Hands the line to RivaTuner while the Output includes it,
+        /// with its glyph's color, and takes the line back while it does
+        /// not.</summary>
+        private void Mirror(string text, Color? color)
+        {
+            if (Rtss == null) return;
+            if (!UsesRivaTuner)
+            {
+                Rtss.SetFlyout(null);
+                return;
+            }
+            Rtss.SetFlyout(new RtssLine(text, color is Color c ? (c.R << 16) | (c.G << 8) | c.B : null));
+        }
+
         /// <summary>Slides the flyout out and hides the window, unless a
         /// state was shown while it slid. A slide that is taken off its
         /// property can still report its end: measured 2026-11-23, an
         /// animation replaced 60 ms in raised Completed at its own 250 ms.
-        /// That end hid whatever had been shown in between.</summary>
+        /// That end hid whatever had been shown in between. RivaTuner's line
+        /// goes at once, since RivaTuner draws no slide, and with no window
+        /// up the flyout's time ends here (#623).</summary>
         private void SlideAway()
         {
+            Rtss?.SetFlyout(null);
+            if (!IsVisible)
+            {
+                _slidingAway = false;
+                _showing = Showing.Nothing;
+                return;
+            }
             int shows = _shows;
             _slidingAway = true;
             SlideOut(() =>
@@ -444,8 +546,28 @@ namespace PadForge.Views
             });
         }
 
+        /// <summary>The window goes with no slide, its state left to run out
+        /// its time.</summary>
+        private void HideWindowNow()
+        {
+            _shows++;
+            _slidingAway = false;
+            _slideTransform.BeginAnimation(TranslateTransform.YProperty, null);
+            _slideTransform.Y = SlideTravel;
+            Hide();
+        }
+
         private void ShowFlyout()
         {
+            // RivaTuner alone: the window stays hidden, and one an earlier
+            // Output left up goes (#623).
+            if (!UsesWindow)
+            {
+                if (IsVisible) HideWindowNow();
+                else _shows++;
+                return;
+            }
+
             // The monitor of the window in front (#600 item 42).
             var area = FlyoutPlacement.Front();
             _shows++;

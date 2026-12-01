@@ -135,9 +135,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kuo fakaʻā ʻa e ngaahi virtual controller</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kuo tāmateʻi ʻa e ngaahi virtual controller</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>ʻOku ʻikai fakafehokotaki ha controller ʻe taha pe lahi ange</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Laea: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>Kuo motuhi ʻa e {0}</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Kuo motuhi ʻa e {0}. ʻOku ʻikai toe ha naunau ʻo e {1}.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>Kuo fakafehokotaki ʻa e {0}</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>Kuo fakafehokotaki ʻa e {0}. ʻOku ne puleʻi ʻa e {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>Kuo fakafehokotaki ʻa e {0}, pāteli {1}%. ʻOku ne puleʻi ʻa e {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>Kuo fakafehokotaki ʻa e {0}. ʻOku ʻikai ngāueʻaki ia ʻe ha virtual controller.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>Kuo fakafehokotaki ʻa e {0}, pāteli {1}%. ʻOku ʻikai ngāueʻaki ia ʻe ha virtual controller.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ʻikai ha virtual controller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Kuo motuhi ha naunau ʻe {0}: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Kuo fakafehokotaki ha naunau ʻe {0}: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>Naʻe motuhi ʻa e {0} ʻo tuʻo {1} ʻi ha miniti ʻe taha</value></data>
@@ -3125,4 +3132,20 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Toe fokotuʻu ʻa e Fakaʻā ʻa e Haptics kiliki</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Toe fokotuʻu ʻa e Mālohi ʻo e kiliki</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Ko e mālohi ʻo e tick taki taha. ʻI he 100%, ʻoku tick ʻa ha Steam Controller 2026 ʻo mālohi tatau mo ʻene tick ʻaʻana. ʻI ha DualSense pe DualShock 4, ʻoku fevahevaheʻaki ʻe he tick mo e rumble ʻo e vaʻinga ʻa e ongo motor, pea ʻoku ongo ʻa e meʻa ʻoku mālohi ange ʻi he ongo meʻa ni.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Ko e hingoa ʻo ha naunau ʻi heʻene fakafehokotaki pea ʻoku ʻikai ngāueʻaki ia ʻe ha virtual controller.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ngaahi faʻahinga naunau</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Taimi mo e output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Taimi</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ko e lōloa ʻo e taimi ʻoku nofo ai ʻa e ngaahi overlay ʻo e profile, controller mo e naunau. ʻOku nofo ʻo liunga ua ʻa ha motuhi, pea ʻoku nofo ʻa e Flyout ʻo e laea shift ʻo fakatatau ki he taimi ʻoku fokotuʻu ʻe hono laea.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Matapā ʻo PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Fakatouʻosi</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>ʻOku tā ʻe RivaTuner Statistics Server ʻa e ngaahi overlay ʻi loto ʻi ha vaʻinga, ʻo kau ai ʻa e exclusive fullscreen. ʻOku hā maʻu pē ʻa e Overlay ʻo e menu ʻi he matapā ʻo PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>ʻOku ʻikai lele ʻa e RivaTuner Statistics Server. ʻE hā ai ʻa e ngaahi overlay ʻo ka lele ia.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>ʻOku tauhi ʻi he profile ʻa e fokotuʻutuʻu kotoa ʻi he peesi ni, ko ia ʻoku maʻu ʻe he profile ʻo e vaʻinga taki taha ʻaʻana pē.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ʻo e naunau taʻemape</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ʻo e motuhi ʻa e naunau</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ʻo e fakafehokotaki ʻa e naunau</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ko e hingoa ʻo ha naunau kuo mape mo e ngaahi virtual controller ʻoku ne puleʻi, ʻi heʻene fakafehokotaki.</value></data>
 </root>

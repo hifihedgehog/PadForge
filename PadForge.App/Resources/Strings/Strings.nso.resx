@@ -2715,7 +2715,19 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Seo se bontšhwago</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Leina la profaele ge profaele e fetoga.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Leina la sedirišwa seo se mapilwego ge se kgaogana.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Leina la sedirišwa seo se mapilwego ge se kgokagana.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Leina la sedirišwa seo se mapilwego le dikhontroulara tša virtual tšeo se di laolago, ge se kgokagana.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Leina la sedirišwa ge se kgokagana gomme go se khontroulara ya virtual yeo e se šomišago.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mehuta ya didirišwa</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Nako le tšweletšo</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Nako</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Nako yeo di-overlay tša profaele, tša khontroulara le tša sedirišwa di dulago. Overlay ya go kgaogana e dula nako ye telele gabedi, gomme Shift Layer Flyout e dula nako yeo layer ya yona e e beakanyago.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Tšweletšo</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Lefasetere la PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Ka bobedi</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server e thala di-overlay ka gare ga papadi, le ge papadi e tšere sekirini ka moka (exclusive fullscreen). Menu Overlay e dula e bontšhwa lefasetereng la PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ga e šome. Di-overlay di tla bontšhwa moo ge e thoma go šoma.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Peakanyo ye nngwe le ye nngwe ya letlakala le e bolokwa go profaele, ka gona profaele ya papadi ye nngwe le ye nngwe e boloka dipeakanyo tša yona.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiša aterese</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Bea sekirining</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Kgokaganya mogala</value></data>
@@ -2874,8 +2886,16 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Dikhontroulara tša virtual di bulegile</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Dikhontroulara tša virtual di tswaletšwe</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Dikhontroulara tše dingwe ga di a kgokaganywa</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profaele: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} e kgaogantšwe</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} e kgaogantšwe. {1} ga e sa na sedirišwa.</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} e kgokagantšwe. E laola {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} e kgokagantšwe, peteri {1}%. E laola {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} e kgokagantšwe. Ga go khontroulara ya virtual yeo e e šomišago.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} e kgokagantšwe, peteri {1}%. Ga go khontroulara ya virtual yeo e e šomišago.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ga go khontroulara ya virtual)</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>Phumola {0}?</value></data>
   <data name="Profiles_DeleteConfirmGames" xml:space="preserve"><value>Profaele le molao wa yona wa go fetoša ka bowona di a tlošwa. Se se ka se bušetšwe morago.</value></data>
   <data name="Profiles_DeleteConfirmNoGames" xml:space="preserve"><value>Profaele e a tlošwa. Se se ka se bušetšwe morago.</value></data>
@@ -3148,8 +3168,6 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="ThemeBuilder_NewTitle" xml:space="preserve"><value>Thimi ye mpsha</value></data>
   <data name="ThemeBuilder_Subtitle" xml:space="preserve"><value>PadForge e apara thimi ge o ntše o e aga.</value></data>
   <data name="ThemeBuilder_ArtUnreadable" xml:space="preserve"><value>PadForge ga e kgone go bala seswantšho sa Steam sa papadi ye.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} e kgokagantšwe</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} e kgokagantšwe, peteri {1}%</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Didirišwa di kgaogantšwe ({0}): {1}</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Le mananeo a mangwe</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Šomiša founu goba thebolete bjalo ka khontroulara.</value></data>
@@ -3957,4 +3975,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Bušetša bula haptics ya klika</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Bušetša maatla a klika</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Maatla a thiki ye nngwe le ye nngwe. Ka 100% Steam Controller 2026 e thika ka maatla go swana le ge e dira ka bo yona. Go DualSense goba DualShock 4, thiki e abelana dimotoro le rumble ya papadi, gomme ye e nago le maatla go tše pedi e a bapala.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ya sedirišwa seo se sa mapwago</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ya go kgaogana ga sedirišwa</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya go kgokagana ga sedirišwa</value></data>
 </root>

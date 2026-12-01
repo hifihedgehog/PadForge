@@ -187,10 +187,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Controles virtuales habilitados</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Controles virtuales deshabilitados</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Uno o más controles sin conexión</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Perfil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Capa: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>Se desconectó {0}</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Se desconectó {0}. {1} se quedó sin dispositivos.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>Se conectó {0}</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>Se conectó {0}, batería {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>Se conectó {0}. Controla {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>Se conectó {0}, batería {1}%. Controla {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>Se conectó {0}. Ningún mando virtual lo usa.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>Se conectó {0}, batería {1}%. Ningún mando virtual lo usa.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (sin mando virtual)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} dispositivos desconectados: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} dispositivos conectados: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} se desconectó {1} veces en un minuto</value></data>
@@ -4157,7 +4163,19 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>El nombre del perfil cuando este cambia.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Si los mandos virtuales se acaban de activar o desactivar, desde el atajo o una macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>El nombre de un dispositivo asignado cuando se desconecta.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>El nombre de un dispositivo asignado cuando se conecta.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>El nombre de un dispositivo asignado y los mandos virtuales que controla, cuando se conecta.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>El nombre de un dispositivo cuando se conecta y ningún mando virtual lo usa.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipos de dispositivo</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Duración y salida</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Duración</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Cuánto tiempo permanecen las superposiciones de perfil, mando y dispositivo. Una desconexión permanece el doble, y el Aviso de capa de cambio permanece el tiempo que establece su capa.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Salida</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Ventana de PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Ambas</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server dibuja las superposiciones dentro del juego, también en pantalla completa exclusiva. La Superposición de menú siempre se muestra en la ventana de PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server no se está ejecutando. Las superposiciones se mostrarán allí cuando se ejecute.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Todos los ajustes de esta página se guardan en el perfil, así que el perfil de cada juego conserva los suyos.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copiar dirección</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Posición en pantalla</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Conectar un teléfono</value></data>
@@ -5163,8 +5181,9 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Aviso de capa de cambio</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Superposición de cambio de perfil</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Mandos activados o desactivados</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Aviso de dispositivo desconectado</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Aviso de dispositivo conectado</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Superposición de dispositivo desconectado</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Superposición de dispositivo conectado</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Superposición de dispositivo sin asignar</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Muestra el anillo o la cuadrícula en pantalla mientras un menú radial o táctil está activo. Los menús siguen disparándose con la superposición apagada.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menú en pantalla creado ({0} celdas asignadas)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menú en pantalla creado ({0} celda asignada)</value></data>

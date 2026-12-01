@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Վիրտուալ կառավարիչները միացված են</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Վիրտուալ կառավարիչները անջատված են</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Մեկ կամ մի քանի կառավարիչ անցանց է</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Պրոֆիլ՝ {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Շերտ՝ {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0}-ը անջատվեց</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0}-ը անջատվեց։ {1}-ում այլևս սարք չկա։</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0}-ը միացավ</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0}-ը միացավ, մարտկոց՝ {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0}-ը միացավ։ Այն կառավարում է {1}։</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0}-ը միացավ, մարտկոց՝ {1}%։ Այն կառավարում է {2}։</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0}-ը միացավ։ Ոչ մի վիրտուալ կառավարիչ այն չի օգտագործում։</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0}-ը միացավ, մարտկոց՝ {1}%։ Ոչ մի վիրտուալ կառավարիչ այն չի օգտագործում։</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (վիրտուալ կառավարիչ չկա)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} սարք անջատվեց՝ {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} սարք միացավ՝ {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0}-ը րոպեի ընթացքում անջատվեց {1} անգամ</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Պրոֆիլի անունը, երբ պրոֆիլը փոխվում է։</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Վիրտուալ կառավարիչների հենց նոր միանալը կամ անջատվելը՝ դյուրանցումից կամ մակրոյից։</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Կապակցված սարքի անունը, երբ այն անջատվում է։</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Կապակցված սարքի անունը, երբ այն միանում է։</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Կապակցված սարքի անունը և այն կառավարող վիրտուալ կառավարիչները, երբ այն միանում է։</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Սարքի անունը, երբ այն միանում է, և ոչ մի վիրտուալ կառավարիչ այն չի օգտագործում։</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Սարքերի տեսակներ</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Տևողություն և ցուցադրման վայր</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Տևողություն</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Որքան ժամանակ են մնում պրոֆիլի, կառավարիչների և սարքերի վերադիրները։ Անջատումը մնում է կրկնակի երկար, իսկ Շիֆթ շերտի ծանուցումը մնում է այնքան, որքան սահմանում է իր շերտը։</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ցուցադրման վայր</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-ի պատուհան</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Երկուսն էլ</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server-ը վերադիրները ցուցադրում է խաղի ներսում, այդ թվում՝ բացառիկ լիաէկրան ռեժիմում։ Ընտրացանկի վերադիրը միշտ ցուցադրվում է PadForge-ի պատուհանում։</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server-ը չի աշխատում։ Վերադիրները այնտեղ կերևան, երբ այն աշխատի։</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Այս էջի յուրաքանչյուր կարգավորում պահվում է պրոֆիլում, ուստի յուրաքանչյուր խաղի պրոֆիլն ունի իր սեփականը։</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Պատճենել հասցեն</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Տեղը էկրանին</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Միացրեք հեռախոսը</value></data>
@@ -5070,8 +5088,9 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Շիֆթ շերտի ծանուցում</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Պրոֆիլի փոխարկման վերադիր</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Կառավարիչները միացված կամ անջատված</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Սարքի անջատման ծանուցում</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Սարքի միացման ծանուցում</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Սարքի անջատման վերադիր</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Սարքի միացման վերադիր</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Չկապակցված սարքի վերադիր</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ցուցադրել էկրանային օղակը կամ ցանցը, երբ շառավղային կամ հպման ընտրացանկը ներգրավված է։ Ընտրացանկերը դարձյալ գործարկվում են վերադիրն անջատված ժամանակ։</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>էկրանային ընտրացանկը ստեղծվեց ({0} կապակցված բջիջ)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>էկրանային ընտրացանկը ստեղծվեց ({0} կապակցված բջիջ)</value></data>

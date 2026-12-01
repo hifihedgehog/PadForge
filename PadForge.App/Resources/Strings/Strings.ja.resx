@@ -187,10 +187,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>仮想コントローラーを有効化</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>仮想コントローラーを無効化</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>1 台以上のコントローラーがオフライン</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>プロファイル: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>レイヤー: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} が切断されました</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} が切断されました。{1} に使えるデバイスがなくなりました。</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} が接続されました</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} が接続されました、バッテリー {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} が接続されました。{1} を操作します。</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} が接続されました、バッテリー {1}%。{2} を操作します。</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} が接続されました。使用している仮想コントローラーはありません。</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} が接続されました、バッテリー {1}%。使用している仮想コントローラーはありません。</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (仮想コントローラーなし)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} 台のデバイスが切断されました: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} 台のデバイスが接続されました: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} が 1 分間に {1} 回切断されました</value></data>
@@ -4157,7 +4163,19 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>プロファイルが切り替わったときのプロファイル名</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ショートカットまたはマクロで、仮想コントローラーがオンまたはオフになったかどうか。</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>マッピングされたデバイスが切断されたときのデバイス名</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>マッピングされたデバイスが接続されたときのデバイス名</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>マッピングされたデバイスが接続されたときのデバイス名と、そのデバイスが操作する仮想コントローラー</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>仮想コントローラーに使われていないデバイスが接続されたときのデバイス名</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>デバイスの種類</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>表示時間と出力先</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>表示時間</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>プロファイル、コントローラー、デバイスのオーバーレイを表示しておく時間。切断のオーバーレイは2倍の時間表示され、シフト レイヤー フライアウトはレイヤーごとの設定に従います。</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>出力先</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge のウィンドウ</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>両方</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server は、排他的フルスクリーンのゲームを含め、ゲームの中にオーバーレイを描画します。メニューオーバーレイは常に PadForge のウィンドウに表示されます。</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server が実行されていません。実行されると、オーバーレイはそこに表示されます。</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>このページの設定はすべてプロファイルに保存されるため、ゲームごとのプロファイルがそれぞれの設定を保持します。</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>アドレスをコピー</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>画面上の位置</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>スマートフォンを接続</value></data>
@@ -5163,8 +5181,9 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>シフト レイヤー フライアウト</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>プロファイル切り替えオーバーレイ</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>コントローラーのオンとオフ</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>デバイス切断通知</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>デバイス接続通知</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>デバイス切断オーバーレイ</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>デバイス接続オーバーレイ</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>未マッピングデバイスオーバーレイ</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>ラジアルメニューまたはタッチメニューが作動している間、画面上のリングまたはグリッドを表示します。オーバーレイがオフでもメニューは発動します。</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>画面上メニューを作成 ({0} 個の割り当て済みセル)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>画面上メニューを作成 ({0} 個の割り当て済みセル)</value></data>

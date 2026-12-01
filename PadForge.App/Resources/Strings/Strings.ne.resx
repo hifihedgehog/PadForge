@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>भर्चुअल कन्ट्रोलरहरू सक्षम</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>भर्चुअल कन्ट्रोलरहरू असक्षम</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>एक वा बढी कन्ट्रोलर अफलाइन</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>प्रोफाइल: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>लेयर: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} को जडान विच्छेद भयो</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} को जडान विच्छेद भयो। {1} मा कुनै यन्त्र बाँकी छैन।</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} जडान भयो</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} जडान भयो, ब्याट्री {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} जडान भयो। यसले {1} चलाउँछ।</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} जडान भयो, ब्याट्री {1}%। यसले {2} चलाउँछ।</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} जडान भयो। कुनै भर्चुअल कन्ट्रोलरले यसलाई प्रयोग गर्दैन।</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} जडान भयो, ब्याट्री {1}%। कुनै भर्चुअल कन्ट्रोलरले यसलाई प्रयोग गर्दैन।</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (भर्चुअल कन्ट्रोलर छैन)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} वटा यन्त्रको जडान विच्छेद भयो: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} वटा यन्त्र जडान भए: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} को जडान एक मिनेटमा {1} पटक विच्छेद भयो</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>प्रोफाइल बदलिँदा प्रोफाइलको नाम।</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>सर्टकट वा म्याक्रोबाट भर्चुअल कन्ट्रोलरहरू भर्खरै अन भए वा अफ भए।</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>म्याप गरिएको यन्त्रको जडान विच्छेद हुँदा त्यसको नाम।</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>म्याप गरिएको यन्त्र जडान हुँदा त्यसको नाम।</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>म्याप गरिएको यन्त्र जडान हुँदा त्यसको नाम र त्यसले चलाउने भर्चुअल कन्ट्रोलरहरू।</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>कुनै भर्चुअल कन्ट्रोलरले प्रयोग नगरेको यन्त्र जडान हुँदा त्यसको नाम।</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>यन्त्रका प्रकारहरू</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>अवधि र आउटपुट</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>अवधि</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>प्रोफाइल, कन्ट्रोलर र यन्त्र ओभरलेहरू कति समयसम्म रहन्छन्। जडान विच्छेदको ओभरले दोब्बर समय रहन्छ, र सिफ्ट लेयर फ्लाइआउट त्यसको लेयरले तोकेको समयसम्म रहन्छ।</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>आउटपुट</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge को विन्डो</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>दुवै</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ले एक्स्क्लुसिभ फुलस्क्रिनसहित खेलभित्रै ओभरलेहरू देखाउँछ। मेनु ओभरले सधैं PadForge को विन्डोमा देखिन्छ।</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server चलिरहेको छैन। यो चल्न थालेपछि ओभरलेहरू त्यहाँ देखिन्छन्।</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>यस पृष्ठका सबै सेटिङहरू प्रोफाइलमा सेभ हुन्छन्, त्यसैले हरेक खेलको प्रोफाइलले आफ्नै सेटिङहरू राख्छ।</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>ठेगाना कपी गर्नुहोस्</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>स्क्रिनमा स्थान</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>फोन जोड्नुहोस्</value></data>
@@ -5219,8 +5237,9 @@ PadForge ले विवरणहरू PadForge.exe छेउको crash.log 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>सिफ्ट लेयर फ्लाइआउट</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>प्रोफाइल परिवर्तन ओभरले</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>कन्ट्रोलरहरू अन वा अफ</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>यन्त्र विच्छेद सूचना</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>यन्त्र जडान सूचना</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>यन्त्र विच्छेद ओभरले</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>यन्त्र जडान ओभरले</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>म्याप नगरिएको यन्त्र ओभरले</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>रेडियल वा टच मेनु सक्रिय हुँदा स्क्रिनमा रिङ वा ग्रिड देखाउनुहोस्। ओभरले बन्द हुँदा पनि मेनुहरू चल्छन्।</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>स्क्रिन मेनु बनाइयो ({0} बाइन्ड गरिएका सेल)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>स्क्रिन मेनु बनाइयो ({0} बाइन्ड गरिएको सेल)</value></data>

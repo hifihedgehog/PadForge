@@ -660,7 +660,7 @@ namespace PadForge.Services
                 // input for no reason.
                 string hwid = @"USB\VID_054C&" + pidToken;
                 // The pad leaves and comes back on WinUSB: the connection
-                // notes wait for it to settle (#600 item 42).
+                // overlays wait for it to settle (#600 item 42).
                 PadForge.Engine.OwnDrops.Settle();
                 if (!UpdateDriverForPlugAndPlayDevices(IntPtr.Zero, hwid,
                         infPath, INSTALLFLAG_FORCE | INSTALLFLAG_NONINTERACTIVE, out _))
@@ -1467,7 +1467,7 @@ namespace PadForge.Services
                         return;
                     }
                     // Every Bluetooth device drops for seconds: the connection
-                    // notes wait for them to settle (#600 item 42).
+                    // overlays wait for them to settle (#600 item 42).
                     PadForge.Engine.OwnDrops.Settle();
                     try
                     {
@@ -2808,7 +2808,7 @@ namespace PadForge.Services
                     }
                     restarting = true;
                     // Every Bluetooth device drops for seconds: the connection
-                    // notes wait for them to settle (#600 item 42).
+                    // overlays wait for them to settle (#600 item 42).
                     PadForge.Engine.OwnDrops.Settle();
                     try
                     {

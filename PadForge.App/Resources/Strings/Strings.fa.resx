@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>کنترلرهای مجازی فعال‌اند</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>کنترلرهای مجازی غیرفعال‌اند</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>یک یا چند کنترلر آفلاین است</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>پروفایل: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>لایه: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} قطع شد</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} قطع شد. {1} دیگر دستگاهی ندارد.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} وصل شد</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} وصل شد، باتری {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} وصل شد. {1} را کنترل می‌کند.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} وصل شد، باتری {1}%. {2} را کنترل می‌کند.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} وصل شد. هیچ کنترلر مجازی از آن استفاده نمی‌کند.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} وصل شد، باتری {1}%. هیچ کنترلر مجازی از آن استفاده نمی‌کند.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (بدون کنترلر مجازی)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} دستگاه قطع شد: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} دستگاه وصل شد: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} در یک دقیقه {1} بار قطع شد</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>نام پروفایل وقتی پروفایل عوض می‌شود.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>اینکه کنترلرهای مجازی تازه روشن شدند یا خاموش، از میان‌بر یا یک ماکرو.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>نام دستگاه نگاشت‌شده وقتی قطع می‌شود.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>نام دستگاه نگاشت‌شده وقتی وصل می‌شود.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>نام دستگاه نگاشت‌شده و کنترلرهای مجازی‌ای که کنترل می‌کند، وقتی وصل می‌شود.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>نام دستگاه وقتی وصل می‌شود و هیچ کنترلر مجازی از آن استفاده نمی‌کند.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>نوع دستگاه‌ها</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>مدت و خروجی</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>مدت</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>مدت ماندن اورلی‌های پروفایل، کنترلر و دستگاه. اورلی قطع دستگاه دو برابر بیشتر می‌ماند و پنجره شناور لایه شیفت به اندازه‌ای می‌ماند که لایه‌اش تعیین می‌کند.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>خروجی</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>پنجره PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>هر دو</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server اورلی‌ها را داخل بازی نمایش می‌دهد، حتی در تمام‌صفحه انحصاری. اورلی منو همیشه در پنجره PadForge نمایش داده می‌شود.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server در حال اجرا نیست. اورلی‌ها بعد از اجرای آن آنجا نمایش داده می‌شوند.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>همه تنظیمات این صفحه در پروفایل ذخیره می‌شود، پس پروفایل هر بازی تنظیمات خودش را نگه می‌دارد.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>کپی نشانی</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>جای روی صفحه</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>اتصال یک گوشی</value></data>
@@ -5219,8 +5237,9 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>پنجره شناور لایه شیفت</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>اورلی تعویض پروفایل</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>روشن یا خاموش شدن کنترلرها</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>یادداشت قطع دستگاه</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>یادداشت وصل دستگاه</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>اورلی قطع دستگاه</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>اورلی وصل دستگاه</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>اورلی دستگاه نگاشت‌نشده</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>تا وقتی یک منوی شعاعی یا لمسی فعال است، حلقه یا شبکه روی صفحه را نمایش می‌دهد. با خاموش بودن اورلی هم منوها همچنان اجرا می‌شوند.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>منوی روی صفحه ساخته شد ({0} خانه دارای نگاشت)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>منوی روی صفحه ساخته شد ({0} خانه دارای نگاشت)</value></data>

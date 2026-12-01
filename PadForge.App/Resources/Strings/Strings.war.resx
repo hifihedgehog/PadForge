@@ -154,6 +154,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Aktibo an mga virtual nga controller</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Diri aktibo an mga virtual nga controller</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Usa o mas damo nga controller an offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Main_Xbox_Max_Format" xml:space="preserve"><value>Xbox (pinakadamo {0})</value></data>
   <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (pinakadamo {0})</value></data>
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (pinakadamo {0})</value></data>
@@ -4970,8 +4972,12 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Padayon pagpadara</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>Nadiskonek an {0}</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Nadiskonek an {0}. Waray na device nga nabilin ha {1}.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>Nakakonek an {0}</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>Nakakonek an {0}, baterya {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>Nakakonek an {0}. Ginpapalihok hini an {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>Nakakonek an {0}, baterya {1}%. Ginpapalihok hini an {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>Nakakonek an {0}. Waray virtual nga controller nga nagamit hini.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>Nakakonek an {0}, baterya {1}%. Waray virtual nga controller nga nagamit hini.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (waray virtual nga controller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Nadiskonek an {0} nga mga device: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Nakakonek an {0} nga mga device: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>Nadiskonek an {0} hin {1} ka beses ha usa ka minuto</value></data>
@@ -4985,7 +4991,19 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Extras_PageLine_GameTelemetry" xml:space="preserve"><value>I-map an kalaksihon, mga pedal ngan mga gear nga ginpapadara han dula hin pagmaneho, sugad han bisan ano nga input.</value></data>
   <data name="Extras_PageLine_MotionServer" xml:space="preserve"><value>Ipadara an lihok han controller ha mga emulator nga nagbabasa hin DSU nga motion source.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>An ngaran han device nga gin-assign kun nadiskonek ini.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>An ngaran han device nga gin-assign kun nakakonek ini.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>An ngaran han device nga gin-assign ngan an mga virtual nga controller nga ginpapalihok hini, kun nakakonek ini.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>An ngaran han device kun nakakonek ini ngan waray virtual nga controller nga nagamit hini.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mga Klase han Device</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kahalaba ngan Output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kahalaba</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kun kakadugay magpabilin an mga overlay han profile, controller ngan device. An pagdiskonek nagpapabilin hin doble nga kadugay, ngan an Flyout han shift layer nagpapabilin hin kahalaba nga gin-set han layer niya.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Window han PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Duha</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>An RivaTuner Statistics Server an nagdidrowing han mga overlay ha sulod han dula, upod an exclusive fullscreen. An Overlay han menu pirme nagpapakita ha window han PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>Diri nadalagan an RivaTuner Statistics Server. Makikita didto an mga overlay kun nadalagan na ini.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>An ngatanan nga setting hini nga pahina ginsasave ha profile, salit an profile han tagsa nga dula may kalugaringon nga setting.</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ano an Mahihimo han mga Programa</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Lebel</value></data>
   <data name="Extras_Automation_Level_Commands" xml:space="preserve"><value>Mga command</value></data>
@@ -5272,8 +5290,9 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="About_McpSdkDesc" xml:space="preserve"><value>An server ngan client han Model Context Protocol nga aada ha luyo han koneksyon han assistant ngan han PadForge.exe --mcp, han Model Context Protocol a Series of LF Projects, LLC.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ngan DependencyInjection.Abstractions, nga gintukoran han MCP C# SDK, han Microsoft.</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Pahibaro han nadiskonek nga device</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Pahibaro han nakakonek nga device</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay han nadiskonek nga device</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay han nakakonek nga device</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay han diri gin-assign nga device</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ipakita an on-screen nga ring o grid samtang aktibo an radial o touch nga menu. Nagagana pa an mga menu bisan patay an overlay.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>nahimo an menu ha screen ({0} nga mga cell nga may binding)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>nahimo an menu ha screen ({0} nga cell nga may binding)</value></data>

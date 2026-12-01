@@ -4302,8 +4302,12 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="BlissBoxPak_DefaultFileName_Format" xml:space="preserve"><value>Controller Pak ya port {0}.mpk</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} e kgaotswe</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} e kgaotswe. {1} ha e sa na sesebediswa.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} e hokahantswe</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} e hokahantswe, betri {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} e hokahantswe. E tsamaisa {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} e hokahantswe, betri {1}%. E tsamaisa {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} e hokahantswe. Ha ho controller ya virtual e e sebedisang.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} e hokahantswe, betri {1}%. Ha ho controller ya virtual e e sebedisang.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ha ho controller ya virtual)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Disebediswa tse {0} di kgaotswe: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Disebediswa tse {0} di hokahantswe: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} e kgaohile makgetlo a {1} motsotsong o le mong</value></data>
@@ -5224,4 +5228,22 @@ Kopi ya version e fetileng e foldareng ena: {1}</value></data>
   <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Skrine</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ke mola wa Touch Controller ho [Disebediswa], mme e hokahanngwa jwalo ka controller efe kapa efe.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad le Touch Controller (While Held) ke mehato ya [Macros le Dimenyu] ya controller.</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profaele: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Lebitso la sesebediswa ha se hokahana mme ho se controller ya virtual e se sebedisang.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mefuta ya disebediswa</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Nako le output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Nako</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Nako eo di-overlay tsa profaele, tsa controller le tsa sesebediswa di dulang skrineng ka yona. Overlay ya sesebediswa se kgaotsweng e dula nako e habedi, mme Shift Layer Flyout e dula nako eo layer ya yona e e behang.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Fensetere ya PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Ka bobedi</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server e taka di-overlay ka hare ho papadi, le papading e nkang skrine kaofela (exclusive fullscreen). Menu Overlay kamehla e bontshwa fensetereng ya PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ha e sebetse. Di-overlay di tla bontshwa moo hang ha e qala ho sebetsa.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Setting e nngwe le e nngwe leqepheng lena e bolokwa profaeleng, kahoo profaele ya papadi ka nngwe e boloka tsa yona.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ya sesebediswa se sa abelwang</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ya sesebediswa se kgaotsweng</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya sesebediswa se hokahantsweng</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Lebitso la sesebediswa se abetsweng le di-controller tsa virtual tseo se di tsamaisang, ha se hokahana.</value></data>
 </root>

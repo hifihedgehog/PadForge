@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ভার্চুয়াল কন্ট্রোলার সক্ষম</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ভার্চুয়াল কন্ট্রোলার অক্ষম</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>এক বা একাধিক কন্ট্রোলার অফলাইন</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>প্রোফাইল: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>লেয়ার: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} সংযোগ বিচ্ছিন্ন হয়েছে</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} সংযোগ বিচ্ছিন্ন হয়েছে। {1}-এ আর কোনো ডিভাইস নেই।</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} সংযুক্ত হয়েছে</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} সংযুক্ত হয়েছে, ব্যাটারি {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} সংযুক্ত হয়েছে। এটি {1} চালায়।</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} সংযুক্ত হয়েছে, ব্যাটারি {1}%। এটি {2} চালায়।</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} সংযুক্ত হয়েছে। কোনো ভার্চুয়াল কন্ট্রোলার এটি ব্যবহার করছে না।</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} সংযুক্ত হয়েছে, ব্যাটারি {1}%। কোনো ভার্চুয়াল কন্ট্রোলার এটি ব্যবহার করছে না।</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (কোনো ভার্চুয়াল কন্ট্রোলার নেই)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0}টি ডিভাইসের সংযোগ বিচ্ছিন্ন হয়েছে: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0}টি ডিভাইস সংযুক্ত হয়েছে: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} এক মিনিটে {1} বার সংযোগ হারিয়েছে</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>প্রোফাইল বদলালে প্রোফাইলের নাম।</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ভার্চুয়াল কন্ট্রোলার এইমাত্র চালু বা বন্ধ হয়েছে কি না, শর্টকাট বা ম্যাক্রো থেকে।</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>ম্যাপ করা কোনো ডিভাইসের সংযোগ বিচ্ছিন্ন হলে তার নাম।</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ম্যাপ করা কোনো ডিভাইস সংযুক্ত হলে তার নাম।</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ম্যাপ করা কোনো ডিভাইস সংযুক্ত হলে তার নাম এবং সেটি যেসব ভার্চুয়াল কন্ট্রোলার চালায়।</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>কোনো ভার্চুয়াল কন্ট্রোলার ব্যবহার করছে না এমন ডিভাইস সংযুক্ত হলে তার নাম।</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>ডিভাইসের ধরন</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>সময়কাল ও আউটপুট</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>সময়কাল</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>প্রোফাইল, কন্ট্রোলার ও ডিভাইসের ওভারলে কতক্ষণ থাকবে। সংযোগ বিচ্ছিন্ন হওয়ার ওভারলে দ্বিগুণ সময় থাকে, আর শিফট লেয়ার ফ্লাইআউট থাকে তার লেয়ারের ঠিক করা সময় ধরে।</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>আউটপুট</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-এর উইন্ডো</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>দুটোই</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ওভারলেগুলো গেমের ভেতরে আঁকে, এক্সক্লুসিভ ফুলস্ক্রিনেও। মেনু ওভারলে সবসময় PadForge-এর উইন্ডোতে দেখানো হয়।</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server চলছে না। এটি চালু হলে ওভারলেগুলো সেখানে দেখানো হবে।</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>এই পাতার প্রতিটি সেটিং প্রোফাইলে সংরক্ষিত হয়, তাই প্রতিটি গেমের প্রোফাইল নিজের সেটিং রাখে।</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>ঠিকানা কপি করুন</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>স্ক্রিনে অবস্থান</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>ফোন সংযুক্ত করুন</value></data>
@@ -5219,8 +5237,9 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>শিফট লেয়ার ফ্লাইআউট</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>প্রোফাইল বদলের ওভারলে</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>কন্ট্রোলার চালু বা বন্ধ</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ডিভাইস সংযোগ বিচ্ছিন্ন হওয়ার নোট</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ডিভাইস সংযুক্ত হওয়ার নোট</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ডিভাইস সংযোগ বিচ্ছিন্ন হওয়ার ওভারলে</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ডিভাইস সংযুক্ত হওয়ার ওভারলে</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>ম্যাপ না করা ডিভাইসের ওভারলে</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>রেডিয়াল বা টাচ মেনু সক্রিয় থাকা অবস্থায় অন-স্ক্রিন রিং বা গ্রিড দেখায়। ওভারলে বন্ধ থাকলেও মেনু কাজ করে।</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>অন-স্ক্রিন মেনু তৈরি হয়েছে ({0}টি বাইন্ড করা সেল)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>অন-স্ক্রিন মেনু তৈরি হয়েছে ({0}টি বাইন্ড করা সেল)</value></data>

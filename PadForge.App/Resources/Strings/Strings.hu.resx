@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuális kontrollerek engedélyezve</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuális kontrollerek letiltva</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Legalább egy kontroller offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Réteg: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} lecsatlakozott</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} lecsatlakozott. Nincs több eszköze: {1}.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} csatlakozott</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} csatlakozott, az akkumulátor töltöttsége {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} csatlakozott. Ezt vezérli: {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} csatlakozott, az akkumulátor töltöttsége {1}%. Ezt vezérli: {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} csatlakozott. Egyetlen virtuális kontroller sem használja.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} csatlakozott, az akkumulátor töltöttsége {1}%. Egyetlen virtuális kontroller sem használja.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (nincs virtuális kontroller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} eszköz lecsatlakozott: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} eszköz csatlakozott: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} egy perc alatt {1} alkalommal lecsatlakozott</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>A profil neve, amikor a profil megváltozik.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Hogy a virtuális kontrollerek éppen bekapcsoltak vagy kikapcsoltak, a gyorsbillentyűből vagy egy makróból.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>A hozzárendelt eszköz neve, amikor lecsatlakozik.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>A hozzárendelt eszköz neve, amikor csatlakozik.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>A hozzárendelt eszköz neve és az általa vezérelt virtuális kontrollerek, amikor csatlakozik.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Az eszköz neve, amikor csatlakozik, és egyetlen virtuális kontroller sem használja.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Eszközfajták</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Időtartam és kimenet</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Időtartam</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Meddig maradnak látszani a profil, a kontroller és az eszköz átfedései. A lecsatlakozás kétszer ennyi ideig marad, a Váltóréteg felugró panelje pedig addig, ameddig a rétege megadja.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Kimenet</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>A PadForge ablaka</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Mindkettő</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>A RivaTuner Statistics Server magában a játékban rajzolja ki az átfedéseket, a kizárólagos teljes képernyőt is beleértve. A Menüátfedés mindig a PadForge ablakában jelenik meg.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>A RivaTuner Statistics Server nem fut. Az átfedések ott jelennek meg, amint elindul.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Az oldal minden beállítása a profilban van elmentve, így minden játék profilja a sajátját őrzi.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Cím másolása</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Elhelyezés a képernyőn</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Telefon csatlakoztatása</value></data>
@@ -5219,8 +5237,9 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Váltóréteg felugró panelje</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profilváltási átfedés</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrollerek be- vagy kikapcsolása</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Eszköz lecsatlakozásának jelzése</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Eszköz csatlakozásának jelzése</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Eszköz lecsatlakozásának átfedése</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Eszköz csatlakozásának átfedése</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Nem hozzárendelt eszköz átfedése</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>A képernyőn megjelenő gyűrű vagy rács megjelenítése, amíg egy radiális vagy érintőmenü aktív. A menük az átfedés kikapcsolt állapotában is működnek.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>képernyős menü létrehozva ({0} hozzárendelt cella)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>képernyős menü létrehozva ({0} hozzárendelt cella)</value></data>

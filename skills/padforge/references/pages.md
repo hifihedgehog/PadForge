@@ -664,9 +664,14 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Menu Overlay (What Shows): switch, free. `extras/Overlays/OverlaysPage/Dashboard_MenuOverlay`
 - Shift Layer Flyout (What Shows): switch, free. `extras/Overlays/OverlaysPage/Dashboard_ShiftLayerFlyout`
 - Profile Switch Overlay (What Shows): switch, free. `extras/Overlays/OverlaysPage/Dashboard_ProfileOverlay`
-- Controllers On or Off (What Shows): switch, free. `extras/Overlays/OverlaysPage/Dashboard_ControllersNote`
-- Device Disconnected Note (What Shows): switch, free. `extras/Overlays/OverlaysPage/Dashboard_DeviceDisconnectedNote`
-- Device Connected Note (What Shows): switch, free. `extras/Overlays/OverlaysPage/Dashboard_DeviceConnectedNote`
+- Controllers On or Off (What Shows): switch, free. `extras/Overlays/OverlaysPage/Dashboard_ControllersOverlay`
+- Device Disconnected Overlay (What Shows): switch, free. `extras/Overlays/OverlaysPage/Dashboard_DeviceDisconnectedOverlay`
+- Device Connected Overlay (What Shows): switch, free. `extras/Overlays/OverlaysPage/Dashboard_DeviceConnectedOverlay`
+- Unmapped Device Overlay (What Shows): switch, free. `extras/Overlays/OverlaysPage/Dashboard_UnmappedDeviceOverlay`
+- Device Kinds (What Shows): setting, free. `extras/Overlays/OverlaysPage/Extras_Overlays_UnmappedKinds`
+- Duration and Output: card, free. `extras.card/Overlays/OverlaysPage/Extras_Overlays_DurationOutput`
+- Duration (Duration and Output): number, free. `extras/Overlays/OverlaysPage/Extras_Overlays_Duration`
+- Output (Duration and Output): choice, free. `extras/Overlays/OverlaysPage/Extras_Overlays_Output`
 
 ### Touchpad Overlay
 

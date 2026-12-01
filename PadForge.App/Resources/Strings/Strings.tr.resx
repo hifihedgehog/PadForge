@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Sanal kontrolcüler etkin</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Sanal kontrolcüler devre dışı</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Bir veya daha fazla kontrolcü çevrimdışı</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Katman: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} bağlantısı kesildi</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} bağlantısı kesildi. {1} için cihaz kalmadı.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} bağlandı</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} bağlandı, pil %{1}</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} bağlandı. Şunu yönetiyor: {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} bağlandı, pil %{1}. Şunu yönetiyor: {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} bağlandı. Hiçbir sanal kontrolcü onu kullanmıyor.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} bağlandı, pil %{1}. Hiçbir sanal kontrolcü onu kullanmıyor.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (sanal kontrolcü yok)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} cihazın bağlantısı kesildi: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} cihaz bağlandı: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} bir dakikada {1} kez bağlantısını kaybetti</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profil değiştiğinde profilin adı.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Sanal kontrolcülerin kısayol ya da makro ile az önce açıldığı veya kapandığı.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Eşlenmiş bir cihazın bağlantısı kesildiğinde adı.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Eşlenmiş bir cihaz bağlandığında adı.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Eşlenmiş bir cihaz bağlandığında adı ve yönettiği sanal kontrolcüler.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Bir sanal kontrolcü tarafından kullanılmayan bir cihaz bağlandığında adı.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Cihaz türleri</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Süre ve çıkış</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Süre</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Profil, kontrolcü ve cihaz kaplamalarının ne kadar süre kaldığı. Bağlantı kesilmesi iki kat uzun kalır, Shift katmanı açılır bildirimi ise katmanın belirlediği süre kadar kalır.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Çıkış</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge penceresi</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>İkisi de</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server kaplamaları, özel tam ekran dahil oyunun içine çizer. Menü kaplaması her zaman PadForge penceresinde gösterilir.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server çalışmıyor. Çalıştığında kaplamalar orada gösterilir.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Bu sayfadaki her ayar profilde kaydedilir, böylece her oyunun profili kendi ayarlarını tutar.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Adresi kopyala</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Ekrandaki yer</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Telefon bağla</value></data>
@@ -5219,8 +5237,9 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift katmanı açılır bildirimi</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profil değiştirme kaplaması</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrolcüler açık veya kapalı</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Cihaz bağlantısı kesildi notu</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Cihaz bağlandı notu</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Cihaz bağlantısı kesildi kaplaması</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Cihaz bağlandı kaplaması</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Eşlenmemiş cihaz kaplaması</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Dairesel veya dokunmatik bir menü devredeyken ekrandaki halkayı veya ızgarayı gösterir. Kaplama kapalıyken de menüler tetiklenir.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ekran menüsü oluşturuldu ({0} atanmış hücre)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ekran menüsü oluşturuldu ({0} atanmış hücre)</value></data>

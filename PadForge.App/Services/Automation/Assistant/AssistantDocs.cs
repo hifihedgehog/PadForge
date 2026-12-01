@@ -60,7 +60,7 @@ namespace PadForge.Services.Automation
             ("features/scripts/", "Scripts in AutoHotkey v2, Python and PowerShell: installs, control names, holds, hotkeys and a script's own controller"),
             ("features/problem-recorder/", "Recording a problem, the review, memory dumps and sending a file privately"),
             ("features/mouse-steering/", "Steering with a mouse, its scroll wheels, a trackball or a spinner"),
-            ("features/connection-notes/", "Connection notes, the flyouts, and a device's connection as a value"),
+            ("features/connection-overlays/", "Connection overlays, the flyouts, RivaTuner Statistics Server, and a device's connection as a value"),
             ("features/controller-database/", "How SDL reads a controller, and copying, pasting, finding and guessing its mapping"),
             ("reference/command-line/", "Every command-line switch, the exit codes and the control pipe"),
             ("troubleshooting/", "When a game does not see a controller, and other problems"),

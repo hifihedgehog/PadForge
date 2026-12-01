@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontrolluri virtwali attivati</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontrolluri virtwali diżattivati</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Kontrollur wieħed jew aktar offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Saff: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ma baqax imqabbad</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ma baqax imqabbad. {1} m'għandux aktar apparat.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} tqabbad</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} tqabbad, batterija {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} tqabbad. Jikkontrolla {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} tqabbad, batterija {1}%. Jikkontrolla {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} tqabbad. L-ebda kontrollur virtwali ma jużah.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} tqabbad, batterija {1}%. L-ebda kontrollur virtwali ma jużah.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (l-ebda kontrollur virtwali)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Apparati li ma baqgħux imqabbdin ({0}): {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Apparati mqabbdin ({0}): {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} tilef il-konnessjoni f'minuta. Għadd: {1}</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>L-isem tal-profil meta l-profil jinbidel.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Jekk il-kontrolluri virtwali nxtegħlu jew intfew, mill-shortcut jew minn makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>L-isem ta' apparat immappjat meta ma jibqax imqabbad.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>L-isem ta' apparat immappjat meta jitqabbad.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>L-isem ta' apparat immappjat u l-kontrolluri virtwali li jikkontrolla, meta jitqabbad.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>L-isem ta' apparat meta jitqabbad u l-ebda kontrollur virtwali ma jużah.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipi ta' apparat</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Tul ta' żmien u output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Tul ta' żmien</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kemm idumu l-overlays tal-profil, tal-kontrollur u tal-apparat. Meta apparat ma jibqax imqabbad, l-overlay idum darbtejn aktar, u l-Avviż tas-saff tax-shift idum kemm jistabbilixxi s-saff tiegħu.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>It-tieqa ta' PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>It-tnejn</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server jpinġi l-overlays ġewwa logħba, inkluża logħba fullscreen esklussiv. L-Overlay tal-menu dejjem jidher fit-tieqa ta' PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server mhuwiex qed jaħdem. L-overlays jidhru hemm malli jibda jaħdem.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Kull issettjar f'din il-paġna jinħażen fil-profil, għalhekk il-profil ta' kull logħba jżomm tiegħu.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Ikkopja l-indirizz</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Poġġi fuq l-iskrin</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Qabbad telefon</value></data>
@@ -5077,8 +5095,9 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Avviż tas-saff tax-shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Overlay tal-bidla tal-profil</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrolluri mixgħulin jew mitfijin</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nota tal-apparat mhux imqabbad</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nota tal-apparat imqabbad</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay tal-apparat mhux imqabbad</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay tal-apparat imqabbad</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay tal-apparat mhux immappjat</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Uri ċ-ċirku jew il-grilja fuq l-iskrin waqt li menu radjali jew tal-mess ikun attiv. Il-menus jibqgħu jattivaw bl-overlay mitfi.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu fuq l-iskrin maħluq ({0} ċelloli marbuta)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu fuq l-iskrin maħluq ({0} ċellola marbuta)</value></data>

@@ -187,10 +187,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Controller virtuali attivati</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Controller virtuali disattivati</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Uno o più controller offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profilo: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Livello: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>Scollegato: {0}</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Scollegato: {0}. {1} non ha più dispositivi.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>Collegato: {0}</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>Collegato: {0}, batteria {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>Collegato: {0}. Controlla {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>Collegato: {0}, batteria {1}%. Controlla {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>Collegato: {0}. Nessun controller virtuale lo usa.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>Collegato: {0}, batteria {1}%. Nessun controller virtuale lo usa.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (nessun controller virtuale)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} dispositivi scollegati: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} dispositivi collegati: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} si è scollegato {1} volte in un minuto</value></data>
@@ -4179,7 +4185,19 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Il nome del profilo quando il profilo cambia.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Se i controller virtuali si sono appena attivati o disattivati, dalla scorciatoia o da una macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Il nome di un dispositivo mappato quando si scollega.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Il nome di un dispositivo mappato quando si collega.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Il nome di un dispositivo mappato e i controller virtuali che controlla, quando si collega.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Il nome di un dispositivo quando si collega e nessun controller virtuale lo usa.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipi di dispositivo</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Durata e uscita</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Durata</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Per quanto tempo restano le sovrapposizioni di profilo, controller e dispositivo. Uno scollegamento resta il doppio, e il Riquadro livello Shift resta per il tempo impostato dal suo livello.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Uscita</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Finestra di PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Entrambe</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server disegna le sovrapposizioni dentro il gioco, anche a schermo intero esclusivo. L'Overlay menu viene sempre mostrato nella finestra di PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server non è in esecuzione. Le sovrapposizioni vi appaiono non appena viene avviato.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Ogni impostazione di questa pagina è salvata nel profilo, quindi il profilo di ogni gioco conserva le sue.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copia indirizzo</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Posizione sullo schermo</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Collega un telefono</value></data>
@@ -5185,8 +5203,9 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Riquadro livello Shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Sovrapposizione cambio profilo</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controller attivi o disattivi</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nota di dispositivo scollegato</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nota di dispositivo collegato</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Sovrapposizione di dispositivo scollegato</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Sovrapposizione di dispositivo collegato</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Sovrapposizione dispositivo non mappato</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Mostra l'anello o la griglia su schermo mentre un menu radiale o touch è attivo. I menu si attivano anche con l'overlay disattivato.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu su schermo creato ({0} celle assegnate)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu su schermo creato ({0} cella assegnata)</value></data>

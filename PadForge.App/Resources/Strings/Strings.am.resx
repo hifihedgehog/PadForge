@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያዎች ነቅተዋል</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያዎች ተሰናክለዋል</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>አንድ ወይም ከዚያ በላይ መቆጣጠሪያዎች ከመስመር ውጭ ናቸው</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>መገለጫ፦ {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>ንብርብር፦ {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ግንኙነቱ ተቋርጧል</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ግንኙነቱ ተቋርጧል። {1} ምንም መሣሪያ አልቀረውም።</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} ተገናኝቷል</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} ተገናኝቷል፣ ባትሪ {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} ተገናኝቷል። የሚመራው፦ {1}።</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} ተገናኝቷል፣ ባትሪ {1}%። የሚመራው፦ {2}።</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} ተገናኝቷል። ምንም ምናባዊ መቆጣጠሪያ አይጠቀምበትም።</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} ተገናኝቷል፣ ባትሪ {1}%። ምንም ምናባዊ መቆጣጠሪያ አይጠቀምበትም።</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ምናባዊ መቆጣጠሪያ የለም)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} መሣሪያዎች ግንኙነታቸው ተቋርጧል፦ {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} መሣሪያዎች ተገናኝተዋል፦ {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} በአንድ ደቂቃ ውስጥ {1} ጊዜ ግንኙነቱ ተቋርጧል</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>መገለጫው ሲቀየር የመገለጫው ስም።</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያዎቹ ከአቋራጩ ወይም ከማክሮ አሁን መብራታቸውን ወይም መጥፋታቸውን።</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>የተዛመደ መሣሪያ ግንኙነቱ ሲቋረጥ የመሣሪያው ስም።</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>የተዛመደ መሣሪያ ሲገናኝ የመሣሪያው ስም።</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>የተዛመደ መሣሪያ ሲገናኝ የመሣሪያው ስም እና የሚመራቸው ምናባዊ መቆጣጠሪያዎች።</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>መሣሪያ ሲገናኝ እና ምንም ምናባዊ መቆጣጠሪያ ሳይጠቀምበት ሲቀር የመሣሪያው ስም።</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>የመሣሪያ ዓይነቶች</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ቆይታ እና ውፅዓት</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ቆይታ</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>የመገለጫ፣ የመቆጣጠሪያ እና የመሣሪያ ተደራቢዎች የሚቆዩበት ጊዜ። የግንኙነት መቋረጥ ተደራቢ በእጥፍ ይቆያል፣ የሺፍት ንብርብር ብቅ-ባይ ደግሞ ንብርብሩ የወሰነውን ያህል ይቆያል።</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>ውፅዓት</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>የPadForge መስኮት</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>ሁለቱም</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ተደራቢዎቹን በጨዋታ ውስጥ ይስላል፣ ልዩ ሙሉ ማያንም ጨምሮ። የምናሌ ተደራቢ ሁልጊዜ በPadForge መስኮት ውስጥ ይታያል።</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server እየሄደ አይደለም። ሲሄድ ተደራቢዎቹ እዚያ ይታያሉ።</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>በዚህ ገጽ ላይ ያለ እያንዳንዱ ቅንብር በመገለጫው ውስጥ ይቀመጣል፣ ስለዚህ የእያንዳንዱ ጨዋታ መገለጫ የራሱን ቅንብሮች ይይዛል።</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>አድራሻ ቅዳ</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>በማያ ገጽ ላይ ያለ ቦታ</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>ስልክ አገናኝ</value></data>
@@ -5082,8 +5100,9 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>የሺፍት ንብርብር ብቅ-ባይ</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>የመገለጫ መቀየሪያ ተደራቢ</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>መቆጣጠሪያዎች በርተዋል ወይም ጠፍተዋል</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>የመሣሪያ ግንኙነት መቋረጥ ማስታወሻ</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>የመሣሪያ መገናኘት ማስታወሻ</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>የመሣሪያ ግንኙነት መቋረጥ ተደራቢ</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>የመሣሪያ መገናኘት ተደራቢ</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>ያልተዛመደ መሣሪያ ተደራቢ</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>ክብ ወይም የመንካት ምናሌ ሲነቃ የማያ ላይ ቀለበቱን ወይም ፍርግርጉን አሳይ። ተደራቢው ጠፍቶም ምናሌዎች ይፈጸማሉ።</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>የማያ ላይ ምናሌ ተፈጥሯል ({0} የተያያዙ ሕዋሶች)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>የማያ ላይ ምናሌ ተፈጥሯል ({0} የተያያዘ ሕዋስ)</value></data>

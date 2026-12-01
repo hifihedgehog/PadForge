@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Виртуальные контроллеры включены</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Виртуальные контроллеры отключены</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Один или несколько контроллеров не в сети</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Профиль: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Слой: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} отключено</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} отключено. У {1} не осталось устройств.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} подключено</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} подключено, заряд {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} подключено. Оно управляет: {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} подключено, заряд {1}%. Оно управляет: {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} подключено. Ни один виртуальный контроллер его не использует.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} подключено, заряд {1}%. Ни один виртуальный контроллер его не использует.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (без виртуального контроллера)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Отключено устройств: {0} ({1})</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Подключено устройств: {0} ({1})</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0}: отключений за минуту: {1}</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Название профиля при его смене.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Сообщает, что виртуальные контроллеры только что включились или выключились по сочетанию клавиш или макросу.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Название назначенного устройства, когда оно отключается.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Название назначенного устройства, когда оно подключается.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Название назначенного устройства и виртуальные контроллеры, которыми оно управляет, когда оно подключается.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Название устройства, когда оно подключается и ни один виртуальный контроллер его не использует.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Типы устройств</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Длительность и вывод</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Длительность</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Как долго остаются оверлеи профиля, контроллеров и устройств. Оверлей отключения остается вдвое дольше, а Всплывающая панель слоя остается на время, которое задает слой.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Вывод</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Окно PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Оба</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server рисует оверлеи внутри игры, в том числе в эксклюзивном полноэкранном режиме. Оверлей меню всегда показывается в окне PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server не запущен. Оверлеи появятся там, как только он запустится.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Все настройки на этой странице сохраняются в профиле, поэтому у профиля каждой игры свои.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Копировать адрес</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Положение на экране</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Подключите телефон</value></data>
@@ -5219,8 +5237,9 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Всплывающая панель слоя</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Оверлей переключения профиля</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Включение или выключение контроллеров</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Заметка об отключении устройства</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Заметка о подключении устройства</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Оверлей отключения устройства</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Оверлей подключения устройства</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Оверлей неназначенного устройства</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Показывать экранное кольцо или сетку, пока активно радиальное или сенсорное меню. С выключенным оверлеем меню все равно срабатывают.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>создано экранное меню (ячеек с привязкой: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>создано экранное меню ({0} ячейка с привязкой)</value></data>

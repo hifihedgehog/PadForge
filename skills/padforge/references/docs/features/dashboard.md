@@ -194,7 +194,7 @@ The page's switch is **Accept DSX Game Mods**. It listens only while the engine 
 
 ### Overlays
 
-The on-screen indicators PadForge shows while you play. Turning one off never changes what the input does, only whether it is shown. Under **What Shows** are six switches. The first four are on by default, and the two connection notes are off:
+The on-screen indicators PadForge shows while you play. Turning one off never changes what the input does, only whether it is shown. Under **What Shows** are seven switches. The first four are on by default, and the three device overlays are off:
 
 | Switch | What it shows |
 |--------|---------------|
@@ -202,10 +202,13 @@ The on-screen indicators PadForge shows while you play. Turning one off never ch
 | **Shift Layer Flyout** | The layer's name when a [shift layer](../guides/shift-layers.md) turns on, for the time that layer sets. |
 | **Profile Switch Overlay** | The profile’s name when the profile changes. |
 | **Controllers On or Off** | Whether the virtual controllers just turned on or off, from the shortcut or a macro. |
-| **Device Disconnected Note** | A mapped device’s name when it disconnects. See [Connection Notes](connection-notes.md). |
-| **Device Connected Note** | A mapped device’s name when it connects. |
+| **Device Disconnected Overlay** | A mapped device’s name when it disconnects. See [Connection Overlays](connection-overlays.md). |
+| **Device Connected Overlay** | A mapped device’s name and the virtual controllers it drives, when it connects. |
+| **Unmapped Device Overlay** | A device’s name when it connects and no virtual controller uses it, for the kinds checked under **Device Kinds**: Gamepad, Joystick, Wheel, Keyboard, Mouse and Other. Gamepad, Joystick and Wheel start checked. |
 
-The page's own switch, **Overlays**, is on while any of the six is on. Turned off, it remembers which were on, and turned on again it brings those back. **Reset All** on the card puts every row back to its default.
+The page's own switch, **Overlays**, is on while any of the seven is on. Turned off, it remembers which were on, and turned on again it brings those back. **Reset All** on the card puts every row back to its default.
+
+The **Duration and Output** card sets how long the profile, controller and device overlays stay, 1 to 10 seconds (2 by default, a disconnect twice as long), and where they show: **PadForge's Window**, **RivaTuner** or **Both**. RivaTuner Statistics Server draws the overlays inside a game, exclusive fullscreen included. The Menu Overlay always shows in PadForge's window. Every setting on the page is saved in the profile.
 
 ### Touchpad Overlay
 

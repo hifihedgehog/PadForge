@@ -157,6 +157,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Naka-on ang mga virtual controller</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Naka-off ang mga virtual controller</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Isa ukon kapin nga controller ang naka-offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
 
   <!-- ═══ MainWindow Status Messages ═══ -->
   <data name="Status_InstallingHidHide" xml:space="preserve"><value>Gina-install ang HidHide…</value></data>
@@ -5460,8 +5462,12 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="BlissBoxJob_Closed" xml:space="preserve"><value>Nagsira ang port antes natapos ang transfer.</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>Nag-disconnect ang {0}</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Nag-disconnect ang {0}. Wala na sing device ang {1}.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>Nag-connect ang {0}</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>Nag-connect ang {0}, baterya {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>Nag-connect ang {0}. Ginapadalagan sini ang {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>Nag-connect ang {0}, baterya {1}%. Ginapadalagan sini ang {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>Nag-connect ang {0}. Wala sing virtual controller nga nagagamit sini.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>Nag-connect ang {0}, baterya {1}%. Wala sing virtual controller nga nagagamit sini.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (wala sing virtual controller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Nag-disconnect ang {0} ka device: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Nag-connect ang {0} ka device: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>Nadiskonekta ang {0} sing {1} ka beses sa isa ka minuto</value></data>
@@ -5480,7 +5486,19 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, simple nga HTTP, access code</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Auto-Reconnect, port, identidad sa pag-pair, pag-connect paagi sa address</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Ang ngalan sang device nga may mapping kon mag-disconnect ini.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ang ngalan sang device nga may mapping kon mag-connect ini.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ang ngalan sang device nga may mapping kag ang mga virtual controller nga ginapadalagan sini, kon mag-connect ini.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Ang ngalan sang device kon mag-connect ini kag wala sing virtual controller nga nagagamit sini.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mga klase sang device</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kalawigon kag output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kalawigon</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kon daw ano kalawig nagapabilin ang mga overlay sang profile, controller kag device. Ang overlay sang pag-disconnect nagapabilin sing doble ka lawig, kag ang Flyout sang shift layer nagapabilin sing subong kalawig sang ginbutang sang iya layer.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Window sang PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Ang duha</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>Ginadrowing sang RivaTuner Statistics Server ang mga overlay sa sulod sang hampang, lakip ang exclusive fullscreen. Ang Overlay sang menu pirme ginapakita sa window sang PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>Wala nagadalagan ang RivaTuner Statistics Server. Makita ang mga overlay didto kon magdalagan na ini.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Ang tagsa ka setting sa sini nga pahina ginatipon sa profile, gani ang profile sang tagsa ka hampang may kaugalingon nga mga setting.</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Tuguti ang mga programa sa guwa</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ano ang Mahimo sang mga Programa</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Lebel</value></data>
@@ -5749,8 +5767,9 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="About_WiimoteLibDesc" xml:space="preserve"><value>Dokumentasyon sang behavior sang IR camera sang Wii kag sang Balance Board, hinimo ni Brian Peek.</value></data>
   <data name="About_JoyconSinger" xml:space="preserve"><value>joycon-singer</value></data>
   <data name="About_JoyconSingerDesc" xml:space="preserve"><value>Dokumentasyon sang wire format sang HD rumble sang Joy-Con, hinimo ni Sergey004. Ginbasa para sa mga detalye sang protocol lang.</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Pahibalo sang nag-disconnect nga device</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Pahibalo sang nag-connect nga device</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay sang nag-disconnect nga device</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay sang nag-connect nga device</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay sang device nga wala sing mapping</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ipakita ang on-screen nga ring ukon grid samtang aktibo ang radial ukon touch nga menu. Nagapalupok pa gihapon ang mga menu bisan naka-off ang overlay.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>on-screen menu nga nahimo ({0} ka cell nga may binding)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>on-screen menu nga nahimo ({0} ka cell nga may binding)</value></data>

@@ -170,10 +170,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Ol virtual kontrola i on</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Ol virtual kontrola i of</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Wanpela o moa kontrola i oflain</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profail: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Lea: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} i no konek moa</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} i no konek moa. {1} i no gat masin i stap.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} i konek</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} i konek, bateri {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} i konek. Em i ronim {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} i konek, bateri {1}%. Em i ronim {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} i konek. I no gat virtual kontrola i yusim em.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} i konek, bateri {1}%. I no gat virtual kontrola i yusim em.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (i no gat virtual kontrola)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} masin i no konek moa: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} masin i konek: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} i lus {1} taim insait long wanpela minit</value></data>
@@ -4979,7 +4985,19 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Extras_PageLine_GameTelemetry" xml:space="preserve"><value>Mapim spit, ol pedal na ol gia gem bilong draivim kar i salim, olsem narapela input.</value></data>
   <data name="Extras_PageLine_MotionServer" xml:space="preserve"><value>Salim muv bilong kontrola i go long ol emulator i ritim DSU motion source.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Nem bilong masin i mapim taim em i no konek moa.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nem bilong masin i mapim taim em i konek.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nem bilong masin i mapim na ol virtual kontrola em i ronim, taim em i konek.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Nem bilong masin taim em i konek na i no gat virtual kontrola i yusim em.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ol kain masin</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Hamas taim na we em i soim</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Hamas taim</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hamas taim ol overlay bilong profail, kontrola na masin i stap. Overlay bilong masin i no konek moa i stap tupela taim moa, na Liklik windo bilong Shift lea i stap inap long taim lea bilong en i setim.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>We em i soim</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Windo bilong PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Tupela wantaim</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server i droim ol overlay insait long gem, wantaim gem i pulim olgeta skrin. Overlay bilong menu i save soim oltaim long windo bilong PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server i no ran. Ol overlay bai i soim long en taim em i ran.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Olgeta seting long dispela pes i stap long profail, olsem na profail bilong wanpela wanpela gem i holim seting bilong em yet.</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Larim ol program long ausait</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Wanem samting ol program i ken mekim</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Lewel</value></data>
@@ -5136,8 +5154,9 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol seva na klaien i stap bihain long konek bilong asistan na PadForge.exe --mcp, long Model Context Protocol a Series of LF Projects, LLC.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, we MCP C# SDK i sanap long en, long Microsoft.</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Tok taim masin i no konek moa</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Tok taim masin i konek</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay taim masin i no konek moa</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay taim masin i konek</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay bilong masin i no mapim</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Soim ring o grid long skrin taim menu i raun o menu bilong tas i wok. Ol menu i kirap yet taim overlay i of.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu long skrin i kamap ({0} sel i gat mapin)</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menu i nogat sel i gat mapin</value></data>

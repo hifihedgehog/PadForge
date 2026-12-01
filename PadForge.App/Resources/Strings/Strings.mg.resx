@@ -139,6 +139,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Alefa ny contrôleur virtoaly</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Tsy alefa ny contrôleur virtoaly</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Contrôleur iray na maromaro tsy mifandray</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Main_Xbox_Max_Format" xml:space="preserve"><value>Xbox (farafahabetsany {0})</value></data>
   <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (farafahabetsany {0})</value></data>
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (farafahabetsany {0})</value></data>
@@ -4435,7 +4437,19 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Ny anaran'ny profil rehefa miova ny profil.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Raha vao nirehitra na maty ny contrôleur virtoaly, avy amin'ny raccourci na macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Ny anaran'ny fitaovana misy mapping rehefa tapaka izy.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ny anaran'ny fitaovana misy mapping rehefa mifandray izy.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ny anaran'ny fitaovana misy mapping sy ny contrôleur virtoaly ampandehaniny, rehefa mifandray izy.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Ny anaran'ny fitaovana rehefa mifandray izy ka tsy misy contrôleur virtoaly mampiasa azy.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Karazana fitaovana</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Faharetana sy fivoahana</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Faharetana</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ny faharetan'ny overlay profil, contrôleur ary fitaovana. Avo roa heny ny faharetan'ny fanapahana, ary mijanona mandritra ny fotoana napetraky ny layer-ny ny Shift Layer Flyout.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Fivoahana</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Varavarankelin'ny PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Izy roa</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>Ny RivaTuner Statistics Server no manoratra ny overlay ao anatin'ny lalao, eny fa na dia amin'ny efijery feno exclusif aza. Miseho ao amin'ny varavarankelin'ny PadForge foana ny Overlay menu.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>Tsy mandeha ny RivaTuner Statistics Server. Hiseho ao ny overlay rehefa mandeha izy.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Voatahiry ao amin'ny profil ny fikirakirana rehetra amin'ity pejy ity, ka manana ny azy manokana ny profil an'ny lalao tsirairay.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Adikao ny adiresy</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Toerana eo amin'ny efijery</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Ampifandraiso finday</value></data>
@@ -4892,8 +4906,12 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Profiles_ShortcutDevice_Removed" xml:space="preserve"><value>Fitaovana tsy ao amin'ny pejy Fitaovana</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} tsy mifandray intsony</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} tsy mifandray intsony. Tsy manana fitaovana intsony ny {1}.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} mifandray</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} mifandray, bateria {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} mifandray. Mampandeha ny {1} izy.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} mifandray, bateria {1}%. Mampandeha ny {2} izy.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} mifandray. Tsy misy contrôleur virtoaly mampiasa azy.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} mifandray, bateria {1}%. Tsy misy contrôleur virtoaly mampiasa azy.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (tsy misy contrôleur virtoaly)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Fitaovana {0} tsy mifandray intsony: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Fitaovana {0} mifandray: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>Tapaka ny fifandraisan'ny {0} tao anatin'ny iray minitra, isa: {1}</value></data>
@@ -6061,4 +6079,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Herin'ny kitika</value></data>
   <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Ny herin'ny kitika tsirairay. Amin'ny 100% dia mikitika mafy toy ny ataony ho azy ny Steam Controller 2026. Amin'ny DualSense na DualShock 4, mizara ny motera amin'ny vibration an'ny lalao ny kitika, ary ny mahery kokoa amin'izy roa no mandeha.</value></data>
   <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Averina ny Haptics an'ny kitika</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay fitaovana tsy misy mapping</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay fitaovana tsy mifandray intsony</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay fitaovana mifandray</value></data>
 </root>

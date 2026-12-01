@@ -187,10 +187,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>가상 컨트롤러 활성화</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>가상 컨트롤러 비활성화</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>하나 이상의 컨트롤러 오프라인</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>프로필: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>레이어: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} 연결 끊김</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} 연결 끊김. {1}에 남은 장치가 없습니다.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} 연결됨</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} 연결됨, 배터리 {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} 연결됨. 구동하는 가상 컨트롤러: {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} 연결됨, 배터리 {1}%. 구동하는 가상 컨트롤러: {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} 연결됨. 이 장치를 사용하는 가상 컨트롤러가 없습니다.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} 연결됨, 배터리 {1}%. 이 장치를 사용하는 가상 컨트롤러가 없습니다.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0}({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0}(가상 컨트롤러 없음)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>장치 {0}개 연결 끊김: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>장치 {0}개 연결됨: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0}의 연결이 1분 동안 {1}번 끊어졌습니다</value></data>
@@ -4157,7 +4163,19 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>프로필이 바뀔 때 프로필 이름.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>단축키나 매크로로 가상 컨트롤러가 켜졌는지 꺼졌는지 알려 줍니다.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>연결이 끊어질 때 매핑된 장치의 이름.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>연결될 때 매핑된 장치의 이름.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>연결될 때 매핑된 장치의 이름과 그 장치가 구동하는 가상 컨트롤러.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>연결될 때 가상 컨트롤러가 사용하지 않는 장치의 이름.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>장치 종류</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>표시 시간 및 출력</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>표시 시간</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>프로필, 컨트롤러, 장치 오버레이가 표시되는 시간입니다. 연결 끊김은 두 배 동안 표시되고, 시프트 레이어 플라이아웃은 해당 레이어가 정한 시간 동안 표시됩니다.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>출력</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge 창</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>둘 다</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server는 단독 전체 화면을 포함해 게임 안에 오버레이를 그립니다. 메뉴 오버레이는 항상 PadForge 창에 표시됩니다.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server가 실행 중이 아닙니다. 실행되면 오버레이가 그곳에 표시됩니다.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>이 페이지의 모든 설정은 프로필에 저장되므로 게임마다 프로필별로 따로 유지됩니다.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>주소 복사</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>화면 위치</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>휴대폰 연결</value></data>
@@ -5163,8 +5181,9 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>시프트 레이어 플라이아웃</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>프로필 전환 오버레이</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>컨트롤러 켜짐 또는 꺼짐</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>장치 연결 끊김 알림</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>장치 연결 알림</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>장치 연결 끊김 오버레이</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>장치 연결 오버레이</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>매핑되지 않은 장치 오버레이</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>방사형 또는 터치 메뉴가 활성화된 동안 화면에 링 또는 그리드를 표시합니다. 오버레이가 꺼져 있어도 메뉴는 실행됩니다.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>화면 메뉴 생성됨({0}개 할당된 셀)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>화면 메뉴 생성됨({0}개 할당된 셀)</value></data>

@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>අතථ්‍ය පාලක සබලයි</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>අතථ්‍ය පාලක අබලයි</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>පාලක එකක් හෝ කිහිපයක් නොබැඳියි</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>පැතිකඩ: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>ස්ථරය: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} විසන්ධි විය</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} විසන්ධි විය. {1} හට තවත් උපාංගයක් නැත.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} සම්බන්ධ විය</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} සම්බන්ධ විය, බැටරිය {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} සම්බන්ධ විය. එය {1} පාලනය කරයි.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} සම්බන්ධ විය, බැටරිය {1}%. එය {2} පාලනය කරයි.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} සම්බන්ධ විය. කිසිදු අතථ්‍ය පාලකයක් එය භාවිත නොකරයි.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} සම්බන්ධ විය, බැටරිය {1}%. කිසිදු අතථ්‍ය පාලකයක් එය භාවිත නොකරයි.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (අතථ්‍ය පාලකයක් නැත)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>උපාංග {0}ක් විසන්ධි විය: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>උපාංග {0}ක් සම්බන්ධ විය: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} මිනිත්තුවක් තුළ {1} වරක් විසන්ධි විය</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>පැතිකඩ මාරු වන විට පැතිකඩෙහි නම.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>කෙටිමඟෙන් හෝ මැක්‍රෝවකින් අතථ්‍ය පාලක දැන් ක්‍රියාත්මක වූයේද ක්‍රියාවිරහිත වූයේද යන්න.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>සිතියම්ගත උපාංගයක් විසන්ධි වන විට එහි නම.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>සිතියම්ගත උපාංගයක් සම්බන්ධ වන විට එහි නම.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>සිතියම්ගත උපාංගයක් සම්බන්ධ වන විට එහි නම සහ එය පාලනය කරන අතථ්‍ය පාලක.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>කිසිදු අතථ්‍ය පාලකයක් භාවිත නොකරන උපාංගයක් සම්බන්ධ වන විට එහි නම.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>උපාංග වර්ග</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>කාලසීමාව සහ ප්‍රතිදානය</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>කාලසීමාව</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>පැතිකඩ, පාලක සහ උපාංග ඕවර්ලේ තිරය මත රැඳෙන කාලය. විසන්ධි වීමක් දෙගුණයක් කාලයක් රැඳෙන අතර, මාරු ස්ථර උත්පතනය එහි ස්ථරය සකසන තාක් කල් රැඳේ.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>ප්‍රතිදානය</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge කවුළුව</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>දෙකම</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ඕවර්ලේ ක්‍රීඩාවක් තුළම අඳියි, සම්පූර්ණ තිරය අත්පත් කරගන්නා ක්‍රීඩා ද ඇතුළුව. මෙනු ඕවර්ලේ සැමවිටම PadForge කවුළුවේ පෙන්වයි.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ක්‍රියාත්මක නොවේ. එය ක්‍රියාත්මක වූ පසු ඕවර්ලේ එහි පෙන්වයි.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>මෙම පිටුවේ සෑම සැකසුමක්ම පැතිකඩෙහි සුරැකේ, එබැවින් සෑම ක්‍රීඩාවකම පැතිකඩ එහිම සැකසුම් තබා ගනී.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>ලිපිනය පිටපත් කරන්න</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>තිරය මත ස්ථානය</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>දුරකථනයක් සම්බන්ධ කරන්න</value></data>
@@ -5090,8 +5108,9 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>මාරු ස්ථර උත්පතනය</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>පැතිකඩ මාරු ඕවර්ලේ</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>පාලක ක්‍රියාත්මක හෝ ක්‍රියාවිරහිත</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>උපාංගය විසන්ධි වීමේ සටහන</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>උපාංගය සම්බන්ධ වීමේ සටහන</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>උපාංගය විසන්ධි වීමේ ඕවර්ලේ</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>උපාංගය සම්බන්ධ වීමේ ඕවර්ලේ</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>සිතියම්ගත නොකළ උපාංග ඕවර්ලේ</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>රේඩියල් හෝ ස්පර්ශ මෙනුවක් සක්‍රිය අතරතුර තිරයේ වළල්ල හෝ ජාලකය පෙන්වන්න. ඕවර්ලේ අක්‍රිය වුවද මෙනු ක්‍රියාත්මක වේ.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>තිරය මත මෙනුවක් සාදන ලදී (බැඳි කොටු {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>තිරය මත මෙනුවක් සාදන ලදී (බැඳි කොටු {0})</value></data>

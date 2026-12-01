@@ -442,6 +442,8 @@ RigZeeel
 Ringcon-Driver
 RingconProtocolDebug
 rival310-re
+RivaTuner
+RivaTuner Statistics Server
 Roboron3042
 RP2040MacropadHidSample
 RPCS3

@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuálne ovládače povolené</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuálne ovládače zakázané</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Jeden alebo viac ovládačov je offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Vrstva: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>Zariadenie {0} je odpojené</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Zariadenie {0} je odpojené. {1} nemá žiadne zariadenie.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>Zariadenie {0} je pripojené</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>Zariadenie {0} je pripojené, batéria {1} %</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>Zariadenie {0} je pripojené. Ovláda {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>Zariadenie {0} je pripojené, batéria {1} %. Ovláda {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>Zariadenie {0} je pripojené. Nepoužíva ho žiadny virtuálny ovládač.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>Zariadenie {0} je pripojené, batéria {1} %. Nepoužíva ho žiadny virtuálny ovládač.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (bez virtuálneho ovládača)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Odpojené zariadenia ({0}): {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Pripojené zariadenia ({0}): {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>Zariadenie {0} sa za minútu odpojilo, počet: {1}</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Názov profilu pri zmene profilu.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Či sa virtuálne ovládače práve zapli alebo vypli, skratkou alebo makrom.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Názov namapovaného zariadenia pri jeho odpojení.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Názov namapovaného zariadenia pri jeho pripojení.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Názov namapovaného zariadenia a virtuálnych ovládačov, ktoré ovláda, pri jeho pripojení.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Názov zariadenia pri jeho pripojení, ak ho nepoužíva žiadny virtuálny ovládač.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Druhy zariadení</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Trvanie a výstup</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Trvanie</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ako dlho zostanú prekrytia profilu, ovládačov a zariadení. Odpojenie zostane dvakrát dlhšie a Panel vrstvy Shift zostane tak dlho, ako určí jeho vrstva.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Výstup</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Okno PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Oboje</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server vykresľuje prekrytia priamo v hre, vrátane exkluzívneho celoobrazovkového režimu. Prekrytie ponuky sa vždy zobrazuje v okne PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server nebeží. Prekrytia sa tam zobrazia, keď sa spustí.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Každé nastavenie na tejto stránke sa ukladá do profilu, takže profil každej hry si uchováva vlastné.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopírovať adresu</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Umiestnenie na obrazovke</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Pripojenie telefónu</value></data>
@@ -5219,8 +5237,9 @@ PadForge nemohol zapísať podrobnosti do súboru crash.log vedľa súboru PadFo
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Panel vrstvy Shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Prekrytie prepnutia profilu</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Zapnutie alebo vypnutie ovládačov</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Oznámenie o odpojení zariadenia</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Oznámenie o pripojení zariadenia</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Prekrytie odpojenia zariadenia</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Prekrytie pripojenia zariadenia</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Prekrytie nenamapovaného zariadenia</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Zobrazuje kruh alebo mriežku na obrazovke, kým je aktívna kruhová alebo dotyková ponuka. Ponuky sa spúšťajú aj pri vypnutom prekrytí.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ponuka na obrazovke vytvorená (priradené bunky: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ponuka na obrazovke vytvorená (priradené bunky: {0})</value></data>

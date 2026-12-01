@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Wirtualne kontrolery włączone</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Wirtualne kontrolery wyłączone</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Co najmniej jeden kontroler jest offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Warstwa: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>Rozłączono: {0}</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Rozłączono: {0}. {1} nie ma już urządzenia.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>Połączono: {0}</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>Połączono: {0}, bateria {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>Połączono: {0}. Steruje: {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>Połączono: {0}, bateria {1}%. Steruje: {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>Połączono: {0}. Żaden wirtualny kontroler go nie używa.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>Połączono: {0}, bateria {1}%. Żaden wirtualny kontroler go nie używa.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (brak wirtualnego kontrolera)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Rozłączono urządzenia: {0}, {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Połączono urządzenia: {0}, {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0}: rozłączenia w ciągu minuty: {1}</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Nazwa profilu, gdy profil się zmienia.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Czy wirtualne kontrolery właśnie się włączyły, czy wyłączyły, ze skrótu lub z makra.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Nazwa zmapowanego urządzenia, gdy zostaje rozłączone.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nazwa zmapowanego urządzenia, gdy zostaje połączone.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nazwa zmapowanego urządzenia i wirtualne kontrolery, którymi steruje, gdy zostaje połączone.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Nazwa urządzenia, gdy zostaje połączone i żaden wirtualny kontroler go nie używa.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Rodzaje urządzeń</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Czas i wyjście</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Czas</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Jak długo widać nakładki profilu, kontrolerów i urządzeń. Rozłączenie widać dwa razy dłużej, a Wysuwane okienko warstwy Shift zostaje tak długo, jak ustawi to jego warstwa.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Wyjście</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Okno PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Oba</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server rysuje nakładki wewnątrz gry, także w trybie wyłącznego pełnego ekranu. Nakładka menu zawsze pokazuje się w oknie PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server nie jest uruchomiony. Nakładki pokażą się tam, gdy zostanie uruchomiony.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Każde ustawienie na tej stronie jest zapisywane w profilu, więc profil każdej gry ma własne.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiuj adres</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Miejsce na ekranie</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Połącz telefon</value></data>
@@ -5219,8 +5237,9 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Wysuwane okienko warstwy Shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Nakładka przełączania profilu</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrolery włączone lub wyłączone</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Powiadomienie o rozłączeniu urządzenia</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Powiadomienie o połączeniu urządzenia</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nakładka rozłączenia urządzenia</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nakładka połączenia urządzenia</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Nakładka niezmapowanego urządzenia</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Pokazuje ekranowy pierścień lub siatkę, gdy aktywne jest menu promieniowe lub dotykowe. Menu działają także przy wyłączonej nakładce.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>utworzono menu ekranowe (powiązane komórki: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>utworzono menu ekranowe (powiązane komórki: {0})</value></data>

@@ -187,10 +187,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>虚拟控制器已启用</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>虚拟控制器已禁用</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>一个或多个控制器离线</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>配置文件：{0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>层：{0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} 已断开连接</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} 已断开连接。{1} 已没有设备。</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} 已连接</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} 已连接，电量 {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} 已连接。它驱动 {1}。</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} 已连接，电量 {1}%。它驱动 {2}。</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} 已连接。没有虚拟控制器使用它。</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} 已连接，电量 {1}%。没有虚拟控制器使用它。</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0}（{1}）</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0}（无虚拟控制器）</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} 台设备已断开连接：{1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} 台设备已连接：{1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} 在一分钟内断开了 {1} 次</value></data>
@@ -4157,7 +4163,19 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>配置文件切换时显示配置文件的名称。</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>虚拟控制器是否刚刚通过快捷键或宏开启或关闭。</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>设备断开时显示已映射设备的名称。</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>设备连接时显示已映射设备的名称。</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>设备连接时显示已映射设备的名称及其驱动的虚拟控制器。</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>设备连接且没有虚拟控制器使用它时显示设备的名称。</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>设备类型</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>时长与输出</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>时长</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>配置文件、控制器和设备叠加层显示的时长。断开连接的叠加层显示时长加倍，切换层浮出控件的显示时长由其层设定。</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>输出</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge 的窗口</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>两者</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server 会在游戏内绘制叠加层，包括独占全屏。菜单叠加层始终显示在 PadForge 的窗口中。</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server 未运行。它运行后，叠加层将显示在其中。</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>此页面上的每项设置都保存在配置文件中，因此每个游戏的配置文件各自保留自己的设置。</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>复制地址</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>屏幕位置</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>连接手机</value></data>
@@ -5163,8 +5181,9 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>切换层浮出控件</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>配置文件切换叠加层</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>控制器开启或关闭</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>设备断开提示</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>设备连接提示</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>设备断开叠加层</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>设备连接叠加层</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>未映射设备叠加层</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>在径向或触摸菜单激活期间显示屏幕上的环形或网格。即使关闭叠加层，菜单仍会触发。</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>已创建屏幕菜单（{0} 个已绑定单元格）</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>已创建屏幕菜单（{0} 个已绑定单元格）</value></data>

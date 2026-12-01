@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuele controllers aangeskakel</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuele controllers afgeskakel</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Een of meer controllers aflyn</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profiel: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Laag: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ontkoppel</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ontkoppel. {1} het geen toestel oor nie.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} gekoppel</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} gekoppel, battery {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} gekoppel. Dit beheer {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} gekoppel, battery {1}%. Dit beheer {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} gekoppel. Geen virtuele controller gebruik dit nie.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} gekoppel, battery {1}%. Geen virtuele controller gebruik dit nie.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (geen virtuele controller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} toestelle ontkoppel: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} toestelle gekoppel: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} het {1} keer in 'n minuut ontkoppel</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Die profiel se naam wanneer die profiel verander.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Of die virtuele controllers pas aan of af geskakel is, deur die kortpad of 'n makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Die naam van 'n toegewysde toestel wanneer dit ontkoppel.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Die naam van 'n toegewysde toestel wanneer dit koppel.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Die naam van 'n toegewysde toestel en die virtuele controllers wat dit beheer, wanneer dit koppel.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Die naam van 'n toestel wanneer dit koppel en geen virtuele controller dit gebruik nie.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Toestelsoorte</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Duur en uitvoer</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Duur</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hoe lank die profiel-, controller- en toestel-overlays bly. 'n Ontkoppeling bly twee keer so lank, en die Shift-laag-flyout bly so lank as wat sy laag instel.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Uitvoer</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge se venster</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Albei</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server teken die overlays binne-in 'n speletjie, ook in eksklusiewe volskerm. Die Kieslys-overlay wys altyd in PadForge se venster.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server loop nie. Die overlays wys daar sodra dit loop.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Elke instelling op hierdie bladsy word in die profiel gestoor, so elke speletjie se profiel hou sy eie.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopieer adres</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Plek op die skerm</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Koppel 'n foon</value></data>
@@ -5035,8 +5053,9 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift-laag-flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profielwissel-overlay</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controllers aan of af</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nota oor ontkoppelde toestel</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nota oor gekoppelde toestel</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay oor ontkoppelde toestel</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay oor gekoppelde toestel</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay oor ongetoewysde toestel</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Wys die ring of rooster op die skerm solank ’n radiale of raakkieslys aktief is. Kieslyste vuur steeds met die overlay af.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>kieslys op die skerm geskep ({0} toegewysde selle)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>kieslys op die skerm geskep ({0} toegewysde sel)</value></data>

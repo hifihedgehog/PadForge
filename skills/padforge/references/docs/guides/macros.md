@@ -138,7 +138,7 @@ Each variable binds to one of five things:
 - A **Virtual Controller** channel: a standard button, D-pad direction, trigger, or stick axis on the slot's combined virtual controller output. The macro reacts to what the slot is emitting after merge, so a macro can fire on its own virtual controller's behavior.
 - A **Game Telemetry** channel: the speed, RPM, gear, pedals or steering a driving game sends, or a custom telemetry variable, in its own unit (km/h, percent, gear number). See [Game Telemetry](../features/game-telemetry.md#telemetry-in-custom-expression-triggers).
 - A **Script Value**: a value a script or a program sets by name, as `SetValue("pull", 40)` does. Pick a name a program set this run, or type one a script has not set yet. See [Scripts](../features/scripts.md#values-commands-and-tools).
-- A **Device Connection**: pick a device, connected or not. The variable reads 1 while it is connected and 0 while it is not. See [Connection Notes](../features/connection-notes.md#a-devices-connection-as-a-value).
+- A **Device Connection**: pick a device, connected or not. The variable reads 1 while it is connected and 0 while it is not. See [Connection Overlays](../features/connection-overlays.md#a-devices-connection-as-a-value).
 
 Click the record icon (tooltip **Record Trigger**) on a variable row, push the input you want it to follow, and PadForge fills it in. Click the clear icon (tooltip **Clear**) to wipe a binding. A Game Telemetry, Script Value or Device Connection variable has no record icon: pick its channel, name or device from the list.
 

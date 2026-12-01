@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Sýndarstýringar virkar</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Sýndarstýringar óvirkar</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Ein eða fleiri leikjastýringar ótengdar</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Snið: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Lag: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} aftengt</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} aftengt. {1} á ekkert tæki eftir.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} tengt</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} tengt, rafhlaða {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} tengt. Það stýrir: {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} tengt, rafhlaða {1}%. Það stýrir: {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} tengt. Engin sýndarstýring notar það.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} tengt, rafhlaða {1}%. Engin sýndarstýring notar það.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (engin sýndarstýring)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} tæki aftengd: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} tæki tengd: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} aftengdist {1} sinnum á mínútu</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Heiti sniðsins þegar sniðið breytist.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Hvort sýndarstýringarnar kveiknuðu eða slokknuðu, með flýtilykli eða fjölva.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Heiti tækis sem varpað er á þegar það aftengist.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Heiti tækis sem varpað er á þegar það tengist.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Heiti tækis sem varpað er á og sýndarstýringanna sem það stýrir, þegar það tengist.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Heiti tækis sem ekki er varpað á þegar það tengist og engin sýndarstýring notar það.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Gerðir tækja</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Tímalengd og úttak</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Tímalengd</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hve lengi yfirlög sniðs, stýringa og tækja haldast. Aftenging helst tvöfalt lengur og Sprettigluggi lags helst eins lengi og lagið ákveður.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Úttak</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Gluggi PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Bæði</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server teiknar yfirlögin inni í leiknum, einnig í einkafullskjá. Yfirlag valmyndar birtist alltaf í glugga PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server er ekki í gangi. Yfirlögin birtast þar þegar það fer í gang.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Allar stillingar á þessari síðu eru vistaðar í sniðinu, þannig að snið hvers leiks heldur sínum eigin.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Afrita vistfang</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Staðsetning á skjá</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Tengdu síma</value></data>
@@ -5219,8 +5237,9 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Sprettigluggi lags</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Yfirlag við sniðaskipti</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kveikt eða slökkt á stýringum</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Tilkynning um aftengt tæki</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Tilkynning um tengt tæki</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Yfirlag um aftengt tæki</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Yfirlag um tengt tæki</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Yfirlag um óvarpað tæki</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Sýna hringinn eða hnitanetið á skjánum á meðan hring- eða snertivalmynd er virk. Valmyndir virkjast samt þótt slökkt sé á yfirlaginu.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>valmynd á skjá búin til ({0} bundnir reitir)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>valmynd á skjá búin til ({0} bundinn reitur)</value></data>

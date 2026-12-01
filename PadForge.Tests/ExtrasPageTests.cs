@@ -119,11 +119,12 @@ namespace PadForge.Tests
             // switches of Head Tracking and Overlays, on the pages of the ten
             // extras that were cards. The five added since (#585, #597, #599) have
             // their own. The two device overlays (#597) brought the Overlays
-            // page two more, and the controllers on or off overlay (#600 item
-            // 42) one.
-            Assert.Equal(48, PadForge.Views.ExtrasPage.Keys.Where(k => k is not ("TouchController" or "Crosshair" or "Magnifier" or "Automation" or "Plugins"))
+            // page two more, the controllers on or off overlay (#600 item
+            // 42) one, and the unmapped device overlay, its kinds, the
+            // Duration and the Output (#623) four.
+            Assert.Equal(52, PadForge.Views.ExtrasPage.Keys.Where(k => k is not ("TouchController" or "Crosshair" or "Magnifier" or "Automation" or "Plugins"))
                 .Sum(k => Count(PageOf(k), "<reset:SettingResetButton ")));
-            Assert.Equal(7, Count(PageOf("Overlays"), "<reset:SettingResetButton "));
+            Assert.Equal(11, Count(PageOf("Overlays"), "<reset:SettingResetButton "));
             foreach (string id in new[]
             {
                 "Reset_DashboardViewModel_EnableDeviceDisconnectedOverlay_2032", "Reset_DashboardViewModel_EnableDeviceConnectedOverlay_2035",
@@ -505,7 +506,11 @@ namespace PadForge.Tests
         {
             var doc = System.Xml.Linq.XDocument.Parse(Page());
             var page = Named(doc, key + "Page");
-            var block = Assert.Single(page.Elements(), e => e.Name.LocalName == "TextBlock" && (string)e.Attribute("Style") == "{StaticResource ExtraNote}");
+            // The note with the link. The Overlays page also says under its
+            // cards that the profile keeps its settings (#623), a note with no
+            // link.
+            var block = Assert.Single(page.Elements(), e => e.Name.LocalName == "TextBlock" && (string)e.Attribute("Style") == "{StaticResource ExtraNote}"
+                && e.Descendants().Any(d => d.Name.LocalName == "Hyperlink"));
             var inlines = block.Elements().ToList();
             Assert.Equal(new[] { "Run", "Hyperlink", "Run" }, inlines.Select(i => i.Name.LocalName));
             string Part(int n) => "{Binding " + note + ", Source={x:Static strings:Strings.Instance}, Converter={StaticResource BracketPartConverter}, ConverterParameter=" + n + ", Mode=OneWay}";

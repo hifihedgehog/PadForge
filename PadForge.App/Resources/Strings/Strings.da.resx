@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuelle controllere aktiveret</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuelle controllere deaktiveret</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>En eller flere controllere er offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Lag: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} frakoblet</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} frakoblet. {1} har ingen enhed tilbage.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} tilsluttet</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} tilsluttet, batteri {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} tilsluttet. Den styrer {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} tilsluttet, batteri {1}%. Den styrer {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} tilsluttet. Ingen virtuel controller bruger den.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} tilsluttet, batteri {1}%. Ingen virtuel controller bruger den.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ingen virtuel controller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} enheder frakoblet: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} enheder tilsluttet: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} mistede forbindelsen {1} gange på et minut</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profilens navn, når profilen skifter.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Om de virtuelle controllere netop er slået til eller fra, med genvejen eller en makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>En tildelt enheds navn, når den kobles fra.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>En tildelt enheds navn, når den tilsluttes.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>En tildelt enheds navn og de virtuelle controllere, den styrer, når den tilsluttes.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>En enheds navn, når den tilsluttes, og ingen virtuel controller bruger den.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Enhedstyper</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Varighed og output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Varighed</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hvor længe overlays for profil, controllere og enheder vises. En frakobling vises dobbelt så længe, og Pop op-panel for skiftelag vises, så længe laget angiver.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-vinduet</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Begge</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server tegner overlays inde i et spil, også i eksklusiv fuldskærm. Menuoverlay vises altid i PadForge-vinduet.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server kører ikke. Overlays vises der, så snart det kører.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Alle indstillinger på denne side gemmes i profilen, så hvert spils profil beholder sine egne.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopier adresse</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Placering på skærmen</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Tilslut en telefon</value></data>
@@ -5219,8 +5237,9 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Pop op-panel for skiftelag</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Overlay ved profilskift</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controllere slået til eller fra</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Note om frakoblet enhed</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Note om tilsluttet enhed</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay om frakoblet enhed</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay om tilsluttet enhed</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay om ikke-tildelt enhed</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Vis ringen eller gitteret på skærmen, mens en radial menu eller berøringsmenu er aktiv. Menuer udløses stadig, når overlayet er slået fra.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu på skærmen oprettet ({0} bundne celler)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu på skærmen oprettet ({0} bundet celle)</value></data>

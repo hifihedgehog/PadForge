@@ -190,10 +190,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontwolè vityèl aktive</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontwolè vityèl dezaktive</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Youn oswa plizyè kontwolè dekonekte</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Pwofil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Kouch: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} dekonekte</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} dekonekte. {1} pa gen okenn aparèy ki rete.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} konekte</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} konekte, batri {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} konekte. Li kontwole {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} konekte, batri {1}%. Li kontwole {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} konekte. Okenn kontwolè vityèl pa itilize li.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} konekte, batri {1}%. Okenn kontwolè vityèl pa itilize li.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (pa gen kontwolè vityèl)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} aparèy dekonekte: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} aparèy konekte: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} dekonekte {1} fwa nan yon minit</value></data>
@@ -4737,8 +4743,9 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Panno chanjman kouch</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Sipèpozisyon chanjman pwofil</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontwolè limen oswa etenn</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nòt aparèy dekonekte</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nòt aparèy konekte</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Sipèpozisyon aparèy dekonekte</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Sipèpozisyon aparèy konekte</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Sipèpozisyon aparèy ki pa asiyen</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Montre bag oswa griy sou ekran an pandan yon meni aktif. Meni yo toujou mache menm lè sipèpozisyon an etenn.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>meni sou ekran kreye ({0} selil asiyen)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>meni sou ekran kreye ({0} selil asiyen)</value></data>
@@ -5840,7 +5847,19 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Non pwofil la lè pwofil la chanje.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Si kontwolè vityèl yo fèk limen oswa etenn, avèk rakousi a oswa yon makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Non yon aparèy asiyen lè li dekonekte.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Non yon aparèy asiyen lè li konekte.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Non yon aparèy asiyen ak kontwolè vityèl li kontwole yo, lè li konekte.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Non yon aparèy lè li konekte epi okenn kontwolè vityèl pa itilize li.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Kalite aparèy</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Dire ak sòti</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Dire</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Konbyen tan sipèpozisyon pwofil, kontwolè ak aparèy yo rete. Yon dekoneksyon rete de fwa pi lontan, epi Panno chanjman kouch la rete otan tan kouch li a fikse.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Sòti</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Fenèt PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Toude</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server desine sipèpozisyon yo anndan yon jwèt, menm an plen ekran eksklizif. Sipèpozisyon meni an toujou parèt nan fenèt PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server pa ap mache. Sipèpozisyon yo ap parèt la lè li kòmanse mache.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Chak paramèt sou paj sa a anrejistre nan pwofil la, konsa pwofil chak jwèt kenbe pa li.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopye adrès la</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Plas sou ekran an</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Konekte yon telefòn</value></data>

@@ -21,7 +21,7 @@ namespace PadForge.Tests
     /// controllers on or off overlay, the device overlays and the shift-layer
     /// flyout show on the monitor of the window in front, let clicks pass
     /// through, stay long enough to be read, and the controllers on or off
-    /// note has its own row under Overlays, What Shows.
+    /// overlay has its own row under Overlays, What Shows.
     /// </summary>
     [Collection("FlyoutPlacement")]
     public class FlyoutFamilyTests
@@ -163,21 +163,32 @@ namespace PadForge.Tests
             }, TimeSpan.FromMinutes(2), "The flyout family test timed out.");
         }
 
-        // ── How long a note stays ──
+        // ── How long an overlay stays ──
 
-        [Fact]
-        public void ADrop_StaysFourSeconds_AndEveryOtherOverlayTwo()
+        /// <summary>A drop stays twice the Duration and every other overlay
+        /// the Duration, two seconds unless the Overlays page says otherwise
+        /// (#623). Each show takes the Duration of the moment.</summary>
+        [Theory]
+        [InlineData(2)]
+        [InlineData(1)]
+        [InlineData(10)]
+        public void ADrop_StaysTwiceTheDuration_AndEveryOtherOverlayTheDuration(int seconds)
         {
-            Assert.Equal(TimeSpan.FromSeconds(4), ProfileSwitchOverlay.DeviceOverlayTime(connected: false));
-            Assert.Equal(TimeSpan.FromSeconds(2), ProfileSwitchOverlay.DeviceOverlayTime(connected: true));
-            Assert.Equal(TimeSpan.FromSeconds(2), ProfileSwitchOverlay.NoteTime);
+            var duration = TimeSpan.FromSeconds(seconds);
+            Assert.Equal(duration + duration, ProfileSwitchOverlay.DeviceOverlayTime(connected: false, duration));
+            Assert.Equal(duration, ProfileSwitchOverlay.DeviceOverlayTime(connected: true, duration));
+            Assert.Equal(2, PadForge.ViewModels.DashboardViewModel.OverlayDurationStart);
 
             // A drop, a burst of drops and a device that keeps disconnecting
             // are all shown as drops.
-            string notes = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.DeviceOverlays.cs");
-            Assert.Contains("SwitchOverlay().ShowDeviceOverlay(text, note.Kind == DeviceOverlayKind.Connected);", notes, StringComparison.Ordinal);
+            string overlays = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.DeviceOverlays.cs");
+            Assert.Contains("SwitchOverlay().ShowDeviceOverlay(text, line.Kind == DeviceOverlayKind.Connected);", overlays, StringComparison.Ordinal);
             string overlay = ExtrasPageTests.RepoText("PadForge.App", "Views", "ProfileSwitchOverlay.xaml.cs");
-            Assert.Contains("_dismissTimer.Interval = DeviceOverlayTime(connected);", overlay, StringComparison.Ordinal);
+            Assert.Contains("_dismissTimer.Interval = DeviceOverlayTime(connected, Duration);", overlay, StringComparison.Ordinal);
+            // No other time is fixed: every state takes the Duration.
+            Assert.DoesNotContain("TimeSpan.FromSeconds(2)", overlay, StringComparison.Ordinal);
+            string input = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
+            Assert.Contains("_switchOverlay.Duration = TimeSpan.FromSeconds(_mainVm.Dashboard.OverlayDurationSeconds);", input, StringComparison.Ordinal);
         }
 
         // ── The controllers on or off overlay's row ──

@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtual Controllers Enabled</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtual Controllers Disabled</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>One or more controllers offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} disconnected</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} disconnected. {1} has no device left.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} connected</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} connected, battery {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} connected. It drives {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} connected, battery {1}%. It drives {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} connected. No virtual controller uses it.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} connected, battery {1}%. No virtual controller uses it.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (no virtual controller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} devices disconnected: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} devices connected: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} dropped {1} times in a minute</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>The profile’s name when the profile changes.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Whether the virtual controllers just turned on or off, from the shortcut or a macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>A mapped device’s name when it disconnects.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>A mapped device’s name when it connects.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>A mapped device’s name and the virtual controllers it drives, when it connects.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>A device’s name when it connects and no virtual controller uses it.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Device Kinds</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Duration and Output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Duration</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>How long the profile, controller and device overlays stay. A disconnect stays twice as long, and the Shift Layer Flyout stays as long as its layer sets.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge’s Window</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Both</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server draws the overlays inside a game, exclusive fullscreen included. The Menu Overlay always shows in PadForge’s window.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server isn’t running. The overlays show there once it runs.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Every setting on this page is saved in the profile, so each game’s profile keeps its own.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copy Address</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Place on Screen</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Connect a Phone</value></data>
@@ -5240,8 +5258,9 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift Layer Flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profile Switch Overlay</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controllers On or Off</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Device Disconnected Note</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Device Connected Note</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Device Disconnected Overlay</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Device Connected Overlay</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Unmapped Device Overlay</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Show the on-screen ring or grid while a radial or touch menu is engaged. Menus still fire with the overlay off.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>on-screen menu created ({0} bound cells)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>on-screen menu created ({0} bound cell)</value></data>

@@ -45,6 +45,8 @@ namespace PadForge.ViewModels
             foreach (var crosshair in Crosshairs) crosshair.RefreshText();
             Magnifier.RefreshText();
             _touchControllerPage?.RefreshText();
+            // The Overlays page's Output choices (#623).
+            OnPropertyChanged(nameof(OverlayOutputNames));
             // The runtime picker's System Default row kept the previous
             // language's word, the audio mirror picker's old defect. A list
             // nobody has read yet is built in the new language anyway.
@@ -1675,6 +1677,165 @@ namespace PadForge.ViewModels
             get => _enableControllersOverlay;
             set => SetProperty(ref _enableControllersOverlay, value);
         }
+
+        private bool _enableUnmappedDeviceOverlay;
+
+        /// <summary>Whether the flyout names a device no virtual controller
+        /// uses when it connects (#623), for the kinds of
+        /// <see cref="UnmappedDeviceOverlayKinds"/>. Default off.</summary>
+        public bool EnableUnmappedDeviceOverlay
+        {
+            get => _enableUnmappedDeviceOverlay;
+            set => SetProperty(ref _enableUnmappedDeviceOverlay, value);
+        }
+
+        /// <summary>The bit of one of the Devices page's groups in
+        /// <see cref="UnmappedDeviceOverlayKinds"/>: Gamepad 1, Joystick 2,
+        /// Wheel 4, Keyboard 8, Mouse 16, Other 32.</summary>
+        internal static int UnmappedKindBit(DeviceFilter group)
+            => group == DeviceFilter.All ? 0 : 1 << ((int)group - 1);
+
+        /// <summary>The kinds a new settings file starts with: Gamepad,
+        /// Joystick and Wheel.</summary>
+        internal const int UnmappedKindsStartingSet = 1 | 2 | 4;
+
+        /// <summary>Every group's bit.</summary>
+        internal const int UnmappedKindsAll = 63;
+
+        private int _unmappedDeviceOverlayKinds = UnmappedKindsStartingSet;
+
+        /// <summary>The kinds of device the Unmapped Device Overlay names, a
+        /// bit for each of the Devices page's groups
+        /// (<see cref="UnmappedKindBit"/>). None picked is a choice of its
+        /// own, kept as it is.</summary>
+        public int UnmappedDeviceOverlayKinds
+        {
+            get => _unmappedDeviceOverlayKinds;
+            set
+            {
+                if (!SetProperty(ref _unmappedDeviceOverlayKinds, value & UnmappedKindsAll)) return;
+                OnPropertyChanged(nameof(UnmappedOverlayGamepads));
+                OnPropertyChanged(nameof(UnmappedOverlayJoysticks));
+                OnPropertyChanged(nameof(UnmappedOverlayWheels));
+                OnPropertyChanged(nameof(UnmappedOverlayKeyboards));
+                OnPropertyChanged(nameof(UnmappedOverlayMice));
+                OnPropertyChanged(nameof(UnmappedOverlayOthers));
+            }
+        }
+
+        private bool UnmappedKind(DeviceFilter group) => (_unmappedDeviceOverlayKinds & UnmappedKindBit(group)) != 0;
+
+        private void SetUnmappedKind(DeviceFilter group, bool on)
+            => UnmappedDeviceOverlayKinds = on
+                ? _unmappedDeviceOverlayKinds | UnmappedKindBit(group)
+                : _unmappedDeviceOverlayKinds & ~UnmappedKindBit(group);
+
+        /// <summary>The Gamepad box of the Unmapped Device Overlay's
+        /// kinds.</summary>
+        public bool UnmappedOverlayGamepads
+        {
+            get => UnmappedKind(DeviceFilter.Gamepad);
+            set => SetUnmappedKind(DeviceFilter.Gamepad, value);
+        }
+
+        public bool UnmappedOverlayJoysticks
+        {
+            get => UnmappedKind(DeviceFilter.Joystick);
+            set => SetUnmappedKind(DeviceFilter.Joystick, value);
+        }
+
+        public bool UnmappedOverlayWheels
+        {
+            get => UnmappedKind(DeviceFilter.Wheel);
+            set => SetUnmappedKind(DeviceFilter.Wheel, value);
+        }
+
+        public bool UnmappedOverlayKeyboards
+        {
+            get => UnmappedKind(DeviceFilter.Keyboard);
+            set => SetUnmappedKind(DeviceFilter.Keyboard, value);
+        }
+
+        public bool UnmappedOverlayMice
+        {
+            get => UnmappedKind(DeviceFilter.Mouse);
+            set => SetUnmappedKind(DeviceFilter.Mouse, value);
+        }
+
+        public bool UnmappedOverlayOthers
+        {
+            get => UnmappedKind(DeviceFilter.Other);
+            set => SetUnmappedKind(DeviceFilter.Other, value);
+        }
+
+        /// <summary>The shortest and longest Duration, and the one a new
+        /// settings file starts with (#623).</summary>
+        internal const int OverlayDurationLeast = 1, OverlayDurationMost = 10, OverlayDurationStart = 2;
+
+        private int _overlayDurationSeconds = OverlayDurationStart;
+
+        /// <summary>How long the profile, controller and device overlays
+        /// stay, in seconds, 1 to 10 (#623). A disconnect stays twice as
+        /// long. The Shift Layer Flyout keeps the time its layer sets.</summary>
+        public int OverlayDurationSeconds
+        {
+            get => _overlayDurationSeconds;
+            set => SetProperty(ref _overlayDurationSeconds, Math.Clamp(value, OverlayDurationLeast, OverlayDurationMost));
+        }
+
+        private Services.OverlayOutput _overlayOutput = Services.OverlayOutput.Window;
+
+        /// <summary>Where the overlays show (#623): PadForge's window,
+        /// RivaTuner Statistics Server, or both.</summary>
+        public Services.OverlayOutput OverlayOutput
+        {
+            get => _overlayOutput;
+            set
+            {
+                if (!Enum.IsDefined(value)) value = Services.OverlayOutput.Window;
+                if (!SetProperty(ref _overlayOutput, value)) return;
+                OnPropertyChanged(nameof(OverlayOutputIndex));
+                RefreshRivaTunerStatus();
+            }
+        }
+
+        /// <summary>The Output list's position, in
+        /// <see cref="Services.OverlayOutput"/>'s order.</summary>
+        public int OverlayOutputIndex
+        {
+            get => (int)_overlayOutput;
+            set => OverlayOutput = (Services.OverlayOutput)value;
+        }
+
+        /// <summary>The Output list's choices, in the language in use.</summary>
+        public IReadOnlyList<string> OverlayOutputNames => new[]
+        {
+            Strings.Instance.Extras_Overlays_Output_Window,
+            Strings.Instance.Extras_Overlays_Output_RivaTuner,
+            Strings.Instance.Extras_Overlays_Output_Both,
+        };
+
+        /// <summary>Asks whether RivaTuner Statistics Server runs. Set by
+        /// InputService. Null in a test, which shows no status line.</summary>
+        internal Func<bool> RivaTunerRunningCheck { get; set; }
+
+        private bool _rivaTunerMissing;
+
+        /// <summary>The Output choice includes RivaTuner and RivaTuner does
+        /// not run: the line under the choice says so. Asked when the
+        /// Overlays page shows and when the choice changes, never on a
+        /// timer.</summary>
+        public bool RivaTunerMissing
+        {
+            get => _rivaTunerMissing;
+            private set => SetProperty(ref _rivaTunerMissing, value);
+        }
+
+        /// <summary>Asks again whether RivaTuner runs, for the status
+        /// line.</summary>
+        internal void RefreshRivaTunerStatus()
+            => RivaTunerMissing = _overlayOutput != Services.OverlayOutput.Window
+                && RivaTunerRunningCheck != null && !RivaTunerRunningCheck();
 
         private double _touchpadOverlayOpacity = 0.25;
 

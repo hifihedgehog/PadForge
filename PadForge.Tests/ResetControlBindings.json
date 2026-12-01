@@ -121,6 +121,30 @@
   },
   {
     "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_EnableUnmappedDeviceOverlay_62301",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "EnableUnmappedDeviceOverlay"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_UnmappedDeviceOverlayKinds_62302",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "UnmappedDeviceOverlayKinds"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_OverlayDurationSeconds_62303",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "OverlayDurationSeconds"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_OverlayOutputIndex_62304",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "OverlayOutputIndex"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
     "Id": "Reset_DashboardViewModel_EnableTouchpadOverlay_2045",
     "Owner": "PadForge.ViewModels.DashboardViewModel",
     "Property": "EnableTouchpadOverlay"

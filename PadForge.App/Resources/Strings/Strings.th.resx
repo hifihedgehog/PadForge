@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>เปิดใช้งานคอนโทรลเลอร์เสมือนแล้ว</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ปิดใช้งานคอนโทรลเลอร์เสมือนแล้ว</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>มีคอนโทรลเลอร์อย่างน้อยหนึ่งตัวออฟไลน์</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>โปรไฟล์: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>เลเยอร์: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ตัดการเชื่อมต่อ</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ตัดการเชื่อมต่อ {1} ไม่เหลืออุปกรณ์แล้ว</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} เชื่อมต่อแล้ว</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} เชื่อมต่อแล้ว แบตเตอรี่ {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} เชื่อมต่อแล้ว ควบคุม {1}</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} เชื่อมต่อแล้ว แบตเตอรี่ {1}% ควบคุม {2}</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} เชื่อมต่อแล้ว ไม่มีคอนโทรลเลอร์เสมือนใช้งาน</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} เชื่อมต่อแล้ว แบตเตอรี่ {1}% ไม่มีคอนโทรลเลอร์เสมือนใช้งาน</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ไม่มีคอนโทรลเลอร์เสมือน)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>อุปกรณ์ {0} รายการตัดการเชื่อมต่อ: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>อุปกรณ์ {0} รายการเชื่อมต่อแล้ว: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} หลุดการเชื่อมต่อ {1} ครั้งใน 1 นาที</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>ชื่อของโปรไฟล์เมื่อโปรไฟล์เปลี่ยน</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>บอกว่าคอนโทรลเลอร์เสมือนเพิ่งเปิดหรือปิด จากปุ่มลัดหรือมาโคร</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>ชื่อของอุปกรณ์ที่แมปไว้เมื่อตัดการเชื่อมต่อ</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ชื่อของอุปกรณ์ที่แมปไว้เมื่อเชื่อมต่อ</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ชื่อของอุปกรณ์ที่แมปไว้และคอนโทรลเลอร์เสมือนที่อุปกรณ์ควบคุม เมื่อเชื่อมต่อ</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>ชื่อของอุปกรณ์เมื่อเชื่อมต่อและไม่มีคอนโทรลเลอร์เสมือนใช้งาน</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>ประเภทอุปกรณ์</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ระยะเวลาและเอาต์พุต</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ระยะเวลา</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>ระยะเวลาที่โอเวอร์เลย์โปรไฟล์ คอนโทรลเลอร์ และอุปกรณ์แสดงอยู่ การตัดการเชื่อมต่อแสดงนานเป็นสองเท่า ส่วนหน้าต่างลอยเลเยอร์ชิฟต์แสดงตามที่เลเยอร์นั้นกำหนด</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>เอาต์พุต</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>หน้าต่างของ PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>ทั้งสองแบบ</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server วาดโอเวอร์เลย์ภายในเกม รวมถึงเกมแบบเต็มหน้าจอเอ็กซ์คลูซีฟ ส่วนโอเวอร์เลย์เมนูจะแสดงในหน้าต่างของ PadForge เสมอ</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ไม่ได้ทำงานอยู่ โอเวอร์เลย์จะแสดงที่นั่นเมื่อโปรแกรมทำงาน</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>ทุกการตั้งค่าในหน้านี้บันทึกไว้ในโปรไฟล์ ดังนั้นโปรไฟล์ของแต่ละเกมจึงมีค่าของตัวเอง</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>คัดลอกที่อยู่</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>ตำแหน่งบนหน้าจอ</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>เชื่อมต่อโทรศัพท์</value></data>
@@ -5219,8 +5237,9 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>หน้าต่างลอยเลเยอร์ชิฟต์</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>โอเวอร์เลย์การสลับโปรไฟล์</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>คอนโทรลเลอร์เปิดหรือปิด</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ข้อความอุปกรณ์ตัดการเชื่อมต่อ</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ข้อความอุปกรณ์เชื่อมต่อ</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>โอเวอร์เลย์อุปกรณ์ตัดการเชื่อมต่อ</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>โอเวอร์เลย์อุปกรณ์เชื่อมต่อ</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>โอเวอร์เลย์อุปกรณ์ที่ไม่ได้แมป</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>แสดงวงแหวนหรือตารางบนหน้าจอขณะที่เมนูวงแหวนหรือเมนูสัมผัสทำงานอยู่ เมนูยังคงทำงานแม้ปิดโอเวอร์เลย์</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>สร้างเมนูบนหน้าจอแล้ว (เซลล์ที่ผูกไว้ {0} เซลล์)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>สร้างเมนูบนหน้าจอแล้ว (เซลล์ที่ผูกไว้ {0} เซลล์)</value></data>

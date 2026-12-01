@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>ಒಂದು ಅಥವಾ ಹೆಚ್ಚಿನ ಕಂಟ್ರೋಲರ್‌ಗಳು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿವೆ</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>ಲೇಯರ್: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ. {1} ಗೆ ಈಗ ಯಾವುದೇ ಸಾಧನ ಉಳಿದಿಲ್ಲ.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} ಸಂಪರ್ಕಗೊಂಡಿದೆ</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} ಸಂಪರ್ಕಗೊಂಡಿದೆ, ಬ್ಯಾಟರಿ {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} ಸಂಪರ್ಕಗೊಂಡಿದೆ. ಇದು {1} ಅನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} ಸಂಪರ್ಕಗೊಂಡಿದೆ, ಬ್ಯಾಟರಿ {1}%. ಇದು {2} ಅನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} ಸಂಪರ್ಕಗೊಂಡಿದೆ. ಯಾವ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಕೂಡ ಇದನ್ನು ಬಳಸುತ್ತಿಲ್ಲ.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} ಸಂಪರ್ಕಗೊಂಡಿದೆ, ಬ್ಯಾಟರಿ {1}%. ಯಾವ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಕೂಡ ಇದನ್ನು ಬಳಸುತ್ತಿಲ್ಲ.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಇಲ್ಲ)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} ಸಾಧನಗಳ ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} ಸಾಧನಗಳು ಸಂಪರ್ಕಗೊಂಡಿವೆ: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} ಒಂದು ನಿಮಿಷದಲ್ಲಿ {1} ಬಾರಿ ಸಂಪರ್ಕ ಕಳೆದುಕೊಂಡಿತು</value></data>
@@ -474,7 +480,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್ ಬದಲಾದಾಗ ಪ್ರೊಫೈಲ್‌ನ ಹೆಸರು.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗಳು ಈಗಷ್ಟೇ ಆನ್ ಅಥವಾ ಆಫ್ ಆದವೇ ಎಂಬುದು, ಶಾರ್ಟ್‌ಕಟ್ ಅಥವಾ ಮ್ಯಾಕ್ರೋದಿಂದ.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>ಮ್ಯಾಪ್ ಮಾಡಿದ ಸಾಧನದ ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಾಗ ಅದರ ಹೆಸರು.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ಮ್ಯಾಪ್ ಮಾಡಿದ ಸಾಧನ ಸಂಪರ್ಕಗೊಂಡಾಗ ಅದರ ಹೆಸರು.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ಮ್ಯಾಪ್ ಮಾಡಿದ ಸಾಧನ ಸಂಪರ್ಕಗೊಂಡಾಗ ಅದರ ಹೆಸರು ಮತ್ತು ಅದು ನಿಯಂತ್ರಿಸುವ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗಳು.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>ಸಾಧನ ಸಂಪರ್ಕಗೊಂಡಾಗ ಮತ್ತು ಯಾವುದೇ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಅದನ್ನು ಬಳಸದಿದ್ದಾಗ ಅದರ ಹೆಸರು.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>ಸಾಧನ ಪ್ರಕಾರಗಳು</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ಅವಧಿ ಮತ್ತು ಔಟ್‌ಪುಟ್</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ಅವಧಿ</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್, ಕಂಟ್ರೋಲರ್ ಮತ್ತು ಸಾಧನ ಓವರ್‌ಲೇಗಳು ಎಷ್ಟು ಹೊತ್ತು ಉಳಿಯುತ್ತವೆ ಎಂಬುದು. ಸಂಪರ್ಕ ಕಡಿತದ ಓವರ್‌ಲೇ ಎರಡು ಪಟ್ಟು ಹೊತ್ತು ಉಳಿಯುತ್ತದೆ, ಮತ್ತು ಶಿಫ್ಟ್ ಲೇಯರ್ ಫ್ಲೈಔಟ್ ಆ ಲೇಯರ್ ನಿಗದಿಪಡಿಸಿದಷ್ಟು ಹೊತ್ತು ಉಳಿಯುತ್ತದೆ.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>ಔಟ್‌ಪುಟ್</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-ನ ವಿಂಡೋ</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>ಎರಡೂ</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ಓವರ್‌ಲೇಗಳನ್ನು ಆಟದ ಒಳಗೆ, ಎಕ್ಸ್‌ಕ್ಲೂಸಿವ್ ಫುಲ್‌ಸ್ಕ್ರೀನ್ ಸೇರಿದಂತೆ, ಬಿಡಿಸುತ್ತದೆ. ಮೆನು ಓವರ್‌ಲೇ ಯಾವಾಗಲೂ PadForge-ನ ವಿಂಡೋದಲ್ಲಿ ತೋರಿಸುತ್ತದೆ.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ಚಾಲನೆಯಲ್ಲಿಲ್ಲ. ಅದು ಚಾಲನೆಗೊಂಡ ಮೇಲೆ ಓವರ್‌ಲೇಗಳು ಅಲ್ಲಿ ತೋರಿಸುತ್ತವೆ.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>ಈ ಪುಟದ ಪ್ರತಿ ಸೆಟ್ಟಿಂಗ್ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸಲ್ಪಡುತ್ತದೆ, ಆದ್ದರಿಂದ ಪ್ರತಿ ಆಟದ ಪ್ರೊಫೈಲ್ ತನ್ನದೇ ಆದ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>ವಿಳಾಸ ನಕಲಿಸಿ</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>ಪರದೆಯ ಮೇಲೆ ಸ್ಥಾನ</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>ಫೋನ್ ಸಂಪರ್ಕಿಸಿ</value></data>
@@ -5097,8 +5115,9 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>ಶಿಫ್ಟ್ ಲೇಯರ್ ಫ್ಲೈಔಟ್</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್ ಬದಲಾವಣೆ ಓವರ್‌ಲೇ</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್‌ಗಳು ಆನ್ ಅಥವಾ ಆಫ್</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ಸಾಧನ ಸಂಪರ್ಕ ಕಡಿತದ ಟಿಪ್ಪಣಿ</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ಸಾಧನ ಸಂಪರ್ಕದ ಟಿಪ್ಪಣಿ</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ಸಾಧನ ಸಂಪರ್ಕ ಕಡಿತದ ಓವರ್‌ಲೇ</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ಸಾಧನ ಸಂಪರ್ಕದ ಓವರ್‌ಲೇ</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>ಮ್ಯಾಪ್ ಆಗದ ಸಾಧನದ ಓವರ್‌ಲೇ</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>ರೇಡಿಯಲ್ ಅಥವಾ ಟಚ್ ಮೆನು ತೊಡಗಿರುವಾಗ ಪರದೆಯ ಮೇಲಿನ ರಿಂಗ್ ಅಥವಾ ಗ್ರಿಡ್ ತೋರಿಸಿ. ಓವರ್‌ಲೇ ಆಫ್ ಆಗಿದ್ದರೂ ಮೆನುಗಳು ನಡೆಯುತ್ತವೆ.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ಪರದೆಯ ಮೇಲಿನ ಮೆನು ರಚಿಸಲಾಗಿದೆ ({0} ಬೈಂಡ್ ಆದ ಕೋಶಗಳು)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ಪರದೆಯ ಮೇಲಿನ ಮೆನು ರಚಿಸಲಾಗಿದೆ ({0} ಬೈಂಡ್ ಆದ ಕೋಶ)</value></data>

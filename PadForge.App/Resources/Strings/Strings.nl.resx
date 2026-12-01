@@ -187,10 +187,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuele controllers ingeschakeld</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuele controllers uitgeschakeld</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Een of meer controllers offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profiel: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Laag: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} verbinding verbroken</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} verbinding verbroken. {1} heeft geen apparaat meer.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} verbonden</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} verbonden, batterij {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} verbonden. Het stuurt {1} aan.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} verbonden, batterij {1}%. Het stuurt {2} aan.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} verbonden. Geen virtuele controller gebruikt het.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} verbonden, batterij {1}%. Geen virtuele controller gebruikt het.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (geen virtuele controller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} apparaten losgekoppeld: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} apparaten verbonden: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} viel {1} keer weg in een minuut</value></data>
@@ -4177,7 +4183,19 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>De naam van het profiel wanneer het profiel wisselt.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Of de virtuele controllers net aan of uit zijn gegaan, via de sneltoets of een macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>De naam van een gekoppeld apparaat wanneer de verbinding wordt verbroken.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>De naam van een gekoppeld apparaat wanneer het verbinding maakt.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>De naam van een gekoppeld apparaat en de virtuele controllers die het aanstuurt, wanneer het verbinding maakt.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>De naam van een apparaat wanneer het verbinding maakt en geen virtuele controller het gebruikt.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Apparaatsoorten</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Duur en uitvoer</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Duur</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hoe lang de overlays voor profiel, controllers en apparaten blijven staan. Bij een verbroken verbinding is dat twee keer zo lang en de Shift-laag flyout blijft zo lang als de laag zelf instelt.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Uitvoer</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Venster van PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Beide</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server tekent de overlays in een game, ook in exclusief volledig scherm. De Menu-overlay verschijnt altijd in het venster van PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server draait niet. De overlays verschijnen daar zodra het draait.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Elke instelling op deze pagina wordt in het profiel opgeslagen, zodat het profiel van elke game zijn eigen instellingen bewaart.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Adres kopiëren</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Plek op het scherm</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Een telefoon verbinden</value></data>
@@ -5183,8 +5201,9 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift-laag flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profielwissel-overlay</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controllers aan of uit</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Melding apparaat losgekoppeld</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Melding apparaat verbonden</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay apparaat losgekoppeld</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay apparaat verbonden</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay niet-gekoppeld apparaat</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Toont de ring of het raster op het scherm zolang een radiaal of touch-menu actief is. Menu's vuren ook met de overlay uit.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu op het scherm gemaakt ({0} toegewezen cellen)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu op het scherm gemaakt ({0} toegewezen cel)</value></data>

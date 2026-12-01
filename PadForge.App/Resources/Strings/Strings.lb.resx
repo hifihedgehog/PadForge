@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuell Controller aktivéiert</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuell Controller desaktivéiert</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Een oder méi Controller offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Schicht: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} getrennt</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} getrennt. {1} huet keen Apparat méi.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} verbonnen</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} verbonnen, Batterie {1} %</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} verbonnen. Hie steiert {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} verbonnen, Batterie {1} %. Hie steiert {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} verbonnen. Kee virtuelle Controller benotzt en.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} verbonnen, Batterie {1} %. Kee virtuelle Controller benotzt en.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (kee virtuelle Controller)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} Apparater getrennt: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} Apparater verbonnen: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} huet sech an enger Minutt {1} Mol getrennt</value></data>
@@ -473,7 +479,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Den Numm vum Profil, wann d'Profil wiesselt.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ob déi virtuell Controller grad ugaange oder ausgaange sinn, duerch d'Tastekombinatioun oder duerch e Macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Den Numm vun engem zougeuerdenten Apparat, wann e getrennt gëtt.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Den Numm vun engem zougeuerdenten Apparat, wann e verbonne gëtt.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Den Numm vun engem zougeuerdenten Apparat an déi virtuell Controller, déi en steiert, wann e verbonne gëtt.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Den Numm vun engem Apparat, wann e verbonne gëtt a kee virtuelle Controller en benotzt.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Apparatarten</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Dauer an Ausgab</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Dauer</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Wéi laang d'Overlays fir Profil, Controller an Apparater bleiwen. Den Overlay bei enger Trennung bleift duebel sou laang, an den Ëmschaltschicht-Flyout bleift sou laang, wéi seng Schicht et festleet.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ausgab</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-Fënster</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Béid</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server weist d'Overlays an engem Spill, och am exklusive Vollbildmodus. De Menü-Overlay gëtt ëmmer an der PadForge-Fënster ugewisen.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server leeft net. D'Overlays ginn do ugewisen, soubal et leeft.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>All Astellung op dëser Säit gëtt am Profil gespäichert, sou datt de Profil vun all Spill seng eege behält.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Adress kopéieren</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Plaz um Bildschierm</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>En Handy verbannen</value></data>
@@ -5085,8 +5103,9 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Ëmschaltschicht-Flyout</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profilwiessel-Overlay</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controller un oder aus</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Notiz bei Apparattrennung</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Notiz bei Apparatverbindung</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay bei Apparattrennung</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay bei Apparatverbindung</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay bei net zougeuerdentem Apparat</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Weist de Rank oder de Raster um Bildschierm, soulaang e Radial- oder Touch-Menü aktiv ass. Menüe léisen och mat ausgeschaltem Overlay aus.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>Menü um Bildschierm erstallt ({0} belegt Zellen)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>Menü um Bildschierm erstallt ({0} belegt Zell)</value></data>

@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Vidhibiti pepe vimewashwa</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Vidhibiti pepe vimezimwa</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Kidhibiti kimoja au zaidi kiko nje ya mtandao</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Wasifu: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Tabaka: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} imetenganishwa</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} imetenganishwa. {1} haina kifaa tena.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} imeunganishwa</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} imeunganishwa, betri {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} imeunganishwa. Inaendesha {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} imeunganishwa, betri {1}%. Inaendesha {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} imeunganishwa. Hakuna kidhibiti pepe kinachoitumia.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} imeunganishwa, betri {1}%. Hakuna kidhibiti pepe kinachoitumia.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (hakuna kidhibiti pepe)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Vifaa {0} vimetenganishwa: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Vifaa {0} vimeunganishwa: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} ilitenganishwa mara {1} ndani ya dakika moja</value></data>
@@ -474,7 +480,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Jina la wasifu unapobadilika.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Iwapo vidhibiti pepe vimewashwa au kuzimwa tu, kutoka kwa njia ya mkato au makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Jina la kifaa kilichoramaniwa kinapotenganishwa.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Jina la kifaa kilichoramaniwa kinapounganishwa.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Jina la kifaa kilichoramaniwa na vidhibiti pepe kinavyoendesha, kinapounganishwa.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Jina la kifaa kinapounganishwa na hakuna kidhibiti pepe kinachokitumia.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Aina za Vifaa</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Muda na Pato</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Muda</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Muda ambao overlay za wasifu, vidhibiti na vifaa hukaa. Kutenganishwa hukaa mara mbili zaidi, na Dirisha la Tabaka la Shift hukaa kwa muda ambao tabaka lake huweka.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Pato</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Dirisha la PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Yote Mawili</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server huchora overlay ndani ya mchezo, pamoja na skrini nzima ya kipekee. Overlay ya Menyu huonyeshwa kila mara kwenye dirisha la PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server haifanyi kazi. Overlay zitaonyeshwa humo itakapoanza kufanya kazi.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Kila mpangilio kwenye ukurasa huu huhifadhiwa kwenye wasifu, kwa hivyo wasifu wa kila mchezo huweka wake.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Nakili Anwani</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Weka Skrinini</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Unganisha Simu</value></data>
@@ -5101,8 +5119,9 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Dirisha la Tabaka la Shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Overlay ya Kubadilisha Wasifu</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Vidhibiti Vimewashwa au Kuzimwa</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Arifa ya Kifaa Kutenganishwa</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Arifa ya Kifaa Kuunganishwa</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ya Kifaa Kutenganishwa</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya Kifaa Kuunganishwa</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ya Kifaa Kisichoramaniwa</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Onyesha pete au gridi kwenye skrini wakati menyu ya mviringo au ya mguso inatumika. Menyu bado hutekelezwa ikiwa overlay imezimwa.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menyu ya skrini imeundwa (seli {0} zenye ramani)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menyu ya skrini imeundwa (seli {0} yenye ramani)</value></data>

@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Xūnǐ kòngzhìqì yǐ qǐyòng</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Xūnǐ kòngzhìqì yǐ jìnyòng</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Yí gè huò duō gè kòngzhìqì líxiàn</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Pèizhì wénjiàn: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Céng: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} yǐ duànkāi liánjiē</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} yǐ duànkāi liánjiē. {1} yǐ méiyǒu shèbèi.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} yǐ liánjiē</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} yǐ liánjiē, diànliàng {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} yǐ liánjiē. Tā kòngzhì {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} yǐ liánjiē, diànliàng {1}%. Tā kòngzhì {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} yǐ liánjiē. Méiyǒu xūnǐ kòngzhìqì shǐyòng tā.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} yǐ liánjiē, diànliàng {1}%. Méiyǒu xūnǐ kòngzhìqì shǐyòng tā.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (wú xūnǐ kòngzhìqì)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} gè shèbèi yǐ duànkāi liánjiē: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} gè shèbèi yǐ liánjiē: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} yì fēnzhōng nèi duànkāi liánjiē {1} cì</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Pèizhì wénjiàn gēnghuàn shí xiǎnshì qí míngchēng.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Xūnǐ kòngzhìqì gānggāng tōngguò kuàijiéjiàn huò hóng kāiqǐ háishì guānbì.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Yìngshè shèbèi duànkāi liánjiē shí xiǎnshì qí míngchēng.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Yìngshè shèbèi liánjiē shí xiǎnshì qí míngchēng.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Yìngshè shèbèi liánjiē shí xiǎnshì qí míngchēng jí tā kòngzhì de xūnǐ kòngzhìqì.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Shèbèi liánjiē qiě méiyǒu xūnǐ kòngzhìqì shǐyòng tā shí xiǎnshì qí míngchēng.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Shèbèi lèixíng</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Chíxù shíjiān hé shūchū</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Chíxù shíjiān</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Pèizhì wénjiàn, kòngzhìqì hé shèbèi diéjiācéng de chíxù shíjiān. Duànkāi liánjiē de diéjiācéng chíxù liǎng bèi shíjiān, Qiēhuàn céng fúchū kòngjiàn de chíxù shíjiān zé yóu qí céng shèdìng.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Shūchū</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge chuāngkǒu</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Liǎngzhě</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server zài yóuxì nèi huìzhì diéjiācéng, bāokuò dúzhàn quánpíng. Càidān diéjiācéng shǐzhōng xiǎnshì zài PadForge chuāngkǒu zhōng.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server wèi yùnxíng. Tā yùnxíng hòu, diéjiācéng jiāng zài qízhōng xiǎnshì.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Cǐ yèmiàn shàng de suǒyǒu shèzhì dōu bǎocún zài pèizhì wénjiàn zhōng, yīncǐ měi gè yóuxì de pèizhì wénjiàn dōu bǎoliú zìjǐ de shèzhì.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Fùzhì dìzhǐ</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Píngmù wèizhì</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Liánjiē shǒujī</value></data>
@@ -5100,8 +5118,9 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Qiēhuàn céng fúchū kòngjiàn</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Pèizhì wénjiàn qiēhuàn diéjiācéng</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kòngzhìqì kāiqǐ huò guānbì</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Shèbèi duànkāi tíshì</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Shèbèi liánjiē tíshì</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Shèbèi duànkāi diéjiācéng</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Shèbèi liánjiē diéjiācéng</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Wèi yìngshè shèbèi diéjiācéng</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Zài jìngxiàng huò chùmō càidān jīhuó qījiān xiǎnshì píngmù shàng de huánxíng huò wǎnggé. Jíshǐ guānbì diéjiācéng, càidān réng huì chùfā.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>yǐ chuàngjiàn píngmù càidān ({0} gè yǐ yìngshè de dānyuángé)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>yǐ chuàngjiàn píngmù càidān ({0} gè yǐ yìngshè de dānyuángé)</value></data>

@@ -3967,6 +3967,8 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtual controller agbanyere</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtual controller agbanyụrụ</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Otu controller ma ọ bụ karịa ejikọghị</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profaịlụ: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>Hichapụ {0}?</value></data>
   <data name="Profiles_DeleteConfirmGames" xml:space="preserve"><value>E wepụrụ profile ahụ na iwu auto-switch ya. Enweghị ike ịmegharị nke a.</value></data>
   <data name="Profiles_DeleteConfirmNoGames" xml:space="preserve"><value>E wepụrụ profile ahụ. Enweghị ike ịmegharị nke a.</value></data>
@@ -4260,8 +4262,12 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="ThemeBuilder_Subtitle" xml:space="preserve"><value>PadForge na-eyi ọdịdị ahụ mgbe ị na-emepụta ya.</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} akwụsịla njikọ</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} akwụsịla njikọ. {1} enweghịzi ngwaọrụ ọ bụla.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} ejikọla</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} ejikọla, batrị {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} ejikọla. Ọ na-achịkwa {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} ejikọla, batrị {1}%. Ọ na-achịkwa {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} ejikọla. Ọ dịghị controller virtual na-eji ya.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} ejikọla, batrị {1}%. Ọ dịghị controller virtual na-eji ya.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (enweghị controller virtual)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Ngwaọrụ {0} akwụsịla njikọ: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Ngwaọrụ {0} ejikọla: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} kwụsịrị njikọ ugboro {1} n'ime otu nkeji</value></data>
@@ -4296,7 +4302,19 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP nkịtị, koodu nnweta</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Auto-Reconnect, port, njirimara njikọ, jikọọ site na adreesị</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Aha ngwaọrụ e kenyere mgbe ọ kwụsịrị njikọ.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Aha ngwaọrụ e kenyere mgbe ọ jikọrọ.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Aha ngwaọrụ e kenyere na controller virtual ndị ọ na-achịkwa, mgbe ọ jikọrọ.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Aha ngwaọrụ mgbe ọ jikọrọ ma ọ dịghị controller virtual na-eji ya.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ụdị ngwaọrụ</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Ogologo oge na ebe o na-egosi</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Ogologo oge</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ogologo oge overlay profile, controller na ngwaọrụ na-anọ. Nke ngwaọrụ kwụsịrị njikọ na-anọ okpukpu abụọ ya, Shift Layer Flyout na-anọkwa ogologo oge layer ya debere.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ebe o na-egosi</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Window PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Ha abụọ</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server na-ese overlay n'ime egwuregwu, gụnyere exclusive fullscreen. Overlay menu na-egosi mgbe niile na window PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server anaghị agba ọsọ. Overlay ga-egosi ebe ahụ ozugbo ọ malitere ịgba ọsọ.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>A na-echekwa ntọala ọ bụla dị na peeji a na profile, ya mere profile egwuregwu ọ bụla na-edebe nke ya.</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Kwe ka mmemme ndị ọzọ banye</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ihe mmemme nwere ike ime</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Ọkwa</value></data>
@@ -4459,8 +4477,9 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Sava na onye ahịa Model Context Protocol dị n'azụ njikọ assistant na PadForge.exe --mcp, nke Model Context Protocol a Series of LF Projects, LLC mere.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, nke e wuru MCP C# SDK na ha, nke Microsoft mere.</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Ọkwa ngwaọrụ kwụsịrị njikọ</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Ọkwa ngwaọrụ jikọrọ</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ngwaọrụ kwụsịrị njikọ</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ngwaọrụ jikọrọ</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ngwaọrụ na-enweghị ekenye</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Gosi ring ma ọ bụ grid na ihuenyo mgbe menu gburugburu ma ọ bụ menu mmetụ na-arụ ọrụ. Menu ka na-arụ ọrụ mgbe overlay gbanyụrụ.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>e mepụtara menu na ihuenyo ({0} cell ejikọrọ)</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menu enweghị cell ejikọrọ</value></data>

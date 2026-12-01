@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>व्हर्च्युअल कंट्रोलर सक्षम</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>व्हर्च्युअल कंट्रोलर अक्षम</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>एक किंवा अधिक कंट्रोलर ऑफलाइन</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>प्रोफाइल: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>लेयर: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} डिस्कनेक्ट झाले</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} डिस्कनेक्ट झाले. {1} ला आता एकही डिव्हाइस उरलेले नाही.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} कनेक्ट झाले</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} कनेक्ट झाले, बॅटरी {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} कनेक्ट झाले. ते {1} चालवते.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} कनेक्ट झाले, बॅटरी {1}%. ते {2} चालवते.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} कनेक्ट झाले. कोणताही व्हर्च्युअल कंट्रोलर ते वापरत नाही.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} कनेक्ट झाले, बॅटरी {1}%. कोणताही व्हर्च्युअल कंट्रोलर ते वापरत नाही.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (व्हर्च्युअल कंट्रोलर नाही)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} डिव्हाइसेस डिस्कनेक्ट झाली: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} डिव्हाइसेस कनेक्ट झाली: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} एका मिनिटात {1} वेळा डिस्कनेक्ट झाले</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>प्रोफाइल बदलल्यावर प्रोफाइलचे नाव.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>व्हर्च्युअल कंट्रोलर आत्ताच चालू किंवा बंद झाले का, शॉर्टकटवरून किंवा मॅक्रोवरून.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>मॅप केलेले डिव्हाइस डिस्कनेक्ट झाल्यावर त्याचे नाव.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>मॅप केलेले डिव्हाइस कनेक्ट झाल्यावर त्याचे नाव.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>मॅप केलेले डिव्हाइस कनेक्ट झाल्यावर त्याचे नाव आणि ते चालवत असलेले व्हर्च्युअल कंट्रोलर.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>डिव्हाइस कनेक्ट झाल्यावर त्याचे नाव, जेव्हा कोणताही व्हर्च्युअल कंट्रोलर ते वापरत नाही.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>डिव्हाइसचे प्रकार</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>कालावधी आणि आउटपुट</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>कालावधी</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>प्रोफाइल, कंट्रोलर आणि डिव्हाइस ओव्हरले किती वेळ दिसतात. डिस्कनेक्टचे ओव्हरले दुप्पट वेळ दिसते, आणि शिफ्ट लेयर फ्लायआउट त्याच्या लेयरने ठरवलेल्या वेळेपर्यंत दिसतो.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>आउटपुट</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge ची विंडो</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>दोन्ही</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ओव्हरले गेममध्ये दाखवते, एक्सक्लुझिव्ह फुलस्क्रीनसह. मेनू ओव्हरले नेहमी PadForge च्या विंडोत दिसते.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server चालू नाही. ते चालू झाल्यावर ओव्हरले तिथे दिसतील.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>या पृष्ठावरील प्रत्येक सेटिंग प्रोफाइलमध्ये सेव्ह होते, म्हणून प्रत्येक गेमच्या प्रोफाइलमध्ये स्वतःची सेटिंग्ज राहतात.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>पत्ता कॉपी करा</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>स्क्रीनवर जागा</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>फोन जोडा</value></data>
@@ -5104,8 +5122,9 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>शिफ्ट लेयर फ्लायआउट</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>प्रोफाइल स्विच ओव्हरले</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>कंट्रोलर चालू किंवा बंद</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>डिव्हाइस डिस्कनेक्ट सूचना</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>डिव्हाइस कनेक्ट सूचना</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>डिव्हाइस डिस्कनेक्ट ओव्हरले</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>डिव्हाइस कनेक्ट ओव्हरले</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>अनमॅप केलेले डिव्हाइस ओव्हरले</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>रेडियल किंवा टच मेनू सक्रिय असताना ऑन-स्क्रीन रिंग किंवा ग्रिड दाखवा. ओव्हरले बंद असतानाही मेनू चालतात.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ऑन-स्क्रीन मेनू तयार केला ({0} बाइंड सेल)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ऑन स्क्रीन मेनू तयार केला ({0} बाइंड सेल)</value></data>

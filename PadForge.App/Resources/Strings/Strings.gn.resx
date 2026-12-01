@@ -136,10 +136,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Mando virtual kuéra hendy</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Mando virtual kuéra ogue</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Peteĩ térã hetave mando ndojoajúi</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Perfil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Capa: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ndojoajuvéima</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ndojoajuvéima. {1} ndoguerekovéima mba'e'oka.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} ojoaju</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} ojoaju, batería {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} ojoaju. Omboguata {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} ojoaju, batería {1}%. Omboguata {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} ojoaju. Ni peteĩ mando virtual ndoipurúi.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} ojoaju, batería {1}%. Ni peteĩ mando virtual ndoipurúi.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ndaipóri mando virtual)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} mba'e'oka ndojoajuvéima: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} mba'e'oka ojoaju: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} ojei {1} jey peteĩ minuto ryepýpe</value></data>
@@ -2240,7 +2246,19 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Mba'épa ojehechauka</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Perfil réra perfil oñemoambuévo.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Peteĩ mba'e'oka mapeado réra, ojei vove.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Peteĩ mba'e'oka mapeado réra, ojoaju vove.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Peteĩ mba'e'oka mapeado réra ha mando virtual omboguatáva, ojoaju vove.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Peteĩ mba'e'oka réra, ojoaju vove ha ni peteĩ mando virtual ndoipurúi.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mba'e'oka tipokuéra</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Mboy are ha salida</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Mboy are</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Mboy are opyta perfil, mando ha mba'e'oka overlay. Mba'e'oka ojeíva overlay opyta mokõi jey are, ha Shift Layer Flyout opyta mboy are icapa omoĩháicha.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Salida</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge ovetã</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Mokõivéva</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ohechauka overlay ñembosarái ryepýpe, pantalla completa exclusiva avei. Menu Overlay ojehechauka tapiaite PadForge ovetãme.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ndoikói. Overlay ojehechaukáta upépe oñepyrũ vove.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Opaite ñemboheko ko kuatiaroguepe oñongatu perfilpe, upévare peteĩteĩ ñembosarái perfil oguereko imba'éva.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Ekopia dirección</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Emoĩ pantallape</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Embojoaju peteĩ pumbyry</value></data>
@@ -3436,4 +3454,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Ombopu peteĩ clic ko pad oñemboguejy jave ha peteĩ ojepoi jave. Ogue predeterminado-pe.</value></data>
   <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Clic mbarete</value></data>
   <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Mba'eichaitépa imbarete peteĩteĩ clic. 100%-pe peteĩ Steam Controller 2026 ombopu clic imbaretéva ijehegui ombopuháicha. Peteĩ DualSense térã DualShock 4-pe, clic oipuru umi motor juegokuéra vibración ndive, ha ombopu imbaretevéva mokõivéva apytégui.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay mba'e'oka ojemapea'ỹva</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay mba'e'oka ojeívo</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay mba'e'oka ojoajúvo</value></data>
 </root>

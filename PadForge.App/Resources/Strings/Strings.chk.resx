@@ -1253,8 +1253,12 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="ThemeBuilder_ArtUnreadable" xml:space="preserve"><value>PadForge ese tongeni álleani ewe sasing seni Steam ren ei urumwot.</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Sópwelo le Tiinnóó</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} a mwúchútiw. Esor device a chuen nom ren {1}.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} a riri</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} a riri, battery {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} a riri. A nemeni {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} a riri, battery {1}%. A nemeni {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} a riri. Esor virtual controller a áeá.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} a riri, battery {1}%. Esor virtual controller a áeá.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (esor virtual controller)</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} device ra riri: {1}</value></data>
   <data name="Status_RemovingHIDMaestro" xml:space="preserve"><value>A atoowu HIDMaestro…</value></data>
   <data name="Status_RemovingBthPS3" xml:space="preserve"><value>A atoowu BthPS3…</value></data>
@@ -1820,4 +1824,22 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Liwinsefáli chechchechen click</value></data>
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Liwinsefáli Kawora chechchechen click</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Liwinsefáli péchékkúlen click</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Iten eú device lupwen a riri nge esor virtual controller a áeá.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Sókkun device</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Úkúkún fansoun me output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Úkúkún fansoun</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ifa langattamen an ekkewe overlay an profile, controller me device ra nómottiw. Ewe overlay lupwen eú device a mwúchútiw a nómottiw fán ruu, nge ewe Shift Layer Flyout a nómottiw ren ewe fansoun an layer a awora.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Window an PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Ekkewe ruu</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server a makkei ekkewe overlay lón eú game, fiti exclusive fullscreen. Ewe Menu Overlay a pwá fansoun meinisin lón ewe window an PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ese angang. Ekkewe overlay repwe pwá ikena lupwen a angang.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Iteiten setting won ei page a isoon lón ewe profile, ina minne iteiten profile an eú game a wor pwisin an kewe setting.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay an device ese map</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay lupwen device a mwúchútiw</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay lupwen device a riri</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Iten eú device mi map me ekkewe virtual controller a nemeni, lupwen a riri.</value></data>
 </root>

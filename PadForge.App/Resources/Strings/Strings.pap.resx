@@ -173,10 +173,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontrolnan virtual aktivá</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontrolnan virtual desaktivá</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Un òf mas kontrol ta offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Perfil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Kapa: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} a deskonektá</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} a deskonektá. {1} no tin ningun aparato mas.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} a konektá</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} a konektá, bateria {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} a konektá. E ta maneha {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} a konektá, bateria {1}%. E ta maneha {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} a konektá. Ningun kontrol virtual ta us'é.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} a konektá, bateria {1}%. Ningun kontrol virtual ta us'é.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (sin kontrol virtual)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} aparato a deskonektá: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} aparato a konektá: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} a deskonektá {1} biaha den un minüt</value></data>
@@ -3908,8 +3914,9 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Panel di kapa di shift</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Overlay di kambio di perfil</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrolnan sendé òf pagá</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nota di aparato deskonektá</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nota di aparato konektá</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay di aparato deskonektá</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay di aparato konektá</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay di aparato no asigná</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Mustra e ring òf rooster riba pantaya miéntras un menu radial òf di toke ta aktivo. Menunan ta dispará tóg ku e overlay pagá.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu riba pantaya kreá ({0} selda asigná)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menu riba pantaya kreá ({0} sel asigná)</value></data>
@@ -5052,7 +5059,19 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>E nòmber di e perfil ora e perfil kambia.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Si e kontrolnan virtual a sende òf paga djis awor, for di e atahó òf un makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>E nòmber di un aparato asigná ora e deskonektá.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>E nòmber di un aparato asigná ora e konektá.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>E nòmber di un aparato asigná i e kontrolnan virtual ku e ta maneha, ora e konektá.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>E nòmber di un aparato ora e konektá i ningun kontrol virtual ta us'é.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipo di aparato</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Durashon i salida</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Durashon</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kuantu tempu e overlaynan di perfil, kontrol i aparato ta keda. Un deskonekshon ta keda dos biaha mas largu, i e Panel di kapa di shift ta keda pa e tempu ku su kapa ta stipulá.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Salida</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Bentana di PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Tur dos</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ta pinta e overlaynan den un wega, inkluso den pantaya kompleto eksklusivo. E Overlay di menu semper ta mustra den e bentana di PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server no ta kore. E overlaynan ta mustra einan apenas e kore.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Tur ajuste riba e página aki ta wòrdu warda den e perfil, p'esei e perfil di kada wega ta warda su mes ajustenan.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiá adrès</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Pone riba pantaya</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Konektá un telefòn</value></data>

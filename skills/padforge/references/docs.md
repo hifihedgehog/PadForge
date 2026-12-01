@@ -37,7 +37,7 @@ The pages people read, by what they cover, each on the web and as this skill car
 - Scripts in AutoHotkey v2, Python and PowerShell: installs, control names, holds, hotkeys and a script's own controller: https://padforge.org/docs/features/scripts/, `references/docs/features/scripts.md`
 - Recording a problem, the review, memory dumps and sending a file privately: https://padforge.org/docs/features/problem-recorder/, `references/docs/features/problem-recorder.md`
 - Steering with a mouse, its scroll wheels, a trackball or a spinner: https://padforge.org/docs/features/mouse-steering/, `references/docs/features/mouse-steering.md`
-- Connection notes, the flyouts, and a device's connection as a value: https://padforge.org/docs/features/connection-notes/, `references/docs/features/connection-notes.md`
+- Connection overlays, the flyouts, RivaTuner Statistics Server, and a device's connection as a value: https://padforge.org/docs/features/connection-overlays/, `references/docs/features/connection-overlays.md`
 - How SDL reads a controller, and copying, pasting, finding and guessing its mapping: https://padforge.org/docs/features/controller-database/, `references/docs/features/controller-database.md`
 - Every command-line switch, the exit codes and the control pipe: https://padforge.org/docs/reference/command-line/, `references/docs/reference/command-line.md`
 - When a game does not see a controller, and other problems: https://padforge.org/docs/troubleshooting/, `references/docs/troubleshooting.md`

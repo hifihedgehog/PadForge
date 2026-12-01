@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Rheolyddion Rhithwir wedi'u Galluogi</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Rheolyddion Rhithwir wedi'u Hanalluogi</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Mae un rheolydd neu fwy all-lein</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Proffil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Haen: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} wedi datgysylltu</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} wedi datgysylltu. Nid oes dyfais ar ôl gan {1}.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} wedi cysylltu</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} wedi cysylltu, batri {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} wedi cysylltu. Mae'n gyrru {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} wedi cysylltu, batri {1}%. Mae'n gyrru {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} wedi cysylltu. Nid oes rheolydd rhithwir yn ei defnyddio.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} wedi cysylltu, batri {1}%. Nid oes rheolydd rhithwir yn ei defnyddio.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (dim rheolydd rhithwir)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} dyfais wedi datgysylltu: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} dyfais wedi cysylltu: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} wedi datgysylltu {1} gwaith mewn munud</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Enw'r proffil pan fydd y proffil yn newid.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Pa un a oedd y rheolyddion rhithwir newydd droi ymlaen neu i ffwrdd, o'r llwybr byr neu facro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Enw dyfais fapio pan fydd yn datgysylltu.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Enw dyfais fapio pan fydd yn cysylltu.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Enw dyfais fapio a'r rheolyddion rhithwir y mae'n eu gyrru, pan fydd yn cysylltu.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Enw dyfais pan fydd yn cysylltu ac nad oes rheolydd rhithwir yn ei defnyddio.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mathau o Ddyfais</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Hyd ac Allbwn</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Hyd</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Pa mor hir y mae'r troshaenau proffil, rheolyddion a dyfeisiau yn aros. Mae datgysylltu yn aros ddwywaith mor hir, ac mae Naidlen haen symud yn aros am yr amser y mae ei haen yn ei osod.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Allbwn</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Ffenestr PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Y Ddau</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>Mae RivaTuner Statistics Server yn tynnu'r troshaenau y tu mewn i gêm, hyd yn oed sgrin lawn unigryw. Mae Troshaen dewislen bob amser yn dangos yn ffenestr PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>Nid yw RivaTuner Statistics Server yn rhedeg. Bydd y troshaenau yn ymddangos yno unwaith y bydd yn rhedeg.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Mae pob gosodiad ar y dudalen hon yn cael ei gadw yn y proffil, felly mae gan broffil pob gêm ei osodiadau ei hun.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copïo'r Cyfeiriad</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Gosod ar y Sgrin</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Cysylltu Ffôn</value></data>
@@ -5105,8 +5123,9 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Naidlen haen symud</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Troshaen newid proffil</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Rheolyddion Ymlaen neu i Ffwrdd</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Nodyn Dyfais wedi Datgysylltu</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Nodyn Dyfais wedi Cysylltu</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Troshaen dyfais wedi datgysylltu</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Troshaen dyfais wedi cysylltu</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Troshaen dyfais heb ei mapio</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Dangos y fodrwy neu'r grid ar y sgrin tra bo dewislen radial neu gyffwrdd wedi'i hymgysylltu. Mae dewislenni'n dal i danio gyda'r troshaen i ffwrdd.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>crëwyd dewislen ar y sgrin ({0} cell rwymedig)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>crëwyd dewislen ar y sgrin ({0} cell rwymedig)</value></data>

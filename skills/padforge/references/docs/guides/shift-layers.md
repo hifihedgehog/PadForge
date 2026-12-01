@@ -169,6 +169,8 @@ The flyout scans every slot, starting with the pad you are viewing. Engage a lay
 
 The **Overlays** page under **Extras** carries a **Shift Layer Flyout** switch, on by default. Turn it off and layers still engage, just without the announcement, and the Shift Layer window hides its **Flyout** row.
 
+The same page's **Output** can send the flyout to RivaTuner Statistics Server, which draws it inside a game in exclusive fullscreen, where no window shows. RivaTuner draws no icon, so its line reads **Layer: {name}**. The layer's own **Flyout** time still applies. See [Connection Overlays](../features/connection-overlays.md#through-rivatuner-statistics-server).
+
 ---
 
 ## Multi-activator resolution

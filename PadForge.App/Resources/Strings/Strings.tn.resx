@@ -3370,6 +3370,8 @@ A o batla gore PadForge e di tlose jaanong? Se se tlhoka tetla ya admin mme se k
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Dicontroller tsa virtual di kgontshitswe</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Dicontroller tsa virtual ga di a kgontshiwa</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Dicontroller dingwe ga di a golagana</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Porofaele: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ga e sa golagana</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>Phimola {0}?</value></data>
   <data name="Profiles_DeleteConfirmGames" xml:space="preserve"><value>Porofaele le molao wa yone wa go fetoga ka boyone di a tlosiwa. Se ga se kgone go busediwa morago.</value></data>
@@ -3589,8 +3591,12 @@ A o batla gore PadForge e di tlose jaanong? Se se tlhoka tetla ya admin mme se k
   <data name="BlissBoxJob_BadBlock_Format" xml:space="preserve"><value>Block {0} e ne e tswelela e palelwa ke checksum ya yone. Ntsha pak o e tsenye gape mme o leke gape.</value></data>
   <data name="BlissBoxJob_TooManyErrors_Format" xml:space="preserve"><value>Pak e ganne go kwalwa makgetlo a mantsi thata, la bofelo e le mo block {0}. Ntsha pak o e tsenye gape mme o leke gape.</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} e kgaoganye. {1} ga e sa na sedirisiwa.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} e golagane</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} e golagane, betri {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} e golagane. E laola {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} e golagane, betri {1}%. E laola {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} e golagane. Ga go na controller ya virtual e e e dirisang.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} e golagane, betri {1}%. Ga go na controller ya virtual e e e dirisang.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ga e na controller ya virtual)</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Bathusi</value></data>
   <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>Oketsa e tsenya PadForge, le bokgoni jwa yone, mo mothusing yoo. Morago o dira ka legato le le kwa godimo, mme mafoko a one a bonala gaufi le se o se supang, ka fa tlase ga leina la one.</value></data>
   <data name="Extras_Automation_Card_Scripts" xml:space="preserve"><value>Diskripiti</value></data>
@@ -4514,4 +4520,20 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Busetsa Kgontsha haptics tsa go tobetsa</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Busetsa maatla a go tobetsa</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Maatla a thothomelo e khutshwane nngwe le nngwe. Ka 100% Steam Controller 2026 e dira thothomelo e khutshwane ka maatla jaaka e dira ka bo yone. Mo DualSense kgotsa DualShock 4, thothomelo e khutshwane e abelana dimotoro le rumble ya motshameko, mme se se nang le maatla go gaisa mo go tse pedi se a tshameka.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Leina la sedirisiwa fa se golagana mme go se na controller ya virtual e e se dirisang.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mefuta ya didirisiwa</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Nako le output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Nako</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Lobaka lo di overlay tsa porofaele, tsa controller le tsa didirisiwa di nnang ka lone. Ya go kgaogana e nna lobaka lo lo menagane gabedi, mme Shift Layer Flyout e nna lobaka lo layer ya yone e lo tlhomang.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Fensetere ya PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Tsoopedi</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server e thala di overlay mo teng ga motshameko, le fa motshameko o tsere sekirini sotlhe (exclusive fullscreen). Overlay ya menu e bonala ka metlha mo fensetereng ya PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ga e dire. Di overlay di tla bonala koo fa e simolola go dira.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Setlhopho sengwe le sengwe mo tsebeng e se bolokwa mo porofaeleng, ka jalo porofaele ya motshameko mongwe le mongwe e na le ditlhopho tsa yone.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ya sedirisiwa se se sa golaganngwang</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ya go kgaogana ga sedirisiwa</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya go golagana ga sedirisiwa</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Leina la sedirisiwa se se golaganngwang le dicontroller tsa virtual tse se di laolang, fa se golagana.</value></data>
 </root>

@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtualūs valdikliai įjungti</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtualūs valdikliai išjungti</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Vienas ar keli valdikliai atsijungę</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profilis: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Sluoksnis: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} atsijungė</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} atsijungė. {1} nebeturi nė vieno įrenginio.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} prisijungė</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} prisijungė, akumuliatorius {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} prisijungė. Jis valdo: {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} prisijungė, akumuliatorius {1}%. Jis valdo: {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} prisijungė. Jo nenaudoja joks virtualus valdiklis.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} prisijungė, akumuliatorius {1}%. Jo nenaudoja joks virtualus valdiklis.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (be virtualaus valdiklio)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Atsijungė įrenginių: {0}. {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Prisijungė įrenginių: {0}. {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} per minutę atsijungė {1} k</value></data>
@@ -474,7 +480,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profilio pavadinimas, kai profilis pasikeičia.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ar virtualūs valdikliai ką tik buvo įjungti ar išjungti spartuoju klavišu arba makrokomanda.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Priskirto įrenginio pavadinimas, kai jis atsijungia.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Priskirto įrenginio pavadinimas, kai jis prisijungia.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Priskirto įrenginio pavadinimas ir virtualūs valdikliai, kuriuos jis valdo, kai jis prisijungia.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Įrenginio pavadinimas, kai jis prisijungia ir jo nenaudoja joks virtualus valdiklis.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Įrenginių rūšys</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Trukmė ir išvestis</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Trukmė</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kiek laiko išlieka profilio, valdiklių ir įrenginių perdangos. Atsijungimo perdanga išlieka dvigubai ilgiau, o Perjungimo sluoksnio iššokantis skydelis išlieka tiek, kiek nustato jo sluoksnis.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Išvestis</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge langas</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Abu</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server perdangas rodo žaidimo viduje, taip pat ir išskirtiniu viso ekrano režimu. Meniu perdanga visada rodoma PadForge lange.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server neveikia. Perdangos ten bus rodomos, kai ji pradės veikti.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Visi šio puslapio nustatymai įrašomi profilyje, todėl kiekvieno žaidimo profilis turi savo nustatymus.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopijuoti adresą</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Vieta ekrane</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Prijunkite telefoną</value></data>
@@ -5093,8 +5111,9 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Perjungimo sluoksnio iššokantis skydelis</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profilio perjungimo perdanga</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Valdikliai įjungti ar išjungti</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Įrenginio atsijungimo pranešimas</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Įrenginio prisijungimo pranešimas</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Įrenginio atsijungimo perdanga</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Įrenginio prisijungimo perdanga</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Nepriskirto įrenginio perdanga</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Rodyti ekrane žiedą arba tinklelį, kol įjungtas radialinis ar lietimo meniu. Meniu suveikia ir išjungus perdangą.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>sukurtas ekrano meniu (priskirtų langelių: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>sukurtas ekrano meniu (priskirtas langelis: {0})</value></data>

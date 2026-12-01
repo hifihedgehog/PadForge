@@ -1605,8 +1605,6 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtual controllers no yɛ adwuma</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtual controllers no nyɛ adwuma</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} atew</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} aka ho</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} aka ho, batri {1}%</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Devices {0} atew: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Devices {0} aka ho: {1}</value></data>
   <data name="Main_DeviceIsBack_Format" xml:space="preserve"><value>{0} asan aba</value></data>
@@ -2507,4 +2505,28 @@
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Reset Ma Click Wosowosow nyɛ adwuma</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Reset Click Ahoɔden</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Tick biara ahoɔden. Wɔ 100% no, Steam Controller 2026 bɔ tick den sɛnea ɛno ankasa bɔ. Wɔ DualSense anaa DualShock 4 so no, tick no ne agodie rumble kyɛ motors no, na nea ɛyɛ den wɔ mmienu no mu na ɛbɔ.</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} aka ho. Ɛkanyan {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} aka ho, batri {1}%. Ɛkanyan {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} aka ho. Virtual controller biara mfa nni dwuma.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} aka ho, batri {1}%. Virtual controller biara mfa nni dwuma.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (virtual controller biara nni hɔ)</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Device no din bere a ɛka ho na virtual controller biara mfa nni dwuma.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Device ahorow</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Bere ne Output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Bere</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Bere a profile, controller ne device overlays no tena hɔ. Overlay a ɛka sɛ device atew no tena hɔ mmɔho mmienu, na Shift Layer Flyout no tena hɔ bere tenten a ne layer no ahyɛ.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge mfɛnsere</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Mmienu nyinaa</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server kyerɛ overlays no wɔ agorɔ mu, exclusive fullscreen mpo. Menu Overlay no da adi wɔ PadForge mfɛnsere mu bere nyinaa.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server nnyɛ adwuma seesei. Overlays no bɛda adi wɔ hɔ bere a ɛfi ase yɛ adwuma.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Nhyehyɛe biara a ɛwɔ page yi so kora wɔ profile no mu, enti agorɔ biara profile kora n'ankasa de.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Device a wɔnhyehyɛɛ overlay</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Device a atew overlay</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Device a aka ho overlay</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Device a wɔahyehyɛ no din ne virtual controllers a ɛkanyan, bere a ɛka ho.</value></data>
 </root>

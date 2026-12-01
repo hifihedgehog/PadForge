@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ვირტუალური კონტროლერები ჩართულია</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ვირტუალური კონტროლერები გამორთულია</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>ერთი ან მეტი კონტროლერი ოფლაინ რეჟიმშია</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>პროფილი: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>შრე: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} გაითიშა</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} გაითიშა. {1}: მოწყობილობა აღარ დარჩა.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} დაკავშირდა</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} დაკავშირდა, ბატარეა {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} დაკავშირდა. მართავს: {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} დაკავშირდა, ბატარეა {1}%. მართავს: {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} დაკავშირდა. ვირტუალური კონტროლერი მას არ იყენებს.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} დაკავშირდა, ბატარეა {1}%. ვირტუალური კონტროლერი მას არ იყენებს.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (ვირტუალური კონტროლერის გარეშე)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} მოწყობილობა გაითიშა: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} მოწყობილობა დაკავშირდა: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} წუთში {1}-ჯერ გაითიშა</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>პროფილის სახელი, როცა პროფილი იცვლება.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ვირტუალური კონტროლერები ახლახან ჩაირთო თუ გამოირთო, მალსახმობით ან მაკროთი.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>მიბმული მოწყობილობის სახელი, როცა ის გაითიშება.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>მიბმული მოწყობილობის სახელი, როცა ის დაკავშირდება.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>მიბმული მოწყობილობის სახელი და ვირტუალური კონტროლერები, რომლებსაც ის მართავს, როცა ის დაკავშირდება.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>მოწყობილობის სახელი, როცა ის დაკავშირდება და ვირტუალური კონტროლერი მას არ იყენებს.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>მოწყობილობის ტიპები</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ხანგრძლივობა და გამოტანა</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ხანგრძლივობა</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>რამდენ ხანს რჩება პროფილის, კონტროლერების და მოწყობილობის გადაფარვები. გათიშვა ორჯერ მეტ ხანს რჩება, ხოლო Shift-შრის ამომხტარი პანელი იმდენ ხანს, რამდენსაც მისი შრე განსაზღვრავს.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>გამოტანა</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-ის ფანჯარა</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>ორივე</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server გადაფარვებს თამაშის შიგნით ხატავს, ექსკლუზიური სრულეკრანიანი რეჟიმის ჩათვლით. მენიუს გადაფარვა ყოველთვის PadForge-ის ფანჯარაში ჩანს.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server არ მუშაობს. გადაფარვები იქ გამოჩნდება, როგორც კი ის ამუშავდება.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>ამ გვერდის ყველა პარამეტრი პროფილში ინახება, ამიტომ თითოეული თამაშის პროფილს თავისი აქვს.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>მისამართის კოპირება</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>ადგილი ეკრანზე</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>ტელეფონის დაკავშირება</value></data>
@@ -5103,8 +5121,9 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift-შრის ამომხტარი პანელი</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>პროფილის გადართვის გადაფარვა</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>კონტროლერები ჩართულია ან გამორთულია</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>მოწყობილობის გათიშვის შენიშვნა</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>მოწყობილობის დაკავშირების შენიშვნა</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>მოწყობილობის გათიშვის გადაფარვა</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>მოწყობილობის დაკავშირების გადაფარვა</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>მიუბმელი მოწყობილობის გადაფარვა</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>აჩვენებს ეკრანულ რგოლს ან ბადეს, სანამ რადიალური ან სენსორული მენიუ ჩართულია. გადაფარვის გამორთვისასაც მენიუები მუშაობს.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ეკრანული მენიუ შეიქმნა ({0} მიბმული უჯრა)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ეკრანული მენიუ შეიქმნა ({0} მიბმული უჯრა)</value></data>

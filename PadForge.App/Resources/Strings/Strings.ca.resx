@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Comandaments virtuals activats</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Comandaments virtuals desactivats</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Un o més comandaments fora de línia</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Perfil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Capa: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>S'ha desconnectat {0}</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>S'ha desconnectat {0}. {1} ja no té cap dispositiu.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>S'ha connectat {0}</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>S'ha connectat {0}, bateria al {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>S'ha connectat {0}. Controla {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>S'ha connectat {0}, bateria al {1}%. Controla {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>S'ha connectat {0}. Cap comandament virtual no l'utilitza.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>S'ha connectat {0}, bateria al {1}%. Cap comandament virtual no l'utilitza.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (cap comandament virtual)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} dispositius desconnectats: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} dispositius connectats: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} s'ha desconnectat {1} vegades en un minut</value></data>
@@ -474,7 +480,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>El nom del perfil quan canvia el perfil.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Si els comandaments virtuals s'acaben d'activar o desactivar, des de la drecera o una macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>El nom d'un dispositiu assignat quan es desconnecta.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>El nom d'un dispositiu assignat quan es connecta.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>El nom d'un dispositiu assignat i els comandaments virtuals que controla, quan es connecta.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>El nom d'un dispositiu quan es connecta i cap comandament virtual no l'utilitza.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipus de dispositiu</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Durada i sortida</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Durada</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Quant de temps es mantenen les superposicions de perfil, de comandaments i de dispositius. Una desconnexió es manté el doble, i l'Avís emergent de canvi de capa es manté el temps que estableix la seva capa.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Sortida</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Finestra de PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Totes dues</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server dibuixa les superposicions dins d'un joc, també en pantalla completa exclusiva. La Superposició de menús sempre es mostra a la finestra de PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server no s'està executant. Les superposicions s'hi mostraran quan s'executi.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Tots els paràmetres d'aquesta pàgina es desen al perfil, de manera que el perfil de cada joc conserva els seus.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Copia l'adreça</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Posició a la pantalla</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Connecta un telèfon</value></data>
@@ -5103,8 +5121,9 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Avís emergent de canvi de capa</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Superposició de canvi de perfil</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Comandaments activats o desactivats</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Avís de dispositiu desconnectat</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Avís de dispositiu connectat</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Superposició de dispositiu desconnectat</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Superposició de dispositiu connectat</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Superposició de dispositiu no assignat</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Mostra l'anell o la graella en pantalla mentre hi ha actiu un menú radial o tàctil. Els menús continuen funcionant amb la superposició desactivada.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menú en pantalla creat ({0} cel·les vinculades)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>menú en pantalla creat ({0} cel·la vinculada)</value></data>

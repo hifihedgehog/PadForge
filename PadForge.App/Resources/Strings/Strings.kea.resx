@@ -186,10 +186,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Komandus virtual ativadu</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Komandus virtual dizativadu</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Un o más komandu offline</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Perfil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Kamada: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} dizkonektadu</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} dizkonektadu. {1} dja ka ten nenhun dispozitivu.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} konektadu</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} konektadu, bateria {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} konektadu. E ta kontrola {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} konektadu, bateria {1}%. E ta kontrola {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} konektadu. Nenhun komandu virtual ka ta uza-l.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} konektadu, bateria {1}%. Nenhun komandu virtual ka ta uza-l.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (sen komandu virtual)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} dispozitivu dizkonektadu: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} dispozitivu konektadu: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} dizkonekta {1} bês na un minutu</value></data>
@@ -5314,7 +5320,19 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Dexa launchers, scripts i asistentis trabadja ku PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Adisiona dispozitivu ki programas ta da.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Nómi di un dispozitivu mapiadu kantu el ta dizkonekta.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nómi di un dispozitivu mapiadu kantu el ta konekta.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nómi di un dispozitivu mapiadu i komandus virtual ki el ta kontrola, kantu el ta konekta.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Nómi di un dispozitivu kantu el ta konekta i nenhun komandu virtual ka ta uza-l.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipus di dispozitivu</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Durason i saida</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Durason</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kantu tenpu ki sobreposison di perfil, di komandu i di dispozitivu ta fika. Un dizkoneson ta fika dobru di tenpu, i Painel di kamada Shift ta fika tenpu ki si kamada ta difini.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Saida</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Janela di PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Tudu dos</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ta dizenha sobreposison dentu di un jogu, mésmu na ekrã interu izkluzivu. Overlay di menu ta parse sénpri na janela di PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ka sta ta kóre. Sobreposison ta parse la ora ki e kumesa ta kóre.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Tudu konfigurason di es pajina ta fika guardadu na perfil, pa kada perfil di jogu ten di sel.</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Dexa programas di fora</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Kuzé ki programas podi faze</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Nível</value></data>
@@ -5508,8 +5526,9 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Servidor i klienti di Model Context Protocol ki sta pa trás di konekson ku asistenti i di PadForge.exe --mcp, di Model Context Protocol a Series of LF Projects, LLC.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions i DependencyInjection.Abstractions, ki MCP C# SDK ta konstruídu riba es, di Microsoft.</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Avizu di dispozitivu dizkonektadu</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Avizu di dispozitivu konektadu</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Sobreposison di dispozitivu dizkonektadu</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Sobreposison di dispozitivu konektadu</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Sobreposison di dispozitivu ka mapiadu</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Mostra anel o grelha na ekrã timenti un menu radial o di toki sta ativu. Menus ta dispara mésmu ku sobreposison disligadu.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menu na ekrã kriadu ({0} sélula ligadu)</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menu ka ten nenhun sélula ligadu</value></data>

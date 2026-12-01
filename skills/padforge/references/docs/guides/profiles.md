@@ -384,10 +384,12 @@ A small flyout slides up from the taskbar when a controller shortcut, a Profile 
 
 | Stage | What shows |
 |---|---|
-| Profile name | The new profile's name. Two seconds. |
+| Profile name | The new profile's name, for the Duration. |
 | Initializing | **Initializing** with a flashing icon while the virtual controllers start up. |
-| Active | **Forging** with an accent-colored checkmark. The controllers are ready. Two seconds. |
-| Offline warning | After the Active stage, if one or more controllers have no online physical devices, a warning icon and **One or more controllers offline** show for another two seconds. |
+| Active | **Forging** with an accent-colored checkmark. The controllers are ready. For the Duration. |
+| Offline warning | After the Active stage, if one or more controllers have no online physical devices, a warning icon and **One or more controllers offline** show for another Duration. |
+
+The Duration is set on the **Overlays** page under Extras, 1 to 10 seconds, 2 by default. With **Output** set to **RivaTuner** or **Both**, RivaTuner Statistics Server shows the same stages inside the game, the name as **Profile: {name}**. See [Connection Overlays](../features/connection-overlays.md#where-they-show).
 
 The flyout matches the Windows 11 volume OSD styling and follows your light or dark theme.
 

@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>വെർച്വൽ കൺട്രോളറുകൾ പ്രവർത്തനക്ഷമം</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>വെർച്വൽ കൺട്രോളറുകൾ പ്രവർത്തനരഹിതം</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>ഒന്നോ അതിലധികമോ കൺട്രോളറുകൾ ഓഫ്ലൈൻ ആണ്</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>പ്രൊഫൈൽ: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>ലെയർ: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ഡിസ്കണക്റ്റ് ചെയ്തു</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ഡിസ്കണക്റ്റ് ചെയ്തു. {1}-ൽ ഇനി ഉപകരണമില്ല.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} കണക്റ്റ് ചെയ്തു</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} കണക്റ്റ് ചെയ്തു, ബാറ്ററി {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} കണക്റ്റ് ചെയ്തു. ഇത് {1}-നെ നിയന്ത്രിക്കുന്നു.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} കണക്റ്റ് ചെയ്തു, ബാറ്ററി {1}%. ഇത് {2}-നെ നിയന്ത്രിക്കുന്നു.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} കണക്റ്റ് ചെയ്തു. ഒരു വെർച്വൽ കൺട്രോളറും ഇത് ഉപയോഗിക്കുന്നില്ല.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} കണക്റ്റ് ചെയ്തു, ബാറ്ററി {1}%. ഒരു വെർച്വൽ കൺട്രോളറും ഇത് ഉപയോഗിക്കുന്നില്ല.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (വെർച്വൽ കൺട്രോളർ ഇല്ല)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} ഉപകരണങ്ങൾ ഡിസ്കണക്റ്റ് ചെയ്തു: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} ഉപകരണങ്ങൾ കണക്റ്റ് ചെയ്തു: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} ഒരു മിനിറ്റിൽ {1} തവണ വിച്ഛേദിക്കപ്പെട്ടു</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>പ്രൊഫൈൽ മാറുമ്പോൾ പ്രൊഫൈലിന്റെ പേര്.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>വെർച്വൽ കൺട്രോളറുകൾ ഇപ്പോൾ ഓണോ ഓഫോ ആയോ എന്ന്, ഷോർട്ട്കട്ടിൽ നിന്നോ മാക്രോയിൽ നിന്നോ.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>മാപ്പ് ചെയ്ത ഒരു ഉപകരണം ഡിസ്കണക്റ്റ് ആകുമ്പോൾ അതിന്റെ പേര്.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>മാപ്പ് ചെയ്ത ഒരു ഉപകരണം കണക്റ്റ് ആകുമ്പോൾ അതിന്റെ പേര്.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>മാപ്പ് ചെയ്ത ഒരു ഉപകരണം കണക്റ്റ് ആകുമ്പോൾ അതിന്റെ പേരും അത് നിയന്ത്രിക്കുന്ന വെർച്വൽ കൺട്രോളറുകളും.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>ഒരു ഉപകരണം കണക്റ്റ് ആകുമ്പോൾ, ഒരു വെർച്വൽ കൺട്രോളറും അത് ഉപയോഗിക്കുന്നില്ലെങ്കിൽ അതിന്റെ പേര്.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>ഉപകരണ തരങ്ങൾ</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ദൈർഘ്യവും ഔട്ട്പുട്ടും</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ദൈർഘ്യം</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>പ്രൊഫൈൽ, കൺട്രോളർ, ഉപകരണ ഓവർലേകൾ എത്ര നേരം നിൽക്കുമെന്ന്. ഡിസ്കണക്റ്റ് ഓവർലേ ഇരട്ടി നേരം നിൽക്കും, ഷിഫ്റ്റ് ലെയർ ഫ്ലൈഔട്ട് ആ ലെയർ നിശ്ചയിക്കുന്ന സമയം നിൽക്കും.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>ഔട്ട്പുട്ട്</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-ന്റെ വിൻഡോ</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>രണ്ടും</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server ഓവർലേകൾ ഗെയിമിനുള്ളിൽ വരയ്ക്കുന്നു, എക്സ്ക്ലൂസീവ് ഫുൾസ്ക്രീനിലും. മെനു ഓവർലേ എപ്പോഴും PadForge-ന്റെ വിൻഡോയിൽ കാണിക്കും.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server പ്രവർത്തിക്കുന്നില്ല. അത് പ്രവർത്തിച്ചാൽ ഓവർലേകൾ അവിടെ കാണിക്കും.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>ഈ പേജിലെ എല്ലാ ക്രമീകരണങ്ങളും പ്രൊഫൈലിൽ സേവ് ചെയ്യപ്പെടുന്നു, അതിനാൽ ഓരോ ഗെയിമിന്റെയും പ്രൊഫൈലിന് സ്വന്തം ക്രമീകരണങ്ങൾ ഉണ്ടാകും.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>വിലാസം പകർത്തുക</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>സ്ക്രീനിൽ സ്ഥാപിക്കുക</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>ഒരു ഫോൺ കണക്റ്റ് ചെയ്യുക</value></data>
@@ -5096,8 +5114,9 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>ഷിഫ്റ്റ് ലെയർ ഫ്ലൈഔട്ട്</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>പ്രൊഫൈൽ സ്വിച്ച് ഓവർലേ</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>കൺട്രോളറുകൾ ഓൺ അല്ലെങ്കിൽ ഓഫ്</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ഉപകരണം ഡിസ്കണക്റ്റ് ആയ അറിയിപ്പ്</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ഉപകരണം കണക്റ്റ് ആയ അറിയിപ്പ്</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ഉപകരണം ഡിസ്കണക്റ്റ് ആയ ഓവർലേ</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ഉപകരണം കണക്റ്റ് ആയ ഓവർലേ</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>മാപ്പ് ചെയ്യാത്ത ഉപകരണ ഓവർലേ</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>റേഡിയൽ അല്ലെങ്കിൽ ടച്ച് മെനു ഇടപഴകിയിരിക്കുമ്പോൾ ഓൺ-സ്ക്രീൻ റിംഗോ ഗ്രിഡോ കാണിക്കുക. ഓവർലേ ഓഫാണെങ്കിലും മെനുകൾ പ്രവർത്തിക്കും.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>ഓൺ-സ്ക്രീൻ മെനു സൃഷ്ടിച്ചു ({0} ബൈൻഡ് ചെയ്ത സെല്ലുകൾ)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>ഓൺ-സ്ക്രീൻ മെനു സൃഷ്ടിച്ചു ({0} ബൈൻഡ് ചെയ്ത സെൽ)</value></data>

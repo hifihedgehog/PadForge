@@ -123,6 +123,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Makontrola a pakompyuta ayatsidwa</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Makontrola a pakompyuta azimitsidwa</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Makontrola ena sakupezeka</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Mbiri: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Status_RemovingHIDMaestro" xml:space="preserve"><value>Kuchotsa HIDMaestro…</value></data>
   <data name="Status_HIDMaestroRemoved" xml:space="preserve"><value>HIDMaestro yachotsedwa.</value></data>
   <data name="Status_HIDMaestroRemovedRestart" xml:space="preserve"><value>HIDMaestro yachotsedwa. Windows idzamaliza kuichotsa ikadzayambanso.</value></data>
@@ -3631,7 +3633,19 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Zomwe zimaonekera</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Dzina la mbiri pamene mbiri ikusintha.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Dzina la chipangizo chokhala ndi mapu chikasiya kulumikizidwa.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Dzina la chipangizo chokhala ndi mapu chikalumikizidwa.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Dzina la chipangizo chokhala ndi mapu ndi makontrola a pakompyuta omwe chimayendetsa, chikalumikizidwa.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Dzina la chipangizo chikalumikizidwa ndipo palibe kontrola ya pakompyuta yomwe imachigwiritsa ntchito.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mitundu ya zipangizo</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Nthawi ndi malo oonetsera</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Nthawi</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Nthawi yomwe ma overlay a mbiri, a makontrola ndi a zipangizo amakhala. Overlay ya chipangizo chikachotsedwa imakhala nthawi yowirikiza kawiri, ndipo Shift Layer Flyout imakhala nthawi yomwe layer yake imakhazikitsa.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Malo oonetsera</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Zenera la PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Zonse ziwiri</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server imaonetsa ma overlay mkati mwa masewera, kuphatikizapo masewera omwe amatenga sikirini yonse paokha. Menu Overlay imaonekera nthawi zonse pa zenera la PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server sikuyenda. Ma overlay adzaonekera kumeneko ikangoyamba.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Zokonda zonse patsambali zimasungidwa mu mbiri, kotero mbiri ya masewera aliwonse imasunga zake.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Koperani adilesi</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Ikani pa sikirini</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Lumikizani foni</value></data>
@@ -4145,8 +4159,12 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="ThemeBuilder_NewTitle" xml:space="preserve"><value>Mutu watsopano</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} yachotsedwa</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} yachotsedwa. {1} ilibenso chipangizo.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} yalumikizidwa</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} yalumikizidwa, batire {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} yalumikizidwa. Imayendetsa {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} yalumikizidwa, batire {1}%. Imayendetsa {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} yalumikizidwa. Palibe kontrola ya pakompyuta yomwe imaigwiritsa ntchito.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} yalumikizidwa, batire {1}%. Palibe kontrola ya pakompyuta yomwe imaigwiritsa ntchito.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (palibe kontrola ya pakompyuta)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Zipangizo {0} zachotsedwa: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Zipangizo {0} zalumikizidwa: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} yachotsedwa kangapo mu mphindi imodzi: {1}</value></data>
@@ -5267,4 +5285,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Kuwerenga</value></data>
   <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Kutumiza zolowetsa</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Kusintha zokonda</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ya chipangizo chopanda mapu</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ya chipangizo chikachotsedwa</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya chipangizo chikalumikizidwa</value></data>
 </root>

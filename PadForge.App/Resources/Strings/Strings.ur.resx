@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ورچوئل کنٹرولرز فعال ہیں</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ورچوئل کنٹرولرز غیر فعال ہیں</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>ایک یا زیادہ کنٹرولر آف لائن ہیں</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>پروفائل: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>لیئر: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} منقطع ہو گیا</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} منقطع ہو گیا۔ {1} کے پاس اب کوئی آلہ نہیں رہا۔</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} منسلک ہو گیا</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} منسلک ہو گیا، بیٹری {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} منسلک ہو گیا۔ یہ {1} کو چلاتا ہے۔</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} منسلک ہو گیا، بیٹری {1}%۔ یہ {2} کو چلاتا ہے۔</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} منسلک ہو گیا۔ اسے کوئی ورچوئل کنٹرولر استعمال نہیں کر رہا۔</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} منسلک ہو گیا، بیٹری {1}%۔ اسے کوئی ورچوئل کنٹرولر استعمال نہیں کر رہا۔</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (کوئی ورچوئل کنٹرولر نہیں)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} آلات منقطع ہوئے: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} آلات منسلک ہوئے: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} ایک منٹ میں {1} بار منقطع ہوا</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>پروفائل بدلنے پر پروفائل کا نام۔</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ورچوئل کنٹرولرز ابھی آن ہوئے یا آف، شارٹ کٹ یا میکرو سے۔</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>میپ شدہ آلے کا نام جب وہ منقطع ہو۔</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>میپ شدہ آلے کا نام جب وہ منسلک ہو۔</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>میپ شدہ آلے کا نام اور وہ ورچوئل کنٹرولرز جنہیں وہ چلاتا ہے، جب وہ منسلک ہو۔</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>غیر میپ شدہ آلے کا نام جب وہ منسلک ہو اور کوئی ورچوئل کنٹرولر اسے استعمال نہ کرے۔</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>آلات کی اقسام</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>دورانیہ اور آؤٹ پٹ</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>دورانیہ</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>پروفائل، کنٹرولر اور آلے کے اوورلیز کتنی دیر رہتے ہیں۔ منقطع ہونے کا اوورلے دو گنا دیر رہتا ہے، اور شفٹ لیئر فلائی آؤٹ اتنی دیر رہتا ہے جتنی اس کی لیئر طے کرتی ہے۔</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>آؤٹ پٹ</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge کی ونڈو</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>دونوں</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server اوورلیز کو گیم کے اندر دکھاتا ہے، ایکسکلوسیو فل اسکرین سمیت۔ مینو اوورلے ہمیشہ PadForge کی ونڈو میں دکھایا جاتا ہے۔</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server نہیں چل رہا۔ جب وہ چلے گا تو اوورلیز وہاں دکھائے جائیں گے۔</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>اس صفحے کی ہر ترتیب پروفائل میں محفوظ ہوتی ہے، اس لیے ہر گیم کے پروفائل کی اپنی ترتیب رہتی ہے۔</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>پتہ کاپی کریں</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>اسکرین پر جگہ</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>فون منسلک کریں</value></data>
@@ -5219,8 +5237,9 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>شفٹ لیئر فلائی آؤٹ</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>پروفائل تبدیلی اوورلے</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>کنٹرولرز آن یا آف</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>آلہ منقطع ہونے کا نوٹ</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>آلہ منسلک ہونے کا نوٹ</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>آلہ منقطع ہونے کا اوورلے</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>آلہ منسلک ہونے کا اوورلے</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>غیر میپ شدہ آلے کا اوورلے</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>جب ریڈیل یا ٹچ مینو فعال ہو تو اسکرین پر حلقہ یا گرڈ دکھائیں۔ اوورلے آف ہونے پر بھی مینوز چلتے ہیں۔</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>اسکرین مینو بنایا گیا ({0} بندھے ہوئے خانے)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>اسکرین مینو بنایا گیا ({0} بندھا ہوا خانہ)</value></data>

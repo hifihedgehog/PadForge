@@ -137,6 +137,8 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontiroura dzenhema dzakabatidzwa</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontiroura dzenhema dzakadzimwa</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Kontiroura imwe kana dzakawanda hadzina kubatana</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Purofaira: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Status_RemovingHIDMaestro" xml:space="preserve"><value>Kubvisa HIDMaestro…</value></data>
   <data name="Status_HIDMaestroRemoved" xml:space="preserve"><value>HIDMaestro yabviswa.</value></data>
   <data name="Status_HIDMaestroRemovedRestart" xml:space="preserve"><value>HIDMaestro yabviswa. Windows ichapedzisa kubvisa painozotanga zvakare.</value></data>
@@ -2270,6 +2272,8 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Zviratidzo zviri pasikirini zvinoratidzwa ne-PadForge paunenge uchitamba. Kudzima chimwe hakumbochinji maitiro, kunongochinja kuti chinoratidzwa here.</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Overlay yekuchinja purofaira</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Makontiroura akabatidzwa kana kudzimwa</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay yemudziyo wabviswa</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay yemudziyo wabatanidzwa</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Ratidza mhete kana grid pasikirini menyu yeradial kana yetouch ichishanda. Menyu dzinoramba dzichipfura kunyange overlay yakadzimwa.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>menyu yepasikirini yagadzirwa (maseru akabatanidzwa: {0})</value></data>
   <data name="Workshop_Tr_MenuEmpty" xml:space="preserve"><value>menyu haina maseru akabatanidzwa</value></data>
@@ -3021,7 +3025,19 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Zvinoratidzwa</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Zita repurofaira kana purofaira yachinja.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Zita remudziyo wakamepwa kana warega kubatana.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Zita remudziyo wakamepwa kana wabatana.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Zita remudziyo wakamepwa nemakontiroura enhema aunofambisa, kana wabatana.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Zita remudziyo kana wabatana uye hapana kontiroura yenhema inoushandisa.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Marudzi emidziyo</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kureba kwenguva ne-Output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kureba kwenguva</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Nguva inogara maoverlay epurofaira, ekontiroura neemidziyo. Overlay yemudziyo wabviswa inogara kaviri nguva iyoyo, uye Shift Layer Flyout inogara nguva inogadzwa ne-layer yayo.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Hwindo re-PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Zvese zviri zviviri</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server inodhirowa maoverlay mukati memutambo, kunyange uri mu-exclusive fullscreen. Overlay yemenyu inogara ichiratidzwa muhwindo re-PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server haisi kushanda. Maoverlay anoratidzwa imomo kana yatanga kushanda.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Marongerwo ese ari papeji ino anochengetwa mupurofaira, saka purofaira yemutambo wega wega inochengeta ayo.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopa kero</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Isa pachidzitiro</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Batanidza foni</value></data>
@@ -3428,8 +3444,12 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="BlissBoxPak_RestoreAction" xml:space="preserve"><value>Dzorera</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} yabviswa</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} yabviswa. {1} haichina mudziyo.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} yabatanidzwa</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} yabatanidzwa, bhatiri {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} yabatanidzwa. Inofambisa {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} yabatanidzwa, bhatiri {1}%. Inofambisa {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} yabatanidzwa. Hapana kontiroura yenhema inoishandisa.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} yabatanidzwa, bhatiri {1}%. Hapana kontiroura yenhema inoishandisa.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (hapana kontiroura yenhema)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Midziyo {0} yabviswa: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Midziyo {0} yabatanidzwa: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} yabviswa ka-{1} muminiti imwe</value></data>
@@ -4344,4 +4364,5 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Dzorera Batidza haptics dzekudzvanya</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Dzorera simba rekudzvanya</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Simba rekurova kwega kwega. Pa100%, Steam Controller 2026 inorova zvine simba sezvainoita pachayo. Pa-DualSense kana DualShock 4, kurova kunogovana mota nekudedera kwemutambo, uye chine simba pazviri zviviri ndicho chinoridzwa.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay yemudziyo usina kumepwa</value></data>
 </root>

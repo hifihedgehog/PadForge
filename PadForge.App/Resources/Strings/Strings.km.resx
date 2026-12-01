@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>ឧបករណ៍បញ្ជានិម្មិតបានបើក</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>ឧបករណ៍បញ្ជានិម្មិតបានបិទ</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>ឧបករណ៍បញ្ជាមួយ ឬច្រើននៅក្រៅបណ្ដាញ</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>ប្រូហ្វាល់៖ {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>ស្រទាប់៖ {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} បានផ្ដាច់</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} បានផ្ដាច់។ {1} លែងមានឧបករណ៍ទៀតហើយ។</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} បានភ្ជាប់</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} បានភ្ជាប់ ថ្ម {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} បានភ្ជាប់។ វាបញ្ជា {1}។</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} បានភ្ជាប់ ថ្ម {1}%។ វាបញ្ជា {2}។</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} បានភ្ជាប់។ គ្មានឧបករណ៍បញ្ជានិម្មិតណាប្រើវាទេ។</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} បានភ្ជាប់ ថ្ម {1}%។ គ្មានឧបករណ៍បញ្ជានិម្មិតណាប្រើវាទេ។</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (គ្មានឧបករណ៍បញ្ជានិម្មិត)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>ឧបករណ៍ {0} បានផ្ដាច់៖ {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>ឧបករណ៍ {0} បានភ្ជាប់៖ {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} បានផ្ដាច់ {1} ដងក្នុងមួយនាទី</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>ឈ្មោះប្រូហ្វាល់ នៅពេលប្រូហ្វាល់ផ្លាស់ប្ដូរ។</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>ថាតើឧបករណ៍បញ្ជានិម្មិតទើបតែបើក ឬបិទ ពីផ្លូវកាត់ ឬម៉ាក្រូ។</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>ឈ្មោះឧបករណ៍ដែលបានម៉ាប នៅពេលវាផ្ដាច់។</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ឈ្មោះឧបករណ៍ដែលបានម៉ាប នៅពេលវាភ្ជាប់។</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>ឈ្មោះឧបករណ៍ដែលបានម៉ាប និងឧបករណ៍បញ្ជានិម្មិតដែលវាបញ្ជា នៅពេលវាភ្ជាប់។</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>ឈ្មោះឧបករណ៍ នៅពេលវាភ្ជាប់ ហើយគ្មានឧបករណ៍បញ្ជានិម្មិតណាប្រើវា។</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>ប្រភេទឧបករណ៍</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>រយៈពេល និងកន្លែងបង្ហាញ</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>រយៈពេល</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>រយៈពេលដែលផ្ទាំងត្រួតប្រូហ្វាល់ ឧបករណ៍បញ្ជា និងឧបករណ៍ នៅលើអេក្រង់។ ផ្ទាំងត្រួតនៃការផ្ដាច់នៅបានយូរទ្វេដង ហើយផ្ទាំងលេចឡើងស្រទាប់ប្ដូរនៅតាមរយៈពេលដែលស្រទាប់របស់វាកំណត់។</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>កន្លែងបង្ហាញ</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>បង្អួចរបស់ PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>ទាំងពីរ</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server គូរផ្ទាំងត្រួតនៅក្នុងហ្គេម រួមទាំងហ្គេមពេញអេក្រង់ផ្ដាច់មុខផងដែរ។ ផ្ទាំងត្រួតម៉ឺនុយតែងតែបង្ហាញក្នុងបង្អួចរបស់ PadForge។</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server មិនកំពុងដំណើរការទេ។ ផ្ទាំងត្រួតនឹងបង្ហាញនៅទីនោះ នៅពេលវាដំណើរការ។</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>ការកំណត់នីមួយៗនៅលើទំព័រនេះ ត្រូវរក្សាទុកក្នុងប្រូហ្វាល់ ដូច្នេះប្រូហ្វាល់របស់ហ្គេមនីមួយៗរក្សាការកំណត់ផ្ទាល់ខ្លួន។</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>ចម្លងអាសយដ្ឋាន</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>ទីតាំងលើអេក្រង់</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>ភ្ជាប់ទូរសព្ទ</value></data>
@@ -5103,8 +5121,9 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>ផ្ទាំងលេចឡើងស្រទាប់ប្ដូរ</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>ផ្ទាំងត្រួតការប្ដូរប្រូហ្វាល់</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>ឧបករណ៍បញ្ជាបើក ឬបិទ</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>សារឧបករណ៍បានផ្ដាច់</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>សារឧបករណ៍បានភ្ជាប់</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>ផ្ទាំងត្រួតឧបករណ៍បានផ្ដាច់</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>ផ្ទាំងត្រួតឧបករណ៍បានភ្ជាប់</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>ផ្ទាំងត្រួតឧបករណ៍មិនបានម៉ាប</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>បង្ហាញរង្វង់ ឬក្រឡាចត្រង្គលើអេក្រង់ ខណៈម៉ឺនុយរង្វង់ ឬម៉ឺនុយប៉ះកំពុងសកម្ម។ ម៉ឺនុយនៅតែដំណើរការពេលបិទផ្ទាំងត្រួត។</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>បានបង្កើតម៉ឺនុយលើអេក្រង់ (ក្រឡាដែលបានភ្ជាប់ {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>បានបង្កើតម៉ឺនុយលើអេក្រង់ (ក្រឡាដែលបានភ្ជាប់ {0})</value></data>

@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtuaalsed kontrollerid lubatud</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtuaalsed kontrollerid keelatud</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Üks või mitu kontrollerit on ühenduseta</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profiil: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Kiht: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ühendus katkes</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ühendus katkes. {1}: seadet pole enam.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} ühendati</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} ühendati, aku {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} ühendati. See juhib: {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} ühendati, aku {1}%. See juhib: {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} ühendati. Ükski virtuaalne kontroller seda ei kasuta.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} ühendati, aku {1}%. Ükski virtuaalne kontroller seda ei kasuta.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (virtuaalset kontrollerit pole)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Ühendus katkes {0} seadmel: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Ühendati {0} seadet: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} kaotas minuti jooksul ühenduse {1} korda</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profiili nimi, kui profiil vahetub.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Kas virtuaalsed kontrollerid lülitati just sisse või välja, otseteega või makrost.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Vastendatud seadme nimi, kui selle ühendus katkeb.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Vastendatud seadme nimi, kui see ühendatakse.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Vastendatud seadme nimi ja virtuaalsed kontrollerid, mida see juhib, kui see ühendatakse.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Seadme nimi, kui see ühendatakse ja ükski virtuaalne kontroller seda ei kasuta.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Seadmetüübid</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kestus ja väljund</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kestus</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kui kaua profiili, kontrollerite ja seadmete ülekatted püsivad. Ühenduse katkemise ülekate püsib kaks korda kauem ning Shift-kihi hüpikpaan püsib nii kaua, kui selle kiht määrab.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Väljund</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge'i aken</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Mõlemad</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server joonistab ülekatted mängu sisse, ka ainuekraanirežiimis. Menüü ülekate kuvatakse alati PadForge'i aknas.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ei tööta. Ülekatted kuvatakse seal, kui see käivitub.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Kõik selle lehe sätted salvestatakse profiili, nii et iga mängu profiil hoiab oma sätteid.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopeeri aadress</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Asukoht ekraanil</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Ühendage telefon</value></data>
@@ -5102,8 +5120,9 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Shift-kihi hüpikpaan</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profiilivahetuse ülekate</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrollerid sees või väljas</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Seadme ühenduse katkemise märge</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Seadme ühendamise märge</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Seadme ühenduse katkemise ülekate</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Seadme ühendamise ülekate</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Vastendamata seadme ülekate</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Kuvab ekraanil ringi või ruudustiku, kui radiaal- või puutemenüü on aktiivne. Menüüd käivituvad ka siis, kui ülekate on väljas.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>loodi ekraanimenüü (seotud lahtreid: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>loodi ekraanimenüü (seotud lahtreid: {0})</value></data>

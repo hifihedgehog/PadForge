@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Kontrolagailu birtualak gaituta</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Kontrolagailu birtualak desgaituta</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Kontrolagailu bat edo gehiago lineaz kanpo</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profila: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Geruza: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} deskonektatu da</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} deskonektatu da. {1} gailurik gabe geratu da.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} konektatu da</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} konektatu da, bateria %{1}</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} konektatu da. {1} kontrolatzen du.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} konektatu da, bateria %{1}. {2} kontrolatzen du.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} konektatu da. Kontrolagailu birtual batek ere ez du erabiltzen.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} konektatu da, bateria %{1}. Kontrolagailu birtual batek ere ez du erabiltzen.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (kontrolagailu birtualik ez)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} gailu deskonektatu dira: {1}</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} gailu konektatu dira: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} minutu batean {1} aldiz deskonektatu da</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Profilaren izena, profila aldatzen denean.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Kontrolagailu birtualak aktibatu edo desaktibatu berri diren, lasterbidetik edo makro batetik.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Esleitutako gailu baten izena, deskonektatzen denean.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Esleitutako gailu baten izena, konektatzen denean.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Esleitutako gailu baten izena eta kontrolatzen dituen kontrolagailu birtualak, konektatzen denean.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Gailu baten izena, konektatzen denean eta kontrolagailu birtual batek ere erabiltzen ez duenean.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Gailu motak</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Iraupena eta irteera</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Iraupena</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Profilaren, kontrolagailuen eta gailuen gainjartzeek zenbat denbora irauten duten. Deskonexio batek bi aldiz gehiago irauten du, eta Aldaketa-geruzaren oharrak bere geruzak ezartzen duen denbora irauten du.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Irteera</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-ren leihoa</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Biak</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server-ek jokoaren barruan marrazten ditu gainjartzeak, pantaila osoko modu esklusiboan ere. Menuaren gainjartzea beti PadForge-ren leihoan erakusten da.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server ez dago martxan. Martxan jartzen denean, gainjartzeak bertan erakutsiko dira.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Orri honetako ezarpen guztiak profilean gordetzen dira, beraz joko bakoitzaren profilak berea du.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopiatu helbidea</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Kokatu pantailan</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Konektatu telefono bat</value></data>
@@ -5102,8 +5120,9 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Aldaketa-geruzaren oharra</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Profil-aldaketaren gainjartzea</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Kontrolagailuak aktibatuta edo desaktibatuta</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Gailu deskonektatuaren oharra</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Gailu konektatuaren oharra</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Gailu deskonektatuaren gainjartzea</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Gailu konektatuaren gainjartzea</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Esleitu gabeko gailuaren gainjartzea</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Erakutsi pantailako eraztuna edo sareta menu erradial edo ukitu bidezko bat aktibo dagoenean. Menuek gainjartzea desaktibatuta ere jarraitzen dute funtzionatzen.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>pantailako menua sortu da ({0} gelaxka esleituta)</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>pantailako menua sortu da ({0} gelaxka esleituta)</value></data>

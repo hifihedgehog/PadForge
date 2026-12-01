@@ -1949,7 +1949,19 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Na yaca ni profile ni veisau na profile.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ke ra sa qai vakacilavi se vakamatei na controller vakaivakarau, mai na shortcut se dua na macro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Na yaca ni dua na iyaya e map ni sa sega ni semati.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Na yaca ni dua na iyaya e map ni sema.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Na yaca ni dua na iyaya e map kei na controller vakaivakarau e lewa, ni sema.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Na yaca ni dua na iyaya ni sema ka sega ni dua na controller vakaivakarau e vakayagataka.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mataqali iyaya</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Balavu ni gauna kei na output</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Balavu ni gauna</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Na balavu ni gauna e tiko kina na overlay ni profile, ni controller kei na iyaya. E tiko vakarua na balavu na overlay ni iyaya e sega ni semati, ia na Shift Layer Flyout e tiko ena gauna e lewa na kena layer.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Window ni PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Ruarua</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>E vakaraitaka na RivaTuner Statistics Server na overlay ena loma ni qito, wili kina na exclusive fullscreen. E vakaraitaki tiko ga na Menu Overlay ena window ni PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>E sega ni cakacaka tiko na RivaTuner Statistics Server. Na overlay ena vakaraitaki kina ni sa cakacaka.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Na setting kece ena tabana oqo e maroroi ena profile, me tiko kina vua na profile ni qito yadua na nona setting.</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Semata e dua na talevoni</value></data>
   <data name="Extras_WebController_Step1" xml:space="preserve"><value>Biuta na talevoni ena network e tiko kina na PC oqo.</value></data>
   <data name="Extras_WebController_Step2" xml:space="preserve"><value>Scan na code ena nona kamera.</value></data>
@@ -2180,8 +2192,16 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Vakayagataki na controller vakaivakarau</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Sega ni vakayagataki na controller vakaivakarau</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>E dua se vica na controller e sega ni semati</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Profile: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Layer: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} sa sega ni semati</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Sa sega ni semati na {0}. Sa sega tale ni dua na iyaya e tu vei {1}.</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} sa semati. E lewa na {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} sa semati, bateri {1}%. E lewa na {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} sa semati. E sega ni dua na controller vakaivakarau e vakayagataka.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} sa semati, bateri {1}%. E sega ni dua na controller vakaivakarau e vakayagataka.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (sega na controller vakaivakarau)</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>Bokoca na {0}?</value></data>
   <data name="Profiles_DeleteConfirmGames" xml:space="preserve"><value>Ena kau tani na profile kei na nona lawa ni auto-switch. E sega ni rawa ni vakalesui.</value></data>
   <data name="Profiles_DeleteConfirmNoGames" xml:space="preserve"><value>Ena kau tani na profile. E sega ni rawa ni vakalesui.</value></data>
@@ -2511,8 +2531,6 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="DevObj_ConsumerMenuRight" xml:space="preserve"><value>Menu matau</value></data>
   <data name="DevObj_ConsumerMediaStop" xml:space="preserve"><value>Tarova</value></data>
   <data name="DevObj_ConsumerEmail" xml:space="preserve"><value>Imeli</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} sa semati</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} sa semati, bateri {1}%</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Sa sega ni semati e {0} na iyaya: {1}</value></data>
   <data name="Plugins_Replay_Play" xml:space="preserve"><value>Vakaraitaka</value></data>
   <data name="Plugins_Replay_Repeat" xml:space="preserve"><value>Vakaruataka</value></data>
@@ -3249,4 +3267,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Reset na Vakayacora na Yavavala ni kiliki</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Reset na Kaukaua ni kiliki</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Na kaukaua ni tuki yadua. Ena 100%, e tuki na Steam Controller 2026 me kaukaua me vaka na nona tuki vakataki koya. Ena DualSense se DualShock 4, e veiwaseitaka na tuki na motor kei na yavavala ni qito, ka na vakatagi na kena e kaukaua cake vei rau.</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ni iyaya e sega ni map</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ni iyaya e sega ni semati</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ni iyaya e semati</value></data>
 </root>

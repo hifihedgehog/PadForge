@@ -191,10 +191,16 @@
   <data name="Main_VCsEnabled" xml:space="preserve"><value>Віртуальныя кантролеры ўключаны</value></data>
   <data name="Main_VCsDisabled" xml:space="preserve"><value>Віртуальныя кантролеры выключаны</value></data>
   <data name="Main_ControllersOffline" xml:space="preserve"><value>Адзін або некалькі кантролераў адключаны</value></data>
+  <data name="Main_ProfileLine_Format" xml:space="preserve"><value>Профіль: {0}</value></data>
+  <data name="Main_LayerLine_Format" xml:space="preserve"><value>Слой: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} адключана</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} адключана. У {1} не засталося прылад.</value></data>
-  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} падключана</value></data>
-  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} падключана, зарад {1}%</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} падключана. Яна кіруе віртуальнымі кантролерамі: {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} падключана, зарад {1}%. Яна кіруе віртуальнымі кантролерамі: {2}.</value></data>
+  <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} падключана. Ніводны віртуальны кантролер яе не выкарыстоўвае.</value></data>
+  <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} падключана, зарад {1}%. Ніводны віртуальны кантролер яе не выкарыстоўвае.</value></data>
+  <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Main_DeviceUnusedNamed_Format" xml:space="preserve"><value>{0} (без віртуальнага кантролера)</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Адключана прылад: {0} ({1})</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Падключана прылад: {0} ({1})</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0}: адключэнняў за хвіліну {1}</value></data>
@@ -478,7 +484,19 @@
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Назва профілю, калі профіль змяняецца.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ці толькі што ўключыліся або выключыліся віртуальныя кантролеры, праз спалучэнне клавіш або макрас.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Назва прызначанай прылады, калі яна адключаецца.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Назва прызначанай прылады, калі яна падключаецца.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Назва прызначанай прылады і віртуальных кантролераў, якімі яна кіруе, калі яна падключаецца.</value></data>
+  <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Назва прылады, калі яна падключаецца і ніводны віртуальны кантролер яе не выкарыстоўвае.</value></data>
+  <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Тыпы прылад</value></data>
+  <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Працягласць і вывад</value></data>
+  <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Працягласць</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Як доўга застаюцца накладкі профілю, кантролераў і прылад. Адключэнне застаецца ўдвая даўжэй, а Усплывае слой зруху застаецца столькі, колькі задае яго слой.</value></data>
+  <data name="Extras_Overlays_Output" xml:space="preserve"><value>Вывад</value></data>
+  <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Акно PadForge</value></data>
+  <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
+  <data name="Extras_Overlays_Output_Both" xml:space="preserve"><value>Абодва</value></data>
+  <data name="Extras_Overlays_OutputNote" xml:space="preserve"><value>RivaTuner Statistics Server малюе накладкі ўнутры гульні, у тым ліку ў поўнаэкранным рэжыме. Накладка меню заўсёды паказваецца ў акне PadForge.</value></data>
+  <data name="Extras_Overlays_RivaTunerNotRunning" xml:space="preserve"><value>RivaTuner Statistics Server не запушчаны. Накладкі будуць паказвацца там, калі ён запусціцца.</value></data>
+  <data name="Extras_Overlays_SavedInProfile" xml:space="preserve"><value>Кожная налада на гэтай старонцы захоўваецца ў профілі, таму профіль кожнай гульні мае свае ўласныя.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Капіраваць адрас</value></data>
   <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Месца на экране</value></data>
   <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Падключэнне тэлефона</value></data>
@@ -5219,8 +5237,9 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Усплывае слой зруху</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Накладка пераключэння профілю</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Кантролеры ўключаны або выключаны</value></data>
-  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Апавяшчэнне пра адключэнне прылады</value></data>
-  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Апавяшчэнне пра падключэнне прылады</value></data>
+  <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Накладка адключэння прылады</value></data>
+  <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Накладка падключэння прылады</value></data>
+  <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Накладка непрызначанай прылады</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Паказваць экраннае кола або сетку, пакуль актыўнае радыяльнае або сэнсарнае меню. Меню спрацоўваюць і пры выключанай накладцы.</value></data>
   <data name="Workshop_Tr_MenuEmitted" xml:space="preserve"><value>экраннае меню створана (прывязаных ячэек: {0})</value></data>
   <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>экраннае меню створана (прывязаных ячэек: {0})</value></data>

@@ -60,6 +60,8 @@ namespace PadForge.Tests
                 return ShortDisable ? Enabled.Count - 1 : Enabled.Count;
             }
 
+            internal bool BeginGrace() => Coordinator.BeginRefusalGrace(Disable);
+
             internal PsmPatchRequestResult Enable() => Coordinator.Apply(true, () =>
             {
                 EnableCalls++;
@@ -553,6 +555,72 @@ namespace PadForge.Tests
                     Assert.True(entrant.Join(Bound));
                 scan?.Dispose();
             }
+        }
+
+        // ── #602: the grace after BthPS3 refuses a pad outside the PS3 family ──
+
+        [Fact]
+        public void RefusalGrace_TurnsEveryFilterInstanceOff_Once()
+        {
+            // Two instances for one radio, as after a radio restart on
+            // 2026-12-01: BthPS3 turns off instance 0 only, so the grace must
+            // turn off every instance or the refused pad's retry is still
+            // rewritten and refused again.
+            var rig = new Rig();
+            Assert.True(rig.BeginGrace());
+            Assert.All(rig.Enabled, Assert.False);
+            Assert.Equal(1, rig.DisableCalls);
+            Assert.True(rig.Coordinator.InRefusalGrace);
+
+            // The grace's own disable writes the saved state again, and those
+            // notices must not start a second grace.
+            Assert.False(rig.BeginGrace());
+            Assert.Equal(1, rig.DisableCalls);
+        }
+
+        [Fact]
+        public void RefusalGrace_EndsWhenPatchingIsTurnedBackOn()
+        {
+            var rig = new Rig();
+            Assert.True(rig.BeginGrace());
+            var result = rig.Enable();
+            Assert.False(result.Deferred);
+            Assert.All(rig.Enabled, Assert.True);
+            Assert.False(rig.Coordinator.InRefusalGrace);
+
+            // The next refusal is answered again.
+            Assert.True(rig.BeginGrace());
+            Assert.Equal(2, rig.DisableCalls);
+        }
+
+        [Fact]
+        public void RefusalGrace_EndsWhenItsTimerEndsIt()
+        {
+            var rig = new Rig();
+            Assert.True(rig.BeginGrace());
+            rig.Coordinator.EndRefusalGrace();
+            Assert.False(rig.Coordinator.InRefusalGrace);
+            Assert.True(rig.BeginGrace());
+        }
+
+        [Fact]
+        public void RefusalGrace_NeverStarts_WhileAWiiScanHoldsPatchingOff()
+        {
+            var rig = new Rig();
+            using var scan = rig.Coordinator.Suspend();
+            Assert.False(rig.BeginGrace());
+            Assert.Equal(0, rig.DisableCalls);
+            Assert.False(rig.Coordinator.InRefusalGrace);
+        }
+
+        [Fact]
+        public void RefusalGrace_AFailedDisable_LeavesNoGraceBehind()
+        {
+            var rig = new Rig();
+            Assert.Throws<InvalidOperationException>(() =>
+                rig.Coordinator.BeginRefusalGrace(() => throw new InvalidOperationException()));
+            Assert.False(rig.Coordinator.InRefusalGrace);
+            Assert.True(rig.BeginGrace());
         }
     }
 }

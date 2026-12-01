@@ -510,6 +510,13 @@ namespace PadForge
                 catch { /* best effort. an update must never block launch */ }
                 try { PadForge.Services.Ds3PairingService.ReconcilePsmPatchForCrashSafety("startup"); }
                 catch { /* best effort. mitigation must never block launch */ }
+                // BthPS3 turns patching off when it refuses a DualShock 4 or a
+                // DualSense, and PadForge, which owns the patch, answers with a
+                // grace: patching off on every filter instance, then back on
+                // (#602). The watch starts after the upgrade and the reconcile,
+                // whose deliberate changes it must not answer.
+                try { PadForge.Services.Ds3PairingService.StartPsmAutoDisableWatch(); }
+                catch { /* best effort. the watch must never block launch */ }
             });
 
             // Capture the pre-override UI culture first: this is the

@@ -877,6 +877,67 @@ namespace PadForge.Services
             finally { CloseHandle(h); }
         }
 
+        /// <summary>True while a Wii pairing scan holds PSM patching off. Its
+        /// end reconciles the policy, so nothing else turns patching back on
+        /// meanwhile.</summary>
+        internal static bool PsmEnablingSuspended => PsmCoordinator.IsSuspended;
+
+        /// <summary>Starts the grace after BthPS3 refused a pad outside the
+        /// PlayStation 3 family (#602): patching off on every filter instance,
+        /// through the coordinator. BthPS3 itself turns off instance 0 only
+        /// (L2CAP.Connect.c:235-238), and a radio restart can leave an older
+        /// instance listed ahead of the live one (2026-12-01: two instances for
+        /// one radio, both reporting its link), so only a sweep of every index
+        /// reaches the instance that rewrites the retry. False when a grace
+        /// already runs or a Wii scan holds patching off.</summary>
+        internal static bool BeginPsmRefusalGrace(Action<string> log)
+        {
+            var messages = new System.Collections.Generic.List<string>();
+            bool began = PsmCoordinator.BeginRefusalGrace(() => SetPsmPatchingCore(false, messages.Add, 0));
+            foreach (string message in messages) log?.Invoke(message);
+            return began;
+        }
+
+        /// <summary>Ends the grace, so the next refusal is answered again.</summary>
+        internal static void EndPsmRefusalGrace() => PsmCoordinator.EndRefusalGrace();
+
+        /// <summary>The device keys, under HKLM, of the Bluetooth radios the PSM
+        /// filter keeps its patch state in: each present Bluetooth-class
+        /// devnode whose Device Parameters key holds
+        /// <see cref="PsmAutoDisableWatch.PatchValue"/>. The filter reads the
+        /// value when it attaches and writes it on every change
+        /// (BthPS3PSM Device.c:255, Sideband.c:614). Read-only.</summary>
+        internal static System.Collections.Generic.List<string> PsmRadioKeyPaths()
+        {
+            var paths = new System.Collections.Generic.List<string>();
+            Guid cls = BluetoothClass;
+            IntPtr set = SetupDiGetClassDevs(ref cls, IntPtr.Zero, IntPtr.Zero, DIGCF_PRESENT);
+            if (set == IntPtr.Zero || set == new IntPtr(-1)) return paths;
+            try
+            {
+                var dev = new SP_DEVINFO_DATA { cbSize = Marshal.SizeOf<SP_DEVINFO_DATA>() };
+                var id = new System.Text.StringBuilder(512);
+                for (int i = 0; SetupDiEnumDeviceInfo(set, i, ref dev); i++)
+                {
+                    id.Clear();
+                    if (!SetupDiGetDeviceInstanceId(set, ref dev, id, id.Capacity, out _)) continue;
+                    string path = @"SYSTEM\CurrentControlSet\Enum\" + id + @"\Device Parameters";
+                    try
+                    {
+                        using var key = Registry.LocalMachine.OpenSubKey(path);
+                        if (key?.GetValue(PsmAutoDisableWatch.PatchValue) != null) paths.Add(path);
+                    }
+                    catch { /* a radio whose key cannot be read is not watched */ }
+                }
+            }
+            finally { SetupDiDestroyDeviceInfoList(set); }
+            return paths;
+        }
+
+        [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern bool SetupDiGetDeviceInstanceId(IntPtr set, ref SP_DEVINFO_DATA data,
+            System.Text.StringBuilder id, int size, out int required);
+
         /// <summary>True when an INBOX Bluetooth HID child for a DS3 is
         /// present (BTHENUM hardware id carrying VID&amp;0002054C_PID&amp;0268).
         /// Its appearance right after a PS press is the smoking gun for a

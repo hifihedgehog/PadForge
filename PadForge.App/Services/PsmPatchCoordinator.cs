@@ -6,9 +6,11 @@ namespace PadForge.Services
     internal readonly record struct PsmPatchRequestResult(int AppliedRadios, bool Deferred);
 
     /// <summary>
-    /// Prevents this process from enabling PSM rewriting during Wii pairing.
-    /// Readback observes external changes. It cannot drain kernel callbacks or
-    /// prevent another process or the driver from changing the filter.
+    /// Prevents this process from enabling PSM rewriting during Wii pairing,
+    /// and holds the grace after BthPS3 refuses a pad outside the PlayStation
+    /// 3 family (#602). Readback observes external changes. It cannot drain
+    /// kernel callbacks or prevent another process or the driver from
+    /// changing the filter.
     /// </summary>
     internal sealed class PsmPatchCoordinator
     {
@@ -23,6 +25,7 @@ namespace PadForge.Services
         private bool _restoreNeeded;
         private PsmPatchSnapshot _baseline;
         private string _failure;
+        private bool _refusalGrace;
 
         internal PsmPatchCoordinator(Func<PsmPatchSnapshot> read, Func<int> disable,
             Func<bool> allowAbsent, Action restorePolicy)
@@ -36,6 +39,42 @@ namespace PadForge.Services
         internal bool IsSuspended
         {
             get { lock (_sync) return _users != 0; }
+        }
+
+        /// <summary>True from a refusal's disable until patching is turned
+        /// back on or the grace's timer ends it.</summary>
+        internal bool InRefusalGrace
+        {
+            get { lock (_sync) return _refusalGrace; }
+        }
+
+        /// <summary>Starts the grace after BthPS3 refused a pad: turns
+        /// patching off on every filter instance through
+        /// <paramref name="disableAll"/>, so the refused pad's retry reaches
+        /// Windows. False, with nothing done, while a grace already runs (the
+        /// grace's own disable writes the saved state again) or while a Wii
+        /// scan holds patching off. Serialized with every enable and disable
+        /// this process makes.</summary>
+        internal bool BeginRefusalGrace(Func<int> disableAll)
+        {
+            lock (_sync)
+            {
+                if (_users != 0 || _refusalGrace) return false;
+                _refusalGrace = true;
+                try { disableAll(); }
+                catch
+                {
+                    _refusalGrace = false;
+                    throw;
+                }
+                return true;
+            }
+        }
+
+        /// <summary>Ends the grace, so the next refusal is answered again.</summary>
+        internal void EndRefusalGrace()
+        {
+            lock (_sync) _refusalGrace = false;
         }
 
         internal Suspension Suspend()
@@ -63,6 +102,9 @@ namespace PadForge.Services
                 {
                     return new(0, true);
                 }
+                // Patching turned back on ends a refusal grace, whoever turns
+                // it on, so the next refusal is answered again.
+                if (enable) _refusalGrace = false;
                 return new(apply(), false);
             }
         }

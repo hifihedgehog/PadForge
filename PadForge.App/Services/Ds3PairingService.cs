@@ -202,17 +202,7 @@ namespace PadForge.Services
             try
             {
                 if (!Ds3DriverInstaller.IsBthPs3Installed()) return true;
-                bool dshm = Ds3DriverInstaller.IsDsHidMiniInstalled();
-                // "Is there a DS3 here" is NOT the same question as "did PadForge
-                // pair one" (#265). A pad paired outside our ceremony leaves no
-                // BTHPORT record at all, because BthPS3 identifies by remote name
-                // and the pairing lives inside the controller. Asking only
-                // AnyDs3Paired disarms patching on those machines and the pad
-                // silently stops connecting, so the durable devnode marker counts
-                // too.
-                bool paired = AnyBthPs3FamilyPaired();
-                bool hasNode = Ds3DriverInstaller.MachineHasDs3()
-                            || Ds3DriverInstaller.MachineHasMoveFamily();
+                var (dshm, paired, hasNode) = ReadPsmPolicyInputs();
                 var (takeOwnership, wantPatching) = PsmPatchPolicy(dshm, paired, hasNode);
                 if (takeOwnership)
                     Ds3DriverInstaller.EnsurePadForgeOwnsPsmPatch();
@@ -228,6 +218,9 @@ namespace PadForge.Services
                 // filter that is not attached is already not patching.
                 var request = Ds3DriverInstaller.RequestPsmPatching(
                     wantPatching, LogLine, wantPatching ? 20000 : 0);
+                // A radio paired or attached since the watch began is watched
+                // from here on (#602).
+                s_patchWatch?.Refresh();
                 if (request.Deferred) return false;
                 if (wantPatching && request.AppliedRadios == 0)
                 {
@@ -237,6 +230,117 @@ namespace PadForge.Services
                 return true;
             }
             catch (Exception ex) { LogLine("PSM patch reconcile failed: " + ex.Message); return false; }
+        }
+
+        /// <summary>The policy's inputs, read now. "Is there a DS3 here" is
+        /// NOT the same question as "did PadForge pair one" (#265). A pad
+        /// paired outside our ceremony leaves no BTHPORT record at all,
+        /// because BthPS3 identifies by remote name and the pairing lives
+        /// inside the controller. Asking only AnyDs3Paired disarms patching on
+        /// those machines and the pad silently stops connecting, so the
+        /// durable devnode marker counts too.</summary>
+        private static (bool DsHidMini, bool Paired, bool HasNode) ReadPsmPolicyInputs()
+            => (Ds3DriverInstaller.IsDsHidMiniInstalled(),
+                AnyBthPs3FamilyPaired(),
+                Ds3DriverInstaller.MachineHasDs3() || Ds3DriverInstaller.MachineHasMoveFamily());
+
+        // ── the grace after BthPS3 refuses a pad (#602) ─────────────────────
+        // BthPS3 refuses an incoming HID connection from a pad outside the
+        // PlayStation 3 family, a DualShock 4 or a DualSense, and turns
+        // patching off on filter instance 0 so the pad's retry reaches
+        // Windows' own HID stack (L2CAP.Connect.c:215-279). Its own timer
+        // turns patching back on AutoEnableFilterDelay seconds later only
+        // while AutoEnableFilter is set, and PadForge clears that value when
+        // it owns the patch (EnsurePadForgeOwnsPsmPatch). So after a DualShock
+        // 4 or a DualSense connected, a DualShock 3 was refused until PadForge
+        // started again. BthPS3's documentation describes the timer as the
+        // way the two coexist and says an owner that turns it off controls
+        // the filter itself (Driver-Configuration-Utility-Explained.md).
+        // PadForge does, with two differences from the driver's timer: the
+        // refusal turns patching off on every filter instance, and the grace
+        // lasts at least 15 s.
+
+        private static PsmAutoDisableWatch s_patchWatch;
+        private static System.Threading.Timer s_rearmTimer;
+        private static readonly object s_rearmSync = new();
+
+        /// <summary>Whether a radio's patching, found off, is a refusal
+        /// PadForge answers with a grace and then turns back on: only when
+        /// PadForge owns the patch, the policy wants it on, and no Wii scan
+        /// holds it off. On a DsHidMini machine the driver turns it back on
+        /// itself, since AutoEnableFilter is left set there, and a Wii scan's
+        /// end reconciles the policy. PadForge's own disable, made because no
+        /// PlayStation 3 family pad is here, is not turned back on.</summary>
+        internal static bool ShouldRearmPsmPatch(bool patchOff, bool padForgeOwnsPatch,
+            bool policyWantsPatching, bool wiiScanHoldsItOff)
+            => patchOff && padForgeOwnsPatch && policyWantsPatching && !wiiScanHoldsItOff;
+
+        /// <summary>The grace before patching is turned back on: the driver's
+        /// own AutoEnableFilterDelay (Bluetooth.Context.c:298, 10 s by default,
+        /// BthPS3.inf installs 10), never under 15 s and never over 60 s. A
+        /// DualSense retried 2.6 s to 9.0 s after each of nine refusals on the
+        /// owner's PC (System log, 2026-11-27 to 12-01), so 10 s left it one
+        /// second, and BthPS3's documentation says to raise the delay when a
+        /// pad has trouble connecting. A longer delay set in BthPS3's own tool
+        /// is kept.</summary>
+        internal static int PsmRearmDelayMs(object configured)
+            => Math.Clamp(configured is int seconds ? seconds : 10, 15, 60) * 1000;
+
+        /// <summary>Starts watching the radios' patch state, once, after the
+        /// startup upgrade and reconcile. No-op without BthPS3.</summary>
+        public static void StartPsmAutoDisableWatch()
+        {
+            if (!Ds3DriverInstaller.IsBthPs3Installed()) return;
+            lock (s_rearmSync)
+            {
+                if (s_patchWatch != null) return;
+                s_patchWatch = PsmAutoDisableWatch.StartForRadios(OnPsmPatchTurnedOff);
+            }
+        }
+
+        private static void OnPsmPatchTurnedOff(string radioKey)
+        {
+            var (dshm, paired, hasNode) = ReadPsmPolicyInputs();
+            var (takeOwnership, wantPatching) = PsmPatchPolicy(dshm, paired, hasNode);
+            if (!ShouldRearmPsmPatch(true, takeOwnership, wantPatching, Ds3DriverInstaller.PsmEnablingSuspended))
+                return;
+            // Every filter instance off, at once, or the refused pad's retry
+            // can meet an instance BthPS3 did not reach and be refused again,
+            // endlessly (13 refusals in a row on 2026-12-01). A notice that
+            // finds a grace already running is the grace's own disable.
+            if (!Ds3DriverInstaller.BeginPsmRefusalGrace(LogLine))
+                return;
+            int delay = PsmRearmDelayMs(ReadAutoEnableFilterDelay());
+            LogLine($"PSM patching turned off on {radioKey} by a request PadForge did not send, "
+                    + $"as BthPS3 sends when it refuses a pad. Patching is off on every filter "
+                    + $"instance and comes back on in {delay / 1000} s.");
+            lock (s_rearmSync)
+            {
+                s_rearmTimer ??= new System.Threading.Timer(_ => RearmPsmPatchNow());
+                s_rearmTimer.Change(delay, System.Threading.Timeout.Infinite);
+            }
+        }
+
+        private static void RearmPsmPatchNow()
+        {
+            lock (_radioGate)
+            {
+                // Ended first, so a refusal that follows the reconcile's
+                // enable starts a grace of its own.
+                Ds3DriverInstaller.EndPsmRefusalGrace();
+                ReconcilePsmPatchForCrashSafety("auto-disabled");
+            }
+        }
+
+        private static object ReadAutoEnableFilterDelay()
+        {
+            try
+            {
+                using var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(
+                    @"SYSTEM\CurrentControlSet\Services\BthPS3\Parameters");
+                return key?.GetValue("AutoEnableFilterDelay");
+            }
+            catch { return null; }
         }
 
         /// <summary>Launch: replaces an older BthPS3 install with the bundle

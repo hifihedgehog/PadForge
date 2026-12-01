@@ -32,13 +32,19 @@ namespace PadForge.Engine.Touchpad
     /// Confirms a pad's click edges for click haptics (#622): one click
     /// when the pad goes down and one when it comes up, as the Steam
     /// Controller 2026's own lizard mode plays them, the same click on
-    /// either edge (sc26re app/src/haptics.c:805-819). The raw click bit
-    /// chatters, so each edge waits for the click to hold its new state:
-    /// SteamlessController's measured debounce, 2 frames for a press and 4
-    /// for a release at 250 Hz, "~8ms" and "~16ms" by its own comments,
-    /// against a deliberate gap it measured at 18 frames (0feaf61,
-    /// ControllerManager.cpp:256-269). PadForge's poll runs at its own
-    /// rate, so the frames are held here as time.
+    /// either edge (sc26re app/src/haptics.c:805-819). Each edge waits for
+    /// the click to hold its new state: SteamlessController's measured
+    /// wait, 2 frames for a press and 4 for a release at 250 Hz, "~8ms"
+    /// and "~16ms" by its own comments, against a deliberate gap its probe
+    /// measured at 18 frames (0feaf61, ControllerManager.cpp:256-269).
+    /// PadForge's poll runs at its own rate, so the frames are held here
+    /// as time. SteamlessController feeds that wait a press it reads from
+    /// contact area, because the firmware's click bit missed over half of
+    /// a thumb's presses (ControllerManager.cpp:1698-1703,
+    /// TrackpadConfig.h:171-175). PadForge feeds it the click bit, the one
+    /// Touchpad Click reads, so the click felt is always the press a
+    /// mapping sees. <see cref="SwipeHapticsEvaluator"/> keys its restart
+    /// and its release quiet on the same confirmed edges.
     /// </summary>
     public static class ClickHapticsEvaluator
     {

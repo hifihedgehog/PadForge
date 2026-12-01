@@ -194,26 +194,28 @@ namespace PadForge.Tests
         {
             // #622: the 2026 pad's lizard mode ticks while a pad is held
             // (sc26re app/src/haptics.c:772-802). The press restarts the
-            // travel, so the press itself never ticks.
+            // travel once it is confirmed, and nothing counts while it waits,
+            // so the press itself never ticks.
             var st = new SwipeHapticsState();
             var pad = Pad();
             SetFinger(pad, 0, true, 0.10f, 0.5f, 1);
-            Step(st, pad); // seed
+            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 1)); // seed
             SetFinger(pad, 0, true, 0.10f + Tick * 0.9f, 0.5f, 1);
-            Assert.Equal(0, Step(st, pad)); // 90% banked
+            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 2)); // 90% banked
 
-            // The press frame moves 60% more: without the restart that would
-            // be 150%, a tick on the click.
+            // The press moves 60% more: counted, that would be 150%, a tick
+            // on the click.
             pad.Clicked = true;
             SetFinger(pad, 0, true, 0.10f + Tick * 1.5f, 0.5f, 1);
-            Assert.Equal(0, Step(st, pad));
+            for (long t = 3; t <= 11; t++)
+                Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, t)); // confirmed at 11
 
-            // Held, the finger keeps traveling and ticks once it has gone
-            // a detent from where the press landed.
+            // Held, the finger keeps traveling and ticks once it has gone a
+            // detent from where the press landed.
             SetFinger(pad, 0, true, 0.10f + Tick * 2.1f, 0.5f, 1);
-            Assert.Equal(0, Step(st, pad));
+            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 12));
             SetFinger(pad, 0, true, 0.10f + Tick * 2.7f, 0.5f, 1);
-            Assert.Equal(1, Step(st, pad));
+            Assert.Equal(1, SwipeHapticsEvaluator.Update(st, pad, 13));
         }
 
         [Fact]
@@ -224,28 +226,84 @@ namespace PadForge.Tests
             SetFinger(pad, 0, true, 0.10f, 0.5f, 1);
             Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 1)); // seed
             pad.Clicked = true;
-            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 2)); // press
+            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 2));
+            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 10)); // press confirmed
 
-            // Release at 100 ms: no tick until 280 ms, however far the
-            // peeling thumb's centroid jumps.
+            // Let go at 100 ms, confirmed at 116: no tick until 296, however
+            // far the peeling thumb's centroid jumps.
             pad.Clicked = false;
             float x = 0.10f;
             Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 100));
-            foreach (long t in new long[] { 101, 150, 200, 279 })
+            foreach (long t in new long[] { 108, 116, 150, 200, 295 })
             {
                 x += Tick * 0.9f;
                 SetFinger(pad, 0, true, x, 0.5f, 1);
                 Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, t));
             }
             Assert.Equal(180, SwipeHapticsEvaluator.ReleaseQuietMs);
+            Assert.Equal(296, st.QuietUntilMs);
 
-            // From 280 ms travel counts again, from where the thumb was.
+            // From 296 ms travel counts again, from where the thumb was.
             x += Tick * 0.5f;
             SetFinger(pad, 0, true, x, 0.5f, 1);
-            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 280));
+            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 296));
             x += Tick * 0.6f;
             SetFinger(pad, 0, true, x, 0.5f, 1);
-            Assert.Equal(1, SwipeHapticsEvaluator.Update(st, pad, 281));
+            Assert.Equal(1, SwipeHapticsEvaluator.Update(st, pad, 297));
+        }
+
+        // A zigzag that moves 0.4 of a detent every reading, one reading a
+        // millisecond: a steady drag, a tick every 2.5 ms.
+        private static float Zig(long i) => (i & 1) == 0 ? 0.4f : 0.4f + Tick * 0.4f;
+
+        private static int Drag(SwipeHapticsState st, TouchpadInputState pad, ref long t, int ms)
+        {
+            int ticks = 0;
+            for (int i = 0; i < ms; i++)
+            {
+                ++t;
+                SetFinger(pad, 0, true, Zig(t), 0.5f, 1);
+                ticks += SwipeHapticsEvaluator.Update(st, pad, t);
+            }
+            return ticks;
+        }
+
+        [Fact]
+        public void HeldDrag_ClickDipShorterThanTheConfirm_KeepsTicking()
+        {
+            // The click bit can dip for a few milliseconds while a pad is
+            // held ("even if the bit chatters low", SteamlessController
+            // 0feaf61 ControllerManager.cpp:1830-1831). A dip shorter than the
+            // release wait is no release, so ticks keep coming.
+            var st = new SwipeHapticsState();
+            var pad = Pad();
+            long t = 0;
+            Drag(st, pad, ref t, 1); // seed
+            pad.Clicked = true;
+            Drag(st, pad, ref t, 20); // the press settles
+            Assert.True(Drag(st, pad, ref t, 50) >= 15, "a held drag ticks");
+
+            pad.Clicked = false;
+            Drag(st, pad, ref t, 10); // a 10 ms dip
+            pad.Clicked = true;
+            int after = Drag(st, pad, ref t, 50);
+            Assert.True(after >= 15, "after the dip the drag ticked " + after);
+        }
+
+        [Fact]
+        public void LightSwipe_ClickBlipShorterThanTheConfirm_KeepsTicking()
+        {
+            // A light swipe that brushes the pad's threshold for 5 ms is no
+            // press, so it neither restarts the travel nor holds ticks back.
+            var st = new SwipeHapticsState();
+            var pad = Pad();
+            long t = 0;
+            Drag(st, pad, ref t, 21);
+            pad.Clicked = true;
+            Drag(st, pad, ref t, 5); // a 5 ms blip
+            pad.Clicked = false;
+            int after = Drag(st, pad, ref t, 50);
+            Assert.True(after >= 15, "after the blip the swipe ticked " + after);
         }
 
         [Fact]
@@ -255,16 +313,19 @@ namespace PadForge.Tests
             var pad = Pad();
             SetFinger(pad, 0, true, 0.10f, 0.5f, 1);
             pad.Clicked = true;
-            SwipeHapticsEvaluator.Update(st, pad, 1);
+            SwipeHapticsEvaluator.Update(st, pad, 1); // the first reading seeds a held click
+            Assert.True(st.Click.Held);
             pad.Clicked = false;
-            SwipeHapticsEvaluator.Update(st, pad, 2); // release: quiet until 182
-            Assert.Equal(182, st.QuietUntilMs);
+            SwipeHapticsEvaluator.Update(st, pad, 2);
+            SwipeHapticsEvaluator.Update(st, pad, 18); // release confirmed: quiet until 198
+            Assert.Equal(198, st.QuietUntilMs);
+            Assert.False(st.Click.Held);
 
             pad.Clicked = true;
-            SwipeHapticsEvaluator.Update(st, pad, 3);
-            Assert.True(st.WasClicked);
+            SwipeHapticsEvaluator.Update(st, pad, 20); // a press waiting to be confirmed
             st.Reset();
-            Assert.False(st.WasClicked);
+            Assert.False(st.Click.Seeded);
+            Assert.Equal(-1, st.Click.PendingSinceMs);
             Assert.Equal(0, st.QuietUntilMs);
         }
 

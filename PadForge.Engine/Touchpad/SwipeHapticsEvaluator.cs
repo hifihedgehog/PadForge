@@ -25,9 +25,11 @@ namespace PadForge.Engine.Touchpad
         /// slot since the last tick / seed.</summary>
         public float[] Travel = Array.Empty<float>();
 
-        /// <summary>The pad's click at the last update, so a press or a
-        /// release restarts every finger's travel (#622).</summary>
-        public bool WasClicked;
+        /// <summary>The pad's click as the click debounce confirms it
+        /// (#622): a press or a release restarts every finger's travel only
+        /// once the click has held its new state, so a click bit that dips
+        /// or blips for a few milliseconds changes nothing.</summary>
+        public ClickHapticsState Click = new ClickHapticsState();
 
         /// <summary>No tick before this time: set at a release, while the
         /// thumb peels off (#622).</summary>
@@ -55,7 +57,7 @@ namespace PadForge.Engine.Touchpad
                 ContactIds[i] = -1;
                 Travel[i] = 0f;
             }
-            WasClicked = false;
+            Click = new ClickHapticsState();
             QuietUntilMs = 0;
         }
     }
@@ -89,10 +91,13 @@ namespace PadForge.Engine.Touchpad
     /// earlier version followed SteamlessController's older !clicked gate
     /// and went silent for as long as a pad was held. What remains of that
     /// gate is its reason, a press must not bleed a tick into the click: a
-    /// press and a release each restart every finger's travel, and no tick
-    /// comes for <see cref="ReleaseQuietMs"/> after a release while the
-    /// thumb peels off (SteamlessController's post-release grace,
-    /// 0feaf61, ControllerManager.cpp:282-285).
+    /// press and a release each restart every finger's travel once
+    /// <see cref="ClickHapticsEvaluator"/> confirms them, nothing counts
+    /// while a change waits to be confirmed, and no tick comes for
+    /// <see cref="ReleaseQuietMs"/> after a confirmed release while the
+    /// thumb peels off. SteamlessController keys the same restart and its
+    /// post-release grace on its confirmed latch, never the raw bit
+    /// (0feaf61, ControllerManager.cpp:282-285, :1728-1742, :1830-1831).
     /// Divergence from the reference, deliberate: their single-finger pads
     /// generalize here to one accumulator per finger slot (DS4/DualSense
     /// track two fingers), and a same-slot contact-ID change reseeds like
@@ -137,13 +142,15 @@ namespace PadForge.Engine.Touchpad
             if (tickDistance <= 0f) tickDistance = DefaultTickDistance;
             st.EnsureCapacity(pad.MaxFingers);
 
-            // A press or a release restarts the travel, so the click itself
-            // never ticks, and a release holds ticks back while the thumb
-            // peels off.
-            bool edge = pad.Clicked != st.WasClicked;
-            if (edge && !pad.Clicked) st.QuietUntilMs = nowMs + ReleaseQuietMs;
-            st.WasClicked = pad.Clicked;
-            bool quiet = edge || nowMs < st.QuietUntilMs;
+            // A confirmed press or release restarts the travel, so the click
+            // itself never ticks, and a confirmed release holds ticks back
+            // while the thumb peels off. While a change of the click waits
+            // to be confirmed nothing counts, and a dip or a blip shorter
+            // than the wait leaves the travel as it was.
+            var edge = ClickHapticsEvaluator.Update(st.Click, pad.Clicked, nowMs);
+            if (edge == ClickHapticsEdge.Release) st.QuietUntilMs = nowMs + ReleaseQuietMs;
+            bool restart = edge != ClickHapticsEdge.None;
+            bool quiet = restart || st.Click.PendingSinceMs >= 0 || nowMs < st.QuietUntilMs;
 
             int ticks = 0;
             for (int f = 0; f < pad.MaxFingers; f++)
@@ -171,9 +178,7 @@ namespace PadForge.Engine.Touchpad
                     continue;
                 }
 
-                // At a press or a release, and while the thumb peels off
-                // after one, nothing counts.
-                if (quiet) st.Travel[f] = 0f;
+                if (restart) st.Travel[f] = 0f;
 
                 float dx = x - st.AnchorX[f];
                 float dy = y - st.AnchorY[f];
@@ -185,7 +190,7 @@ namespace PadForge.Engine.Touchpad
                 st.AnchorX[f] = x;
                 st.AnchorY[f] = y;
                 // A real move while quiet carries the counted point along,
-                // so the peeling thumb's drift is dropped.
+                // so a pressing or peeling thumb's drift is dropped.
                 if (quiet) continue;
                 st.Travel[f] += step;
                 while (st.Travel[f] >= tickDistance)

@@ -3003,7 +3003,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Hızlı kaydırma haptiğini etkinleştir</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Parmak bu yüzeyde belirli bir mesafe ilerlediğinde her seferinde kısa bir haptik tık verir. Parmağı yüzeye koymak veya yüzeye tıklamak hiçbir zaman tık vermez. Varsayılan olarak kapalıdır.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Darbe yoğunluğu</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Her tıkın gücü. Oyun titreşimi daha güçlü olduğunda her zaman önceliklidir.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Her tıkın gücü. %100'de Steam Controller 2026, kendi tıkı kadar güçlü tıklar. DualSense veya DualShock 4'te tık, motorları oyun titreşimiyle paylaşır ve ikisinden daha güçlü olan çalar.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Tıklama haptiği</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Yüzeye basıldığında ve bırakıldığında tıklama</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Bu dokunmatik yüzeye basıldığında ve bırakıldığında, bir düğme gibi kontrolcünün haptiğinde bir tıklama çalar. Steam Deck ve Steam Controller 2026'nın yüzeyleri PadForge tarafından okunurken kendi tıklamalarını vermez, bu özellik basışa hissini geri verir.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Tıklama haptiğini etkinleştir</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Bu yüzeye basıldığında bir, bırakıldığında bir tıklama çalar. Varsayılan olarak kapalıdır.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Tıklama yoğunluğu</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Her tıklamanın gücü. %100'de Steam Controller 2026, kendi tıklaması kadar güçlü tıklar. DualSense veya DualShock 4'te tıklama, motorları oyun titreşimiyle paylaşır ve ikisinden daha güçlü olan çalar.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Yapay basınç</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Teması tam basınç olarak bildiren kumandalar için basınç</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Teması tam basınç olarak bildiren kumandalarda (DualShock 4, DualSense, Steam Controller 2015) DualShock 2 / DualShock 3 basınç düğmelerini taklit eder. Etkinken bu cihazın Basınç eşleme kaynakları, temas yokken %0, duran bir temasta Temas basıncı düzeyi ve yüzeye tıklandığında %100 okur.</value></data>
@@ -3019,6 +3026,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Fare çıkışını sıfırla</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Mutlak işaretçiyi sıfırla</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Hızlı kaydırma haptiğini sıfırla</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Tıklama haptiğini sıfırla</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Yapay basıncı sıfırla</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Hızlı kaydırma haptiğini etkinleştir ayarını sıfırla</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Darbe yoğunluğunu sıfırla</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Tıklama haptiğini etkinleştir ayarını sıfırla</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Tıklama yoğunluğunu sıfırla</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Yapay basıncı etkinleştir ayarını sıfırla</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Temas basıncı düzeyini sıfırla</value></data>
 

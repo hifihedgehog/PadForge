@@ -1269,11 +1269,13 @@
   <data name="Pad_Touchpad_SwipeHaptics_Header" xml:space="preserve"><value>Haptics kan swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>I-on an haptics kan swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Kusog kan pulse</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Kusog kan kada tick. Sa 100%, an tick kan Steam Controller 2026 kasingkusog kan sadiri niyang tick. Sa DualSense o DualShock 4, kahiras kan tick an rumble kan laro sa mga motor, asin an mas makusog sa duwa an mararamdaman.</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Pressure para sa mga pad na nagre-report kan touch bilang todo</value></data>
   <data name="Pad_ResetTouchpadDetection" xml:space="preserve"><value>I-reset an pag-detect kan gesture</value></data>
   <data name="Pad_ResetTouchpadStick" xml:space="preserve"><value>I-reset an output na stick / D-pad</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>I-reset an output na mouse</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>I-reset an haptics kan swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>I-reset an haptics kan click</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>I-reset an I-on an output na stick / D-pad</value></data>
   <data name="Pad_ResetTouchpadStickInnerDeadzone" xml:space="preserve"><value>I-reset an panlaog na deadzone</value></data>
   <data name="Pad_ResetTouchpadStickDPadMode" xml:space="preserve"><value>I-reset an mode kan D-pad</value></data>
@@ -1292,6 +1294,8 @@
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>I-reset an tahaw kan rehiyon Y</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>I-reset an I-on an haptics kan swipe</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>I-reset an kusog kan pulse</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>I-reset an I-on an haptics kan click</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>I-reset an kusog kan click</value></data>
   <data name="Pad_ResetTouchpadFourWaySwipes" xml:space="preserve"><value>I-reset an swipe sa 4 na direksyon</value></data>
   <data name="Pad_ResetTouchpadEightWaySwipes" xml:space="preserve"><value>I-reset an swipe sa 8 na direksyon</value></data>
   <data name="Pad_ResetTouchpadSwipeDistance" xml:space="preserve"><value>I-reset an distansya kan swipe</value></data>
@@ -5783,4 +5787,11 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Nahihiling an pad sa ibabaw kan mga windowed asin borderless na game. Itinatago ini kan sarong game na nasa exclusive full screen, kaya padalagan ini na windowed o borderless.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Awtomasyon</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Tugotan an mga programa sa luwas</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics kan click</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Click pag pinindot pasaod an pad asin pag nagbalik ini</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Nagtatao nin click sa haptics kan controller kun pinipindot pasaod an touchpad na ini asin giraray kun binubuhian, arog nin butones. Mayong sadiring click an mga pad kan Steam Deck asin kan Steam Controller 2026 mantang binabasa sinda kan PadForge, kaya ibinabalik kaini an pakiramdam kan pagpindot.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>I-on an haptics kan click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Nagtatao nin sarong click kun pinipindot pasaod an pad na ini asin saro kun binubuhian. Naka-off sa default.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Kusog kan click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Kusog kan kada click. Sa 100%, an click kan Steam Controller 2026 kasingkusog kan sadiri niyang click. Sa DualSense o DualShock 4, kahiras kan click an rumble kan laro sa mga motor, asin an mas makusog sa duwa an mararamdaman.</value></data>
 </root>

@@ -3003,7 +3003,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>سوائپ ہیپٹکس فعال کریں</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>جب بھی انگلی اس پیڈ پر مقررہ فاصلہ طے کرے، ایک مختصر ہیپٹک ٹک چلاتا ہے۔ انگلی رکھنے یا پیڈ کلک کرنے پر کبھی ٹک نہیں ہوتی۔ ڈیفالٹ طور پر آف۔</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>پلس کی شدت</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ہر ٹک کی طاقت۔ گیم کا رمبل زیادہ طاقتور ہو تو ہمیشہ وہی مقدم رہتا ہے۔</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ہر ٹک کی طاقت۔ 100% پر Steam Controller 2026 اتنی ہی طاقت سے ٹک کرتا ہے جتنی اپنے طور پر کرتا ہے۔ DualSense یا DualShock 4 پر ٹک گیم کے رمبل کے ساتھ موٹروں میں شریک ہوتی ہے، اور دونوں میں سے زیادہ طاقتور چلتا ہے۔</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>کلک ہیپٹکس</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>پیڈ کے دبنے اور اٹھنے پر کلک</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>جب یہ ٹچ پیڈ دبایا جاتا ہے اور دوبارہ چھوڑا جاتا ہے تو کنٹرولر کے ہیپٹکس پر ایک کلک چلاتا ہے، بٹن کی طرح۔ PadForge کے پڑھتے وقت Steam Deck اور Steam Controller 2026 کے پیڈ اپنا کوئی کلک نہیں دیتے، اس لیے یہ دبانے کو اس کا احساس واپس دیتا ہے۔</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>کلک ہیپٹکس فعال کریں</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>پیڈ دبنے پر ایک کلک اور چھوڑنے پر ایک کلک چلاتا ہے۔ ڈیفالٹ طور پر آف۔</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>کلک کی شدت</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>ہر کلک کی طاقت۔ 100% پر Steam Controller 2026 اتنی ہی طاقت سے کلک کرتا ہے جتنی اپنے طور پر کرتا ہے۔ DualSense یا DualShock 4 پر کلک گیم کے رمبل کے ساتھ موٹروں میں شریک ہوتا ہے، اور دونوں میں سے زیادہ طاقتور چلتا ہے۔</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>مصنوعی پریشر</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>ٹچ کو پورا پریشر بتانے والے پیڈز کے لیے پریشر</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>ان پیڈز پر DualShock 2 / DualShock 3 کے پریشر بٹنوں کی نقل کرتا ہے جو ٹچ کو پورا پریشر بتاتے ہیں (DualShock 4، DualSense، Steam Controller 2015)۔ فعال ہونے پر اس آلے کے پریشر میپنگ ماخذ ٹچ نہ ہونے کو 0%، ٹھہرے ہوئے ٹچ کو "ٹچ پریشر کی سطح" اور پیڈ کے کلک کو 100% پڑھتے ہیں۔</value></data>
@@ -3019,6 +3026,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>ماؤس آؤٹ پٹ ری سیٹ کریں</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>مطلق پوائنٹر ری سیٹ کریں</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>سوائپ ہیپٹکس ری سیٹ کریں</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>کلک ہیپٹکس ری سیٹ کریں</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>مصنوعی پریشر ری سیٹ کریں</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>"سوائپ ہیپٹکس فعال کریں" ری سیٹ کریں</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>پلس کی شدت ری سیٹ کریں</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>"کلک ہیپٹکس فعال کریں" ری سیٹ کریں</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>کلک کی شدت ری سیٹ کریں</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>"مصنوعی پریشر فعال کریں" ری سیٹ کریں</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>ٹچ پریشر کی سطح ری سیٹ کریں</value></data>
 

@@ -3003,7 +3003,14 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Virkja snertisvörun við strok</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Sendir stuttan snertisvörunarsmell í hvert sinn sem fingurinn færist ákveðna vegalengd á þessum fleti. Þegar fingur lendir eða smellt er á flötinn kemur aldrei smellur. Sjálfgefið slökkt.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Styrkur púls</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Styrkur hvers smells. Titringur frá leik gengur alltaf fyrir þegar hann er sterkari.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Styrkur hvers smells. Við 100% smellir Steam Controller 2026 jafn fast og hann gerir sjálfur. Í DualSense eða DualShock 4 deilir smellurinn titringsmótorunum með titringi frá leik og sá sterkari af þeim tveimur er spilaður.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Snertisvörun við smell</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Smellur þegar flöturinn fer niður og kemur upp</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Spilar smell í snertisvörun leikjastýringarinnar þegar ýtt er á þennan snertiflöt og aftur þegar honum er sleppt, eins og á hnappi. Fletir Steam Deck og Steam Controller 2026 gefa engan smell sjálfir á meðan PadForge les þá, svo þetta skilar tilfinningunni af smelli aftur.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Virkja snertisvörun við smell</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Spilar einn smell þegar ýtt er á þennan flöt og einn þegar honum er sleppt. Sjálfgefið slökkt.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Styrkur smells</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Styrkur hvers smells. Við 100% smellir Steam Controller 2026 jafn fast og hann gerir sjálfur. Í DualSense eða DualShock 4 deilir smellurinn titringsmótorunum með titringi frá leik og sá sterkari af þeim tveimur er spilaður.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Gerviþrýstingur</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Þrýstingur fyrir fleti sem tilkynna snertingu sem fullan þrýsting</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Líkir eftir þrýstinæmum hnöppum DualShock 2 / DualShock 3 á flötum sem tilkynna snertingu sem fullan þrýsting (DualShock 4, DualSense, Steam Controller 2015). Á meðan kveikt er á þessu lesa þrýstingsuppsprettur þessa tækis enga snertingu sem 0%, kyrra snertingu sem „Þrýstingsstig snertingar“ og smell á flötinn sem 100%.</value></data>
@@ -3019,6 +3026,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Endurstilla músarúttak</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Endurstilla algildan bendil</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Endurstilla snertisvörun við strok</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Endurstilla snertisvörun við smell</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Endurstilla gerviþrýsting</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Endurstilla „Virkja snertisvörun við strok“</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Endurstilla styrk púls</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Endurstilla „Virkja snertisvörun við smell“</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Endurstilla styrk smells</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Endurstilla „Virkja gerviþrýsting“</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Endurstilla þrýstingsstig snertingar</value></data>
 

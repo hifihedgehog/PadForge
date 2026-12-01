@@ -511,6 +511,22 @@ namespace PadForge.Engine.Touchpad
         /// 0.5 / Heavy 0.8 / Full 1.0, MapAction.cs GetHapticsIntensityRatio).</summary>
         [XmlAttribute] public float SwipeHapticsIntensity { get; set; } = 0.5f;
 
+        // ─── Click haptics (#622) ──────────────────────────────────────
+        //
+        // A click when the pad goes down and another when it comes up
+        // (ClickHapticsEvaluator debounces the edges). The Steam Controller
+        // 2026 plays its own click effect, every other family the pulse its
+        // swipe ticks use.
+
+        /// <summary>Master enable for click haptics on this pad. Off by
+        /// default. The feature is opt-in per (device, pad).</summary>
+        [XmlAttribute] public bool EnableClickHaptics { get; set; }
+
+        /// <summary>Click strength 0..1. On the Steam Controller 2026, 1.0
+        /// plays the pad's own lizard-mode click level and 0.5 plays
+        /// 0 dB, SteamlessController's (HapticToneEncoder.TritonGainDb).</summary>
+        [XmlAttribute] public float ClickHapticsIntensity { get; set; } = 0.5f;
+
         public TouchpadGestureSettings Clone()
         {
             return new TouchpadGestureSettings
@@ -572,6 +588,8 @@ namespace PadForge.Engine.Touchpad
                 PointerRegionCenterY = PointerRegionCenterY,
                 EnableSwipeHaptics = EnableSwipeHaptics,
                 SwipeHapticsIntensity = SwipeHapticsIntensity,
+                EnableClickHaptics = EnableClickHaptics,
+                ClickHapticsIntensity = ClickHapticsIntensity,
             };
         }
 
@@ -733,7 +751,9 @@ namespace PadForge.Engine.Touchpad
                 || s.PointerRegionCenterX != d.PointerRegionCenterX
                 || s.PointerRegionCenterY != d.PointerRegionCenterY
                 || s.EnableSwipeHaptics != d.EnableSwipeHaptics
-                || s.SwipeHapticsIntensity != d.SwipeHapticsIntensity;
+                || s.SwipeHapticsIntensity != d.SwipeHapticsIntensity
+                || s.EnableClickHaptics != d.EnableClickHaptics
+                || s.ClickHapticsIntensity != d.ClickHapticsIntensity;
         }
     }
 }

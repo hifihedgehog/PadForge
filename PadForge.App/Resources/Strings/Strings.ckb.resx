@@ -2869,7 +2869,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>چالاککردنی هاپتیکی ڕاکێشان</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>هەر جارێک پەنجە ماوەیەکی دیاریکراو لەسەر ئەم تاچپادە دەجووڵێت، لەرزەیەکی کورتی هاپتیک دەدات. دانانی پەنجە یان کرتەکردن لە تاچپادەکە هەرگیز لەرزە نادات. بە بنەڕەت کوژاوەیە.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>توندی لەرزە</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>هێزی هەر لەرزەیەک. کاتێک لەرزینی یارییەکە بەهێزترە، هەمیشە ئەو دەمێنێت.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>هێزی هەر لەرزەیەک. لە 100% دا Steam Controller 2026 بە هەمان هێزی لەرزەی خۆی لەرزە دەدات. لەسەر DualSense یان DualShock 4، لەرزەکە مۆتۆرەکان لەگەڵ لەرزینی یارییەکە بەش دەکات، و کامیان بەهێزتر بێت ئەوە لێدەدرێت.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>هاپتیکی کرتە</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>کرتەیەک کاتێک تاچپادەکە دەچێتە خوارەوە و دێتەوە سەرەوە</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>کاتێک ئەم تاچپادە دادەگیرێت و دووبارە کاتێک بەردەدرێت، کرتەیەک لەسەر هاپتیکی کۆنترۆڵەرەکە لێدەدات، وەک دوگمەیەک. تاچپادەکانی Steam Deck و Steam Controller 2026 کاتێک PadForge دەیانخوێنێتەوە هیچ کرتەیەکی خۆیان نادەن، بۆیە ئەمە هەستی کرتە بۆ داگرتن دەگەڕێنێتەوە.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>چالاککردنی هاپتیکی کرتە</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>کاتێک ئەم تاچپادە دادەگیرێت کرتەیەک و کاتێک بەردەدرێت کرتەیەکی تر لێدەدات. بە بنەڕەت کوژاوەیە.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>توندی کرتە</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>هێزی هەر کرتەیەک. لە 100% دا Steam Controller 2026 بە هەمان هێزی کرتەی خۆی کرتە دەکات. لەسەر DualSense یان DualShock 4، کرتەکە مۆتۆرەکان لەگەڵ لەرزینی یارییەکە بەش دەکات، و کامیان بەهێزتر بێت ئەوە لێدەدرێت.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>پەستانی دەستکرد</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>پەستان بۆ ئەو تاچپادانەی دەستلێدان وەک پەستانی تەواو ڕاپۆرت دەکەن</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>دوگمە پەستانییەکانی DualShock 2 / DualShock 3 لەسەر ئەو تاچپادانە لاسایی دەکاتەوە کە دەستلێدان وەک پەستانی تەواو ڕاپۆرت دەکەن (DualShock 4، DualSense، Steam Controller 2015). کاتێک چالاکە، سەرچاوەکانی بەستنەوەی پەستانی ئەم ئامێرە بێ دەستلێدان وەک 0%، دەستلێدانی ئاسایی وەک ئاستی پەستانی دەستلێدان، و کرتەی تاچپاد وەک 100% دەخوێننەوە.</value></data>
@@ -2885,6 +2892,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>گەڕاندنەوەی دەرچووی ماوس</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>گەڕاندنەوەی نیشاندەری ڕەها</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>گەڕاندنەوەی هاپتیکی ڕاکێشان</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>گەڕاندنەوەی هاپتیکی کرتە</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>گەڕاندنەوەی پەستانی دەستکرد</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2932,6 +2940,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>گەڕاندنەوەی چالاککردنی هاپتیکی ڕاکێشان</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>گەڕاندنەوەی توندی لەرزە</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>گەڕاندنەوەی چالاککردنی هاپتیکی کرتە</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>گەڕاندنەوەی توندی کرتە</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>گەڕاندنەوەی چالاککردنی پەستانی دەستکرد</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>گەڕاندنەوەی ئاستی پەستانی دەستلێدان</value></data>
 

@@ -2873,7 +2873,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Aktiveer veeg-haptiese terugvoer</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Gee 'n kort haptiese tik elke keer as die vinger 'n vasgestelde afstand op hierdie plaat beweeg. 'n Vinger neersit of op die plaat klik tik nooit. Verstek af.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Pulssterkte</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Sterkte van elke tik. Speletjie-vibrasie wen altyd wanneer dit sterker is.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Sterkte van elke tik. By 100% tik 'n Steam Controller 2026 so sterk soos op sy eie. Op 'n DualSense of DualShock 4 deel die tik die motors met speletjie-vibrasie, en die sterker van die twee speel.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Klik-haptiese terugvoer</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>'n Klik as die plaat afgaan en opkom</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Speel 'n klik op die controller se haptiese terugvoer wanneer hierdie raakplaat ingedruk word en weer wanneer dit losgelaat word, soos 'n knoppie. Die Steam Deck en die Steam Controller 2026 se plate gee geen klik van hul eie terwyl PadForge hulle lees nie, so dit gee 'n druk sy gevoel terug.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Aktiveer klik-haptiese terugvoer</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Speel een klik wanneer hierdie plaat ingedruk word en een wanneer dit losgelaat word. Verstek af.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Kliksterkte</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Sterkte van elke klik. By 100% klik 'n Steam Controller 2026 so sterk soos op sy eie. Op 'n DualSense of DualShock 4 deel die klik die motors met speletjie-vibrasie, en die sterker van die twee speel.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Sintetiese druk</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Druk vir plate wat 'n aanraking as vol rapporteer</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Boots die drukknoppies van DualShock 2 / DualShock 3 na op plate wat 'n aanraking as volle druk rapporteer (DualShock 4, DualSense, Steam Controller 2015). Solank dit aan is, lees hierdie toestel se drukbronne geen aanraking as 0%, 'n rustende aanraking as die Aanraakdrukvlak en 'n plaatklik as 100%.</value></data>
@@ -2889,6 +2896,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Stel muisuitset terug</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Stel absolute wyser terug</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Stel veeg-haptiese terugvoer terug</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Stel klik-haptiese terugvoer terug</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Stel sintetiese druk terug</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2936,6 +2944,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Stel aktiveer veeg-haptiese terugvoer terug</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Stel pulssterkte terug</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Stel aktiveer klik-haptiese terugvoer terug</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Stel kliksterkte terug</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Stel aktiveer sintetiese druk terug</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Stel aanraakdrukvlak terug</value></data>
 

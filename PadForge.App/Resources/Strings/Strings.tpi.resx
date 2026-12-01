@@ -5844,4 +5844,15 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Em i opim o pasim menu taim yu presim Opim wantaim tupela taim insait long taim bilong pres.</value></data>
   <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Em i opim o pasim menu taim yu presim Opim wantaim tripela taim insait long taim bilong pres.</value></data>
   <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Em i opim o pasim menu bihain long wanpela pres bilong Opim wantaim, long en bilong taim bilong pres. Namba tu pres insait long dispela taim i katim em.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics bilong klik</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Wanpela klik taim pad i go daun na i kam antap</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Em i pilaim wanpela klik long haptics bilong kontrola taim yu presim dispela touchpad i go daun, na wanpela gen taim yu lusim, olsem baten. Ol pad bilong Steam Deck na Steam Controller 2026 i no pilaim klik bilong ol yet taim PadForge i ritim ol, olsem na dispela i givim bek filim bilong presim.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Tanim on haptics bilong klik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Em i pilaim wanpela klik taim yu presim dispela pad i go daun na wanpela taim yu lusim. Em i of long stat.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Strong bilong klik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Strong bilong wanwan klik. Long 100% wanpela Steam Controller 2026 i klik strong olsem em yet i save mekim. Long DualSense o DualShock 4, klik i serim ol mota wantaim guria bilong gem, na wanpela i strong moa long tupela i pilai.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Reset haptics bilong klik</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Reset tanim on haptics bilong klik</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Reset strong bilong klik</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Strong bilong wanwan guria liklik. Long 100% wanpela Steam Controller 2026 i guria liklik strong olsem em yet i save mekim. Long DualSense o DualShock 4, guria liklik i serim ol mota wantaim guria bilong gem, na wanpela i strong moa long tupela i pilai.</value></data>
 </root>

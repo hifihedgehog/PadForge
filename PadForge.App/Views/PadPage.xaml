@@ -10081,6 +10081,47 @@
                                     </StackPanel>
                                 </controls:FoldCard>
 
+                                <!-- ─── Click Haptics card (#622) ───
+                                     The Swipe Haptics card's build: a click when the
+                                     pad goes down and another when it comes up, on its
+                                     own switch and intensity. -->
+                                <controls:FoldCard x:Name="ClickHapticsFoldCard" StateKey="Pad.Touch.ClickHaptics" Visibility="{Binding SelectedDeviceHasTouchpadPulse, Converter={StaticResource BoolToVisibilityConverter}}" IconGlyph="&#xE7C9;" IsOn="{Binding TouchpadClickHapticsEnabled}"
+                                                   Header="{Binding Pad_Touchpad_ClickHaptics_Header, Source={x:Static strings:Strings.Instance}}"
+                                                   Hint="{Binding Pad_ClickHaptics_FoldHint, Source={x:Static strings:Strings.Instance}}"
+                                                   Description="{Binding Pad_Touchpad_ClickHaptics_Subtitle, Source={x:Static strings:Strings.Instance}}">
+                                    <controls:FoldCard.Switch>
+                                        <StackPanel Orientation="Horizontal">
+                                            <CheckBox Style="{StaticResource SwitchCheckBox}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Content="{Binding Pad_Touchpad_ClickHapticsEnabled, Source={x:Static strings:Strings.Instance}}"
+                                                      ToolTip="{Binding Pad_Touchpad_ClickHapticsEnabled_Tooltip, Source={x:Static strings:Strings.Instance}}"
+                                                      IsChecked="{Binding TouchpadClickHapticsEnabled, Mode=TwoWay}" VerticalAlignment="Center"/>
+                                            <ui:Button Command="{Binding ResetTouchpadClickHapticsEnabledCommand}" Style="{StaticResource ResetButton}"
+                                                    ToolTip="{Binding Pad_ResetTouchpadClickHapticsEnabled, Source={x:Static strings:Strings.Instance}}"/>
+                                        </StackPanel>
+                                    </controls:FoldCard.Switch>
+                                    <controls:FoldCard.HeaderAction>
+                                        <ui:Button Command="{Binding ResetTouchpadClickHapticsCardCommand}" Style="{StaticResource ResetAllButton}"
+                                                Content="{Binding Pad_ResetAll, Source={x:Static strings:Strings.Instance}}"
+                                                ToolTip="{Binding Pad_ResetTouchpadClickHaptics, Source={x:Static strings:Strings.Instance}}"/>
+                                    </controls:FoldCard.HeaderAction>
+                                    <StackPanel>
+
+                                        <StackPanel IsEnabled="{Binding TouchpadClickHapticsEnabled}">
+                                            <controls:SettingRow Grow="True" ValueWidth="66" MinHeight="44">
+                                                <TextBlock Text="{Binding Pad_Touchpad_ClickHapticsIntensity, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                                <Slider Value="{Binding TouchpadClickHapticsIntensity, Mode=TwoWay, Converter={StaticResource FractionToPercentConverter}}"
+                                                        Style="{StaticResource DzSlider}" Minimum="5" Maximum="100"
+                                                        ToolTip="{Binding Pad_Touchpad_ClickHapticsIntensity_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                                                <TextBox Text="{Binding TouchpadClickHapticsIntensity, Mode=TwoWay, UpdateSourceTrigger=LostFocus, Converter={StaticResource FractionToPercentConverter}, StringFormat={}{0:0.#}}"
+                                                         Style="{StaticResource DzValueEdit}"
+                                                         ToolTip="{Binding Pad_Touchpad_ClickHapticsIntensity_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                                                <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                <ui:Button Command="{Binding ResetTouchpadClickHapticsIntensityCommand}" Style="{StaticResource ResetButton}"
+                                                        ToolTip="{Binding Pad_ResetTouchpadClickHapticsIntensity, Source={x:Static strings:Strings.Instance}}"/>
+                                            </controls:SettingRow>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </controls:FoldCard>
+
                                 <!-- ─── Gesture Detection card ─── -->
                                 <controls:FoldCard x:Name="GestureDetectionFoldCard" StateKey="Pad.Touch.Gestures" IconGlyph="&#xF271;" IsOn="{Binding TouchpadGesturesEnabled}"
                                                    Header="{Binding Pad_Touchpad_Detection_Header, Source={x:Static strings:Strings.Instance}}"

@@ -2874,7 +2874,14 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Ativar háptica de deslize</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Dispara um tique háptico curto de cada vez que o dedo percorre uma distância definida neste painel. Pousar um dedo ou clicar no painel nunca gera um tique. Desligado por predefinição.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Intensidade do impulso</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Força de cada tique. A vibração do jogo prevalece sempre que for mais forte.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Força de cada tique. A 100%, um Steam Controller 2026 dá o tique tão forte como o seu próprio. Num DualSense ou DualShock 4, o tique partilha os motores com a vibração do jogo, e toca o mais forte dos dois.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Háptica de clique</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Um clique quando o painel desce e quando sobe</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Reproduz um clique na háptica do comando quando este painel tátil é premido e novamente quando é libertado, como um botão. Os painéis da Steam Deck e do Steam Controller 2026 não dão clique próprio enquanto o PadForge os lê, por isso isto devolve à pressão a sua sensação.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Ativar háptica de clique</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Reproduz um clique quando este painel é premido e outro quando é libertado. Desligado por predefinição.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Intensidade do clique</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Força de cada clique. A 100%, um Steam Controller 2026 dá o clique tão forte como o seu próprio. Num DualSense ou DualShock 4, o clique partilha os motores com a vibração do jogo, e toca o mais forte dos dois.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Pressão sintética</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Pressão para painéis que comunicam um toque como total</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simula os botões sensíveis à pressão do DualShock 2 / DualShock 3 em painéis que comunicam um toque como pressão total (DualShock 4, DualSense, Steam Controller 2015). Enquanto estiver ativada, as origens de mapeamento Pressão deste dispositivo leem a ausência de toque como 0%, um toque em repouso como o Nível de pressão do toque e um clique do painel como 100%.</value></data>
@@ -2890,6 +2897,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Repor saída de rato</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Repor ponteiro absoluto</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Repor háptica de deslize</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Repor háptica de clique</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Repor pressão sintética</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2937,6 +2945,8 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Repor Ativar háptica de deslize</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Repor intensidade do impulso</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Repor Ativar háptica de clique</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Repor intensidade do clique</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Repor Ativar pressão sintética</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Repor nível de pressão do toque</value></data>
 

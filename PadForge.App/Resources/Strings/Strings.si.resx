@@ -2872,7 +2872,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>ස්වයිප් හැප්ටික්ස් සබල කරන්න</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>ඇඟිල්ල මෙම පෑඩය මත නියමිත දුරක් චලනය වන සෑම විටම කෙටි හැප්ටික් ටික් එකක් ක්‍රියාත්මක කරයි. ඇඟිල්ලක් තැබීම හෝ පෑඩය ක්ලික් කිරීම කිසි විටෙකත් ටික් නොකරයි. පෙරනිමියෙන් අක්‍රියයි.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>ස්පන්දන තීව්‍රතාව</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>සෑම ටික් එකකම ශක්තිය. ක්‍රීඩාවේ කම්පනය වඩා ප්‍රබල විට සැමවිටම එයට ප්‍රමුඛතාව ලැබේ.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>සෑම ටික් එකකම ශක්තිය. 100% දී Steam Controller 2026 තනිවම ටික් කරන තරමටම ප්‍රබලව ටික් කරයි. DualSense හෝ DualShock 4 මත, ටික් එක ක්‍රීඩාවේ කම්පනය සමඟ මෝටර බෙදා ගන්නා අතර, දෙකෙන් වඩා ප්‍රබල එක වාදනය වේ.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>ක්ලික් හැප්ටික්ස්</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>පෑඩය පහළට යන විට සහ ඉහළට එන විට ක්ලික් එකක්</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>මෙම ටච්පෑඩය තද කරන විට සහ නැවත අත හරින විට, බොත්තමක් මෙන්, පාලකයේ හැප්ටික්ස් මත ක්ලික් එකක් වාදනය කරයි. PadForge ඒවා කියවන අතරතුර Steam Deck සහ Steam Controller 2026 හි පෑඩ තමන්ගේම ක්ලික් එකක් ලබා නොදෙන බැවින්, මෙය තද කිරීමකට එහි හැඟීම නැවත ලබා දෙයි.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>ක්ලික් හැප්ටික්ස් සබල කරන්න</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>මෙම පෑඩය තද කරන විට එක් ක්ලික් එකක් ද අත හරින විට තවත් ක්ලික් එකක් ද වාදනය කරයි. පෙරනිමියෙන් අක්‍රියයි.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>ක්ලික් තීව්‍රතාව</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>සෑම ක්ලික් එකකම ශක්තිය. 100% දී Steam Controller 2026 තනිවම ක්ලික් කරන තරමටම ප්‍රබලව ක්ලික් කරයි. DualSense හෝ DualShock 4 මත, ක්ලික් එක ක්‍රීඩාවේ කම්පනය සමඟ මෝටර බෙදා ගන්නා අතර, දෙකෙන් වඩා ප්‍රබල එක වාදනය වේ.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>කෘත්‍රිම පීඩනය</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>ස්පර්ශයක් සම්පූර්ණ ලෙස වාර්තා කරන පෑඩ් සඳහා පීඩනය</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>ස්පර්ශයක් සම්පූර්ණ පීඩනය ලෙස වාර්තා කරන පෑඩ් මත (DualShock 4, DualSense, Steam Controller 2015) DualShock 2 / DualShock 3 පීඩන බොත්තම් අනුකරණය කරයි. සබල කර ඇති විට, මෙම උපාංගයේ පීඩන සිතියම්ගත කිරීමේ මූලාශ්‍ර ස්පර්ශයක් නැති විට 0% ලෙසද, තබා ඇති ස්පර්ශයක් ස්පර්ශ පීඩන මට්ටම ලෙසද, පෑඩ් ක්ලික් කිරීමක් 100% ලෙසද කියවයි.</value></data>
@@ -2888,6 +2895,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>මූසික ප්‍රතිදානය යළි සකසන්න</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>නිරපේක්ෂ දර්ශකය යළි සකසන්න</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>ස්වයිප් හැප්ටික්ස් යළි සකසන්න</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>ක්ලික් හැප්ටික්ස් යළි සකසන්න</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>කෘත්‍රිම පීඩනය යළි සකසන්න</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2935,6 +2943,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>ස්වයිප් හැප්ටික්ස් සබල කිරීම යළි සකසන්න</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>ස්පන්දන තීව්‍රතාව යළි සකසන්න</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>ක්ලික් හැප්ටික්ස් සබල කිරීම යළි සකසන්න</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>ක්ලික් තීව්‍රතාව යළි සකසන්න</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>කෘත්‍රිම පීඩනය සබල කිරීම යළි සකසන්න</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>ස්පර්ශ පීඩන මට්ටම යළි සකසන්න</value></data>
 

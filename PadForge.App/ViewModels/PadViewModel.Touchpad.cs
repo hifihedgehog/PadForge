@@ -766,6 +766,33 @@ namespace PadForge.ViewModels
             }
         }
 
+        // ─── Click haptics card (#622) ─────
+
+        private bool _touchpadClickHapticsEnabled;
+
+        /// <summary>Mirrors <see cref="TouchpadGestureSettings.EnableClickHaptics"/>:
+        /// a click when this pad goes down and another when it comes up.
+        /// Default off.</summary>
+        public bool TouchpadClickHapticsEnabled
+        {
+            get => _touchpadClickHapticsEnabled;
+            set { if (SetProperty(ref _touchpadClickHapticsEnabled, value)) PushIfNotLoading(); }
+        }
+
+        private double _touchpadClickHapticsIntensity = 0.5;
+
+        /// <summary>Mirrors <see cref="TouchpadGestureSettings.ClickHapticsIntensity"/>
+        /// (0..1). Default 0.5.</summary>
+        public double TouchpadClickHapticsIntensity
+        {
+            get => _touchpadClickHapticsIntensity;
+            set
+            {
+                var v = Math.Clamp(value, 0.0, 1.0);
+                if (SetProperty(ref _touchpadClickHapticsIntensity, v)) PushIfNotLoading();
+            }
+        }
+
         // ─── Custom gestures card ─────────────────────
 
         /// <summary>Profile-scoped custom touchpad gestures filtered by
@@ -1146,6 +1173,26 @@ namespace PadForge.ViewModels
                 TouchpadSwipeHapticsIntensity = 0.5;
             });
 
+        // ─── Click-haptics card reset commands (#622) ────────
+
+        private RelayCommand _resetTouchpadClickHapticsEnabledCommand;
+        public RelayCommand ResetTouchpadClickHapticsEnabledCommand =>
+            _resetTouchpadClickHapticsEnabledCommand ??= new RelayCommand(() => TouchpadClickHapticsEnabled = false);
+
+        private RelayCommand _resetTouchpadClickHapticsIntensityCommand;
+        public RelayCommand ResetTouchpadClickHapticsIntensityCommand =>
+            _resetTouchpadClickHapticsIntensityCommand ??= new RelayCommand(() => TouchpadClickHapticsIntensity = 0.5);
+
+        private RelayCommand _resetTouchpadClickHapticsCardCommand;
+
+        /// <summary>Reset every Click-haptics card field to defaults.</summary>
+        public RelayCommand ResetTouchpadClickHapticsCardCommand =>
+            _resetTouchpadClickHapticsCardCommand ??= new RelayCommand(() =>
+            {
+                TouchpadClickHapticsEnabled = false;
+                TouchpadClickHapticsIntensity = 0.5;
+            });
+
         // ─── Synthetic-pressure card reset commands (#239) ────────
         // The two fields live on the per-device DeviceSlotConfig, so the
         // resets write through the DeviceConfig anchor and follow the
@@ -1281,6 +1328,8 @@ namespace PadForge.ViewModels
                 TouchpadPointerRegionCenterY = centerY;
                 TouchpadSwipeHapticsEnabled = s.EnableSwipeHaptics;
                 TouchpadSwipeHapticsIntensity = s.SwipeHapticsIntensity;
+                TouchpadClickHapticsEnabled = s.EnableClickHaptics;
+                TouchpadClickHapticsIntensity = s.ClickHapticsIntensity;
             }
             finally { _loadingTouchpadGestures = false; }
         }
@@ -1500,6 +1549,8 @@ namespace PadForge.ViewModels
             s.PointerRegionCenterY = (float)TouchpadPointerRegionCenterY;
             s.EnableSwipeHaptics = TouchpadSwipeHapticsEnabled;
             s.SwipeHapticsIntensity = (float)TouchpadSwipeHapticsIntensity;
+            s.EnableClickHaptics = TouchpadClickHapticsEnabled;
+            s.ClickHapticsIntensity = (float)TouchpadClickHapticsIntensity;
             entry.Settings = s;
 
             // No mirroring, no clearing, no pruning. The previous cut kept a

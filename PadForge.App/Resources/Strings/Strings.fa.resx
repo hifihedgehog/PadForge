@@ -3003,7 +3003,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>فعال کردن هپتیک کشیدن</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>هر بار که انگشت مسافت مشخصی را روی این تاچ‌پد طی کند، یک تیک هپتیک کوتاه می‌زند. فرود آمدن انگشت یا کلیک کردن تاچ‌پد هرگز تیک نمی‌زند. به‌طور پیش‌فرض خاموش است.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>شدت تپش</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>قدرت هر تیک. لرزش بازی هر وقت قوی‌تر باشد اولویت دارد.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>قدرت هر تیک. در 100% تیک Steam Controller 2026 به همان قدرت تیک خودش است. در DualSense یا DualShock 4 تیک موتورها را با لرزش بازی مشترک دارد و هر کدام که قوی‌تر باشد پخش می‌شود.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>هپتیک کلیک</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>یک کلیک هنگام پایین رفتن و بالا آمدن تاچ‌پد</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>هنگامی که این تاچ‌پد فشرده می‌شود و دوباره هنگامی که رها می‌شود، روی هپتیک کنترلر یک کلیک پخش می‌کند، مانند یک دکمه. تاچ‌پدهای Steam Deck و Steam Controller 2026 تا زمانی که PadForge آن‌ها را می‌خواند کلیک خودشان را ندارند، و این قابلیت حس کلیک را به فشردن برمی‌گرداند.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>فعال کردن هپتیک کلیک</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>هنگام فشرده شدن این تاچ‌پد یک کلیک و هنگام رها شدن آن یک کلیک دیگر پخش می‌کند. به‌طور پیش‌فرض خاموش است.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>شدت کلیک</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>قدرت هر کلیک. در 100% کلیک Steam Controller 2026 به همان قدرت کلیک خودش است. در DualSense یا DualShock 4 کلیک موتورها را با لرزش بازی مشترک دارد و هر کدام که قوی‌تر باشد پخش می‌شود.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>فشار مصنوعی</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>فشار برای پدهایی که لمس را کامل گزارش می‌کنند</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>دکمه‌های حساس به فشار DualShock 2 / DualShock 3 را روی تاچ‌پدهایی شبیه‌سازی می‌کند که لمس را فشار کامل گزارش می‌دهند (مانند DualShock 4، DualSense و Steam Controller 2015). تا وقتی فعال است، منبع‌های نگاشت «فشار» این دستگاه بدون لمس را 0%، لمس ساده را برابر «سطح فشار لمس» و کلیک تاچ‌پد را 100% می‌خوانند.</value></data>
@@ -3019,6 +3026,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>بازنشانی خروجی ماوس</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>بازنشانی نشانگر مطلق</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>بازنشانی هپتیک کشیدن</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>بازنشانی هپتیک کلیک</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>بازنشانی فشار مصنوعی</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>بازنشانی «فعال کردن هپتیک کشیدن»</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>بازنشانی شدت تپش</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>بازنشانی «فعال کردن هپتیک کلیک»</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>بازنشانی شدت کلیک</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>بازنشانی «فعال کردن فشار مصنوعی»</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>بازنشانی سطح فشار لمس</value></data>
 

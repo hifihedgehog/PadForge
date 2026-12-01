@@ -1717,13 +1717,21 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Mú haptics fífà ṣiṣẹ́</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Ó máa ń mì díẹ̀ ní gbogbo ìgbà tí ìka bá rìn ìjìnnà kan lórí touchpad yìí. Fífi ìka lélẹ̀ tàbí títẹ̀ touchpad kò ní mú un mì. Ó wà ní pípa ní ìbẹ̀rẹ̀.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Agbára ìmìtìtì</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Agbára ìmìtìtì kọ̀ọ̀kan. Ìmìtìtì eré ni a máa ń lò nígbà tí ó bá lágbára jù.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Agbára ìmìtìtì kọ̀ọ̀kan. Ní 100%, Steam Controller 2026 máa ń mì lágbára bí èyí tí ó ń mì fúnra rẹ̀. Lórí DualSense tàbí DualShock 4, ìmìtìtì náà ń pín àwọn mọ́tò pẹ̀lú ìmìtìtì eré, èyí tí ó lágbára jù nínú méjèèjì ni ó máa ń ṣiṣẹ́.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics títẹ̀</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Títẹ̀ kan bí touchpad ṣe ń lọ sílẹ̀ àti bí ó ṣe ń padà sókè</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Ó máa ń ṣe títẹ̀ kan lórí haptics adarí nígbà tí a bá tẹ touchpad yìí wọlé, àti lẹ́ẹ̀kan sí i nígbà tí a bá fi sílẹ̀, bí bọ́tìnì. Àwọn touchpad Steam Deck àti Steam Controller 2026 kì í ṣe títẹ̀ tiwọn nígbà tí PadForge bá ń kà wọ́n, nítorí náà èyí máa ń dá ìmọ̀lára títẹ̀ padà fún wọn.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Mú haptics títẹ̀ ṣiṣẹ́</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Ó máa ń ṣe títẹ̀ kan nígbà tí a bá tẹ touchpad yìí wọlé àti ọ̀kan nígbà tí a bá fi sílẹ̀. Ó wà ní pípa ní ìbẹ̀rẹ̀.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Agbára títẹ̀</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Agbára títẹ̀ kọ̀ọ̀kan. Ní 100%, Steam Controller 2026 máa ń ṣe títẹ̀ tó lágbára bí èyí tí ó ń ṣe fúnra rẹ̀. Lórí DualSense tàbí DualShock 4, títẹ̀ náà ń pín àwọn mọ́tò pẹ̀lú ìmìtìtì eré, èyí tí ó lágbára jù nínú méjèèjì ni ó máa ń ṣiṣẹ́.</value></data>
 
   <!-- Reset-All tooltips per card -->
   <data name="Pad_ResetTouchpadDetection" xml:space="preserve"><value>Tún ìdámọ̀ ìfarajúwe tò</value></data>
   <data name="Pad_ResetTouchpadStick" xml:space="preserve"><value>Tún ìjáde ọ̀pá / D-pad tò</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Tún ìjáde máòsì tò</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Tún haptics fífà tò</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Tún haptics títẹ̀ tò</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>Tún Mú ìjáde ọ̀pá / D-pad ṣiṣẹ́ tò</value></data>
   <data name="Pad_ResetTouchpadStickDPadMode" xml:space="preserve"><value>Tún ipò D-pad tò</value></data>
   <data name="Pad_ResetTouchpadStickDPadActivationThreshold" xml:space="preserve"><value>Tún ìmúṣiṣẹ́ D-pad tò</value></data>
@@ -1756,6 +1764,8 @@
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>Tún àárín agbègbè Y tò</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Tún Mú haptics fífà ṣiṣẹ́ tò</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Tún agbára ìmìtìtì tò</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Tún Mú haptics títẹ̀ ṣiṣẹ́ tò</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Tún agbára títẹ̀ tò</value></data>
   <data name="Pad_ResetTouchpadGestureMode" xml:space="preserve"><value>Tún Dá mọ̀ tò</value></data>
   <data name="Pad_ResetTouchpadFourWaySwipes" xml:space="preserve"><value>Tún fífà ọ̀nà mẹ́rin tò</value></data>
   <data name="Pad_ResetTouchpadSwipeDistance" xml:space="preserve"><value>Tún ìjìnnà fífà tò</value></data>

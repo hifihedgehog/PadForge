@@ -2068,7 +2068,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Kofungola haptique ya glissement</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Esalaka tick moke ya haptique mbala nyonso mosapi etamboli distance moko na pavé oyo. Kotya mosapi to kofina pavé esalaka tick te. Ezimisami na défaut.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Makasi ya pulsation</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Makasi ya tick moko na moko. Vibration ya jeu elongaka ntango nyonso soki eleki makasi.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Makasi ya tick moko na moko. Na 100%, Steam Controller 2026 esalaka tick makasi lokola esalaka yango na yango moko. Na DualSense to DualShock 4, tick ekabolaka ba moteur na vibration ya jeu, mpe oyo eleki makasi na kati ya mibale nde esalaka.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptique ya clic</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Clic moko ntango pavé ekiti mpe ntango ezongi likoló</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Esalaka clic na haptique ya manette ntango bafini pavé tactile oyo mpe lisusu ntango batiki yango, lokola bouton. Ba pavé ya Steam Deck mpe ya Steam Controller 2026 esalaka clic na bango moko te ntango PadForge ezali kotánga yango, yango wana oyo ezongisaka na kofina ndenge na yango ya clic.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Kofungola haptique ya clic</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Esalaka clic moko ntango bafini pavé oyo mpe clic mosusu ntango batiki yango. Ezimisami na défaut.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Makasi ya clic</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Makasi ya clic moko na moko. Na 100%, Steam Controller 2026 esalaka clic makasi lokola esalaka yango na yango moko. Na DualSense to DualShock 4, clic ekabolaka ba moteur na vibration ya jeu, mpe oyo eleki makasi na kati ya mibale nde esalaka.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Pression synthétique</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Pression mpo na ba manette oyo elakisaka kosimba lokola mobimba</value></data>
   <data name="Pad_Touchpad_SyntheticPressureEnabled" xml:space="preserve"><value>Kofungola pression synthétique</value></data>
@@ -2080,6 +2087,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Kozongisa sortie ya souris</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Kozongisa pointeur absolu</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Kozongisa haptique ya glissement</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Kozongisa haptique ya clic</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Kozongisa pression synthétique</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>Kozongisa Kofungola sortie ya stick / croix directionnelle</value></data>
   <data name="Pad_ResetTouchpadStickMaxRadius" xml:space="preserve"><value>Kozongisa rayon maximum</value></data>
@@ -2123,6 +2131,8 @@
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>Kozongisa katikati ya zone Y</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Kozongisa Kofungola haptique ya glissement</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Kozongisa makasi ya pulsation</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Kozongisa Kofungola haptique ya clic</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Kozongisa makasi ya clic</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Kozongisa Kofungola pression synthétique</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Kozongisa niveau ya pression ya kosimba</value></data>
   <data name="Pad_ResetTouchpadGesturesEnabled" xml:space="preserve"><value>Kozongisa ba geste efungwami</value></data>

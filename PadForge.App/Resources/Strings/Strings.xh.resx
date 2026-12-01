@@ -1783,6 +1783,7 @@
 
   <!-- Reset-All tooltips per card -->
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Seta kwakhona i-haptics yokuswayipha</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Seta kwakhona i-haptics yokucofa</value></data>
   <data name="Pad_ResetTouchpadStickMaxRadius" xml:space="preserve"><value>Seta kwakhona irediyasi enkulu</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -5218,4 +5219,14 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Tshintsha ipedi</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Akukho sixhobo</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Iisetingi</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>I-haptics yokucofa</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Ukucofa xa i-pad isihla naxa iphakama</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Idlala ukucofa kwi-haptics yesilawuli xa le touchpad icinezelwa, kwaye kwakhona xa iyekwa, njengeqhosha. Ii-pad ze-Steam Deck ne-Steam Controller 2026 azenzi ukucofa kwazo ngelixa i-PadForge izifunda, ngoko oku kubuyisela ukuvakala kokucinezela.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Vula i-haptics yokucofa</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Idlala ukucofa okukodwa xa le pad icinezelwa nokunye xa iyekwa. Kucinyiwe ngokungagqibekanga.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Amandla okucofa</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Amandla okucofa ngakunye. Ku-100% i-Steam Controller 2026 icofa ngamandla njengoko isenza ngokwayo. Kwi-DualSense okanye kwi-DualShock 4, ukucofa kwabelana ngee-motor nokungcangcazela komdlalo, kwaye kudlala okona kunamandla kwezi zimbini.</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Seta kwakhona ukuvula i-haptics yokucofa</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Seta kwakhona amandla okucofa</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Amandla okubetha okuncinci ngakunye. Ku-100% i-Steam Controller 2026 ibetha ngamandla njengoko isenza ngokwayo. Kwi-DualSense okanye kwi-DualShock 4, ukubetha kwabelana ngee-motor nokungcangcazela komdlalo, kwaye kudlala okona kunamandla kwezi zimbini.</value></data>
 </root>

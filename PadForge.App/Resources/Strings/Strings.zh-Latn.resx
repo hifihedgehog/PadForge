@@ -2873,7 +2873,14 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Qǐyòng huádòng chùgǎn fǎnkuì</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Shǒuzhǐ zài cǐ chùkòngbǎn shang měi yídòng shèdìng jùlí jiù fāchū yí cì duǎncù de chùgǎn kāchā. Shǒuzhǐ luòxià huò àn xià chùkòngbǎn bù huì chǎnshēng kāchā. Mòrèn guānbì.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Màichōng qiángdù</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Měi cì kāchā de qiángdù. Dāng yóuxì zhèndòng gèng qiáng shí shǐzhōng yǐ yóuxì zhèndòng wéi zhǔn.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Měi cì kāchā de qiángdù. 100% shí, Steam Controller 2026 de kāchā yǔ qí zìshēn de kāchā yíyàng qiáng. Zài DualSense huò DualShock 4 shang, kāchā yǔ yóuxì zhèndòng gòngyòng mǎdá, liǎng zhě zhōng jiào qiáng de nà yí gè huì bōfàng.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Diǎnjī chùgǎn fǎnkuì</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Chùkòngbǎn àn xià yǔ tánqǐ shí gè yí cì diǎnjī</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Cǐ chùkòngbǎn àn xià shí yǐjí sōngkāi shí, zài kòngzhìqì de chùgǎn fǎnkuì shang gè bōfàng yí cì diǎnjī, rútóng ànjiàn. PadForge dúqǔ Steam Deck hé Steam Controller 2026 de chùkòngbǎn shí, tāmen zìshēn bú huì fāchū diǎnjī, yīncǐ cǐ gōngnéng ràng ànyā chóngxīn yǒu diǎnjī de shǒugǎn.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Qǐyòng diǎnjī chùgǎn fǎnkuì</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Cǐ chùkòngbǎn àn xià shí bōfàng yí cì diǎnjī, sōngkāi shí zài bōfàng yí cì. Mòrèn guānbì.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Diǎnjī qiángdù</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Měi cì diǎnjī de qiángdù. 100% shí, Steam Controller 2026 de diǎnjī yǔ qí zìshēn de diǎnjī yíyàng qiáng. Zài DualSense huò DualShock 4 shang, diǎnjī yǔ yóuxì zhèndòng gòngyòng mǎdá, liǎng zhě zhōng jiào qiáng de nà yí gè huì bōfàng.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Héchéng yālì</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Wèi bǎ chùmō bàogào wéi zuìdà yālì de chùkòngbǎn mónǐ yālì</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Zài jiāng chùmō bàogào wéi zuìdà yālì de chùkòngbǎn (DualShock 4, DualSense, Steam Controller 2015) shang mónǐ DualShock 2 / DualShock 3 de yāmǐn ànjiàn. Qǐyòng qījiān, cǐ shèbèi de yālì yìngshè yuán jiāng wú chùmō dúqǔ wéi 0%, jìngzhǐ chùmō dúqǔ wéi chùmō yālì jíbié, àn xià chùkòngbǎn dúqǔ wéi 100%.</value></data>
@@ -2889,6 +2896,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Chóngzhì shǔbiāo shūchū</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Chóngzhì juéduì zhǐzhēn</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Chóngzhì huádòng chùgǎn fǎnkuì</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Chóngzhì diǎnjī chùgǎn fǎnkuì</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Chóngzhì héchéng yālì</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2936,6 +2944,8 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Chóngzhì qǐyòng huádòng chùgǎn fǎnkuì</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Chóngzhì màichōng qiángdù</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Chóngzhì qǐyòng diǎnjī chùgǎn fǎnkuì</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Chóngzhì diǎnjī qiángdù</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Chóngzhì qǐyòng héchéng yālì</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Chóngzhì chùmō yālì jíbié</value></data>
 

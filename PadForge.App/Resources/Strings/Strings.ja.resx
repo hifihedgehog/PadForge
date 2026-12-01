@@ -4928,7 +4928,14 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>スワイプハプティクスを有効化</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>このパッド上で指が設定距離を移動するたびに短いハプティックティックを発生させます。指を置いたりパッドをクリックしたりしてもティックは発生しません。既定ではオフです。</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>パルス強度</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>各ティックの強さです。ゲームの振動の方が強い場合は常にそちらが優先されます。</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>各ティックの強さです。100% なら Steam Controller 2026 は本体のティックと同じ強さで鳴ります。DualSense または DualShock 4 では、ティックはゲームの振動とモーターを共有し、強い方が再生されます。</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>クリックハプティクス</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>パッドを押し込むときと戻すときのクリック</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>このタッチパッドを押し込んだときと離したときに、ボタンのように、コントローラーのハプティクスでクリックを再生します。Steam Deck と Steam Controller 2026 のパッドは、PadForge が読み取っているあいだ自前のクリックを出さないため、押した感触を取り戻します。</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>クリックハプティクスを有効化</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>このパッドを押し込んだときと離したときに、それぞれ 1 回クリックを再生します。既定ではオフです。</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>クリック強度</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>各クリックの強さです。100% なら Steam Controller 2026 は本体のクリックと同じ強さで鳴ります。DualSense または DualShock 4 では、クリックはゲームの振動とモーターを共有し、強い方が再生されます。</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>合成圧力</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>タッチを最大圧力と報告するパッド向けの圧力</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>タッチを最大圧力として報告するパッド (DualShock 4、DualSense、Steam Controller 2015) で DualShock 2 / DualShock 3 の感圧ボタンをシミュレートします。有効な間、このデバイスの圧力マッピングソースは、タッチなしを 0%、静止したタッチをタッチ圧力レベル、パッドのクリックを 100% として読み取ります。</value></data>
@@ -4938,6 +4945,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_Touchpad_SyntheticTouchLevel_Tooltip" xml:space="preserve"><value>静止した (クリックしていない) タッチが報告する圧力。50% にするとパッドの完全なクリックまで均等な段差になります。</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>絶対ポインターをリセット</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>スワイプハプティクスをリセット</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>クリックハプティクスをリセット</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>合成圧力をリセット</value></data>
   <data name="Pad_ResetTouchpadPointerRegionSizeX" xml:space="preserve"><value>領域の幅をリセット</value></data>
   <data name="Pad_ResetTouchpadPointerRegionSizeY" xml:space="preserve"><value>領域の高さをリセット</value></data>
@@ -4945,6 +4953,8 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>領域の中心 Y をリセット</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>スワイプハプティクスの有効化をリセット</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>パルス強度をリセット</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>クリックハプティクスの有効化をリセット</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>クリック強度をリセット</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>合成圧力の有効化をリセット</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>タッチ圧力レベルをリセット</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick (右スティック)</value></data>

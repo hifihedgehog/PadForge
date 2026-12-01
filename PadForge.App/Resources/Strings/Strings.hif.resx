@@ -1829,7 +1829,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Swipe haptics chalu karo</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Har dafe ungli pad pe ek set distance chale hai, ek chhota haptic tick dewe hai. Ungli rakhe ya pad click kare se kabhi tick nai hoe. Default me band.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Pulse intensity</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Har tick ke taakat. Jab game ke rumble jaada tez hai, to hamesa game ke rumble chale hai.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Har tick ke taakat. 100% pe Steam Controller 2026 utna tez tick kare hai jitna u apan se kare hai. DualSense ya DualShock 4 pe, tick game ke rumble ke saath motor share kare hai, aur dono me se je jaada tez hai u chale hai.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Click haptics</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Pad niche jaawe aur upar aawe tab ek click</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Jab ii touchpad dabaawa jaawe hai, aur fir jab chhoda jaawe hai, controller ke haptics pe ek click chalaawe hai, ek button jaise. Jab PadForge Steam Deck aur Steam Controller 2026 ke pad padhe hai, to u pad apan click nai dewe hai, to ii press ke uske feel waapas dewe hai.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Click haptics chalu karo</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Jab ii pad dabaawa jaawe hai to ek click, aur jab chhoda jaawe hai to ek aur click chalaawe hai. Default me band.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Click intensity</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Har click ke taakat. 100% pe Steam Controller 2026 utna tez click kare hai jitna u apan se kare hai. DualSense ya DualShock 4 pe, click game ke rumble ke saath motor share kare hai, aur dono me se je jaada tez hai u chale hai.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Synthetic pressure</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Uu pad ke liye pressure jon touch ke pura batawe hai</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>DualShock 2 / DualShock 3 ke pressure button ke simulate kare hai, uu pad pe je touch ke full pressure report kare hai (DualShock 4, DualSense, Steam Controller 2015). Jab chalu hai, ii device ke Pressure mapping source me koi touch nai to 0%, rakha touch to Touch pressure level, aur pad click to 100% padhe hai.</value></data>
@@ -1843,6 +1850,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Mouse output reset karo</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Absolute pointer reset karo</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Swipe haptics reset karo</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Click haptics reset karo</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Synthetic pressure reset karo</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>Stick / D-pad output chalu karo ke reset karo</value></data>
   <data name="Pad_ResetTouchpadStickMaxRadius" xml:space="preserve"><value>Max radius reset karo</value></data>
@@ -1881,6 +1889,8 @@
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>Region center Y reset karo</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Swipe haptics chalu karo ke reset karo</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Pulse intensity reset karo</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Click haptics chalu karo ke reset karo</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Click intensity reset karo</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Synthetic pressure chalu karo ke reset karo</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Touch pressure level reset karo</value></data>
   <data name="Pad_ResetTouchpadGesturesEnabled" xml:space="preserve"><value>Gesture chalu ke reset karo</value></data>

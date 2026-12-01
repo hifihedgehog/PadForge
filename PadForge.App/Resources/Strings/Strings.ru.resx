@@ -3003,7 +3003,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Включить тактильную отдачу при свайпе</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Дает короткий тактильный щелчок каждый раз, когда палец проходит по этому тачпаду заданное расстояние. Касание пальцем и нажатие тачпада щелчков не вызывают. По умолчанию выключено.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Интенсивность импульса</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Сила каждого щелчка. Вибрация от игры всегда имеет приоритет, если она сильнее.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Сила каждого щелчка. При 100% Steam Controller 2026 щелкает так же сильно, как и сам по себе. На DualSense или DualShock 4 щелчок делит моторы с вибрацией от игры, и воспроизводится то, что сильнее.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Тактильная отдача при нажатии</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Щелчок при нажатии и отпускании тачпада</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Подает щелчок тактильной отдачи контроллера, когда этот тачпад нажимается и когда отпускается, как кнопка. Тачпады Steam Deck и Steam Controller 2026 сами не щелкают, пока их читает PadForge, поэтому эта функция возвращает нажатию его ощущение.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Включить тактильную отдачу при нажатии</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Подает один щелчок, когда этот тачпад нажимается, и один, когда он отпускается. По умолчанию выключено.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Интенсивность щелчка</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Сила каждого щелчка. При 100% Steam Controller 2026 щелкает так же сильно, как и сам по себе. На DualSense или DualShock 4 щелчок делит моторы с вибрацией от игры, и воспроизводится то, что сильнее.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Имитация силы нажатия</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Сила нажатия для тачпадов, где касание передается как полное</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Имитирует чувствительные к силе нажатия кнопки DualShock 2 / DualShock 3 на тачпадах, которые сообщают о прикосновении как о полном нажатии (DualShock 4, DualSense, Steam Controller 2015). Пока параметр включен, источники назначений «Сила нажатия» этого устройства дают 0% без прикосновения, «Уровень силы при прикосновении» при спокойном прикосновении и 100% при нажатии тачпада.</value></data>
@@ -3019,6 +3026,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Сбросить выход на мышь</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Сбросить абсолютный указатель</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Сбросить тактильную отдачу при свайпе</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Сбросить тактильную отдачу при нажатии</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Сбросить имитацию силы нажатия</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Сбросить «Включить тактильную отдачу при свайпе»</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Сбросить интенсивность импульса</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Сбросить «Включить тактильную отдачу при нажатии»</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Сбросить интенсивность щелчка</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Сбросить «Включить имитацию силы нажатия»</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Сбросить уровень силы при прикосновении</value></data>
 

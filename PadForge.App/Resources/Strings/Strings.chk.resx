@@ -1813,4 +1813,11 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Mi isóló</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Amóeló ekkewe device</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} device repwe amóeló seni ewe list an device, me ekkewe settings mi isoni an ir repwe pwal amóeló.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Chechchechen click</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Eú click lupwen ewe touchpad a feitiw me feitá</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Kawora chechchechen click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Péchékkúlen click</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Liwinsefáli chechchechen click</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Liwinsefáli Kawora chechchechen click</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Liwinsefáli péchékkúlen click</value></data>
 </root>

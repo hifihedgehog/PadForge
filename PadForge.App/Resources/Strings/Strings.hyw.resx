@@ -2869,7 +2869,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Միացնել սահեցման հպական արձագանգը</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Կարճ հպական տկտկոց կ'արձակէ ամէն անգամ, երբ մատը այս վահանակին վրայ որոշ հեռաւորութիւն կ'անցնի։ Մատը դնելը կամ վահանակը սեղմելը երբեք տկտկոց չ'արձակեր։ Լռելեայն անջատ է։</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Զարկի ուժգնութիւն</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Իւրաքանչիւր տկտկոցի ուժը։ Խաղին թրթռումը միշտ գերակայ է, երբ աւելի ուժեղ է։</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Իւրաքանչիւր տկտկոցի ուժը։ 100%-ի պարագային Steam Controller 2026-ին տկտկոցը նոյնքան ուժեղ է, որքան իր սեփականը։ DualSense-ի կամ DualShock 4-ի վրայ տկտկոցը մոթորները կը բաժնէ խաղին թրթռումին հետ, եւ երկուքէն աւելի ուժեղը կը գործէ։</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Սեղմումի հպական արձագանգ</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Սեղմում մը, երբ վահանակը կ'իջնէ եւ կը բարձրանայ</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Կառավարիչին հպական արձագանգով սեղմում մը կ'արձակէ, երբ այս հպման վահանակը ներս սեղմուի, եւ դարձեալ՝ երբ բաց թողուի, կոճակի մը նման։ Steam Deck-ի եւ Steam Controller 2026-ի վահանակները իրենց սեփական սեղմումը չեն տար, մինչ PadForge-ը զանոնք կը կարդայ, ուստի ասիկա սեղմումին կը վերադարձնէ իր զգացումը։</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Միացնել սեղմումի հպական արձագանգը</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Մէկ սեղմում կ'արձակէ, երբ այս վահանակը ներս սեղմուի, եւ մէկ ալ՝ երբ բաց թողուի։ Լռելեայն անջատ է։</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Սեղմումի ուժգնութիւն</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Իւրաքանչիւր սեղմումի ուժը։ 100%-ի պարագային Steam Controller 2026-ին սեղմումը նոյնքան ուժեղ է, որքան իր սեփականը։ DualSense-ի կամ DualShock 4-ի վրայ սեղմումը մոթորները կը բաժնէ խաղին թրթռումին հետ, եւ երկուքէն աւելի ուժեղը կը գործէ։</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Արհեստական ճնշում</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Ճնշում այն վահանակներուն համար, որոնք հպումը լման կը հաղորդեն</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Կը նմանակէ DualShock 2 / DualShock 3-ի ճնշումի կոճակները այն վահանակներուն վրայ, որոնք հպումը կը հաղորդեն որպէս լման ճնշում (DualShock 4, DualSense, Steam Controller 2015)։ Երբ միացած է, այս սարքին «Ճնշում» համապատասխանեցման աղբիւրները հպում չըլլալը կը կարդան որպէս 0%, հանգիստ հպումը՝ որպէս «Հպման ճնշման մակարդակ», իսկ վահանակի սեղմումը՝ որպէս 100%։</value></data>
@@ -2885,6 +2892,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Վերակայել մուկի ելքը</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Վերակայել բացարձակ ցուցիչը</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Վերակայել սահեցման հպական արձագանգը</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Վերակայել սեղմումի հպական արձագանգը</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Վերակայել արհեստական ճնշումը</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2932,6 +2940,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Վերակայել «Միացնել սահեցման հպական արձագանգը»</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Վերակայել զարկի ուժգնութիւնը</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Վերակայել «Միացնել սեղմումի հպական արձագանգը»</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Վերակայել սեղմումի ուժգնութիւնը</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Վերակայել «Միացնել արհեստական ճնշումը»</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Վերակայել հպման ճնշման մակարդակը</value></data>
 

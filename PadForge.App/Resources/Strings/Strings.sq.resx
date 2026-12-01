@@ -2874,7 +2874,14 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Aktivizo haptikët e rrëshqitjes</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Lëshon një tik të shkurtër haptik sa herë që gishti lëviz një largësi të caktuar në këtë touchpad. Uljes së gishtit ose klikut në touchpad nuk i bën kurrë tik. Joaktiv si parazgjedhje.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Fuqia e pulsit</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Forca e çdo tiku. Dridhja e lojës fiton gjithmonë kur është më e fortë.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Forca e çdo tiku. Në 100% një Steam Controller 2026 tikon po aq fort sa vetë. Në një DualSense ose DualShock 4, tiku e ndan motorët me dridhjen e lojës dhe luan ai që është më i fortë.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptikë klikimi</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Një klik kur touchpadi shtypet dhe kur lëshohet</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Lëshon një klik në haptikët e kontrolluesit kur ky touchpad shtypet dhe përsëri kur lëshohet, si një buton. Touchpadët e Steam Deck dhe të Steam Controller 2026 nuk japin klik të vetin ndërsa PadForge i lexon, ndaj kjo i kthen shtypjes ndjesinë e saj.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Aktivizo haptikët e klikimit</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Lëshon një klik kur ky touchpad shtypet dhe një tjetër kur lëshohet. Joaktiv si parazgjedhje.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Fuqia e klikut</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Forca e çdo klikut. Në 100% një Steam Controller 2026 klikon po aq fort sa vetë. Në një DualSense ose DualShock 4, kliku e ndan motorët me dridhjen e lojës dhe luan ai që është më i fortë.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Trysni sintetike</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Trysni për touchpad-e që e raportojnë prekjen si të plotë</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simulon butonat me trysni të DualShock 2 / DualShock 3 në touchpad-e që e raportojnë një prekje si trysni të plotë (DualShock 4, DualSense, Steam Controller 2015). Kur është aktive, burimet e hartëzimit Trysni të kësaj pajisjeje e lexojnë mungesën e prekjes si 0%, një prekje pushuese si Nivelin e trysnisë së prekjes dhe një klik në touchpad si 100%.</value></data>
@@ -2890,6 +2897,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Rivendos daljen e mausit</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Rivendos treguesin absolut</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Rivendos haptikët e rrëshqitjes</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Rivendos haptikët e klikimit</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Rivendos trysninë sintetike</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2937,6 +2945,8 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Rivendos aktivizimin e haptikëve të rrëshqitjes</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Rivendos fuqinë e pulsit</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Rivendos aktivizimin e haptikëve të klikimit</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Rivendos fuqinë e klikut</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Rivendos aktivizimin e trysnisë sintetike</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Rivendos nivelin e trysnisë së prekjes</value></data>
 

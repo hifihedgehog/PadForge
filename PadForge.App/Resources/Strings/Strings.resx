@@ -3004,7 +3004,14 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Enable Swipe Haptics</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Fires a short haptic tick each time the finger moves a set distance on this pad. Landing a finger or clicking the pad never ticks. Off by default.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Pulse Intensity</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Strength of each tick. Game rumble always wins when it is stronger.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Strength of each tick. At 100% a Steam Controller 2026 ticks as strongly as it does on its own. On a DualSense or DualShock 4, the tick shares the motors with game rumble, and the stronger of the two plays.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Click Haptics</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>A click as the pad goes down and comes up</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Plays a click on the controller’s haptics when this touchpad is pressed in and again when it is let go, like a button. The Steam Deck’s and the Steam Controller 2026’s pads give no click of their own while PadForge reads them, so this gives a press its feel back.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Enable Click Haptics</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Plays one click when this pad is pressed in and one when it is let go. Off by default.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Click Intensity</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Strength of each click. At 100% a Steam Controller 2026 clicks as strongly as it does on its own. On a DualSense or DualShock 4, the click shares the motors with game rumble, and the stronger of the two plays.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Synthetic Pressure</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Pressure for pads that report a touch as full</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simulates DualShock 2 / DualShock 3 pressure buttons on pads that report a touch as full pressure (DualShock 4, DualSense, Steam Controller 2015). While enabled, this device’s Pressure mapping sources read no touch as 0%, a resting touch as the Touch Pressure Level, and a pad click as 100%.</value></data>
@@ -3020,6 +3027,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Reset Mouse Output</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Reset Absolute Pointer</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Reset Swipe Haptics</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Reset Click Haptics</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Reset Synthetic Pressure</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3067,6 +3075,8 @@ A copy of the previous version is in this folder: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Reset Enable Swipe Haptics</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Reset Pulse Intensity</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Reset Enable Click Haptics</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Reset Click Intensity</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Reset Enable Synthetic Pressure</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Reset Touch Pressure Level</value></data>
 

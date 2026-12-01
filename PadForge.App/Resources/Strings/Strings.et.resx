@@ -2869,7 +2869,14 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Luba pühkimise haptika</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Annab lühikese haptilise tiksu iga kord, kui sõrm liigub sellel plaadil teatud vahemaa. Sõrme asetamine või plaadil klõpsamine ei tiksu kunagi. Vaikimisi väljas.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Impulsi intensiivsus</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Iga tiksu tugevus. Mängu vibratsioon on alati ülimuslik, kui see on tugevam.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Iga tiksu tugevus. 100% korral tiksub Steam Controller 2026 sama tugevalt kui omal käel. DualSense'i või DualShock 4 puhul jagab tiks mootoreid mängu vibratsiooniga ja mängitakse tugevamat neist kahest.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Klõpsu haptika</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Klõps plaadi alla ja üles liikumisel</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Annab kontrolleri haptikaga klõpsu, kui seda puuteplaati vajutatakse ja kui see lahti lastakse, nagu nupul. Steam Decki ja Steam Controller 2026 plaadid ei anna ise klõpsu, kui PadForge neid loeb, seega annab see vajutusele tunde tagasi.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Luba klõpsu haptika</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Annab ühe klõpsu, kui seda plaati vajutatakse, ja ühe, kui see lahti lastakse. Vaikimisi väljas.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Klõpsu intensiivsus</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Iga klõpsu tugevus. 100% korral klõpsub Steam Controller 2026 sama tugevalt kui omal käel. DualSense'i või DualShock 4 puhul jagab klõps mootoreid mängu vibratsiooniga ja mängitakse tugevamat neist kahest.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Sünteetiline surve</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Surve plaatidele, mis teatavad puudutusest kui täissurvest</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simuleerib DualShock 2 / DualShock 3 survetundlikke nuppe plaatidel, mis teatavad puudutusest kui täissurvest (DualShock 4, DualSense, Steam Controller 2015). Kui see on lubatud, loevad selle seadme surve vastendusallikad puudutuse puudumise väärtuseks 0%, puhkava puudutuse väärtuseks puutesurve taseme ja plaadi klõpsu väärtuseks 100%.</value></data>
@@ -2885,6 +2892,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Lähtesta hiire väljund</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Lähtesta absoluutne osuti</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Lähtesta pühkimise haptika</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Lähtesta klõpsu haptika</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Lähtesta sünteetiline surve</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2932,6 +2940,8 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Lähtesta pühkimise haptika lubamine</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Lähtesta impulsi intensiivsus</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Lähtesta klõpsu haptika lubamine</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Lähtesta klõpsu intensiivsus</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Lähtesta sünteetilise surve lubamine</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Lähtesta puutesurve tase</value></data>
 

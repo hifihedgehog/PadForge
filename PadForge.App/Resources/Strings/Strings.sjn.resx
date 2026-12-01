@@ -3004,7 +3004,14 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Echuido pothad aphas talthad</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Echuida pothad estent ilaurui ir glenna i leber haered thand vi plad hen. Dant leber egor nistad i blad ú-potha. Lorn sui senu.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Balt pothad</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Balt pân pothad. Pothad i delias ui minui ir veleg.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Balt pân pothad. Vi 100% balt pothad mi Steam Controller 2026 sui balt i pothad în. Mi DualSense egor DualShock 4, i pothad a pothad i delias maethar cerf pothad ain, a i velegach o tad potha.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Pothad aphas nistad</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Nistad ir penna a dandol i blad</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Echuida nistad vi pothad aphas i vaethas vi nistad plad aphas hen, a dan vi leithiad, sui sarn. Plad aphas Steam Deck a Steam Controller 2026 ú-anna nistad în lo PadForge henna ten, a sen dananna na nistad i felf în.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Echuido pothad aphas nistad</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Echuida min nistad vi nistad plad hen, a min vi leithiad. Lorn sui senu.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Balt nistad</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Balt pân nistad. Vi 100% balt nistad mi Steam Controller 2026 sui balt i nistad în. Mi DualSense egor DualShock 4, i nistad a pothad i delias maethar cerf pothad ain, a i velegach o tad potha.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Thang carnen</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Thang an plad i tana aphad sui pant</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Echad sairn thang DualShock 2 / DualShock 3 vi plad i tana aphad sui thang pant (DualShock 4, DualSense, Steam Controller 2015). Lo cui, i eithel theinas thang i garf hen henna ú-aphad sui 0%, aphad sedhol sui Noth thang aphad, a nistad i blad sui 100%.</value></data>
@@ -3020,6 +3027,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Redhio etholad nigol</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Redhio till thand</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Redhio pothad aphas talthad</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Redhio pothad aphas nistad</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Redhio thang carnen</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3067,6 +3075,8 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Redhio Echuido pothad aphas talthad</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Redhio balt pothad</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Redhio Echuido pothad aphas nistad</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Redhio balt nistad</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Redhio Echuido thang carnen</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Redhio noth thang aphad</value></data>
 

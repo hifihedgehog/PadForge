@@ -1380,7 +1380,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Yatsani haptics za swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Imatumiza kunjenjemera kwakufupi nthawi iliyonse chala chikasuntha mtunda wina pa pad iyi. Kuika chala kapena kudina pad sikunjenjemeretsa. Mwachisawawa ndi yozimitsa.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Mphamvu ya kunjenjemera</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Mphamvu ya kunjenjemera kulikonse. Kunjenjemera kwa masewera kumapambana nthawi zonse kukakhala kwamphamvu.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Mphamvu ya kunjenjemera kulikonse. Pa 100% Steam Controller 2026 imanjenjemera mwamphamvu monga imachitira yokha. Pa DualSense kapena DualShock 4, kunjenjemera kumeneku kumagawana ma motor ndi kunjenjemera kwa masewera, ndipo chomwe chili champhamvu kwambiri pa ziwirizo ndicho chimamveka.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics za kudina</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Kudina pamene pad ikutsika ndi pamene ikukwera</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Imadina pa haptics za controller pamene touchpad iyi ikanikizidwa, ndiponso ikasiyidwa, ngati batani. Ma pad a Steam Deck ndi a Steam Controller 2026 sadina okha pamene PadForge ikuwawerenga, choncho izi zimabwezeretsa kumverera kwa kukanikiza.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Yatsani haptics za kudina</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Imadina kamodzi pamene pad iyi ikanikizidwa ndi kamodzi pamene yasiyidwa. Mwachisawawa ndi yozimitsa.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Mphamvu ya kudina</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Mphamvu ya kudina kulikonse. Pa 100% Steam Controller 2026 imadina mwamphamvu monga imachitira yokha. Pa DualSense kapena DualShock 4, kudina kumagawana ma motor ndi kunjenjemera kwa masewera, ndipo chomwe chili champhamvu kwambiri pa ziwirizo ndicho chimamveka.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Kukanikiza koyerekeza</value></data>
   <data name="Pad_Touchpad_SyntheticPressureEnabled" xml:space="preserve"><value>Yatsani kukanikiza koyerekeza</value></data>
   <data name="Pad_Touchpad_SyntheticTouchLevel" xml:space="preserve"><value>Mlingo wa kukanikiza pokhudza</value></data>
@@ -1390,6 +1397,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Bwezeretsani zotuluka za mbewa</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Bwezeretsani pointer ya malo enieni</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Bwezeretsani haptics za swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Bwezeretsani haptics za kudina</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Bwezeretsani kukanikiza koyerekeza</value></data>
   <data name="Pad_ResetTouchpadStickMaxRadius" xml:space="preserve"><value>Bwezeretsani radius yaikulu kwambiri</value></data>
   <data name="Pad_ResetTouchpadStickInnerDeadzone" xml:space="preserve"><value>Bwezeretsani deadzone yamkati</value></data>
@@ -1437,6 +1445,8 @@
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>Bwezeretsani pakati pa dera Y</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Bwezeretsani kuyatsa haptics za swipe</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Bwezeretsani mphamvu ya kunjenjemera</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Bwezeretsani kuyatsa haptics za kudina</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Bwezeretsani mphamvu ya kudina</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Bwezeretsani kuyatsa kukanikiza koyerekeza</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Bwezeretsani mlingo wa kukanikiza pokhudza</value></data>
   <data name="Pad_ResetTouchpadGesturesEnabled" xml:space="preserve"><value>Bwezeretsani kuyatsa gesture</value></data>

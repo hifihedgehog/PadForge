@@ -3003,7 +3003,14 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Povolit haptiku přejetí</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Pokaždé, když se prst na tomto touchpadu posune o nastavenou vzdálenost, vyšle krátké haptické ťuknutí. Dotyk prstu ani kliknutí touchpadu ťuknutí nevyvolá. Ve výchozím stavu vypnuto.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Intenzita pulzu</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Síla každého ťuknutí. Vibrace ze hry mají vždy přednost, pokud jsou silnější.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Síla každého ťuknutí. Při 100 % Steam Controller 2026 ťuká stejně silně jako sám o sobě. U DualSense nebo DualShock 4 sdílí ťuknutí motory s vibracemi ze hry a přehraje se to silnější z nich.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptika kliknutí</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Kliknutí při stisku a uvolnění touchpadu</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Při stisknutí tohoto touchpadu a znovu při jeho uvolnění přehraje kliknutí na haptice ovladače, jako tlačítko. Touchpady Steam Decku a Steam Controller 2026 samy žádné kliknutí nevydají, dokud je čte PadForge, a tak stisku vrátí jeho pocit.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Povolit haptiku kliknutí</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Přehraje jedno kliknutí při stisknutí touchpadu a jedno při jeho uvolnění. Ve výchozím stavu vypnuto.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Intenzita kliknutí</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Síla každého kliknutí. Při 100 % Steam Controller 2026 klikne stejně silně jako sám o sobě. U DualSense nebo DualShock 4 sdílí kliknutí motory s vibracemi ze hry a přehraje se to silnější z nich.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Syntetický tlak</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Tlak pro touchpady, které hlásí dotyk jako plný</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simuluje tlaková tlačítka ovladačů DualShock 2 / DualShock 3 na touchpadech, které dotyk hlásí jako plný tlak (DualShock 4, DualSense, Steam Controller 2015). Když je povoleno, čtou zdroje mapování Tlak tohoto zařízení stav bez dotyku jako 0 %, klidový dotyk jako Úroveň tlaku dotyku a kliknutí touchpadu jako 100 %.</value></data>
@@ -3019,6 +3026,7 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Resetovat výstup myši</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Resetovat absolutní ukazatel</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Resetovat haptiku přejetí</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Resetovat haptiku kliknutí</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Resetovat syntetický tlak</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Resetovat povolení haptiky přejetí</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Resetovat intenzitu pulzu</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Resetovat povolení haptiky kliknutí</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Resetovat intenzitu kliknutí</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Resetovat povolení syntetického tlaku</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Resetovat úroveň tlaku dotyku</value></data>
 

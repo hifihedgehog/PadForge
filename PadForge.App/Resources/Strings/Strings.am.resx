@@ -2870,7 +2870,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>የማንሸራተት ሃፕቲክስን አንቃ</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>ጣቱ በዚህ ሰሌዳ ላይ የተወሰነ ርቀት በተንቀሳቀሰ ቁጥር አጭር የሃፕቲክ ምት ይልካል። ጣት ማሳረፍ ወይም ሰሌዳውን ጠቅ ማድረግ ምንም ምት አያስከትልም። በነባሪ ጠፍቷል።</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>የምት ጥንካሬ</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>የእያንዳንዱ ምት ጥንካሬ። የጨዋታው ንዝረት ይበልጥ ጠንካራ ሲሆን ሁልጊዜ እሱ ይቀድማል።</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>የእያንዳንዱ ምት ጥንካሬ። በ100% Steam Controller 2026 በራሱ እንደሚያደርገው ያህል አጥብቆ ይመታል። በDualSense ወይም በDualShock 4 ላይ ምቱ ሞተሮቹን ከጨዋታው ንዝረት ጋር ይጋራል፣ ከሁለቱም ይበልጥ ጠንካራው ይጫወታል።</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>የጠቅታ ሃፕቲክስ</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>ሰሌዳው ሲወርድና ሲነሳ የሚሰማ ጠቅታ</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>ይህ የመዳሰሻ ሰሌዳ ሲጫን እና እንደገና ሲለቀቅ በመቆጣጠሪያው ሃፕቲክስ ላይ ጠቅታ ያሰማል፣ ልክ እንደ አዝራር። PadForge ሲያነባቸው የSteam Deck እና የSteam Controller 2026 ሰሌዳዎች የራሳቸውን ጠቅታ አይሰጡም፣ ስለዚህ ይህ ለመጫን ስሜቱን ይመልሳል።</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>የጠቅታ ሃፕቲክስን አንቃ</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>ይህ ሰሌዳ ሲጫን አንድ ጠቅታ፣ ሲለቀቅ ደግሞ አንድ ጠቅታ ያሰማል። በነባሪ ጠፍቷል።</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>የጠቅታ ጥንካሬ</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>የእያንዳንዱ ጠቅታ ጥንካሬ። በ100% Steam Controller 2026 በራሱ እንደሚያደርገው ያህል አጥብቆ ጠቅ ያደርጋል። በDualSense ወይም በDualShock 4 ላይ ጠቅታው ሞተሮቹን ከጨዋታው ንዝረት ጋር ይጋራል፣ ከሁለቱም ይበልጥ ጠንካራው ይጫወታል።</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>ሰው ሰራሽ ግፊት</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>ንክኪን እንደ ሙሉ ግፊት ለሚዘግቡ ሰሌዳዎች ግፊት</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>ንክኪን እንደ ሙሉ ግፊት በሚዘግቡ ሰሌዳዎች ላይ (DualShock 4፣ DualSense፣ Steam Controller 2015) DualShock 2 / DualShock 3 ዓይነት የግፊት አዝራሮችን ያስመስላል። ሲነቃ፣ የዚህ መሣሪያ የግፊት ማዛመጃ ምንጮች ንክኪ ከሌለ 0%፣ ያረፈ ንክኪን እንደ የንክኪ ግፊት ደረጃ፣ የሰሌዳ ጠቅታን ደግሞ 100% አድርገው ያነባሉ።</value></data>
@@ -2886,6 +2893,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>የመዳፊት ውጤትን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>ፍጹም ጠቋሚን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>የማንሸራተት ሃፕቲክስን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>የጠቅታ ሃፕቲክስን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>ሰው ሰራሽ ግፊትን ዳግም አስጀምር</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2933,6 +2941,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>«የማንሸራተት ሃፕቲክስን አንቃ»ን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>የምት ጥንካሬን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>«የጠቅታ ሃፕቲክስን አንቃ»ን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>የጠቅታ ጥንካሬን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>«ሰው ሰራሽ ግፊትን አንቃ»ን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>የንክኪ ግፊት ደረጃን ዳግም አስጀምር</value></data>
 

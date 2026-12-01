@@ -2263,7 +2263,14 @@ Ang kopya sa miaging bersyon anaa niini nga folder: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>I-enable ang haptics sa swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Mopagawas og mubo nga haptic tick matag higayon nga ang tudlo molihok og piho nga gilay-on niini nga pad. Ang pagtugpa sa tudlo o pag-klik sa pad dili gayud mo-tick. Patay sa default.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Kusog sa pulso</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Kusog sa matag tick. Ang rumble sa dula kanunay nga gamiton kon mas kusog kini.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Kusog sa matag tick. Sa 100% ang Steam Controller 2026 mo-tick sama kakusog sa iyang kaugalingong tick. Sa DualSense o DualShock 4, ang tick nakig-ambit sa mga motor uban sa rumble sa dula, ug ang mas kusog sa duha ang motokar.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics sa click</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Usa ka click inig paubos ug inig pataas sa pad</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Mopatokar og click sa haptics sa controller kon ipadutdot kini nga touchpad ug usab kon buhian, sama sa usa ka button. Ang mga pad sa Steam Deck ug sa Steam Controller 2026 walay kaugalingong click samtang gibasa kini sa PadForge, busa kini ang mobalik sa pagbati sa matag pagpadutdot.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>I-enable ang haptics sa click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Mopatokar og usa ka click kon ipadutdot kini nga pad ug usa kon buhian. Patay sa default.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Kusog sa click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Kusog sa matag click. Sa 100% ang Steam Controller 2026 mo-click sama kakusog sa iyang kaugalingong click. Sa DualSense o DualShock 4, ang click nakig-ambit sa mga motor uban sa rumble sa dula, ug ang mas kusog sa duha ang motokar.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Gisundog nga pressure</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Pressure para sa mga pad nga mo-report sa paghikap isip bug-os</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Nagsundog sa mga pressure button sa DualShock 2 / DualShock 3 sa mga pad nga nag-report sa paghikap isip bug-os nga pressure (DualShock 4, DualSense, Steam Controller 2015). Samtang naka-enable, ang mga Pressure mapping source niini nga device mobasa sa walay paghikap isip 0%, sa nagpahulay nga paghikap isip Lebel sa pressure sa paghikap, ug sa pag-klik sa pad isip 100%.</value></data>
@@ -2279,6 +2286,7 @@ Ang kopya sa miaging bersyon anaa niini nga folder: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>I-reset ang output sa mouse</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>I-reset ang absolute nga pointer</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>I-reset ang haptics sa swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>I-reset ang haptics sa click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>I-reset ang gisundog nga pressure</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2326,6 +2334,8 @@ Ang kopya sa miaging bersyon anaa niini nga folder: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>I-reset ang pag-enable sa haptics sa swipe</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>I-reset ang kusog sa pulso</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>I-reset ang pag-enable sa haptics sa click</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>I-reset ang kusog sa click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>I-reset ang I-enable ang gisundog nga pressure</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>I-reset ang lebel sa pressure sa paghikap</value></data>
 

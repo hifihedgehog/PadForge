@@ -1589,7 +1589,14 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Qhib haptics thaum swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Tso ib qho haptic tick luv luv txhua zaus tus ntiv tes txav ib qhov deb ntawm lub pad no. Tso ntiv tes rau los sis nias lub pad yeej tsis tick. Default yog kaw.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Lub zog pulse</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Lub zog ntawm txhua tick. Kev co ntawm game yeej siv thaum nws muaj zog dua.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Lub zog ntawm txhua tick. Thaum 100% Steam Controller 2026 tick muaj zog npaum li nws tick ntawm nws tus kheej. Ntawm DualSense los sis DualShock 4, qhov tick siv cov motor ua ke nrog kev co ntawm game, thiab cov motor co raws li qhov uas muaj zog dua.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics thaum nyem</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Ib qho nyem thaum lub pad nqis thiab thaum nws nce rov qab</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Tso ib qho nyem rau ntawm haptics ntawm controller thaum nias lub touchpad no nqis thiab dua ib zaug thaum tso nws, zoo li ib lub khawm. Steam Deck thiab Steam Controller 2026 cov pad tsis nyem ntawm lawv tus kheej thaum PadForge nyeem lawv, yog li qhov no ua rau kev nias rov hnov zoo li nyem.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Qhib haptics thaum nyem</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Tso ib qho nyem thaum nias lub pad no nqis thiab ib qho thaum tso nws. Default yog kaw.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Lub zog nyem</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Lub zog ntawm txhua qho nyem. Thaum 100% Steam Controller 2026 nyem muaj zog npaum li nws nyem ntawm nws tus kheej. Ntawm DualSense los sis DualShock 4, qhov nyem siv cov motor ua ke nrog kev co ntawm game, thiab cov motor co raws li qhov uas muaj zog dua.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Zog nias cuav</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simulate DualShock 2 / DualShock 3 cov khawm pressure rau cov pad uas qhia kev kov ua pressure tag nrho (DualShock 4, DualSense, Steam Controller 2015). Thaum qhib, cov Pressure mapping source ntawm lub device no nyeem tsis kov ua 0%, kev kov so ua Qib zog nias thaum kov, thiab nias pad ua 100%.</value></data>
   <data name="Pad_Touchpad_SyntheticPressureEnabled" xml:space="preserve"><value>Qhib zog nias cuav</value></data>
@@ -1600,6 +1607,7 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="Pad_ResetTouchpadStick" xml:space="preserve"><value>Rov teeb tsa dua output stick / D-pad</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Rov teeb tsa dua output mouse</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Rov teeb tsa dua haptics thaum swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Rov teeb tsa dua haptics thaum nyem</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Rov teeb tsa dua zog nias cuav</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>Rov teeb tsa dua Qhib output stick / D-pad</value></data>
   <data name="Pad_ResetTouchpadStickMaxRadius" xml:space="preserve"><value>Rov teeb tsa dua radius siab tshaj</value></data>
@@ -1638,6 +1646,8 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>Rov teeb tsa dua nruab nrab thaj chaw Y</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Rov teeb tsa dua qhib haptics thaum swipe</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Rov teeb tsa dua lub zog pulse</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Rov teeb tsa dua qhib haptics thaum nyem</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Rov teeb tsa dua lub zog nyem</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Rov teeb tsa dua qhib zog nias cuav</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Rov teeb tsa dua qib zog nias thaum kov</value></data>
   <data name="Pad_ResetTouchpadGesturesEnabled" xml:space="preserve"><value>Rov teeb tsa dua gesture qhib</value></data>

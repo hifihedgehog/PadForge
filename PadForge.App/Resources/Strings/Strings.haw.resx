@@ -3291,4 +3291,15 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ua hūnā ʻia</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Holoi i nā hāmeʻa</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>E holoi ʻia he {0} hāmeʻa mai ka papa inoa hāmeʻa a e poina ʻia ko lākou mau hoʻonohonoho i mālama ʻia.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haʻalulu kaomi</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>He kaomi i ka iho ʻana a me ka piʻi ʻana o ka pad</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Hoʻokani i kahi kaomi ma ka haʻalulu o ka controller ke kaomi ʻia kēia touchpad, a hoʻokahi hou ke hoʻokuʻu ʻia, e like me ka pihi. ʻAʻohe kaomi ponoʻī o nā pad o ka Steam Deck a me ka Steam Controller 2026 ʻoiai e heluhelu ana ʻo PadForge iā lāua, no laila hoʻihoʻi kēia i ke ʻano o ke kaomi.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Hoʻā i ka Haʻalulu kaomi</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Hoʻokani i hoʻokahi kaomi ke kaomi ʻia kēia pad, a hoʻokahi ke hoʻokuʻu ʻia. Pio ma ka paʻamau.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Ikaika kaomi</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Ka ikaika o kēlā me kēia kaomi. Ma 100%, kaomi ka Steam Controller 2026 me ka ikaika like me kona kaomi ponoʻī. Ma ka DualSense a i ʻole DualShock 4, kaʻana like ke kaomi i nā mīkini me ka rumble o ka pāʻani, a hoʻokani ʻia ka mea ikaika loa o lāua ʻelua.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Hoʻihoʻi i ka Haʻalulu kaomi</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Hoʻihoʻi i ka Hoʻā i ka Haʻalulu kaomi</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Hoʻihoʻi i ka Ikaika kaomi</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Ka ikaika o kēlā me kēia paʻi. Ma 100%, paʻi ka Steam Controller 2026 me ka ikaika like me kona paʻi ponoʻī. Ma ka DualSense a i ʻole DualShock 4, kaʻana like ka paʻi i nā mīkini me ka rumble o ka pāʻani, a hoʻokani ʻia ka mea ikaika loa o lāua ʻelua.</value></data>
 </root>

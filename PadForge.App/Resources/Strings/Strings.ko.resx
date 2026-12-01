@@ -4928,7 +4928,14 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>스와이프 햅틱 사용</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>이 패드에서 손가락이 설정한 거리만큼 이동할 때마다 짧은 햅틱 틱을 발생시킵니다. 손가락을 올리거나 패드를 클릭할 때는 틱이 발생하지 않습니다. 기본값은 꺼짐입니다.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>펄스 강도</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>각 틱의 강도입니다. 게임 진동이 더 강하면 항상 게임 진동이 우선합니다.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>각 틱의 강도입니다. 100%에서는 Steam Controller 2026이 자체 틱만큼 강하게 틱합니다. DualSense나 DualShock 4에서는 틱이 게임 진동과 모터를 공유하며, 둘 중 더 강한 쪽이 재생됩니다.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>클릭 햅틱</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>패드가 눌릴 때와 올라올 때 클릭</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>이 터치패드를 누를 때와 뗄 때 버튼처럼 컨트롤러의 햅틱으로 클릭을 재생합니다. Steam Deck과 Steam Controller 2026의 패드는 PadForge가 읽는 동안 자체 클릭이 발생하지 않으므로, 이 기능이 누르는 느낌을 되살려 줍니다.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>클릭 햅틱 사용</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>이 패드를 누를 때 클릭 한 번, 뗄 때 클릭 한 번을 재생합니다. 기본값은 꺼짐입니다.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>클릭 강도</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>각 클릭의 강도입니다. 100%에서는 Steam Controller 2026이 자체 클릭만큼 강하게 클릭합니다. DualSense나 DualShock 4에서는 클릭이 게임 진동과 모터를 공유하며, 둘 중 더 강한 쪽이 재생됩니다.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>합성 압력</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>터치를 최대 압력으로 보고하는 패드용 압력</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>터치를 최대 압력으로 보고하는 패드(DualShock 4, DualSense, Steam Controller 2015)에서 DualShock 2 / DualShock 3 감압 버튼을 시뮬레이션합니다. 활성화된 동안 이 장치의 압력 매핑 소스는 터치 없음을 0%, 정지된 터치를 터치 압력 레벨, 패드 클릭을 100%로 읽습니다.</value></data>
@@ -4938,6 +4945,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Touchpad_SyntheticTouchLevel_Tooltip" xml:space="preserve"><value>정지된(클릭하지 않은) 터치가 보고하는 압력입니다. 50%로 하면 패드 전체 클릭까지 균등한 단계가 됩니다.</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>절대 포인터 재설정</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>스와이프 햅틱 재설정</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>클릭 햅틱 재설정</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>합성 압력 재설정</value></data>
   <data name="Pad_ResetTouchpadPointerRegionSizeX" xml:space="preserve"><value>영역 너비 초기화</value></data>
   <data name="Pad_ResetTouchpadPointerRegionSizeY" xml:space="preserve"><value>영역 높이 초기화</value></data>
@@ -4945,6 +4953,8 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>영역 중심 Y 초기화</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>스와이프 햅틱 사용 재설정</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>펄스 강도 재설정</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>클릭 햅틱 사용 재설정</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>클릭 강도 재설정</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>합성 압력 사용 재설정</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>터치 압력 레벨 재설정</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick (오른쪽 스틱)</value></data>

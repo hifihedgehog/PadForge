@@ -3003,7 +3003,14 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Iespējot pavilkšanas haptiku</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Ikreiz, kad pirksts uz šī paliktņa pārvietojas par noteiktu attālumu, atskaņo īsu haptisku klikšķi. Pirksta pielikšana vai klikšķis uz paliktņa klikšķi neizraisa. Pēc noklusējuma izslēgts.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Impulsa intensitāte</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Katra klikšķa stiprums. Spēles vibrācija vienmēr ir prioritāra, ja tā ir stiprāka.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Katra sitiena stiprums. Pie 100% Steam Controller 2026 sitiens ir tikpat stiprs kā tā paša sitiens. DualSense vai DualShock 4 kontrollerī sitiens dalās ar spēles vibrāciju motoros, un tiek atskaņots stiprākais no abiem.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Klikšķa haptika</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Klikšķis, paliktnim nospiežoties un atlaižoties</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Atskaņo klikšķi kontrollera haptikā, kad šis skārienpaliktnis tiek nospiests un kad tas tiek atlaists, kā pogai. Steam Deck un Steam Controller 2026 paliktņi, kamēr PadForge tos nolasa, paši klikšķi neatskaņo, tāpēc šī funkcija nospiešanai atgriež sajūtu.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Iespējot klikšķa haptiku</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Atskaņo vienu klikšķi, kad šis paliktnis tiek nospiests, un vienu, kad tas tiek atlaists. Pēc noklusējuma izslēgts.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Klikšķa intensitāte</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Katra klikšķa stiprums. Pie 100% Steam Controller 2026 klikšķis ir tikpat stiprs kā tā paša klikšķis. DualSense vai DualShock 4 kontrollerī klikšķis dalās ar spēles vibrāciju motoros, un tiek atskaņots stiprākais no abiem.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Sintētisks spiediens</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Spiediens paliktņiem, kas pieskārienu ziņo kā pilnu</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simulē DualShock 2 / DualShock 3 spiediena pogas paliktņos, kas pieskārienu ziņo kā pilnu spiedienu (DualShock 4, DualSense, Steam Controller 2015). Kamēr iespējots, šīs ierīces spiediena piesaistes avoti nolasa pieskāriena neesamību kā 0%, mierīgu pieskārienu kā pieskāriena spiediena līmeni un paliktņa klikšķi kā 100%.</value></data>
@@ -3019,6 +3026,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Atiestatīt peles izvadi</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Atiestatīt absolūto rādītāju</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Atiestatīt pavilkšanas haptiku</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Atiestatīt klikšķa haptiku</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Atiestatīt sintētisko spiedienu</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Atiestatīt „Iespējot pavilkšanas haptiku”</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Atiestatīt impulsa intensitāti</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Atiestatīt „Iespējot klikšķa haptiku”</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Atiestatīt klikšķa intensitāti</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Atiestatīt „Iespējot sintētisku spiedienu”</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Atiestatīt pieskāriena spiediena līmeni</value></data>
 

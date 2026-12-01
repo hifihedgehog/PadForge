@@ -4928,7 +4928,14 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>启用滑动触觉反馈</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>手指在此触控板上每移动设定距离就发出一次短促的触觉咔嗒。手指落下或按下触控板不会产生咔嗒。默认关闭。</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>脉冲强度</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>每次咔嗒的强度。当游戏震动更强时始终以游戏震动为准。</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>每次咔嗒的强度。为 100% 时，Steam Controller 2026 的咔嗒与其自身的咔嗒一样强。在 DualSense 或 DualShock 4 上，咔嗒与游戏震动共用马达，两者中较强的一个会播放。</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>点击触觉反馈</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>触控板按下和抬起时的点击反馈</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>在此触控板按下和松开时，各在手柄的触觉反馈上播放一次点击，就像按键一样。PadForge 读取 Steam Deck 和 Steam Controller 2026 时，它们的触控板自身不会发出点击，因此这项功能让按压重新有了点击的手感。</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>启用点击触觉反馈</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>按下此触控板时播放一次点击，松开时再播放一次。默认关闭。</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>点击强度</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>每次点击的强度。为 100% 时，Steam Controller 2026 的点击与其自身的点击一样强。在 DualSense 或 DualShock 4 上，点击与游戏震动共用马达，两者中较强的一个会播放。</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>合成压力</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>为把触摸报告为最大压力的触控板提供压力</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>在将触摸报告为最大压力的触控板（DualShock 4、DualSense、Steam Controller 2015）上模拟 DualShock 2 / DualShock 3 的压敏按键。启用期间，此设备的压力映射源将无触摸读取为 0%，静止触摸读取为触摸压力级别，按下触控板读取为 100%。</value></data>
@@ -4938,6 +4945,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Touchpad_SyntheticTouchLevel_Tooltip" xml:space="preserve"><value>静止（未按下）触摸报告的压力大小。50% 会在完全按下触控板之前留出均匀的一档。</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>重置绝对指针</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>重置滑动触觉反馈</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>重置点击触觉反馈</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>重置合成压力</value></data>
   <data name="Pad_ResetTouchpadPointerRegionSizeX" xml:space="preserve"><value>重置区域宽度</value></data>
   <data name="Pad_ResetTouchpadPointerRegionSizeY" xml:space="preserve"><value>重置区域高度</value></data>
@@ -4945,6 +4953,8 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>重置区域中心 Y</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>重置启用滑动触觉反馈</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>重置脉冲强度</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>重置启用点击触觉反馈</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>重置点击强度</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>重置启用合成压力</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>重置触摸压力级别</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick（右摇杆）</value></data>

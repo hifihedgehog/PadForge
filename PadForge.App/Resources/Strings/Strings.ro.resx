@@ -3003,7 +3003,14 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Activare haptică la glisare</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Emite un scurt impuls haptic de fiecare dată când degetul parcurge o anumită distanță pe acest touchpad. Punerea degetului sau clicul pe touchpad nu emit niciodată impulsuri. Dezactivat implicit.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Intensitatea impulsului</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Intensitatea fiecărui impuls. Vibrațiile jocului au întotdeauna prioritate când sunt mai puternice.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Intensitatea fiecărui impuls. La 100%, un Steam Controller 2026 pulsează la fel de puternic ca în mod nativ. Pe un DualSense sau DualShock 4, impulsul folosește motoarele împreună cu vibrațiile jocului, iar cel mai puternic dintre cele două se redă.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptică la clic</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Un clic când touchpadul coboară și când urcă</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Emite un clic pe haptica controlerului când acest touchpad este apăsat și din nou când este eliberat, ca un buton. Touchpadurile de pe Steam Deck și Steam Controller 2026 nu dau niciun clic propriu cât timp PadForge le citește, așa că aceasta redă apăsării senzația ei.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Activare haptică la clic</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Emite un clic când acest touchpad este apăsat și unul când este eliberat. Dezactivat implicit.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Intensitatea clicului</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Puterea fiecărui clic. La 100%, un Steam Controller 2026 face clic la fel de puternic ca în mod nativ. Pe un DualSense sau DualShock 4, clicul folosește motoarele împreună cu vibrațiile jocului, iar cel mai puternic dintre cele două se redă.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Presiune sintetică</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Presiune pentru touchpaduri care raportează atingerea ca maximă</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simulează butoanele sensibile la presiune ale DualShock 2 / DualShock 3 pe touchpadurile care raportează o atingere ca presiune maximă (DualShock 4, DualSense, Steam Controller 2015). Cât timp este activată, sursele de mapare Presiune ale acestui dispozitiv citesc lipsa atingerii ca 0%, o atingere în repaus ca Nivelul presiunii la atingere și un clic pe touchpad ca 100%.</value></data>
@@ -3019,6 +3026,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Resetare ieșire mouse</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Resetare indicator absolut</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Resetare haptică la glisare</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Resetare haptică la clic</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Resetare presiune sintetică</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Resetare Activare haptică la glisare</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Resetare intensitate impuls</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Resetare Activare haptică la clic</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Resetare intensitate clic</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Resetare Activare presiune sintetică</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Resetare nivel presiune la atingere</value></data>
 

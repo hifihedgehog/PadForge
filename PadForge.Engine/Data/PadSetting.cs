@@ -1995,6 +1995,7 @@ namespace PadForge.Engine.Data
                     sb.Append(s.PointerResponse).Append(',').Append(s.TrackpadThresholdMmPerSec).Append(',');
                     sb.Append(s.TrackpadPadWidthMm).Append(',');
                     sb.Append(s.EnableSwipeHaptics).Append(',').Append(s.SwipeHapticsIntensity).Append(',');
+                    sb.Append(s.EnableClickHaptics).Append(',').Append(s.ClickHapticsIntensity).Append(',');
                     // Absolute-pointer region (#9 B-15): same dedup-by-
                     // checksum trap as every field above. All FOUR, not just
                     // the size pair: two pads differing only in region center

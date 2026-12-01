@@ -2869,7 +2869,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Увімкнути тактильний відгук проведення</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Видає короткий тактильний імпульс щоразу, коли палець проходить задану відстань цією панеллю. Дотик пальця чи натискання панелі імпульсів не викликають. Типово вимкнено.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Інтенсивність імпульсу</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Сила кожного імпульсу. Вібрація від гри завжди має пріоритет, коли вона сильніша.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Сила кожного імпульсу. На 100% Steam Controller 2026 подає імпульс так сильно, як і сам по собі. На DualSense або DualShock 4 імпульс ділить мотори з вібрацією від гри, і відтворюється сильніший із двох.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Тактильний відгук натискання</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Клік, коли панель натискається й відпускається</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Подає клік тактильним відгуком контролера, коли цю сенсорну панель натискають і коли її відпускають, як кнопку. Панелі Steam Deck і Steam Controller 2026 не клацають самі, поки їх читає PadForge, тож це повертає натисканню відчуття кліка.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Увімкнути тактильний відгук натискання</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Подає один клік, коли цю панель натискають, і ще один, коли її відпускають. Типово вимкнено.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Інтенсивність кліка</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Сила кожного кліка. На 100% Steam Controller 2026 клацає так сильно, як і сам по собі. На DualSense або DualShock 4 клік ділить мотори з вібрацією від гри, і відтворюється сильніший із двох.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Синтетичний тиск</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Тиск для панелей, що повідомляють дотик як повний</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Імітує чутливі до тиску кнопки DualShock 2 / DualShock 3 на панелях, які повідомляють дотик як повний тиск (DualShock 4, DualSense, Steam Controller 2015). Поки ввімкнено, джерела прив'язок «Тиск» цього пристрою читають відсутність дотику як 0%, дотик без натискання як «Рівень тиску дотику», а натискання панелі як 100%.</value></data>
@@ -2885,6 +2892,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Скинути вихід миші</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Скинути абсолютний вказівник</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Скинути тактильний відгук проведення</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Скинути тактильний відгук натискання</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Скинути синтетичний тиск</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2932,6 +2940,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Скинути «Увімкнути тактильний відгук проведення»</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Скинути інтенсивність імпульсу</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Скинути «Увімкнути тактильний відгук натискання»</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Скинути інтенсивність кліка</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Скинути «Увімкнути синтетичний тиск»</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Скинути рівень тиску дотику</value></data>
 

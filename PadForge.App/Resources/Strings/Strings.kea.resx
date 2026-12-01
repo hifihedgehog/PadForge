@@ -2215,7 +2215,14 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Pad_SwipeHaptics_FoldHint" xml:space="preserve"><value>Pulsus kantu bu dedu ta anda</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Ativa háptika di swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Intensidadi di pulsu</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Forsa di kada tik. Vibrason di jogu ta ganha sempri óra ki el é más forti.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Forsa di kada tik. A 100% un Steam Controller 2026 ta da tik ku mésmu forsa ki el ta da el só. Na un DualSense o DualShock 4, tik ta partilha motor ku vibrason di jogu, i kel más forti di es dôs ki ta toka.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Háptika di klik</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Un klik óra ki touchpad ta baxa i ta subi</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Ta toka un klik na háptika di komandu óra ki es touchpad é karegadu, i otu óra ki el é largadu, sima un butãu. Touchpad di Steam Deck i di Steam Controller 2026 ka ta da klik di ses propi enkuantu PadForge ta lé-s, pur isu es ta devolvi se sintidu a un karegu.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Ativa háptika di klik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Ta toka un klik óra ki es touchpad é karegadu i un óra ki el é largadu. Dizligadu pa padron.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Intensidadi di klik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Forsa di kada klik. A 100% un Steam Controller 2026 ta da klik ku mésmu forsa ki el ta da el só. Na un DualSense o DualShock 4, klik ta partilha motor ku vibrason di jogu, i kel más forti di es dôs ki ta toka.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Preson sintétika</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Preson pa touchpad ki ta reporta toki sima kompletu</value></data>
   <data name="Pad_Touchpad_SyntheticPressureEnabled" xml:space="preserve"><value>Ativa preson sintétika</value></data>
@@ -2227,6 +2234,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Ripoi saída di mouse</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Ripoi kursor absolutu</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Ripoi háptika di swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Ripoi háptika di klik</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Ripoi preson sintétika</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2265,6 +2273,8 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Ripoi ativa háptika di swipe</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Ripoi intensidadi di pulsu</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Ripoi ativa háptika di klik</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Ripoi intensidadi di klik</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Ripoi ativa preson sintétika</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Ripoi nível di preson di toki</value></data>
 

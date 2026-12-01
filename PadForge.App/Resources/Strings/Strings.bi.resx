@@ -2096,13 +2096,21 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Onem seksek blong swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>I mekem wan smol seksek evri taem fingga i muv wan longwe long pad ia. Taem fingga i fas kasem pad o yu klikim pad, i no seksek. Long stat i of.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Paoa blong seksek</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Paoa blong wanwan seksek. Seksek blong gem i win oltaem taem hem i strong moa.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Paoa blong wanwan seksek. Long 100%, Steam Controller 2026 i seksek strong olsem hem i mekem hem wan. Long DualSense o DualShock 4, seksek i serem ol mota wetem seksek blong gem, mo hemia we i strong moa i plei.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Seksek blong klik</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Wan klik taem pad i go daon mo i kam ap</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>I mekem wan klik long seksek blong kontrola taem yu presem tajpad ia i go daon, mo bakegen taem yu livim, olsem wan baton. Taem PadForge i ridim ol pad blong Steam Deck mo Steam Controller 2026, oli no mekem klik blong olgeta, ale samting ia i givim bak filing blong presem.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Onem seksek blong klik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>I mekem wan klik taem yu presem pad ia i go daon mo wan taem yu livim. Long stat i of.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Paoa blong klik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Paoa blong wanwan klik. Long 100%, Steam Controller 2026 i klik strong olsem hem i mekem hem wan. Long DualSense o DualShock 4, klik i serem ol mota wetem seksek blong gem, mo hemia we i strong moa i plei.</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Presa blong ol pad we oli ripotem wan taj olsem i ful</value></data>
   <data name="Pad_ResetTouchpadDetection" xml:space="preserve"><value>Putum bak Faenem jesja</value></data>
   <data name="Pad_ResetTouchpadInBox" xml:space="preserve"><value>Putum bak jesja we i kam wetem</value></data>
   <data name="Pad_ResetTouchpadStick" xml:space="preserve"><value>Putum bak autput blong stik / D-pad</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Putum bak autput blong maos</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Putum bak seksek blong swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Putum bak seksek blong klik</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>Putum bak Onem autput blong stik / D-pad</value></data>
   <data name="Pad_ResetTouchpadStickMaxRadius" xml:space="preserve"><value>Putum bak maks radius</value></data>
   <data name="Pad_ResetTouchpadStickInnerDeadzone" xml:space="preserve"><value>Putum bak dedzon insaed</value></data>
@@ -2138,6 +2146,8 @@
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>Putum bak medel blong eria Y</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Putum bak Onem seksek blong swipe</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Putum bak paoa blong seksek</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Putum bak Onem seksek blong klik</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Putum bak paoa blong klik</value></data>
   <data name="Pad_ResetTouchpadGesturesEnabled" xml:space="preserve"><value>Putum bak jesja we i on</value></data>
   <data name="Pad_ResetTouchpadGestureMode" xml:space="preserve"><value>Putum bak Luksave</value></data>
   <data name="Pad_ResetTouchpadCooldownMs" xml:space="preserve"><value>Putum bak taem blong spel</value></data>

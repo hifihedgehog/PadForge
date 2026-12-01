@@ -2874,7 +2874,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>تفعيل ردود الفعل اللمسية للسحب</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>يطلق نقرة لمسية قصيرة كلما تحرك الإصبع مسافة محددة على هذه اللوحة. نزول الإصبع أو ضغط اللوحة لا يطلق نقرة أبدا. متوقف افتراضيا.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>شدة النبضة</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>شدة كل نقرة. اهتزاز اللعبة له الأولوية دائما عندما يكون أقوى.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>قوة كل نقرة. عند 100% تصدر وحدة Steam Controller 2026 نقرة بقوة نقرتها الأصلية. في DualSense أو DualShock 4 تشارك النقرة المحركات مع اهتزاز اللعبة، وتعمل الأقوى من الاثنتين.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>ردود الفعل اللمسية للضغط</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>ضغطة عند نزول اللوحة وعند ارتفاعها</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>يشغّل ضغطة لمسية في وحدة التحكم عند ضغط لوحة اللمس هذه وعند تركها، مثل زر. لوحتا جهاز Steam Deck وSteam Controller 2026 لا تصدران ضغطة بنفسيهما أثناء قراءة PadForge لهما، فيعيد هذا للضغط إحساسه.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>تفعيل ردود الفعل اللمسية للضغط</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>يطلق ضغطة واحدة عند ضغط هذه اللوحة وأخرى عند تركها. متوقف افتراضيا.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>شدة الضغطة</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>قوة كل ضغطة. عند 100% تصدر وحدة Steam Controller 2026 ضغطة بقوة ضغطتها الأصلية. في DualSense أو DualShock 4 تشارك الضغطة المحركات مع اهتزاز اللعبة، وتعمل الأقوى من الاثنتين.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>ضغط اصطناعي</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>ضغط للوحات التي تبلغ عن اللمس كضغط كامل</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>يحاكي أزرار الضغط في DualShock 2 / DualShock 3 على اللوحات التي تبلغ عن اللمس كضغط كامل (DualShock 4 وDualSense وSteam Controller 2015). ما دام مفعلا، تقرأ مصادر تعيين «الضغط» لهذا الجهاز عدم اللمس على أنه 0%، واللمس الساكن على أنه «مستوى ضغط اللمس»، وضغطة اللوحة على أنها 100%.</value></data>
@@ -2890,6 +2897,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>إعادة ضبط إخراج الماوس</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>إعادة ضبط المؤشر المطلق</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>إعادة ضبط ردود الفعل اللمسية للسحب</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>إعادة ضبط ردود الفعل اللمسية للضغط</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>إعادة ضبط الضغط الاصطناعي</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2937,6 +2945,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>إعادة ضبط تفعيل ردود الفعل اللمسية للسحب</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>إعادة ضبط شدة النبضة</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>إعادة ضبط تفعيل ردود الفعل اللمسية للضغط</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>إعادة ضبط شدة الضغطة</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>إعادة ضبط تفعيل الضغط الاصطناعي</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>إعادة ضبط مستوى ضغط اللمس</value></data>
 

@@ -2902,4 +2902,15 @@
   <data name="Extras_Automation_Level_Commands" xml:space="preserve"><value>Ebiragiro</value></data>
   <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Soma</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Kyusa ensengeka</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Okukankana kw'okunyiga</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Okukonkona nga touchpad ekka wansi era nga eddayo waggulu</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Ekuba okukonkona ku kukankana kwa controller nga touchpad eno enyigiddwa, n'ate nga erekeddwa, nga eppeesa. Touchpad za Steam Deck ne Steam Controller 2026 tezikonkona zokka nga PadForge ezisoma, n'olwekyo kino kizzaayo okuwulira kw'okunyiga.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Kozesa okukankana kw'okunyiga</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Ekuba okukonkona kumu nga touchpad eno enyigiddwa, n'okulala nga erekeddwa. Kiggyiddwako mu kusooka.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Amaanyi g'okunyiga</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Amaanyi ga buli kukonkona. Ku 100%, Steam Controller 2026 ekonkona n'amaanyi ge gamu nga bw'ekola yokka. Ku DualSense oba DualShock 4, okukonkona kugabana motors n'okukankana kw'omuzannyo, era ekisinga amaanyi ku bibiri kye kikola.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Zzaawo okukankana kw'okunyiga</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Zzaawo Kozesa okukankana kw'okunyiga</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Zzaawo amaanyi g'okunyiga</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Amaanyi ga buli kakankano. Ku 100%, Steam Controller 2026 ekankana n'amaanyi ge gamu nga bw'ekola yokka. Ku DualSense oba DualShock 4, akakankano kagabana motors n'okukankana kw'omuzannyo, era ekisinga amaanyi ku bibiri kye kikola.</value></data>
 </root>

@@ -3946,4 +3946,15 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Di utilwe</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tloša didirišwa</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Didirišwa tše {0} di tla tlošwa lenaneong la didirišwa gomme dipeakanyo tša tšona tše di bolokilwego di lebalwe.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics ya klika</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Klika ge pad e theoga le ge e rotoga</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>E bapala klika go haptics ya controller ge touchpad ye e tobetšwa le gape ge e tlogelwa, go swana le konope. Di-pad tša Steam Deck le tša Steam Controller 2026 ga di bapale klika ya tšona ge PadForge e di bala, ka gona se se bušetša kwagalo ya go tobetša.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Bula haptics ya klika</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>E bapala klika e tee ge pad ye e tobetšwa le e tee ge e tlogelwa. E timilwe ka tlwaelo.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Maatla a klika</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Maatla a klika ye nngwe le ye nngwe. Ka 100% Steam Controller 2026 e klika ka maatla go swana le ge e dira ka bo yona. Go DualSense goba DualShock 4, klika e abelana dimotoro le rumble ya papadi, gomme ye e nago le maatla go tše pedi e a bapala.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Bušetša haptics ya klika</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Bušetša bula haptics ya klika</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Bušetša maatla a klika</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Maatla a thiki ye nngwe le ye nngwe. Ka 100% Steam Controller 2026 e thika ka maatla go swana le ge e dira ka bo yona. Go DualSense goba DualShock 4, thiki e abelana dimotoro le rumble ya papadi, gomme ye e nago le maatla go tše pedi e a bapala.</value></data>
 </root>

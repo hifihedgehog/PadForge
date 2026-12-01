@@ -4948,7 +4948,14 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Veeghaptiek inschakelen</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Geeft een korte haptische tik telkens wanneer de vinger een ingestelde afstand op dit pad aflegt. Een vinger neerzetten of op het pad klikken tikt nooit. Standaard uit.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Pulsintensiteit</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Sterkte van elke tik. Speltrillingen winnen altijd wanneer ze sterker zijn.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Sterkte van elke tik. Bij 100% tikt een Steam Controller 2026 net zo sterk als hij zelf doet. Op een DualSense of DualShock 4 deelt de tik de motoren met speltrillingen, en de sterkste van de twee wordt afgespeeld.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Klikhaptiek</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Een klik als het pad omlaag en omhoog gaat</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Geeft een klik op de haptiek van de controller wanneer dit touchpad wordt ingedrukt en nog een wanneer het wordt losgelaten, zoals een knop. De pads van de Steam Deck en de Steam Controller 2026 geven zelf geen klik zolang PadForge ze uitleest, dus dit geeft een druk zijn gevoel terug.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Klikhaptiek inschakelen</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Geeft één klik wanneer dit pad wordt ingedrukt en één wanneer het wordt losgelaten. Standaard uit.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Klikintensiteit</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Sterkte van elke klik. Bij 100% klikt een Steam Controller 2026 net zo sterk als hij zelf doet. Op een DualSense of DualShock 4 deelt de klik de motoren met speltrillingen, en de sterkste van de twee wordt afgespeeld.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Synthetische druk</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Druk voor touchpads die een aanraking als volledig melden</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simuleert de drukgevoelige knoppen van DualShock 2 / DualShock 3 op pads die een aanraking als volledige druk melden (DualShock 4, DualSense, Steam Controller 2015). Zolang dit is ingeschakeld, lezen de drukbronnen van dit apparaat geen aanraking als 0%, een rustende aanraking als het aanraakdrukniveau en een padklik als 100%.</value></data>
@@ -4958,6 +4965,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_Touchpad_SyntheticTouchLevel_Tooltip" xml:space="preserve"><value>Hoeveel druk een rustende (niet-geklikte) aanraking meldt. 50% laat een gelijke stap tot een volledige padklik.</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Absolute aanwijzer resetten</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Veeghaptiek resetten</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Klikhaptiek resetten</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Synthetische druk resetten</value></data>
   <data name="Pad_ResetTouchpadPointerRegionSizeX" xml:space="preserve"><value>Gebiedsbreedte herstellen</value></data>
   <data name="Pad_ResetTouchpadPointerRegionSizeY" xml:space="preserve"><value>Gebiedshoogte herstellen</value></data>
@@ -4965,6 +4973,8 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>Gebiedscentrum Y herstellen</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Veeghaptiek inschakelen resetten</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Pulsintensiteit resetten</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Klikhaptiek inschakelen resetten</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Klikintensiteit resetten</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Synthetische druk inschakelen resetten</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Aanraakdrukniveau resetten</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick (rechter stick)</value></data>

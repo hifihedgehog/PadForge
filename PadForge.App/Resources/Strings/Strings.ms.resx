@@ -2874,7 +2874,14 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Dayakan haptik leretan</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Melepaskan detik haptik pendek setiap kali jari bergerak sejauh jarak tertentu pada pad ini. Mendaratkan jari atau mengklik pad tidak pernah menghasilkan detik. Mati secara lalai.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Keamatan denyutan</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Kekuatan setiap detik. Getaran permainan sentiasa diutamakan apabila ia lebih kuat.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Kekuatan setiap detik. Pada 100%, Steam Controller 2026 menghasilkan detik sekuat detik asalnya. Pada DualSense atau DualShock 4, detik berkongsi motor dengan getaran permainan, dan yang lebih kuat antara keduanya dimainkan.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptik klik</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Satu klik apabila pad turun dan naik</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Memainkan klik pada haptik pengawal apabila pad sentuh ini ditekan dan sekali lagi apabila dilepaskan, seperti butang. Pad Steam Deck dan Steam Controller 2026 tidak memberikan klik sendiri semasa PadForge membacanya, jadi ini mengembalikan rasa klik pada setiap tekanan.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Dayakan haptik klik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Memainkan satu klik apabila pad ini ditekan dan satu lagi apabila dilepaskan. Mati secara lalai.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Keamatan klik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Kekuatan setiap klik. Pada 100%, Steam Controller 2026 mengklik sekuat klik asalnya. Pada DualSense atau DualShock 4, klik berkongsi motor dengan getaran permainan, dan yang lebih kuat antara keduanya dimainkan.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Tekanan sintetik</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Tekanan untuk pad yang melaporkan sentuhan sebagai penuh</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Menyimulasikan butang tekanan DualShock 2 / DualShock 3 pada pad yang melaporkan sentuhan sebagai tekanan penuh (DualShock 4, DualSense, Steam Controller 2015). Apabila didayakan, sumber pemetaan Tekanan peranti ini membaca tiada sentuhan sebagai 0%, sentuhan rehat sebagai Aras tekanan sentuhan, dan klik pad sebagai 100%.</value></data>
@@ -2890,6 +2897,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Tetap semula output tetikus</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Tetap semula penuding mutlak</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Tetap semula haptik leretan</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Tetap semula haptik klik</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Tetap semula tekanan sintetik</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2937,6 +2945,8 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Tetap semula dayakan haptik leretan</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Tetap semula keamatan denyutan</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Tetap semula dayakan haptik klik</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Tetap semula keamatan klik</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Tetap semula dayakan tekanan sintetik</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Tetap semula aras tekanan sentuhan</value></data>
 

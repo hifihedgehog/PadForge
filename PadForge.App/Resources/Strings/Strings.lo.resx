@@ -2869,7 +2869,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>ເປີດໃຊ້ແຮັບຕິກການປັດ</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>ສົ່ງການຕິກແຮັບຕິກສັ້ນໆ ທຸກຄັ້ງທີ່ນິ້ວເຄື່ອນໄປໄດ້ໄລຍະທີ່ກຳນົດເທິງແພດນີ້. ການວາງນິ້ວລົງ ຫຼື ການຄລິກແພດຈະບໍ່ຕິກ. ປິດໂດຍຄ່າເລີ່ມຕົ້ນ.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>ຄວາມແຮງຈັງຫວະ</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ຄວາມແຮງຂອງແຕ່ລະການຕິກ. ການສັ່ນຈາກເກມຈະມີຜົນກ່ອນສະເໝີເມື່ອມັນແຮງກວ່າ.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ຄວາມແຮງຂອງແຕ່ລະການຕິກ. ທີ່ 100% Steam Controller 2026 ຕິກແຮງເທົ່າກັບການຕິກຂອງມັນເອງ. ເທິງ DualSense ຫຼື DualShock 4, ການຕິກໃຊ້ມໍເຕີຮ່ວມກັບການສັ່ນຂອງເກມ, ແລະ ອັນທີ່ແຮງກວ່າຈະຖືກຫຼິ້ນ.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>ແຮັບຕິກການຄລິກ</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>ຄລິກເມື່ອແພດກົດລົງ ແລະ ເມື່ອຄືນຂຶ້ນ</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>ຫຼິ້ນການຄລິກຜ່ານແຮັບຕິກຂອງຕົວຄວບຄຸມເມື່ອກົດທັດແພດນີ້ລົງ ແລະ ອີກເທື່ອໜຶ່ງເມື່ອປ່ອຍ, ຄືກັບປຸ່ມ. ແພດຂອງ Steam Deck ແລະ Steam Controller 2026 ບໍ່ມີການຄລິກຂອງມັນເອງໃນຂະນະທີ່ PadForge ອ່ານພວກມັນ, ສະນັ້ນສິ່ງນີ້ຈະເຮັດໃຫ້ການກົດກັບມາມີຄວາມຮູ້ສຶກຄືເກົ່າ.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>ເປີດໃຊ້ແຮັບຕິກການຄລິກ</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>ຫຼິ້ນການຄລິກໜຶ່ງຄັ້ງເມື່ອກົດແພດນີ້ລົງ ແລະ ອີກໜຶ່ງຄັ້ງເມື່ອປ່ອຍ. ປິດໂດຍຄ່າເລີ່ມຕົ້ນ.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>ຄວາມແຮງການຄລິກ</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>ຄວາມແຮງຂອງແຕ່ລະການຄລິກ. ທີ່ 100% Steam Controller 2026 ຄລິກແຮງເທົ່າກັບການຄລິກຂອງມັນເອງ. ເທິງ DualSense ຫຼື DualShock 4, ການຄລິກໃຊ້ມໍເຕີຮ່ວມກັບການສັ່ນຂອງເກມ, ແລະ ອັນທີ່ແຮງກວ່າຈະຖືກຫຼິ້ນ.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>ແຮງກົດຈຳລອງ</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>ແຮງກົດສຳລັບແພດທີ່ລາຍງານການສຳຜັດເປັນແຮງກົດເຕັມ</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>ຈຳລອງປຸ່ມແຮງກົດຂອງ DualShock 2 / DualShock 3 ໃນແພດທີ່ລາຍງານການສຳຜັດເປັນແຮງກົດເຕັມ (DualShock 4, DualSense, Steam Controller 2015). ເມື່ອເປີດໃຊ້, ແຫຼ່ງການແມັບ ແຮງກົດ ຂອງອຸປະກອນນີ້ຈະອ່ານ ບໍ່ມີການສຳຜັດ ເປັນ 0%, ການສຳຜັດແບບວາງໄວ້ ເປັນ ລະດັບແຮງກົດການສຳຜັດ, ແລະ ການຄລິກແພດ ເປັນ 100%.</value></data>
@@ -2885,6 +2892,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>ຄືນຄ່າເອົາພຸດເມົ້າ</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>ຄືນຄ່າຕົວຊີ້ແບບສົມບູນ</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>ຄືນຄ່າແຮັບຕິກການປັດ</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>ຄືນຄ່າແຮັບຕິກການຄລິກ</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>ຄືນຄ່າແຮງກົດຈຳລອງ</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2932,6 +2940,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>ຄືນຄ່າ ເປີດໃຊ້ແຮັບຕິກການປັດ</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>ຄືນຄ່າຄວາມແຮງຈັງຫວະ</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>ຄືນຄ່າ ເປີດໃຊ້ແຮັບຕິກການຄລິກ</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>ຄືນຄ່າຄວາມແຮງການຄລິກ</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>ຄືນຄ່າ ເປີດໃຊ້ແຮງກົດຈຳລອງ</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>ຄືນຄ່າລະດັບແຮງກົດການສຳຜັດ</value></data>
 

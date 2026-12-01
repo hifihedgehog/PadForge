@@ -2872,7 +2872,14 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Galluogi haptig llusgo</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Yn tanio tic haptig byr bob tro y bydd y bys yn symud pellter penodol ar y pad hwn. Nid yw glanio bys na chlicio'r pad byth yn ticio. I ffwrdd yn ddiofyn.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Dwyster pwls</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Cryfder pob tic. Mae dirgryniad y gêm bob amser yn drech pan fydd yn gryfach.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Cryfder pob tic. Ar 100% mae Steam Controller 2026 yn ticio mor gryf ag y mae ar ei ben ei hun. Ar DualSense neu DualShock 4, mae'r tic yn rhannu'r moduron â dirgryniad y gêm, a'r cryfaf o'r ddau sy'n chwarae.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptig clic</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Clic wrth i'r pad fynd i lawr a dod i fyny</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Yn chwarae clic ar haptig y rheolydd pan fydd y pad cyffwrdd hwn yn cael ei wasgu i mewn ac eto pan gaiff ei ryddhau, fel botwm. Nid yw padiau'r Steam Deck na'r Steam Controller 2026 yn rhoi clic eu hunain tra bo PadForge yn eu darllen, felly mae hyn yn rhoi teimlad clic yn ôl i wasgiad.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Galluogi haptig clic</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Yn chwarae un clic pan fydd y pad hwn yn cael ei wasgu i mewn ac un pan gaiff ei ryddhau. I ffwrdd yn ddiofyn.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Dwyster clic</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Cryfder pob clic. Ar 100% mae Steam Controller 2026 yn clicio mor gryf ag y mae ar ei ben ei hun. Ar DualSense neu DualShock 4, mae'r clic yn rhannu'r moduron â dirgryniad y gêm, a'r cryfaf o'r ddau sy'n chwarae.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Gwasgedd synthetig</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Gwasgedd i badiau sy'n adrodd cyffyrddiad fel llawn</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Yn efelychu botymau gwasgedd DualShock 2 / DualShock 3 ar badiau sy'n adrodd cyffyrddiad fel gwasgedd llawn (DualShock 4, DualSense, Steam Controller 2015). Tra bydd wedi'i alluogi, mae ffynonellau mapio Gwasgedd y ddyfais hon yn darllen dim cyffyrddiad fel 0%, cyffyrddiad gorffwys fel y Lefel gwasgedd cyffwrdd, a chlic y pad fel 100%.</value></data>
@@ -2888,6 +2895,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Ailosod allbwn llygoden</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Ailosod pwyntydd absoliwt</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Ailosod haptig llusgo</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Ailosod haptig clic</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Ailosod gwasgedd synthetig</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2935,6 +2943,8 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Ailosod galluogi haptig llusgo</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Ailosod dwyster pwls</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Ailosod galluogi haptig clic</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Ailosod dwyster clic</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Ailosod galluogi gwasgedd synthetig</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Ailosod lefel gwasgedd cyffwrdd</value></data>
 

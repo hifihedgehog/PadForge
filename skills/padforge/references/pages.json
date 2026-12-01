@@ -3575,6 +3575,28 @@
     "under_more": false
   },
   {
+    "id": "pad.card/ClickHapticsFoldCard/Pad_Touchpad_ClickHaptics_Header",
+    "page": "A controller's page",
+    "place": "Motion & Touch",
+    "card": null,
+    "words": "Click Haptics",
+    "kind": "card",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "pad/ClickHapticsFoldCard/Pad_Touchpad_ClickHapticsIntensity",
+    "page": "A controller's page",
+    "place": "Motion & Touch",
+    "card": "Click Haptics",
+    "words": "Click Intensity",
+    "kind": "number",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
     "id": "pad.card/GestureDetectionFoldCard/Pad_Touchpad_Detection_Header",
     "page": "A controller's page",
     "place": "Motion & Touch",

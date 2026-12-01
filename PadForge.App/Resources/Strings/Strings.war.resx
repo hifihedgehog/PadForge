@@ -1738,6 +1738,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHaptics_Header" xml:space="preserve"><value>Haptics han swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>I-enable an haptics han swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Intensity han pulse</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Kakusog han kada tick. Ha 100% an Steam Controller 2026 nag-tick hin kakusog pariho han iya kalugaringon. Ha DualSense o DualShock 4, an tick nakikiambit han mga motor ha rumble han dula, ngan an mas makusog han duha an natunog.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Synthetic nga pressure</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Pressure para ha mga pad nga nagrereport han paghikap sugad nga bug-os</value></data>
   <data name="Pad_Touchpad_SyntheticPressureEnabled" xml:space="preserve"><value>I-enable an synthetic nga pressure</value></data>
@@ -1746,6 +1747,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>I-reset an output han mouse</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>I-reset an absolute nga pointer</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>I-reset an haptics han swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>I-reset an haptics han click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>I-reset an synthetic nga pressure</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>I-reset an I-enable an output han stick / D-Pad</value></data>
   <data name="Pad_ResetTouchpadStickMaxRadius" xml:space="preserve"><value>I-reset an max nga radius</value></data>
@@ -1791,6 +1793,8 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>I-reset an butnga han region Y</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>I-reset an pag-enable han swipe haptics</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>I-reset an kakusog han pulse</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>I-reset an pag-enable han haptics han click</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>I-reset an intensity han click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>I-reset an pag-enable han synthetic nga presyon</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>I-reset an lebel han presyon han hikap</value></data>
   <data name="Pad_ResetTouchpadGesturesEnabled" xml:space="preserve"><value>I-reset an pag-enable han mga gesture</value></data>
@@ -6026,4 +6030,11 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>Paghikap han pointer {0}</value></data>
   <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>Pag-click han pointer {0}</value></data>
   <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (waray ha ini nga slot)</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics han click</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Usa nga click kun nalulubog an pad ngan kun nabalik</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Nagpapatunog hin click ha haptics han controller kun ginpipindot an touchpad ngan utro kun ginbubuhian, pariho hin button. An mga pad han Steam Deck ngan han Steam Controller 2026 waray kalugaringon nga click samtang ginbabasa hira han PadForge, salit ginbabalik hini an pamati han pagpindot.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>I-enable an haptics han click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Nagpapatunog hin usa nga click kun ginpipindot an pad ngan usa kun ginbubuhian. Sarado ha default.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Intensity han click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Kakusog han kada click. Ha 100% an Steam Controller 2026 nag-click hin kakusog pariho han iya kalugaringon. Ha DualSense o DualShock 4, an click nakikiambit han mga motor ha rumble han dula, ngan an mas makusog han duha an natunog.</value></data>
 </root>

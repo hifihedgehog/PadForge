@@ -2577,7 +2577,14 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Aktive aptik glise</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Voye yon ti batman aptik chak fwa dwèt la deplase yon distans fiks sou touchpad sa a. Poze yon dwèt oswa klike sou touchpad la pa janm bay batman. Etenn pa defo.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Entansite batman</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Fòs chak batman. Lè vibrasyon jwèt la pi fò, se li ki aplike.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Fòs chak batman. A 100%, yon Steam Controller 2026 bat osi fò ke li fè pou kont li. Sou yon DualSense oswa yon DualShock 4, batman an pataje motè yo ak vibrasyon jwèt la, epi se pi fò nan de a ki jwe.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Aptik klik</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Yon klik lè touchpad la desann ak lè li remonte</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Jwe yon klik sou aptik kontwolè a lè ou peze touchpad sa a, epi yon lòt lè ou lage l, tankou yon bouton. Touchpad Steam Deck la ak touchpad Steam Controller 2026 la pa bay pwòp klik yo pandan PadForge ap li yo, kidonk sa a fè yon peze santi tankou yon klik ankò.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Aktive aptik klik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Jwe yon klik lè ou peze touchpad sa a ak yon lòt lè ou lage l. Etenn pa defo.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Entansite klik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Fòs chak klik. A 100%, yon Steam Controller 2026 klike osi fò ke li fè pou kont li. Sou yon DualSense oswa yon DualShock 4, klik la pataje motè yo ak vibrasyon jwèt la, epi se pi fò nan de a ki jwe.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Presyon sentetik</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Presyon pou touchpad ki rapòte yon manyen kòm konplè</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simile bouton presyon DualShock 2 / DualShock 3 sou touchpad ki rapòte yon manyen kòm presyon konplè (DualShock 4, DualSense, Steam Controller 2015). Lè li aktive, sous asiyasyon Presyon aparèy sa a li 0% lè pa gen manyen, Nivo presyon manyen an lè dwèt la poze, ak 100% lè touchpad la klike.</value></data>
@@ -2593,6 +2600,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Reyinisyalize soti sourit</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Reyinisyalize kisè absoli</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Reyinisyalize aptik glise</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Reyinisyalize aptik klik</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Reyinisyalize presyon sentetik</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2640,6 +2648,8 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Reyinisyalize Aktive aptik glise</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Reyinisyalize entansite batman</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Reyinisyalize Aktive aptik klik</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Reyinisyalize entansite klik</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Reyinisyalize Aktive presyon sentetik</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Reyinisyalize nivo presyon manyen</value></data>
 

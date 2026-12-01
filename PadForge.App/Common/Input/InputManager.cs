@@ -360,6 +360,15 @@ namespace PadForge.Common.Input
         private readonly System.Collections.Concurrent.ConcurrentDictionary<(int Slot, System.Guid DeviceId, int PadIdx), Engine.Touchpad.SwipeHapticsState> SwipePulseStates
             = new System.Collections.Concurrent.ConcurrentDictionary<(int, System.Guid, int), Engine.Touchpad.SwipeHapticsState>();
 
+        /// <summary>Per-(slot, device, pad) click debounce for click
+        /// haptics (#622). The same lifetime as
+        /// <see cref="SwipePulseStates"/>: created on the polling thread,
+        /// dropped when the pad's settings turn the feature off, while the
+        /// recorder captures the pad, and wholesale by
+        /// <see cref="ResetGestureContexts"/>.</summary>
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<(int Slot, System.Guid DeviceId, int PadIdx), Engine.Touchpad.ClickHapticsState> ClickPulseStates
+            = new System.Collections.Concurrent.ConcurrentDictionary<(int, System.Guid, int), Engine.Touchpad.ClickHapticsState>();
+
         /// <summary>Active shape templates ready for the gesture
         /// engine's point-cloud matcher (<see cref="Engine.Touchpad.ShapeRecognizer"/>).
         /// Built at startup from the in-box catalog; profile load can
@@ -3684,6 +3693,10 @@ namespace PadForge.Common.Input
             if (assignedSlots.Length == 0) return;
 
             long nowMs = System.Environment.TickCount64;
+            // The haptic lanes time on the precise clock: the click
+            // debounce waits 8 and 16 ms, finer than TickCount64's 15.6 ms
+            // steps. Read once, and only for a pad with a haptic switch on.
+            long hapticMs = -1;
             for (int p = 0; p < newState.Touchpads.Length; p++)
             {
                 var pad = newState.Touchpads[p];
@@ -3707,6 +3720,10 @@ namespace PadForge.Common.Input
                         // the position gap as travel on resume, firing a
                         // spurious tick burst the moment recording stops.
                         SwipePulseStates.TryRemove((slot, ud.InstanceGuid, p), out _);
+                        // And the click debounce: the next reading seeds
+                        // again, so a pad held through the recording never
+                        // clicks on resume.
+                        ClickPulseStates.TryRemove((slot, ud.InstanceGuid, p), out _);
                     }
                     var tickHandler = RecordingTick;
                     if (tickHandler != null)
@@ -3738,10 +3755,14 @@ namespace PadForge.Common.Input
                         padIdx: p, ctx: ctx, pad: pad, settings: settings,
                         nowMs: nowMs, shapeTemplates: _shapeTemplates);
 
-                    // Swipe-haptic ticks (#219): independent of the
-                    // gesture master switch. The pulse toggle stands
-                    // alone, like the joystick-output channel.
-                    UpdateSwipeHaptics(slot, ud, p, pad, settings);
+                    // Swipe-haptic ticks (#219) and click haptics (#622):
+                    // independent of the gesture master switch. Each pulse
+                    // toggle stands alone, like the joystick-output channel.
+                    if (hapticMs < 0 && (settings.EnableSwipeHaptics || settings.EnableClickHaptics))
+                        hapticMs = System.Diagnostics.Stopwatch.GetTimestamp()
+                            / (System.Diagnostics.Stopwatch.Frequency / 1000);
+                    UpdateSwipeHaptics(slot, ud, p, pad, settings, hapticMs);
+                    UpdateClickHaptics(slot, ud, p, pad, settings, hapticMs);
                 }
             }
         }
@@ -3762,7 +3783,7 @@ namespace PadForge.Common.Input
         /// TRACKPAD_MOVE_GAIN_DB, DS4MapperTest hapticsIntensityRatio),
         /// so no speed scaling.</summary>
         private void UpdateSwipeHaptics(int slot, Engine.Data.UserDevice ud, int padIdx,
-            Engine.TouchpadInputState pad, Engine.Touchpad.TouchpadGestureSettings settings)
+            Engine.TouchpadInputState pad, Engine.Touchpad.TouchpadGestureSettings settings, long nowMs)
         {
             var key = (slot, ud.InstanceGuid, padIdx);
             float amp = settings.SwipeHapticsIntensity;
@@ -3778,11 +3799,48 @@ namespace PadForge.Common.Input
                 st = new Engine.Touchpad.SwipeHapticsState();
                 SwipePulseStates[key] = st;
             }
-            if (Engine.Touchpad.SwipeHapticsEvaluator.Update(st, pad) <= 0) return;
+            if (Engine.Touchpad.SwipeHapticsEvaluator.Update(st, pad, nowMs) <= 0) return;
 
             if (amp > 1f) amp = 1f;
             if (HapticToneService.DeviceHasHaptics(ud))
                 HapticToneService.QueueTouchpadPulse(ud.InstanceGuid, padIdx, amp);
+            else if (TouchpadPulseService.IsSonyRumblePad(ud))
+                TouchpadPulseService.Pulse(slot, ud.InstanceGuid, amp);
+        }
+
+        /// <summary>Confirms a click edge for one (slot, device, pad) and
+        /// routes one click to the device's haptic lane (#622): when the pad
+        /// goes down and again when it comes up, after
+        /// <see cref="Engine.Touchpad.ClickHapticsEvaluator"/>'s debounce.
+        /// The lanes are the swipe tick's: a Steam Controller family device
+        /// or SInput pad through <see cref="HapticToneService.QueueTouchpadClick"/>,
+        /// whose sink plays the Steam Controller 2026's own click effect and
+        /// every other family's tick pulse, and a Sony pad through a
+        /// <see cref="TouchpadPulseService"/> burst at the click's
+        /// strength.</summary>
+        private void UpdateClickHaptics(int slot, Engine.Data.UserDevice ud, int padIdx,
+            Engine.TouchpadInputState pad, Engine.Touchpad.TouchpadGestureSettings settings, long nowMs)
+        {
+            var key = (slot, ud.InstanceGuid, padIdx);
+            float amp = settings.ClickHapticsIntensity;
+            if (!settings.EnableClickHaptics || amp <= 0f)
+            {
+                // Drop the debounce so a later re-enable seeds fresh and a
+                // pad held at that moment does not click.
+                ClickPulseStates.TryRemove(key, out _);
+                return;
+            }
+            if (!ClickPulseStates.TryGetValue(key, out var st))
+            {
+                st = new Engine.Touchpad.ClickHapticsState();
+                ClickPulseStates[key] = st;
+            }
+            if (Engine.Touchpad.ClickHapticsEvaluator.Update(st, pad.Clicked, nowMs)
+                == Engine.Touchpad.ClickHapticsEdge.None) return;
+
+            if (amp > 1f) amp = 1f;
+            if (HapticToneService.DeviceHasHaptics(ud))
+                HapticToneService.QueueTouchpadClick(ud.InstanceGuid, padIdx, amp);
             else if (TouchpadPulseService.IsSonyRumblePad(ud))
                 TouchpadPulseService.Pulse(slot, ud.InstanceGuid, amp);
         }
@@ -3795,6 +3853,7 @@ namespace PadForge.Common.Input
             GestureContexts.Clear();
             MouseGestureContexts.Clear();
             SwipePulseStates.Clear();
+            ClickPulseStates.Clear();
             TouchpadPulseService.Clear();
             // The gesture lanes route through the 250 ms device-to-slot
             // snapshot, and a profile switch is exactly when that mapping

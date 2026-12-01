@@ -2874,7 +2874,14 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Omogući haptiku prelaska prstom</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Daje kratki haptički otkucaj svaki put kada se prst pomakne za zadanu udaljenost na ovoj pločici. Spuštanje prsta ili klik pločice nikad ne daju otkucaj. Zadano isključeno.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Intenzitet impulsa</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Jačina svakog otkucaja. Vibracija igre uvijek ima prednost kada je jača.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Jačina svakog otkucaja. Pri 100% Steam Controller 2026 otkucava jednako snažno kao i sam od sebe. Na kontroleru DualSense ili DualShock 4 otkucaj dijeli motore s vibracijom igre, a svira ona jača od to dvoje.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptika klika</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Klik kad se pločica pritisne i kad se otpusti</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Daje klik na haptici kontrolera kad se ova dodirna pločica pritisne i ponovno kad se otpusti, poput tipke. Pločice uređaja Steam Deck i Steam Controller 2026 ne daju vlastiti klik dok ih PadForge čita, pa ovo pritisku vraća osjećaj klika.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Omogući haptiku klika</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Daje jedan klik kad se ova pločica pritisne i jedan kad se otpusti. Zadano isključeno.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Intenzitet klika</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Jačina svakog klika. Pri 100% Steam Controller 2026 klikće jednako snažno kao i sam od sebe. Na kontroleru DualSense ili DualShock 4 klik dijeli motore s vibracijom igre, a svira ona jača od to dvoje.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Sintetički pritisak</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Pritisak za pločice koje dodir javljaju kao puni</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simulira gumbe osjetljive na pritisak kontrolera DualShock 2 / DualShock 3 na pločicama koje dodir javljaju kao puni pritisak (DualShock 4, DualSense, Steam Controller 2015). Dok je omogućeno, izvori mapiranja Pritisak ovog uređaja čitaju odsutnost dodira kao 0%, mirni dodir kao Razinu pritiska dodira, a klik pločice kao 100%.</value></data>
@@ -2890,6 +2897,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Vrati izlaz miša na zadano</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Vrati apsolutni pokazivač na zadano</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Vrati haptiku prelaska prstom na zadano</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Vrati haptiku klika na zadano</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Vrati sintetički pritisak na zadano</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2937,6 +2945,8 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Vrati na zadano: Omogući haptiku prelaska prstom</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Vrati intenzitet impulsa na zadano</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Vrati na zadano: Omogući haptiku klika</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Vrati intenzitet klika na zadano</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Vrati na zadano: Omogući sintetički pritisak</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Vrati razinu pritiska dodira na zadano</value></data>
 

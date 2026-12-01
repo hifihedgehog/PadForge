@@ -4333,4 +4333,15 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Zvakavigwa</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Bvisa midziyo</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Midziyo {0} ichabviswa parondedzero yemidziyo uye masetingi ayo akachengetwa achakanganwika.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics dzekudzvanya</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Kudzvanya pad painodzika nepainosimuka</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Inoridza kudzvanya pa-haptics dzecontroller kana touchpad iyi yadzvanywa, uye zvakare kana yasunungurwa, sebhatani. Pad dze-Steam Deck ne-Steam Controller 2026 hadziridzi kudzvanya kwadzo pachadzo PadForge ichidziverenga, saka izvi zvinodzorera kunzwa kwekudzvanya.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Batidza haptics dzekudzvanya</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Inoridza kudzvanya kumwe kana pad iyi yadzvanywa uye kumwe kana yasunungurwa. Yakadzimwa pakutanga.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Simba rekudzvanya</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Simba rekudzvanya kwega kwega. Pa100%, Steam Controller 2026 inodzvanya zvine simba sezvainoita pachayo. Pa-DualSense kana DualShock 4, kudzvanya kunogovana mota nekudedera kwemutambo, uye chine simba pazviri zviviri ndicho chinoridzwa.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Dzorera haptics dzekudzvanya</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Dzorera Batidza haptics dzekudzvanya</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Dzorera simba rekudzvanya</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Simba rekurova kwega kwega. Pa100%, Steam Controller 2026 inorova zvine simba sezvainoita pachayo. Pa-DualSense kana DualShock 4, kurova kunogovana mota nekudedera kwemutambo, uye chine simba pazviri zviviri ndicho chinoridzwa.</value></data>
 </root>

@@ -3238,4 +3238,15 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Vunitaki</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kauta tani na iyaya sa digitaki</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>E {0} na iyaya ena kau tani mai na lisi ni iyaya, ka na guilecavi na nodra setting e maroroi.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Yavavala ni kiliki</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>E dua na kiliki ni tabaki sobu kei na lesu cake na pad</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>E vakatagitaka e dua na kiliki ena yavavala ni controller ni tabaki sobu na touchpad oqo, kei na dua tale ni sereki, me vaka e dua na bulukau. Ni wilika tiko na PadForge na pad ni Steam Deck kei na Steam Controller 2026, era sega ni kiliki vakataki ira, sa vakalesuya kina oqo na vakila ni tabaki.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Vakayacora na Yavavala ni kiliki</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>E vakatagitaka e dua na kiliki ni tabaki sobu na pad oqo kei na dua ni sereki. E sogo ena kena ivakarau taumada.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Kaukaua ni kiliki</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Na kaukaua ni kiliki yadua. Ena 100%, e kiliki na Steam Controller 2026 me kaukaua me vaka na nona kiliki vakataki koya. Ena DualSense se DualShock 4, e veiwaseitaka na kiliki na motor kei na yavavala ni qito, ka na vakatagi na kena e kaukaua cake vei rau.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Reset na Yavavala ni kiliki</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Reset na Vakayacora na Yavavala ni kiliki</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Reset na Kaukaua ni kiliki</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Na kaukaua ni tuki yadua. Ena 100%, e tuki na Steam Controller 2026 me kaukaua me vaka na nona tuki vakataki koya. Ena DualSense se DualShock 4, e veiwaseitaka na tuki na motor kei na yavavala ni qito, ka na vakatagi na kena e kaukaua cake vei rau.</value></data>
 </root>

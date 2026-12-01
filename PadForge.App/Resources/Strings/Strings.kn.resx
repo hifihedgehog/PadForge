@@ -2867,7 +2867,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>ಸ್ವೈಪ್ ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಸಕ್ರಿಯಗೊಳಿಸಿ</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>ಬೆರಳು ಈ ಪ್ಯಾಡ್‌ನಲ್ಲಿ ನಿಗದಿತ ದೂರ ಚಲಿಸಿದಾಗಲೆಲ್ಲ ಒಂದು ಚಿಕ್ಕ ಹ್ಯಾಪ್ಟಿಕ್ ಟಿಕ್ ಹೊರಡಿಸುತ್ತದೆ. ಬೆರಳು ಇಳಿಸಿದಾಗ ಅಥವಾ ಪ್ಯಾಡ್ ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಟಿಕ್ ಆಗುವುದಿಲ್ಲ. ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆಫ್.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>ಸ್ಪಂದನ ತೀವ್ರತೆ</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ಪ್ರತಿ ಟಿಕ್‌ನ ಬಲ. ಆಟದ ಕಂಪನ ಹೆಚ್ಚು ಬಲವಾಗಿದ್ದರೆ ಅದೇ ಮೇಲುಗೈ ಸಾಧಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ಪ್ರತಿ ಟಿಕ್‌ನ ಬಲ. 100% ನಲ್ಲಿ Steam Controller 2026 ತನ್ನದೇ ಟಿಕ್‌ನಷ್ಟೇ ಬಲವಾಗಿ ಟಿಕ್ ಆಗುತ್ತದೆ. DualSense ಅಥವಾ DualShock 4 ನಲ್ಲಿ ಟಿಕ್ ಮೋಟಾರ್‌ಗಳನ್ನು ಆಟದ ಕಂಪನದೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳುತ್ತದೆ, ಮತ್ತು ಎರಡರಲ್ಲಿ ಹೆಚ್ಚು ಬಲವಾದದ್ದು ಮಾತ್ರ ಪ್ಲೇ ಆಗುತ್ತದೆ.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಹ್ಯಾಪ್ಟಿಕ್ಸ್</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>ಪ್ಯಾಡ್ ಕೆಳಗೆ ಹೋದಾಗ ಮತ್ತು ಮೇಲೆ ಬಂದಾಗ ಕ್ಲಿಕ್</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>ಈ ಟಚ್‌ಪ್ಯಾಡ್ ಒತ್ತಿದಾಗ ಮತ್ತು ಬಿಟ್ಟಾಗ ಕಂಟ್ರೋಲರ್‌ನ ಹ್ಯಾಪ್ಟಿಕ್ಸ್‌ನಲ್ಲಿ ಬಟನ್‌ನಂತೆ ಒಂದು ಕ್ಲಿಕ್ ಹೊರಡಿಸುತ್ತದೆ. PadForge ಓದುತ್ತಿರುವಾಗ Steam Deck ಮತ್ತು Steam Controller 2026 ಪ್ಯಾಡ್‌ಗಳು ತಮ್ಮದೇ ಕ್ಲಿಕ್ ನೀಡುವುದಿಲ್ಲ, ಹಾಗಾಗಿ ಇದು ಒತ್ತುವಿಕೆಗೆ ಅದರ ಅನುಭವವನ್ನು ಮರಳಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಸಕ್ರಿಯಗೊಳಿಸಿ</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>ಈ ಪ್ಯಾಡ್ ಒತ್ತಿದಾಗ ಒಂದು ಕ್ಲಿಕ್ ಮತ್ತು ಬಿಟ್ಟಾಗ ಒಂದು ಕ್ಲಿಕ್ ಹೊರಡಿಸುತ್ತದೆ. ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆಫ್.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>ಕ್ಲಿಕ್ ತೀವ್ರತೆ</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>ಪ್ರತಿ ಕ್ಲಿಕ್‌ನ ಬಲ. 100% ನಲ್ಲಿ Steam Controller 2026 ತನ್ನದೇ ಕ್ಲಿಕ್‌ನಷ್ಟೇ ಬಲವಾಗಿ ಕ್ಲಿಕ್ ಆಗುತ್ತದೆ. DualSense ಅಥವಾ DualShock 4 ನಲ್ಲಿ ಕ್ಲಿಕ್ ಮೋಟಾರ್‌ಗಳನ್ನು ಆಟದ ಕಂಪನದೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳುತ್ತದೆ, ಮತ್ತು ಎರಡರಲ್ಲಿ ಹೆಚ್ಚು ಬಲವಾದದ್ದು ಮಾತ್ರ ಪ್ಲೇ ಆಗುತ್ತದೆ.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>ಕೃತಕ ಒತ್ತಡ</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>ಸ್ಪರ್ಶವನ್ನು ಪೂರ್ಣ ಎಂದು ವರದಿ ಮಾಡುವ ಪ್ಯಾಡ್‌ಗಳಿಗೆ ಒತ್ತಡ</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>ಸ್ಪರ್ಶವನ್ನು ಪೂರ್ಣ ಒತ್ತಡ ಎಂದು ವರದಿ ಮಾಡುವ ಪ್ಯಾಡ್‌ಗಳಲ್ಲಿ (DualShock 4, DualSense, Steam Controller 2015) DualShock 2 / DualShock 3 ಒತ್ತಡ ಬಟನ್‌ಗಳನ್ನು ಅನುಕರಿಸುತ್ತದೆ. ಸಕ್ರಿಯವಾಗಿದ್ದಾಗ ಈ ಸಾಧನದ ಒತ್ತಡ ಮ್ಯಾಪಿಂಗ್ ಮೂಲಗಳು ಸ್ಪರ್ಶ ಇಲ್ಲದಿದ್ದರೆ 0%, ಸುಮ್ಮನೆ ಇರುವ ಸ್ಪರ್ಶವನ್ನು ಸ್ಪರ್ಶ ಒತ್ತಡ ಮಟ್ಟವಾಗಿ ಮತ್ತು ಪ್ಯಾಡ್ ಕ್ಲಿಕ್ ಅನ್ನು 100% ಆಗಿ ಓದುತ್ತವೆ.</value></data>
@@ -2883,6 +2890,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>ಮೌಸ್ ಔಟ್‌ಪುಟ್ ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>ನಿಖರ ಪಾಯಿಂಟರ್ ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>ಸ್ವೈಪ್ ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಮರುಹೊಂದಿಸು</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>ಕೃತಕ ಒತ್ತಡ ಮರುಹೊಂದಿಸು</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2930,6 +2938,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>ಸ್ವೈಪ್ ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಸಕ್ರಿಯಗೊಳಿಸುವಿಕೆ ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>ಸ್ಪಂದನ ತೀವ್ರತೆ ಮರುಹೊಂದಿಸು</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಸಕ್ರಿಯಗೊಳಿಸುವಿಕೆ ಮರುಹೊಂದಿಸು</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>ಕ್ಲಿಕ್ ತೀವ್ರತೆ ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>ಕೃತಕ ಒತ್ತಡ ಸಕ್ರಿಯಗೊಳಿಸುವಿಕೆ ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>ಸ್ಪರ್ಶ ಒತ್ತಡ ಮಟ್ಟ ಮರುಹೊಂದಿಸು</value></data>
 

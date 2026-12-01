@@ -2874,7 +2874,14 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>I-enable ang Haptics ng Swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Nagpapadala ng maikling haptic tick sa tuwing gumagalaw ang daliri ng itinakdang layo sa pad na ito. Hindi nag-ti-tick ang pagdampi ng daliri o pag-click sa pad. Naka-off bilang default.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Lakas ng Pulso</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Lakas ng bawat tick. Laging nananaig ang rumble ng laro kapag mas malakas ito.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Lakas ng bawat tick. Sa 100%, kasinglakas mag-tick ang Steam Controller 2026 gaya ng sarili nitong tick. Sa DualSense o DualShock 4, ibinabahagi ng tick ang mga motor sa rumble ng laro, at ang mas malakas sa dalawa ang pinapatugtog.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics ng Click</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Isang click habang bumababa at tumataas ang pad</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Nagpapadala ng click sa haptics ng controller kapag pinindot ang touchpad na ito at muli kapag binitawan ito, tulad ng isang button. Walang sariling click ang mga pad ng Steam Deck at ng Steam Controller 2026 habang binabasa ng PadForge ang mga ito, kaya ibinabalik nito sa pagpindot ang pakiramdam nito.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>I-enable ang Haptics ng Click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Nagpapadala ng isang click kapag pinindot ang pad na ito at isa kapag binitawan ito. Naka-off bilang default.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Lakas ng Click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Lakas ng bawat click. Sa 100%, kasinglakas mag-click ang Steam Controller 2026 gaya ng sarili nitong click. Sa DualSense o DualShock 4, ibinabahagi ng click ang mga motor sa rumble ng laro, at ang mas malakas sa dalawa ang pinapatugtog.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Synthetic Pressure</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Diin para sa mga pad na full ang ulat sa bawat hawak</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Ginagaya ang mga pressure button ng DualShock 2 / DualShock 3 sa mga pad na nag-uulat ng hawak bilang buong diin (DualShock 4, DualSense, Steam Controller 2015). Habang naka-enable, binabasa ng mga Pressure mapping source ng device na ito ang walang hawak bilang 0%, ang nakapahingang hawak bilang Antas ng Diin ng Hawak, at ang click ng pad bilang 100%.</value></data>
@@ -2890,6 +2897,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>I-reset ang Output ng Mouse</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>I-reset ang Absolute Pointer</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>I-reset ang Haptics ng Swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>I-reset ang Haptics ng Click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>I-reset ang Synthetic Pressure</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2937,6 +2945,8 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>I-reset ang Pag-enable ng Haptics ng Swipe</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>I-reset ang Lakas ng Pulso</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>I-reset ang Pag-enable ng Haptics ng Click</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>I-reset ang Lakas ng Click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>I-reset ang Pag-enable ng Synthetic Pressure</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>I-reset ang Antas ng Diin ng Hawak</value></data>
 

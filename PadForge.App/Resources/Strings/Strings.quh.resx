@@ -5060,4 +5060,15 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Pakasqa</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Dispositivokunata urquy</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} dispositivo dispositivokunapa listanmanta urqusqa kanqa, waqaychasqa allinchayninkunataq qunqasqa kanqa.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Ñit'iy háptica</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Touchpad uraykuqtin, kutirimuqtinpas huk ñit'iy</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Kay touchpad ñit'isqa kaqtin, kacharisqa kaqtinpas, controlpa hápticanpi huk ñit'iyta uyarichin, botón hina. Steam Deck-pa, Steam Controller 2026-pa touchpadninkunaqa PadForge ñawirichkaqtin mana kikin ñit'iyninkuta qunkuchu, chayrayku kayqa ñit'iyman kikin kayninta kutichipun.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Ñit'iy háptica hap'ichiy</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Kay touchpad ñit'isqa kaqtin huk ñit'iyta, kacharisqa kaqtintaq huk ñit'iyta uyarichin. Predeterminadopiqa mana hap'isqachu.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Ñit'iy intensidad</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Sapa ñit'iypa kallpan. 100% nisqapi Steam Controller 2026-pa ñit'iyninqa kikin ñit'iynin hina kallpayuq. DualSense utaq DualShock 4-pi, ñit'iyqa motorkunata pukllaypa vibracionninwan rakinakun, iskayninmanta aswan kallpayuqtaq uyarikun.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Ñawpaqman kutichiy: ñit'iy háptica</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Ñawpaqman kutichiy: ñit'iy háptica hap'ichiy</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Ñawpaqman kutichiy: ñit'iy intensidad</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Sapa pulsopa kallpan. 100% nisqapi Steam Controller 2026-pa pulsonqa kikin pulson hina kallpayuq. DualSense utaq DualShock 4-pi, pulsoqa motorkunata pukllaypa vibracionninwan rakinakun, iskayninmanta aswan kallpayuqtaq uyarikun.</value></data>
 </root>

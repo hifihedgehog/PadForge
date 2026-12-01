@@ -3003,7 +3003,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>స్వైప్ హాప్టిక్స్‌ను ప్రారంభించు</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>ఈ ప్యాడ్పై వేలు నిర్ణీత దూరం కదిలిన ప్రతిసారీ చిన్న హాప్టిక్ టిక్ను పంపుతుంది. వేలు ఆనించడం లేదా ప్యాడ్ను క్లిక్ చేయడం ఎప్పుడూ టిక్ చేయదు. డిఫాల్ట్గా ఆఫ్.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>పల్స్ తీవ్రత</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ప్రతి టిక్ బలం. గేమ్ రంబుల్ దీనికంటే బలంగా ఉన్నప్పుడు ఎల్లప్పుడూ గేమ్ రంబుల్నే ఉపయోగిస్తారు.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ప్రతి టిక్ బలం. 100% వద్ద Steam Controller 2026 తన సొంత టిక్ అంత బలంగా టిక్ చేస్తుంది. DualSense లేదా DualShock 4లో టిక్ మోటార్లను గేమ్ రంబుల్‌తో పంచుకుంటుంది, ఈ రెండింటిలో బలమైనది ప్లే అవుతుంది.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>క్లిక్ హాప్టిక్స్</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>ప్యాడ్ కిందకు, పైకి వచ్చేటప్పుడు క్లిక్</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>ఈ టచ్ ప్యాడ్‌ను నొక్కినప్పుడు, వదిలినప్పుడు బటన్ లాగా కంట్రోలర్ హాప్టిక్స్‌లో క్లిక్ ప్లే చేస్తుంది. PadForge చదువుతున్నప్పుడు Steam Deck మరియు Steam Controller 2026 ప్యాడ్‌లు సొంతంగా క్లిక్ ఇవ్వవు, కాబట్టి ఇది నొక్కడానికి దాని అనుభూతిని తిరిగి ఇస్తుంది.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>క్లిక్ హాప్టిక్స్‌ను ప్రారంభించు</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>ఈ ప్యాడ్‌ను నొక్కినప్పుడు ఒక క్లిక్, వదిలినప్పుడు ఒక క్లిక్ ప్లే చేస్తుంది. డిఫాల్ట్‌గా ఆఫ్.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>క్లిక్ తీవ్రత</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>ప్రతి క్లిక్ బలం. 100% వద్ద Steam Controller 2026 తన సొంత క్లిక్ అంత బలంగా క్లిక్ చేస్తుంది. DualSense లేదా DualShock 4లో క్లిక్ మోటార్లను గేమ్ రంబుల్‌తో పంచుకుంటుంది, ఈ రెండింటిలో బలమైనది ప్లే అవుతుంది.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>కృత్రిమ ఒత్తిడి</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>స్పర్శను పూర్తి ఒత్తిడిగా చూపే ప్యాడ్‌ల కోసం ఒత్తిడి</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>స్పర్శను పూర్తి ఒత్తిడిగా నివేదించే ప్యాడ్లపై (DualShock 4, DualSense, Steam Controller 2015) DualShock 2 / DualShock 3 ఒత్తిడి బటన్లను అనుకరిస్తుంది. ప్రారంభించినప్పుడు, ఈ పరికరం యొక్క ఒత్తిడి మ్యాపింగ్ మూలాలు స్పర్శ లేనప్పుడు 0%, విశ్రాంత స్పర్శను స్పర్శ ఒత్తిడి స్థాయిగా, ప్యాడ్ క్లిక్ను 100%గా చదువుతాయి.</value></data>
@@ -3019,6 +3026,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>మౌస్ అవుట్‌పుట్‌ను రీసెట్ చేయి</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>ఖచ్చిత పాయింటర్‌ను రీసెట్ చేయి</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>స్వైప్ హాప్టిక్స్‌ను రీసెట్ చేయి</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>క్లిక్ హాప్టిక్స్‌ను రీసెట్ చేయి</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>కృత్రిమ ఒత్తిడిని రీసెట్ చేయి</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>స్వైప్ హాప్టిక్స్ ప్రారంభాన్ని రీసెట్ చేయి</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>పల్స్ తీవ్రతను రీసెట్ చేయి</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>క్లిక్ హాప్టిక్స్ ప్రారంభాన్ని రీసెట్ చేయి</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>క్లిక్ తీవ్రతను రీసెట్ చేయి</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>కృత్రిమ ఒత్తిడి ప్రారంభాన్ని రీసెట్ చేయి</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>స్పర్శ ఒత్తిడి స్థాయిని రీసెట్ చేయి</value></data>
 

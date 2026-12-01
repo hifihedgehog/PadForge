@@ -1494,7 +1494,9 @@ namespace PadForge
                         nameof(PadViewModel.TouchpadPointerRegionCenterX) or
                         nameof(PadViewModel.TouchpadPointerRegionCenterY) or
                         nameof(PadViewModel.TouchpadSwipeHapticsEnabled) or
-                        nameof(PadViewModel.TouchpadSwipeHapticsIntensity);
+                        nameof(PadViewModel.TouchpadSwipeHapticsIntensity) or
+                        nameof(PadViewModel.TouchpadClickHapticsEnabled) or
+                        nameof(PadViewModel.TouchpadClickHapticsIntensity);
 
                     if (isTouchpadField)
                     {

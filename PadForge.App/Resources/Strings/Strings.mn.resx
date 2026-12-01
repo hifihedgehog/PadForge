@@ -2874,7 +2874,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Шудралтын хаптикийг идэвхжүүлэх</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Хуруу энэ самбар дээр тогтоосон зайд шилжих бүрд богино хаптик тачигнал үүсгэнэ. Хуруу буулгах эсвэл самбарыг дарах үед хэзээ ч тачигнахгүй. Үндсэн тохиргоогоор унтраалттай.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Импульсийн эрчим</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Тачигнал бүрийн хүч. Тоглоомын чичиргээ илүү хүчтэй бол үргэлж давамгайлна.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Тачигнал бүрийн хүч. 100% үед Steam Controller 2026 өөрийнхөө тачигналтай адил хүчтэй тачигнана. DualSense эсвэл DualShock 4 дээр тачигнал тоглоомын чичиргээтэй моторуудыг хуваалцах бөгөөд хоёрын хүчтэй нь тоглогдоно.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Дарлтын хаптик</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Самбар доошлох, дээшлэхэд нэг нэг дарлт</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Энэ мэдрэгч самбарыг дарахад болон суллахад товчлуур шиг контроллерийн хаптикаар дарлт тоглуулна. Steam Deck болон Steam Controller 2026-ийн самбарууд PadForge тэдгээрийг уншиж байх үед өөрсдөө дарлт гаргадаггүй тул энэ нь дарахад мэдрэмжийг нь буцааж өгнө.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Дарлтын хаптикийг идэвхжүүлэх</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Энэ самбарыг дарахад нэг, суллахад нэг дарлт тоглуулна. Үндсэн тохиргоогоор унтраалттай.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Дарлтын эрчим</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Дарлт бүрийн хүч. 100% үед Steam Controller 2026 өөрийнхөө дарлттай адил хүчтэй дарлт гаргана. DualSense эсвэл DualShock 4 дээр дарлт тоглоомын чичиргээтэй моторуудыг хуваалцах бөгөөд хоёрын хүчтэй нь тоглогдоно.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Дуурайсан даралт</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Хүрэлтийг бүрэн гэж мэдээлдэг самбаруудад даралт</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Хүрэлтийг бүрэн даралт гэж мэдээлдэг самбаруудад (DualShock 4, DualSense, Steam Controller 2015) DualShock 2 / DualShock 3-ын даралтат товчийг дуурайна. Идэвхтэй үед энэ төхөөрөмжийн Даралт оноолтын эх үүсвэрүүд хүрэлтгүйг 0%, тайван хүрэлтийг Хүрэлтийн даралтын түвшин, самбарыг дарахыг 100% гэж уншина.</value></data>
@@ -2890,6 +2897,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Хулганы гаралтыг дахин тохируулах</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Абсолют заагчийг дахин тохируулах</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Шудралтын хаптикийг дахин тохируулах</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Дарлтын хаптикийг дахин тохируулах</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Дуурайсан даралтыг дахин тохируулах</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2937,6 +2945,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Шудралтын хаптик идэвхжүүлэхийг дахин тохируулах</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Импульсийн эрчмийг дахин тохируулах</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Дарлтын хаптик идэвхжүүлэхийг дахин тохируулах</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Дарлтын эрчмийг дахин тохируулах</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Дуурайсан даралт идэвхжүүлэхийг дахин тохируулах</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Хүрэлтийн даралтын түвшинг дахин тохируулах</value></data>
 

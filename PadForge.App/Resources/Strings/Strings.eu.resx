@@ -2873,7 +2873,14 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Gaitu irristatzearen haptika</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Tik haptiko labur bat abiarazten du hatzak panel honetan distantzia jakin bat mugitzen duen bakoitzean. Hatza jartzeak edo panelean klik egiteak ez du inoiz tikik eragiten. Lehenespenez desaktibatuta.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Pultsuaren intentsitatea</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Tik bakoitzaren indarra. Jokoaren bibrazioak beti du lehentasuna indartsuagoa denean.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Tik bakoitzaren indarra. %100ean, Steam Controller 2026-k bere kabuz egiten duen bezain indartsu egiten du tik. DualSense edo DualShock 4 kontrolagailuetan, tikak jokoaren bibrazioaren motorrak partekatzen ditu, eta bietatik indartsuena jotzen da.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Klikaren haptika</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Klik bat panela behera eta gora doanean</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Klik bat jotzen du kontrolagailuaren haptikan ukipen-panel hau sakatzen denean eta berriz askatzen denean, botoi batek bezala. Steam Deck-en eta Steam Controller 2026-ren panelek ez dute klik propiorik egiten PadForge-k irakurtzen dituen bitartean, eta honek sakatzeari bere sentsazioa itzultzen dio.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Gaitu klikaren haptika</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Klik bat jotzen du panel hau sakatzen denean eta beste bat askatzen denean. Lehenespenez desaktibatuta.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Klikaren intentsitatea</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Klik bakoitzaren indarra. %100ean, Steam Controller 2026-k bere kabuz egiten duen bezain indartsu egiten du klik. DualSense edo DualShock 4 kontrolagailuetan, klikak jokoaren bibrazioaren motorrak partekatzen ditu, eta bietatik indartsuena jotzen da.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Presio sintetikoa</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Presioa ukipena osotzat jotzen duten paneletarako</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>DualShock 2 / DualShock 3 kontrolagailuen presio-botoiak simulatzen ditu ukipena presio oso gisa jakinarazten duten paneletan (DualShock 4, DualSense, Steam Controller 2015). Gaituta dagoen bitartean, gailu honen presio-esleipenen iturburuek honela irakurtzen dute: ukipenik ez %0 gisa, ukipen geldia Ukipenaren presio-maila gisa, eta panelean klik egitea %100 gisa.</value></data>
@@ -2889,6 +2896,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Berrezarri sagu-irteera</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Berrezarri erakusle absolutua</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Berrezarri irristatzearen haptika</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Berrezarri klikaren haptika</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Berrezarri presio sintetikoa</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2936,6 +2944,8 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Berrezarri «Gaitu irristatzearen haptika»</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Berrezarri pultsuaren intentsitatea</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Berrezarri «Gaitu klikaren haptika»</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Berrezarri klikaren intentsitatea</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Berrezarri «Gaitu presio sintetikoa»</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Berrezarri ukipenaren presio-maila</value></data>
 

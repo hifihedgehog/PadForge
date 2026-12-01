@@ -1728,6 +1728,7 @@ Kei tēnei kōpaki tētahi tārua o te putanga o mua: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Tautuhi anō i te putanga kiore</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Tautuhi anō i te tohu pūmau</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Tautuhi anō i ngā haptics swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Tautuhi anō i ngā haptics pāwhiri</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Tautuhi anō i te pēhanga horihori</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>Tautuhi anō i te Whakahohea te putanga stick / D-pad</value></data>
 
@@ -5052,4 +5053,14 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Kua hunaia</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tango ngā pūrere</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ka tangohia ngā pūrere e {0} i te rārangi pūrere, ā, ka warewaretia ō rātou tautuhinga kua tiakina.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics pāwhiri</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>He pāwhiri ina heke te pad, ina hoki ake anō</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Ka pūrei i tētahi pāwhiri i ngā haptics o te controller ina pēhia tēnei touchpad, ā, i tētahi atu ina tukuna, pērā i tētahi pātene. Kāore he pāwhiri ake i ngā pad o te Steam Deck me te Steam Controller 2026 i te wā e pānui ana a PadForge i a rāua, nō reira ka whakahoki tēnei i te rongo o te pēhi.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Whakahohea ngā haptics pāwhiri</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Ka pūrei i tētahi pāwhiri ina pēhia tēnei pad, ā, i tētahi atu ina tukuna. Ka weto mā te taunoa.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Kaha pāwhiri</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Te kaha o ia pāwhiri. I te 100% ka pāwhiri tētahi Steam Controller 2026 kia rite te kaha ki tāna ake. I tētahi DualSense, DualShock 4 rānei, ka tiri te pāwhiri i ngā mōta ki te wiri kēmu, ā, ka pūrei te mea kaha ake o ngā mea e rua.</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Tautuhi anō i te Whakahohea ngā haptics pāwhiri</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Tautuhi anō i te Kaha pāwhiri</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Te kaha o ia pao. I te 100% ka pao tētahi Steam Controller 2026 kia rite te kaha ki tāna ake. I tētahi DualSense, DualShock 4 rānei, ka tiri te pao i ngā mōta ki te wiri kēmu, ā, ka pūrei te mea kaha ake o ngā mea e rua.</value></data>
 </root>

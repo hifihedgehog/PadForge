@@ -2496,4 +2496,15 @@
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Wɔasie</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Yi devices</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Wɔbɛyi devices {0} ne wɔn nhyehyɛe a wɔakora afi device list no mu.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Click Wosowosow</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Click baako bere a pad no kɔ fam ne bere a ɛsan ba soro</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Ɛbɔ click wɔ controller no wosowosow so bere a wɔmia touchpad yi kɔ mu, na ɛsan bɔ bio bere a wogyae no, te sɛ button. Steam Deck ne Steam Controller 2026 pads mmɔ wɔn ankasa click bere a PadForge kenkan wɔn, enti eyi ma mmiaeɛ no nya ne nkate bio.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Ma Click Wosowosow nyɛ adwuma</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Ɛbɔ click baako bere a wɔmia pad yi kɔ mu, na baako bere a wogyae no. Ɛyɛ adum sɛ default.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Click Ahoɔden</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Click biara ahoɔden. Wɔ 100% no, Steam Controller 2026 bɔ click den sɛnea ɛno ankasa bɔ. Wɔ DualSense anaa DualShock 4 so no, click no ne agodie rumble kyɛ motors no, na nea ɛyɛ den wɔ mmienu no mu na ɛbɔ.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Reset Click Wosowosow</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Reset Ma Click Wosowosow nyɛ adwuma</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Reset Click Ahoɔden</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Tick biara ahoɔden. Wɔ 100% no, Steam Controller 2026 bɔ tick den sɛnea ɛno ankasa bɔ. Wɔ DualSense anaa DualShock 4 so no, tick no ne agodie rumble kyɛ motors no, na nea ɛyɛ den wɔ mmienu no mu na ɛbɔ.</value></data>
 </root>

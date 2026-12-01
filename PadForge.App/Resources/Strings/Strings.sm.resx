@@ -4174,4 +4174,15 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Leai se masini</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Seti</value></data>
   <data name="Settings_Group_Drivers" xml:space="preserve"><value>Driver</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics o le kiliki</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>O se kiliki pe a alu ifo le pad ma toe alu aʻe</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>E taina se kiliki i haptics a le controller pe a ʻoʻomi ifo lenei touchpad ma toe taina pe a tuʻu atu, e pei o se faʻamau. O pad a le Steam Deck ma le Steam Controller 2026 e leai se kiliki a i latou lava aʻo faitau e PadForge, o lea e toe maua ai e se ʻoʻomi lona lagona.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Faʻagaoioi le Haptics o le kiliki</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>E taina se kiliki e tasi pe a ʻoʻomi ifo lenei pad ma se tasi pe a tuʻu atu. E tape i le amataga.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Malosi o le kiliki</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Le malosi o kiliki taʻitasi. I le 100% e faia e se Steam Controller 2026 se kiliki e malosi e pei lava o lona lava kiliki. I se DualSense po o se DualShock 4, e faʻasoa e le kiliki afi ma le gatete a le taʻaloga, ma e taina le mea e sili ona malosi i le lua.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Toe setiina le Haptics o le kiliki</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Toe setiina Faʻagaoioi le Haptics o le kiliki</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Toe setiina le Malosi o le kiliki</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Le malosi o tick taʻitasi. I le 100% e faia e se Steam Controller 2026 se tick e malosi e pei lava o lona lava tick. I se DualSense po o se DualShock 4, e faʻasoa e le tick afi ma le gatete a le taʻaloga, ma e taina le mea e sili ona malosi i le lua.</value></data>
 </root>

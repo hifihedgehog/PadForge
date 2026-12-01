@@ -3003,7 +3003,14 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Csúsztatási haptika engedélyezése</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Rövid haptikus kattanást ad minden alkalommal, amikor az ujj egy meghatározott távolságot megtesz az érintőpadon. Az ujj ráhelyezése vagy az érintőpad lenyomása soha nem vált ki kattanást. Alapértelmezés szerint ki van kapcsolva.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Impulzus erőssége</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Az egyes kattanások erőssége. A játék rezgése mindig elsőbbséget élvez, ha erősebb.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Az egyes kattanások erőssége. 100%-nál a Steam Controller 2026 ugyanolyan erősen kattan, mint önmagában. DualSense és DualShock 4 esetén a kattanás a játék rezgésével osztozik a motorokon, és a kettő közül az erősebb szólal meg.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Kattintási haptika</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Egy kattintás, ahogy a pad lenyomódik és felemelkedik</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Kattintást ad a kontroller haptikáján, amikor az érintőpadot lenyomják, és újra, amikor elengedik, akár egy gomb. A Steam Deck és a Steam Controller 2026 padjai nem kattannak maguktól, amíg a PadForge olvassa őket, ezért ez visszaadja a lenyomás érzetét.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Kattintási haptika engedélyezése</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Egy kattintást ad, amikor a padot lenyomják, és egyet, amikor elengedik. Alapértelmezés szerint ki van kapcsolva.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Kattintás erőssége</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Az egyes kattintások erőssége. 100%-nál a Steam Controller 2026 ugyanolyan erősen kattan, mint önmagában. DualSense és DualShock 4 esetén a kattintás a játék rezgésével osztozik a motorokon, és a kettő közül az erősebb szólal meg.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Szintetikus nyomás</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Nyomás olyan padekhez, amelyek az érintést teljesnek jelentik</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>A DualShock 2 / DualShock 3 nyomásérzékeny gombjait szimulálja olyan érintőpadokon, amelyek az érintést teljes nyomásként jelentik (DualShock 4, DualSense, Steam Controller 2015). Bekapcsolva az eszköz Nyomás hozzárendelési forrásai az érintés hiányát 0%-nak, a nyugvó érintést az Érintési nyomásszintnek, az érintőpad lenyomását pedig 100%-nak olvassák.</value></data>
@@ -3019,6 +3026,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Egérkimenet visszaállítása</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Abszolút mutató visszaállítása</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Csúsztatási haptika visszaállítása</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Kattintási haptika visszaállítása</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Szintetikus nyomás visszaállítása</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>A Csúsztatási haptika engedélyezése visszaállítása</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Impulzus erősségének visszaállítása</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>A Kattintási haptika engedélyezése visszaállítása</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Kattintás erősségének visszaállítása</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>A Szintetikus nyomás engedélyezése visszaállítása</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Érintési nyomásszint visszaállítása</value></data>
 

@@ -419,6 +419,29 @@ namespace PadForge.Common.Input
             }
         }
 
+        /// <summary>Queues one touchpad click (#622), when a pad goes down
+        /// or comes up, for the device's pad-side actuator. Pad 0 = left
+        /// actuator, pad 1 = right, as for <see cref="QueueTouchpadPulse"/>,
+        /// and the same stream-thread drain: the Steam Controller 2026
+        /// plays its own click effect and every other family the pulse its
+        /// swipe ticks use, at <paramref name="amplitude"/>.</summary>
+        public static void QueueTouchpadClick(Guid deviceGuid, int padIdx, float amplitude)
+        {
+            if (deviceGuid == Guid.Empty || amplitude <= 0f) return;
+            if (amplitude > 1f) amplitude = 1f;
+            int bit = 1 << (padIdx == 0 ? 0 : 1);
+            lock (_lock)
+            {
+                foreach (var s in _sinks)
+                {
+                    if (s.DeviceGuid != deviceGuid) continue;
+                    if (bit == 1) s.ClickAmpLeft = Math.Max(s.ClickAmpLeft, amplitude);
+                    else s.ClickAmpRight = Math.Max(s.ClickAmpRight, amplitude);
+                    Interlocked.Or(ref s.ClickPendingSides, bit);
+                }
+            }
+        }
+
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, long> _remoteSinkFailUntil = new();
         private static readonly DeferredRemoteToneQueue _remoteToneStarts = new(BuildRemoteToneSink);
 
@@ -770,6 +793,13 @@ namespace PadForge.Common.Input
             public long PulseLastSendMs;
             public bool PulseRemoteZeroPending;
 
+            // ── #622 touchpad click haptics ──
+            // The same lane as the ticks above: a click when a pad goes
+            // down and one when it comes up, queued by the polling thread
+            // and drained ahead of the ticks.
+            public int ClickPendingSides;
+            public float ClickAmpLeft, ClickAmpRight;
+
             // ── #381 Triton native PCM stream lane ──
             // Wired (0x1302) and dongle (0x1304/0x1305) Tritons stream
             // the actuator mix as real PCM through output reports
@@ -857,6 +887,8 @@ namespace PadForge.Common.Input
                 sink.PulseAmpLeft = sink.PulseAmpRight = 0;
                 sink.PulseLastSendMs = 0;
                 sink.PulseRemoteZeroPending = false;
+                Interlocked.Exchange(ref sink.ClickPendingSides, 0);
+                sink.ClickAmpLeft = sink.ClickAmpRight = 0;
             }
             sink.OwnerDevice = owner;
             sink.Family = family;
@@ -1599,6 +1631,7 @@ namespace PadForge.Common.Input
         internal static Action<Guid, RemoteToneRequest> RemoteToneDispatchReady;
         internal static Func<IntPtr, byte[], int, bool> FeatureReportWriter = HidD_SetFeature;
         internal static Func<IntPtr, byte[], bool> PcmPacketWriter;
+        internal static Func<IntPtr, byte[], bool> OutputReportWriter;
 
         /// <summary>Opens the device, runs the per-family init, starts the stream
         /// thread. Returns false if the handle could not be opened (caller drops
@@ -2055,9 +2088,10 @@ namespace PadForge.Common.Input
 
         // Output write with the probed path: overlapped WriteFile, else
         // synchronous HidD_SetOutputReport (BT-Joy-Con err-87 fallback). Used by
-        // the Joy-Con 0x10 rumble lane and the Triton 0x80/0x83 output lane.
+        // the Joy-Con 0x10 rumble lane and the Triton 0x80/0x82/0x83 output lane.
         private static bool HidOutputWrite(Sink s, byte[] buf)
         {
+            if (OutputReportWriter != null) return OutputReportWriter(s.Handle, buf);
             bool ok;
             if (s.TritonPinWriteFile)
             {
@@ -2406,9 +2440,12 @@ namespace PadForge.Common.Input
                 s.PcmSynthPhase = 0f;
             }
 
-            // Each side keeps its own amplitude, phase, and decay.
-            audible |= AddPcmPulse(f, 0, ref s.PcmPulseEnvLeft, ref s.PcmPulsePhaseLeft)
-                | AddPcmPulse(f, 1, ref s.PcmPulseEnvRight, ref s.PcmPulsePhaseRight);
+            // Each side keeps its own amplitude, phase, and decay. A
+            // touchpad tick or click plays here but is not the stream's
+            // content, which alone keeps the stream armed, so the pad's own
+            // effects return 2 s after that content ends (#622).
+            AddPcmPulse(f, 0, ref s.PcmPulseEnvLeft, ref s.PcmPulsePhaseLeft);
+            AddPcmPulse(f, 1, ref s.PcmPulseEnvRight, ref s.PcmPulsePhaseRight);
 
             if (audible) s.PcmLastContentMs = nowMs;
             bool want = testActive || (nowMs - s.PcmLastContentMs) < PcmHangoverMs;
@@ -2612,12 +2649,12 @@ namespace PadForge.Common.Input
             return true;
         }
 
-        private static bool AddPcmPulse(float[] samples, int side, ref float envelope, ref float phase)
+        private static void AddPcmPulse(float[] samples, int side, ref float envelope, ref float phase)
         {
             if (envelope <= 0.003f)
             {
                 envelope = phase = 0f;
-                return false;
+                return;
             }
             float step = (float)(2 * Math.PI * PcmPulseHz / Engine.Haptics.TritonPcmEncoder.SampleRate);
             for (int i = 0; i < PcmFramesPerTick; i++)
@@ -2626,7 +2663,6 @@ namespace PadForge.Common.Input
                 phase += step;
                 envelope *= 0.9908f;
             }
-            return true;
         }
 
         /// <summary>Arms the PCM stream: disable both targets, settle
@@ -3002,8 +3038,8 @@ namespace PadForge.Common.Input
 
         private static void DispatchQueuedPulse(Sink s, long nowMs)
         {
-            int pulseSides;
-            float amplitude, left, right;
+            int pulseSides, clickSides;
+            float amplitude, left, right, clickLeft, clickRight;
             lock (_lock)
             {
                 pulseSides = Interlocked.Exchange(ref s.PulsePendingSides, 0);
@@ -3011,15 +3047,36 @@ namespace PadForge.Common.Input
                 left = s.PulseAmpLeft;
                 right = s.PulseAmpRight;
                 s.PulseAmp = s.PulseAmpLeft = s.PulseAmpRight = 0f;
+                clickSides = Interlocked.Exchange(ref s.ClickPendingSides, 0);
+                clickLeft = s.ClickAmpLeft;
+                clickRight = s.ClickAmpRight;
+                s.ClickAmpLeft = s.ClickAmpRight = 0f;
             }
-            if (pulseSides != 0 && s.PcmCapable && s.PcmArmed)
+            if (s.PcmCapable && s.PcmArmed)
             {
+                // #381: while the stream carries content, a tick or a click
+                // plays inside it. No reference shows the stock firmware
+                // playing a 0x82 effect over a running stream (#622). Only
+                // the stream's own content keeps it armed: a tick or a click
+                // no longer extends it, so 2 s after that content ends the
+                // stream stops and the pad's own effects take over again.
+                // A click plays at its full amplitude and a tick at 0.6 of
+                // its own, about 4 dB apart, as the pad's own levels are
+                // (+6 dB for a click, +2 dB for a tick).
+                if ((clickSides & 1) != 0) s.PcmPulseEnvLeft = Math.Max(s.PcmPulseEnvLeft, Math.Clamp(clickLeft, 0f, 1f));
+                if ((clickSides & 2) != 0) s.PcmPulseEnvRight = Math.Max(s.PcmPulseEnvRight, Math.Clamp(clickRight, 0f, 1f));
                 if ((pulseSides & 1) != 0) s.PcmPulseEnvLeft = Math.Max(s.PcmPulseEnvLeft, Math.Clamp(left, 0f, 1f) * 0.6f);
                 if ((pulseSides & 2) != 0) s.PcmPulseEnvRight = Math.Max(s.PcmPulseEnvRight, Math.Clamp(right, 0f, 1f) * 0.6f);
-                s.PcmLastContentMs = nowMs;
+                return;
             }
-            else if (pulseSides != 0 || s.PulseRemoteZeroPending)
-                SendTouchpadPulses(s, pulseSides, amplitude, left, right, nowMs);
+            // A click goes first, past the tick cap (#622). A remote sink's
+            // closing zero frame waits for a dispatch with no click, so the
+            // click's own blip is not cut to nothing.
+            bool clicked = clickSides != 0;
+            if (clicked)
+                SendTouchpadPulses(s, clickSides, Math.Max(clickLeft, clickRight), clickLeft, clickRight, nowMs, click: true);
+            if (pulseSides != 0 || (!clicked && s.PulseRemoteZeroPending))
+                SendTouchpadPulses(s, pulseSides, amplitude, left, right, nowMs, click: false);
         }
 
         private static void StreamJoyConTick(Sink s, float toneHz, float amp, bool streaming, bool testActive, long nowMs)
@@ -3381,25 +3438,30 @@ namespace PadForge.Common.Input
         /// the same tick (PcmPulseHz).</summary>
         private const float SInputPulseHz = PcmPulseHz;
 
-        // ── #219 touchpad swipe-haptic tick delivery ──
+        // ── #219 touchpad swipe-haptic tick and #622 click delivery ──
         // One-shot per-side pulses, family-specific:
         //   Steam 2015 / Deck: 0x8F FireHapticPulse, on-time 200-1200 µs by
         //     intensity, off 600 µs, count 1 (DS4MapperTest's TouchpadCircular
-        //     feedback packet, SteamControllerDevice.cs:404-489).
-        //   Triton: 0x82 HAPTIC_COMMAND tick at -50 dB base gain
-        //     (SteamlessController SteamController.cpp:274-331, Valve's
-        //     MsgHapticCommand). One command can address both sides (0x03).
+        //     feedback packet, SteamControllerDevice.cs:404-489), for a tick
+        //     and a click alike, each at its own intensity.
+        //   Triton: the pad's own effect, 0x82 HAPTIC_COMMAND tick or click,
+        //     one report per pad with the side as an index, 0 left, 1 right,
+        //     at a gain below the pad's lizard-mode level
+        //     (HapticToneEncoder.EncodeTritonHapticCommand, #622).
         //   Remote (peer:// consumer sink): no native tick crosses the link;
         //     ship a one-frame tone blip through the #147 haptic-tone relay
         //     and close it with a zero frame on the next tick.
-        // Runs on the sink's stream thread only, so pulse writes serialize
-        // with tone writes on the same handle.
+        // A click always goes and holds the next tick back by the 40 ms cap,
+        // so a tick never lands on it (SteamlessController,
+        // SteamController.cpp:475-482). Runs on the sink's stream thread
+        // only, so pulse writes serialize with tone writes on the same
+        // handle.
 
         /// <summary>Remote-blip pitch. 880 Hz, the TriggerTestTone default,
         /// rendered for ~one stream tick so it lands as a short tick.</summary>
         private const float PulseRemoteToneHz = 880f;
 
-        private static void SendTouchpadPulses(Sink s, int sides, float amplitude, float left, float right, long nowMs)
+        private static void SendTouchpadPulses(Sink s, int sides, float amplitude, float left, float right, long nowMs, bool click)
         {
             if (s.Remote)
             {
@@ -3423,8 +3485,10 @@ namespace PadForge.Common.Input
             // TRITON_RUMBLE_RESEND_INTERVAL_MS): a fast swipe coalesces
             // instead of flooding the haptic engine (the 0x83 flood wedge,
             // observed on hardware 2026-07-01, argues for capping every
-            // burst lane on this handle).
-            if (nowMs - s.PulseLastSendMs < 40)
+            // burst lane on this handle). A click is two at most per press,
+            // so it skips the cap, and its stamp below holds the next tick
+            // back.
+            if (!click && nowMs - s.PulseLastSendMs < 40)
             {
                 // Restore the whole request and retain any newer, louder pulse.
                 lock (_lock)
@@ -3471,13 +3535,22 @@ namespace PadForge.Common.Input
                 }
                 case Family.Steam2026:
                 {
-                    // Side bits map 1:1 onto the 0x82 side bitmask
-                    // (0x01 = L, 0x02 = R, 0x03 = both). The named tick is
-                    // a one-shot that coexists with the 0x83 tone stream;
-                    // SteamlessController fires it alongside its rumble
-                    // heartbeat without re-arming, so no SteamOn reset.
-                    TritonSend(s, HapticToneEncoder.EncodeTritonTickCommand(
-                        sides & 0x3, HapticToneEncoder.TritonTickGainDb(pAmp)));
+                    // The pad's own tick or click, one 0x82 report per pad:
+                    // the side is an index, 0 for the left pad and 1 for the
+                    // right (#622). Each is a one-shot that coexists with the
+                    // 0x83 tone stream: SteamlessController fires them beside
+                    // its rumble heartbeat without re-arming, so no SteamOn
+                    // reset.
+                    byte command = click ? HapticToneEncoder.TritonCommandClick : HapticToneEncoder.TritonCommandTick;
+                    int ceiling = click ? HapticToneEncoder.TritonClickCeilingDb : HapticToneEncoder.TritonTickCeilingDb;
+                    if ((sides & 0x1) != 0
+                        && HapticToneEncoder.TritonGainDb(left > 0f ? left : pAmp, ceiling) is int leftDb)
+                        TritonSend(s, HapticToneEncoder.EncodeTritonHapticCommand(
+                            HapticToneEncoder.TritonSideLeftPad, command, leftDb));
+                    if ((sides & 0x2) != 0
+                        && HapticToneEncoder.TritonGainDb(right > 0f ? right : pAmp, ceiling) is int rightDb)
+                        TritonSend(s, HapticToneEncoder.EncodeTritonHapticCommand(
+                            HapticToneEncoder.TritonSideRightPad, command, rightDb));
                     break;
                 }
                 case Family.SInput:

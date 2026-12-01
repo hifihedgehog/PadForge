@@ -3003,7 +3003,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Уключыць тактыльную аддачу свайпаў</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Дае кароткі тактыльны імпульс кожны раз, калі палец праходзіць зададзеную адлегласць па панэлі. Дотык пальца або націск панэлі імпульсу не даюць. Па змаўчанні выключана.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Інтэнсіўнасць імпульсу</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Сіла кожнага імпульсу. Вібрацыя гульні заўсёды мае перавагу, калі яна мацнейшая.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Сіла кожнага імпульсу. На 100% Steam Controller 2026 імпульсуе гэтак жа моцна, як і сам па сабе. На DualSense або DualShock 4 імпульс дзеліць маторы з вібрацыяй гульні, і гучыць мацнейшая з іх.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Тактыльная аддача пстрычак</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Пстрычка, калі панэль націскаюць і адпускаюць</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Дае пстрычку тактыльнай аддачы кантролера, калі гэтую сэнсарную панэль націскаюць і калі яе адпускаюць, як кнопку. Панэлі Steam Deck і Steam Controller 2026 самі не пстрыкаюць, пакуль іх чытае PadForge, таму гэта вяртае націску адчуванне.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Уключыць тактыльную аддачу пстрычак</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Дае адну пстрычку, калі гэтую панэль націскаюць, і адну, калі яе адпускаюць. Па змаўчанні выключана.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Інтэнсіўнасць пстрычкі</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Сіла кожнай пстрычкі. На 100% Steam Controller 2026 пстрыкае гэтак жа моцна, як і сам па сабе. На DualSense або DualShock 4 пстрычка дзеліць маторы з вібрацыяй гульні, і гучыць мацнейшая з іх.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Сінтэтычны ціск</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Ціск для панэляў, што паведамляюць дотык як поўны</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Імітуе кнопкі з датчыкам ціску DualShock 2 / DualShock 3 на панэлях, якія паведамляюць пра дотык як пра поўны ціск (DualShock 4, DualSense, Steam Controller 2015). Калі ўключана, крыніцы «Ціск» гэтай прылады даюць 0% без дотыку, «Узровень ціску дотыку» пры звычайным дотыку і 100% пры націску панэлі.</value></data>
@@ -3019,6 +3026,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Скінуць выхад мышы</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Скінуць абсалютны паказальнік</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Скінуць тактыльную аддачу свайпаў</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Скінуць тактыльную аддачу пстрычак</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Скінуць сінтэтычны ціск</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Скінуць уключэнне тактыльнай аддачы свайпаў</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Скінуць інтэнсіўнасць імпульсу</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Скінуць уключэнне тактыльнай аддачы пстрычак</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Скінуць інтэнсіўнасць пстрычкі</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Скінуць уключэнне сінтэтычнага ціску</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Скінуць узровень ціску дотыку</value></data>
 

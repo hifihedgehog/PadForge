@@ -4422,4 +4422,15 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Byahishwe</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kuraho ibikoresho</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ibikoresho {0} bizakurwa ku rutonde rw'ibikoresho kandi igenamiterere ryabyo ryabitswe ryibagirwe.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Kunyeganyega ko gukanda</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Gukomanga iyo touchpad imanutse n'iyo izamutse</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Ikomanga ku kunyeganyega kwa kontorola iyo iyi touchpad ikanzwe, ikongera iyo irekuwe, nka buto. Touchpad za Steam Deck na Steam Controller 2026 ntizikomanga ubwazo igihe PadForge izisoma, bityo ibi bisubiza gukanda uko kwiyumvaga.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Fungura kunyeganyega ko gukanda</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Ikomanga rimwe iyo iyi touchpad ikanzwe n'irindi iyo irekuwe. Bifunze ku mburabuzi.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Imbaraga zo gukanda</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Imbaraga za buri gukomanga. Kuri 100% Steam Controller 2026 ikomanga cyane nk'uko ikomanga ubwayo. Kuri DualSense cyangwa DualShock 4, gukomanga gusangira moteri no kunyeganyega kw'umukino, kandi igikomeye muri byombi ni cyo gikora.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Subiza uko byari biri: kunyeganyega ko gukanda</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Subiza uko byari biri: fungura kunyeganyega ko gukanda</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Subiza uko byari biri: imbaraga zo gukanda</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Imbaraga za buri kanyeganyega. Kuri 100% Steam Controller 2026 inyeganyega cyane nk'uko inyeganyega ubwayo. Kuri DualSense cyangwa DualShock 4, akanyeganyega gasangira moteri no kunyeganyega kw'umukino, kandi igikomeye muri byombi ni cyo gikora.</value></data>
 </root>

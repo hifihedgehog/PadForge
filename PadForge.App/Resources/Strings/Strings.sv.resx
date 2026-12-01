@@ -3003,7 +3003,14 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Aktivera svephaptik</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Avger ett kort haptiskt tick varje gång fingret rör sig en viss sträcka på den här plattan. Att sätta ned ett finger eller klicka på plattan ger aldrig något tick. Av som standard.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Pulsintensitet</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Styrkan på varje tick. Spelets vibration går alltid före när den är starkare.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Styrkan på varje tick. Vid 100 % tickar en Steam Controller 2026 lika starkt som den gör på egen hand. På en DualSense eller DualShock 4 delar tickandet motorerna med spelets vibration, och den starkaste av de två spelas upp.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Klickhaptik</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Ett klick när plattan trycks ned och släpps upp</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Spelar upp ett klick med handkontrollens haptik när den här styrplattan trycks in och igen när den släpps, som en knapp. Styrplattorna på Steam Deck och Steam Controller 2026 ger inget eget klick medan PadForge läser dem, så det här ger en tryckning dess känsla tillbaka.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Aktivera klickhaptik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Spelar upp ett klick när den här plattan trycks in och ett när den släpps. Av som standard.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Klickintensitet</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Styrkan på varje klick. Vid 100 % klickar en Steam Controller 2026 lika starkt som den gör på egen hand. På en DualSense eller DualShock 4 delar klicket motorerna med spelets vibration, och den starkaste av de två spelas upp.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Syntetiskt tryck</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Tryck för plattor som rapporterar en beröring som full</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simulerar tryckkänsliga knappar från DualShock 2 / DualShock 3 på styrplattor som rapporterar en beröring som fullt tryck (DualShock 4, DualSense, Steam Controller 2015). När det är aktiverat läser enhetens mappningskällor för tryck ingen beröring som 0 %, en vilande beröring som Trycknivå vid beröring och ett klick på plattan som 100 %.</value></data>
@@ -3019,6 +3026,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Återställ musutdata</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Återställ absolut pekare</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Återställ svephaptik</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Återställ klickhaptik</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Återställ syntetiskt tryck</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Återställ Aktivera svephaptik</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Återställ pulsintensitet</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Återställ Aktivera klickhaptik</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Återställ klickintensitet</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Återställ Aktivera syntetiskt tryck</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Återställ trycknivå vid beröring</value></data>
 

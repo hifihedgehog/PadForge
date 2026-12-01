@@ -1666,6 +1666,7 @@ namespace PadForge.Tests
             PartTray(touch,
                 ("TouchpadStickFoldCard", "{StaticResource TouchpadStickIconGeometry}", true), ("TouchpadPointerFoldCard", "", false),
                 ("SyntheticPressureFoldCard", "", true), ("SwipeHapticsFoldCard", "", true),
+                ("ClickHapticsFoldCard", "\uE7C9", true),
                 ("GestureDetectionFoldCard", "", true), ("InBoxGesturesFoldCard", "", false), ("CustomGesturesFoldCard", "", false));
 
             // IR Pointer: its mode, then More with the sensor bar's place,

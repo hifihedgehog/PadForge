@@ -2874,7 +2874,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>სვაიპის ჰაპტიკის ჩართვა</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>თითის ყოველ დადგენილ მანძილზე გადაადგილებაზე ამ ტაჩპედზე ხანმოკლე ჰაპტიკურ ტკაცუნს ახორციელებს. თითის დადება ან ტაჩპედის დაჭერა ტკაცუნს არასდროს იძლევა. ნაგულისხმევად გამორთულია.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>იმპულსის სიძლიერე</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>თითოეული ტკაცუნის სიძლიერე. თამაშის ვიბრაცია უპირატესია, როცა უფრო ძლიერია.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>თითოეული ტკაცუნის სიძლიერე. 100%-ზე Steam Controller 2026 იმავე ძალით ტკაცუნობს, როგორც თავისით. DualSense-სა და DualShock 4-ზე ტკაცუნი ძრავებს თამაშის ვიბრაციასთან იზიარებს და ორიდან უფრო ძლიერი უკრავს.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>დაჭერის ჰაპტიკა</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>კლიკი ტაჩპედის ჩაჭერისას და აშვებისას</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>კონტროლერის ჰაპტიკაზე კლიკს უკრავს, როცა ეს ტაჩპედი ჩაიჭერება და როცა გაუშვებენ, ღილაკის მსგავსად. Steam Deck-ისა და Steam Controller 2026-ის ტაჩპედები საკუთარ კლიკს არ იძლევა, სანამ PadForge-ი მათ კითხულობს, ამიტომ ეს დაჭერას შეგრძნებას უბრუნებს.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>დაჭერის ჰაპტიკის ჩართვა</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>ერთ კლიკს უკრავს ტაჩპედის ჩაჭერისას და ერთს გაშვებისას. ნაგულისხმევად გამორთულია.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>კლიკის სიძლიერე</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>თითოეული კლიკის სიძლიერე. 100%-ზე Steam Controller 2026 იმავე ძალით კლიკავს, როგორც თავისით. DualSense-სა და DualShock 4-ზე კლიკი ძრავებს თამაშის ვიბრაციასთან იზიარებს და ორიდან უფრო ძლიერი უკრავს.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>სინთეზური წნევა</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>წნევა პედებისთვის, რომლებიც შეხებას სრულად აფიქსირებენ</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>აიმიტირებს DualShock 2 / DualShock 3 წნევის ღილაკებს იმ ტაჩპედებზე, რომლებიც შეხებას სრულ წნევად აცხადებენ (DualShock 4, DualSense, Steam Controller 2015). ჩართულის დროს ამ მოწყობილობის წნევის წყაროები შეხების არარსებობას 0%-ად კითხულობენ, უძრავ შეხებას შეხების წნევის დონედ, ტაჩპედის დაჭერას კი 100%-ად.</value></data>
@@ -2890,6 +2897,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>საწყისზე დაბრუნება: მაუსის გამოტანა</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>საწყისზე დაბრუნება: აბსოლუტური მაჩვენებელი</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>საწყისზე დაბრუნება: სვაიპის ჰაპტიკა</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>საწყისზე დაბრუნება: დაჭერის ჰაპტიკა</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>საწყისზე დაბრუნება: სინთეზური წნევა</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2937,6 +2945,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>საწყისზე დაბრუნება: სვაიპის ჰაპტიკის ჩართვა</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>საწყისზე დაბრუნება: იმპულსის სიძლიერე</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>საწყისზე დაბრუნება: დაჭერის ჰაპტიკის ჩართვა</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>საწყისზე დაბრუნება: კლიკის სიძლიერე</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>საწყისზე დაბრუნება: სინთეზური წნევის ჩართვა</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>საწყისზე დაბრუნება: შეხების წნევის დონე</value></data>
 

@@ -130,6 +130,20 @@ public sealed class HapticPulseSideTests : IDisposable
     }
 
     [Fact]
+    public void APulseInTheStreamIsNotTheStreamsContent()
+    {
+        // #622: only real content keeps the stream armed, so the pad's own
+        // ticks and clicks return 2 s after that content ends, however
+        // often the touchpad ticks.
+        var sink = Create(false);
+        Set(sink, "PcmLastContentMs", now - 1000);
+        Pulse(sink, 0, .8f);
+        Assert.True(Peak(Tick(sink), 0) > .1f);
+        Assert.Equal(now - 1000, Get<long>(sink, "PcmLastContentMs"));
+        Assert.True(Get<bool>(sink, "PcmArmed"));
+    }
+
+    [Fact]
     public void CooldownRestoresTheWholePendingPulse()
     {
         var sink = Create(false);

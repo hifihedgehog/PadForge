@@ -2871,7 +2871,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>સ્વાઇપ હૅપ્ટિક્સ સક્ષમ કરો</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>આ પેડ પર આંગળી નિશ્ચિત અંતર ખસે ત્યારે દર વખતે ટૂંકી હૅપ્ટિક ટિક આપે છે. આંગળી મૂકવાથી કે પેડ ક્લિક કરવાથી ક્યારેય ટિક થતી નથી. ડિફોલ્ટ રૂપે બંધ.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>ધબકારાની તીવ્રતા</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>દરેક ટિકની તાકાત. રમતનું રમ્બલ વધુ મજબૂત હોય ત્યારે હંમેશા તે જીતે છે.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>દરેક ટિકની તાકાત. 100% પર Steam Controller 2026 પોતાની રીતે જેટલું જોરથી ટિક કરે છે તેટલું જ કરે છે. DualSense અથવા DualShock 4 પર ટિક રમતના રમ્બલ સાથે મોટર વહેંચે છે, અને બેમાંથી વધુ મજબૂત વાગે છે.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>ક્લિક હૅપ્ટિક્સ</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>પેડ દબે અને ઊપડે ત્યારે ક્લિક</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>આ ટચપેડ દબાવવામાં આવે અને ફરી છોડવામાં આવે ત્યારે કંટ્રોલરના હૅપ્ટિક્સ પર બટનની જેમ ક્લિક વગાડે છે. PadForge Steam Deck અને Steam Controller 2026 ના પેડ વાંચે ત્યારે તે પેડ પોતાની રીતે કોઈ ક્લિક આપતા નથી, એટલે આ દબાવવાને તેનો અનુભવ પાછો આપે છે.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>ક્લિક હૅપ્ટિક્સ સક્ષમ કરો</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>આ પેડ દબાવવામાં આવે ત્યારે એક ક્લિક અને છોડવામાં આવે ત્યારે એક ક્લિક વગાડે છે. ડિફોલ્ટ રૂપે બંધ.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>ક્લિકની તીવ્રતા</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>દરેક ક્લિકની તાકાત. 100% પર Steam Controller 2026 પોતાની રીતે જેટલું જોરથી ક્લિક કરે છે તેટલું જ કરે છે. DualSense અથવા DualShock 4 પર ક્લિક રમતના રમ્બલ સાથે મોટર વહેંચે છે, અને બેમાંથી વધુ મજબૂત વાગે છે.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>કૃત્રિમ દબાણ</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>સ્પર્શને પૂર્ણ ગણતા પેડ માટે દબાણ</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>જે પેડ સ્પર્શને પૂર્ણ દબાણ તરીકે જણાવે છે (DualShock 4, DualSense, Steam Controller 2015) તેમાં DualShock 2 / DualShock 3 દબાણવાળા બટનની નકલ કરે છે. સક્ષમ હોય ત્યારે, આ ઉપકરણના દબાણ મેપિંગ સ્ત્રોતો સ્પર્શ ન હોય તો 0%, આરામ કરતો સ્પર્શ હોય તો સ્પર્શ દબાણ સ્તર, અને પેડ ક્લિક હોય તો 100% વાંચે છે.</value></data>
@@ -2887,6 +2894,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>માઉસ આઉટપુટ રીસેટ કરો</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>નિરપેક્ષ પોઇન્ટર રીસેટ કરો</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>સ્વાઇપ હૅપ્ટિક્સ રીસેટ કરો</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>ક્લિક હૅપ્ટિક્સ રીસેટ કરો</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>કૃત્રિમ દબાણ રીસેટ કરો</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2934,6 +2942,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>સ્વાઇપ હૅપ્ટિક્સ સક્ષમ કરો રીસેટ કરો</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>ધબકારાની તીવ્રતા રીસેટ કરો</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>ક્લિક હૅપ્ટિક્સ સક્ષમ કરો રીસેટ કરો</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>ક્લિકની તીવ્રતા રીસેટ કરો</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>કૃત્રિમ દબાણ સક્ષમ કરો રીસેટ કરો</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>સ્પર્શ દબાણ સ્તર રીસેટ કરો</value></data>
 

@@ -4928,7 +4928,14 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Wisch-Haptik aktivieren</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Löst jedes Mal einen kurzen Haptik-Tick aus, wenn der Finger eine festgelegte Distanz auf diesem Pad zurücklegt. Das Aufsetzen eines Fingers oder Klicken des Pads tickt nie. Standardmäßig aus.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Puls-Intensität</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Stärke jedes Ticks. Spiel-Rumble gewinnt immer, wenn es stärker ist.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Stärke jedes Ticks. Bei 100% tickt ein Steam Controller 2026 so stark wie von sich aus. Bei einem DualSense oder DualShock 4 teilt sich der Tick die Motoren mit dem Spiel-Rumble, und das Stärkere von beiden wird abgespielt.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Klick-Haptik</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Ein Klick beim Herunterdrücken und beim Loslassen</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Spielt einen Klick auf der Haptik des Controllers ab, wenn dieses Touchpad gedrückt und wieder losgelassen wird, wie bei einer Taste. Die Pads von Steam Deck und Steam Controller 2026 geben keinen eigenen Klick von sich, solange PadForge sie ausliest. Damit fühlt sich ein Druck wieder wie ein Klick an.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Klick-Haptik aktivieren</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Spielt einen Klick ab, wenn dieses Pad gedrückt wird, und einen, wenn es losgelassen wird. Standardmäßig aus.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Klick-Intensität</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Stärke jedes Klicks. Bei 100% klickt ein Steam Controller 2026 so stark wie von sich aus. Bei einem DualSense oder DualShock 4 teilt sich der Klick die Motoren mit dem Spiel-Rumble, und das Stärkere von beiden wird abgespielt.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Synthetischer Druck</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Druck für Pads, die eine Berührung als vollen Druck melden</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simuliert die druckempfindlichen Tasten von DualShock 2 / DualShock 3 auf Pads, die eine Berührung als vollen Druck melden (DualShock 4, DualSense, Steam Controller 2015). Solange aktiviert, lesen die Druck-Mapping-Quellen dieses Geräts keine Berührung als 0%, eine ruhende Berührung als den Berührungsdruck und einen Pad-Klick als 100%.</value></data>
@@ -4938,6 +4945,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Touchpad_SyntheticTouchLevel_Tooltip" xml:space="preserve"><value>Wie viel Druck eine ruhende (nicht geklickte) Berührung meldet. 50% lässt eine gleichmäßige Stufe bis zum vollen Pad-Klick.</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Absoluten Zeiger zurücksetzen</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Wisch-Haptik zurücksetzen</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Klick-Haptik zurücksetzen</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Synthetischen Druck zurücksetzen</value></data>
   <data name="Pad_ResetTouchpadPointerRegionSizeX" xml:space="preserve"><value>Bereichsbreite zurücksetzen</value></data>
   <data name="Pad_ResetTouchpadPointerRegionSizeY" xml:space="preserve"><value>Bereichshöhe zurücksetzen</value></data>
@@ -4945,6 +4953,8 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>Bereichsmitte Y zurücksetzen</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Wisch-Haptik aktivieren zurücksetzen</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Puls-Intensität zurücksetzen</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Klick-Haptik aktivieren zurücksetzen</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Klick-Intensität zurücksetzen</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Synthetischen Druck aktivieren zurücksetzen</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Berührungsdruck zurücksetzen</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick (rechter Stick)</value></data>

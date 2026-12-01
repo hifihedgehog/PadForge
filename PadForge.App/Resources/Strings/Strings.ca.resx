@@ -2870,7 +2870,14 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Activa la resposta hàptica en lliscar</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Emet un tic hàptic breu cada vegada que el dit es mou una distància determinada en aquest panell. Posar-hi un dit o fer-hi clic no fa mai cap tic. Desactivat per defecte.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Intensitat del pols</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Força de cada tic. La vibració del joc sempre té prioritat quan és més forta.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Força de cada tic. Al 100% un Steam Controller 2026 fa el tic tan fort com el seu. En un DualSense o un DualShock 4, el tic comparteix els motors amb la vibració del joc, i sona la més forta de les dues.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Resposta hàptica en clicar</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Un clic quan el panell baixa i quan puja</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Fa un clic a la resposta hàptica del comandament quan aquest panell tàctil es prem i quan s'amolla, com un botó. Els panells de la Steam Deck i del Steam Controller 2026 no fan cap clic propi mentre PadForge els llegeix, així que això retorna a la pulsació la seva sensació.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Activa la resposta hàptica en clicar</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Fa un clic quan es prem aquest panell i un altre quan s'amolla. Desactivat per defecte.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Intensitat del clic</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Força de cada clic. Al 100% un Steam Controller 2026 fa el clic tan fort com el seu. En un DualSense o un DualShock 4, el clic comparteix els motors amb la vibració del joc, i sona la més forta de les dues.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Pressió sintètica</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Pressió per a panells que informen d'un contacte com a total</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simula els botons de pressió del DualShock 2 / DualShock 3 en panells que informen d'un contacte com a pressió completa (DualShock 4, DualSense, Steam Controller 2015). Mentre està activat, les fonts d'assignació de pressió d'aquest dispositiu llegeixen l'absència de contacte com a 0%, un contacte en repòs com el Nivell de pressió del contacte i un clic del panell com a 100%.</value></data>
@@ -2886,6 +2893,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Restableix la sortida de ratolí</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Restableix el punter absolut</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Restableix la resposta hàptica en lliscar</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Restableix la resposta hàptica en clicar</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Restableix la pressió sintètica</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2933,6 +2941,8 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Restableix Activa la resposta hàptica en lliscar</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Restableix la intensitat del pols</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Restableix Activa la resposta hàptica en clicar</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Restableix la intensitat del clic</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Restableix Activa la pressió sintètica</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Restableix el nivell de pressió del contacte</value></data>
 

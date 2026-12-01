@@ -5176,4 +5176,15 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ezoro ezo</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Wepụ ngwaọrụ ndị a</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>A ga-ewepụ ngwaọrụ {0} na ndepụta ngwaọrụ, a ga-echefukwa ntọala ha e chekwara.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics ịpị</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Ịpị mgbe pad na-agbada na mgbe ọ na-ebili</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Na-akpọ ịpị na haptics nke controller mgbe a pịrị touchpad a, ọzọ mgbe a hapụrụ ya, dị ka bọtịnụ. Pad nke Steam Deck na nke Steam Controller 2026 anaghị enye ịpị nke ha mgbe PadForge na-agụ ha, ya mere nke a na-eweghachi mmetụta ịpị.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Gbanye Haptics ịpị</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Na-akpọ otu ịpị mgbe a pịrị pad a, na otu mgbe a hapụrụ ya. Ọ gbanyụrụ na ndabara.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Ike ịpị</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Ike nke ịpị ọ bụla. Na 100%, Steam Controller 2026 na-apị ike dị ka ọ na-eme n'onwe ya. Na DualSense ma ọ bụ DualShock 4, ịpị ahụ na rumble egwuregwu na-ekerịta motor, nke ka ike n'ime ha abụọ na-akpọ.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Tọgharịa Haptics ịpị</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Tọgharịa Gbanye Haptics ịpị</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Tọgharịa Ike ịpị</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Ike nke ịkụ ọ bụla. Na 100%, Steam Controller 2026 na-akụ ike dị ka ọ na-eme n'onwe ya. Na DualSense ma ọ bụ DualShock 4, ịkụ ahụ na rumble egwuregwu na-ekerịta motor, nke ka ike n'ime ha abụọ na-akpọ.</value></data>
 </root>

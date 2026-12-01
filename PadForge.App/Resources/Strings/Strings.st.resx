@@ -1621,7 +1621,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Kenya tshebetsong haptics tsa swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>E thothomisa hanyane nako le nako ha monwana o tsamaya bohole bo itseng hodima pad ena. Ho beha monwana kapa ho tobetsa pad ha ho thothomise. E timilwe qalong.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Matla a thothomelo</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Matla a thothomelo ka nngwe. Rumble ya papadi e dula e etelletse pele ha e le matla ho feta.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Matla a thothomelo ka nngwe. Ho 100% Steam Controller 2026 e thothomela ka matla a lekanang le a yona ka boyona. Ho DualSense kapa DualShock 4, thothomelo e arolelana dimotor le rumble ya papadi, mme e matla ho feta ho tse pedi ke yona e bapalang.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics tsa click</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Click ha pad e theoha le ha e nyoloha</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>E bapala click hodima haptics tsa controller ha touchpad ena e tobetswa le hape ha e lokollwa, jwalo ka konopo. Di-pad tsa Steam Deck le tsa Steam Controller 2026 ha di etse click ya tsona ha PadForge e di bala, kahoo sena se kgutlisetsa ho tobetsa maikutlo a hona.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Kenya tshebetsong haptics tsa click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>E bapala click e le nngwe ha pad ena e tobetswa le e nngwe ha e lokollwa. E timilwe qalong.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Matla a click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Matla a click ka nngwe. Ho 100% Steam Controller 2026 e etsa click ka matla a lekanang le a yona ka boyona. Ho DualSense kapa DualShock 4, click e arolelana dimotor le rumble ya papadi, mme e matla ho feta ho tse pedi ke yona e bapalang.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Kgatello e etsisitsweng</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>E etsisa dikonopo tsa kgatello tsa DualShock 2 / DualShock 3 ho di-pad tse tlalehang ho ama e le kgatello e feletseng (DualShock 4, DualSense, Steam Controller 2015). Ha e sebetsa, mehlodi ya kgatello ya sesebediswa sena e bala ho se ame e le 0%, ho ama ho phomotseng e le Boemo ba kgatello ya ho ama, le ho tobetsa pad e le 100%.</value></data>
   <data name="Pad_Touchpad_SyntheticPressureEnabled" xml:space="preserve"><value>Kenya tshebetsong kgatello e etsisitsweng</value></data>
@@ -1633,6 +1640,7 @@
   <data name="Pad_ResetTouchpadStick" xml:space="preserve"><value>Kgutlisa sephetho sa stick / D-pad</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Kgutlisa sephetho sa mouse</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Kgutlisa haptics tsa swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Kgutlisa haptics tsa click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Kgutlisa kgatello e etsisitsweng</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>Kgutlisa Kenya tshebetsong sephetho sa stick / D-pad</value></data>
   <data name="Pad_ResetTouchpadStickMaxRadius" xml:space="preserve"><value>Kgutlisa radius e kgolo ka ho fetisisa</value></data>
@@ -1669,6 +1677,8 @@
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>Kgutlisa bohare ba sebaka Y</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Kgutlisa Kenya tshebetsong haptics tsa swipe</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Kgutlisa matla a thothomelo</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Kgutlisa Kenya tshebetsong haptics tsa click</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Kgutlisa matla a click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Kgutlisa Kenya tshebetsong kgatello e etsisitsweng</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Kgutlisa boemo ba kgatello ya ho ama</value></data>
   <data name="Pad_ResetTouchpadCooldownMs" xml:space="preserve"><value>Kgutlisa nako ya phomolo</value></data>

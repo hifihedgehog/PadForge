@@ -2869,7 +2869,14 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Attiva l-haptics tas-swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Jagħti tick haptic qasir kull darba li s-saba' jimxi distanza stabbilita fuq dan it-touchpad. Meta tpoġġi saba' jew tikklikkja t-touchpad qatt ma jagħti tick. Mitfi b'mod default.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Intensità tal-impuls</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Il-qawwa ta' kull tick. Ir-rumble tal-logħba dejjem jieħu preċedenza meta jkun aktar qawwi.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Il-qawwa ta' kull tick. F'100% Steam Controller 2026 jagħmel tick bl-istess qawwa li jagħmel waħdu. Fuq DualSense jew DualShock 4, it-tick jaqsam il-muturi mar-rumble tal-logħba, u jindaqq dak li huwa aktar qawwi mit-tnejn.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics tal-klikk</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Klikk hekk kif il-pad jinżel u jitla'</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Iddoqq klikk bil-haptics tal-kontrollur meta dan it-touchpad jiġi ppressat u mill-ġdid meta jiġi meħlus, bħal buttuna. It-touchpads ta' Steam Deck u ta' Steam Controller 2026 ma jagħtu l-ebda klikk tagħhom waqt li PadForge jaqrahom, u b'hekk il-pressa terġa' tinħass bħal klikk.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Attiva l-haptics tal-klikk</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Jagħti klikk wieħed meta dan it-touchpad jiġi ppressat u wieħed meta jiġi meħlus. Mitfi b'mod default.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Intensità tal-klikk</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Il-qawwa ta' kull klikk. F'100% Steam Controller 2026 jikklikkja bl-istess qawwa li jikklikkja waħdu. Fuq DualSense jew DualShock 4, il-klikk jaqsam il-muturi mar-rumble tal-logħba, u jindaqq dak li huwa aktar qawwi mit-tnejn.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Pressjoni sintetika</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Pressjoni għal pads li jirrappurtaw mess bħala sħiħ</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Jissimula l-buttuni tal-pressjoni ta' DualShock 2 / DualShock 3 fuq touchpads li jirrappurtaw mess bħala pressjoni sħiħa (DualShock 4, DualSense, Steam Controller 2015). Waqt li jkun attivat, is-sorsi ta' mappjar Pressjoni ta' dan l-apparat jaqraw l-ebda mess bħala 0%, mess mistrieħ bħala l-Livell tal-pressjoni tal-mess, u klikk tat-touchpad bħala 100%.</value></data>
@@ -2885,6 +2892,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Irrisettja l-output tal-maws</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Irrisettja l-indikatur assolut</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Irrisettja l-haptics tas-swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Irrisettja l-haptics tal-klikk</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Irrisettja l-pressjoni sintetika</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2932,6 +2940,8 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Irrisettja l-attivazzjoni tal-haptics tas-swipe</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Irrisettja l-intensità tal-impuls</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Irrisettja l-attivazzjoni tal-haptics tal-klikk</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Irrisettja l-intensità tal-klikk</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Irrisettja l-attivazzjoni tal-pressjoni sintetika</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Irrisettja l-livell tal-pressjoni tal-mess</value></data>
 

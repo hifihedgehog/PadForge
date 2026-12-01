@@ -1200,6 +1200,7 @@
   <data name="Pad_ResetTouchpadStick" xml:space="preserve"><value>Busetsa go dira jaaka stick / D-Pad</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Busetsa go dira jaaka mouse</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Busetsa haptics tsa swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Busetsa haptics tsa go tobetsa</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Busetsa kgatelelo ya maiketsetso</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>Busetsa Kgontsha go dira jaaka stick / D-Pad</value></data>
   <data name="Pad_ResetTouchpadStickInnerDeadzone" xml:space="preserve"><value>Busetsa deadzone ya teng</value></data>
@@ -4503,4 +4504,14 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Tse di fitlhilweng</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tlosa didirisiwa</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Didirisiwa di le {0} di tla tlosiwa mo lenaneng la didirisiwa mme dithulaganyo tsa tsone tse di bolokilweng di tla lebalwa.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics tsa go tobetsa</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Go tobetsa fa pad e ya tlase le fa e boela godimo</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>E tshameka go tobetsa mo haptics tsa controller fa touchpad e e tobediwa le gape fa e gololwa, jaaka konopo. Dipad tsa Steam Deck le tsa Steam Controller 2026 ga di dire go tobetsa ga tsone fa PadForge e di bala, ka jalo se se busetsa maikutlo a go tobetsa.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Kgontsha haptics tsa go tobetsa</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>E tshameka go tobetsa gangwe fa pad e e tobediwa le gangwe fa e gololwa. E timilwe ka tlwaelo.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Maatla a go tobetsa</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Maatla a go tobetsa gongwe le gongwe. Ka 100% Steam Controller 2026 e tobetsa ka maatla jaaka e dira ka bo yone. Mo DualSense kgotsa DualShock 4, go tobetsa go abelana dimotoro le rumble ya motshameko, mme se se nang le maatla go gaisa mo go tse pedi se a tshameka.</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Busetsa Kgontsha haptics tsa go tobetsa</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Busetsa maatla a go tobetsa</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Maatla a thothomelo e khutshwane nngwe le nngwe. Ka 100% Steam Controller 2026 e dira thothomelo e khutshwane ka maatla jaaka e dira ka bo yone. Mo DualSense kgotsa DualShock 4, thothomelo e khutshwane e abelana dimotoro le rumble ya motshameko, mme se se nang le maatla go gaisa mo go tse pedi se a tshameka.</value></data>
 </root>

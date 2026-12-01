@@ -953,6 +953,7 @@
   <data name="Pad_Touchpad_SwipeHaptics_Header" xml:space="preserve"><value>Deslizamiento háptica</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Emyendy deslizamiento háptica</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Pulso mbarete</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Mba'eichaitépa imbarete peteĩteĩ pulso. 100%-pe peteĩ Steam Controller 2026 ombopu pulso imbaretéva ijehegui ombopuháicha. Peteĩ DualSense térã DualShock 4-pe, pulso oipuru umi motor juegokuéra vibración ndive, ha ombopu imbaretevéva mokõivéva apytégui.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Presión sintética</value></data>
   <data name="Pad_Touchpad_SyntheticPressureEnabled" xml:space="preserve"><value>Emyendy presión sintética</value></data>
   <data name="Pad_Touchpad_SyntheticTouchLevel" xml:space="preserve"><value>Toque presión nivel</value></data>
@@ -961,6 +962,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Restablecer mouse salida</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Restablecer puntero absoluto</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Restablecer deslizamiento háptica</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Restablecer clic háptica</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Restablecer presión sintética</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>Restablecer emyendy palanca / D-pad salida</value></data>
   <data name="Pad_ResetTouchpadStickMaxRadius" xml:space="preserve"><value>Restablecer radio máximo</value></data>
@@ -999,6 +1001,8 @@
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>Restablecer región mbyte Y</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Restablecer emyendy deslizamiento háptica</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Restablecer pulso mbarete</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Restablecer emyendy clic háptica</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Restablecer clic mbarete</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Restablecer emyendy presión sintética</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Restablecer toque presión nivel</value></data>
   <data name="Pad_ResetTouchpadGesturesEnabled" xml:space="preserve"><value>Restablecer gesto oñemyendýva</value></data>
@@ -3425,4 +3429,11 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Oñemokañýva</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Mboguete mba'e'oka kuéra</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} mba'e'oka oñembogueteta mba'e'oka listagui ha iñemboheko ñongatupyre oñehesaráita.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Clic háptica</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Peteĩ clic pad oguejy ha ojupi jave</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Ombopu peteĩ clic mando háptica rupi ko touchpad oñemboguejy jave ha jey ojepoi jave, peteĩ votõicha. Steam Deck ha Steam Controller 2026 pad ndombopúi clic ijehegui PadForge omoñe'ẽ aja chupekuéra, upévare kóva ome'ẽjey jopy rehe iñandu.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Emyendy clic háptica</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Ombopu peteĩ clic ko pad oñemboguejy jave ha peteĩ ojepoi jave. Ogue predeterminado-pe.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Clic mbarete</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Mba'eichaitépa imbarete peteĩteĩ clic. 100%-pe peteĩ Steam Controller 2026 ombopu clic imbaretéva ijehegui ombopuháicha. Peteĩ DualSense térã DualShock 4-pe, clic oipuru umi motor juegokuéra vibración ndive, ha ombopu imbaretevéva mokõivéva apytégui.</value></data>
 </root>

@@ -3003,7 +3003,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>啟用滑動觸覺回饋</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>手指在此觸控板上每移動一段設定的距離，便會發出一下短促的觸覺滴答。手指落下或按下觸控板不會發出滴答。預設為關閉。</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>脈衝強度</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>每下滴答的強度。遊戲震動較強時，一律以遊戲震動為準。</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>每下滴答的強度。設為 100% 時，Steam Controller 2026 的滴答與它本身的滴答一樣強。在 DualSense 或 DualShock 4 上，滴答與遊戲震動共用馬達，兩者之中較強的會發出。</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>點擊觸覺回饋</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>觸控板按下和放開時的點擊回饋</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>此觸控板按下和放開時，令控制器的觸覺回饋各發出一下點擊，就像按鈕一樣。PadForge 讀取 Steam Deck 和 Steam Controller 2026 的觸控板時，它們本身不會發出點擊，所以這項功能讓按下去重新有手感。</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>啟用點擊觸覺回饋</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>此觸控板按下時發出一下點擊，放開時再發出一下。預設為關閉。</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>點擊強度</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>每下點擊的強度。設為 100% 時，Steam Controller 2026 的點擊與它本身的點擊一樣強。在 DualSense 或 DualShock 4 上，點擊與遊戲震動共用馬達，兩者之中較強的會發出。</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>合成壓力</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>為把觸碰回報為最大壓力的觸控板補上壓力</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>在把觸碰回報為最大壓力的觸控板（DualShock 4、DualSense、Steam Controller 2015）上，模擬 DualShock 2 / DualShock 3 的壓力感應按鈕。啟用期間，此裝置的「壓力」對應來源會把沒有觸碰讀取為 0%，把靜止觸碰讀取為「觸碰壓力水平」，把按下觸控板讀取為 100%。</value></data>
@@ -3019,6 +3026,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>重設滑鼠輸出</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>重設絕對指標</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>重設滑動觸覺回饋</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>重設點擊觸覺回饋</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>重設合成壓力</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>重設啟用滑動觸覺回饋</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>重設脈衝強度</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>重設啟用點擊觸覺回饋</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>重設點擊強度</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>重設啟用合成壓力</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>重設觸碰壓力水平</value></data>
 

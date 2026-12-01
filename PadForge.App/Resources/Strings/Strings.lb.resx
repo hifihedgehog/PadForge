@@ -2865,7 +2865,14 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Swipe-Haptik aktivéieren</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Léist e kuerzen Haptik-Tick aus, all Kéier wann de Fanger eng bestëmmt Distanz op dësem Touchpad zréckleet. Opsetzen oder Klicken um Touchpad tickt ni. Standardméisseg aus.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Pulsintensitéit</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Stäerkt vun all Tick. D'Vibratioun vum Spill geet ëmmer vir, wann se méi staark ass.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Stäerkt vun all Tick. Bei 100 % tickt e Steam Controller 2026 sou staark, wéi en et selwer mécht. Op engem DualSense oder engem DualShock 4 deelt den Tick d'Motore mat der Vibratioun vum Spill, an dat méi Staarkt vun deenen zwee gëtt gespillt.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Klick-Haptik</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>E Klick, wann den Touchpad erofgeet an erëm eropkënnt</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Spillt e Klick iwwer d'Haptik vum Controller, wann dësen Touchpad agedréckt gëtt, an nach eng Kéier, wann en lassgelooss gëtt, wéi bei engem Knäppchen. D'Touchpads vum Steam Deck an dem Steam Controller 2026 klicken net selwer, wärend PadForge se ausliest, sou kritt en Drock säi Gefill zréck.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Klick-Haptik aktivéieren</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Spillt ee Klick, wann dësen Touchpad agedréckt gëtt, an ee Klick, wann en lassgelooss gëtt. Standardméisseg aus.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Klickintensitéit</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Stäerkt vun all Klick. Bei 100 % klickt e Steam Controller 2026 sou staark, wéi en et selwer mécht. Op engem DualSense oder engem DualShock 4 deelt de Klick d'Motore mat der Vibratioun vum Spill, an dat méi Staarkt vun deenen zwee gëtt gespillt.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Drocksimulatioun</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Drock fir Touchpads, déi eng Beréierung als vollen Drock mellen</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simuléiert drockempfindlech Knäppercher vun DualShock 2 / DualShock 3 op Touchpads, déi eng Beréierung als vollen Drock mellen (DualShock 4, DualSense, Steam Controller 2015). Wann se aktivéiert ass, liesen d'Drock-Zouuerdnungsquelle vun dësem Apparat keng Beréierung als 0%, eng roueg Beréierung als Beréierungsdrock an e Klick um Touchpad als 100%.</value></data>
@@ -2881,6 +2888,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Mausausgab zrécksetzen</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Absolute Zeiger zrécksetzen</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Swipe-Haptik zrécksetzen</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Klick-Haptik zrécksetzen</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Drocksimulatioun zrécksetzen</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2928,6 +2936,8 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Swipe-Haptik aktivéieren zrécksetzen</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Pulsintensitéit zrécksetzen</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Klick-Haptik aktivéieren zrécksetzen</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Klickintensitéit zrécksetzen</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Drocksimulatioun aktivéieren zrécksetzen</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Beréierungsdrock zrécksetzen</value></data>
 

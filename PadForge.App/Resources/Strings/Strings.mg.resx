@@ -1929,6 +1929,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Pad_Touchpad_PointerRegionCenterY" xml:space="preserve"><value>Afovoan'ny faritra Y</value></data>
   <data name="Pad_Touchpad_PointerRegionCenterY_Tooltip" xml:space="preserve"><value>Toerana mitsangana. 0.00 dia ny sisiny ambony, 0.50 ny afovoany, 1.00 ny sisiny ambany.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Herin'ny fitepona</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Ny herin'ny fitepona tsirairay. Amin'ny 100% dia mitepona mafy toy ny ataony ho azy ny Steam Controller 2026. Amin'ny DualSense na DualShock 4, mizara ny motera amin'ny vibration an'ny lalao ny fitepona, ary ny mahery kokoa amin'izy roa no mandeha.</value></data>
   <data name="Pad_ResetTouchpadDetection" xml:space="preserve"><value>Averina ny fitiliana geste</value></data>
   <data name="Pad_ResetTouchpadInBox" xml:space="preserve"><value>Averina ny geste efa misy</value></data>
   <data name="Pad_ResetTouchpadStick" xml:space="preserve"><value>Averina ny fivoahana stick / D-pad</value></data>
@@ -1967,6 +1968,8 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Pad_ResetTouchpadPointerRegionCenterX" xml:space="preserve"><value>Averina ny afovoan'ny faritra X</value></data>
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>Averina ny afovoan'ny faritra Y</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Averina ny herin'ny fitepona</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Averina ny Ampandehano ny Haptics an'ny kitika</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Averina ny herin'ny kitika</value></data>
   <data name="Pad_ResetTouchpadRadialZoneCount" xml:space="preserve"><value>Averina ny isan'ny faritra</value></data>
   <data name="Pad_ResetTouchpadRadialCenterDeadzone" xml:space="preserve"><value>Averina ny deadzone afovoany</value></data>
   <data name="Pad_ResetTouchpadTaps" xml:space="preserve"><value>Averina ny Tap / Tap indroa / Tap intelo</value></data>
@@ -6050,4 +6053,12 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Pad entin-tanana</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Afeno</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Ovay ny pad</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics an'ny kitika</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Kitika rehefa midina sy rehefa miakatra ny touchpad</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Mandefa kitika amin'ny haptics an'ny contrôleur rehefa tsindrina ity touchpad ity, ary indray rehefa avela, toy ny bokotra. Tsy manome kitika ho azy ny touchpad an'ny Steam Deck sy ny Steam Controller 2026 raha mbola vakian'ny PadForge izy ireo, ka ity no mamerina ny fahatsapana ny fanindriana.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Ampandehano ny Haptics an'ny kitika</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Mandefa kitika iray rehefa tsindrina ity touchpad ity ary iray hafa rehefa avela. Tsy alefa amin'ny fototra.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Herin'ny kitika</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Ny herin'ny kitika tsirairay. Amin'ny 100% dia mikitika mafy toy ny ataony ho azy ny Steam Controller 2026. Amin'ny DualSense na DualShock 4, mizara ny motera amin'ny vibration an'ny lalao ny kitika, ary ny mahery kokoa amin'izy roa no mandeha.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Averina ny Haptics an'ny kitika</value></data>
 </root>

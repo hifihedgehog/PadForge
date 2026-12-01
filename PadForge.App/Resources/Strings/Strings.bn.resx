@@ -3003,7 +3003,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>সোয়াইপ হ্যাপটিক্স সক্ষম করুন</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>আঙুল এই প্যাডে নির্দিষ্ট দূরত্ব সরলেই প্রতিবার একটি ছোট হ্যাপটিক টিক দেয়। আঙুল রাখলে বা প্যাডে ক্লিক করলে কখনো টিক দেয় না। ডিফল্টভাবে বন্ধ।</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>পালসের তীব্রতা</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>প্রতিটি টিকের শক্তি। গেমের রাম্বল বেশি জোরালো হলে সব সময় সেটিই প্রাধান্য পায়।</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>প্রতিটি টিকের শক্তি। 100% হলে Steam Controller 2026 নিজের মতোই জোরে টিক দেয়। DualSense বা DualShock 4-এ টিক গেমের রাম্বলের সঙ্গে মোটর ভাগ করে নেয়, আর দুটির মধ্যে যেটি বেশি জোরালো সেটিই বাজে।</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>ক্লিক হ্যাপটিক্স</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>প্যাড নামলে ও উঠলে একটি ক্লিক</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>এই টাচপ্যাড চেপে ধরলে এবং ছেড়ে দিলে কন্ট্রোলারের হ্যাপটিক্সে একটি করে ক্লিক বাজে, বোতামের মতো। PadForge-এর পড়ার সময় Steam Deck ও Steam Controller 2026-এর প্যাড নিজে থেকে কোনো ক্লিক দেয় না, তাই এটি চাপের অনুভূতি ফিরিয়ে দেয়।</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>ক্লিক হ্যাপটিক্স সক্ষম করুন</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>এই প্যাড চেপে ধরলে একটি এবং ছেড়ে দিলে একটি ক্লিক বাজে। ডিফল্টভাবে বন্ধ।</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>ক্লিকের তীব্রতা</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>প্রতিটি ক্লিকের শক্তি। 100% হলে Steam Controller 2026 নিজের মতোই জোরে ক্লিক করে। DualSense বা DualShock 4-এ ক্লিক গেমের রাম্বলের সঙ্গে মোটর ভাগ করে নেয়, আর দুটির মধ্যে যেটি বেশি জোরালো সেটিই বাজে।</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>কৃত্রিম চাপ</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>স্পর্শকে পূর্ণ চাপ হিসেবে জানানো প্যাডের জন্য চাপ</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>যেসব প্যাড স্পর্শকে পূর্ণ চাপ হিসেবে জানায় (DualShock 4, DualSense, Steam Controller 2015) সেগুলোতে DualShock 2 / DualShock 3-এর চাপ-সংবেদী বোতাম অনুকরণ করে। সক্ষম থাকলে এই ডিভাইসের চাপ ম্যাপিং উৎসগুলো স্পর্শ না থাকলে 0%, আলতো স্পর্শে “স্পর্শের চাপের মাত্রা” এবং প্যাড ক্লিকে 100% পড়ে।</value></data>
@@ -3019,6 +3026,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>মাউস আউটপুট রিসেট করুন</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>অ্যাবসলিউট পয়েন্টার রিসেট করুন</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>সোয়াইপ হ্যাপটিক্স রিসেট করুন</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>ক্লিক হ্যাপটিক্স রিসেট করুন</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>কৃত্রিম চাপ রিসেট করুন</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>“সোয়াইপ হ্যাপটিক্স সক্ষম করুন” রিসেট করুন</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>পালসের তীব্রতা রিসেট করুন</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>“ক্লিক হ্যাপটিক্স সক্ষম করুন” রিসেট করুন</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>ক্লিকের তীব্রতা রিসেট করুন</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>“কৃত্রিম চাপ সক্ষম করুন” রিসেট করুন</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>স্পর্শের চাপের মাত্রা রিসেট করুন</value></data>
 

@@ -60,6 +60,7 @@ namespace PadForge.Tests
             ("TouchpadPointerFoldCard", "Pad.Touch.Pointer", "Pad_Touchpad_Pointer_Header", "Pad_AbsolutePointer_FoldHint"),
             ("SyntheticPressureFoldCard", "Pad.Touch.Pressure", "Pad_Touchpad_SyntheticPressure_Header", "Pad_SyntheticPressure_FoldHint"),
             ("SwipeHapticsFoldCard", "Pad.Touch.SwipeHaptics", "Pad_Touchpad_SwipeHaptics_Header", "Pad_SwipeHaptics_FoldHint"),
+            ("ClickHapticsFoldCard", "Pad.Touch.ClickHaptics", "Pad_Touchpad_ClickHaptics_Header", "Pad_ClickHaptics_FoldHint"),
             ("GestureDetectionFoldCard", "Pad.Touch.Gestures", "Pad_Touchpad_Detection_Header", "Pad_GestureDetection_FoldHint"),
             ("InBoxGesturesFoldCard", "Pad.Touch.InBox", "Pad_Touchpad_InBox_Header", "Pad_InBoxGestures_FoldHint"),
             ("CustomGesturesFoldCard", "Pad.Touch.Custom", "Pad_Touchpad_Custom_Header", "Pad_CustomGestures_FoldHint"),
@@ -215,14 +216,14 @@ namespace PadForge.Tests
             // A list holds fold cards and nothing else.
             foreach (var list in Page().Descendants().Where(e => e.Name.LocalName == "FoldList"))
                 Assert.All(list.Elements(), e => Assert.Equal("FoldCard", e.Name.LocalName));
-            // The 21 parts that have a Reset All and the 27 that have a
+            // The 22 parts that have a Reset All and the 28 that have a
             // description keep them. Grip, Reference Frame, the audio
             // chain's three and Sound Macros have a description and no
             // Reset All: each of their rows has its own reset, the Audio
             // card's Reset All resets the chain too, and Sound Macros holds
             // macros, not settings.
-            Assert.Equal(21, cards.Count(c => c.Elements().Any(e => e.Name.LocalName == "FoldCard.HeaderAction")));
-            Assert.Equal(27, cards.Count(c => c.Attribute("Description") != null));
+            Assert.Equal(22, cards.Count(c => c.Elements().Any(e => e.Name.LocalName == "FoldCard.HeaderAction")));
+            Assert.Equal(28, cards.Count(c => c.Attribute("Description") != null));
             foreach (string name in new[] { "GyroGripCard", "GyroSpaceCard", "CrossfeedFoldCard", "ParametricEqFoldCard", "LimiterFoldCard", "SoundMacrosFoldCard" })
                 Assert.Null(cards.Single(c => Name(c) == name).Elements().SingleOrDefault(e => e.Name.LocalName == "FoldCard.HeaderAction"));
         }
@@ -511,7 +512,8 @@ namespace PadForge.Tests
             Assert.Equal(new[] { "DockPanel", "PartBodyPanel", "MoreRow", "FoldList" }, touch.Select(e => e.Name.LocalName));
             Assert.Contains(touch[1].Elements().First().Elements(), e => Key(e, "Text") == "Pad_Touchpad_Mouse_Header");
             Assert.Equal(new[] { "TouchpadStickFoldCard", "TouchpadPointerFoldCard", "SyntheticPressureFoldCard",
-                "SwipeHapticsFoldCard", "GestureDetectionFoldCard", "InBoxGesturesFoldCard", "CustomGesturesFoldCard" }, Lines(touch));
+                "SwipeHapticsFoldCard", "ClickHapticsFoldCard", "GestureDetectionFoldCard", "InBoxGesturesFoldCard",
+                "CustomGesturesFoldCard" }, Lines(touch));
         }
 
         // ── the stick card's two up-front controls ─────────────────────

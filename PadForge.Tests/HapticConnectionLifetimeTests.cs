@@ -356,6 +356,9 @@ public sealed class HapticConnectionLifetimeTests : IDisposable
         type.GetField("PulseAmpRight")!.SetValue(sink, .5f);
         type.GetField("PulseLastSendMs")!.SetValue(sink, 123L);
         type.GetField("PulseRemoteZeroPending")!.SetValue(sink, true);
+        type.GetField("ClickPendingSides")!.SetValue(sink, 3);
+        type.GetField("ClickAmpLeft")!.SetValue(sink, .4f);
+        type.GetField("ClickAmpRight")!.SetValue(sink, .6f);
         Tone.GetMethod("RefreshSinkConnection", Static)!.Invoke(null,
             [sink, device, device.Device, family, "peer://second/controlled", IntPtr.Zero]);
         Assert.Equal(0, Field<int>(sink, "PulsePendingSides"));
@@ -364,6 +367,9 @@ public sealed class HapticConnectionLifetimeTests : IDisposable
         Assert.Equal(0f, Field<float>(sink, "PulseAmpRight"));
         Assert.Equal(0, Field<long>(sink, "PulseLastSendMs"));
         Assert.False(Field<bool>(sink, "PulseRemoteZeroPending"));
+        Assert.Equal(0, Field<int>(sink, "ClickPendingSides"));
+        Assert.Equal(0f, Field<float>(sink, "ClickAmpLeft"));
+        Assert.Equal(0f, Field<float>(sink, "ClickAmpRight"));
     }
 
     [Theory]

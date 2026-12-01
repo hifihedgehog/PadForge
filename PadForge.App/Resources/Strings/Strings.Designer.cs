@@ -4031,6 +4031,13 @@ public class Strings : INotifyPropertyChanged
     public string Pad_Touchpad_SwipeHapticsEnabled_Tooltip => Get("Pad_Touchpad_SwipeHapticsEnabled_Tooltip");
     public string Pad_Touchpad_SwipeHapticsIntensity => Get("Pad_Touchpad_SwipeHapticsIntensity");
     public string Pad_Touchpad_SwipeHapticsIntensity_Tooltip => Get("Pad_Touchpad_SwipeHapticsIntensity_Tooltip");
+    public string Pad_Touchpad_ClickHaptics_Header => Get("Pad_Touchpad_ClickHaptics_Header");
+    public string Pad_ClickHaptics_FoldHint => Get("Pad_ClickHaptics_FoldHint");
+    public string Pad_Touchpad_ClickHaptics_Subtitle => Get("Pad_Touchpad_ClickHaptics_Subtitle");
+    public string Pad_Touchpad_ClickHapticsEnabled => Get("Pad_Touchpad_ClickHapticsEnabled");
+    public string Pad_Touchpad_ClickHapticsEnabled_Tooltip => Get("Pad_Touchpad_ClickHapticsEnabled_Tooltip");
+    public string Pad_Touchpad_ClickHapticsIntensity => Get("Pad_Touchpad_ClickHapticsIntensity");
+    public string Pad_Touchpad_ClickHapticsIntensity_Tooltip => Get("Pad_Touchpad_ClickHapticsIntensity_Tooltip");
     public string Pad_Touchpad_SyntheticPressure_Header => Get("Pad_Touchpad_SyntheticPressure_Header");
     public string Pad_SyntheticPressure_FoldHint => Get("Pad_SyntheticPressure_FoldHint");
     public string Pad_Touchpad_SyntheticPressure_Subtitle => Get("Pad_Touchpad_SyntheticPressure_Subtitle");
@@ -4039,8 +4046,11 @@ public class Strings : INotifyPropertyChanged
     public string Pad_Touchpad_SyntheticTouchLevel => Get("Pad_Touchpad_SyntheticTouchLevel");
     public string Pad_Touchpad_SyntheticTouchLevel_Tooltip => Get("Pad_Touchpad_SyntheticTouchLevel_Tooltip");
     public string Pad_ResetTouchpadSwipeHaptics => Get("Pad_ResetTouchpadSwipeHaptics");
+    public string Pad_ResetTouchpadClickHaptics => Get("Pad_ResetTouchpadClickHaptics");
     public string Pad_ResetTouchpadSwipeHapticsEnabled => Get("Pad_ResetTouchpadSwipeHapticsEnabled");
     public string Pad_ResetTouchpadSwipeHapticsIntensity => Get("Pad_ResetTouchpadSwipeHapticsIntensity");
+    public string Pad_ResetTouchpadClickHapticsEnabled => Get("Pad_ResetTouchpadClickHapticsEnabled");
+    public string Pad_ResetTouchpadClickHapticsIntensity => Get("Pad_ResetTouchpadClickHapticsIntensity");
     public string Pad_ResetTouchpadSyntheticPressure => Get("Pad_ResetTouchpadSyntheticPressure");
     public string Pad_ResetTouchpadSyntheticPressureEnabled => Get("Pad_ResetTouchpadSyntheticPressureEnabled");
     public string Pad_ResetTouchpadSyntheticTouchLevel => Get("Pad_ResetTouchpadSyntheticTouchLevel");

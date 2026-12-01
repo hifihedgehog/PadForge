@@ -2868,7 +2868,14 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Washa haptics ya kutelezesha</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Hutoa tiki fupi ya haptic kila kidole kinaposogea umbali uliowekwa kwenye pedi hii. Kuweka kidole au kubofya pedi hakutoi tiki kamwe. Imezimwa kwa chaguomsingi.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Nguvu ya mapigo</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Nguvu ya kila tiki. Mtetemo wa mchezo hushinda kila mara unapokuwa na nguvu zaidi.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Nguvu ya kila tiki. Kwa 100% Steam Controller 2026 hupiga tiki kwa nguvu kama inavyofanya yenyewe. Kwenye DualSense au DualShock 4, tiki hushiriki motor na mtetemo wa mchezo, na ile yenye nguvu zaidi kati ya hizo mbili hupigwa.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics ya kubofya</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Mbofyo pedi inaposhuka na kupanda</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Hupiga mbofyo kwenye haptics ya kidhibiti touchpad hii inapobonyezwa na tena inapoachiliwa, kama kitufe. Pedi za Steam Deck na Steam Controller 2026 hazitoi mbofyo wao wenyewe wakati PadForge inazisoma, kwa hivyo hii inarudishia mguso hisia yake.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Washa haptics ya kubofya</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Hupiga mbofyo mmoja pedi hii inapobonyezwa na mmoja inapoachiliwa. Imezimwa kwa chaguomsingi.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Nguvu ya mbofyo</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Nguvu ya kila mbofyo. Kwa 100% Steam Controller 2026 hubofya kwa nguvu kama inavyofanya yenyewe. Kwenye DualSense au DualShock 4, mbofyo hushiriki motor na mtetemo wa mchezo, na ule wenye nguvu zaidi kati ya hizo mbili hupigwa.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Shinikizo bandia</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Shinikizo kwa pedi zinazoripoti mguso kama kamili</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Huiga vitufe vya shinikizo vya DualShock 2 / DualShock 3 kwenye pedi zinazoripoti mguso kama shinikizo kamili (DualShock 4, DualSense, Steam Controller 2015). Ikiwashwa, vyanzo vya ramani vya Shinikizo vya kifaa hiki husoma bila mguso kama 0%, mguso wa kupumzika kama Kiwango cha shinikizo la mguso, na mbofyo wa pedi kama 100%.</value></data>
@@ -2884,6 +2891,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Weka upya pato la kipanya</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Weka upya kielekezi kamili</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Weka upya haptics ya kutelezesha</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Weka upya haptics ya kubofya</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Weka upya shinikizo bandia</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2931,6 +2939,8 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Weka upya washa haptics ya kutelezesha</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Weka upya nguvu ya mapigo</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Weka upya washa haptics ya kubofya</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Weka upya nguvu ya mbofyo</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Weka upya washa shinikizo bandia</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Weka upya kiwango cha shinikizo la mguso</value></data>
 

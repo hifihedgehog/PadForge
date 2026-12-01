@@ -345,6 +345,8 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Touch Pressure Level (Synthetic Pressure): number, free. `pad/SyntheticPressureFoldCard/Pad_Touchpad_SyntheticTouchLevel`
 - Swipe Haptics: card, free. `pad.card/SwipeHapticsFoldCard/Pad_Touchpad_SwipeHaptics_Header`
 - Pulse Intensity (Swipe Haptics): number, free. `pad/SwipeHapticsFoldCard/Pad_Touchpad_SwipeHapticsIntensity`
+- Click Haptics: card, free. `pad.card/ClickHapticsFoldCard/Pad_Touchpad_ClickHaptics_Header`
+- Click Intensity (Click Haptics): number, free. `pad/ClickHapticsFoldCard/Pad_Touchpad_ClickHapticsIntensity`
 - Gesture Detection: card, free. `pad.card/GestureDetectionFoldCard/Pad_Touchpad_Detection_Header`
 - Recognize (Gesture Detection): choice, free. `pad/GestureDetectionFoldCard/Pad_Touchpad_Mode_Label`
 - Cooldown (Gesture Detection): number, free. `pad/GestureDetectionFoldCard/Pad_Touchpad_CooldownMs_Label`

@@ -2874,7 +2874,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>បើកការញ័រលម្អិតពេលអូស</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>បញ្ចេញការញ័រខ្លីមួយ រាល់ពេលម្រាមដៃផ្លាស់ទីបានចម្ងាយកំណត់លើផ្ទាំងនេះ។ ការដាក់ម្រាមដៃ ឬការចុចផ្ទាំង មិនដែលបង្កការញ័រទេ។ បិទតាមលំនាំដើម។</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>កម្លាំងញ័រ</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>កម្លាំងនៃការញ័រនីមួយៗ។ ការញ័ររបស់ហ្គេមតែងតែត្រូវបានប្រើ ពេលវាខ្លាំងជាង។</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>កម្លាំងនៃការញ័រនីមួយៗ។ នៅ 100% Steam Controller 2026 ញ័រខ្លាំងដូចការញ័ររបស់វាផ្ទាល់។ លើ DualSense ឬ DualShock 4 ការញ័រប្រើម៉ូទ័ររួមជាមួយការញ័ររបស់ហ្គេម ហើយមួយណាដែលខ្លាំងជាងត្រូវបានលេង។</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>ការញ័រលម្អិតពេលចុច</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>ការចុចមួយ ពេលផ្ទាំងចុះ និងពេលឡើងវិញ</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>បញ្ចេញការចុចមួយលើការញ័រលម្អិតរបស់ឧបករណ៍បញ្ជា ពេលផ្ទាំងប៉ះនេះត្រូវបានសង្កត់ចុះ ហើយម្ដងទៀតពេលវាត្រូវបានលែង ដូចប៊ូតុងមួយ។ ផ្ទាំងរបស់ Steam Deck និង Steam Controller 2026 មិនបញ្ចេញការចុចដោយខ្លួនឯងទេ ពេល PadForge កំពុងអានវា ដូច្នេះមុខងារនេះធ្វើឲ្យការសង្កត់មានអារម្មណ៍ដូចការចុចវិញ។</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>បើកការញ័រលម្អិតពេលចុច</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>បញ្ចេញការចុចមួយ ពេលផ្ទាំងនេះត្រូវបានសង្កត់ចុះ និងមួយទៀតពេលវាត្រូវបានលែង។ បិទតាមលំនាំដើម។</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>កម្លាំងការចុច</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>កម្លាំងនៃការចុចនីមួយៗ។ នៅ 100% Steam Controller 2026 ចុចខ្លាំងដូចការចុចរបស់វាផ្ទាល់។ លើ DualSense ឬ DualShock 4 ការចុចប្រើម៉ូទ័ររួមជាមួយការញ័ររបស់ហ្គេម ហើយមួយណាដែលខ្លាំងជាងត្រូវបានលេង។</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>សម្ពាធសំយោគ</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>សម្ពាធសម្រាប់ផ្ទាំងដែលរាយការណ៍ការប៉ះជាសម្ពាធពេញ</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>ក្លែងប៊ូតុងសម្ពាធរបស់ DualShock 2 / DualShock 3 លើផ្ទាំងដែលរាយការណ៍ការប៉ះជាសម្ពាធពេញ (DualShock 4, DualSense, Steam Controller 2015)។ ពេលបើក ប្រភពការម៉ាប «សម្ពាធ» របស់ឧបករណ៍នេះ អានការមិនប៉ះជា 0% ការប៉ះដាក់ជា «កម្រិតសម្ពាធប៉ះ» និងការចុចផ្ទាំងជា 100%។</value></data>
@@ -2890,6 +2897,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>កំណត់ទិន្នផលកណ្ដុរឡើងវិញ</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>កំណត់ទ្រនិចដាច់ខាតឡើងវិញ</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>កំណត់ការញ័រលម្អិតពេលអូសឡើងវិញ</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>កំណត់ការញ័រលម្អិតពេលចុចឡើងវិញ</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>កំណត់សម្ពាធសំយោគឡើងវិញ</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2937,6 +2945,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>កំណត់ «បើកការញ័រលម្អិតពេលអូស» ឡើងវិញ</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>កំណត់កម្លាំងញ័រឡើងវិញ</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>កំណត់ «បើកការញ័រលម្អិតពេលចុច» ឡើងវិញ</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>កំណត់កម្លាំងការចុចឡើងវិញ</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>កំណត់ «បើកសម្ពាធសំយោគ» ឡើងវិញ</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>កំណត់កម្រិតសម្ពាធប៉ះឡើងវិញ</value></data>
 

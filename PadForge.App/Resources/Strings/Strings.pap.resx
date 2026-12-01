@@ -2083,7 +2083,14 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_SwipeHaptics_FoldHint" xml:space="preserve"><value>Pulso chikí segun bo dede ta move</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Aktivá háptika di swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Intensidat di pulso</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Forsa di kada tik. Vibrashon di wega semper ta gana ora e ta mas fuerte.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Forsa di kada tik. Na 100% un Steam Controller 2026 ta tik mes fuerte ku e ta hasi riba su mes. Riba un DualSense òf DualShock 4, e tik ta parti e motornan ku vibrashon di wega, i esun mas fuerte di e dosnan ta toka.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Háptika di klik</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Un klik ora e touchpad ta baha i ta subi</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Ta toka un klik riba e háptika di e kontrol ora bo primi e touchpad aki aden i atrobe ora bo lag'é bai, manera un boton. E touchpadnan di Steam Deck i di Steam Controller 2026 no ta duna nan mes klik miéntras PadForge ta lesa nan, p'esei esaki ta duna un primi su sintimentu bèk.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Aktivá háptika di klik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Ta toka un klik ora bo primi e touchpad aki aden i un ora bo lag'é bai. Pagá pa standard.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Intensidat di klik</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Forsa di kada klik. Na 100% un Steam Controller 2026 ta klik mes fuerte ku e ta hasi riba su mes. Riba un DualSense òf DualShock 4, e klik ta parti e motornan ku vibrashon di wega, i esun mas fuerte di e dosnan ta toka.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Preshon sintétiko</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Preshon pa pad ku ta reportá un toke komo kompleto</value></data>
   <data name="Pad_Touchpad_SyntheticPressureEnabled" xml:space="preserve"><value>Aktivá preshon sintétiko</value></data>
@@ -2095,6 +2102,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Reset salida di mouse</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Reset puntero absoluto</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Reset háptika di swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Reset háptika di klik</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Reset preshon sintétiko</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>Reset aktivá salida di stick / D-pad</value></data>
   <data name="Pad_ResetTouchpadStickMaxRadius" xml:space="preserve"><value>Reset radio máksimo</value></data>
@@ -2135,6 +2143,8 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Reset aktivá háptika di swipe</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Reset intensidat di pulso</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Reset aktivá háptika di klik</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Reset intensidat di klik</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Reset aktivá preshon sintétiko</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Reset nivel di preshon di toke</value></data>
   <data name="Pad_ResetTouchpadGesturesEnabled" xml:space="preserve"><value>Reset gesto aktivá</value></data>

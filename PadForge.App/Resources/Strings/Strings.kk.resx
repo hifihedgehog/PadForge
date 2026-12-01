@@ -2874,7 +2874,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Сырғыту хаптикасын қосу</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Саусақ осы тақтада белгіленген қашықтыққа жылжыған сайын қысқа хаптикалық тықыл береді. Саусақты қою немесе тақтаны басу ешқашан тықылдатпайды. Әдепкі бойынша өшірулі.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Импульс қарқындылығы</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Әр тықылдың күші. Ойын дірілі күштірек болса, әрқашан сол басым болады.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Әр тықылдың күші. 100% болғанда Steam Controller 2026 өзінің тықылындай қатты тықыл етеді. DualSense немесе DualShock 4 құрылғысында тықыл ойын дірілімен бірдей моторларды пайдаланады, және екеуінің күштісі ойнайды.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Басу хаптикасы</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Тақта басылғанда және қайтқанда шырт</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Осы сенсорлық тақта басылғанда және жіберілгенде, түйме сияқты, контроллер хаптикасында шырт ойнатады. PadForge оқып тұрғанда Steam Deck және Steam Controller 2026 тақталары өздігінен шырт бермейді, сондықтан бұл басуға сезімін қайтарады.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Басу хаптикасын қосу</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Осы тақта басылғанда бір шырт, жіберілгенде тағы бір шырт ойнатады. Әдепкі бойынша өшірулі.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Шырт қарқындылығы</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Әр шыртың күші. 100% болғанда Steam Controller 2026 өзінің шыртындай қатты шырт етеді. DualSense немесе DualShock 4 құрылғысында шырт ойын дірілімен бірдей моторларды пайдаланады, және екеуінің күштісі ойнайды.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Синтетикалық қысым</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Жанасуды толық деп хабарлайтын тақталарға қысым</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Жанасуды толық қысым ретінде хабарлайтын тақталарда (DualShock 4, DualSense, Steam Controller 2015) DualShock 2 / DualShock 3 қысымды түймелерін имитациялайды. Қосулы кезде бұл құрылғының «Қысым» тағайындау көздері жанасу жоқта 0%, тыныш жанасуды «Жанасу қысымының деңгейі» мәні ретінде, ал тақтаны басуды 100% ретінде оқиды.</value></data>
@@ -2890,6 +2897,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Тінтуір шығысын қалпына келтіру</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Абсолюттік меңзерді қалпына келтіру</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Сырғыту хаптикасын қалпына келтіру</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Басу хаптикасын қалпына келтіру</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Синтетикалық қысымды қалпына келтіру</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2937,6 +2945,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>«Сырғыту хаптикасын қосу» параметрін қалпына келтіру</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Импульс қарқындылығын қалпына келтіру</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>«Басу хаптикасын қосу» параметрін қалпына келтіру</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Шырт қарқындылығын қалпына келтіру</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>«Синтетикалық қысымды қосу» параметрін қалпына келтіру</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Жанасу қысымының деңгейін қалпына келтіру</value></data>
 

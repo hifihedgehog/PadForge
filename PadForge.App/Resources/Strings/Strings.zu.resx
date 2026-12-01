@@ -2291,7 +2291,14 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Vula ama-haptics okuswayipha</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Iqalisa ukudlidliza okufushane kwe-haptic njalo lapho umunwe uhamba ibanga elisethiwe kule phedi. Ukubeka umunwe noma ukuchofoza iphedi akudlidlizi nhlobo. Kuvaliwe ngokuzenzakalelayo.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Amandla okudlidliza</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Amandla okudlidliza ngakunye. Ukudlidliza komdlalo kuhlala kunqoba uma kunamandla kakhulu.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Amandla okudlidliza ngakunye. Ku-100% i-Steam Controller 2026 idlidliza ngamandla afana nalawo enza ngawo ngokwayo. Ku-DualSense noma ku-DualShock 4, ukudlidliza okuncane kwabelana ngamamoto nokudlidliza komdlalo, futhi kudlala lokho okunamandla kakhulu kokubili.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Ama-haptics okuchofoza</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Ukuchofoza lapho iphedi yehla nalapho ikhuphuka</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Idlala ukuchofoza kuma-haptics esilawuli lapho le phedi yokuthinta icindezelwa phansi naphinde lapho iyekelwa, njengenkinobho. Amaphedi e-Steam Deck ne-Steam Controller 2026 awachofozi ngokwawo ngesikhathi i-PadForge iwafunda, ngakho lokhu kubuyisela ukuzwakala kokucindezela.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Vula ama-haptics okuchofoza</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Idlala ukuchofoza okukodwa lapho le phedi icindezelwa phansi nokunye lapho iyekelwa. Kuvaliwe ngokuzenzakalelayo.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Amandla okuchofoza</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Amandla okuchofoza ngakunye. Ku-100% i-Steam Controller 2026 ichofoza ngamandla afana nalawo enza ngawo ngokwayo. Ku-DualSense noma ku-DualShock 4, ukuchofoza kwabelana ngamamoto nokudlidliza komdlalo, futhi kudlala lokho okunamandla kakhulu kokubili.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Ingcindezi yokwenziwa</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Kumaphedi abika ukuthinta njengengcindezi egcwele</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Ilingisa izinkinobho zengcindezi ze-DualShock 2 / DualShock 3 kumaphedi abika ukuthinta njengengcindezi egcwele (DualShock 4, DualSense, Steam Controller 2015). Uma kuvuliwe, imithombo yokumepha yengcindezi yale divayisi ifunda ukungathinti njengo-0%, ukuthinta okuphumulile njengokuthi Izinga lengcindezi yokuthinta, nokuchofoza iphedi njengo-100%.</value></data>
@@ -2307,6 +2314,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Setha kabusha okukhiphayo kwegundane</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Setha kabusha isikhombi sendawo ngqo</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Setha kabusha ama-haptics okuswayipha</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Setha kabusha ama-haptics okuchofoza</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Setha kabusha ingcindezi yokwenziwa</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2354,6 +2362,8 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Setha kabusha ukuvula ama-haptics okuswayipha</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Setha kabusha amandla okudlidliza</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Setha kabusha ukuvula ama-haptics okuchofoza</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Setha kabusha amandla okuchofoza</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Setha kabusha ukuvula ingcindezi yokwenziwa</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Setha kabusha izinga lengcindezi yokuthinta</value></data>
   <data name="Pad_ResetTouchpadGesturesEnabled" xml:space="preserve"><value>Setha kabusha ukuvulwa kokunyakazisa</value></data>

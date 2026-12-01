@@ -4494,4 +4494,15 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Dhokataa</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Meeshaalee haqi</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Meeshaaleen {0} tarree meeshaalee irraa ni haqamu, qindaa'inni isaanii olkaa'ames ni dagatama.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haaptiksii cuqaasuu</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Cuqaasuu tokko yeroo paadiin gadi bu'uu fi ol deebi'u</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Yeroo taachpaadiin kun cuqaafamu fi yeroo gadhiifamu, akkuma qabduu tokkoo, haaptiksii kontirolaa irratti cuqaasuu taphachiisa. Paadiin Steam Deck fi Steam Controller 2026 yeroo PadForge isaan dubbisu cuqaasuu mataa isaanii hin qaban, kanaaf kun cuqaasuun miira isaa akka deebi'u godha.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Haaptiksii cuqaasuu dandeessisi</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Yeroo paadiin kun cuqaafamu cuqaasuu tokko, yeroo gadhiifamu immoo tokko taphachiisa. Durtiin cufaa dha.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Cimina cuqaasuu</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Cimina cuqaasuu tokkoon tokkoo. 100% irratti Steam Controller 2026 akkuma mataa isaatiin cimina walfakkaatuun cuqaasa. DualSense ykn DualShock 4 irratti cuqaasuun mootorota raafama taphaa waliin qooddata, kan lamaan keessaa caalaa cimaan taphata.</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Haaptiksii cuqaasuu deebisi</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Haaptiksii cuqaasuu dandeessisi deebisi</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Cimina cuqaasuu deebisi</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Cimina tiikii tokkoon tokkoo. 100% irratti Steam Controller 2026 akkuma mataa isaatiin cimina walfakkaatuun tiikii taphachiisa. DualSense ykn DualShock 4 irratti tiikiin mootorota raafama taphaa waliin qooddata, kan lamaan keessaa caalaa cimaan taphata.</value></data>
 </root>

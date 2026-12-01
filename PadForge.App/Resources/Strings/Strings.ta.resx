@@ -3003,7 +3003,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>ஸ்வைப் ஹாப்டிக்ஸை இயக்கு</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>இந்தப் பேடில் விரல் ஒரு குறிப்பிட்ட தூரம் நகரும் ஒவ்வொரு முறையும் ஒரு குறுகிய ஹாப்டிக் டிக்கை இயக்கும். விரலை வைப்பதோ பேடைக் கிளிக் செய்வதோ ஒருபோதும் டிக் செய்யாது. இயல்பாக ஆஃப்.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>துடிப்புத் தீவிரம்</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ஒவ்வொரு டிக்கின் வலிமை. கேம் அதிர்வு அதிக வலுவாக இருக்கும்போது அதுவே எப்போதும் முன்னுரிமை பெறும்.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ஒவ்வொரு டிக்கின் வலிமை. 100% என்றால் Steam Controller 2026 தனது சொந்த டிக்கைப் போலவே வலுவாக டிக் செய்யும். DualSense அல்லது DualShock 4-இல், டிக் மோட்டார்களை கேம் அதிர்வுடன் பகிர்ந்துகொள்ளும், இரண்டில் வலிமையானதே இயங்கும்.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>கிளிக் ஹாப்டிக்ஸ்</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>பேட் கீழே செல்லும்போதும் மேலே வரும்போதும் ஒரு கிளிக்</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>இந்த டச்பேட் அழுத்தப்படும்போதும் விடப்படும்போதும், ஒரு பொத்தானைப் போல, கட்டுப்படுத்தியின் ஹாப்டிக்ஸில் ஒரு கிளிக்கை இயக்கும். PadForge படிக்கும்போது Steam Deck-இன் மற்றும் Steam Controller 2026-இன் பேடுகள் தாமாக எந்தக் கிளிக்கையும் தருவதில்லை, எனவே இது அழுத்தத்திற்கு அதன் உணர்வைத் திருப்பித் தருகிறது.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>கிளிக் ஹாப்டிக்ஸை இயக்கு</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>இந்தப் பேட் அழுத்தப்படும்போது ஒரு கிளிக்கையும், விடப்படும்போது ஒரு கிளிக்கையும் இயக்கும். இயல்பாக ஆஃப்.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>கிளிக் தீவிரம்</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>ஒவ்வொரு கிளிக்கின் வலிமை. 100% என்றால் Steam Controller 2026 தனது சொந்தக் கிளிக்கைப் போலவே வலுவாகக் கிளிக் செய்யும். DualSense அல்லது DualShock 4-இல், கிளிக் மோட்டார்களை கேம் அதிர்வுடன் பகிர்ந்துகொள்ளும், இரண்டில் வலிமையானதே இயங்கும்.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>செயற்கை அழுத்தம்</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>தொடுதலை முழுவதுமாகத் தெரிவிக்கும் பேடுகளுக்கான அழுத்தம்</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>தொடுதலை முழு அழுத்தமாகத் தெரிவிக்கும் பேடுகளில் (DualShock 4, DualSense, Steam Controller 2015) DualShock 2 / DualShock 3 அழுத்தப் பொத்தான்களை உருவகப்படுத்தும். இயக்கத்தில் இருக்கும்போது, இந்தச் சாதனத்தின் அழுத்த மேப்பிங் மூலங்கள், தொடுதல் இல்லாததை 0% என்றும், ஓய்வான தொடுதலைத் தொடு அழுத்த நிலை என்றும், பேட் கிளிக்கை 100% என்றும் படிக்கும்.</value></data>
@@ -3019,6 +3026,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>சுட்டி வெளியீட்டை மீட்டமை</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>முழுமையான சுட்டிக்குறியை மீட்டமை</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>ஸ்வைப் ஹாப்டிக்ஸை மீட்டமை</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>கிளிக் ஹாப்டிக்ஸை மீட்டமை</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>செயற்கை அழுத்தத்தை மீட்டமை</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>ஸ்வைப் ஹாப்டிக்ஸை இயக்கு என்பதை மீட்டமை</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>துடிப்புத் தீவிரத்தை மீட்டமை</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>கிளிக் ஹாப்டிக்ஸை இயக்கு என்பதை மீட்டமை</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>கிளிக் தீவிரத்தை மீட்டமை</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>செயற்கை அழுத்தத்தை இயக்கு என்பதை மீட்டமை</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>தொடு அழுத்த நிலையை மீட்டமை</value></data>
 

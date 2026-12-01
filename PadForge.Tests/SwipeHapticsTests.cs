@@ -12,11 +12,13 @@ namespace PadForge.Tests
 {
     /// <summary>
     /// Discussion #219 swipe-haptic ticks: the travel-detent evaluator
-    /// (semantics per SteamlessController ControllerManager.cpp:316-395),
-    /// the one-shot pulse encoders (DS4MapperTest's 0x8F feedback packet,
-    /// SteamlessController's 0x82 tick command), the Sony-side pulse
-    /// cells (DS4MapperTest's 80 ms burst, max-combined with game rumble
-    /// like audio-bass), and the settings round-trip legs.
+    /// (semantics per SteamlessController ddb9117 ControllerManager.cpp
+    /// :316-395, travel counted past the 2026 pad's own move threshold and
+    /// ticks while a pad is held, #622), the one-shot pulse encoders
+    /// (DS4MapperTest's 0x8F feedback packet, Valve's 0x82
+    /// MsgHapticCommand), the Sony-side pulse cells (DS4MapperTest's 80 ms
+    /// burst, max-combined with game rumble like audio-bass), and the
+    /// settings round-trip legs.
     /// </summary>
     public class SwipeHapticsTests
     {
@@ -34,6 +36,10 @@ namespace PadForge.Tests
 
         private const float Tick = SwipeHapticsEvaluator.DefaultTickDistance; // 5000/65536 ≈ 0.0763
 
+        // One reading per millisecond, PadForge's 1000 Hz poll.
+        private long _now;
+        private int Step(SwipeHapticsState st, TouchpadInputState pad) => SwipeHapticsEvaluator.Update(st, pad, ++_now);
+
         // ─── Evaluator: seed / travel / ticks ─────────────────────────
 
         [Fact]
@@ -42,7 +48,16 @@ namespace PadForge.Tests
             var st = new SwipeHapticsState();
             var pad = Pad();
             SetFinger(pad, 0, true, 0.5f, 0.5f, 1);
-            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad));
+            Assert.Equal(0, Step(st, pad));
+        }
+
+        [Fact]
+        public void MoveThreshold_IsThePadsOwn1500Units()
+        {
+            // sc26re app/src/haptics.c:29, HAPTICS_LIZARD_MOVE_THRESHOLD on
+            // the pad's 65536-unit axis span.
+            Assert.Equal(1500f / 65536f, SwipeHapticsEvaluator.MoveThreshold);
+            Assert.Equal(0.3f * Tick, SwipeHapticsEvaluator.MoveThreshold, 6);
         }
 
         [Fact]
@@ -51,33 +66,34 @@ namespace PadForge.Tests
             var st = new SwipeHapticsState();
             var pad = Pad();
             SetFinger(pad, 0, true, 0.10f, 0.5f, 1);
-            SwipeHapticsEvaluator.Update(st, pad); // seed
+            Step(st, pad); // seed
 
-            // Move just under the threshold: no tick yet.
+            // Move just under one detent: no tick yet.
             SetFinger(pad, 0, true, 0.10f + Tick * 0.9f, 0.5f, 1);
-            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad));
+            Assert.Equal(0, Step(st, pad));
 
             // Cross it: one tick, remainder carried.
-            SetFinger(pad, 0, true, 0.10f + Tick * 1.2f, 0.5f, 1);
-            Assert.Equal(1, SwipeHapticsEvaluator.Update(st, pad));
+            SetFinger(pad, 0, true, 0.10f + Tick * 1.4f, 0.5f, 1);
+            Assert.Equal(1, Step(st, pad));
         }
 
         [Fact]
         public void LongSweep_EmitsMultipleTicksInOneFrame()
         {
-            // SteamlessController's while-loop (:371-374) can emit several
-            // ticks in one report when the travel spans multiple detents.
+            // SteamlessController's while-loop (ddb9117 :371-374) can emit
+            // several ticks in one report when the travel spans multiple
+            // detents.
             var st = new SwipeHapticsState();
             var pad = Pad();
             SetFinger(pad, 0, true, 0.05f, 0.5f, 1);
-            SwipeHapticsEvaluator.Update(st, pad); // seed
+            Step(st, pad); // seed
 
             SetFinger(pad, 0, true, 0.05f + Tick * 3.5f, 0.5f, 1);
-            Assert.Equal(3, SwipeHapticsEvaluator.Update(st, pad));
+            Assert.Equal(3, Step(st, pad));
 
             // The 0.5 remainder still counts toward the next detent.
             SetFinger(pad, 0, true, 0.05f + Tick * 4.1f, 0.5f, 1);
-            Assert.Equal(1, SwipeHapticsEvaluator.Update(st, pad));
+            Assert.Equal(1, Step(st, pad));
         }
 
         [Fact]
@@ -86,12 +102,12 @@ namespace PadForge.Tests
             var st = new SwipeHapticsState();
             var pad = Pad();
             SetFinger(pad, 0, true, 0.2f, 0.2f, 1);
-            SwipeHapticsEvaluator.Update(st, pad); // seed
+            Step(st, pad); // seed
 
             // dx = dy = Tick / sqrt(2) => Euclidean distance exactly one detent.
             float leg = Tick / MathF.Sqrt(2f) * 1.01f;
             SetFinger(pad, 0, true, 0.2f + leg, 0.2f + leg, 1);
-            Assert.Equal(1, SwipeHapticsEvaluator.Update(st, pad));
+            Assert.Equal(1, Step(st, pad));
         }
 
         [Fact]
@@ -100,18 +116,18 @@ namespace PadForge.Tests
             var st = new SwipeHapticsState();
             var pad = Pad();
             SetFinger(pad, 0, true, 0.10f, 0.5f, 1);
-            SwipeHapticsEvaluator.Update(st, pad); // seed
+            Step(st, pad); // seed
             SetFinger(pad, 0, true, 0.10f + Tick * 0.8f, 0.5f, 1);
-            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad)); // 80% banked
+            Assert.Equal(0, Step(st, pad)); // 80% banked
 
             // Lift, then a new touch continues from a fresh seed: the
-            // banked 80% must NOT combine with the next 30% into a tick.
+            // banked 80% must NOT combine with the next 50% into a tick.
             SetFinger(pad, 0, false, 0f, 0f, -1);
-            SwipeHapticsEvaluator.Update(st, pad);
+            Step(st, pad);
             SetFinger(pad, 0, true, 0.5f, 0.5f, 2);
-            SwipeHapticsEvaluator.Update(st, pad); // seed (no tick on the jump)
-            SetFinger(pad, 0, true, 0.5f + Tick * 0.3f, 0.5f, 2);
-            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad));
+            Step(st, pad); // seed (no tick on the jump)
+            SetFinger(pad, 0, true, 0.5f + Tick * 0.5f, 0.5f, 2);
+            Assert.Equal(0, Step(st, pad));
         }
 
         [Fact]
@@ -120,35 +136,136 @@ namespace PadForge.Tests
             var st = new SwipeHapticsState();
             var pad = Pad();
             SetFinger(pad, 0, true, 0.1f, 0.1f, 1);
-            SwipeHapticsEvaluator.Update(st, pad);
+            Step(st, pad);
 
             // Same slot, new contact ID landing far away (finger lifted and
             // a new one landed between polls): the positional jump must not
             // register as travel.
             SetFinger(pad, 0, true, 0.9f, 0.9f, 2);
-            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad));
+            Assert.Equal(0, Step(st, pad));
         }
 
         [Fact]
-        public void Click_SuppressesTicks_AndReseeds()
+        public void Wobble_UnderTheMoveThreshold_NeverTicks_RestingOrHeld()
+        {
+            // A thumb resting on the pad, then pressing it down, wobbles
+            // around one point. Summed reading to reading, two seconds of
+            // this wobble is hundreds of detents. Counted from the anchor,
+            // as the 2026 pad's lizard mode counts it, it is none.
+            var st = new SwipeHapticsState();
+            var pad = Pad();
+            SetFinger(pad, 0, true, 0.5f, 0.5f, 1);
+            Step(st, pad); // seed
+
+            int ticks = 0;
+            for (int i = 0; i < 2000; i++)
+            {
+                if (i == 1000) pad.Clicked = true; // the thumb presses down
+                float ox = (i & 1) == 0 ? 0.2f : -0.2f;
+                float oy = (i & 2) == 0 ? 0.2f : -0.2f;
+                SetFinger(pad, 0, true, 0.5f + Tick * ox, 0.5f + Tick * oy, 1);
+                ticks += Step(st, pad);
+            }
+            Assert.Equal(0, ticks);
+        }
+
+        [Fact]
+        public void SlowCreep_CountsInFullOncePastTheThreshold()
+        {
+            // Each reading moves 0.04 of a detent, well under the threshold,
+            // but the anchor stays put, so the creep counts every eighth
+            // reading (0.32 of a detent) and none of it is lost.
+            var st = new SwipeHapticsState();
+            var pad = Pad();
+            SetFinger(pad, 0, true, 0.10f, 0.5f, 1);
+            Step(st, pad); // seed
+
+            int ticks = 0;
+            for (int i = 1; i <= 56; i++)
+            {
+                SetFinger(pad, 0, true, 0.10f + Tick * 0.04f * i, 0.5f, 1);
+                ticks += Step(st, pad);
+            }
+            Assert.Equal(2, ticks); // seven counted moves of 0.32 = 2.24 detents
+        }
+
+        [Fact]
+        public void HeldPad_KeepsTicking_AndThePressRestartsTravel()
+        {
+            // #622: the 2026 pad's lizard mode ticks while a pad is held
+            // (sc26re app/src/haptics.c:772-802). The press restarts the
+            // travel, so the press itself never ticks.
+            var st = new SwipeHapticsState();
+            var pad = Pad();
+            SetFinger(pad, 0, true, 0.10f, 0.5f, 1);
+            Step(st, pad); // seed
+            SetFinger(pad, 0, true, 0.10f + Tick * 0.9f, 0.5f, 1);
+            Assert.Equal(0, Step(st, pad)); // 90% banked
+
+            // The press frame moves 60% more: without the restart that would
+            // be 150%, a tick on the click.
+            pad.Clicked = true;
+            SetFinger(pad, 0, true, 0.10f + Tick * 1.5f, 0.5f, 1);
+            Assert.Equal(0, Step(st, pad));
+
+            // Held, the finger keeps traveling and ticks once it has gone
+            // a detent from where the press landed.
+            SetFinger(pad, 0, true, 0.10f + Tick * 2.1f, 0.5f, 1);
+            Assert.Equal(0, Step(st, pad));
+            SetFinger(pad, 0, true, 0.10f + Tick * 2.7f, 0.5f, 1);
+            Assert.Equal(1, Step(st, pad));
+        }
+
+        [Fact]
+        public void Release_HoldsTicksBack180ms_ThenCountsFromTheThumb()
         {
             var st = new SwipeHapticsState();
             var pad = Pad();
             SetFinger(pad, 0, true, 0.10f, 0.5f, 1);
-            SwipeHapticsEvaluator.Update(st, pad); // seed
-
-            // Clicked travel: no ticks, accumulator reseeds along the way
-            // (SteamlessController's !clicked gate + click-release reseed).
+            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 1)); // seed
             pad.Clicked = true;
-            SetFinger(pad, 0, true, 0.10f + Tick * 2f, 0.5f, 1);
-            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad));
+            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 2)); // press
 
-            // Release the click: travel counts from the release point.
+            // Release at 100 ms: no tick until 280 ms, however far the
+            // peeling thumb's centroid jumps.
             pad.Clicked = false;
-            SetFinger(pad, 0, true, 0.10f + Tick * 2.5f, 0.5f, 1);
-            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad)); // only 0.5 since release
-            SetFinger(pad, 0, true, 0.10f + Tick * 3.2f, 0.5f, 1);
-            Assert.Equal(1, SwipeHapticsEvaluator.Update(st, pad));
+            float x = 0.10f;
+            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 100));
+            foreach (long t in new long[] { 101, 150, 200, 279 })
+            {
+                x += Tick * 0.9f;
+                SetFinger(pad, 0, true, x, 0.5f, 1);
+                Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, t));
+            }
+            Assert.Equal(180, SwipeHapticsEvaluator.ReleaseQuietMs);
+
+            // From 280 ms travel counts again, from where the thumb was.
+            x += Tick * 0.5f;
+            SetFinger(pad, 0, true, x, 0.5f, 1);
+            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad, 280));
+            x += Tick * 0.6f;
+            SetFinger(pad, 0, true, x, 0.5f, 1);
+            Assert.Equal(1, SwipeHapticsEvaluator.Update(st, pad, 281));
+        }
+
+        [Fact]
+        public void Reset_ClearsTheClickAndTheQuietWindow()
+        {
+            var st = new SwipeHapticsState();
+            var pad = Pad();
+            SetFinger(pad, 0, true, 0.10f, 0.5f, 1);
+            pad.Clicked = true;
+            SwipeHapticsEvaluator.Update(st, pad, 1);
+            pad.Clicked = false;
+            SwipeHapticsEvaluator.Update(st, pad, 2); // release: quiet until 182
+            Assert.Equal(182, st.QuietUntilMs);
+
+            pad.Clicked = true;
+            SwipeHapticsEvaluator.Update(st, pad, 3);
+            Assert.True(st.WasClicked);
+            st.Reset();
+            Assert.False(st.WasClicked);
+            Assert.Equal(0, st.QuietUntilMs);
         }
 
         [Fact]
@@ -158,18 +275,18 @@ namespace PadForge.Tests
             var pad = Pad(2);
             SetFinger(pad, 0, true, 0.1f, 0.5f, 1);
             SetFinger(pad, 1, true, 0.9f, 0.5f, 2);
-            SwipeHapticsEvaluator.Update(st, pad); // seed both
+            Step(st, pad); // seed both
 
             // Each finger travels 60% of a detent: neither alone crosses,
             // and their travel must not pool into a shared tick.
             SetFinger(pad, 0, true, 0.1f + Tick * 0.6f, 0.5f, 1);
             SetFinger(pad, 1, true, 0.9f - Tick * 0.6f, 0.5f, 2);
-            Assert.Equal(0, SwipeHapticsEvaluator.Update(st, pad));
+            Assert.Equal(0, Step(st, pad));
 
             // Both cross on the same frame: two ticks.
             SetFinger(pad, 0, true, 0.1f + Tick * 1.2f, 0.5f, 1);
             SetFinger(pad, 1, true, 0.9f - Tick * 1.2f, 0.5f, 2);
-            Assert.Equal(2, SwipeHapticsEvaluator.Update(st, pad));
+            Assert.Equal(2, Step(st, pad));
         }
 
         [Fact]
@@ -181,14 +298,14 @@ namespace PadForge.Tests
             var b = new SwipeHapticsState();
             var pad = Pad();
             SetFinger(pad, 0, true, 0.1f, 0.5f, 1);
-            SwipeHapticsEvaluator.Update(a, pad);
+            Step(a, pad);
             SetFinger(pad, 0, true, 0.1f + Tick * 0.9f, 0.5f, 1);
-            SwipeHapticsEvaluator.Update(a, pad); // a banks 90%
+            Step(a, pad); // a banks 90%
 
             SetFinger(pad, 0, true, 0.1f + Tick * 0.9f, 0.5f, 1);
-            SwipeHapticsEvaluator.Update(b, pad); // b seeds here
-            SetFinger(pad, 0, true, 0.1f + Tick * 1.1f, 0.5f, 1);
-            Assert.Equal(0, SwipeHapticsEvaluator.Update(b, pad)); // b has only 20%
+            Step(b, pad); // b seeds here
+            SetFinger(pad, 0, true, 0.1f + Tick * 1.4f, 0.5f, 1);
+            Assert.Equal(0, Step(b, pad)); // b has only 50%
         }
 
         // ─── Encoders ─────────────────────────────────────────────────
@@ -228,26 +345,56 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void TritonTickCommand_MatchesSteamlessControllerBytes()
+        public void TritonHapticCommand_IsValvesMsgHapticCommand_WithTheSideAsAnIndex()
         {
-            // SteamlessController SteamController.cpp:320-331: [0x82, side,
-            // command, gainDb], command 1 = tick, move gain -50 dB.
-            var left = HapticToneEncoder.EncodeTritonTickCommand(0x01, -50);
-            Assert.Equal(new byte[] { 0x82, 0x01, 0x01, unchecked((byte)(sbyte)(-50)) }, left);
+            // [0x82, side, command, gain dB]: SDL fork controller_structs.h
+            // :186-190. Side 0 is the left pad and 1 the right (sc26re
+            // app/src/haptics.c:548-569, sc2-research docs/HAPTICS.md:14,
+            // SteamlessController cb6b1f3), command 1 tick and 2 click
+            // (Valve's haptic_type_t, controller_structs.h:86-95).
+            Assert.Equal(0, HapticToneEncoder.TritonSideLeftPad);
+            Assert.Equal(1, HapticToneEncoder.TritonSideRightPad);
+            Assert.Equal(1, HapticToneEncoder.TritonCommandTick);
+            Assert.Equal(2, HapticToneEncoder.TritonCommandClick);
 
-            var both = HapticToneEncoder.EncodeTritonTickCommand(0x03, -60);
-            Assert.Equal(0x03, both[1]);
-            Assert.Equal(unchecked((byte)(sbyte)(-60)), both[3]);
+            Assert.Equal(new byte[] { 0x82, 0x00, 0x01, 0x02 },
+                HapticToneEncoder.EncodeTritonHapticCommand(
+                    HapticToneEncoder.TritonSideLeftPad, HapticToneEncoder.TritonCommandTick, 2));
+            Assert.Equal(new byte[] { 0x82, 0x01, 0x02, 0x06 },
+                HapticToneEncoder.EncodeTritonHapticCommand(
+                    HapticToneEncoder.TritonSideRightPad, HapticToneEncoder.TritonCommandClick, 6));
+            Assert.Equal(new byte[] { 0x82, 0x00, 0x02, unchecked((byte)(sbyte)(-23)) },
+                HapticToneEncoder.EncodeTritonHapticCommand(
+                    HapticToneEncoder.TritonSideLeftPad, HapticToneEncoder.TritonCommandClick, -23));
+
+            // The gain byte is a signed dB value, clamped to its range.
+            Assert.Equal(0x7F, HapticToneEncoder.EncodeTritonHapticCommand(0, 1, 300)[3]);
+            Assert.Equal(0x80, HapticToneEncoder.EncodeTritonHapticCommand(0, 1, -300)[3]);
+        }
+
+        [Theory]
+        [InlineData(1.0f, 2, 2)]      // a tick at sc26re's lizard-mode level
+        [InlineData(1.0f, 6, 6)]      // a click at sc26re's lizard-mode level
+        [InlineData(0.5f, 2, -4)]     // the default tick, beside Steam's -3
+        [InlineData(0.5f, 6, 0)]      // the default click, SteamlessController's 0
+        [InlineData(0.1f, 6, -14)]    // Steam's click level
+        [InlineData(0.25f, 2, -10)]
+        [InlineData(0.05f, 2, -23)]   // floored at the pad's lowest gain
+        [InlineData(2.0f, 6, 6)]      // clamped to full intensity
+        public void TritonGain_ScalesBelowTheLizardModeLevel(float amp, int ceiling, int expectedDb)
+        {
+            Assert.Equal(expectedDb, HapticToneEncoder.TritonGainDb(amp, ceiling));
         }
 
         [Fact]
-        public void TritonTickGain_ReferenceLevelAtFullIntensity()
+        public void TritonGain_SendsNothingAtZero()
         {
-            Assert.Equal(HapticToneEncoder.TritonTickBaseGainDb,
-                HapticToneEncoder.TritonTickGainDb(1f)); // -50, the reference constant
-            Assert.Equal(-56, HapticToneEncoder.TritonTickGainDb(0.5f)); // -50 + 20*log10(0.5)
-            Assert.Equal(-70, HapticToneEncoder.TritonTickGainDb(0.1f));
-            Assert.Equal(-128, HapticToneEncoder.TritonTickGainDb(0f)); // silent
+            Assert.Equal(2, HapticToneEncoder.TritonTickCeilingDb);    // sc26re haptics.c:30
+            Assert.Equal(6, HapticToneEncoder.TritonClickCeilingDb);   // sc26re haptics.c:31
+            Assert.Equal(-23, HapticToneEncoder.TritonGainFloorDb);
+            Assert.Null(HapticToneEncoder.TritonGainDb(0f, HapticToneEncoder.TritonTickCeilingDb));
+            Assert.Null(HapticToneEncoder.TritonGainDb(-1f, HapticToneEncoder.TritonClickCeilingDb));
+            Assert.Null(HapticToneEncoder.TritonGainDb(float.NaN, HapticToneEncoder.TritonClickCeilingDb));
         }
 
         // ─── Sony pulse cells + dispatcher mix ────────────────────────

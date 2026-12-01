@@ -2873,7 +2873,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>ပွတ်ဆွဲ ဟက်ပတစ် ဖွင့်ရန်</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>ဤပက်ပေါ်တွင် လက်ချောင်း သတ်မှတ်ထားသော အကွာအဝေး ရွေ့တိုင်း တိုတောင်းသော ဟက်ပတစ် တောက်သံ ထုတ်သည်။ လက်ချောင်း ချခြင်း သို့မဟုတ် ပက်ကို ကလစ်နှိပ်ခြင်းသည် ဘယ်တော့မှ မတောက်ပါ။ မူလအားဖြင့် ပိတ်ထားသည်။</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>ခုန်ခတ်မှု ပြင်းအား</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>တောက်သံတစ်ခုစီ၏ ပြင်းအား။ ဂိမ်း၏ တုန်ခါမှု ပိုပြင်းလျှင် ၎င်းကို အမြဲ ဦးစားပေးသည်။</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>တောက်သံတစ်ခုစီ၏ ပြင်းအား။ 100% တွင် Steam Controller 2026 သည် ၎င်း ကိုယ်တိုင် တောက်သည့်အတိုင်း ပြင်းထန်စွာ တောက်သည်။ DualSense သို့မဟုတ် DualShock 4 တွင် တောက်သံသည် ဂိမ်း၏ တုန်ခါမှုနှင့် မော်တာများကို မျှသုံးပြီး မော်တာများက နှစ်ခုအနက် ပိုပြင်းသည့်တစ်ခုကို ထုတ်သည်။</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>ကလစ် ဟက်ပတစ်</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>ပက် နှိမ့်ချိန်နှင့် ပြန်တက်ချိန်တွင် ကလစ်တစ်ချက်</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>ဤတာ့ချ်ပက်ကို နှိပ်ချသည့်အခါနှင့် ပြန်လွှတ်သည့်အခါ ခလုတ်တစ်ခုကဲ့သို့ ကွန်ထရိုလာ၏ ဟက်ပတစ်ပေါ်တွင် ကလစ်တစ်ချက် ထုတ်ပေးသည်။ PadForge က ဖတ်နေစဉ် Steam Deck နှင့် Steam Controller 2026 ၏ ပက်များသည် ကိုယ်ပိုင် ကလစ် မပေးသဖြင့် ဤလုပ်ဆောင်ချက်က နှိပ်ခြင်းကို ၎င်း၏ ခံစားမှု ပြန်ပေးသည်။</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>ကလစ် ဟက်ပတစ် ဖွင့်ရန်</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>ဤပက်ကို နှိပ်ချသည့်အခါ ကလစ်တစ်ချက်နှင့် ပြန်လွှတ်သည့်အခါ ကလစ်တစ်ချက် ထုတ်သည်။ မူလအားဖြင့် ပိတ်ထားသည်။</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>ကလစ် ပြင်းအား</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>ကလစ်တစ်ချက်စီ၏ ပြင်းအား။ 100% တွင် Steam Controller 2026 သည် ၎င်း ကိုယ်တိုင် ကလစ်သည့်အတိုင်း ပြင်းထန်စွာ ကလစ်သည်။ DualSense သို့မဟုတ် DualShock 4 တွင် ကလစ်သည် ဂိမ်း၏ တုန်ခါမှုနှင့် မော်တာများကို မျှသုံးပြီး မော်တာများက နှစ်ခုအနက် ပိုပြင်းသည့်တစ်ခုကို ထုတ်သည်။</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>အတု ဖိအား</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>ထိမှုကို အပြည့်အဖြစ် အစီရင်ခံသော ပက်များအတွက် ဖိအား</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>ထိမှုကို ဖိအား အပြည့်အဖြစ် အစီရင်ခံသော ပက်များ (DualShock 4၊ DualSense၊ Steam Controller 2015) ပေါ်တွင် DualShock 2 / DualShock 3 ဖိအား ခလုတ်များကို အတုပြုလုပ်သည်။ ဖွင့်ထားစဉ် ဤစက်ပစ္စည်း၏ ဖိအား မက်ပင်း ရင်းမြစ်များသည် မထိလျှင် 0%၊ ထိထားရုံသာ ဆိုလျှင် ထိမှု ဖိအားအဆင့်၊ ပက်ကို ကလစ်နှိပ်လျှင် 100% ဟု ဖတ်သည်။</value></data>
@@ -2889,6 +2896,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>မောက်စ် အထွက် ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>ပကတိ ညွှန်တံ ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>ပွတ်ဆွဲ ဟက်ပတစ် ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>ကလစ် ဟက်ပတစ် ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>အတု ဖိအား ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2936,6 +2944,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>ပွတ်ဆွဲ ဟက်ပတစ် ဖွင့်ခြင်း ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>ခုန်ခတ်မှု ပြင်းအား ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>ကလစ် ဟက်ပတစ် ဖွင့်ခြင်း ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>ကလစ် ပြင်းအား ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>အတု ဖိအား ဖွင့်ခြင်း ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>ထိမှု ဖိအားအဆင့် ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
 

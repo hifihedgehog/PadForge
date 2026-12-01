@@ -487,9 +487,9 @@ namespace PadForge.Tests
                     checkedPaths++;
                 }
             }
-            // Thirteen lines light by one flag, Lock Feedback by any of its
+            // Fourteen lines light by one flag, Lock Feedback by any of its
             // four cues, and the EQ and the Limiter open by their flag.
-            Assert.Equal(19, checkedPaths);
+            Assert.Equal(20, checkedPaths);
 
             var horizon = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GyroHorizon");
             foreach (string axis in new[] { "AccelX", "AccelY", "AccelZ" })

@@ -2862,7 +2862,14 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Įjungti perbraukimo haptiką</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Kaskart pirštui pasislinkus nustatytu atstumu šiame skydelyje, siunčiamas trumpas haptinis tiksėjimas. Piršto prisilietimas ar skydelio paspaudimas tiksėjimo nesukelia. Pagal numatytuosius nustatymus išjungta.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Impulso intensyvumas</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Kiekvieno tiksėjimo stiprumas. Žaidimo vibracija visada turi pirmenybę, kai ji stipresnė.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Kiekvieno tiksėjimo stiprumas. Esant 100% „Steam Controller 2026“ tiksi taip pat stipriai kaip savaime. „DualSense“ ar „DualShock 4“ tiksėjimas dalijasi varikliais su žaidimo vibracija, ir groja stipresnis iš jų.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Spragtelėjimo haptika</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Spragtelėjimas skydeliui nusileidus ir pakilus</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Valdiklio haptika paleidžia spragtelėjimą, kai šis jutiklinis skydelis paspaudžiamas ir kai atleidžiamas, tarsi mygtukas. „Steam Deck“ ir „Steam Controller 2026“ skydeliai, kol juos skaito „PadForge“, patys nespragsi, todėl ši funkcija paspaudimui grąžina pojūtį.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Įjungti spragtelėjimo haptiką</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Paleidžia vieną spragtelėjimą, kai skydelis paspaudžiamas, ir vieną, kai atleidžiamas. Pagal numatytuosius nustatymus išjungta.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Spragtelėjimo intensyvumas</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Kiekvieno spragtelėjimo stiprumas. Esant 100% „Steam Controller 2026“ spragsi taip pat stipriai kaip savaime. „DualSense“ ar „DualShock 4“ spragtelėjimas dalijasi varikliais su žaidimo vibracija, ir groja stipresnis iš jų.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Sintetinis spaudimas</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Spaudimas skydeliams, kurie prisilietimą praneša kaip visišką</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Imituoja „DualShock 2“ / „DualShock 3“ spaudimui jautrius mygtukus skydeliuose, kurie prisilietimą praneša kaip visišką spaudimą („DualShock 4“, „DualSense“, „Steam Controller 2015“). Kai įjungta, šio įrenginio spaudimo priskyrimų šaltiniai nelietimą skaito kaip 0%, ramų prisilietimą – kaip „Prisilietimo spaudimo lygis“, o skydelio paspaudimą – kaip 100%.</value></data>
@@ -2878,6 +2885,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Nustatyti pelės išvestį iš naujo</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Nustatyti absoliutųjį žymeklį iš naujo</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Nustatyti perbraukimo haptiką iš naujo</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Nustatyti spragtelėjimo haptiką iš naujo</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Nustatyti sintetinį spaudimą iš naujo</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -2925,6 +2933,8 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Nustatyti „Įjungti perbraukimo haptiką“ iš naujo</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Nustatyti impulso intensyvumą iš naujo</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Nustatyti „Įjungti spragtelėjimo haptiką“ iš naujo</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Nustatyti spragtelėjimo intensyvumą iš naujo</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Nustatyti „Įjungti sintetinį spaudimą“ iš naujo</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Nustatyti prisilietimo spaudimo lygį iš naujo</value></data>
 

@@ -3003,7 +3003,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Ενεργοποίηση απτικής ανάδρασης σάρωσης</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Δίνει ένα σύντομο απτικό «τικ» κάθε φορά που το δάχτυλο διανύει μια ορισμένη απόσταση σε αυτή την επιφάνεια. Το ακούμπημα ενός δαχτύλου ή το κλικ στην επιφάνεια δεν προκαλεί ποτέ «τικ». Απενεργοποιημένο από προεπιλογή.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Ένταση παλμού</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Ισχύς κάθε «τικ». Η δόνηση του παιχνιδιού υπερισχύει πάντα όταν είναι ισχυρότερη.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Ισχύς κάθε «τικ». Στο 100% το Steam Controller 2026 κάνει «τικ» το ίδιο δυνατά όσο και από μόνο του. Στο DualSense ή στο DualShock 4, το «τικ» μοιράζεται τους κινητήρες με τη δόνηση του παιχνιδιού και παίζει το ισχυρότερο από τα δύο.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Απτική ανάδραση κλικ</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Ένα κλικ καθώς η επιφάνεια πατιέται και ανεβαίνει</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Δίνει ένα κλικ στην απτική ανάδραση του χειριστηρίου όταν πατιέται αυτή η επιφάνεια αφής και ξανά όταν αφήνεται, σαν κουμπί. Οι επιφάνειες του Steam Deck και του Steam Controller 2026 δεν δίνουν δικό τους κλικ όσο τις διαβάζει το PadForge, οπότε αυτό δίνει στο πάτημα την αίσθησή του πίσω.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Ενεργοποίηση απτικής ανάδρασης κλικ</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Δίνει ένα κλικ όταν πατιέται αυτή η επιφάνεια και ένα όταν αφήνεται. Απενεργοποιημένο από προεπιλογή.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Ένταση κλικ</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Ισχύς κάθε κλικ. Στο 100% το Steam Controller 2026 κάνει κλικ το ίδιο δυνατά όσο και από μόνο του. Στο DualSense ή στο DualShock 4, το κλικ μοιράζεται τους κινητήρες με τη δόνηση του παιχνιδιού και παίζει το ισχυρότερο από τα δύο.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Συνθετική πίεση</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Πίεση για επιφάνειες που αναφέρουν κάθε επαφή ως πλήρη</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Προσομοιώνει τα κουμπιά πίεσης των DualShock 2 / DualShock 3 σε επιφάνειες που αναφέρουν την επαφή ως πλήρη πίεση (DualShock 4, DualSense, Steam Controller 2015). Όσο είναι ενεργή, οι πηγές αντιστοίχισης «Πίεση» αυτής της συσκευής διαβάζουν την απουσία επαφής ως 0%, την απλή επαφή ως τη «Στάθμη πίεσης επαφής» και το κλικ στην επιφάνεια ως 100%.</value></data>
@@ -3019,6 +3026,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Επαναφορά εξόδου ποντικιού</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Επαναφορά απόλυτου δείκτη</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Επαναφορά απτικής ανάδρασης σάρωσης</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Επαναφορά απτικής ανάδρασης κλικ</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Επαναφορά συνθετικής πίεσης</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Επαναφορά ενεργοποίησης απτικής ανάδρασης σάρωσης</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Επαναφορά έντασης παλμού</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Επαναφορά ενεργοποίησης απτικής ανάδρασης κλικ</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Επαναφορά έντασης κλικ</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Επαναφορά ενεργοποίησης συνθετικής πίεσης</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Επαναφορά στάθμης πίεσης επαφής</value></data>
 

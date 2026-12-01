@@ -3003,7 +3003,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>เปิดใช้แฮปติกเมื่อปัด</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>ส่งแฮปติกติ๊กสั้น ๆ ทุกครั้งที่นิ้วเคลื่อนไปตามระยะที่กำหนดบนแพดนี้ การวางนิ้วลงหรือการคลิกแพดจะไม่ติ๊ก ค่าเริ่มต้นคือปิด</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>ความเข้มของพัลส์</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ความแรงของแต่ละติ๊ก การสั่นจากเกมจะมีผลเหนือกว่าเสมอเมื่อแรงกว่า</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ความแรงของแต่ละติ๊ก ที่ 100% Steam Controller 2026 จะติ๊กแรงเท่ากับที่ติ๊กเองตามปกติ บน DualSense หรือ DualShock 4 ติ๊กจะใช้มอเตอร์ร่วมกับการสั่นจากเกม และจะทำงานตามอันที่แรงกว่า</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>แฮปติกเมื่อคลิก</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>เสียงคลิกตอนกดแพดลงและตอนปล่อยขึ้น</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>ส่งเสียงคลิกผ่านแฮปติกของคอนโทรลเลอร์เมื่อกดทัชแพดนี้ลงและเมื่อปล่อยขึ้น เหมือนปุ่มจริง แพดของ Steam Deck และ Steam Controller 2026 ไม่มีเสียงคลิกในตัวขณะที่ PadForge อ่านค่าอยู่ ฟีเจอร์นี้จึงคืนความรู้สึกของการกดให้</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>เปิดใช้แฮปติกเมื่อคลิก</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>ส่งคลิกหนึ่งครั้งเมื่อกดแพดนี้ลงและอีกหนึ่งครั้งเมื่อปล่อยขึ้น ค่าเริ่มต้นคือปิด</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>ความเข้มของคลิก</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>ความแรงของแต่ละคลิก ที่ 100% Steam Controller 2026 จะคลิกแรงเท่ากับที่คลิกเองตามปกติ บน DualSense หรือ DualShock 4 คลิกจะใช้มอเตอร์ร่วมกับการสั่นจากเกม และจะทำงานตามอันที่แรงกว่า</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>แรงกดสังเคราะห์</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>แรงกดสำหรับแพดที่รายงานการสัมผัสเป็นเต็ม</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>จำลองปุ่มไวต่อแรงกดของ DualShock 2 / DualShock 3 บนแพดที่รายงานการสัมผัสเป็นแรงกดเต็ม (DualShock 4, DualSense, Steam Controller 2015) ขณะเปิดใช้ แหล่งที่มาการแมปแบบแรงกดของอุปกรณ์นี้จะอ่านการไม่สัมผัสเป็น 0% การสัมผัสแบบวางนิ้วเป็นค่าระดับแรงกดเมื่อสัมผัส และการคลิกแพดเป็น 100%</value></data>
@@ -3019,6 +3026,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>รีเซ็ตเอาต์พุตเมาส์</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>รีเซ็ตตัวชี้แบบสัมบูรณ์</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>รีเซ็ตแฮปติกเมื่อปัด</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>รีเซ็ตแฮปติกเมื่อคลิก</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>รีเซ็ตแรงกดสังเคราะห์</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>รีเซ็ตการเปิดใช้แฮปติกเมื่อปัด</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>รีเซ็ตความเข้มของพัลส์</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>รีเซ็ตการเปิดใช้แฮปติกเมื่อคลิก</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>รีเซ็ตความเข้มของคลิก</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>รีเซ็ตการเปิดใช้แรงกดสังเคราะห์</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>รีเซ็ตระดับแรงกดเมื่อสัมผัส</value></data>
 

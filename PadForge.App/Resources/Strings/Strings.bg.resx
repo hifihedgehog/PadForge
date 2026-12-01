@@ -3003,7 +3003,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Включване на хаптиката при плъзгане</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Подава кратко хаптично щракване всеки път, когато пръстът измине зададено разстояние по този тъчпад. Поставянето на пръст или щракването на тъчпада никога не предизвиква щракване. Изключено по подразбиране.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Интензивност на импулса</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Сила на всяко щракване. Вибрацията от играта винаги има предимство, когато е по-силна.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Сила на всяко щракване. При 100% Steam Controller 2026 щраква толкова силно, колкото и сам по себе си. При DualSense или DualShock 4 щракването споделя моторите с вибрацията от играта и се възпроизвежда по-силното от двете.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Хаптика при щракване</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Щракване при натискане и при отпускане на тъчпада</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Подава щракване от хаптиката на контролера, когато този тъчпад се натисне и отново когато се отпусне, като при бутон. Тъчпадовете на Steam Deck и Steam Controller 2026 не издават собствено щракване, докато PadForge ги чете, затова това връща на натискането усещането му.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Включване на хаптиката при щракване</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Подава по едно щракване, когато този тъчпад се натисне, и по едно, когато се отпусне. Изключено по подразбиране.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Интензивност на щракването</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Сила на всяко щракване. При 100% Steam Controller 2026 щраква толкова силно, колкото и сам по себе си. При DualSense или DualShock 4 щракването споделя моторите с вибрацията от играта и се възпроизвежда по-силното от двете.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Синтетичен натиск</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Натиск за тъчпадове, които отчитат докосването като пълен натиск</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Симулира чувствителните на натиск бутони на DualShock 2 / DualShock 3 на тъчпадове, които отчитат докосването като пълен натиск (DualShock 4, DualSense, Steam Controller 2015). Докато е включено, източниците за съпоставяне „Натиск“ на това устройство отчитат липса на докосване като 0%, леко докосване като „Ниво на натиск при докосване“ и щракване на тъчпада като 100%.</value></data>
@@ -3019,6 +3026,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Нулиране на изхода като мишка</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Нулиране на абсолютния показалец</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Нулиране на хаптиката при плъзгане</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Нулиране на хаптиката при щракване</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Нулиране на синтетичния натиск</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Нулиране на „Включване на хаптиката при плъзгане“</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Нулиране на интензивността на импулса</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Нулиране на „Включване на хаптиката при щракване“</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Нулиране на интензивността на щракването</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Нулиране на „Включване на синтетичния натиск“</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Нулиране на нивото на натиск при докосване</value></data>
 

@@ -5069,7 +5069,14 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>I-enable ang haptics sang swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Naga-fire sang malip-ot nga haptic tick kada maglakat ang tudlo sang isa ka piho nga kalayuon sa sini nga pad. Ang pagtugpa sang tudlo ukon pag-click sang pad indi gid nagatik. Naka-off sa default.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Kusog sang pulse</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Kusog sang kada tick. Pirme nga una ang rumble sang game kon mas makusog ini.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Kusog sang kada tick. Sa 100% ang Steam Controller 2026 nagatik sing pareho kakusog sang kaugalingon nga tick sini. Sa DualSense ukon DualShock 4, ang tick kag ang rumble sang game nagaambit sang mga motor, kag ang mas makusog sa duha amo ang nagatunog.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics sang click</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Isa ka click samtang nagapanaog kag nagasaka ang pad</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Nagapatunog sang click sa haptics sang controller kon ginapindot ang sini nga touchpad kag liwat kon ginabuy-an ini, pareho sang isa ka button. Ang mga pad sang Steam Deck kag sang Steam Controller 2026 wala sing kaugalingon nga click samtang ginabasa sila sang PadForge, gani ginabalik sini ang batyag sang pagpindot.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>I-enable ang haptics sang click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Nagapatunog sang isa ka click kon ginapindot ang sini nga pad kag isa pa kon ginabuy-an ini. Naka-off sa default.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Kusog sang click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Kusog sang kada click. Sa 100% ang Steam Controller 2026 nagaclick sing pareho kakusog sang kaugalingon nga click sini. Sa DualSense ukon DualShock 4, ang click kag ang rumble sang game nagaambit sang mga motor, kag ang mas makusog sa duha amo ang nagatunog.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Sintetiko nga presyon</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Presyon para sa mga pad nga nagareport sang pagtandog subong puno</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Ginasundog ang mga pressure button sang DualShock 2 / DualShock 3 sa mga pad nga nagareport sang tandog bilang bug-os nga presyon (DualShock 4, DualSense, Steam Controller 2015). Samtang naka-enable, ang mga Pressure mapping source sining device nagabasa sang 0% kon wala tandog, sang Lebel sang presyon sang tandog kon nagapahuway ang tandog, kag sang 100% kon gin-click ang pad.</value></data>
@@ -5083,6 +5090,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>I-reset ang output sang mouse</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>I-reset ang absolute nga pointer</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>I-reset ang haptics sang swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>I-reset ang haptics sang click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>I-reset ang sintetiko nga presyon</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>I-reset ang I-enable ang output sang stick / D-pad</value></data>
   <data name="Pad_ResetTouchpadStickMaxRadius" xml:space="preserve"><value>I-reset ang pinakadaku nga radius</value></data>
@@ -5117,6 +5125,8 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>I-reset ang tunga sang region Y</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>I-reset ang I-enable ang haptics sang swipe</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>I-reset ang kusog sang pulse</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>I-reset ang I-enable ang haptics sang click</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>I-reset ang kusog sang click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>I-reset ang I-enable ang synthetic nga pressure</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>I-reset ang lebel sang pressure sang tandog</value></data>
   <data name="Pad_ResetTouchpadGesturesEnabled" xml:space="preserve"><value>I-reset ang naka-enable nga mga gesture</value></data>

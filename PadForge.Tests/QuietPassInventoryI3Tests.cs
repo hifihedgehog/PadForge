@@ -168,6 +168,7 @@ namespace PadForge.Tests
             Own("PadForge.Engine/Touchpad/ShapeRecognizer.cs"),
             Own("PadForge.Engine/Touchpad/AngularMarginRecognizer.cs"),
             Own("PadForge.Engine/Touchpad/SwipeHapticsEvaluator.cs"),
+            Own("PadForge.Engine/Touchpad/ClickHapticsEvaluator.cs"),
             Own("PadForge.Engine/Touchpad/TouchpadGestureAutoArm.cs"),
             Own("PadForge.Engine/Mouse/MouseGestureRecognizer.cs"),
             Own("PadForge.Engine/Mouse/MouseGestureContext.cs"),

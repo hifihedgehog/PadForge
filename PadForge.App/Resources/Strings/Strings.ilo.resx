@@ -1793,7 +1793,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>I-enable ti haptics ti swipe</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Mangipatulod iti ababa a haptic tick tunggal gumaraw ti ramay iti naituding a distansia iti daytoy a pad. Saan nga ag-tick ti panangidisso ti ramay wenno ti panag-click iti pad. Naiddep a kas default.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Pigsa ti pulse</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Pigsa ti tunggal tick. Kanayon a maaramat ti rumble ti ay-ayam no napigpigsa dayta.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Pigsa ti tunggal tick. Iti 100%, ag-tick ti Steam Controller 2026 a kas kapigsa ti bukodna a tick. Iti DualSense wenno DualShock 4, makibingay ti tick kadagiti motor iti rumble ti ay-ayam, ket ti napigpigsa iti dua ti agtokar.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics ti click</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Maysa a click no bumaba ken umngato ti pad</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Mangipatulod iti click iti haptics ti controller no maipindot daytoy a touchpad ken manen no mailukat, kas iti maysa a button. Awan ti bukod a click dagiti pad ti Steam Deck ken ti Steam Controller 2026 bayat a basbasaen ida ti PadForge, isu nga ipasubli daytoy ti rikna ti panagpindot.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>I-enable ti haptics ti click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Mangipatulod iti maysa a click no maipindot daytoy a pad ken maysa pay no mailukat. Naiddep a kas default.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Pigsa ti click</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Pigsa ti tunggal click. Iti 100%, ag-click ti Steam Controller 2026 a kas kapigsa ti bukodna a click. Iti DualSense wenno DualShock 4, makibingay ti click kadagiti motor iti rumble ti ay-ayam, ket ti napigpigsa iti dua ti agtokar.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Synthetic a pressure</value></data>
   <data name="Pad_Touchpad_SyntheticPressureEnabled" xml:space="preserve"><value>I-enable ti synthetic a pressure</value></data>
   <data name="Pad_Touchpad_SyntheticTouchLevel" xml:space="preserve"><value>Level ti pressure ti sagid</value></data>
@@ -1804,6 +1811,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>I-reset ti output ti mouse</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>I-reset ti absolute a pointer</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>I-reset ti haptics ti swipe</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>I-reset ti haptics ti click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>I-reset ti synthetic a pressure</value></data>
   <data name="Pad_ResetTouchpadStickEnabled" xml:space="preserve"><value>I-reset ti Ipalubos ti output ti stick / D-pad</value></data>
   <data name="Pad_ResetTouchpadStickMaxRadius" xml:space="preserve"><value>I-reset ti maximum a radius</value></data>
@@ -1829,6 +1837,8 @@
   <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>I-reset ti tengnga ti rehion Y</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>I-reset ti I-enable ti haptics ti swipe</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>I-reset ti pigsa ti pulse</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>I-reset ti I-enable ti haptics ti click</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>I-reset ti pigsa ti click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>I-reset ti I-enable ti synthetic a pressure</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>I-reset ti level ti pressure ti sagid</value></data>
   <data name="Pad_ResetTouchpadFourWaySwipes" xml:space="preserve"><value>I-reset dagiti swipe iti 4 a direksion</value></data>

@@ -3003,7 +3003,14 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Włącz haptykę przesunięć</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Wysyła krótkie tyknięcie haptyczne za każdym razem, gdy palec pokona ustalony dystans na tym panelu. Położenie palca ani kliknięcie panelu nigdy nie powoduje tyknięcia. Domyślnie wyłączone.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Intensywność impulsu</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Siła każdego tyknięcia. Wibracje z gry zawsze mają pierwszeństwo, gdy są silniejsze.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Siła każdego tyknięcia. Przy 100% Steam Controller 2026 tyka tak mocno, jak robi to sam z siebie. W DualSense lub DualShock 4 tyknięcie dzieli silniki z wibracjami z gry i odtwarzane jest to z nich, które jest silniejsze.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptyka kliknięć</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Kliknięcie, gdy panel opada i wraca</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Odtwarza kliknięcie na haptyce kontrolera, gdy ten panel dotykowy jest wciskany i gdy jest puszczany, jak przycisk. Panele Steam Deck i Steam Controller 2026 nie klikają same, gdy odczytuje je PadForge, więc ta funkcja przywraca naciśnięciu jego odczucie.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Włącz haptykę kliknięć</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Odtwarza jedno kliknięcie, gdy ten panel jest wciskany, i jedno, gdy jest puszczany. Domyślnie wyłączone.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Intensywność kliknięcia</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Siła każdego kliknięcia. Przy 100% Steam Controller 2026 klika tak mocno, jak robi to sam z siebie. W DualSense lub DualShock 4 kliknięcie dzieli silniki z wibracjami z gry i odtwarzane jest to z nich, które jest silniejsze.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Syntetyczny nacisk</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Nacisk dla paneli zgłaszających dotyk jako pełny</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Symuluje przyciski czułe na nacisk z DualShock 2 / DualShock 3 na panelach, które zgłaszają dotyk jako pełny nacisk (DualShock 4, DualSense, Steam Controller 2015). Gdy opcja jest włączona, źródła mapowania Nacisk tego urządzenia odczytują brak dotyku jako 0%, spoczywający dotyk jako Poziom nacisku dotyku, a kliknięcie panelu jako 100%.</value></data>
@@ -3019,6 +3026,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Resetuj wyjście myszy</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Resetuj wskaźnik bezwzględny</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Resetuj haptykę przesunięć</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Resetuj haptykę kliknięć</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Resetuj syntetyczny nacisk</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Resetuj włączenie haptyki przesunięć</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Resetuj intensywność impulsu</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Resetuj włączenie haptyki kliknięć</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Resetuj intensywność kliknięcia</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Resetuj włączenie syntetycznego nacisku</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Resetuj poziom nacisku dotyku</value></data>
 

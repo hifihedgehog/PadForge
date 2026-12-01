@@ -262,7 +262,14 @@ namespace PadForge.Tests
             int armTornDown = armBody.IndexOf("if (s.TornDown || !s.Running) return false;", StringComparison.Ordinal);
             Assert.True(armTornDown > 0 && armTornDown < d1, "ArmTritonPcm must check TornDown before its first TritonPcmConfigWrite");
 
-            Assert.Contains("if (pulseSides != 0 && s.PcmCapable && s.PcmArmed)", hts);
+            int dispatch = hts.IndexOf("private static void DispatchQueuedPulse", StringComparison.Ordinal);
+            Assert.True(dispatch > 0);
+            string dispatchBody = hts.Substring(dispatch, hts.IndexOf("private static void StreamJoyConTick", dispatch, StringComparison.Ordinal) - dispatch);
+            Assert.Contains("if (s.PcmCapable && s.PcmArmed)", dispatchBody);
+            // #622: a tick or a click plays inside an armed stream but never
+            // keeps it armed, so the pad's own effects return when the
+            // stream's content ends.
+            Assert.DoesNotContain("PcmLastContentMs", dispatchBody);
             Assert.Contains("s.PcmPulseEnvLeft = Math.Max(s.PcmPulseEnvLeft,", hts);
             Assert.Contains("s.PcmPulseEnvRight = Math.Max(s.PcmPulseEnvRight,", hts);
         }

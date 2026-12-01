@@ -3003,7 +3003,14 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Bật phản hồi xúc giác khi vuốt</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Phát một nhịp xúc giác ngắn mỗi khi ngón tay di chuyển một khoảng nhất định trên bàn cảm ứng này. Đặt ngón tay xuống hoặc nhấp bàn cảm ứng không bao giờ phát nhịp. Mặc định tắt.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Cường độ xung</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Cường độ của mỗi nhịp. Rung của trò chơi luôn được ưu tiên khi nó mạnh hơn.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Cường độ của mỗi nhịp. Ở 100%, Steam Controller 2026 phát nhịp mạnh bằng chính nhịp của nó. Trên DualSense hoặc DualShock 4, nhịp dùng chung các mô-tơ với rung của trò chơi, và bên nào mạnh hơn sẽ được phát.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Phản hồi xúc giác khi nhấp</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Một tiếng nhấp khi bàn cảm ứng nhấn xuống và nhả lên</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Phát một tiếng nhấp trên phản hồi xúc giác của tay cầm khi bàn cảm ứng này được nhấn xuống và khi được nhả ra, giống như một nút bấm. Bàn cảm ứng của Steam Deck và Steam Controller 2026 không tự phát tiếng nhấp nào khi PadForge đọc chúng, nên tính năng này trả lại cảm giác cho mỗi lần nhấn.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Bật phản hồi xúc giác khi nhấp</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Phát một tiếng nhấp khi bàn cảm ứng này được nhấn xuống và một tiếng khi được nhả ra. Mặc định tắt.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Cường độ nhấp</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Cường độ của mỗi tiếng nhấp. Ở 100%, Steam Controller 2026 nhấp mạnh bằng chính tiếng nhấp của nó. Trên DualSense hoặc DualShock 4, tiếng nhấp dùng chung các mô-tơ với rung của trò chơi, và bên nào mạnh hơn sẽ được phát.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Lực nhấn giả lập</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Lực nhấn cho bàn cảm ứng báo mọi lần chạm là tối đa</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Mô phỏng các nút cảm ứng lực của DualShock 2 / DualShock 3 trên những bàn cảm ứng báo một lần chạm là lực nhấn tối đa (DualShock 4, DualSense, Steam Controller 2015). Khi bật, các nguồn ánh xạ Lực nhấn của thiết bị này đọc không chạm là 0%, chạm nghỉ là Mức lực nhấn khi chạm, và nhấp bàn cảm ứng là 100%.</value></data>
@@ -3019,6 +3026,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Đặt lại đầu ra chuột</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Đặt lại con trỏ tuyệt đối</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Đặt lại phản hồi xúc giác khi vuốt</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Đặt lại phản hồi xúc giác khi nhấp</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Đặt lại lực nhấn giả lập</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Đặt lại Bật phản hồi xúc giác khi vuốt</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Đặt lại cường độ xung</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Đặt lại Bật phản hồi xúc giác khi nhấp</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Đặt lại cường độ nhấp</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Đặt lại Bật lực nhấn giả lập</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Đặt lại mức lực nhấn khi chạm</value></data>
 

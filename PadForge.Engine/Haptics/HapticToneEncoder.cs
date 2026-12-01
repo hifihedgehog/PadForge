@@ -447,52 +447,80 @@ namespace PadForge.Engine.Haptics
         }
 
         // ─────────────────────────────────────────────────────────────
-        //  Triton one-shot tick command (OUTPUT report 0x82, 4 bytes)
-        //  for touchpad swipe ticks (discussion #219).
-        //  Ground truth: SteamlessController, the working Steam-Input-
-        //  feel implementation on the SC 2026. Its movement tick sends
-        //  OUT_HAPTIC_COMMAND 0x82 as [id, side, command, gainDb]
-        //  (SteamController.cpp:320-331) with command
-        //  HAPTIC_COMMAND_TICK = 1 and gain TRACKPAD_MOVE_GAIN_DB = -50
-        //  (:47, :51, :274-277). Layout matches Valve's MsgHapticCommand
-        //  (SDL controller_structs.h:185-191: side u8, command u8,
-        //  gain_db i8) and the side codes match the MsgTriggerHaptic
-        //  comment (:106, "0x01 = L, 0x02 = R, 0x03 = Both") plus
-        //  OpenPuck's captured click [0x82, 01, 01, gain].
+        //  Triton named haptic command (OUTPUT report 0x82, 4 bytes):
+        //  touchpad swipe ticks (discussion #219) and clicks (#622).
+        //  Layout is Valve's MsgHapticCommand (SDL fork
+        //  steam/controller_structs.h:186-190: side u8, command u8,
+        //  gain_db i8), which SDL's Triton driver sends as an output
+        //  report (SDL_hidapi_steam_triton.c:651). The command is Valve's
+        //  haptic_type_t (controller_structs.h:86-95): 1 tick, 2 click.
+        //  The side is an index, not a mask: 0 is the left pad's actuator,
+        //  1 the right pad's and 2 both (sc26re app/src/haptics.c:548-569,
+        //  sc2-research docs/HAPTICS.md:14, and SteamlessController's
+        //  hardware fix cb6b1f3, "this firmware is 0 = left / 1 = right").
+        //  The 0x01 / 0x02 / 0x03 mask in the comment at
+        //  controller_structs.h:106 belongs to the Deck's 0xEA
+        //  MsgTriggerHaptic. Read as an index it played a left-pad tick on
+        //  the right pad and a right-pad tick on both (#622).
+        //  Gains are dB, clamped by the pad to -23..+24 (steam-controller-
+        //  stuff readme.md:99). The ceilings are sc26re's lizard-mode
+        //  levels, the pad's own feel: +2 dB for a tick and +6 dB for a
+        //  click (haptics.c:30-31). Steam sends -3 and -14
+        //  (libvirtualgamepad sc26_usb.h:278) and SteamlessController 0
+        //  and 0 (SteamController.cpp:477-493), both below the ceilings.
         // ─────────────────────────────────────────────────────────────
 
-        public const byte TritonSideLeft = 0x01;
-        public const byte TritonSideRight = 0x02;
+        /// <summary>0x82 side index of the left pad's actuator.</summary>
+        public const byte TritonSideLeftPad = 0;
 
-        /// <summary>The reference tick level: SteamlessController's
-        /// TRACKPAD_MOVE_GAIN_DB (SteamController.cpp:51).</summary>
-        public const int TritonTickBaseGainDb = -50;
+        /// <summary>0x82 side index of the right pad's actuator.</summary>
+        public const byte TritonSideRightPad = 1;
 
-        /// <summary>Intensity → 0x82 tick gain: the reference −50 dB at
-        /// full intensity, tracking the envelope below via 20·log10(amp)
-        /// (the <see cref="AmpToGainDb"/> shape), floored at −90 dB.
-        /// amp ≤ 0 returns −128 (silent).</summary>
-        public static int TritonTickGainDb(float amp)
+        /// <summary>Valve's HAPTIC_TYPE_TICK.</summary>
+        public const byte TritonCommandTick = 1;
+
+        /// <summary>Valve's HAPTIC_TYPE_CLICK.</summary>
+        public const byte TritonCommandClick = 2;
+
+        /// <summary>Tick gain at full intensity: sc26re's
+        /// HAPTICS_LIZARD_TICK_GAIN_DB (haptics.c:30).</summary>
+        public const int TritonTickCeilingDb = 2;
+
+        /// <summary>Click gain at full intensity: sc26re's
+        /// HAPTICS_LIZARD_CLICK_GAIN_DB (haptics.c:31).</summary>
+        public const int TritonClickCeilingDb = 6;
+
+        /// <summary>The lowest gain the pad takes (steam-controller-stuff
+        /// readme.md:99).</summary>
+        public const int TritonGainFloorDb = -23;
+
+        /// <summary>Intensity to 0x82 gain: <paramref name="ceilingDb"/> at
+        /// full intensity and 20 log10(amp) dB below it, floored at
+        /// <see cref="TritonGainFloorDb"/>. Returns null for amp at or
+        /// below 0: nothing is sent, since the floor still plays.</summary>
+        public static int? TritonGainDb(float amp, int ceilingDb)
         {
-            if (amp <= 0f) return -128;
+            if (!(amp > 0f)) return null;
             if (amp > 1f) amp = 1f;
-            double db = TritonTickBaseGainDb + 20.0 * Math.Log10(amp);
-            if (db < -90.0) db = -90.0;
+            double db = ceilingDb + 20.0 * Math.Log10(amp);
+            if (db < TritonGainFloorDb) db = TritonGainFloorDb;
             return (int)Math.Round(db, MidpointRounding.AwayFromZero);
         }
 
-        /// <summary>Encodes the Triton's named tick effect: 0x82
-        /// MsgHapticCommand with command 1 (tick). <paramref name="sideMask"/>
-        /// is 0x01 left, 0x02 right, 0x03 both.</summary>
-        public static byte[] EncodeTritonTickCommand(int sideMask, int gainDb)
+        /// <summary>Encodes one 0x82 MsgHapticCommand for one pad.
+        /// <paramref name="side"/> is <see cref="TritonSideLeftPad"/> or
+        /// <see cref="TritonSideRightPad"/>, and <paramref name="command"/>
+        /// is <see cref="TritonCommandTick"/> or
+        /// <see cref="TritonCommandClick"/>.</summary>
+        public static byte[] EncodeTritonHapticCommand(byte side, byte command, int gainDb)
         {
-            if (gainDb < -128) gainDb = -128;
-            if (gainDb > 127) gainDb = 127;
+            if (gainDb < sbyte.MinValue) gainDb = sbyte.MinValue;
+            if (gainDb > sbyte.MaxValue) gainDb = sbyte.MaxValue;
             return new byte[]
             {
-                0x82,                       // ID_OUT_REPORT_HAPTIC_COMMAND
-                (byte)(sideMask & 0x03),    // side bitmask
-                0x01,                       // HAPTIC_COMMAND_TICK
+                0x82,                // ID_OUT_REPORT_HAPTIC_COMMAND
+                side,                // side index
+                command,             // haptic_type_t
                 (byte)(sbyte)gainDb,
             };
         }

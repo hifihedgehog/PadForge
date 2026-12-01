@@ -3003,7 +3003,14 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>Ota pyyhkäisyhaptiikka käyttöön</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>Antaa lyhyen haptisen naksahduksen aina, kun sormi liikkuu tietyn matkan tällä levyllä. Sormen laskeminen tai levyn napsautus ei koskaan naksahda. Oletuksena pois päältä.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>Pulssin voimakkuus</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Kunkin naksahduksen voimakkuus. Pelin tärinä on aina etusijalla, kun se on voimakkaampi.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Kunkin naksahduksen voimakkuus. Arvolla 100 % Steam Controller 2026 naksahtaa yhtä voimakkaasti kuin itsekseen. DualSense- tai DualShock 4 -ohjaimella naksahdus jakaa moottorit pelin tärinän kanssa, ja voimakkaampi niistä toistetaan.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Napsautushaptiikka</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Napsautus levyn painuessa alas ja noustessa ylös</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Toistaa ohjaimen haptiikalla napsautuksen, kun tätä kosketuslevyä painetaan ja kun se vapautetaan, kuten painikkeessa. Steam Deckin ja Steam Controller 2026 -ohjaimen levyt eivät napsahda itse, kun PadForge lukee niitä, joten tämä palauttaa painallukseen sen tuntuman.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Ota napsautushaptiikka käyttöön</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Toistaa yhden napsautuksen, kun tätä levyä painetaan, ja yhden, kun se vapautetaan. Oletuksena pois päältä.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Napsautuksen voimakkuus</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Kunkin napsautuksen voimakkuus. Arvolla 100 % Steam Controller 2026 napsahtaa yhtä voimakkaasti kuin itsekseen. DualSense- tai DualShock 4 -ohjaimella napsautus jakaa moottorit pelin tärinän kanssa, ja voimakkaampi niistä toistetaan.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>Synteettinen paine</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Paine levyille, jotka ilmoittavat kosketuksen täytenä</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Simuloi DualShock 2- / DualShock 3 -paineherkkiä painikkeita levyillä, jotka ilmoittavat kosketuksen täytenä paineena (DualShock 4, DualSense, Steam Controller 2015). Kun tämä on käytössä, laitteen Paine-määrityslähteet lukevat kosketuksettoman tilan arvona 0 %, lepäävän kosketuksen arvona asetetun kosketuksen painetason ja levyn napsautuksen arvona 100 %.</value></data>
@@ -3019,6 +3026,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>Palauta hiirilähtö</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Palauta absoluuttinen osoitin</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>Palauta pyyhkäisyhaptiikka</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Palauta napsautushaptiikka</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>Palauta synteettinen paine</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3066,6 +3074,8 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>Palauta pyyhkäisyhaptiikan käyttöönotto</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>Palauta pulssin voimakkuus</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Palauta napsautushaptiikan käyttöönotto</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Palauta napsautuksen voimakkuus</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Palauta synteettisen paineen käyttöönotto</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Palauta kosketuksen painetaso</value></data>
 

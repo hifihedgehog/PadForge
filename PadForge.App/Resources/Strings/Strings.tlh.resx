@@ -3004,7 +3004,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>tlham walmoHghach yIchu'</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>'echlet HabvamDaq chuq cherlu'bogh lID nItlh 'ej Hoch poH walmoHghach rIS ngaj qaS. 'echlet Hab Hotlu'DI' pagh 'uylu'DI', not rIS. DuH motlh: chu'Ha'.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>rIS HoS</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Hoch rIS HoS. Quj jelmoHghach HoSqu'chugh, reH Quj jelmoHghach lo'lu'.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Hoch rIS HoS. 100% Daq, rap Steam Controller 2026 rIS HoS rISDaj HoS motlh je. DualSense pagh DualShock 4 Daq, nguSDI'mey lIn rIS Quj jelmoHghach je, 'ej rIS HoS law' Quj jelmoHghach HoS puSchugh rIS lo'lu', pagh Quj jelmoHghach lo'lu'.</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>'echlet Hab rIS walmoHghach</value></data>
+  <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>'echlet Hab 'uylu'DI' rIS, 'uyHa'lu'DI' latlh rIS</value></data>
+  <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>'echlet Habvam 'uylu'DI' 'uyHa'lu'DI' je, SeHjan walmoHghach rISmoH, leQ rur. laDtaHvIS PadForge, rISchaj chenmoHbe' Steam Deck Steam Controller 2026 je 'echlet Habmey. vaj 'uylu'DI', leQ rur 'echlet Hab 'e' jemlu'.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>'echlet Hab rIS walmoHghach yIchu'</value></data>
+  <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>'echlet Habvam 'uylu'DI' wa' rIS chenmoH 'ej 'uyHa'lu'DI' wa' rIS chenmoH. DuH motlh: chu'Ha'.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>'echlet Hab rIS HoS</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Hoch 'echlet Hab rIS HoS. 100% Daq, rap Steam Controller 2026 rIS HoS rISDaj HoS motlh je. DualSense pagh DualShock 4 Daq, nguSDI'mey lIn rIS Quj jelmoHghach je, 'ej rIS HoS law' Quj jelmoHghach HoS puSchugh rIS lo'lu', pagh Quj jelmoHghach lo'lu'.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>lIllu'bogh Surmen</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>Hot naQ ja'bogh 'echlet HabmeyvaD Surmen</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>Hot naQ ja'bogh 'echlet HabmeyDaq (DualShock 4, DualSense, Steam Controller 2015), DualShock 2 / DualShock 3 Surmen leQmey lIl. chu'taHvIS, janvam Surmen neltaHghach Halmey laD: Hotlu'be'DI' 0%, Hotlu'DI' 'uylu'be'DI' Hot Surmen patlh, 'echlet Hab 'uylu'DI' 100%.</value></data>
@@ -3020,6 +3027,7 @@
   <data name="Pad_ResetTouchpadMouse" xml:space="preserve"><value>'eQway' mejmoHghach yImotlhmoH</value></data>
   <data name="Pad_ResetTouchpadPointer" xml:space="preserve"><value>Quv nelbogh ghaSwI' yImotlhmoH</value></data>
   <data name="Pad_ResetTouchpadSwipeHaptics" xml:space="preserve"><value>tlham walmoHghach yImotlhmoH</value></data>
+  <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>'echlet Hab rIS walmoHghach yImotlhmoH</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressure" xml:space="preserve"><value>lIllu'bogh Surmen yImotlhmoH</value></data>
 
   <!-- Per-row Reset tooltips for stick / D-pad card -->
@@ -3067,6 +3075,8 @@
   <!-- Per-row Reset tooltips for swipe-haptics card -->
   <data name="Pad_ResetTouchpadSwipeHapticsEnabled" xml:space="preserve"><value>tlham walmoHghach chu'meH DuH yImotlhmoH</value></data>
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>rIS HoS yImotlhmoH</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>'echlet Hab rIS walmoHghach chu'meH DuH yImotlhmoH</value></data>
+  <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>'echlet Hab rIS HoS yImotlhmoH</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>lIllu'bogh Surmen chu'meH DuH yImotlhmoH</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Hot Surmen patlh yImotlhmoH</value></data>
 

@@ -63,6 +63,25 @@ namespace PadForge.Tests
             Assert.Empty(sentence);
         }
 
+        /// <summary>A switch on a source's line is named in Title Case, as
+        /// Sticky, Flip Output and Start Where Steering Began are. The
+        /// relative axis switch read "This axis moves relatively" (seen in
+        /// the 6.1.0 screenshots).</summary>
+        [Fact]
+        public void EverySwitchOnASourcesLineIsNamedInTitleCase()
+        {
+            var english = English();
+            var page = XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "Views", "PadPage.xaml"));
+            var labels = page.Descendants().Where(e => e.Name.LocalName == "StackPanel" && (string)e.Attribute("Style") == "{StaticResource LineGroup}"
+                    && e.Elements().Any(c => c.Name.LocalName == "CheckBox" && (string)c.Attribute("Style") == "{StaticResource SwitchCheckBox}"))
+                .Select(g => g.Elements().FirstOrDefault(c => c.Name.LocalName == "TextBlock" && (string)c.Attribute("Style") == "{StaticResource LineLabel}"))
+                .Where(t => t != null)
+                .Select(t => Regex.Match((string)t.Attribute("Text") ?? "", @"^\{Binding (\w+),").Groups[1].Value)
+                .Where(k => k.Length > 0).Distinct().ToList();
+            Assert.True(labels.Count >= 5, labels.Count + " switch labels");
+            Assert.Empty(labels.Where(k => LowerWords(english[k]).Any()).Select(k => k + " = " + english[k]));
+        }
+
         [Theory]
         [InlineData("Mapping_AnyDevice")]
         [InlineData("Menu_ClickDefault")]

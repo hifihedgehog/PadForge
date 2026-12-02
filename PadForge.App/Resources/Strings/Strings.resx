@@ -3443,7 +3443,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Mapping_MouseBackToCenter_Tooltip" xml:space="preserve"><value>Once the mouse slows or stops, the stick comes back no faster than this. 0 lets it come back with the mouse.</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Start Where Steering Began</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>With a Steer Input, the stick measures from where the pointer was when steering began, as a stick on a phone’s screen starts where the finger lands. Off, it measures from the center of the pointer’s monitor.</value></data>
-  <data name="Mapping_AxisRelative" xml:space="preserve"><value>This axis moves relatively</value></data>
+  <data name="Mapping_AxisRelative" xml:space="preserve"><value>Moves Relatively</value></data>
   <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>For a trackball or a spinner that reports how far it turned. On, the axis holds a position as Mouse Travel does and takes the travel settings. SDL reads a generic controller through DirectInput, which reads every axis as a position, so this switch says which axes move this way.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Preview</value></data>

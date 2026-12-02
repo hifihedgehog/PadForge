@@ -2050,32 +2050,62 @@ function Close-StrayDialogs {
 # hides or a section switched away, WPF hands the focus to its nearest
 # ancestor that takes it (KeyboardDevice.ReevaluateFocusCallback): a
 # ScrollViewer, or the TabControl that holds the sections, which drew its
-# ring around the whole content pane on 14 frames of the 6.1.0 run. The
-# window takes the focus instead. It can, as the root of its source and a
-# focus scope (Keyboard.IsFocusable), and it has no adorner layer above it,
-# so it draws no ring (AdornerLayer.GetAdornerLayer). False when a pane
-# still holds the focus after that, and Cap refuses the frame.
+# ring around the whole content pane on 14 frames of the 6.1.0 run. A
+# retake that gave the window the focus through UI Automation left the pane
+# holding it on 48 frames. So a mouse button takes it: a click on the
+# sidebar's empty room, which starts nothing, makes the mouse the last input
+# and moves the focus, and the pane's ring goes with its focus. A ring is
+# drawn only for a focus taken while the keyboard was the last input. False
+# when the pane still holds the focus after the click, or the sidebar has no
+# empty room, and Cap refuses the frame.
 function Clear-PaneFocusRing {
     if (-not $script:uiaWin) { return $true }
     $paneTypes = @([System.Windows.Automation.ControlType]::Pane, [System.Windows.Automation.ControlType]::Tab)
-    for ($try = 0; $try -lt 2; $try++) {
-        $focused = $null
-        try { $focused = [System.Windows.Automation.AutomationElement]::FocusedElement } catch { return $true }
-        if (-not $focused) { return $true }
-        $inApp = $false
-        try { $inApp = $focused.Current.ProcessId -eq $script:uiaWin.Current.ProcessId } catch { }
-        if (-not $inApp) { return $true }
-        $type = $null
-        try { $type = $focused.Current.ControlType } catch { return $true }
-        if ($paneTypes -notcontains $type) { return $true }
-        if ($try -gt 0) { return $false }
-        $what = ""
-        try { $what = "{0} '{1}'" -f $focused.Current.ClassName, $focused.Current.AutomationId } catch { }
-        Write-Host "  .. a pane held the keyboard focus ($what), so the window takes it" -ForegroundColor DarkGray
-        try { $script:uiaWin.SetFocus() } catch { return $false }
-        [void][UiSettle]::Wait([IntPtr]$script:hwnd, 300, 20, 48, 0.35)
+    $focused = $null
+    try { $focused = [System.Windows.Automation.AutomationElement]::FocusedElement } catch { return $true }
+    if (-not $focused) { return $true }
+    $inApp = $false
+    try { $inApp = $focused.Current.ProcessId -eq $script:uiaWin.Current.ProcessId } catch { }
+    if (-not $inApp) { return $true }
+    $type = $null
+    try { $type = $focused.Current.ControlType } catch { return $true }
+    if ($paneTypes -notcontains $type) { return $true }
+    $what = ""
+    try { $what = "{0} '{1}'" -f $focused.Current.ClassName, $focused.Current.AutomationId } catch { }
+    $spot = Get-SidebarRestPoint
+    if (-not $spot) {
+        Write-Host "  !! a pane holds the keyboard focus ($what), and the sidebar has no empty room to click" -ForegroundColor Yellow
+        return $false
     }
-    return $false
+    Write-Host "  .. a pane held the keyboard focus ($what), so a click on the sidebar's empty room at ($($spot.X),$($spot.Y)) takes it" -ForegroundColor DarkGray
+    Click-At $spot.X $spot.Y
+    [void][UiSettle]::Wait([IntPtr]$script:hwnd, 300, 20, 48, 0.35)
+    $now = $null
+    try { $now = [System.Windows.Automation.AutomationElement]::FocusedElement } catch { }
+    if ($now -and [System.Windows.Automation.Automation]::Compare($now, $focused)) { return $false }
+    return $true
+}
+
+# A point of the sidebar's empty room, between its last item and the footer
+# that holds Settings and About: a click there starts nothing. Null when the
+# room is under 40 px tall.
+function Get-SidebarRestPoint {
+    $list = Get-SidebarList
+    $foot = Get-SidebarFooter
+    if (-not $list -or -not $foot) { return $null }
+    $fr = Get-Rect $foot
+    if ($null -eq $fr) { return $null }
+    $bottom = $null
+    try {
+        foreach ($k in @($list.FindAll($TC, [System.Windows.Automation.Condition]::TrueCondition))) {
+            $kr = Get-Rect $k
+            if ($null -ne $kr -and ($null -eq $bottom -or ($kr.Y + $kr.Height) -gt $bottom)) { $bottom = $kr.Y + $kr.Height }
+        }
+    } catch { return $null }
+    if ($null -eq $bottom -or ($fr.Y - $bottom) -lt 40) { return $null }
+    $lr = Get-Rect $list
+    $x = if ($null -ne $lr) { [int]($lr.X + 40) } else { [int]($fr.X + 40) }
+    return @{ X = $x; Y = [int](($bottom + $fr.Y) / 2) }
 }
 
 # -SavePath writes the frame there instead of into the docs folder, for a

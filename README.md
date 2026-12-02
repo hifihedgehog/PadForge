@@ -28,7 +28,7 @@ PadForge is for sim racers running wheels in games that only understand Xbox con
 
 <p align="center"><b>16</b> virtual controllers at once · <b>2,721</b> devices known by USB identity · <b>344</b> device profiles · polling up to <b>10,000 Hz</b> · <b>$0</b> forever</p>
 
-<p align="center">Something not working, on Windows on ARM or anywhere else? Tell us right away: <a href="https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a">start a Q&amp;A discussion</a> with a snapshot from <b>Save Snapshot</b> on the Diagnostics card in Settings, or ask on <a href="https://discord.gg/qawTZHVhNH">Discord</a>.</p>
+<p align="center">Something not working, on Windows on ARM or anywhere else? Tell us right away: <a href="https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a">start a Q&amp;A discussion</a> with a snapshot from <b>Save a Snapshot</b> on the Diagnostics card in Settings, or ask on <a href="https://discord.gg/qawTZHVhNH">Discord</a>.</p>
 
 ![Home, with the engine's card and a card for each virtual controller](screenshots/dashboard.jpg)
 

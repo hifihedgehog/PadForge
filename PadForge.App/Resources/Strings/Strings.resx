@@ -4598,6 +4598,8 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="About_WineDesc" xml:space="preserve"><value>How DirectInput reads a HID game controller, behind steering with a relative axis and a recording’s second reader. Read as documentation only, no code ships.</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="About_CPythonDesc" xml:space="preserve"><value>How a Python plugin or script is started when its file names no program, through the py launcher. Read as documentation only, no code ships.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader references</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>The SDL fork’s Vader 3 and Vader 3 Pro motion, from fishchev’s vader-3-pro-gyro (no license published) and openflydigi’s notes (MIT). Documentation only, no code ships.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Documentation for the Wii pairing ceremony, the speaker ADPCM, the sideways and upright Wii Remote orientation, the stick-gate model and its storage format, and the gyro axis convention. Read as documentation only, no GPL code ships.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>

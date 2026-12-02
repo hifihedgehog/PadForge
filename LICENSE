@@ -803,6 +803,12 @@ Protocol documentation references (no code from these projects ships)
   FFmpeg (https://github.com/FFmpeg/FFmpeg, LGPL-2.1-or-later): the Wii
   Remote speaker's ADPCM nibble order, and the SBC decoder that checked the
   DualShock 4 encoder in testing.
+  Flydigi Vader references: the SDL fork's Vader 3 and Vader 3 Pro motion.
+  The report bytes and the accelerometer's 4096 per g, from fishchev's
+  vader-3-pro-gyro (https://github.com/fishchev/vader-3-pro-gyro, no
+  license published). The device table and the factory both pads share,
+  from openflydigi's notes (https://github.com/mkaliaha/openflydigi, MIT).
+  The Apex 4 dongle's name, from flydigi-apex4-linux.
   Gamepad Battery Monitor (https://github.com/fruel/GamepadBatteryMonitor,
   MIT): the low-battery notification rule and the Identify rumble pattern.
   GunCon references: the GunCon 2 reports behind the SDL fork's driver and

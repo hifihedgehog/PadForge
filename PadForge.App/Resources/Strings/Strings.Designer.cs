@@ -1939,6 +1939,8 @@ public class Strings : INotifyPropertyChanged
     public string About_WineDesc => Get("About_WineDesc");
     public string About_CPython => Get("About_CPython");
     public string About_CPythonDesc => Get("About_CPythonDesc");
+    public string About_FlydigiVaderRefs => Get("About_FlydigiVaderRefs");
+    public string About_FlydigiVaderRefsDesc => Get("About_FlydigiVaderRefsDesc");
     public string About_Dolphin => Get("About_Dolphin");
     public string About_DolphinDesc => Get("About_DolphinDesc");
     public string About_Ds4Windows => Get("About_Ds4Windows");

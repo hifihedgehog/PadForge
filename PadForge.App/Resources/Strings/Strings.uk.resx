@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Закривати в системний трей</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge продовжує працювати, коли ви натискаєте «Закрити» або Alt+F4. Щоб вийти, скористайтеся пунктом «Вихід» у меню системного трею.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Після згортання вікна PadForge залишається в області сповіщень, а не на панелі завдань.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Вікно залишається прихованим, коли PadForge запускається. Програма працює і виконує прив'язки як зазвичай.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Запускає PadForge у системному треї або згорнутим на панелі завдань, коли вимкнено «Згортати в системний трей». Програма працює і виконує прив'язки як зазвичай.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Автоматично запускати PadForge, коли ви входите у Windows. Поки це ввімкнено, PadForge також запускається без запиту Windows з ярлика, скрипту чи іншої програми.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge запущено з {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge не зміг створити блокування, яке не дає запустити другу копію, тому не запустився.</value></data>
@@ -1775,7 +1775,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Правий тригер</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Поміняти місцями мотори лівого й правого тригерів</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Перетворювати вібрації адаптивних тригерів</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Коли гра керує цим слотом як віртуальним DualSense або ігровий мод надсилає ефекти тригерів, вібраційні ефекти адаптивних тригерів відтворюються на моторах імпульсних тригерів цього контролера. Ефекти опору не мають вібраційного відповідника й ігноруються.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Коли гра керує цим слотом як віртуальним DualSense, ігровий мод надсилає ефекти тригерів або макрос відтворює Ефект адаптивного тригера, вібраційні ефекти адаптивних тригерів відтворюються на моторах імпульсних тригерів цього контролера. Ефекти опору не мають вібраційного відповідника й ігноруються.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} задає ці тригери. Налаштування тут повернуться після зупинки.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} надсилає ефекти тригерів. Якщо ввімкнено «Перетворювати вібрації адаптивних тригерів», їхні вібрації відтворюються тут.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} задає це підсвічування. Налаштування тут повернуться після зупинки.</value></data>
@@ -2032,7 +2032,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Згладжування</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Розподілити екран по підсвічуванню цього пристрою</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows наразі утримує екран, тому індикатор зберігає останній колір.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge зараз не може зчитати екран цього ПК і продовжує спроби. Збереження знімка в налаштуваннях фіксує причину.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge зараз не може зчитати екран цього ПК і продовжує спроби. Причину фіксує «Зберегти знімок» у налаштуваннях.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Скинути дисплей</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Скинути область екрана</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Скинути лівий край</value></data>
@@ -4513,9 +4513,12 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Готово. Від'єднайте контролер і натисніть кнопку PS. Він з'явиться у списку пристроїв.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>DualShock 3 не знайдено на USB. Підключіть його кабелем USB і спробуйте ще раз.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows не встановить USB-драйвер PadForge для DualShock 3, бо сертифікат його підпису не є довіреним на цьому ПК.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows відхилив USB-драйвер PadForge на цьому ПК, і власний драйвер WinUSB від Windows також не взяв контролер.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Не вдалося встановити драйвер Bluetooth для контролерів PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Немає доступного радіомодуля Bluetooth. Увімкніть Bluetooth і спробуйте ще раз. Створення пари потрібне лише для бездротової гри. Контролер, підключений кабелем, працює без нього.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Створення пари не завершено. Крок, на якому сталася помилка, показано вище.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows не зміг повторно завантажити драйвер Bluetooth, бо вилучений пристрій Bluetooth досі тримають відкритим: {0}. Закрийте або перезапустіть кожен із них і спробуйте ще раз.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows не зміг повторно завантажити драйвер Bluetooth, бо якась програма досі тримає відкритим вилучений пристрій Bluetooth. Закрийте програми, які відтворюють звук або використовують Bluetooth, і спробуйте ще раз.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Закрити</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Мітки NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Прикладіть мітку до зчитувача й назвіть її. Вона стане кнопкою, яку можна прив'язати.</value></data>
@@ -5194,7 +5197,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Вилучити залишковий запис шару «{0}»? Ваші базові прив'язки й макроси не буде змінено.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Залишити</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Очищення застарілих драйверів</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 використовує HIDMaestro і більше не потребує застарілих драйверів: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge використовує HIDMaestro і більше не потребує застарілих драйверів: {0}.
 
 Видалити їх зараз за допомогою PadForge? Для цього потрібні права адміністратора, і це може тривати деякий час.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Під час очищення сталася помилка: {0}</value></data>
@@ -6161,7 +6164,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Заданий час</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>До зупинки</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Час</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Відтворюється на кожному DualSense і DualSense Edge на цьому слоті. Власний ефект тригера гри та ефект ігрового мода мають пріоритет, а налаштування картки «Адаптивні тригери» повертається, коли ефект закінчується. Зони йдуть від 0 у спокої до 9 при повному натисканні. Лук, Галоп і Механізм не є офіційними ефектами DualSense, і оновлення прошивки може їх прибрати. На контролерах Xbox з увімкненим параметром «Перетворювати вібрації адаптивних тригерів» вібраційні ефекти відчуваються як вібрація тригера.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Відтворюється на кожному DualSense, DualSense Edge і Flydigi Apex на цьому слоті. Власний ефект тригера гри та ефект ігрового мода мають пріоритет, а налаштування картки «Адаптивні тригери» повертається, коли ефект закінчується. Зони йдуть від 0 у спокої до 9 при повному натисканні. Лук, Галоп і Механізм не є офіційними ефектами DualSense, і оновлення прошивки може їх прибрати. На контролерах Xbox з увімкненим параметром «Перетворювати вібрації адаптивних тригерів» вібраційні ефекти відчуваються як вібрація тригера.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} ({1}), {2} мс</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} ({1}), поки утримується</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ({1}), до зупинки</value></data>

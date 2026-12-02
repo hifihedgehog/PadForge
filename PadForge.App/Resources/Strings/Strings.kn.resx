@@ -1062,7 +1062,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>ಸಿಸ್ಟಮ್ ಟ್ರೇಗೆ ಮುಚ್ಚಿ</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ನೀವು ಮುಚ್ಚು ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಅಥವಾ Alt+F4 ಒತ್ತಿದಾಗ PadForge ಚಾಲನೆಯಲ್ಲಿರಲಿ. ನಿರ್ಗಮಿಸಲು ಸಿಸ್ಟಮ್ ಟ್ರೇ ಮೆನುವಿನಲ್ಲಿ ನಿರ್ಗಮಿಸು ಬಳಸಿ.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ನೀವು ವಿಂಡೋವನ್ನು ಮಿನಿಮೈಸ್ ಮಾಡಿದಾಗ PadForge ಅನ್ನು ಟಾಸ್ಕ್‌ಬಾರ್‌ನಲ್ಲಿ ಅಲ್ಲ, ಅಧಿಸೂಚನಾ ಪ್ರದೇಶದಲ್ಲಿ ಇರಿಸಿ.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ಪ್ರಾರಂಭವಾದಾಗ ವಿಂಡೋ ಮರೆಯಾಗಿರಲಿ. ಅದು ಎಂದಿನಂತೆ ಚಲಿಸುತ್ತದೆ ಮತ್ತು ಮ್ಯಾಪ್ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ಅನ್ನು ಸಿಸ್ಟಮ್ ಟ್ರೇಯಲ್ಲಿ ಪ್ರಾರಂಭಿಸಿ, ಅಥವಾ ಸಿಸ್ಟಮ್ ಟ್ರೇಗೆ ಮಿನಿಮೈಸ್ ಮಾಡಿ ಆಫ್ ಇದ್ದಾಗ ಟಾಸ್ಕ್‌ಬಾರ್‌ನಲ್ಲಿ ಮಿನಿಮೈಸ್ ಮಾಡಿ ಪ್ರಾರಂಭಿಸಿ. ಅದು ಎಂದಿನಂತೆ ಚಲಿಸುತ್ತದೆ ಮತ್ತು ಮ್ಯಾಪ್ ಮಾಡುತ್ತದೆ.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ನೀವು Windows ಗೆ ಸೈನ್ ಇನ್ ಆದಾಗ PadForge ತಾನಾಗಿ ಪ್ರಾರಂಭವಾಗಲಿ. ಇದು ಆನ್ ಇರುವಾಗ, ಶಾರ್ಟ್‌ಕಟ್, ಸ್ಕ್ರಿಪ್ಟ್ ಅಥವಾ ಇನ್ನೊಂದು ಪ್ರೋಗ್ರಾಂನಿಂದಲೂ PadForge Windows ನ ಪ್ರಾಂಪ್ಟ್ ಇಲ್ಲದೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} ನಿಂದ ಚಲಿಸುತ್ತಿದೆ.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ಒಂದೇ ಪ್ರತಿ ಚಲಿಸುವಂತೆ ಮಾಡುವ ಲಾಕ್ ಅನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದು ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ.</value></data>
@@ -1773,7 +1773,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>ಬಲ ಟ್ರಿಗರ್</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>ಎಡ ಮತ್ತು ಬಲ ಟ್ರಿಗರ್ ಮೋಟಾರ್‌ಗಳನ್ನು ಅದಲುಬದಲು ಮಾಡಿ</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>ಅಡಾಪ್ಟಿವ್ ಟ್ರಿಗರ್ ಕಂಪನಗಳನ್ನು ಅನುವಾದಿಸಿ</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ಆಟವು ಈ ಸ್ಲಾಟ್ ಅನ್ನು ವರ್ಚುವಲ್ DualSense ಆಗಿ ನಡೆಸಿದಾಗ ಅಥವಾ ಗೇಮ್ ಮಾಡ್ ಟ್ರಿಗರ್ ಪರಿಣಾಮಗಳನ್ನು ಕಳುಹಿಸಿದಾಗ, ಕಂಪನ-ಶೈಲಿಯ ಅಡಾಪ್ಟಿವ್ ಟ್ರಿಗರ್ ಪರಿಣಾಮಗಳು ಈ ಕಂಟ್ರೋಲರ್‌ನ ಇಂಪಲ್ಸ್ ಟ್ರಿಗರ್ ಮೋಟಾರ್‌ಗಳಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತವೆ. ಪ್ರತಿರೋಧ-ಶೈಲಿಯ ಪರಿಣಾಮಗಳಿಗೆ ಕಂಪನ ಸಮಾನತೆ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಅವನ್ನು ನಿರ್ಲಕ್ಷಿಸಲಾಗುತ್ತದೆ.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ಆಟವು ಈ ಸ್ಲಾಟ್ ಅನ್ನು ವರ್ಚುವಲ್ DualSense ಆಗಿ ನಡೆಸಿದಾಗ ಗೇಮ್ ಮಾಡ್ ಟ್ರಿಗರ್ ಪರಿಣಾಮಗಳನ್ನು ಕಳುಹಿಸಿದಾಗ ಅಥವಾ ಮ್ಯಾಕ್ರೊ ಅಡಾಪ್ಟಿವ್ ಟ್ರಿಗರ್ ಪರಿಣಾಮವನ್ನು ಪ್ಲೇ ಮಾಡಿದಾಗ, ಕಂಪನ-ಶೈಲಿಯ ಅಡಾಪ್ಟಿವ್ ಟ್ರಿಗರ್ ಪರಿಣಾಮಗಳು ಈ ಕಂಟ್ರೋಲರ್‌ನ ಇಂಪಲ್ಸ್ ಟ್ರಿಗರ್ ಮೋಟಾರ್‌ಗಳಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತವೆ. ಪ್ರತಿರೋಧ-ಶೈಲಿಯ ಪರಿಣಾಮಗಳಿಗೆ ಕಂಪನ ಸಮಾನತೆ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಅವನ್ನು ನಿರ್ಲಕ್ಷಿಸಲಾಗುತ್ತದೆ.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ಈ ಟ್ರಿಗರ್‌ಗಳನ್ನು ಹೊಂದಿಸುತ್ತಿದೆ. ಅದು ನಿಲ್ಲಿಸಿದಾಗ ಇಲ್ಲಿನ ಸೆಟ್ಟಿಂಗ್ಸ್ ಮರಳುತ್ತವೆ.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ಟ್ರಿಗರ್ ಪರಿಣಾಮಗಳನ್ನು ಕಳುಹಿಸುತ್ತಿದೆ. ಅಡಾಪ್ಟಿವ್ ಟ್ರಿಗರ್ ಕಂಪನಗಳನ್ನು ಅನುವಾದಿಸಿ ಆನ್ ಇದ್ದಾಗ, ಅವುಗಳ ಕಂಪನಗಳು ಇಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತವೆ.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ಈ ಲೈಟ್‌ಗಳನ್ನು ಹೊಂದಿಸುತ್ತಿದೆ. ಅದು ನಿಲ್ಲಿಸಿದಾಗ ಇಲ್ಲಿನ ಸೆಟ್ಟಿಂಗ್ಸ್ ಮರಳುತ್ತವೆ.</value></data>
@@ -4509,9 +4509,12 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Ds3Pair_Success" xml:space="preserve"><value>ಸಿದ್ಧ. ಕಂಟ್ರೋಲರ್ ಅನ್‌ಪ್ಲಗ್ ಮಾಡಿ ಮತ್ತು PS ಬಟನ್ ಒತ್ತಿ. ಅದು ನಿಮ್ಮ ಸಾಧನ ಪಟ್ಟಿಯಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-ಯಲ್ಲಿ ಯಾವುದೇ DualShock 3 ಕಂಡುಬಂದಿಲ್ಲ. USB ಕೇಬಲ್‌ನಿಂದ ಸಂಪರ್ಕಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows, PadForge-ನ DualShock 3 USB ಡ್ರೈವರ್ ಅನ್ನು ಸ್ಥಾಪಿಸುವುದಿಲ್ಲ, ಏಕೆಂದರೆ ಅದರ ಸೈನಿಂಗ್ ಪ್ರಮಾಣಪತ್ರ ಈ PC-ಯಲ್ಲಿ ವಿಶ್ವಾಸಾರ್ಹವಲ್ಲ.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows ಈ PC-ಯಲ್ಲಿ PadForge-ನ USB ಡ್ರೈವರ್ ಅನ್ನು ತಿರಸ್ಕರಿಸಿತು, ಮತ್ತು Windows ನ ಸ್ವಂತ WinUSB ಡ್ರೈವರ್ ಕೂಡ ಕಂಟ್ರೋಲರ್ ಅನ್ನು ತೆಗೆದುಕೊಳ್ಳಲಿಲ್ಲ.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation ಕಂಟ್ರೋಲರ್‌ಗಳ ಬ್ಲೂಟೂತ್ ಡ್ರೈವರ್ ಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>ಯಾವುದೇ ಬ್ಲೂಟೂತ್ ರೇಡಿಯೊ ಲಭ್ಯವಿಲ್ಲ. ಬ್ಲೂಟೂತ್ ಆನ್ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ಜೋಡಣೆ ವೈರ್‌ಲೆಸ್ ಆಟಕ್ಕೆ ಮಾತ್ರ ಬೇಕು. ಕೇಬಲ್ ಸಂಪರ್ಕದ ಕಂಟ್ರೋಲರ್ ಅದಿಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ಜೋಡಣೆ ಪೂರ್ಣಗೊಳ್ಳಲಿಲ್ಲ. ವಿಫಲವಾದ ಹಂತವನ್ನು ಮೇಲೆ ತೋರಿಸಲಾಗಿದೆ.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ತನ್ನ ಬ್ಲೂಟೂತ್ ಡ್ರೈವರ್ ಅನ್ನು ಮರುಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಏಕೆಂದರೆ ತೆಗೆದುಹಾಕಿದ ಬ್ಲೂಟೂತ್ ಸಾಧನವನ್ನು ಇನ್ನೂ ಇವು ತೆರೆದಿಟ್ಟುಕೊಂಡಿವೆ: {0}. ಪ್ರತಿಯೊಂದನ್ನೂ ಮುಚ್ಚಿ ಅಥವಾ ಮರುಪ್ರಾರಂಭಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ತನ್ನ ಬ್ಲೂಟೂತ್ ಡ್ರೈವರ್ ಅನ್ನು ಮರುಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಏಕೆಂದರೆ ಒಂದು ಪ್ರೋಗ್ರಾಂ ಇನ್ನೂ ತೆಗೆದುಹಾಕಿದ ಬ್ಲೂಟೂತ್ ಸಾಧನವನ್ನು ತೆರೆದಿಟ್ಟುಕೊಂಡಿದೆ. ಧ್ವನಿ ಪ್ಲೇ ಮಾಡುವ ಅಥವಾ ಬ್ಲೂಟೂತ್ ಬಳಸುವ ಪ್ರೋಗ್ರಾಂಗಳನ್ನು ಮುಚ್ಚಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>ಮುಚ್ಚು</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ಟ್ಯಾಗ್‌ಗಳು</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>ರೀಡರ್ ಮೇಲೆ ಟ್ಯಾಗ್ ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು ಅದಕ್ಕೆ ಹೆಸರಿಡಿ. ಅದು ನೀವು ಮ್ಯಾಪ್ ಮಾಡಬಹುದಾದ ಬಟನ್ ಆಗುತ್ತದೆ.</value></data>
@@ -5190,7 +5193,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>ಉಳಿದಿರುವ "{0}" ಲೇಯರ್ ನಮೂದನ್ನು ತೆಗೆದುಹಾಕಬೇಕೆ? ನಿಮ್ಮ ಬೇಸ್ ಮ್ಯಾಪಿಂಗ್‌ಗಳು ಮತ್ತು ಮ್ಯಾಕ್ರೋಗಳನ್ನು ಮುಟ್ಟಲಾಗುವುದಿಲ್ಲ.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>ಇರಿಸು</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>ಹಳೆಯ ಡ್ರೈವರ್ ಸ್ವಚ್ಛತೆ</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 HIDMaestro ಬಳಸುತ್ತದೆ ಮತ್ತು ಇನ್ನು ಮುಂದೆ ಹಳೆಯ ಡ್ರೈವರ್(ಗಳು) ಬೇಕಿಲ್ಲ: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro ಬಳಸುತ್ತದೆ ಮತ್ತು ಇನ್ನು ಮುಂದೆ ಹಳೆಯ ಡ್ರೈವರ್(ಗಳು) ಬೇಕಿಲ್ಲ: {0}.
 
 PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಕೆ? ಇದಕ್ಕೆ ಎತ್ತರಿಸಿದ ಅನುಮತಿ ಬೇಕು ಮತ್ತು ಸ್ವಲ್ಪ ಸಮಯ ತಗಲಬಹುದು.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>ಸ್ವಚ್ಛಗೊಳಿಸುವಾಗ ದೋಷ ಎದುರಾಯಿತು: {0}</value></data>
@@ -6170,7 +6173,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>ನಿಗದಿತ ಸಮಯಕ್ಕೆ</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>ನಿಲ್ಲಿಸುವವರೆಗೆ</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>ಸಮಯ</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ನ ಪ್ರತಿ DualSense ಮತ್ತು DualSense Edge ನಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತದೆ. ಗೇಮ್‌ನ ಸ್ವಂತ ಟ್ರಿಗರ್ ಪರಿಣಾಮ ಮತ್ತು ಗೇಮ್ ಮಾಡ್‌ನ ಪರಿಣಾಮಕ್ಕೆ ಆದ್ಯತೆ ಇದೆ, ಮತ್ತು ಪರಿಣಾಮ ಮುಗಿದಾಗ ಅಡಾಪ್ಟಿವ್ ಟ್ರಿಗರ್‌ಗಳ ಕಾರ್ಡ್‌ನ ಸೆಟ್ಟಿಂಗ್ ಮರಳುತ್ತದೆ. ವಲಯಗಳು ವಿಶ್ರಾಂತಿಯಲ್ಲಿ 0 ರಿಂದ ಪೂರ್ಣ ಒತ್ತುವಿಕೆಯಲ್ಲಿ 9 ರವರೆಗೆ ಇರುತ್ತವೆ. ಬಿಲ್ಲು, ಓಟ ಮತ್ತು ಯಂತ್ರ DualSense ನ ಅಧಿಕೃತ ಪರಿಣಾಮಗಳಲ್ಲ, ಮತ್ತು ಫರ್ಮ್‌ವೇರ್ ಅಪ್‌ಡೇಟ್ ಅವುಗಳನ್ನು ತೆಗೆದುಹಾಕಬಹುದು. ಅಡಾಪ್ಟಿವ್ ಟ್ರಿಗರ್ ಕಂಪನಗಳನ್ನು ಅನುವಾದಿಸಿ ಆನ್ ಇರುವ Xbox ಕಂಟ್ರೋಲರ್‌ಗಳು ಕಂಪಿಸುವ ಪರಿಣಾಮಗಳನ್ನು ಟ್ರಿಗರ್ ಕಂಪನವಾಗಿ ಅನುಭವಿಸುತ್ತವೆ.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ನ ಪ್ರತಿ DualSense, DualSense Edge ಮತ್ತು Flydigi Apex ನಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತದೆ. ಗೇಮ್‌ನ ಸ್ವಂತ ಟ್ರಿಗರ್ ಪರಿಣಾಮ ಮತ್ತು ಗೇಮ್ ಮಾಡ್‌ನ ಪರಿಣಾಮಕ್ಕೆ ಆದ್ಯತೆ ಇದೆ, ಮತ್ತು ಪರಿಣಾಮ ಮುಗಿದಾಗ ಅಡಾಪ್ಟಿವ್ ಟ್ರಿಗರ್‌ಗಳ ಕಾರ್ಡ್‌ನ ಸೆಟ್ಟಿಂಗ್ ಮರಳುತ್ತದೆ. ವಲಯಗಳು ವಿಶ್ರಾಂತಿಯಲ್ಲಿ 0 ರಿಂದ ಪೂರ್ಣ ಒತ್ತುವಿಕೆಯಲ್ಲಿ 9 ರವರೆಗೆ ಇರುತ್ತವೆ. ಬಿಲ್ಲು, ಓಟ ಮತ್ತು ಯಂತ್ರ DualSense ನ ಅಧಿಕೃತ ಪರಿಣಾಮಗಳಲ್ಲ, ಮತ್ತು ಫರ್ಮ್‌ವೇರ್ ಅಪ್‌ಡೇಟ್ ಅವುಗಳನ್ನು ತೆಗೆದುಹಾಕಬಹುದು. ಅಡಾಪ್ಟಿವ್ ಟ್ರಿಗರ್ ಕಂಪನಗಳನ್ನು ಅನುವಾದಿಸಿ ಆನ್ ಇರುವ Xbox ಕಂಟ್ರೋಲರ್‌ಗಳು ಕಂಪಿಸುವ ಪರಿಣಾಮಗಳನ್ನು ಟ್ರಿಗರ್ ಕಂಪನವಾಗಿ ಅನುಭವಿಸುತ್ತವೆ.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1} ನಲ್ಲಿ {0}, {2} ಮಿಸೆ ಕಾಲ</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1} ನಲ್ಲಿ {0}, ಒತ್ತಿ ಹಿಡಿದಿರುವಾಗ</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1} ನಲ್ಲಿ {0}, ನಿಲ್ಲಿಸುವವರೆಗೆ</value></data>

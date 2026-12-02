@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Đóng xuống khay hệ thống</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Giữ PadForge chạy khi bạn nhấp Đóng hoặc nhấn Alt+F4. Dùng Thoát trong menu khay hệ thống để thoát hẳn.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Giữ PadForge trong vùng thông báo khi bạn thu nhỏ cửa sổ, thay vì trên thanh tác vụ.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Giữ cửa sổ ẩn khi PadForge khởi động. Chương trình vẫn chạy và ánh xạ như thường.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Khởi động PadForge trong khay hệ thống, hoặc ở dạng thu nhỏ trên thanh tác vụ khi Thu nhỏ xuống khay hệ thống đang tắt. Chương trình vẫn chạy và ánh xạ như thường.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tự động khởi động PadForge khi bạn đăng nhập Windows. Khi mục này bật, PadForge cũng khởi động mà không có lời nhắc của Windows từ một lối tắt, một tập lệnh hoặc chương trình khác.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge chạy từ {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge không tạo được khóa để chỉ cho một bản chạy duy nhất, nên đã không khởi động.</value></data>
@@ -1909,7 +1909,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Cò phải</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Hoán đổi mô-tơ cò trái và phải</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Chuyển đổi rung của cò thích ứng</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Khi trò chơi điều khiển khe này như một DualSense ảo, hoặc một mod trò chơi gửi hiệu ứng cò, các hiệu ứng cò thích ứng kiểu rung sẽ phát trên mô-tơ cò xung lực của tay cầm này. Các hiệu ứng kiểu lực cản không có dạng rung tương đương nên bị bỏ qua.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Khi trò chơi điều khiển khe này như một DualSense ảo, một mod trò chơi gửi hiệu ứng cò hoặc một macro phát Hiệu ứng cò thích ứng, các hiệu ứng cò thích ứng kiểu rung sẽ phát trên mô-tơ cò xung lực của tay cầm này. Các hiệu ứng kiểu lực cản không có dạng rung tương đương nên bị bỏ qua.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} đang đặt các cò này. Thiết lập ở đây sẽ trở lại khi nó dừng.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} đang gửi hiệu ứng cò. Khi bật Chuyển đổi rung của cò thích ứng, các rung động của chúng sẽ phát ở đây.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} đang đặt các đèn này. Thiết lập ở đây sẽ trở lại khi nó dừng.</value></data>
@@ -2166,7 +2166,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Làm mượt</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Trải màn hình ra các đèn của thiết bị này</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows đang tạm giữ màn hình nên đèn giữ màu cuối cùng.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge hiện không đọc được màn hình trên PC này và vẫn đang thử lại. Lưu ảnh chụp nhanh trong Thiết lập sẽ ghi lại lý do.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge hiện không đọc được màn hình trên PC này và vẫn đang thử lại. Lưu một ảnh chụp nhanh trong Thiết lập sẽ ghi lại lý do.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Đặt lại màn hình hiển thị</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Đặt lại vùng màn hình</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Đặt lại cạnh trái</value></data>
@@ -4638,9 +4638,12 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Sẵn sàng. Hãy rút tay cầm ra rồi nhấn nút PS. Nó sẽ xuất hiện trong danh sách thiết bị của bạn.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Không tìm thấy DualShock 3 nào trên USB. Hãy kết nối nó bằng cáp USB rồi thử lại.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows sẽ không cài đặt trình điều khiển USB của PadForge cho DualShock 3, vì chứng chỉ ký của nó không được tin cậy trên PC này.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows đã từ chối trình điều khiển USB của PadForge trên PC này, và trình điều khiển WinUSB của chính Windows cũng không nhận tay cầm.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Không cài đặt được trình điều khiển Bluetooth cho tay cầm PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Không có bộ thu phát Bluetooth nào khả dụng. Hãy bật Bluetooth rồi thử lại. Chỉ cần ghép đôi khi chơi không dây. Tay cầm kết nối bằng cáp vẫn hoạt động mà không cần ghép đôi.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Ghép đôi chưa hoàn tất. Bước bị lỗi được hiển thị ở trên.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows không nạp lại được trình điều khiển Bluetooth, vì một thiết bị Bluetooth đã gỡ vẫn đang bị giữ mở bởi: {0}. Hãy thoát hoặc khởi động lại từng mục, rồi thử lại.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows không nạp lại được trình điều khiển Bluetooth, vì có chương trình vẫn đang giữ mở một thiết bị Bluetooth đã gỡ. Hãy thoát các chương trình phát âm thanh hoặc dùng Bluetooth, rồi thử lại.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Đóng</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Thẻ NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Chạm một thẻ vào đầu đọc và đặt tên cho nó. Thẻ trở thành một nút mà bạn có thể ánh xạ.</value></data>
@@ -5312,7 +5315,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Gỡ bỏ mục lớp "{0}" còn sót lại? Các ánh xạ và macro của Cơ sở sẽ không bị động đến.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Giữ lại</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Dọn dẹp trình điều khiển cũ</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 dùng HIDMaestro và không còn cần (các) trình điều khiển cũ: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge dùng HIDMaestro và không còn cần (các) trình điều khiển cũ: {0}.
 
 Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc này cần quyền quản trị và có thể mất một lúc.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Việc dọn dẹp gặp lỗi: {0}</value></data>
@@ -6324,7 +6327,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Trong một khoảng thời gian</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Cho đến khi bị dừng</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Thời gian</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Phát trên mọi DualSense và DualSense Edge ở khe này. Hiệu ứng cò riêng của trò chơi và của mod trò chơi được ưu tiên, và thiết lập của thẻ Cò thích ứng quay lại khi hiệu ứng kết thúc. Các vùng chạy từ 0 khi nghỉ đến 9 khi bóp hết. Cung, Phi nước đại và Máy không phải hiệu ứng DualSense chính thức, và một bản cập nhật firmware có thể loại bỏ chúng. Tay cầm Xbox bật Chuyển đổi rung của cò thích ứng sẽ cảm nhận các hiệu ứng rung như rung cò.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Phát trên mọi DualSense, DualSense Edge và Flydigi Apex ở khe này. Hiệu ứng cò riêng của trò chơi và của mod trò chơi được ưu tiên, và thiết lập của thẻ Cò thích ứng quay lại khi hiệu ứng kết thúc. Các vùng chạy từ 0 khi nghỉ đến 9 khi bóp hết. Cung, Phi nước đại và Máy không phải hiệu ứng DualSense chính thức, và một bản cập nhật firmware có thể loại bỏ chúng. Tay cầm Xbox bật Chuyển đổi rung của cò thích ứng sẽ cảm nhận các hiệu ứng rung như rung cò.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} trên {1} trong {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} trên {1} khi đang giữ</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} trên {1} cho đến khi dừng</value></data>

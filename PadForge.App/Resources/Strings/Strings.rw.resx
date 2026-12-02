@@ -549,7 +549,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Funga ijye muri system tray</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Komeza PadForge ikora iyo ukanze Funga cyangwa Alt+F4. Koresha Sohoka muri menu ya system tray kugira ngo uyifunge burundu.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Gumisha PadForge mu gice cy'amatangazo iyo ugabanyije idirishya, aho kuyishyira kuri taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Gumisha idirishya rihishe iyo PadForge itangiye. Irakora kandi igahuza nk'ibisanzwe.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Tangiza PadForge muri system tray, cyangwa igabanyijwe kuri taskbar iyo Gabanya ijye muri system tray izimye. Irakora kandi igahuza nk'ibisanzwe.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tangiza PadForge mu buryo bwikora iyo winjiye muri Windows. Iyo ibi bifunguye, PadForge inatangira idasabye uruhushya rwa Windows iyo itangijwe n'inzira ngufi, skripiti cyangwa indi porogaramu.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ikora iturutse muri {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ntiyashoboye gukora ifunga riyigumisha kuri kopi imwe ikora, bityo ntiyatangiye.</value></data>
@@ -1206,6 +1206,7 @@ Kopi ya verisiyo ibanza iri muri ubu bubiko: {1}</value></data>
   <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Ibara ry'impuzandengo</value></data>
   <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>Ubukana bw'ibara</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows ifashe ecran by'agateganyo, bityo itara rigumana ibara ryaryo rya nyuma.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ntishobora gusoma mugaragaza kuri iyi PC ubu, kandi ikomeza kugerageza. Bika ifoto y'uko bimeze muri Igenamiterere yandika impamvu.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Subiza ecran</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Subiza igice cya ecran</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Subiza uruhande rw'ibumoso</value></data>
@@ -2429,9 +2430,12 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Byiteguye. Kuramo umugozi wa kontorola maze ukande buto ya PS. Izagaragara ku rutonde rw'ibikoresho byawe.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Nta DualShock 3 ibonetse kuri USB. Yihuze ukoresheje umugozi wa USB wongere ugerageze.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows ntizashyiramo driver ya USB ya PadForge ya DualShock 3, kuko icyemezo cyayo cyo gusinya kitizewe kuri iyi PC.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows yanze driver ya USB ya PadForge kuri iyi PC, kandi driver ya WinUSB ya Windows ubwayo na yo ntiyafashe kontorola.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Driver ya Bluetooth ya kontorola za PlayStation ntiyashoboye gushyirwamo.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Nta Bluetooth iboneka. Fungura Bluetooth wongere ugerageze. Guhuza bikenewe gusa mu gukina nta mugozi. Kontorola ihujwe n'umugozi ikora itabikeneye.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Guhuza ntibyarangiye. Intambwe yanze igaragara hejuru.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ntiyashoboye kongera gutangiza driver yayo ya Bluetooth, kuko igikoresho cya Bluetooth cyakuweho kigifunguwe na: {0}. Funga cyangwa wongere utangize buri kimwe, hanyuma wongere ugerageze.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ntiyashoboye kongera gutangiza driver yayo ya Bluetooth, kuko hari porogaramu igifunguye igikoresho cya Bluetooth cyakuweho. Funga porogaramu zicuranga amajwi cyangwa zikoresha Bluetooth, hanyuma wongere ugerageze.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Funga</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag za NFC</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Izina</value></data>
@@ -3125,6 +3129,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Mu gihe cyagenwe</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Kugeza bihagaritswe</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Igihe</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ikinirwa kuri buri DualSense, DualSense Edge na Flydigi Apex iri kuri uyu mwanya. Ingaruka ya trigger y'umukino ubwawo n'iya mod y'umukino ziza mbere, kandi igenamiterere ry'ikarita ya Adaptive trigger rigaruka iyo ingaruka irangiye. Zone zigenda kuva kuri 0 iyo itakozweho kugeza kuri 9 iyo ikuruwe byuzuye. Bow, Galloping na Machine si ingaruka zemewe za DualSense, kandi ivugurura rya firmware rishobora kuzikuraho. Kontorola za Xbox zifite Translate Adaptive Trigger Vibrations ifunguye zumva ingaruka zinyeganyega nk'ukunyeganyega kwa trigger.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} kuri {1} mu gihe cya {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} kuri {1} igihe bifashwe</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} kuri {1} kugeza bihagaritswe</value></data>
@@ -4455,4 +4460,9 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay y'igikoresho kitagira kontorola</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay y'igikoresho cyavanyweho</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay y'igikoresho cyahujwe</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Iyo umukino uyobora uyu mwanya nka DualSense y'ikoranabuhanga, mod y'umukino yohereza ingaruka za trigger, cyangwa macro ikina Ingaruka ya adaptive trigger, ingaruka za adaptive trigger zo mu bwoko bwo kunyeganyega zikinirwa kuri moteri za impulse trigger z'iyi kontorola. Ingaruka zo mu bwoko bwo kurwanya nta kunyeganyega bihwanye zifite, kandi zirirengagizwa.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Igikoresho cyo gucuranga cyakira amajwi yo kunyeganyega. Mburabuzi ya sisitemu ikurikira igikoresho cyo gucuranga cya mburabuzi cya Windows. Iyo igikoresho cyatoranyijwe kibuze, amajwi aguma azimye kugeza kigarutse.</value></data>
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ikoresha HIDMaestro kandi ntigikeneye driver za kera: {0}.
+
+Urashaka ko PadForge izikuramo ubu? Ibi bisaba uburenganzira bw'umuyobozi kandi bishobora gutwara akanya gato.</value></data>
 </root>

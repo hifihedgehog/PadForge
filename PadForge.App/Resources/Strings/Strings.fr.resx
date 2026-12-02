@@ -711,7 +711,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Réduire dans la zone de notification à la fermeture</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge continue de fonctionner lorsque vous cliquez sur Fermer ou appuyez sur Alt+F4. Sélectionnez Quitter dans le menu de la zone de notification pour fermer le programme.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Gardez PadForge dans la zone de notification quand vous réduisez la fenêtre, plutôt que dans la barre des tâches.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Gardez la fenêtre masquée au démarrage de PadForge. Il continue de fonctionner et d’affecter.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Démarrez PadForge dans la zone de notification, ou réduit dans la barre des tâches quand Réduire dans la zone de notification est désactivé. Il continue de fonctionner et d’affecter.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Lancez PadForge automatiquement quand vous vous connectez à Windows. Tant que cette option est activée, PadForge démarre aussi sans l'invite de Windows depuis un raccourci, un script ou un autre programme.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge s'exécute depuis {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge n'a pas pu créer le verrou qui limite son exécution à une seule copie, il ne s'est donc pas lancé.</value></data>
@@ -2902,7 +2902,7 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Gâchette droite</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Inverser les moteurs des gâchettes gauche et droite</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Traduire les vibrations des gâchettes adaptatives</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Quand un jeu pilote cet emplacement comme une DualSense virtuelle, ou qu'un mod de jeu envoie des effets de gâchette, les effets de gâchette adaptative de type vibration sont joués sur les moteurs de gâchette à impulsion de cette manette. Les effets de type résistance n'ont pas d'équivalent en vibration et sont ignorés.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Quand un jeu pilote cet emplacement comme une DualSense virtuelle, qu'un mod de jeu envoie des effets de gâchette ou qu'une macro joue un effet de gâchette adaptative, les effets de gâchette adaptative de type vibration sont joués sur les moteurs de gâchette à impulsion de cette manette. Les effets de type résistance n'ont pas d'équivalent en vibration et sont ignorés.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} définit ces gâchettes. Les réglages ici reviennent quand il s'arrête.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} envoie des effets de gâchette. Avec Traduire les vibrations des gâchettes adaptatives activé, leurs vibrations sont jouées ici.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} définit ces lumières. Les réglages ici reviennent quand il s'arrête.</value></data>
@@ -4059,10 +4059,13 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Sélectionnez un appareil pour voir ses paramètres et tester ses entrées.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Aucun adaptateur Bluetooth disponible. Activez le Bluetooth et réessayez. L'association ne sert qu'au sans-fil. Une manette branchée en USB fonctionne sans cela.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>L'association ne s'est pas terminée. L'étape qui a échoué est indiquée ci-dessus.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows n'a pas pu recharger son pilote Bluetooth, car un périphérique Bluetooth retiré est toujours maintenu ouvert par : {0}. Quittez ou redémarrez chacun d'eux, puis réessayez.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows n'a pas pu recharger son pilote Bluetooth, car un programme maintient encore ouvert un périphérique Bluetooth retiré. Quittez les programmes qui lisent du son ou utilisent le Bluetooth, puis réessayez.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Le pilote Bluetooth pour les manettes PlayStation n'a pas pu être installé.</value></data>
   <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Connectez la DualShock 3 avec un câble USB, puis cliquez sur Appairer. PadForge inscrit ce PC dans la manette et l'enregistre. Une fois terminé, débranchez la manette et appuyez sur le bouton PS pour vous connecter via Bluetooth.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Aucune DualShock 3 détectée en USB. Connectez-la avec un câble USB et réessayez.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows n'installera pas le pilote USB de PadForge pour la DualShock 3, car son certificat de signature n'est pas approuvé sur ce PC.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows a refusé le pilote USB de PadForge sur ce PC, et le pilote WinUSB propre à Windows n'a pas pris la manette en charge non plus.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Prêt. Débranchez la manette et appuyez sur le bouton PS. Elle apparaîtra dans votre liste d'appareils.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Configuration de la manette en cours. Gardez-la connectée en USB.</value></data>
   <data name="Engine_Forging" xml:space="preserve"><value>En forge</value></data>
@@ -5256,7 +5259,7 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Supprimer l’entrée de calque résiduelle « {0} » ? Vos mappages et macros de Base ne seront pas touchés.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Conserver</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Nettoyage des anciens pilotes</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 utilise HIDMaestro et n'a plus besoin des anciens pilotes suivants : {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge utilise HIDMaestro et n'a plus besoin des anciens pilotes suivants : {0}.
 
 Voulez-vous que PadForge les désinstalle maintenant ? Cette opération nécessite une élévation et peut prendre un moment.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Une erreur s'est produite lors du nettoyage : {0}</value></data>
@@ -6279,7 +6282,7 @@ Voulez-vous que PadForge les désinstalle maintenant ? Cette opération nécessi
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Pendant une durée fixe</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Jusqu'à l'arrêt</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Durée</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Joue sur chaque DualSense et DualSense Edge de cet emplacement. L'effet de gâchette propre à un jeu et celui d'un mod de jeu passent en premier, et le réglage de la carte Gâchettes adaptatives revient quand l'effet se termine. Les zones vont de 0 au repos à 9 à fond. Arc, Galop et Machine ne sont pas des effets DualSense officiels, et une mise à jour du micrologiciel pourrait les supprimer. Sur les manettes Xbox, avec Traduire les vibrations des gâchettes adaptatives activé, les effets vibrants se ressentent comme une vibration de gâchette.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Joue sur chaque DualSense, DualSense Edge et Flydigi Apex de cet emplacement. L'effet de gâchette propre à un jeu et celui d'un mod de jeu passent en premier, et le réglage de la carte Gâchettes adaptatives revient quand l'effet se termine. Les zones vont de 0 au repos à 9 à fond. Arc, Galop et Machine ne sont pas des effets DualSense officiels, et une mise à jour du micrologiciel pourrait les supprimer. Sur les manettes Xbox, avec Traduire les vibrations des gâchettes adaptatives activé, les effets vibrants se ressentent comme une vibration de gâchette.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} sur {1} pendant {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} sur {1} tant que maintenu</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} sur {1} jusqu'à l'arrêt</value></data>

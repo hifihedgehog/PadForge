@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>ປິດໄປໄວ້ຖາດລະບົບ</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ໃຫ້ PadForge ເຮັດວຽກຕໍ່ເມື່ອທ່ານຄລິກ ປິດ ຫຼື ກົດ Alt+F4. ໃຊ້ ອອກ ໃນເມນູຖາດລະບົບເພື່ອອອກຈາກໂປຣແກຣມ.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ເກັບ PadForge ໄວ້ໃນພື້ນທີ່ແຈ້ງເຕືອນເມື່ອທ່ານຫຍໍ້ໜ້າຕ່າງ, ແທນທີ່ຈະຢູ່ໃນແຖບໜ້າວຽກ.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>ເຊື່ອງໜ້າຕ່າງໄວ້ເມື່ອ PadForge ເລີ່ມ. ມັນຍັງເຮັດວຽກ ແລະ ແມັບຕາມປົກກະຕິ.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ຈະເລີ່ມໃນຖາດລະບົບ, ຫຼື ຫຍໍ້ໄວ້ໃນແຖບໜ້າວຽກເມື່ອປິດ “ຫຍໍ້ໄປໄວ້ຖາດລະບົບ” ໄວ້. ມັນຍັງເຮັດວຽກ ແລະ ແມັບຕາມປົກກະຕິ.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ເລີ່ມ PadForge ອັດຕະໂນມັດເມື່ອທ່ານເຂົ້າສູ່ລະບົບ Windows. ຂະນະທີ່ສິ່ງນີ້ເປີດຢູ່, PadForge ຍັງເລີ່ມໄດ້ໂດຍບໍ່ມີການຖາມຂອງ Windows ຈາກທາງລັດ, ສະຄຣິບ ຫຼື ໂປຣແກຣມອື່ນ.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ເຮັດວຽກຈາກ {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ບໍ່ສາມາດສ້າງລັອກທີ່ຈຳກັດໃຫ້ມັນເຮັດວຽກໄດ້ພຽງສຳເນົາດຽວ, ສະນັ້ນມັນຈຶ່ງບໍ່ໄດ້ເລີ່ມ.</value></data>
@@ -1779,7 +1779,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>ທຣິກເກີຂວາ</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>ສັບປ່ຽນມໍເຕີທຣິກເກີຊ້າຍ ແລະ ຂວາ</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>ແປງການສັ່ນຂອງທຣິກເກີປັບຕົວ</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ເມື່ອເກມຄວບຄຸມຊ່ອງນີ້ເປັນ DualSense ສະເໝືອນ ຫຼື ມອດເກມສົ່ງເອັບເຟັກທຣິກເກີ, ເອັບເຟັກທຣິກເກີປັບຕົວແບບສັ່ນຈະຫຼິ້ນເທິງມໍເຕີທຣິກເກີ Impulse ຂອງຕົວຄວບຄຸມນີ້. ເອັບເຟັກແບບແຮງຕ້ານບໍ່ມີແບບສັ່ນທີ່ທຽບເທົ່າ ແລະ ຈະຖືກລະເລີຍ.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ເມື່ອເກມຄວບຄຸມຊ່ອງນີ້ເປັນ DualSense ສະເໝືອນ, ມອດເກມສົ່ງເອັບເຟັກທຣິກເກີ ຫຼື ມາໂຄຣຫຼິ້ນ “ເອັບເຟັກທຣິກເກີປັບຕົວ”, ເອັບເຟັກທຣິກເກີປັບຕົວແບບສັ່ນຈະຫຼິ້ນເທິງມໍເຕີທຣິກເກີ Impulse ຂອງຕົວຄວບຄຸມນີ້. ເອັບເຟັກແບບແຮງຕ້ານບໍ່ມີແບບສັ່ນທີ່ທຽບເທົ່າ ແລະ ຈະຖືກລະເລີຍ.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ກຳລັງຕັ້ງທຣິກເກີເຫຼົ່ານີ້. ການຕັ້ງຄ່າຢູ່ນີ້ຈະກັບມາເມື່ອມັນຢຸດ.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ກຳລັງສົ່ງເອັບເຟັກທຣິກເກີ. ເມື່ອເປີດ “ແປງການສັ່ນຂອງທຣິກເກີປັບຕົວ”, ການສັ່ນຂອງມັນຈະຫຼິ້ນຢູ່ນີ້.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ກຳລັງຕັ້ງໄຟເຫຼົ່ານີ້. ການຕັ້ງຄ່າຢູ່ນີ້ຈະກັບມາເມື່ອມັນຢຸດ.</value></data>
@@ -4503,9 +4503,12 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Ds3Pair_Success" xml:space="preserve"><value>ພ້ອມແລ້ວ. ຖອດສາຍຕົວຄວບຄຸມ ແລ້ວກົດປຸ່ມ PS. ມັນຈະປາກົດໃນລາຍການອຸປະກອນຂອງທ່ານ.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>ບໍ່ພົບ DualShock 3 ທາງ USB. ເຊື່ອມຕໍ່ມັນດ້ວຍສາຍ USB ແລ້ວລອງໃໝ່.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows ຈະບໍ່ຕິດຕັ້ງໄດຣເວີ USB ຂອງ PadForge ສຳລັບ DualShock 3, ເພາະໃບຢັ້ງຢືນການເຊັນຂອງມັນບໍ່ໄດ້ຮັບຄວາມເຊື່ອຖືໃນ PC ນີ້.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows ປະຕິເສດໄດຣເວີ USB ຂອງ PadForge ໃນ PC ນີ້, ແລະ ໄດຣເວີ WinUSB ຂອງ Windows ເອງກໍບໍ່ຮັບຕົວຄວບຄຸມນີ້ເຊັ່ນກັນ.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>ບໍ່ສາມາດຕິດຕັ້ງໄດຣເວີ Bluetooth ສຳລັບຕົວຄວບຄຸມ PlayStation ໄດ້.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>ບໍ່ມີວິທະຍຸ Bluetooth ທີ່ພ້ອມໃຊ້. ເປີດ Bluetooth ແລ້ວລອງໃໝ່. ການຈັບຄູ່ຈຳເປັນສະເພາະການຫຼິ້ນແບບໄຮ້ສາຍ. ຕົວຄວບຄຸມທີ່ເຊື່ອມຕໍ່ດ້ວຍສາຍໃຊ້ໄດ້ໂດຍບໍ່ຕ້ອງຈັບຄູ່.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ການຈັບຄູ່ບໍ່ສຳເລັດ. ຂັ້ນຕອນທີ່ລົ້ມເຫຼວສະແດງຢູ່ດ້ານເທິງ.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ບໍ່ສາມາດໂຫຼດໄດຣເວີ Bluetooth ຂອງມັນຄືນໃໝ່ໄດ້, ເພາະອຸປະກອນ Bluetooth ທີ່ຖືກຖອດອອກແລ້ວຍັງຖືກເປີດຄ້າງໄວ້ໂດຍ: {0}. ປິດ ຫຼື ເລີ່ມແຕ່ລະອັນໃໝ່, ແລ້ວລອງໃໝ່.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ບໍ່ສາມາດໂຫຼດໄດຣເວີ Bluetooth ຂອງມັນຄືນໃໝ່ໄດ້, ເພາະມີໂປຣແກຣມໜຶ່ງຍັງເປີດອຸປະກອນ Bluetooth ທີ່ຖືກຖອດອອກແລ້ວຄ້າງໄວ້. ປິດໂປຣແກຣມທີ່ຫຼິ້ນສຽງ ຫຼື ໃຊ້ Bluetooth, ແລ້ວລອງໃໝ່.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>ປິດ</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>ແທັກ NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>ແຕະແທັກໃສ່ເຄື່ອງອ່ານ ແລະ ຕັ້ງຊື່ມັນ. ມັນຈະກາຍເປັນປຸ່ມທີ່ທ່ານແມັບໄດ້.</value></data>
@@ -5183,9 +5186,9 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>ລຶບລາຍການຊັ້ນ “{0}” ທີ່ເຫຼືອຄ້າງຢູ່ບໍ? ການແມັບ ແລະ ມາໂຄຣຊັ້ນພື້ນຖານຂອງທ່ານຈະບໍ່ຖືກແຕະຕ້ອງ</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>ເກັບໄວ້</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>ລ້າງໄດຣເວີເກົ່າ</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 ໃຊ້ HIDMaestro ແລະ ບໍ່ຕ້ອງການໄດຣເວີເກົ່າເຫຼົ່ານີ້ອີກແລ້ວ: {0}
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ໃຊ້ HIDMaestro ແລະ ບໍ່ຕ້ອງການໄດຣເວີເກົ່າເຫຼົ່ານີ້ອີກແລ້ວ: {0}.
 
-ຕ້ອງການໃຫ້ PadForge ຖອນການຕິດຕັ້ງພວກມັນດຽວນີ້ບໍ? ຂັ້ນຕອນນີ້ຕ້ອງການສິດຜູ້ດູແລລະບົບ ແລະ ອາດໃຊ້ເວລາຈັກໜ້ອຍ</value></data>
+ຕ້ອງການໃຫ້ PadForge ຖອນການຕິດຕັ້ງພວກມັນດຽວນີ້ບໍ? ຂັ້ນຕອນນີ້ຕ້ອງການສິດຜູ້ດູແລລະບົບ ແລະ ອາດໃຊ້ເວລາຈັກໜ້ອຍ.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>ການລ້າງເກີດຂໍ້ຜິດພາດ: {0}</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>ອອກ</value></data>
   <data name="About_Libinput" xml:space="preserve">
@@ -6147,7 +6150,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>ເປັນເວລາທີ່ກຳນົດ</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>ຈົນກວ່າຈະຖືກຢຸດ</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>ເວລາ</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>ຫຼິ້ນໃນທຸກ DualSense ແລະ DualSense Edge ໃນຊ່ອງນີ້. ເອັບເຟັກທຣິກເກີຂອງເກມເອງ ແລະ ຂອງມອດເກມ ມີສິດກ່ອນ, ແລະ ການຕັ້ງຄ່າໃນບັດ “ທຣິກເກີປັບຕົວ” ຈະກັບມາເມື່ອເອັບເຟັກສິ້ນສຸດ. ໂຊນມີຄ່າຈາກ 0 ເມື່ອຢູ່ນິ່ງ ຫາ 9 ເມື່ອກົດສຸດ. ຄັນທະນູ, ມ້າຄວບ ແລະ ເຄື່ອງຈັກ ບໍ່ແມ່ນເອັບເຟັກທາງການຂອງ DualSense ແລະ ການອັບເດດເຟີມແວອາດລຶບພວກມັນອອກ. ຕົວຄວບຄຸມ Xbox ທີ່ເປີດ ແປງການສັ່ນຂອງທຣິກເກີປັບຕົວ ໄວ້ ຈະຮູ້ສຶກເອັບເຟັກແບບສັ່ນເປັນການສັ່ນຂອງທຣິກເກີ.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>ຫຼິ້ນໃນທຸກ DualSense, DualSense Edge ແລະ Flydigi Apex ໃນຊ່ອງນີ້. ເອັບເຟັກທຣິກເກີຂອງເກມເອງ ແລະ ຂອງມອດເກມ ມີສິດກ່ອນ, ແລະ ການຕັ້ງຄ່າໃນບັດ “ທຣິກເກີປັບຕົວ” ຈະກັບມາເມື່ອເອັບເຟັກສິ້ນສຸດ. ໂຊນມີຄ່າຈາກ 0 ເມື່ອຢູ່ນິ່ງ ຫາ 9 ເມື່ອກົດສຸດ. ຄັນທະນູ, ມ້າຄວບ ແລະ ເຄື່ອງຈັກ ບໍ່ແມ່ນເອັບເຟັກທາງການຂອງ DualSense ແລະ ການອັບເດດເຟີມແວອາດລຶບພວກມັນອອກ. ຕົວຄວບຄຸມ Xbox ທີ່ເປີດ ແປງການສັ່ນຂອງທຣິກເກີປັບຕົວ ໄວ້ ຈະຮູ້ສຶກເອັບເຟັກແບບສັ່ນເປັນການສັ່ນຂອງທຣິກເກີ.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} ທີ່ {1} ເປັນເວລາ {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} ທີ່ {1} ໃນຂະນະກົດຄ້າງ</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ທີ່ {1} ຈົນກວ່າຈະຖືກຢຸດ</value></data>

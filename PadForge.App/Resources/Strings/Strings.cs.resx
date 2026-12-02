@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Zavírat do oznamovací oblasti</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge poběží dál, i když kliknete na Zavřít nebo stisknete Alt+F4. Ukončíte ho příkazem Ukončit v nabídce v oznamovací oblasti.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Při minimalizaci okna zůstane PadForge v oznamovací oblasti místo na hlavním panelu.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Při spuštění programu PadForge zůstane okno skryté. Program běží a mapuje jako obvykle.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Spustí PadForge v oznamovací oblasti, nebo minimalizovaný na hlavním panelu, když je Minimalizovat do oznamovací oblasti vypnuto. Program běží a mapuje jako obvykle.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Spustí PadForge automaticky po přihlášení do Windows. Dokud je to zapnuté, PadForge se spustí i bez výzvy Windows ze zástupce, skriptu nebo jiného programu.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge běží z {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nemohl vytvořit zámek, který brání spuštění více kopií, proto se nespustil.</value></data>
@@ -1909,7 +1909,7 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Pravá spoušť</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Prohodit motory levé a pravé spouště</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Převádět vibrace adaptivních spouští</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Když hra ovládá tento slot jako virtuální DualSense nebo herní mod posílá efekty spouští, vibrační efekty adaptivních spouští se přehrávají na motorech impulzních spouští tohoto ovladače. Odporové efekty nemají vibrační obdobu a ignorují se.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Když hra ovládá tento slot jako virtuální DualSense, herní mod posílá efekty spouští nebo makro přehrává Efekt adaptivní spouště, vibrační efekty adaptivních spouští se přehrávají na motorech impulzních spouští tohoto ovladače. Odporové efekty nemají vibrační obdobu a ignorují se.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} nastavuje tyto spouště. Až skončí, vrátí se zdejší nastavení.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} posílá efekty spouští. Když je zapnuto Převádět vibrace adaptivních spouští, jejich vibrace se přehrávají zde.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} nastavuje tato světla. Až skončí, vrátí se zdejší nastavení.</value></data>
@@ -4638,9 +4638,12 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Připraveno. Odpojte ovladač a stiskněte tlačítko PS. Objeví se v seznamu zařízení.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Na USB nebyl nalezen žádný DualShock 3. Připojte ho kabelem USB a zkuste to znovu.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows nenainstaluje systémový ovladač USB programu PadForge pro DualShock 3, protože jeho podpisový certifikát není na tomto počítači důvěryhodný.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows odmítl systémový ovladač USB programu PadForge na tomto počítači a ani vlastní systémový ovladač WinUSB z Windows se ovladače neujal.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Systémový ovladač Bluetooth pro ovladače PlayStation se nepodařilo nainstalovat.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Není k dispozici žádné rádio Bluetooth. Zapněte Bluetooth a zkuste to znovu. Párování je potřeba jen pro bezdrátové hraní. Ovladač připojený kabelem funguje i bez něj.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Párování se nedokončilo. Krok, který selhal, je uveden výše.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows nemohl znovu načíst svůj systémový ovladač Bluetooth, protože odebrané zařízení Bluetooth stále drží otevřené: {0}. Každý z nich ukončete nebo restartujte a zkuste to znovu.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows nemohl znovu načíst svůj systémový ovladač Bluetooth, protože některý program stále drží otevřené odebrané zařízení Bluetooth. Ukončete programy, které přehrávají zvuk nebo používají Bluetooth, a zkuste to znovu.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Zavřít</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Štítky NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Přiložte štítek ke čtečce a pojmenujte ho. Stane se z něj tlačítko, které můžete namapovat.</value></data>
@@ -5312,7 +5315,7 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Odebrat pozůstalou položku vrstvy „{0}“? Vaše mapování a makra v základu zůstanou nedotčená.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Ponechat</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Vyčištění starších systémových ovladačů</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 používá HIDMaestro a starší systémové ovladače už nepotřebuje: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge používá HIDMaestro a starší systémové ovladače už nepotřebuje: {0}.
 
 Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může to chvíli trvat.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Při čištění došlo k chybě: {0}</value></data>
@@ -6324,7 +6327,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Po nastavenou dobu</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Do zastavení</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Doba</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Přehraje se na každém DualSense a DualSense Edge v tomto slotu. Vlastní efekt spouště hry a efekt herního modu mají přednost a nastavení na kartě Adaptivní spouště se vrátí, když efekt skončí. Zóny jdou od 0 v klidu do 9 při plném stisku. Luk, Cval a Stroj nejsou oficiální efekty DualSense a aktualizace firmwaru je může odstranit. Ovladače Xbox se zapnutým přepínačem Převádět vibrace adaptivních spouští cítí vibrující efekty jako vibrace spouští.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Přehraje se na každém DualSense, DualSense Edge a Flydigi Apex v tomto slotu. Vlastní efekt spouště hry a efekt herního modu mají přednost a nastavení na kartě Adaptivní spouště se vrátí, když efekt skončí. Zóny jdou od 0 v klidu do 9 při plném stisku. Luk, Cval a Stroj nejsou oficiální efekty DualSense a aktualizace firmwaru je může odstranit. Ovladače Xbox se zapnutým přepínačem Převádět vibrace adaptivních spouští cítí vibrující efekty jako vibrace spouští.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1}: {0} po dobu {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1}: {0}, dokud je držen</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1}: {0}, do zastavení</value></data>

@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Sulje ilmaisinalueelle</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Pidä PadForge käynnissä, kun valitset Sulje tai painat Alt+F4. Lopeta ohjelma ilmaisinalueen valikon Lopeta-komennolla.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pidä PadForge ilmaisinalueella tehtäväpalkin sijaan, kun pienennät ikkunan.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Pidä ikkuna piilossa, kun PadForge käynnistyy. Ohjelma toimii ja tekee määritykset tavalliseen tapaan.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Käynnistä PadForge ilmaisinalueelle tai pienennettynä tehtäväpalkkiin, kun Pienennä ilmaisinalueelle ei ole käytössä. Ohjelma toimii ja tekee määritykset tavalliseen tapaan.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Käynnistä PadForge automaattisesti, kun kirjaudut Windowsiin. Kun tämä on päällä, PadForge käynnistyy myös ilman Windowsin kehotetta pikakuvakkeesta, komentosarjasta tai toisesta ohjelmasta.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge suoritetaan sijainnista {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ei voinut luoda lukkoa, joka sallii vain yhden käynnissä olevan kopion, joten se ei käynnistynyt.</value></data>
@@ -1909,7 +1909,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Oikea liipaisin</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Vaihda vasemman ja oikean liipaisimen moottorit keskenään</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Muunna mukautuvien liipaisimien värinät</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kun peli ohjaa tätä paikkaa virtuaalisena DualSense-ohjaimena tai pelimodi lähettää liipaisinefektejä, värinätyyppiset mukautuvien liipaisimien efektit toistetaan tämän ohjaimen impulssiliipaisimien moottoreilla. Vastustyyppisillä efekteillä ei ole värinävastinetta, joten ne ohitetaan.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kun peli ohjaa tätä paikkaa virtuaalisena DualSense-ohjaimena pelimodi lähettää liipaisinefektejä tai makro toistaa Mukautuvan liipaisimen tehosteen, värinätyyppiset mukautuvien liipaisimien efektit toistetaan tämän ohjaimen impulssiliipaisimien moottoreilla. Vastustyyppisillä efekteillä ei ole värinävastinetta, joten ne ohitetaan.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} asettaa näitä liipaisimia. Tässä olevat asetukset palaavat, kun se lopettaa.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} lähettää liipaisinefektejä. Kun Muunna mukautuvien liipaisimien värinät on päällä, niiden värinät toistetaan täällä.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} asettaa näitä valoja. Tässä olevat asetukset palaavat, kun se lopettaa.</value></data>
@@ -4638,9 +4638,12 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Valmis. Irrota ohjain ja paina PS-painiketta. Se näkyy laiteluettelossasi.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-väylästä ei löytynyt DualShock 3 -ohjainta. Yhdistä se USB-kaapelilla ja yritä uudelleen.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows ei asenna PadForge-sovelluksen USB-ajuria DualShock 3 -ohjaimelle, koska ajurin allekirjoitusvarmenteeseen ei luoteta tällä tietokoneella.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows hylkäsi PadForge-sovelluksen USB-ajurin tällä tietokoneella, eikä Windowsin oma WinUSB-ajuri ottanut ohjainta hallintaansa sekään.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation-ohjainten Bluetooth-ajuria ei voitu asentaa.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetooth-radiota ei ole käytettävissä. Ota Bluetooth käyttöön ja yritä uudelleen. Pariliitos tarvitaan vain langattomaan pelaamiseen. Kaapelilla yhdistetty ohjain toimii ilman sitä.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Pariliitos ei valmistunut. Epäonnistunut vaihe näkyy yllä.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ei voinut ladata Bluetooth-ajuriaan uudelleen, koska poistettu Bluetooth-laite on yhä avoinna seuraavilla: {0}. Sulje tai käynnistä jokainen uudelleen ja yritä sitten uudelleen.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ei voinut ladata Bluetooth-ajuriaan uudelleen, koska jokin ohjelma pitää yhä poistettua Bluetooth-laitetta avoinna. Sulje ohjelmat, jotka toistavat ääntä tai käyttävät Bluetoothia, ja yritä sitten uudelleen.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Sulje</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-tunnisteet</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Napauta tunnistetta lukijalla ja nimeä se. Siitä tulee painike, jonka voit määrittää.</value></data>
@@ -5312,7 +5315,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Poistetaanko jäljelle jäänyt kerrosmerkintä ”{0}”? Peruskerroksen määrityksiin ja makroihin ei kosketa.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Säilytä</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Vanhojen ajurien siivous</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 käyttää HIDMaestro-ajuria eikä enää tarvitse vanhoja ajureita: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge käyttää HIDMaestro-ajuria eikä enää tarvitse vanhoja ajureita: {0}.
 
 Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestelmänvalvojan oikeudet ja voi kestää hetken.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Siivouksessa tapahtui virhe: {0}</value></data>
@@ -6324,7 +6327,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Asetetun ajan</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Kunnes pysäytetään</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Aika</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Toistuu kaikilla tämän paikan DualSense- ja DualSense Edge -ohjaimilla. Pelin oma liipaisintehoste ja pelimodin tehoste ovat etusijalla, ja Mukautuvat liipaisimet -kortin asetus palaa, kun tehoste päättyy. Vyöhykkeet vaihtelevat 0:sta levossa 9:ään täydellä painalluksella. Jousi, Laukka ja Kone eivät ole virallisia DualSense-tehosteita, ja laiteohjelmistopäivitys voi poistaa ne. Xbox-ohjaimilla, joilla Muunna mukautuvien liipaisimien värinät on päällä, värähtelevät tehosteet tuntuvat liipaisimien tärinänä.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Toistuu kaikilla tämän paikan DualSense-, DualSense Edge- ja Flydigi Apex -ohjaimilla. Pelin oma liipaisintehoste ja pelimodin tehoste ovat etusijalla, ja Mukautuvat liipaisimet -kortin asetus palaa, kun tehoste päättyy. Vyöhykkeet vaihtelevat 0:sta levossa 9:ään täydellä painalluksella. Jousi, Laukka ja Kone eivät ole virallisia DualSense-tehosteita, ja laiteohjelmistopäivitys voi poistaa ne. Xbox-ohjaimilla, joilla Muunna mukautuvien liipaisimien värinät on päällä, värähtelevät tehosteet tuntuvat liipaisimien tärinänä.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}: {1}, {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}: {1}, kun painettuna</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}: {1}, kunnes pysäytetään</value></data>

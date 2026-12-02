@@ -1062,7 +1062,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Uždaryti į pranešimų sritį</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>„PadForge“ toliau veikia, kai spustelėjate „Uždaryti“ arba paspaudžiate Alt+F4. Norėdami išeiti, pranešimų srities meniu pasirinkite „Išeiti“.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Sumažinus langą, „PadForge“ lieka pranešimų srityje, o ne užduočių juostoje.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Paleidus „PadForge“, langas lieka paslėptas. Programa veikia ir priskiria įvestis kaip įprastai.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Paleidus „PadForge“, jis atsiduria pranešimų srityje arba, kai išjungta „Sumažinti į pranešimų sritį“, užduočių juostoje sumažintas. Programa veikia ir priskiria įvestis kaip įprastai.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automatiškai paleisti „PadForge“, kai prisijungiate prie „Windows“. Kol tai įjungta, „PadForge“ taip pat paleidžiamas be „Windows“ raginimo iš nuorodos, scenarijaus ar kitos programos.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>„PadForge“ veikia iš {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>„PadForge“ nepavyko sukurti užrakto, kuris leidžia veikti tik vienai kopijai, todėl ji nepasileido.</value></data>
@@ -1769,7 +1769,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Dešinysis gaidukas</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Sukeisti kairiojo ir dešiniojo gaiduko variklius</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Konvertuoti adaptyviųjų gaidukų vibracijas</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kai žaidimas valdo šį lizdą kaip virtualų „DualSense“ arba žaidimo modifikacija siunčia gaidukų efektus, vibracijos tipo adaptyviųjų gaidukų efektai atkuriami šio valdiklio impulsinių gaidukų varikliais. Pasipriešinimo tipo efektai neturi vibracijos atitikmens ir nepaisomi.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kai žaidimas valdo šį lizdą kaip virtualų „DualSense“, žaidimo modifikacija siunčia gaidukų efektus arba makrokomanda atkuria „Adaptyviojo gaiduko efektą“, vibracijos tipo adaptyviųjų gaidukų efektai atkuriami šio valdiklio impulsinių gaidukų varikliais. Pasipriešinimo tipo efektai neturi vibracijos atitikmens ir nepaisomi.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} nustato šiuos gaidukus. Čia esantys nustatymai sugrįžta, kai {0} nustoja.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} siunčia gaidukų efektus. Kai įjungta „Konvertuoti adaptyviųjų gaidukų vibracijas“, jų vibracijos atkuriamos čia.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} nustato šias lemputes. Čia esantys nustatymai sugrįžta, kai {0} nustoja.</value></data>
@@ -4505,9 +4505,12 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Parengta. Atjunkite valdiklį ir paspauskite PS mygtuką. Jis atsiras jūsų įrenginių sąraše.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Per USB nerastas „DualShock 3“. Prijunkite jį USB kabeliu ir bandykite dar kartą.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>„Windows“ neįdiegs „PadForge“ USB tvarkyklės „DualShock 3“ valdikliui, nes jos pasirašymo sertifikatas šiame kompiuteryje nelaikomas patikimu.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>„Windows“ šiame kompiuteryje atmetė „PadForge“ USB tvarkyklę, o ir „Windows“ savoji „WinUSB“ tvarkyklė valdiklio nepriėmė.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Nepavyko įdiegti „PlayStation“ valdiklių „Bluetooth“ tvarkyklės.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Nėra pasiekiamo „Bluetooth“ radijo modulio. Įjunkite „Bluetooth“ ir bandykite dar kartą. Susieti reikia tik žaidžiant belaidžiu ryšiu. Kabeliu prijungtas valdiklis veikia ir be to.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Susiejimas nebaigtas. Nepavykęs veiksmas rodomas aukščiau.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>„Windows“ negalėjo iš naujo įkelti „Bluetooth“ tvarkyklės, nes pašalintą „Bluetooth“ įrenginį vis dar laiko atvirą: {0}. Uždarykite arba paleiskite iš naujo kiekvieną iš jų ir bandykite dar kartą.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>„Windows“ negalėjo iš naujo įkelti „Bluetooth“ tvarkyklės, nes programa vis dar laiko atvirą pašalintą „Bluetooth“ įrenginį. Uždarykite programas, kurios groja garsą arba naudoja „Bluetooth“, ir bandykite dar kartą.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Uždaryti</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC žymos</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Priglauskite žymą prie skaitytuvo ir pavadinkite ją. Ji tampa mygtuku, kurį galite priskirti.</value></data>
@@ -5186,7 +5189,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Pašalinti likusį sluoksnio „{0}“ įrašą? Jūsų baziniai priskyrimai ir makrokomandos nebus paliesti.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Palikti</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Senųjų tvarkyklių valymas</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>„PadForge“ v3 naudoja „HIDMaestro“, todėl šių senųjų tvarkyklių nebereikia: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>„PadForge“ naudoja „HIDMaestro“, todėl šių senųjų tvarkyklių nebereikia: {0}.
 
 Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriaus teisių ir gali šiek tiek užtrukti.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Valant įvyko klaida: {0}</value></data>
@@ -6153,7 +6156,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Nustatytą laiką</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Kol bus sustabdyta</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Laikas</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Veikia kiekviename šio lizdo DualSense ir DualSense Edge. Paties žaidimo gaiduko efektas ir žaidimo modifikacijos efektas turi pirmenybę, o kortelės „Adaptyvieji gaidukai“ nustatymas grįžta, kai efektas baigiasi. Zonos kinta nuo 0 ramybės padėtyje iki 9 pilnai nuspaudus. Lankas, Šuoliavimas ir Mašina nėra oficialūs DualSense efektai, todėl programinės aparatinės įrangos naujinimas gali juos pašalinti. Xbox valdikliai, kuriuose įjungta Konvertuoti adaptyviųjų gaidukų vibracijas, vibruojančius efektus jaučia kaip gaiduko vibraciją.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Veikia kiekviename šio lizdo DualSense, DualSense Edge ir Flydigi Apex. Paties žaidimo gaiduko efektas ir žaidimo modifikacijos efektas turi pirmenybę, o kortelės „Adaptyvieji gaidukai“ nustatymas grįžta, kai efektas baigiasi. Zonos kinta nuo 0 ramybės padėtyje iki 9 pilnai nuspaudus. Lankas, Šuoliavimas ir Mašina nėra oficialūs DualSense efektai, todėl programinės aparatinės įrangos naujinimas gali juos pašalinti. Xbox valdikliai, kuriuose įjungta Konvertuoti adaptyviųjų gaidukų vibracijas, vibruojančius efektus jaučia kaip gaiduko vibraciją.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}: {1}, {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}: {1}, kol laikoma</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}: {1}, kol bus sustabdyta</value></data>

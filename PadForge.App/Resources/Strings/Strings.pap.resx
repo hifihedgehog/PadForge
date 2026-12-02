@@ -676,7 +676,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Sera na área di notifikashon</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Tene PadForge kore ora bo klek riba Sera òf primi Alt+F4. Usa Sali den e menu di system tray pa sali.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Tene PadForge den e área di notifikashon ora bo minimisá e bentana, en bes di riba e taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Tene e bentana skondí ora PadForge kuminsá. E ta kore i asigná manera semper.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kuminsá PadForge den área di notifikashon, òf minimisá riba e barra di tarea ora Minimisá na área di notifikashon ta pagá. E ta kore i asigná manera semper.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Kuminsá PadForge outomátikamente ora bo drenta Windows. Miéntras esaki ta sendé, PadForge ta kuminsá tambe sin e pregunta di Windows for di un ataho, un script òf otro programa.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ta kore for di {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge no por a krea e seradura ku ta permití solamente un kopia kore, p'esei e no a kuminsá.</value></data>
@@ -1182,7 +1182,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Trigger drechi</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Kambia motor di trigger robes i drechi</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Tradusí vibrashon di trigger adaptivo</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ora un wega ta manehá e slot aki komo un DualSense virtual, òf un mod di wega ta manda efekto di trigger, e efektonan di trigger adaptivo di tipo vibrashon ta toka riba e motornan di impulse trigger di e kontrol aki. Efekto di tipo resistensia no tin ekivalente di vibrashon i ta wòrdu ignorá.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ora un wega ta manehá e slot aki komo un DualSense virtual, un mod di wega ta manda efekto di trigger, òf un makro ta toka un Efekto di trigger adaptivo, e efektonan di trigger adaptivo di tipo vibrashon ta toka riba e motornan di impulse trigger di e kontrol aki. Efekto di tipo resistensia no tin ekivalente di vibrashon i ta wòrdu ignorá.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ta kambia e triggernan aki. E konfigurashon aki ta bolbe ora e para.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ta manda efekto di trigger. Ku Tradusí vibrashon di trigger adaptivo aktivo, nan vibrashonnan ta toka aki.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ta kambia e lusnan aki. E konfigurashon aki ta bolbe ora e para.</value></data>
@@ -1378,7 +1378,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>Saturashon</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Parti e pantaya riba e lusnan di e aparato aki</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows ta tene e pantaya pa awor, p'esei e lus ta keda ku su último kolo.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge no por lesa e pantaya riba e PC aki awor aki i ta sigui purba. Save Snapshot den Konfigurashon ta registrá e motibu.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge no por lesa e pantaya riba e PC aki awor aki i ta sigui purba. Save a Snapshot den Konfigurashon ta registrá e motibu.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Reset pantaya</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Reset área di pantaya</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Reset rant robes</value></data>
@@ -3375,9 +3375,12 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Kla. Deskonektá e kontrol i primi e botòn PS. E lo aparesé den bo lista di aparato.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>No a haña niun DualShock 3 riba USB. Konekt'é ku un kabel USB i purba atrobe.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows no ta instalá e driver USB di PadForge pa e DualShock 3, pasobra su sertifikado di firma no ta konfiabel riba e PC aki.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows a rechasá e driver USB di PadForge riba e PC aki, i e driver WinUSB propio di Windows tampoko no a tuma e kontrol.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>E driver di Bluetooth pa kontrolnan di PlayStation no por a wòrdu instalá.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>No tin radio di Bluetooth disponibel. Sende Bluetooth i purba atrobe. Pareamentu ta nesesario solamente pa hunga sin kabel. Un kontrol konektá ku kabel ta funshoná sin e.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Pareamentu no a kompletá. E paso ku a faya ta mustrá ariba.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows no por a karga su driver di Bluetooth atrobe, pasobra un aparato di Bluetooth kitá ainda ta wòrdu tene habrí pa: {0}. Sera òf rekomensá kada un, despues purba atrobe.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows no por a karga su driver di Bluetooth atrobe, pasobra un programa ainda ta tene un aparato di Bluetooth kitá habrí. Sera e programanan ku ta toka zonido òf ta usa Bluetooth, despues purba atrobe.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Sera</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Etiketanan NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tòk un tag riba e lektor i duna e un nòmber. E ta bira un botòn ku bo por asigná.</value></data>
@@ -3974,7 +3977,7 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Kita e entrada sobrá di kapa “{0}”? Bo asignashon i makronan di Base lo keda manera nan ta.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Tene</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Limpiesa di driver bieu</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 ta usa HIDMaestro i no tin mester mas di e driver(nan) bieu: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ta usa HIDMaestro i no tin mester mas di e driver(nan) bieu: {0}.
 
 Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministradó i por tarda un ratu.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Limpiesa a haña un eror: {0}</value></data>
@@ -4883,7 +4886,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Pa un tempu fiho</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Te ora e stòp</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Tempu</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ta toka riba tur DualSense i DualSense Edge riba e slot aki. E efekto di trigger propio di un wega i esun di un mod di wega tin prioridat, i e konfigurashon di e karchi Trigger adaptivo ta bolbe ora e efekto kaba. Zonanan ta bai for di 0 na sosiego te 9 na hala kompleto. Bow, Galloping i Machine no ta efekto ofisial di DualSense, i un aktualisashon di firmware por kita nan. Kontrolnan di Xbox ku Tradusí vibrashon di trigger adaptivo aktivá ta sinti e efektonan ku ta vibrá komo vibrashon di trigger.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ta toka riba tur DualSense, DualSense Edge i Flydigi Apex riba e slot aki. E efekto di trigger propio di un wega i esun di un mod di wega tin prioridat, i e konfigurashon di e karchi Trigger adaptivo ta bolbe ora e efekto kaba. Zonanan ta bai for di 0 na sosiego te 9 na hala kompleto. Bow, Galloping i Machine no ta efekto ofisial di DualSense, i un aktualisashon di firmware por kita nan. Kontrolnan di Xbox ku Tradusí vibrashon di trigger adaptivo aktivá ta sinti e efektonan ku ta vibrá komo vibrashon di trigger.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} riba {1} pa {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} riba {1} miéntras e ta primí</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} riba {1} te ora e stòp</value></data>

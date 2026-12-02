@@ -1065,7 +1065,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>ወደ ስርዓት መሣቢያ ዝጋ</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>«ዝጋ»ን ጠቅ ሲያደርጉ ወይም Alt+F4ን ሲጫኑ PadForge እየሄደ ይቆያል። ለመውጣት በስርዓት መሣቢያ ምናሌው ውስጥ «ውጣ»ን ይጠቀሙ።</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>መስኮቱን ሲያሳንሱ PadForge በተግባር አሞሌው ላይ ሳይሆን በማሳወቂያ ቦታው ውስጥ ይቆያል።</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ሲጀምር መስኮቱ ተደብቆ ይቆያል። እንደተለመደው ይሠራል እና ያዛምዳል።</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge በስርዓት መሣቢያው ውስጥ ይጀምራል፣ ወይም «ወደ ስርዓት መሣቢያ አሳንስ» ሲጠፋ በተግባር አሞሌው ላይ ተሳንሶ ይጀምራል። እንደተለመደው ይሠራል እና ያዛምዳል።</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ወደ Windows ሲገቡ PadForge በራስ-ሰር ይጀምራል። ይህ በርቶ ሳለ PadForge ከአቋራጭ፣ ከስክሪፕት ወይም ከሌላ ፕሮግራም ሲጀመርም ያለ Windows ጥያቄ ይጀምራል።</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge የሚሄደው ከ{0} ነው።</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge አንድ ቅጂ ብቻ እንዲሄድ የሚያደርገውን መቆለፊያ መፍጠር ስላልቻለ አልጀመረም።</value></data>
@@ -1779,7 +1779,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>ቀኝ ትሪገር</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>የግራ እና የቀኝ ትሪገር ሞተሮችን አለዋውጥ</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>የአዳፕቲቭ ትሪገር ንዝረቶችን ተርጉም</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>አንድ ጨዋታ ይህን ቦታ እንደ ምናባዊ DualSense ሲያንቀሳቅስ ወይም አንድ የጨዋታ ሞድ የትሪገር ውጤቶችን ሲልክ፣ የንዝረት ዓይነት የአዳፕቲቭ ትሪገር ውጤቶቹ በዚህ መቆጣጠሪያ የኢምፐልስ ትሪገር ሞተሮች ላይ ይጫወታሉ። የተቃውሞ ዓይነት ውጤቶች የንዝረት አቻ ስለሌላቸው ችላ ይባላሉ።</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>አንድ ጨዋታ ይህን ቦታ እንደ ምናባዊ DualSense ሲያንቀሳቅስ፣ አንድ የጨዋታ ሞድ የትሪገር ውጤቶችን ሲልክ ወይም አንድ ማክሮ «የአዳፕቲቭ ትሪገር ተፅዕኖ» ሲያጫውት፣ የንዝረት ዓይነት የአዳፕቲቭ ትሪገር ውጤቶቹ በዚህ መቆጣጠሪያ የኢምፐልስ ትሪገር ሞተሮች ላይ ይጫወታሉ። የተቃውሞ ዓይነት ውጤቶች የንዝረት አቻ ስለሌላቸው ችላ ይባላሉ።</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} እነዚህን ትሪገሮች እያዘጋጀ ነው። ሲያቆም እዚህ ያሉት ቅንብሮች ይመለሳሉ።</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} የትሪገር ውጤቶችን እየላከ ነው። «የአዳፕቲቭ ትሪገር ንዝረቶችን ተርጉም» ሲበራ ንዝረቶቻቸው እዚህ ይጫወታሉ።</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} እነዚህን መብራቶች እያዘጋጀ ነው። ሲያቆም እዚህ ያሉት ቅንብሮች ይመለሳሉ።</value></data>
@@ -4494,9 +4494,12 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>ዝግጁ። መቆጣጠሪያውን ይንቀሉና የPS አዝራሩን ይጫኑ። በመሣሪያ ዝርዝርዎ ውስጥ ይታያል።</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>በUSB ላይ ምንም DualShock 3 አልተገኘም። በUSB ገመድ ያገናኙትና እንደገና ይሞክሩ።</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>የመፈረሚያ ሰርቲፊኬቱ በዚህ ኮምፒውተር ላይ ስለማይታመን Windows ለDualShock 3 የPadForge USB አሽከርካሪን አይጭንም።</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows በዚህ ኮምፒውተር ላይ የPadForge USB አሽከርካሪን አልተቀበለም፣ የWindows የራሱ WinUSB አሽከርካሪም መቆጣጠሪያውን አልያዘም።</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>ለPlayStation መቆጣጠሪያዎች የBluetooth አሽከርካሪ ሊጫን አልቻለም።</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>ምንም የBluetooth ሬዲዮ የለም። Bluetoothን ያብሩና እንደገና ይሞክሩ። ማጣመር የሚያስፈልገው ለገመድ አልባ ጨዋታ ብቻ ነው። በገመድ የተገናኘ መቆጣጠሪያ ያለ ማጣመር ይሠራል።</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ማጣመሩ አልተጠናቀቀም። ያልተሳካው እርምጃ ከላይ ይታያል።</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows የBluetooth አሽከርካሪውን እንደገና መጫን አልቻለም፣ ምክንያቱም የተወገደ የBluetooth መሣሪያን አሁንም ክፍት አድርገው የያዙት እነዚህ ናቸው: {0}። እያንዳንዳቸውን ይዝጉ ወይም እንደገና ያስጀምሩ፣ ከዚያ እንደገና ይሞክሩ።</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows የBluetooth አሽከርካሪውን እንደገና መጫን አልቻለም፣ ምክንያቱም አንድ ፕሮግራም የተወገደ የBluetooth መሣሪያን አሁንም ክፍት አድርጎ ይዟል። ድምጽ የሚያጫውቱ ወይም Bluetooth የሚጠቀሙ ፕሮግራሞችን ይዝጉ፣ ከዚያ እንደገና ይሞክሩ።</value></data>
   <data name="Common_Close" xml:space="preserve"><value>ዝጋ</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC መለያዎች</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>መለያን በአንባቢው ላይ መታ ያድርጉና ይሰይሙት። ሊያዛምዱት የሚችሉት አዝራር ይሆናል።</value></data>
@@ -5175,7 +5178,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>የቀረው የ"{0}" ንብርብር ግቤት ይወገድ? የመሠረት ማዛመጃዎችዎ እና ማክሮዎችዎ አይነኩም።</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>አቆይ</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>የቆዩ አሽከርካሪዎችን ማጽዳት</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 የሚጠቀመው HIDMaestro ነው፣ እና እነዚህ የቆዩ አሽከርካሪዎች ከእንግዲህ አያስፈልጉትም: {0}።
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge የሚጠቀመው HIDMaestro ነው፣ እና እነዚህ የቆዩ አሽከርካሪዎች ከእንግዲህ አያስፈልጉትም: {0}።
 
 PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስተዳዳሪ ፈቃድ ያስፈልገዋል እና ትንሽ ጊዜ ሊወስድ ይችላል።</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>ማጽዳቱ ስህተት አጋጥሞታል: {0}</value></data>
@@ -6157,7 +6160,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>ለተወሰነ ጊዜ</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>እስኪቆም ድረስ</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>ጊዜ</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>በዚህ ቦታ ላይ ባሉ ሁሉም DualSense እና DualSense Edge ላይ ይጫወታል። የጨዋታው የራሱ ትሪገር ተፅዕኖ እና የጨዋታ ሞድ ተፅዕኖ ቅድሚያ ያገኛሉ፣ ተፅዕኖው ሲያበቃም የ«አዳፕቲቭ ትሪገሮች» ካርድ ቅንብር ይመለሳል። ቀጠናዎች በእረፍት ላይ ከ0 እስከ ሙሉ ሲጎተት 9 ይደርሳሉ። ቀስት፣ ሽምጥ እና ማሽን ይፋዊ የDualSense ተፅዕኖዎች አይደሉም፣ የፈርምዌር ዝማኔም ሊያስወግዳቸው ይችላል። «የአዳፕቲቭ ትሪገር ንዝረቶችን ተርጉም» የበራላቸው የXbox መቆጣጠሪያዎች የሚንዘሩትን ተፅዕኖዎች እንደ ትሪገር ንዝረት ይሰማቸዋል።</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>በዚህ ቦታ ላይ ባሉ ሁሉም DualSense፣ DualSense Edge እና Flydigi Apex ላይ ይጫወታል። የጨዋታው የራሱ ትሪገር ተፅዕኖ እና የጨዋታ ሞድ ተፅዕኖ ቅድሚያ ያገኛሉ፣ ተፅዕኖው ሲያበቃም የ«አዳፕቲቭ ትሪገሮች» ካርድ ቅንብር ይመለሳል። ቀጠናዎች በእረፍት ላይ ከ0 እስከ ሙሉ ሲጎተት 9 ይደርሳሉ። ቀስት፣ ሽምጥ እና ማሽን ይፋዊ የDualSense ተፅዕኖዎች አይደሉም፣ የፈርምዌር ዝማኔም ሊያስወግዳቸው ይችላል። «የአዳፕቲቭ ትሪገር ንዝረቶችን ተርጉም» የበራላቸው የXbox መቆጣጠሪያዎች የሚንዘሩትን ተፅዕኖዎች እንደ ትሪገር ንዝረት ይሰማቸዋል።</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} በ{1} ላይ ለ{2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} በ{1} ላይ ተጭኖ እያለ</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} በ{1} ላይ እስኪቆም ድረስ</value></data>

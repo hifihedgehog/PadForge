@@ -479,7 +479,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Kokanga na zone ya notification</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Tika PadForge ekoba kotambola tango ofini Kanga to Alt+F4. Salela Kobima na menu ya zone ya notification mpo na kobima.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Tika PadForge na zone ya notification tango okitisi lininisa, na esika ya barre des tâches.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Tika lininisa ebombama tango PadForge ebandi. Etambolaka mpe esalaka assignation lokola ntango nyonso.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ebandaka na zone ya notification, to ekitisami na barre ya ba tâche ntango Kokitisa na zone ya notification ezimami. Etambolaka mpe esalaka assignation lokola ntango nyonso.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Banda PadForge yango moko tango okoti na Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ezali kosala uta na {0}.</value></data>
   <data name="Settings_CheckNow" xml:space="preserve"><value>Kotala sikoyo</value></data>
@@ -1047,7 +1047,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Gâchette ya loboko ya mobali</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Kobongola esika ya ba moteur ya gâchette ya gauche mpe Gâchette ya droite</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Kobongola ba vibration ya gâchette adaptative</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ntango lisano moko ezali kotambwisa esika oyo lokola DualSense virtuelle, to mod moko ya lisano ezali kotinda ba effet ya gâchette, ba effet ya gâchette adaptative ya lolenge ya vibration ebetamaka na ba moteur ya ba gâchette Impulse ya manette oyo. Ba effet ya lolenge ya résistance ezali na vibration oyo ekokani na yango te, yango wana etikamaka pembeni.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ntango lisano moko ezali kotambwisa esika oyo lokola DualSense virtuelle, mod moko ya lisano ezali kotinda ba effet ya gâchette, to macro moko ezali kobeta Effet ya gâchette adaptative, ba effet ya gâchette adaptative ya lolenge ya vibration ebetamaka na ba moteur ya ba gâchette Impulse ya manette oyo. Ba effet ya lolenge ya résistance ezali na vibration oyo ekokani na yango te, yango wana etikamaka pembeni.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ezali kobongisa ba gâchette oyo. Ba paramètres ya awa ekozonga ntango ekotika.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ezali kotinda ba effet ya gâchette. Soki Kobongola ba vibration ya gâchette adaptative epeli, ba vibration na yango ebetamaka awa.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ezali kobongisa miinda oyo. Ba paramètres ya awa ekozonga ntango ekotika.</value></data>
@@ -1291,7 +1291,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Lissage</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Panza écran na miinda ya appareil oyo</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows esimbi écran mpo na sikoyo, yango wana mwinda ebatelaka langi na yango ya suka.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ekoki kotanga écran na PC oyo te sikoyo mpe ekobi komeka. Save Snapshot na Ba paramètre ekomaka ntina.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ekoki kotanga écran na PC oyo te sikoyo mpe ekobi komeka. Save a Snapshot na Ba paramètre ekomaka ntina.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Kozongisa écran</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Kozongisa esika ya écran</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Kozongisa bord ya gauche</value></data>
@@ -3079,9 +3079,12 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Esili kobongama. Longola câble ya manette mpe fina bouton PS. Ekomonana na liste ya ba appareil na yo.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>DualShock 3 emonani te na USB. Kangisa yango na câble USB mpe meka lisusu.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows ekotia driver USB ya PadForge mpo na DualShock 3 te, mpo certificat na yango ya signature endimami te na PC oyo.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows eboyi driver USB ya PadForge na PC oyo, mpe driver WinUSB ya Windows yango moko mpe endimaki manette te.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Driver ya Bluetooth mpo na ba manette PlayStation ekokaki kotiama te.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Radio Bluetooth moko te ezali. Pelisa Bluetooth mpe meka lisusu. Appairage esengeli kaka mpo na kosakana sans fil. Manette oyo ekangisami na câble esalaka kozanga yango.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Appairage esili te. Étape oyo elongi te emonisami na likoló.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ekokaki kotia lisusu driver na yango ya Bluetooth te, mpo appareil moko ya Bluetooth oyo elongolamaki etikali naino efungwami na: {0}. Kanga to bandisa lisusu moko moko, sima meka lisusu.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ekokaki kotia lisusu driver na yango ya Bluetooth te, mpo programme moko ezali naino kosimba appareil moko ya Bluetooth oyo elongolamaki efungwami. Kanga ba programme oyo ebetaka son to esalelaka Bluetooth, sima meka lisusu.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Kokanga</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ba tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tia tag na lecteur mpe pesa yango nkombo. Ekokoma bouton oyo okoki kopesa assignation.</value></data>
@@ -3592,7 +3595,7 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Kolongola entrée ya couche “{0}” oyo etikali? Ba assignation mpe ba macro na yo ya Base ekobongwana te.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Kobatela</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Kopetola ba pilote ya kala</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 esalelaka HIDMaestro mpe ezali lisusu na mposa ya ba pilote ya kala te: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge esalelaka HIDMaestro mpe ezali lisusu na mposa ya ba pilote ya kala te: {0}.
 
 Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mpe ekoki kozwa mwa ntango.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Libunga moko ebimi na ntango ya kopetola: {0}</value></data>
@@ -4422,7 +4425,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Mpo na ntango oyo etiami</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Tii etelemisami</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Ntango</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ebetaka na DualSense nyonso mpe DualSense Edge nyonso na esika oyo. Effet ya gâchette ya lisano yango moko mpe oyo ya mod ya lisano eleki liboso, mpe paramètre ya carte Ba gâchette adaptative ezongaka ntango effet esili. Ba zone ekendaka uta 0 ntango epemi tii 9 ntango ebendami mobimba. Arc, Galop mpe Masini ezali ba effet officiel ya DualSense te, mpe mise à jour ya firmware ekoki kolongola yango. Ba manette Xbox oyo Kobongola ba vibration ya gâchette adaptative epeli na yango eyokaka ba effet ya vibration lokola vibration ya gâchette.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ebetaka na DualSense nyonso, DualSense Edge nyonso mpe Flydigi Apex nyonso na esika oyo. Effet ya gâchette ya lisano yango moko mpe oyo ya mod ya lisano eleki liboso, mpe paramètre ya carte Ba gâchette adaptative ezongaka ntango effet esili. Ba zone ekendaka uta 0 ntango epemi tii 9 ntango ebendami mobimba. Arc, Galop mpe Masini ezali ba effet officiel ya DualSense te, mpe mise à jour ya firmware ekoki kolongola yango. Ba manette Xbox oyo Kobongola ba vibration ya gâchette adaptative epeli na yango eyokaka ba effet ya vibration lokola vibration ya gâchette.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} na {1} mpo na {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} na {1} ntango esimbami</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} na {1} tii etelemisami</value></data>

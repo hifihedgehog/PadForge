@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>बन्द गर्दा प्रणाली ट्रेमा राख्नुहोस्</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>तपाईंले बन्द गर्नुहोस् क्लिक गर्दा वा Alt+F4 थिच्दा PadForge चलिरहन दिनुहोस्। बाहिर निस्कन प्रणाली ट्रे मेनुको बाहिर निस्कनुहोस् प्रयोग गर्नुहोस्।</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>सञ्झ्याल मिनिमाइज गर्दा PadForge लाई टास्कबारको सट्टा सूचना क्षेत्रमा राख्नुहोस्।</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge सुरु हुँदा सञ्झ्याल लुकाइराख्नुहोस्। यो सधैँझैँ चल्छ र म्याप गर्छ।</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge प्रणाली ट्रेमा सुरु हुन्छ, वा “प्रणाली ट्रेमा मिनिमाइज गर्नुहोस्” बन्द हुँदा टास्कबारमा मिनिमाइज भएर सुरु हुन्छ। यो सधैँझैँ चल्छ र म्याप गर्छ।</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>तपाईं Windows मा साइन इन गर्दा PadForge आफैँ सुरु गर्नुहोस्। यो अन रहँदा PadForge सर्टकट, स्क्रिप्ट वा अर्को प्रोग्रामबाट पनि Windows को प्रम्प्टबिना सुरु हुन्छ।</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} बाट चल्छ।</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ले एउटा मात्र प्रति चलाइराख्ने लक बनाउन सकेन, त्यसैले यो सुरु भएन।</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>दायाँ ट्रिगर</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>बायाँ र दायाँ ट्रिगर मोटरहरू साटासाट गर्नुहोस्</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>एड्याप्टिभ ट्रिगर भाइब्रेसनहरू रूपान्तरण गर्नुहोस्</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>गेमले यो स्लटलाई भर्चुअल DualSense को रूपमा चलाउँदा, वा कुनै गेम मोडले ट्रिगर प्रभावहरू पठाउँदा, भाइब्रेसन-प्रकारका एड्याप्टिभ ट्रिगर प्रभावहरू यो कन्ट्रोलरका इम्पल्स ट्रिगर मोटरहरूमा बज्छन्। प्रतिरोध-प्रकारका प्रभावहरूको भाइब्रेसन समकक्ष नहुने भएकाले तिनलाई बेवास्ता गरिन्छ।</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>गेमले यो स्लटलाई भर्चुअल DualSense को रूपमा चलाउँदा, कुनै गेम मोडले ट्रिगर प्रभावहरू पठाउँदा, वा कुनै म्याक्रोले “एड्याप्टिभ ट्रिगर प्रभाव” बजाउँदा, भाइब्रेसन-प्रकारका एड्याप्टिभ ट्रिगर प्रभावहरू यो कन्ट्रोलरका इम्पल्स ट्रिगर मोटरहरूमा बज्छन्। प्रतिरोध-प्रकारका प्रभावहरूको भाइब्रेसन समकक्ष नहुने भएकाले तिनलाई बेवास्ता गरिन्छ।</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ले यी ट्रिगरहरू सेट गरिरहेको छ। यो रोकिएपछि यहाँका सेटिङहरू फर्कन्छन्।</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ले ट्रिगर प्रभावहरू पठाइरहेको छ। “एड्याप्टिभ ट्रिगर भाइब्रेसनहरू रूपान्तरण गर्नुहोस्” अन हुँदा तिनका भाइब्रेसनहरू यहाँ बज्छन्।</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ले यी लाइटहरू सेट गरिरहेको छ। यो रोकिएपछि यहाँका सेटिङहरू फर्कन्छन्।</value></data>
@@ -4638,9 +4638,12 @@ PadForge ले विवरणहरू PadForge.exe छेउको crash.log 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>तयार। कन्ट्रोलर निकाल्नुहोस् र PS बटन थिच्नुहोस्। यो तपाईंको यन्त्र सूचीमा देखिनेछ।</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB मा कुनै DualShock 3 भेटिएन। यसलाई USB केबलले जडान गरेर फेरि प्रयास गर्नुहोस्।</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows ले DualShock 3 का लागि PadForge को USB ड्राइभर स्थापना गर्दैन, किनभने यसको साइनिङ प्रमाणपत्र यो PC मा विश्वसनीय छैन।</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows ले यो PC मा PadForge को USB ड्राइभर अस्वीकार गरेको छ, र Windows को आफ्नै WinUSB ड्राइभरले पनि कन्ट्रोलर लिएन।</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation कन्ट्रोलरहरूका लागि Bluetooth ड्राइभर स्थापना गर्न सकिएन।</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>कुनै Bluetooth रेडियो उपलब्ध छैन। Bluetooth अन गरेर फेरि प्रयास गर्नुहोस्। जोडा बनाउनु तारविहीन खेलका लागि मात्र चाहिन्छ। केबलले जोडिएको कन्ट्रोलर यस बिना नै काम गर्छ।</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>जोडा बनाउने काम पूरा भएन। असफल भएको चरण माथि देखाइएको छ।</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ले आफ्नो Bluetooth ड्राइभर फेरि लोड गर्न सकेन, किनभने हटाइएको एउटा Bluetooth यन्त्रलाई यिनले अझै खुला राखेका छन्: {0}। प्रत्येकलाई बन्द वा पुनः सुरु गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ले आफ्नो Bluetooth ड्राइभर फेरि लोड गर्न सकेन, किनभने कुनै प्रोग्रामले हटाइएको Bluetooth यन्त्रलाई अझै खुला राखेको छ। आवाज बजाउने वा Bluetooth प्रयोग गर्ने प्रोग्रामहरू बन्द गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।</value></data>
   <data name="Common_Close" xml:space="preserve"><value>बन्द गर्नुहोस्</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ट्यागहरू</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>रिडरमा ट्याग ट्याप गर्नुहोस् र नाम दिनुहोस्। यो तपाईंले म्याप गर्न सक्ने बटन बन्छ।</value></data>
@@ -5312,7 +5315,7 @@ PadForge ले विवरणहरू PadForge.exe छेउको crash.log 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>बाँकी रहेको "{0}" लेयर प्रविष्टि हटाउने? तपाईंका आधार म्यापिङ र म्याक्रोहरूमा कुनै असर पर्दैन।</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>राख्नुहोस्</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>पुराना ड्राइभरको सफाइ</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 ले HIDMaestro प्रयोग गर्छ र अब पुराना ड्राइभर(हरू) आवश्यक पर्दैन: {0}।
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ले HIDMaestro प्रयोग गर्छ र अब पुराना ड्राइभर(हरू) आवश्यक पर्दैन: {0}।
 
 PadForge ले तिनलाई अहिले अनइन्स्टल गरोस्? यसका लागि प्रशासकीय अनुमति चाहिन्छ र केही समय लाग्न सक्छ।</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>सफाइ गर्दा त्रुटि भयो: {0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>तोकिएको समयसम्म</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>रोकिएसम्म</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>समय</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>यो स्लटका हरेक DualSense र DualSense Edge मा बज्छ। गेमको आफ्नै ट्रिगर प्रभाव र गेम मोडको प्रभावलाई प्राथमिकता दिइन्छ, र प्रभाव सकिएपछि एड्याप्टिभ ट्रिगर कार्डको सेटिङ फर्किन्छ। क्षेत्रहरू विश्राममा 0 देखि पूरा तान्दा 9 सम्म हुन्छन्। धनु, घोडाको दौड र मेसिन आधिकारिक DualSense प्रभावहरू होइनन्, र फर्मवेयर अपडेटले तिनलाई हटाउन सक्छ। “एड्याप्टिभ ट्रिगर भाइब्रेसनहरू रूपान्तरण गर्नुहोस्” खोलिएका Xbox कन्ट्रोलरहरूले भाइब्रेट हुने प्रभावहरूलाई ट्रिगर कम्पनका रूपमा महसुस गर्छन्।</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>यो स्लटका हरेक DualSense, DualSense Edge र Flydigi Apex मा बज्छ। गेमको आफ्नै ट्रिगर प्रभाव र गेम मोडको प्रभावलाई प्राथमिकता दिइन्छ, र प्रभाव सकिएपछि एड्याप्टिभ ट्रिगर कार्डको सेटिङ फर्किन्छ। क्षेत्रहरू विश्राममा 0 देखि पूरा तान्दा 9 सम्म हुन्छन्। धनु, घोडाको दौड र मेसिन आधिकारिक DualSense प्रभावहरू होइनन्, र फर्मवेयर अपडेटले तिनलाई हटाउन सक्छ। “एड्याप्टिभ ट्रिगर भाइब्रेसनहरू रूपान्तरण गर्नुहोस्” खोलिएका Xbox कन्ट्रोलरहरूले भाइब्रेट हुने प्रभावहरूलाई ट्रिगर कम्पनका रूपमा महसुस गर्छन्।</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} {1} मा {2} ms का लागि</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} {1} मा थिचिराखेसम्म</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} {1} मा रोकिएसम्म</value></data>

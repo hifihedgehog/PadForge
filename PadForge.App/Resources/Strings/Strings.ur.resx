@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>بند کرنے پر سسٹم ٹرے میں بھیجیں</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>جب آپ "بند کریں" پر کلک کریں یا Alt+F4 دبائیں تو PadForge کو چلتا رہنے دیں۔ بند کرنے کے لیے سسٹم ٹرے مینو میں "باہر نکلیں" استعمال کریں۔</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ونڈو چھوٹی کرنے پر PadForge کو ٹاسک بار کے بجائے اطلاعاتی علاقے میں رکھیں۔</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge شروع ہونے پر ونڈو چھپی رکھیں۔ یہ معمول کے مطابق چلتا اور میپ کرتا ہے۔</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge کو سسٹم ٹرے میں شروع کرتا ہے، یا جب "چھوٹا کرنے پر سسٹم ٹرے میں بھیجیں" بند ہو تو ٹاسک بار میں چھوٹا کر کے شروع کرتا ہے۔ یہ معمول کے مطابق چلتا اور میپ کرتا ہے۔</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows میں سائن ان کرنے پر PadForge خودکار طور پر شروع کریں۔ یہ آن ہونے کے دوران PadForge شارٹ کٹ، اسکرپٹ یا کسی دوسرے پروگرام سے Windows کے پرامپٹ کے بغیر بھی شروع ہوتا ہے۔</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} سے چل رہا ہے۔</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge وہ لاک نہیں بنا سکا جو اسے ایک ہی چلتی کاپی تک محدود رکھتا ہے، اس لیے شروع نہیں ہوا۔</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>دایاں ٹرگر</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>بائیں اور دائیں ٹرگر کی موٹریں آپس میں بدلیں</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>ایڈاپٹو ٹرگر وائبریشنز تبدیل کریں</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>جب کوئی گیم اس سلاٹ کو ورچوئل DualSense کے طور پر چلاتی ہے، یا کوئی گیم موڈ ٹرگر ایفیکٹس بھیجتا ہے، تو وائبریشن طرز کے ایڈاپٹو ٹرگر ایفیکٹس اس کنٹرولر کی امپلس ٹرگر موٹروں پر چلتے ہیں۔ مزاحمت طرز کے ایفیکٹس کا کوئی وائبریشن متبادل نہیں، اس لیے انہیں نظر انداز کر دیا جاتا ہے۔</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>جب کوئی گیم اس سلاٹ کو ورچوئل DualSense کے طور پر چلاتی ہے، کوئی گیم موڈ ٹرگر ایفیکٹس بھیجتا ہے، یا کوئی میکرو ایڈاپٹو ٹرگر ایفیکٹ چلاتا ہے، تو وائبریشن طرز کے ایڈاپٹو ٹرگر ایفیکٹس اس کنٹرولر کی امپلس ٹرگر موٹروں پر چلتے ہیں۔ مزاحمت طرز کے ایفیکٹس کا کوئی وائبریشن متبادل نہیں، اس لیے انہیں نظر انداز کر دیا جاتا ہے۔</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ان ٹرگرز کو سیٹ کر رہا ہے۔ اس کے رکنے پر یہاں کی ترتیبات واپس آ جاتی ہیں۔</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ٹرگر ایفیکٹس بھیج رہا ہے۔ جب ایڈاپٹو ٹرگر وائبریشنز تبدیل کریں آن ہو تو ان کی وائبریشنز یہاں چلتی ہیں۔</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ان لائٹس کو سیٹ کر رہا ہے۔ اس کے رکنے پر یہاں کی ترتیبات واپس آ جاتی ہیں۔</value></data>
@@ -4638,9 +4638,12 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Ds3Pair_Success" xml:space="preserve"><value>تیار۔ کنٹرولر نکال لیں اور PS بٹن دبائیں۔ یہ آپ کی آلات کی فہرست میں نظر آئے گا۔</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB پر کوئی DualShock 3 نہیں ملا۔ اسے USB کیبل سے لگائیں اور دوبارہ کوشش کریں۔</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows، DualShock 3 کے لیے PadForge کا USB ڈرائیور انسٹال نہیں کرے گا، کیونکہ اس کا سائننگ سرٹیفکیٹ اس PC پر قابل اعتماد نہیں ہے۔</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows نے اس PC پر PadForge کا USB ڈرائیور مسترد کر دیا، اور Windows کے اپنے WinUSB ڈرائیور نے بھی کنٹرولر کو نہیں لیا۔</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation کنٹرولرز کے لیے بلوٹوتھ ڈرائیور انسٹال نہیں ہو سکا۔</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>کوئی بلوٹوتھ ریڈیو دستیاب نہیں۔ بلوٹوتھ آن کریں اور دوبارہ کوشش کریں۔ جوڑا بنانا صرف وائرلیس استعمال کے لیے ضروری ہے۔ کیبل سے لگا کنٹرولر اس کے بغیر بھی کام کرتا ہے۔</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>جوڑا بنانا مکمل نہیں ہوا۔ ناکام ہونے والا مرحلہ اوپر دکھایا گیا ہے۔</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows اپنا بلوٹوتھ ڈرائیور دوبارہ لوڈ نہیں کر سکا، کیونکہ ہٹایا گیا بلوٹوتھ آلہ اب بھی ان کے پاس کھلا ہے: {0}۔ ہر ایک کو بند کریں یا دوبارہ شروع کریں، پھر دوبارہ کوشش کریں۔</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows اپنا بلوٹوتھ ڈرائیور دوبارہ لوڈ نہیں کر سکا، کیونکہ کوئی پروگرام اب بھی ہٹایا گیا بلوٹوتھ آلہ کھلا رکھے ہوئے ہے۔ آواز چلانے والے یا بلوٹوتھ استعمال کرنے والے پروگرام بند کریں، پھر دوبارہ کوشش کریں۔</value></data>
   <data name="Common_Close" xml:space="preserve"><value>بند کریں</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ٹیگز</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>ریڈر پر ٹیگ ٹیپ کریں اور اس کا نام رکھیں۔ یہ ایک بٹن بن جاتا ہے جسے آپ میپ کر سکتے ہیں۔</value></data>
@@ -5312,7 +5315,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>"{0}" لیئر کا بچا ہوا اندراج ہٹائیں؟ آپ کی بنیادی میپنگز اور میکروز کو نہیں چھیڑا جائے گا۔</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>رکھیں</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>پرانے ڈرائیورز کی صفائی</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 اب HIDMaestro استعمال کرتا ہے اور اسے پرانے ڈرائیورز کی مزید ضرورت نہیں: {0}۔
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge اب HIDMaestro استعمال کرتا ہے اور اسے پرانے ڈرائیورز کی مزید ضرورت نہیں: {0}۔
 
 کیا آپ چاہتے ہیں کہ PadForge انہیں ابھی اَن انسٹال کر دے؟ اس کے لیے ایڈمنسٹریٹر اجازت درکار ہے اور اس میں کچھ وقت لگ سکتا ہے۔</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>صفائی کے دوران خرابی پیش آئی: {0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>مقررہ وقت کے لیے</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>روکے جانے تک</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>وقت</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>اس سلاٹ کے ہر DualSense اور DualSense Edge پر چلتا ہے۔ گیم کا اپنا ٹرگر ایفیکٹ اور گیم موڈ کا ایفیکٹ پہلے آتے ہیں، اور ایفیکٹ ختم ہونے پر ایڈاپٹو ٹرگرز کارڈ کی ترتیب واپس آ جاتی ہے۔ زون آرام کی حالت میں 0 سے مکمل دباؤ پر 9 تک چلتے ہیں۔ کمان، سرپٹ دوڑ اور مشین DualSense کے سرکاری ایفیکٹس نہیں ہیں، اور فرم ویئر اپڈیٹ انہیں ہٹا سکتی ہے۔ جن Xbox کنٹرولرز میں ایڈاپٹو ٹرگر وائبریشنز تبدیل کریں آن ہو، وہ وائبریٹ کرنے والے ایفیکٹس کو ٹرگر رمبل کی طرح محسوس کرتے ہیں۔</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>اس سلاٹ کے ہر DualSense، DualSense Edge اور Flydigi Apex پر چلتا ہے۔ گیم کا اپنا ٹرگر ایفیکٹ اور گیم موڈ کا ایفیکٹ پہلے آتے ہیں، اور ایفیکٹ ختم ہونے پر ایڈاپٹو ٹرگرز کارڈ کی ترتیب واپس آ جاتی ہے۔ زون آرام کی حالت میں 0 سے مکمل دباؤ پر 9 تک چلتے ہیں۔ کمان، سرپٹ دوڑ اور مشین DualSense کے سرکاری ایفیکٹس نہیں ہیں، اور فرم ویئر اپڈیٹ انہیں ہٹا سکتی ہے۔ جن Xbox کنٹرولرز میں ایڈاپٹو ٹرگر وائبریشنز تبدیل کریں آن ہو، وہ وائبریٹ کرنے والے ایفیکٹس کو ٹرگر رمبل کی طرح محسوس کرتے ہیں۔</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1} پر {0}، {2} ms کے لیے</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1} پر {0}، دبائے رکھنے تک</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1} پر {0}، روکے جانے تک</value></data>

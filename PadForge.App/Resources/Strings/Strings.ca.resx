@@ -1062,7 +1062,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Tanca a la safata del sistema</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Manté PadForge en execució quan fas clic a Tanca o prems Alt+F4. Per sortir, fes servir Surt al menú de la safata del sistema.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Manté PadForge a l'àrea de notificació quan minimitzes la finestra, en lloc de a la barra de tasques.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Manté la finestra amagada quan s'inicia PadForge. S'executa i assigna com sempre.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Inicia PadForge a la safata del sistema, o minimitzat a la barra de tasques quan Minimitza a la safata del sistema està desactivat. S'executa i assigna com sempre.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Inicia PadForge automàticament quan inicies la sessió a Windows. Mentre això estigui activat, PadForge també s'inicia sense l'avís de Windows des d'una drecera, un script o un altre programa.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge s'executa des de {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge no ha pogut crear el bloqueig que n'impedeix executar-ne més d'una còpia, així que no s'ha iniciat.</value></data>
@@ -1776,7 +1776,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Gallet dret</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Intercanvia els motors dels gallets esquerre i dret</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Tradueix les vibracions dels gallets adaptatius</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Quan un joc controla aquesta ranura com a DualSense virtual, o un mod de joc envia efectes de gallet, els efectes de gallet adaptatiu de tipus vibració es reprodueixen als motors dels gallets d'impuls d'aquest comandament. Els efectes de tipus resistència no tenen equivalent en vibració i s'ignoren.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Quan un joc controla aquesta ranura com a DualSense virtual, un mod de joc envia efectes de gallet o una macro reprodueix un Efecte de gallet adaptatiu, els efectes de gallet adaptatiu de tipus vibració es reprodueixen als motors dels gallets d'impuls d'aquest comandament. Els efectes de tipus resistència no tenen equivalent en vibració i s'ignoren.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} està configurant aquests gallets. La configuració d'aquí torna quan s'aturi.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} està enviant efectes de gallet. Amb Tradueix les vibracions dels gallets adaptatius activat, les seves vibracions es reprodueixen aquí.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} està configurant aquests llums. La configuració d'aquí torna quan s'aturi.</value></data>
@@ -4515,9 +4515,12 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Ds3Pair_Success" xml:space="preserve"><value>A punt. Desconnecta el comandament i prem el botó PS. Apareixerà a la llista de dispositius.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>No s'ha trobat cap DualShock 3 per USB. Connecta'l amb un cable USB i torna-ho a provar.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows no instal·larà el controlador USB de PadForge per al DualShock 3, perquè el seu certificat de signatura no és de confiança en aquest PC.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows ha rebutjat el controlador USB de PadForge en aquest PC, i el controlador WinUSB propi de Windows tampoc ha acceptat el comandament.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>No s'ha pogut instal·lar el controlador Bluetooth per als comandaments de PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>No hi ha cap ràdio Bluetooth disponible. Activa el Bluetooth i torna-ho a provar. L'aparellament només cal per jugar sense fil. Un comandament connectat amb cable funciona sense aparellar.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>L'aparellament no s'ha completat. A dalt es mostra el pas que ha fallat.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows no ha pogut tornar a carregar el seu controlador Bluetooth, perquè un dispositiu Bluetooth eliminat continua obert per: {0}. Tanca o reinicia cadascun i torna-ho a provar.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows no ha pogut tornar a carregar el seu controlador Bluetooth, perquè un programa continua tenint obert un dispositiu Bluetooth eliminat. Tanca els programes que reprodueixen so o fan servir Bluetooth i torna-ho a provar.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tanca</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Etiquetes NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Apropa una etiqueta al lector i posa-li nom. Es converteix en un botó que pots assignar.</value></data>
@@ -5196,7 +5199,7 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Vols eliminar l'entrada sobrant de la capa «{0}»? No es tocaran les assignacions ni les macros de la capa Base.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Conserva</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Neteja de controladors antics</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 fa servir HIDMaestro i ja no necessita aquests controladors antics: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge fa servir HIDMaestro i ja no necessita aquests controladors antics: {0}.
 
 Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar una mica.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>S'ha produït un error durant la neteja: {0}</value></data>
@@ -6182,7 +6185,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Durant un temps fix</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Fins que s'aturi</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Temps</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Es reprodueix en tots els DualSense i DualSense Edge d'aquesta ranura. L'efecte de gallet del mateix joc i el d'un mod de joc tenen prioritat, i la configuració de la targeta Gallets adaptatius torna quan l'efecte acaba. Les zones van de 0 en repòs a 9 a fons. Arc, Galop i Màquina no són efectes oficials del DualSense i una actualització del microprogramari els podria eliminar. Els comandaments Xbox amb Tradueix les vibracions dels gallets adaptatius activat noten els efectes vibratoris com a vibració del gallet.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Es reprodueix en tots els DualSense, DualSense Edge i Flydigi Apex d'aquesta ranura. L'efecte de gallet del mateix joc i el d'un mod de joc tenen prioritat, i la configuració de la targeta Gallets adaptatius torna quan l'efecte acaba. Les zones van de 0 en repòs a 9 a fons. Arc, Galop i Màquina no són efectes oficials del DualSense i una actualització del microprogramari els podria eliminar. Els comandaments Xbox amb Tradueix les vibracions dels gallets adaptatius activat noten els efectes vibratoris com a vibració del gallet.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} a {1} durant {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} a {1} mentre es manté premut</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} a {1} fins que s'aturi</value></data>

@@ -395,7 +395,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Isara ngadto ha system tray</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Ipabilin nga nadalagan an PadForge kun pidliton mo an Close o pindoton an Alt+F4. Gamita an Exit ha menu han system tray para gumawas.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ipabilin an PadForge ha notification area kun i-minimize mo an bintana, imbes ha taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Ipabilin nga tago an bintana kun nagsusugod an PadForge. Nadalagan ngan nagma-map ini sugad han dati.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Sugdi an PadForge ha system tray, o naka-minimize ha taskbar kun patay an I-minimize ngadto ha system tray. Nadalagan ngan nagma-map ini sugad han dati.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Awtomatiko nga sugdi an PadForge kun mag-sign in ka ha Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Nadalagan an PadForge tikang ha {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Diri nahimo han PadForge an lock nga nagpapabilin hini ha usa la nga nadalagan nga kopya, salit waray ini nagsugod.</value></data>
@@ -895,7 +895,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Tuo nga trigger</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Baylohi an mga motor han wala ngan tuo nga trigger</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Ihubad an mga vibration han adaptive trigger</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kun ginpapadalagan han dula ini nga slot sugad nga virtual nga DualSense, o nagpapadara hin mga epekto han trigger an game mod, natotokar an mga epekto han adaptive trigger nga klase hin vibration ha mga impulse trigger motor hini nga controller. An mga epekto nga klase hin pagbatok waray katumbas nga vibration ngan diri ginpapansin.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kun ginpapadalagan han dula ini nga slot sugad nga virtual nga DualSense, nagpapadara hin mga epekto han trigger an game mod, o natokar hin Adaptive trigger nga epekto an macro, natotokar an mga epekto han adaptive trigger nga klase hin vibration ha mga impulse trigger motor hini nga controller. An mga epekto nga klase hin pagbatok waray katumbas nga vibration ngan diri ginpapansin.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>Gin-sesetting han {0} ini nga mga trigger. Mabalik an mga setting dinhi kun umuntat ini.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>Nagpapadara an {0} hin mga epekto han trigger. Kun bukas an Ihubad an mga vibration han adaptive trigger, natotokar dinhi an ira mga vibration.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>Gin-sesetting han {0} ini nga mga suga. Mabalik an mga setting dinhi kun umuntat ini.</value></data>
@@ -1109,7 +1109,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Kolor</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Ipaabot an screen ha ngatanan nga suga hini nga device</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Ginkakapotan pa han Windows an screen, salit nagpapabilin an suga ha kataposan nga kolor hini.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>Diri mabasa han PadForge an screen hini nga PC yana ngan padayon nga nasulay. Ginrerekord han Save Snapshot ha Mga setting an rason.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>Diri mabasa han PadForge an screen hini nga PC yana ngan padayon nga nasulay. Ginrerekord han Save a Snapshot ha Mga setting an rason.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>I-reset an display</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>I-reset an area han screen</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>I-reset an wala nga sidsid</value></data>
@@ -2837,9 +2837,12 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Andam na. I-unplug an controller ngan pidlita an PS button. Mapapakita ini ha imo listahan han device.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Waray nakita nga DualShock 3 ha USB. Ikonekta ini gamit an USB cable ngan sulayi utro.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Diri tutugotan han Windows an pag-install han USB driver han PadForge para ha DualShock 3, kay diri ginsasarigan ha ini nga PC an iya signing certificate.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Ginbalibaran han Windows an USB driver han PadForge ha ini nga PC, ngan diri liwat ginkarawat han kalugaringon nga WinUSB driver han Windows an controller.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Diri na-install an Bluetooth driver para ha mga PlayStation controller.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Waray Bluetooth radio nga magagamit. I-on an Bluetooth ngan sulayi utro. Kinahanglan la an pag-pair para ha wireless nga pagdula. An controller nga nakakonekta ha cable nagagana bisan waray hini.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Diri natapos an pag-pair. Ginpapakita ha ibabaw an lakang nga napakyas.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Diri na-reload han Windows an iya Bluetooth driver, kay may gintanggal nga Bluetooth device nga bukas pa nga ginkukuptan han: {0}. Isira o i-restart an kada usa, dayon sulayi utro.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Diri na-reload han Windows an iya Bluetooth driver, kay may programa nga nagkukupot pa nga bukas han gintanggal nga Bluetooth device. Isira an mga programa nga natokar hin tingog o naggagamit han Bluetooth, dayon sulayi utro.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Sirad-i</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Mga NFC tag</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Ihikap an usa nga tag ha reader ngan hatagi ini hin ngaran. Magigin ini button nga imo ma-assign.</value></data>
@@ -3348,7 +3351,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Kuhaon an nabilin nga entry han layer nga “{0}”? Diri pagtatandugon an imo mga Base nga mapping ngan macro.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Tipiga</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Paglimpyo han daan nga driver</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>An PadForge v3 naggagamit han HIDMaestro ngan diri na nagkikinahanglan han mga daan nga driver: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>An PadForge naggagamit han HIDMaestro ngan diri na nagkikinahanglan han mga daan nga driver: {0}.
 
 Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevation ngan mahimo ini magdugay hin kadali.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>May sayop ha paglimpyo: {0}</value></data>
@@ -4176,7 +4179,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Hin napili nga oras</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Tubtob maundang</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Oras</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Natokar ha kada DualSense ngan DualSense Edge hini nga slot. Siyahan an kalugaringon nga trigger effect han dula ngan an han game mod, ngan nabalik an setting han card han Mga adaptive trigger kun matapos an epekto. An mga zone tikang 0 kun pahuway tubtob 9 kun bug-os nga ginguguyod. Diri opisyal nga mga epekto han DualSense an Pana, Galloping ngan Makina, ngan bangin kuhaon hira han firmware update. An mga Xbox controller nga bukas an Ihubad an mga vibration han adaptive trigger nababatian an mga nakurog nga epekto sugad nga kurog han trigger.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Natokar ha kada DualSense, DualSense Edge ngan Flydigi Apex hini nga slot. Siyahan an kalugaringon nga trigger effect han dula ngan an han game mod, ngan nabalik an setting han card han Mga adaptive trigger kun matapos an epekto. An mga zone tikang 0 kun pahuway tubtob 9 kun bug-os nga ginguguyod. Diri opisyal nga mga epekto han DualSense an Pana, Galloping ngan Makina, ngan bangin kuhaon hira han firmware update. An mga Xbox controller nga bukas an Ihubad an mga vibration han adaptive trigger nababatian an mga nakurog nga epekto sugad nga kurog han trigger.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} ha {1} hin {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} ha {1} samtang ginpipindot</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ha {1} tubtob maundang</value></data>
@@ -4256,7 +4259,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Ginpapatukar an rumble han dula ngan an force feedback nga nakakarawat hini nga virtual nga controller sugad nga mga tono nga ubos an frequency ha napili nga audio output. Kon imo ini sarhan, magpapabilin an ngatanan nga setting.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>I-reset an pag-route han rumble</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Output nga device</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>An playback nga device nga nakakarawat han mga tono han rumble. An default han sistema nasunod ha default nga playback device han Windows. Kon mawara an napili nga device, magpapabilin nga sarado an audio tubtob nga bumalik ini.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>An playback nga device nga nakakarawat han mga tono han rumble. An Default han sistema nasunod ha default nga playback device han Windows. Kon mawara an napili nga device, magpapabilin nga sarado an audio tubtob nga bumalik ini.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>I-reset an output nga device</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Diri nadalagan an audio output.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Ginpapatukar ha {0}.</value></data>

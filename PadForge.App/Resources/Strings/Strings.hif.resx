@@ -814,7 +814,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Right trigger</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Left trigger aur Right trigger ke motor badlo</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Adaptive trigger vibration translate karo</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Jab ek game ii slot ke virtual DualSense ke rakam chalaawe hai, ya ek game mod trigger effect bheje hai, tab vibration wala adaptive trigger effect ii controller ke impulse trigger motor pe chale hai. Resistance wala effect ke koi vibration barabar nai hai aur unke chhod dewa jaawe hai.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Jab ek game ii slot ke virtual DualSense ke rakam chalaawe hai, ek game mod trigger effect bheje hai, ya ek macro Adaptive trigger effect chalaawe hai, tab vibration wala adaptive trigger effect ii controller ke impulse trigger motor pe chale hai. Resistance wala effect ke koi vibration barabar nai hai aur unke chhod dewa jaawe hai.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ii trigger set kare hai. Jab ii ruke, hian ke settings wapas aawe hai.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} trigger effect bheje hai. Adaptive trigger vibration translate karo On rahe pe, unke vibration hian chale hai.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ii light set kare hai. Jab ii ruke, hian ke settings wapas aawe hai.</value></data>
@@ -3264,7 +3264,7 @@
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Bacha “{0}” layer entry hatao? Tumhar Base mapping aur macro ke koi nahi chhui.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Rakho</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Purana driver saaf karo</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 HIDMaestro use kare hai aur ab purana driver ke jarurat nahi hai: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro use kare hai aur ab purana driver ke jarurat nahi hai: {0}.
 
 Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi aur thoda time lag sake hai.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Cleanup me error aais: {0}</value></data>
@@ -4106,7 +4106,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Set time tak</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Band kare tak</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Time</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ii slot pe har DualSense aur DualSense Edge pe chale hai. Game ke apan trigger effect aur game mod ke effect pahile aawe hai, aur effect khatam hoe pe Adaptive trigger card ke setting wapas aawe hai. Zone aaram pe 0 se pura dabaae pe 9 tak chale hai. Bow, Galloping aur Machine official DualSense effect nahi hai, aur firmware update unke hata sake hai. Adaptive trigger vibration translate karo On wala Xbox controller vibrate wala effect ke trigger rumble ke rakam mehsoos kare hai.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ii slot pe har DualSense, DualSense Edge aur Flydigi Apex pe chale hai. Game ke apan trigger effect aur game mod ke effect pahile aawe hai, aur effect khatam hoe pe Adaptive trigger card ke setting wapas aawe hai. Zone aaram pe 0 se pura dabaae pe 9 tak chale hai. Bow, Galloping aur Machine official DualSense effect nahi hai, aur firmware update unke hata sake hai. Adaptive trigger vibration translate karo On wala Xbox controller vibrate wala effect ke trigger rumble ke rakam mehsoos kare hai.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} {1} pe {2} ms tak</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} {1} pe, pakde rahe tak</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} {1} pe, band kare tak</value></data>
@@ -4475,9 +4475,12 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Taiyaar. Controller ke unplug karo aur PS button dabao. Uu tumar device list me dikhaai.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB pe koi DualShock 3 nai mila. Ise USB cable se connect karo aur fir try karo.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows DualShock 3 ke liye PadForge ke USB driver install nai kari, kaahe ki uske signing certificate pe ii PC pe bharosa nai hai.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows ii PC pe PadForge ke USB driver ke mana kar dees, aur Windows ke apan WinUSB driver bhi controller ke nai lees.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation controller ke Bluetooth driver install nai hoe sakaa.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Koi Bluetooth radio nai hai. Bluetooth on karo aur fir try karo. Pairing khaali wireless khele ke liye chahi. Cable se jodaa controller iske bina kaam kare hai.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Pairing pura nai hoe sakaa. Jon step fail hoe gais uu upar dikhaa hai.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows apan Bluetooth driver fir se load nai kare sakaa, kaahe ki ek hatawa Bluetooth device abhi bhi inke paas khula pakdaa hai: {0}. Har ek ke band karo ya restart karo, phir fir se try karo.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows apan Bluetooth driver fir se load nai kare sakaa, kaahe ki ek program abhi bhi ek hatawa Bluetooth device ke khula pakad ke rakhe hai. Jon program awaaz bajaawe hai ya Bluetooth use kare hai unke band karo, phir fir se try karo.</value></data>
   <data name="Macro_ClearTrigger" xml:space="preserve"><value>Trigger saaf karo</value></data>
   <data name="Macro_AddTriggerFromList_Tooltip" xml:space="preserve"><value>Record kare ke badle slot ke device se ek trigger input chuno. Motion aur Touch me chalu kare wala touchpad gesture hiyan dikhaai.</value></data>
   <data name="Macro_RemoveTriggerInput" xml:space="preserve"><value>Input hatao</value></data>
@@ -5082,7 +5085,7 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Settings_CloseToTray" xml:space="preserve"><value>System tray me band karo</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Close click kare pe ya Alt+F4 dabae pe PadForge chalu rakho. Band kare ke liye system tray menu me Exit use karo.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Window minimize kare pe PadForge ke taskbar ke jagah notification area me rakho.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge shuru hoe pe window chhupa ke rakho. Uu hamesha jaisan chale aur map kare hai.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge system tray me shuru hoe hai, ya jab System tray me minimize karo off hai tab taskbar pe minimize hoe ke. Uu hamesha jaisan chale aur map kare hai.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows me sign in kare pe PadForge apne aap shuru karo.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} se chale hai.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge uu lock nai banaa sakis jon ise ek chalta copy tak rakhe hai, isliye ii shuru nai bhais.</value></data>

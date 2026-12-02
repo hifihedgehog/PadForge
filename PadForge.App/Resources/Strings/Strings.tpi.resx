@@ -602,7 +602,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Pasim i go long tre</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge i ran yet taim yu klikim Pasim o presim Alt+F4. Yusim Pinis long menu bilong tre bilong lusim.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Holim PadForge long notifikesen eria taim yu mekim windo i liklik, i no long taskba.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Windo i stap hait taim PadForge i stat. Em i ran na mepim olsem oltaim.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Statim PadForge long tre, o i stap liklik long taskbar taim Mekim liklik i go long tre i of. Em i ran na mepim olsem oltaim.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Kirapim PadForge otomatik taim yu sain i go insait long Windows. Taim dispela i on, PadForge i stat tu na Windows i no askim yu, long sotkat, skrip o narapela program.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge i ran long {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge i no inap wokim lok i save larim wanpela kopi tasol i ran, olsem na em i no stat.</value></data>
@@ -1094,7 +1094,7 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Triga long raithan</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Senisim mota bilong triga long lephan na raithan</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Tanim guria bilong adaptive triga</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Taim wanpela gem i yusim dispela slot olsem virtual DualSense, o wanpela gem mod i salim ol efek bilong triga, ol efek bilong adaptive triga i olsem guria i pilai long ol impulse triga mota bilong dispela kontrola. Ol efek bilong pusim bek i no gat guria olsem, olsem na ol i no pilai.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Taim wanpela gem i yusim dispela slot olsem virtual DualSense, wanpela gem mod i salim ol efek bilong triga, o wanpela makro i pilaim Efek bilong adaptive triga, ol efek bilong adaptive triga i olsem guria i pilai long ol impulse triga mota bilong dispela kontrola. Ol efek bilong pusim bek i no gat guria olsem, olsem na ol i no pilai.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} i senisim ol dispela triga. Ol seting hia bai i kam bek taim em i stop.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} i salim ol efek bilong triga. Taim Tanim guria bilong adaptive triga i on, guria bilong ol i pilai hia.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} i senisim ol dispela lait. Ol seting hia bai i kam bek taim em i stop.</value></data>
@@ -1276,6 +1276,7 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Kala</value></data>
   <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Kala i planti moa</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows i holim skrin nau, olsem na lait i holim las kala bilong en.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge i no inap ritim skrin long dispela PC nau na em i traim yet. Save a Snapshot long Ol seting i raitim as bilong en.</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Palet</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>Senisim isi namel long ol kala bilong palet</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Putim kala</value></data>
@@ -3040,9 +3041,12 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Em i redi. Rausim kebol na presim PS baten. Em bai kamap long lis bilong masin bilong yu.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>I no painim DualShock 3 long USB. Konektim long USB kebol na traim gen.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows i no laik instolim USB draiva bilong PadForge bilong DualShock 3, long wanem, dispela PC i no trastim setifiket bilong saining bilong en.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows i no laik kisim USB draiva bilong PadForge long dispela PC, na WinUSB draiva bilong Windows yet i no kisim kontrola tu.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PadForge i no inap instolim Bluetooth draiva bilong ol PlayStation kontrola.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>I no gat Bluetooth redio. Tanim on Bluetooth na traim gen. Yu nidim pairing long pilai i no gat waia tasol. Kontrola i konek long kebol i wok nating long en.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Pairing i no pinis. Step i no wok i stap antap.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows i no inap lodim gen Bluetooth draiva bilong en, long wanem, ol dispela i holim yet wanpela Bluetooth masin ol i rausim i op: {0}. Pasim o statim gen wanwan, na traim gen.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows i no inap lodim gen Bluetooth draiva bilong en, long wanem, wanpela program i holim yet wanpela Bluetooth masin ol i rausim i op. Pasim ol program i pilaim nois o i yusim Bluetooth, na traim gen.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Pasim</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ol NFC tag</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tap wanpela tag long rida na givim nem. Em i kamap wanpela baten yu inap mapim.</value></data>
@@ -3541,7 +3545,7 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Rausim lea “{0}” i stap yet? Ol mapin na macro bilong Base bilong yu bai i no senis.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Larim i stap</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Klinim ol olpela draiva</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 i yusim HIDMaestro na i no nidim moa ol olpela draiva: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge i yusim HIDMaestro na i no nidim moa ol olpela draiva: {0}.
 
 Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken kisim liklik taim.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Wanpela rong i kamap taim klinim: {0}</value></data>
@@ -4320,7 +4324,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Inap long taim yu makim</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Inap long em i stop</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Taim</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>I pilaim long olgeta DualSense na DualSense Edge long dispela slot. Triga efek bilong gem yet na bilong gem mod i kam pastaim, na seting bilong kad Adaptive triga i kam bek taim efek i pinis. Ol zon i go long 0 taim i malolo i go inap 9 taim yu pulim olgeta. Banara, Ran olsem hos na Masin i no ofisel DualSense efek, na firmwea apdet inap rausim ol. Ol Xbox kontrola i gat Tanim guria bilong adaptive triga i on i filim ol efek i seksek olsem seksek bilong triga.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>I pilaim long olgeta DualSense, DualSense Edge na Flydigi Apex long dispela slot. Triga efek bilong gem yet na bilong gem mod i kam pastaim, na seting bilong kad Adaptive triga i kam bek taim efek i pinis. Ol zon i go long 0 taim i malolo i go inap 9 taim yu pulim olgeta. Banara, Ran olsem hos na Masin i no ofisel DualSense efek, na firmwea apdet inap rausim ol. Ol Xbox kontrola i gat Tanim guria bilong adaptive triga i on i filim ol efek i seksek olsem seksek bilong triga.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} long {1} inap {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} long {1} taim yu holim</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} long {1} inap long yu stopim</value></data>

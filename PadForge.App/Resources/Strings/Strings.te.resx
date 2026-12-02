@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>సిస్టమ్ ట్రేకి మూసివేయి</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>మీరు మూసివేయి క్లిక్ చేసినప్పుడు లేదా Alt+F4 నొక్కినప్పుడు PadForgeను నడుస్తూ ఉంచండి. నిష్క్రమించడానికి సిస్టమ్ ట్రే మెనూలోని నిష్క్రమించు ఉపయోగించండి.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>విండోను మినిమైజ్ చేసినప్పుడు PadForgeను టాస్క్‌బార్‌లో కాకుండా నోటిఫికేషన్ ప్రాంతంలో ఉంచండి.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ప్రారంభమైనప్పుడు విండోను దాచి ఉంచండి. ఇది యథావిధిగా నడుస్తుంది, మ్యాప్ చేస్తుంది.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ప్రారంభమైనప్పుడు విండో సిస్టమ్ ట్రేలో ఉంటుంది, సిస్టమ్ ట్రేకి మినిమైజ్ చేయి ఆఫ్ చేసి ఉంటే టాస్క్బార్లో మినిమైజ్ అయి ఉంటుంది. ఇది యథావిధిగా నడుస్తుంది, మ్యాప్ చేస్తుంది.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>మీరు Windows లోకి సైన్ ఇన్ అయినప్పుడు PadForge ను ఆటోమేటిక్‌గా ప్రారంభించండి. ఇది ఆన్‌లో ఉన్నంతసేపు, షార్ట్‌కట్, స్క్రిప్ట్ లేదా మరొక ప్రోగ్రామ్ నుండి కూడా PadForge Windows ప్రాంప్ట్ లేకుండా ప్రారంభమవుతుంది.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} నుండి నడుస్తోంది.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ఒక్క కాపీ మాత్రమే నడిచేలా చేసే లాక్‌ను సృష్టించలేకపోయింది, కాబట్టి ప్రారంభం కాలేదు.</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>కుడి ట్రిగ్గర్</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>ఎడమ, కుడి ట్రిగ్గర్ మోటార్లను మార్చు</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>అడాప్టివ్ ట్రిగ్గర్ వైబ్రేషన్లను అనువదించు</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>గేమ్ ఈ స్లాట్ను వర్చువల్ DualSenseగా నడిపినప్పుడు లేదా గేమ్ మోడ్ ట్రిగ్గర్ ప్రభావాలను పంపినప్పుడు, వైబ్రేషన్ తరహా అడాప్టివ్ ట్రిగ్గర్ ప్రభావాలు ఈ కంట్రోలర్ ఇంపల్స్ ట్రిగ్గర్ మోటార్లపై ప్లే అవుతాయి. నిరోధక తరహా ప్రభావాలకు వైబ్రేషన్ సమానం లేదు, కాబట్టి వాటిని విస్మరిస్తారు.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>గేమ్ ఈ స్లాట్ను వర్చువల్ DualSenseగా నడిపినప్పుడు, గేమ్ మోడ్ ట్రిగ్గర్ ప్రభావాలను పంపినప్పుడు లేదా మాక్రో అడాప్టివ్ ట్రిగ్గర్ ఎఫెక్ట్ ప్లే చేసినప్పుడు, వైబ్రేషన్ తరహా అడాప్టివ్ ట్రిగ్గర్ ప్రభావాలు ఈ కంట్రోలర్ ఇంపల్స్ ట్రిగ్గర్ మోటార్లపై ప్లే అవుతాయి. నిరోధక తరహా ప్రభావాలకు వైబ్రేషన్ సమానం లేదు, కాబట్టి వాటిని విస్మరిస్తారు.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ఈ ట్రిగ్గర్లను సెట్ చేస్తోంది. అది ఆగినప్పుడు ఇక్కడి సెట్టింగులు తిరిగి వస్తాయి.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ట్రిగ్గర్ ప్రభావాలను పంపుతోంది. అడాప్టివ్ ట్రిగ్గర్ వైబ్రేషన్లను అనువదించు ఆన్లో ఉంటే, వాటి వైబ్రేషన్లు ఇక్కడ ప్లే అవుతాయి.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ఈ లైట్లను సెట్ చేస్తోంది. అది ఆగినప్పుడు ఇక్కడి సెట్టింగులు తిరిగి వస్తాయి.</value></data>
@@ -4638,9 +4638,12 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>సిద్ధం. కంట్రోలర్ను తీసివేసి PS బటన్ నొక్కండి. ఇది మీ పరికరాల జాబితాలో కనిపిస్తుంది.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB లో DualShock 3 కనుగొనబడలేదు. USB కేబుల్తో కనెక్ట్ చేసి మళ్లీ ప్రయత్నించండి.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>DualShock 3 కోసం PadForge USB డ్రైవర్ను Windows ఇన్స్టాల్ చేయదు, ఎందుకంటే దాని సైనింగ్ సర్టిఫికెట్ ఈ PC లో విశ్వసనీయం కాదు.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>ఈ PC లో PadForge USB డ్రైవర్ను Windows తిరస్కరించింది, Windows స్వంత WinUSB డ్రైవర్ కూడా కంట్రోలర్ను తీసుకోలేదు.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation కంట్రోలర్ల బ్లూటూత్ డ్రైవర్ను ఇన్స్టాల్ చేయలేకపోయింది.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>బ్లూటూత్ రేడియో అందుబాటులో లేదు. బ్లూటూత్ ఆన్ చేసి మళ్లీ ప్రయత్నించండి. జత చేయడం వైర్లెస్ ప్లేకు మాత్రమే అవసరం. కేబుల్ కనెక్ట్ చేసిన కంట్రోలర్ అది లేకుండా పనిచేస్తుంది.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>జత చేయడం పూర్తి కాలేదు. విఫలమైన దశ పైన చూపబడింది.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows తన బ్లూటూత్ డ్రైవర్ను మళ్లీ లోడ్ చేయలేకపోయింది, ఎందుకంటే తొలగించిన బ్లూటూత్ పరికరాన్ని ఇవి ఇంకా తెరిచి ఉంచాయి: {0}. ప్రతిదాన్ని మూసివేయండి లేదా పునఃప్రారంభించండి, ఆపై మళ్లీ ప్రయత్నించండి.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows తన బ్లూటూత్ డ్రైవర్ను మళ్లీ లోడ్ చేయలేకపోయింది, ఎందుకంటే తొలగించిన బ్లూటూత్ పరికరాన్ని ఒక ప్రోగ్రామ్ ఇంకా తెరిచి ఉంచింది. శబ్దం ప్లే చేసే లేదా బ్లూటూత్ ఉపయోగించే ప్రోగ్రామ్లను మూసివేసి, మళ్లీ ప్రయత్నించండి.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>మూసివేయి</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ట్యాగ్లు</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>రీడర్‌పై ట్యాగ్‌ను ట్యాప్ చేసి పేరు పెట్టండి. ఇది మీరు మ్యాప్ చేయగల బటన్ అవుతుంది.</value></data>
@@ -5312,7 +5315,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>మిగిలిపోయిన "{0}" లేయర్ ఎంట్రీని తీసివేయాలా? మీ బేస్ మ్యాపింగ్లు మరియు మాక్రోలు మారవు.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>ఉంచు</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>పాత డ్రైవర్ల క్లీనప్</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 HIDMaestro ని ఉపయోగిస్తుంది, కాబట్టి ఇకపై పాత డ్రైవర్(లు) అవసరం లేదు: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro ని ఉపయోగిస్తుంది, కాబట్టి ఇకపై పాత డ్రైవర్(లు) అవసరం లేదు: {0}.
 
 PadForge వాటిని ఇప్పుడు అన్ఇన్స్టాల్ చేయాలా? దీనికి ఎలివేషన్ అవసరం, కొంత సమయం పట్టవచ్చు.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>క్లీనప్లో లోపం ఎదురైంది: {0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>నిర్ణీత సమయం వరకు</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>ఆపే వరకు</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>సమయం</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>ఈ స్లాట్లోని ప్రతి DualSense మరియు DualSense Edge పై ప్లే అవుతుంది. గేమ్ స్వంత ట్రిగ్గర్ ఎఫెక్ట్ మరియు గేమ్ మోడ్ ఎఫెక్ట్ ముందుగా ప్రాధాన్యం పొందుతాయి, ఎఫెక్ట్ ముగిసినప్పుడు అడాప్టివ్ ట్రిగ్గర్లు కార్డ్ సెట్టింగ్ తిరిగి వర్తిస్తుంది. జోన్లు విశ్రాంతి స్థితిలో 0 నుండి పూర్తిగా లాగినప్పుడు 9 వరకు ఉంటాయి. విల్లు, దౌడు మరియు యంత్రం అధికారిక DualSense ఎఫెక్ట్లు కావు, ఫర్మ్వేర్ అప్డేట్ వాటిని తొలగించవచ్చు. "అడాప్టివ్ ట్రిగ్గర్ వైబ్రేషన్లను అనువదించు" ఆన్ చేసిన Xbox కంట్రోలర్లలో వైబ్రేటింగ్ ఎఫెక్ట్లు ట్రిగ్గర్ రంబుల్గా అనిపిస్తాయి.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>ఈ స్లాట్లోని ప్రతి DualSense, DualSense Edge మరియు Flydigi Apex పై ప్లే అవుతుంది. గేమ్ స్వంత ట్రిగ్గర్ ఎఫెక్ట్ మరియు గేమ్ మోడ్ ఎఫెక్ట్ ముందుగా ప్రాధాన్యం పొందుతాయి, ఎఫెక్ట్ ముగిసినప్పుడు అడాప్టివ్ ట్రిగ్గర్లు కార్డ్ సెట్టింగ్ తిరిగి వర్తిస్తుంది. జోన్లు విశ్రాంతి స్థితిలో 0 నుండి పూర్తిగా లాగినప్పుడు 9 వరకు ఉంటాయి. విల్లు, దౌడు మరియు యంత్రం అధికారిక DualSense ఎఫెక్ట్లు కావు, ఫర్మ్వేర్ అప్డేట్ వాటిని తొలగించవచ్చు. "అడాప్టివ్ ట్రిగ్గర్ వైబ్రేషన్లను అనువదించు" ఆన్ చేసిన Xbox కంట్రోలర్లలో వైబ్రేటింగ్ ఎఫెక్ట్లు ట్రిగ్గర్ రంబుల్గా అనిపిస్తాయి.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1} పై {0}, {2} ms పాటు</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1} పై {0}, నొక్కి ఉంచినంత సేపు</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1} పై {0}, ఆపే వరకు</value></data>

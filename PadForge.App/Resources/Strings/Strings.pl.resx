@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Zamykaj do zasobnika systemowego</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge działa dalej po kliknięciu przycisku Zamknij lub naciśnięciu Alt+F4. Aby zakończyć program, użyj polecenia Zakończ w menu zasobnika systemowego.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Po zminimalizowaniu okna PadForge pozostaje w obszarze powiadomień zamiast na pasku zadań.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Okno pozostaje ukryte po uruchomieniu programu PadForge. Program działa i mapuje jak zwykle.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Program PadForge uruchamia się w zasobniku systemowym albo zminimalizowany na pasku zadań, gdy opcja Minimalizuj do zasobnika systemowego jest wyłączona. Program działa i mapuje jak zwykle.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Uruchamiaj PadForge automatycznie po zalogowaniu się do systemu Windows. Gdy to jest włączone, PadForge uruchamia się też bez monitu systemu Windows ze skrótu, skryptu lub innego programu.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge działa z folderu {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nie mógł utworzyć blokady, która pozwala działać tylko jednej kopii, więc się nie uruchomił.</value></data>
@@ -1909,7 +1909,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Prawy spust</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Zamień silniki lewego i prawego spustu</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Konwertuj wibracje adaptacyjnych spustów</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Gdy gra obsługuje ten slot jako wirtualny DualSense lub mod do gry wysyła efekty spustów, wibracyjne efekty adaptacyjnych spustów są odtwarzane na silnikach spustów impulsowych tego kontrolera. Efekty oporu nie mają odpowiednika wibracyjnego i są ignorowane.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Gdy gra obsługuje ten slot jako wirtualny DualSense, mod do gry wysyła efekty spustów lub makro odtwarza Efekt adaptacyjnego spustu, wibracyjne efekty adaptacyjnych spustów są odtwarzane na silnikach spustów impulsowych tego kontrolera. Efekty oporu nie mają odpowiednika wibracyjnego i są ignorowane.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ustawia te spusty. Ustawienia tutaj wrócą, gdy przestanie.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} wysyła efekty spustów. Gdy włączone jest Konwertuj wibracje adaptacyjnych spustów, ich wibracje są odtwarzane tutaj.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ustawia to podświetlenie. Ustawienia tutaj wrócą, gdy przestanie.</value></data>
@@ -4638,9 +4638,12 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Gotowe. Odłącz kontroler i naciśnij przycisk PS. Pojawi się na liście urządzeń.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Nie znaleziono kontrolera DualShock 3 na USB. Podłącz go kablem USB i spróbuj ponownie.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>System Windows nie zainstaluje sterownika USB programu PadForge dla kontrolera DualShock 3, ponieważ jego certyfikat podpisu nie jest zaufany na tym komputerze.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>System Windows odrzucił sterownik USB programu PadForge na tym komputerze, a własny sterownik WinUSB systemu Windows również nie przejął kontrolera.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Nie udało się zainstalować sterownika Bluetooth dla kontrolerów PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Moduł radiowy Bluetooth jest niedostępny. Włącz Bluetooth i spróbuj ponownie. Parowanie jest potrzebne tylko do gry bezprzewodowej. Kontroler podłączony kablem działa bez niego.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Parowanie nie zostało ukończone. Krok, który się nie powiódł, jest pokazany powyżej.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>System Windows nie mógł ponownie załadować swojego sterownika Bluetooth, ponieważ usunięte urządzenie Bluetooth jest nadal otwarte przez: {0}. Zamknij każdy z nich lub uruchom go ponownie, a potem spróbuj ponownie.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>System Windows nie mógł ponownie załadować swojego sterownika Bluetooth, ponieważ jakiś program nadal trzyma otwarte usunięte urządzenie Bluetooth. Zamknij programy odtwarzające dźwięk lub używające Bluetooth, a potem spróbuj ponownie.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Zamknij</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tagi NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Przyłóż tag do czytnika i nadaj mu nazwę. Stanie się przyciskiem, który możesz zmapować.</value></data>
@@ -5265,7 +5268,7 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Odtwarza wibracje z gry i force feedback odbierane przez ten wirtualny kontroler jako tony o niskiej częstotliwości na wybranym wyjściu dźwiękowym. Wyłączenie zachowuje wszystkie ustawienia.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Resetuj kierowanie wibracji</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Urządzenie wyjściowe</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Urządzenie odtwarzające, które odbiera tony wibracji. Domyślne systemowe oznacza domyślne urządzenie odtwarzające systemu Windows. Jeśli wybrane urządzenie zniknie, dźwięk pozostaje wyłączony do jego powrotu.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Urządzenie odtwarzające, które odbiera tony wibracji. Domyślne urządzenie systemu oznacza domyślne urządzenie odtwarzające systemu Windows. Jeśli wybrane urządzenie zniknie, dźwięk pozostaje wyłączony do jego powrotu.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Resetuj urządzenie wyjściowe</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Wyjście dźwiękowe nie działa.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Odtwarzanie na: {0}.</value></data>
@@ -5312,7 +5315,7 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Usunąć pozostały wpis warstwy „{0}”? Mapowania i makra warstwy bazowej pozostaną nietknięte.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Zachowaj</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Usuwanie starszych sterowników</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 używa HIDMaestro i nie potrzebuje już starszych sterowników: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge używa HIDMaestro i nie potrzebuje już starszych sterowników: {0}.
 
 Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i może chwilę potrwać.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Podczas usuwania wystąpił błąd: {0}</value></data>
@@ -6324,7 +6327,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Przez określony czas</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Do zatrzymania</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Czas</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Odtwarzany na każdym DualSense i DualSense Edge w tym slocie. Własny efekt spustu gry i efekt z moda do gry mają pierwszeństwo, a ustawienie z karty Adaptacyjne spusty w sekcji Wibracje i haptyka wraca po zakończeniu efektu. Strefy biegną od 0 w spoczynku do 9 przy pełnym naciśnięciu. Łuk, Galop i Maszyna nie są oficjalnymi efektami DualSense, a aktualizacja oprogramowania układowego może je usunąć. Kontrolery Xbox z włączoną opcją Konwertuj wibracje adaptacyjnych spustów odczuwają efekty wibracyjne jako wibracje spustów.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Odtwarzany na każdym DualSense, DualSense Edge i Flydigi Apex w tym slocie. Własny efekt spustu gry i efekt z moda do gry mają pierwszeństwo, a ustawienie z karty Adaptacyjne spusty w sekcji Wibracje i haptyka wraca po zakończeniu efektu. Strefy biegną od 0 w spoczynku do 9 przy pełnym naciśnięciu. Łuk, Galop i Maszyna nie są oficjalnymi efektami DualSense, a aktualizacja oprogramowania układowego może je usunąć. Kontrolery Xbox z włączoną opcją Konwertuj wibracje adaptacyjnych spustów odczuwają efekty wibracyjne jako wibracje spustów.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}, spust: {1}, przez {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}, spust: {1}, podczas przytrzymania</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}, spust: {1}, do zatrzymania</value></data>

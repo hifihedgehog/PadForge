@@ -692,7 +692,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Trigger yakumanja</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Sinthanitsani mota za trigger yakumanzere ndi yakumanja</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Sinthani kunjenjemera kwa adaptive trigger</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Masewera akayendetsa kontrola iyi ngati DualSense ya pakompyuta, kapena mod ya masewera ikatumiza zotsatira za trigger, zotsatira za adaptive trigger za mtundu wa kunjenjemera zimasewera pa mota za impulse trigger za kontrola iyi. Zotsatira za mtundu wa kukana zilibe zofanana nazo za kunjenjemera, choncho zimanyalanyazidwa.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Masewera akayendetsa kontrola iyi ngati DualSense ya pakompyuta, mod ya masewera ikatumiza zotsatira za trigger, kapena macro ikasewera Effect ya adaptive trigger, zotsatira za adaptive trigger za mtundu wa kunjenjemera zimasewera pa mota za impulse trigger za kontrola iyi. Zotsatira za mtundu wa kukana zilibe zofanana nazo za kunjenjemera, choncho zimanyalanyazidwa.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ikukhazikitsa ma trigger awa. Zokonda za pano zibwerera ikasiya.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ikutumiza zotsatira za trigger. Ngati Sinthani kunjenjemera kwa adaptive trigger yayatsidwa, kunjenjemera kwawo kumasewera pano.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ikukhazikitsa magetsi awa. Zokonda za pano zibwerera ikasiya.</value></data>
@@ -852,6 +852,7 @@
   <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Mtundu wofala kwambiri</value></data>
   <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Mtundu wapakati</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows ikugwira sikirini pakadali pano, kotero nyali imasunga mtundu wake womaliza.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge singathe kuwerenga sikirini pa PC iyi pakali pano ndipo ikupitiriza kuyesa. Save a Snapshot mu Zokonda imalemba chifukwa chake.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Bwezeretsani sikirini</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Bwezeretsani gawo la sikirini</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Bwezeretsani m'mphepete mwakumanzere</value></data>
@@ -2476,9 +2477,12 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Yakonzeka. Chotsani chingwe cha kontrola ndipo dinani batani la PS. Idzaonekera pa mndandanda wa zipangizo zanu.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Palibe DualShock 3 yomwe yapezeka pa USB. Ilumikizeni ndi chingwe cha USB ndipo yesaninso.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows sidzaika dalaivala ya USB ya PadForge ya DualShock 3, chifukwa satifiketi yake yosainira sidalirika pa PC iyi.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows yakana dalaivala ya USB ya PadForge pa PC iyi, ndipo dalaivala ya WinUSB ya Windows yeniyo nayonso sinatenge kontrola.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Dalaivala ya Bluetooth ya makontrola a PlayStation sinathe kuikidwa.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Palibe Bluetooth yomwe ilipo. Yatsani Bluetooth ndipo yesaninso. Kulumikiza kumafunika pa masewera opanda waya okha. Kontrola yolumikizidwa ndi chingwe imagwira ntchito popanda kulumikiza.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Kulumikiza sikunathe. Gawo limene lalephera lasonyezedwa pamwambapa.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows sinathe kuyikanso dalaivala yake ya Bluetooth, chifukwa chipangizo cha Bluetooth chomwe chachotsedwa chikadali chotsegulidwa ndi: {0}. Tsekani kapena yambitsaninso chilichonse, kenako yesaninso.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows sinathe kuyikanso dalaivala yake ya Bluetooth, chifukwa pulogalamu ina ikusungabe chotsegulidwa chipangizo cha Bluetooth chomwe chachotsedwa. Tsekani mapulogalamu omwe akuimba mawu kapena kugwiritsa ntchito Bluetooth, kenako yesaninso.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tsekani</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ma tag a NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Gwirani tag pa chowerengera ndipo ipatseni dzina. Imakhala batani lomwe mungapange mapu.</value></data>
@@ -2792,7 +2796,7 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>Sizinatheke kuchita calibration. Ikani kontrola pansi ndipo yesaninso.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Sungani</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Kuchotsa ma driver akale</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 imagwiritsa ntchito HIDMaestro ndipo sikufunanso ma driver akale awa: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge imagwiritsa ntchito HIDMaestro ndipo sikufunanso ma driver akale awa: {0}.
 
 Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang'anira ndipo zingatenge kanthawi.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Panali vuto pochotsa: {0}</value></data>
@@ -3400,7 +3404,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Kwa nthawi yokhazikitsidwa</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Mpaka itaimitsidwa</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Nthawi</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Imasewera pa DualSense iliyonse ndi DualSense Edge iliyonse pa slot iyi. Effect ya trigger ya masewera omwewo ndi ya mod ya masewera zimabwera patsogolo, ndipo zokonda za khadi la Ma adaptive trigger zimabwerera effect ikatha. Malo amachokera pa 0 ikapuma mpaka 9 ikakanikizidwa yonse. Uta, Galloping ndi Makina si ma effect ovomerezeka a DualSense, ndipo firmware update ingawachotse. Makontrola a Xbox omwe ali ndi Sinthani kunjenjemera kwa adaptive trigger yoyatsidwa amamva ma effect onjenjemera ngati kunjenjemera kwa trigger.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Imasewera pa DualSense iliyonse, DualSense Edge iliyonse ndi Flydigi Apex iliyonse pa slot iyi. Effect ya trigger ya masewera omwewo ndi ya mod ya masewera zimabwera patsogolo, ndipo zokonda za khadi la Ma adaptive trigger zimabwerera effect ikatha. Malo amachokera pa 0 ikapuma mpaka 9 ikakanikizidwa yonse. Uta, Galloping ndi Makina si ma effect ovomerezeka a DualSense, ndipo firmware update ingawachotse. Makontrola a Xbox omwe ali ndi Sinthani kunjenjemera kwa adaptive trigger yoyatsidwa amamva ma effect onjenjemera ngati kunjenjemera kwa trigger.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} pa {1} kwa {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} pa {1} pamene ikugwiridwa</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} pa {1} mpaka itaimitsidwa</value></data>
@@ -4150,7 +4154,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Tsekani ku system tray</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge ipitirize kugwira ntchito mukadina Tsekani kapena Alt+F4. Gwiritsani ntchito Tulukani mu menyu ya system tray kuti mutuluke.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Sungani PadForge mu malo a zidziwitso mukachepetsa zenera, m’malo mwa pa taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Zenera likhalebe lobisika PadForge ikayamba. Imagwira ntchito ndi kupanga mapu monga mwa nthawi zonse.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge imayambira mu system tray, kapena itachepetsedwa pa taskbar pamene Chepetsani ku system tray yazimitsidwa. Imagwira ntchito ndi kupanga mapu monga mwa nthawi zonse.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Yambitsani PadForge yokha mukalowa mu Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ikuyenda kuchokera ku {0}.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge sikutha kuwerenga fayiloyo.</value></data>

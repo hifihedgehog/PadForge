@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Isara sa system tray</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Panatilihing tumatakbo ang PadForge kapag nag-click ka sa Isara o pinindot ang Alt+F4. Gamitin ang Lumabas sa menu ng system tray para umalis.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Panatilihin ang PadForge sa notification area kapag minimize mo ang window, sa halip na sa taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Panatilihing nakatago ang window kapag nagsimula ang PadForge. Tumatakbo at nagma-map ito gaya ng dati.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Simulan ang PadForge sa system tray, o naka-minimize sa taskbar kapag naka-off ang I-minimize sa system tray. Tumatakbo at nagma-map ito gaya ng dati.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Awtomatikong simulan ang PadForge kapag nag-sign in ka sa Windows. Habang naka-on ito, nagsisimula rin ang PadForge nang walang prompt ng Windows mula sa isang shortcut, isang script o ibang program.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Tumatakbo ang PadForge mula sa {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Hindi magawa ng PadForge ang lock na nagpapanatili dito sa isang tumatakbong kopya lang, kaya hindi ito nagsimula.</value></data>
@@ -1780,7 +1780,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Kanang Trigger</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Ipagpalit ang Kaliwa at Kanang Trigger Motor</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Isalin ang mga Adaptive Trigger Vibration</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kapag minamaneho ng laro ang slot na ito bilang virtual DualSense, o nagpapadala ng mga trigger effect ang isang game mod, tumutugtog sa mga impulse trigger motor ng controller na ito ang mga adaptive trigger effect na istilong vibration. Walang katumbas na vibration ang mga effect na istilong resistensya kaya hindi ito pinapansin.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kapag minamaneho ng laro ang slot na ito bilang virtual DualSense, nagpapadala ng mga trigger effect ang isang game mod, o nagpapatugtog ng Adaptive Trigger Effect ang isang macro, tumutugtog sa mga impulse trigger motor ng controller na ito ang mga adaptive trigger effect na istilong vibration. Walang katumbas na vibration ang mga effect na istilong resistensya kaya hindi ito pinapansin.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>Itinatakda ng {0} ang mga trigger na ito. Babalik ang mga setting dito kapag huminto ito.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>Nagpapadala ang {0} ng mga trigger effect. Kapag naka-on ang Isalin ang mga Adaptive Trigger Vibration, tumutugtog dito ang mga vibration ng mga ito.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>Itinatakda ng {0} ang mga ilaw na ito. Babalik ang mga setting dito kapag huminto ito.</value></data>
@@ -2037,7 +2037,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Smoothing</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Ikalat ang Screen sa mga Ilaw ng Device na Ito</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Hawak muna ng Windows ang screen, kaya nananatili sa huling kulay ang ilaw.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>Hindi mabasa ng PadForge ang screen ng PC na ito ngayon at patuloy itong sumusubok. Itinatala ng Save Snapshot sa Settings ang dahilan.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>Hindi mabasa ng PadForge ang screen ng PC na ito ngayon at patuloy itong sumusubok. Itinatala ng Mag-save ng Snapshot sa Settings ang dahilan.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>I-reset ang Display</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>I-reset ang Bahagi ng Screen</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>I-reset ang Kaliwang Gilid</value></data>
@@ -4340,9 +4340,12 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Handa na. Hugutin ang controller at pindutin ang PS button. Lalabas ito sa iyong listahan ng device.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Walang nakitang DualShock 3 sa USB. Ikonekta ito gamit ang USB cable at subukan ulit.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Hindi ii-install ng Windows ang USB driver ng PadForge para sa DualShock 3, dahil hindi pinagkakatiwalaan sa PC na ito ang signing certificate nito.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Tinanggihan ng Windows ang USB driver ng PadForge sa PC na ito, at hindi rin nakuha ng sariling WinUSB driver ng Windows ang controller.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Hindi na-install ang Bluetooth driver para sa mga PlayStation controller.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Walang available na Bluetooth radio. I-on ang Bluetooth at subukan ulit. Kailangan lang ang pairing para sa wireless na paglalaro. Gumagana nang wala ito ang controller na nakakabit sa cable.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Hindi nakumpleto ang pairing. Ipinapakita sa itaas ang hakbang na nabigo.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Hindi ma-reload ng Windows ang Bluetooth driver nito, dahil may tinanggal na Bluetooth device na nakabukas pa rin sa: {0}. I-quit o i-restart ang bawat isa, at subukan ulit.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Hindi ma-reload ng Windows ang Bluetooth driver nito, dahil may program na nakabukas pa rin ang isang tinanggal na Bluetooth device. I-quit ang mga program na nagpapatugtog ng tunog o gumagamit ng Bluetooth, at subukan ulit.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Isara</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Mga NFC Tag</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>I-tap ang tag sa reader at pangalanan ito. Magiging button ito na maaari mong i-map.</value></data>
@@ -4974,7 +4977,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Pinapatugtog ang game rumble at force feedback na natatanggap ng virtual controller na ito bilang low-frequency na tone sa napiling audio output. Pinananatili ang bawat setting kapag ino-off.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>I-reset ang Rumble Routing</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Output Device</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Ang playback device na tumatanggap ng mga rumble tone. Sumusunod ang System default sa default na playback device ng Windows. Kung mawala ang napiling device, mananatiling off ang audio hanggang bumalik ito.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Ang playback device na tumatanggap ng mga rumble tone. Sumusunod ang Default ng System sa default na playback device ng Windows. Kung mawala ang napiling device, mananatiling off ang audio hanggang bumalik ito.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>I-reset ang Output Device</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Hindi tumatakbo ang audio output.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Tumutugtog sa {0}.</value></data>
@@ -5021,7 +5024,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Alisin ang natirang entry ng layer na "{0}"? Hindi gagalawin ang iyong mga Base mapping at macro.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Panatilihin</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Paglilinis ng Legacy Driver</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Gumagamit ang PadForge v3 ng HIDMaestro at hindi na kailangan ang legacy driver: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Gumagamit ang PadForge ng HIDMaestro at hindi na kailangan ang legacy driver: {0}.
 
 Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito ng elevation at maaaring tumagal nang kaunti.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Nagkaroon ng error sa paglilinis: {0}</value></data>
@@ -5989,7 +5992,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Sa Takdang Oras</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Hanggang Ihinto</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Oras</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Tumutugtog sa bawat DualSense at DualSense Edge sa slot na ito. Mauuna ang trigger effect ng mismong game at ng game mod, at babalik ang setting ng card na Mga Adaptive Trigger kapag natapos ang effect. Ang mga zone ay mula 0 kapag nakapahinga hanggang 9 kapag buo ang pindot. Hindi opisyal na DualSense effect ang Bow, Galloping at Machine, at maaari silang alisin ng firmware update. Ang mga Xbox controller na naka-on ang Isalin ang mga Adaptive Trigger Vibration ay nararamdaman ang mga vibrating effect bilang trigger rumble.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Tumutugtog sa bawat DualSense, DualSense Edge at Flydigi Apex sa slot na ito. Mauuna ang trigger effect ng mismong game at ng game mod, at babalik ang setting ng card na Mga Adaptive Trigger kapag natapos ang effect. Ang mga zone ay mula 0 kapag nakapahinga hanggang 9 kapag buo ang pindot. Hindi opisyal na DualSense effect ang Bow, Galloping at Machine, at maaari silang alisin ng firmware update. Ang mga Xbox controller na naka-on ang Isalin ang mga Adaptive Trigger Vibration ay nararamdaman ang mga vibrating effect bilang trigger rumble.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} sa {1} nang {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} sa {1} habang hawak</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} sa {1} hanggang ihinto</value></data>

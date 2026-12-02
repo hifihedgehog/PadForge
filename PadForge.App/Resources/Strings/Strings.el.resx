@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Κλείσιμο στην περιοχή ειδοποιήσεων</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Το PadForge συνεχίζει να εκτελείται όταν κάνετε κλικ στο «Κλείσιμο» ή πατάτε Alt+F4. Για τερματισμό, χρησιμοποιήστε την «Έξοδο» στο μενού της περιοχής ειδοποιήσεων.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Το PadForge παραμένει στην περιοχή ειδοποιήσεων όταν ελαχιστοποιείτε το παράθυρο, αντί για τη γραμμή εργασιών.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Το παράθυρο μένει κρυφό όταν ξεκινά το PadForge. Το πρόγραμμα εκτελείται και αντιστοιχίζει κανονικά.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Το PadForge ξεκινά στην περιοχή ειδοποιήσεων ή ελαχιστοποιημένο στη γραμμή εργασιών όταν η «Ελαχιστοποίηση στην περιοχή ειδοποιήσεων» είναι απενεργοποιημένη. Το πρόγραμμα εκτελείται και αντιστοιχίζει κανονικά.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Αυτόματη εκκίνηση του PadForge όταν συνδέεστε στα Windows. Όσο αυτό είναι ενεργό, το PadForge ξεκινά και χωρίς την προτροπή των Windows από συντόμευση, σενάριο ή άλλο πρόγραμμα.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Το PadForge εκτελείται από {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Το PadForge δεν μπόρεσε να δημιουργήσει το κλείδωμα που επιτρέπει μόνο ένα αντίγραφο σε εκτέλεση, γι αυτό δεν ξεκίνησε.</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Δεξιά σκανδάλη</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Αντιμετάθεση κινητήρων αριστερής και δεξιάς σκανδάλης</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Μετατροπή δονήσεων προσαρμοζόμενων σκανδαλών</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Όταν ένα παιχνίδι οδηγεί αυτή την υποδοχή ως εικονικό DualSense, ή ένα mod παιχνιδιού στέλνει εφέ σκανδαλών, τα εφέ προσαρμοζόμενων σκανδαλών τύπου δόνησης αναπαράγονται στους κινητήρες των σκανδαλών ώθησης αυτού του χειριστηρίου. Τα εφέ τύπου αντίστασης δεν έχουν αντίστοιχο σε δόνηση και αγνοούνται.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Όταν ένα παιχνίδι οδηγεί αυτή την υποδοχή ως εικονικό DualSense, ένα mod παιχνιδιού στέλνει εφέ σκανδαλών ή μια μακροεντολή παίζει «Εφέ προσαρμοζόμενης σκανδάλης», τα εφέ προσαρμοζόμενων σκανδαλών τύπου δόνησης αναπαράγονται στους κινητήρες των σκανδαλών ώθησης αυτού του χειριστηρίου. Τα εφέ τύπου αντίστασης δεν έχουν αντίστοιχο σε δόνηση και αγνοούνται.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ορίζει αυτές τις σκανδάλες. Οι ρυθμίσεις εδώ επανέρχονται όταν σταματήσει.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} στέλνει εφέ σκανδαλών. Με ενεργή τη «Μετατροπή δονήσεων προσαρμοζόμενων σκανδαλών», οι δονήσεις τους αναπαράγονται εδώ.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ορίζει αυτά τα φώτα. Οι ρυθμίσεις εδώ επανέρχονται όταν σταματήσει.</value></data>
@@ -4638,9 +4638,12 @@
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Έτοιμο. Αποσυνδέστε το χειριστήριο και πατήστε το κουμπί PS. Θα εμφανιστεί στη λίστα συσκευών σας.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Δεν βρέθηκε DualShock 3 σε USB. Συνδέστε το με καλώδιο USB και δοκιμάστε ξανά.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Τα Windows δεν εγκαθιστούν το πρόγραμμα οδήγησης USB του PadForge για το DualShock 3, επειδή το πιστοποιητικό υπογραφής του δεν θεωρείται αξιόπιστο σε αυτόν τον υπολογιστή.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Τα Windows απέρριψαν το πρόγραμμα οδήγησης USB του PadForge σε αυτόν τον υπολογιστή και ούτε το ίδιο το πρόγραμμα οδήγησης WinUSB των Windows ανέλαβε το χειριστήριο.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εγκατάσταση του προγράμματος οδήγησης Bluetooth για χειριστήρια PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Δεν υπάρχει διαθέσιμος πομποδέκτης Bluetooth. Ενεργοποιήστε το Bluetooth και δοκιμάστε ξανά. Η σύζευξη χρειάζεται μόνο για ασύρματο παιχνίδι. Ένα χειριστήριο συνδεδεμένο με καλώδιο λειτουργεί και χωρίς αυτήν.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Η σύζευξη δεν ολοκληρώθηκε. Το βήμα που απέτυχε εμφανίζεται παραπάνω.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Τα Windows δεν μπόρεσαν να φορτώσουν ξανά το πρόγραμμα οδήγησης Bluetooth, επειδή μια αφαιρεμένη συσκευή Bluetooth παραμένει ανοιχτή από: {0}. Κλείστε ή επανεκκινήστε το καθένα και δοκιμάστε ξανά.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Τα Windows δεν μπόρεσαν να φορτώσουν ξανά το πρόγραμμα οδήγησης Bluetooth, επειδή ένα πρόγραμμα κρατά ακόμη ανοιχτή μια αφαιρεμένη συσκευή Bluetooth. Κλείστε τα προγράμματα που αναπαράγουν ήχο ή χρησιμοποιούν Bluetooth και δοκιμάστε ξανά.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Κλείσιμο</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ετικέτες NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Ακουμπήστε μια ετικέτα στον αναγνώστη και δώστε της όνομα. Γίνεται ένα κουμπί που μπορείτε να αντιστοιχίσετε.</value></data>
@@ -5312,9 +5315,9 @@
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Αφαίρεση της εναπομείνασας καταχώρισης επιπέδου «{0}»; Οι αντιστοιχίσεις και οι μακροεντολές του Βασικού δεν θα επηρεαστούν.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Διατήρηση</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Εκκαθάριση παλαιών προγραμμάτων οδήγησης</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Το PadForge v3 χρησιμοποιεί το HIDMaestro και δεν χρειάζεται πλέον τα παλαιά προγράμματα οδήγησης: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Το PadForge χρησιμοποιεί το HIDMaestro και δεν χρειάζεται πλέον τα παλαιά προγράμματα οδήγησης: {0}.
 
-Θέλετε το PadForge να τα απεγκαταστήσει τώρα; Απαιτούνται δικαιώματα διαχειριστή και μπορεί να διαρκέσει λίγο.</value></data>
+Θέλετε το PadForge να τα απεγκαταστήσει τώρα; Απαιτούνται δικαιώματα διαχειριστή και μπορεί να διαρκέσει λίγο.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Παρουσιάστηκε σφάλμα κατά την εκκαθάριση: {0}</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Έξοδος</value></data>
   <data name="About_Libinput" xml:space="preserve">
@@ -6324,7 +6327,7 @@
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Για καθορισμένο χρόνο</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Μέχρι τη διακοπή</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Χρόνος</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Παίζει σε κάθε DualSense και DualSense Edge αυτής της υποδοχής. Το εφέ σκανδάλης ενός παιχνιδιού και ενός mod παιχνιδιού προηγούνται, και η ρύθμιση της κάρτας Προσαρμοζόμενες σκανδάλες επιστρέφει όταν τελειώσει το εφέ. Οι ζώνες κυμαίνονται από 0 σε ηρεμία έως 9 στο τέρμα. Τα Τόξο, Καλπασμός και Μηχανή δεν είναι επίσημα εφέ του DualSense και μια ενημέρωση υλικολογισμικού θα μπορούσε να τα αφαιρέσει. Τα χειριστήρια Xbox με ενεργή τη ρύθμιση Μετατροπή δονήσεων προσαρμοζόμενων σκανδαλών αισθάνονται τα εφέ δόνησης ως δόνηση σκανδάλης.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Παίζει σε κάθε DualSense, DualSense Edge και Flydigi Apex αυτής της υποδοχής. Το εφέ σκανδάλης ενός παιχνιδιού και ενός mod παιχνιδιού προηγούνται, και η ρύθμιση της κάρτας Προσαρμοζόμενες σκανδάλες επιστρέφει όταν τελειώσει το εφέ. Οι ζώνες κυμαίνονται από 0 σε ηρεμία έως 9 στο τέρμα. Τα Τόξο, Καλπασμός και Μηχανή δεν είναι επίσημα εφέ του DualSense και μια ενημέρωση υλικολογισμικού θα μπορούσε να τα αφαιρέσει. Τα χειριστήρια Xbox με ενεργή τη ρύθμιση Μετατροπή δονήσεων προσαρμοζόμενων σκανδαλών αισθάνονται τα εφέ δόνησης ως δόνηση σκανδάλης.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} ({1}) για {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} ({1}) όσο κρατιέται</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ({1}) μέχρι τη διακοπή</value></data>

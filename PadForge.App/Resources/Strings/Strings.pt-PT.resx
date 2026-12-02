@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Fechar para a área de notificação</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mantém o PadForge em execução quando clica em Fechar ou prime Alt+F4. Para sair, use Sair no menu da área de notificação.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mantém o PadForge na área de notificação quando minimiza a janela, em vez de na barra de tarefas.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Mantém a janela oculta quando o PadForge inicia. Continua a funcionar e a mapear como habitualmente.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>O PadForge inicia na área de notificação, ou minimizado na barra de tarefas quando Minimizar para a área de notificação está desativado. Continua a funcionar e a mapear como habitualmente.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Inicia o PadForge automaticamente quando inicia sessão no Windows. Enquanto esta opção estiver ligada, o PadForge também inicia sem o pedido do Windows a partir de um atalho, de um script ou de outro programa.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>O PadForge é executado a partir de {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>O PadForge não conseguiu criar o bloqueio que o limita a uma só cópia em execução, por isso não iniciou.</value></data>
@@ -1780,7 +1780,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Gatilho direito</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Trocar os motores dos gatilhos esquerdo e direito</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Converter as vibrações dos gatilhos adaptáveis</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Quando um jogo controla este slot como um DualSense virtual, ou um mod de jogo envia efeitos de gatilho, os efeitos de gatilho adaptável do tipo vibração são reproduzidos nos motores dos gatilhos de impulso deste comando. Os efeitos do tipo resistência não têm equivalente em vibração e são ignorados.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Quando um jogo controla este slot como um DualSense virtual, um mod de jogo envia efeitos de gatilho ou uma macro reproduz um Efeito de gatilho adaptável, os efeitos de gatilho adaptável do tipo vibração são reproduzidos nos motores dos gatilhos de impulso deste comando. Os efeitos do tipo resistência não têm equivalente em vibração e são ignorados.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} está a definir estes gatilhos. As definições aqui regressam quando terminar.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} está a enviar efeitos de gatilho. Com Converter as vibrações dos gatilhos adaptáveis ativado, as vibrações são reproduzidas aqui.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} está a definir estas luzes. As definições aqui regressam quando terminar.</value></data>
@@ -2037,7 +2037,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Suavização</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Distribuir o ecrã pelas luzes deste dispositivo</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>O Windows está a reter o ecrã por agora, por isso a luz mantém a última cor.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>O PadForge não consegue ler o ecrã neste PC neste momento e continua a tentar. “Guardar instantâneo” nas Definições regista o motivo.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>O PadForge não consegue ler o ecrã neste PC neste momento e continua a tentar. “Guardar um instantâneo” nas Definições regista o motivo.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Repor ecrã</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Repor área do ecrã</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Repor margem esquerda</value></data>
@@ -4519,9 +4519,12 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Pronto. Desligue o cabo do comando e prima o botão PS. Vai aparecer na sua lista de dispositivos.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Não foi encontrado nenhum DualShock 3 por USB. Ligue-o com um cabo USB e tente novamente.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>O Windows não instala o controlador USB do PadForge para o DualShock 3, porque o respetivo certificado de assinatura não é de confiança neste PC.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>O Windows recusou o controlador USB do PadForge neste PC, e o controlador WinUSB do próprio Windows também não assumiu o comando.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Não foi possível instalar o controlador Bluetooth para comandos PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Não há nenhum rádio Bluetooth disponível. Ligue o Bluetooth e tente novamente. O emparelhamento só é necessário para jogar sem fios. Um comando ligado por cabo funciona sem ele.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>O emparelhamento não foi concluído. O passo que falhou é indicado acima.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>O Windows não conseguiu recarregar o seu controlador Bluetooth, porque um dispositivo Bluetooth removido continua aberto por: {0}. Feche ou reinicie cada um deles e tente novamente.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>O Windows não conseguiu recarregar o seu controlador Bluetooth, porque um programa continua a manter aberto um dispositivo Bluetooth removido. Feche os programas que reproduzem som ou utilizam Bluetooth e tente novamente.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Fechar</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Etiquetas NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Encoste uma etiqueta ao leitor e dê-lhe um nome. Torna-se um botão que pode mapear.</value></data>
@@ -5200,7 +5203,7 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Remover a entrada de camada "{0}" que sobrou? Os seus mapeamentos e macros da Base não serão alterados.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Manter</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Limpeza de controladores legados</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>O PadForge v3 usa o HIDMaestro e já não precisa do(s) controlador(es) legado(s): {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>O PadForge usa o HIDMaestro e já não precisa do(s) controlador(es) legado(s): {0}.
 
 Pretende que o PadForge os desinstale agora? Esta operação requer elevação e pode demorar um momento.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>A limpeza encontrou um erro: {0}</value></data>
@@ -6166,7 +6169,7 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Durante um tempo definido</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Até ser parado</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Tempo</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Reproduz em todos os DualSense e DualSense Edge deste slot. O efeito de gatilho do próprio jogo e o de um mod de jogo têm prioridade, e a definição do cartão Gatilhos adaptáveis volta quando o efeito termina. As zonas vão de 0 em repouso a 9 a fundo. Arco, Galope e Máquina não são efeitos oficiais do DualSense e uma atualização de firmware pode removê-los. Nos comandos Xbox com Converter as vibrações dos gatilhos adaptáveis ativado, os efeitos de vibração sentem-se como vibração dos gatilhos.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Reproduz em todos os DualSense, DualSense Edge e Flydigi Apex deste slot. O efeito de gatilho do próprio jogo e o de um mod de jogo têm prioridade, e a definição do cartão Gatilhos adaptáveis volta quando o efeito termina. As zonas vão de 0 em repouso a 9 a fundo. Arco, Galope e Máquina não são efeitos oficiais do DualSense e uma atualização de firmware pode removê-los. Nos comandos Xbox com Converter as vibrações dos gatilhos adaptáveis ativado, os efeitos de vibração sentem-se como vibração dos gatilhos.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} em {1} durante {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} em {1} enquanto premido</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} em {1} até ser parado</value></data>

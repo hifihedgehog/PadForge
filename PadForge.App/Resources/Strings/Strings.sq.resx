@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Mbyll në tabakanë e sistemit</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mbaje PadForge në punë kur klikon Mbyll ose shtyp Alt+F4. Përdor Dil te menyja e tabakasë së sistemit për të dalë.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mbaje PadForge në zonën e njoftimeve kur minimizon dritaren, në vend të shiritit të detyrave.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Mbaje dritaren të fshehur kur niset PadForge. Ai punon dhe hartëzon si zakonisht.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Nis PadForge në tabakanë e sistemit, ose të minimizuar në shiritin e detyrave kur Minimizo në tabakanë e sistemit është joaktiv. Ai punon dhe hartëzon si zakonisht.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Nise PadForge automatikisht kur hyn në Windows. Sa kohë është aktive, PadForge niset edhe pa pyetjen e Windows nga një shkurtore, një skript ose një program tjetër.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge punon nga {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nuk mundi të krijonte kyçin që e mban në një kopje të vetme në punë, ndaj nuk u nis.</value></data>
@@ -1780,7 +1780,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Këmbëza e djathtë</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Shkëmbe motorët e këmbëzës së majtë dhe të djathtë</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Përkthe dridhjet e këmbëzave adaptive</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kur një lojë e drejton këtë slot si DualSense virtual, ose një mod loje dërgon efekte këmbëzash, efektet e këmbëzave adaptive në stil dridhjeje luhen në motorët e impulsit të këmbëzave të këtij kontrolluesi. Efektet në stil rezistence nuk kanë ekuivalent dridhjeje dhe shpërfillen.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kur një lojë e drejton këtë slot si DualSense virtual, një mod loje dërgon efekte këmbëzash, ose një makro luan një Efekt i këmbëzës adaptive, efektet e këmbëzave adaptive në stil dridhjeje luhen në motorët e impulsit të këmbëzave të këtij kontrolluesi. Efektet në stil rezistence nuk kanë ekuivalent dridhjeje dhe shpërfillen.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} po vendos këto këmbëza. Cilësimet këtu kthehen kur ai ndalon.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} po dërgon efekte këmbëzash. Me Përkthe dridhjet e këmbëzave adaptive të aktivizuar, dridhjet e tyre luhen këtu.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} po vendos këto drita. Cilësimet këtu kthehen kur ai ndalon.</value></data>
@@ -2037,7 +2037,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Zbutja</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Shpërnda ekranin nëpër dritat e kësaj pajisjeje</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows po e mban ekranin për momentin, ndaj drita e mban ngjyrën e fundit.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge nuk mund ta lexojë ekranin e këtij kompjuteri tani dhe vazhdon të provojë. Ruaj pamjen te Cilësimet e regjistron arsyen.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge nuk mund ta lexojë ekranin e këtij kompjuteri tani dhe vazhdon të provojë. Ruaj një pamje të çastit te Cilësimet e regjistron arsyen.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Rivendos ekranin</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Rivendos zonën e ekranit</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Rivendos skajin e majtë</value></data>
@@ -4478,9 +4478,12 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Gati. Shkëpute kontrolluesin dhe shtyp butonin PS. Do të shfaqet në listën e pajisjeve.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Nuk u gjet DualShock 3 në USB. Lidhe me kabllo USB dhe provo sërish.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows nuk do ta instalojë drajverin USB të PadForge për DualShock 3, sepse certifikata e tij e nënshkrimit nuk besohet në këtë PC.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows e refuzoi drajverin USB të PadForge në këtë PC, dhe as drajveri WinUSB i vetë Windows nuk e mori kontrolluesin.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Drajveri Bluetooth për kontrolluesit PlayStation nuk mund të instalohej.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Nuk ka radio Bluetooth. Ndiz Bluetooth dhe provo sërish. Çiftimi nevojitet vetëm për lojë pa tel. Një kontrollues me kabllo funksionon pa të.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Çiftimi nuk u krye. Hapi që dështoi shfaqet sipër.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows nuk mundi ta ringarkonte drajverin Bluetooth, sepse një pajisje Bluetooth e hequr mbahet ende e hapur nga: {0}. Mbylli ose rinisi secilin dhe provo sërish.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows nuk mundi ta ringarkonte drajverin Bluetooth, sepse një program e mban ende të hapur një pajisje Bluetooth të hequr. Mbyll programet që luajnë zë ose përdorin Bluetooth dhe provo sërish.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Mbyll</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Etiketat NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Prek një etiketë në lexues dhe emërtoje. Bëhet një buton që mund ta hartëzosh.</value></data>
@@ -5159,7 +5162,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Të hiqet hyrja e mbetur e shtresës «{0}»? Hartëzimet dhe makrot tuaja Bazë nuk preken.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Mbaj</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Pastrimi i drajverëve të vjetër</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 përdor HIDMaestro dhe nuk ka më nevojë për drajverët e vjetër: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge përdor HIDMaestro dhe nuk ka më nevojë për drajverët e vjetër: {0}.
 
 Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori dhe mund të zgjasë pak.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Pastrimi hasi një gabim: {0}</value></data>
@@ -6128,7 +6131,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Për një kohë të caktuar</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Deri sa të ndalohet</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Koha</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Luan në çdo DualSense dhe DualSense Edge në këtë slot. Efekti i vetë lojës për këmbëzën dhe ai i një modi loje kanë përparësi, dhe cilësimi i kartës „Këmbëza adaptive“ kthehet kur efekti mbaron. Zonat shkojnë nga 0 në prehje deri në 9 në tërheqje të plotë. Hark, Galop dhe Makinë nuk janë efekte zyrtare të DualSense, dhe një përditësim firmueri mund t'i heqë. Kontrollues Xbox me Përkthe dridhjet e këmbëzave adaptive të aktivizuar i ndjejnë efektet dridhëse si dridhje të këmbëzës.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Luan në çdo DualSense, DualSense Edge dhe Flydigi Apex në këtë slot. Efekti i vetë lojës për këmbëzën dhe ai i një modi loje kanë përparësi, dhe cilësimi i kartës „Këmbëza adaptive“ kthehet kur efekti mbaron. Zonat shkojnë nga 0 në prehje deri në 9 në tërheqje të plotë. Hark, Galop dhe Makinë nuk janë efekte zyrtare të DualSense, dhe një përditësim firmueri mund t'i heqë. Kontrollues Xbox me Përkthe dridhjet e këmbëzave adaptive të aktivizuar i ndjejnë efektet dridhëse si dridhje të këmbëzës.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} në {1} për {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} në {1} ndërsa mbahet</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} në {1} deri sa të ndalohet</value></data>

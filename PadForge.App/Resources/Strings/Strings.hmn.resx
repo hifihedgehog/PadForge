@@ -747,7 +747,7 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Trigger sab xis</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Pauv motor Trigger sab laug thiab Trigger sab xis</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Txhais kev co adaptive trigger</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Thaum ib qho game tswj lub slot no ua ib lub DualSense virtual, los sis ib qho game mod xa cov effect trigger, cov effect adaptive trigger uas zoo li kev co ua si ntawm lub controller no cov motor impulse trigger. Cov effect uas zoo li kev tiv tsis muaj kev co sib npaug thiab raug tso tseg.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Thaum ib qho game tswj lub slot no ua ib lub DualSense virtual, ib qho game mod xa cov effect trigger, los sis ib qho macro ua Effect ntawm adaptive trigger, cov effect adaptive trigger uas zoo li kev co ua si ntawm lub controller no cov motor impulse trigger. Cov effect uas zoo li kev tiv tsis muaj kev co sib npaug thiab raug tso tseg.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} tab tom teeb tsa cov trigger no. Thaum nws nres, cov kev teeb tsa ntawm no yuav rov qab los.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} tab tom xa cov effect trigger. Thaum Txhais kev co adaptive trigger qhib, lawv cov kev co ua si ntawm no.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} tab tom teeb tsa cov teeb no. Thaum nws nres, cov kev teeb tsa ntawm no yuav rov qab los.</value></data>
@@ -2546,9 +2546,12 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Npaj txhij lawm. Rho txoj hlua tawm ntawm lub controller thiab nias lub khawm PS. Nws yuav tshwm rau hauv koj daim ntawv teev khoom siv.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Nrhiav tsis tau DualShock 3 ntawm USB. Txuas nws nrog ib txoj hlua USB thiab sim dua.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows yuav tsis nruab PadForge tus USB driver rau DualShock 3, vim nws lub certificate kos npe tsis tau txais kev ntseeg siab ntawm lub PC no.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows tsis kam txais PadForge tus USB driver ntawm lub PC no, thiab Windows tus kheej lub WinUSB driver los kuj tsis txais lub controller.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Nruab tsis tau Bluetooth driver rau PlayStation controller.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Tsis muaj Bluetooth radio. Qhib Bluetooth thiab sim dua. Tsuas yog yuav tsum pair thaum ua si tsis siv hlua xwb. Lub controller uas txuas hlua ua haujlwm tau yam tsis tas pair.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Kev pair tsis tiav. Kauj ruam uas tsis ua tiav nyob saum toj no.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows rov thauj tsis tau nws tus Bluetooth driver, vim muaj ib lub Bluetooth khoom siv uas raug tshem tawm lawm tseem raug qhib tuav cia los ntawm: {0}. Kaw los sis rov pib dua txhua yam, ces sim dua.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows rov thauj tsis tau nws tus Bluetooth driver, vim muaj ib qho kev pab cuam tseem qhib tuav ib lub Bluetooth khoom siv uas raug tshem tawm lawm. Kaw cov kev pab cuam uas tso suab los sis siv Bluetooth, ces sim dua.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Kaw</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Kov ib daim tag rau ntawm lub reader thiab tis npe rau nws. Nws yuav ua ib lub khawm uas koj map tau.</value></data>
@@ -3047,7 +3050,7 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Tshem tawm qhov layer “{0}” uas tshuav? Koj cov mapping thiab macro Base yuav tsis raug kov.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Khaws</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Ntxuav driver qub</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 siv HIDMaestro thiab tsis xav tau cov driver qub no lawm: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge siv HIDMaestro thiab tsis xav tau cov driver qub no lawm: {0}.
 
 Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev tso cai admin thiab tej zaum yuav siv sij hawm me ntsis.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Kev ntxuav muaj teeb meem: {0}</value></data>
@@ -3652,6 +3655,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Rau ib lub sijhawm teem tseg</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Txog thaum nres</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Sijhawm</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ua si rau txhua lub DualSense, DualSense Edge thiab Flydigi Apex ntawm lub slot no. Game tus kheej cov effect trigger thiab game mod cov effect ua ntej, thiab daim card Cov adaptive trigger qhov teeb tsa rov qab los thaum effect xaus. Cov zone pib ntawm 0 thaum tsis nias mus txog 9 thaum nias tag nrho. Bow, Galloping thiab Machine tsis yog DualSense cov effect raug cai, thiab ib qho firmware hloov tshiab yuav tshem tau lawv. Cov Xbox controller uas qhib Txhais kev co adaptive trigger hnov cov effect uas co ua kev co ntawm trigger.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} ntawm {1} rau {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} ntawm {1} thaum nias tuav</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ntawm {1} txog thaum nres</value></data>
@@ -3730,7 +3734,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Ua kev co ntawm game thiab force feedback uas virtual controller no txais ua suab qis rau audio output uas xaiv. Kaw nws tseem khaws txhua qhov teeb tsa.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Rov teeb tsa kev xa kev co dua</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Khoom siv output</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Lub khoom siv tso suab uas txais cov suab kev co. Neej ntawd ntawm system ua raws li Windows lub khoom siv tso suab neej ntawd. Yog lub khoom siv uas xaiv ploj, suab tseem kaw mus txog thaum nws rov qab los.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Lub khoom siv tso suab uas txais cov suab kev co. System Default ua raws li Windows lub khoom siv tso suab neej ntawd. Yog lub khoom siv uas xaiv ploj, suab tseem kaw mus txog thaum nws rov qab los.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Rov teeb tsa dua khoom siv output</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Audio output tsis tau khiav.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Tab tom tso suab rau {0}.</value></data>
@@ -4370,7 +4374,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Kaw mus rau system tray</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Cia PadForge khiav thaum koj nyem Kaw los sis nias Alt+F4. Siv Tawm hauv cov ntawv qhia system tray kom tawm.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Cia PadForge nyob hauv thaj chaw ceeb toom thaum koj ua kom lub qhov rai me, tsis yog nyob rau ntawm taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Zais lub qhov rai thaum PadForge pib. Nws tseem khiav thiab map ib yam li qub.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge pib hauv system tray, los sis me rau ntawm taskbar thaum Ua kom me mus rau system tray kaw. Nws tseem khiav thiab map ib yam li qub.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Pib PadForge nws tus kheej thaum koj nkag rau Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge khiav los ntawm {0}.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge nyeem tsis tau cov ntaub ntawv ntawd.</value></data>

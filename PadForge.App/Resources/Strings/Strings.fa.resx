@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>بستن به ناحیه اعلان</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>وقتی روی «بستن» کلیک می‌کنید یا Alt+F4 را فشار می‌دهید، PadForge در حال اجرا می‌ماند. برای خروج، از «خروج» در منوی ناحیه اعلان استفاده کنید.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>وقتی پنجره را کوچک می‌کنید، PadForge به‌جای نوار وظیفه در ناحیه اعلان می‌ماند.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>هنگام شروع PadForge پنجره پنهان می‌ماند. برنامه مثل همیشه اجرا می‌شود و نگاشت می‌کند.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge را در ناحیه اعلان شروع می‌کند، یا وقتی «کوچک‌سازی به ناحیه اعلان» خاموش است، کوچک‌شده در نوار وظیفه. برنامه مثل همیشه اجرا می‌شود و نگاشت می‌کند.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>وقتی وارد Windows می‌شوید، PadForge به‌طور خودکار اجرا می‌شود. تا وقتی این گزینه روشن است، PadForge از یک میان‌بر، یک اسکریپت یا برنامه‌ای دیگر هم بدون پرسش Windows شروع می‌شود.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge از {0} اجرا می‌شود.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge نتوانست قفلی را بسازد که اجرا را به یک نسخه محدود می‌کند، پس شروع نشد.</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>ماشه راست</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>جابه‌جایی موتورهای ماشه چپ و راست</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>تبدیل لرزش‌های ماشه تطبیقی</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>وقتی بازی این اسلات را به‌عنوان DualSense مجازی به کار می‌گیرد یا یک مود بازی جلوه‌های ماشه می‌فرستد، جلوه‌های ماشه تطبیقی از نوع لرزش روی موتورهای ماشه ایمپالس این کنترلر پخش می‌شود. جلوه‌های از نوع مقاومت معادل لرزشی ندارند و نادیده گرفته می‌شوند.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>وقتی بازی این اسلات را به‌عنوان DualSense مجازی به کار می‌گیرد، یک مود بازی جلوه‌های ماشه می‌فرستد، یا یک ماکرو «اثر ماشه تطبیقی» را پخش می‌کند، جلوه‌های ماشه تطبیقی از نوع لرزش روی موتورهای ماشه ایمپالس این کنترلر پخش می‌شود. جلوه‌های از نوع مقاومت معادل لرزشی ندارند و نادیده گرفته می‌شوند.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} این ماشه‌ها را تنظیم می‌کند. با توقف آن، تنظیمات اینجا برمی‌گردند.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} جلوه‌های ماشه می‌فرستد. با روشن بودن تبدیل لرزش‌های ماشه تطبیقی، لرزش‌های آن‌ها اینجا پخش می‌شود.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} این چراغ‌ها را تنظیم می‌کند. با توقف آن، تنظیمات اینجا برمی‌گردند.</value></data>
@@ -2166,7 +2166,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>هموارسازی</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>پخش صفحه‌نمایش روی چراغ‌های این دستگاه</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows فعلاً صفحه‌نمایش را در اختیار گرفته است، پس چراغ آخرین رنگش را نگه می‌دارد.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge اکنون نمی‌تواند صفحه‌نمایش این رایانه را بخواند و تلاش را ادامه می‌دهد. «ذخیره تصویر لحظه‌ای» در «تنظیمات» دلیل را ثبت می‌کند.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge اکنون نمی‌تواند صفحه‌نمایش این رایانه را بخواند و تلاش را ادامه می‌دهد. «ذخیره یک تصویر لحظه‌ای» در «تنظیمات» دلیل را ثبت می‌کند.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>بازنشانی نمایشگر</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>بازنشانی ناحیه صفحه‌نمایش</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>بازنشانی لبه چپ</value></data>
@@ -4638,9 +4638,12 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Ds3Pair_Success" xml:space="preserve"><value>آماده است. کنترلر را جدا کنید و دکمه PS را فشار دهید. در فهرست دستگاه‌های شما نمایش داده خواهد شد.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>هیچ DualShock 3 روی USB پیدا نشد. آن را با کابل USB وصل کنید و دوباره امتحان کنید.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows درایور USB برنامه PadForge برای DualShock 3 را نصب نمی‌کند، چون گواهی امضای آن در این رایانه مورد اعتماد نیست.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows درایور USB برنامه PadForge را در این رایانه رد کرد و درایور WinUSB خود Windows هم کنترلر را نپذیرفت.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>نصب درایور بلوتوث کنترلرهای PlayStation ممکن نشد.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>هیچ رادیوی بلوتوثی در دسترس نیست. بلوتوث را روشن کنید و دوباره امتحان کنید. جفت‌سازی فقط برای بازی بی‌سیم لازم است. کنترلر متصل با کابل بدون آن کار می‌کند.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>جفت‌سازی کامل نشد. مرحله ناموفق در بالا نشان داده شده است.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows نتوانست درایور بلوتوث خود را دوباره بارگذاری کند، چون یک دستگاه بلوتوث حذف‌شده هنوز توسط این موارد باز نگه داشته شده است: {0}. هر کدام را ببندید یا دوباره راه‌اندازی کنید و دوباره امتحان کنید.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows نتوانست درایور بلوتوث خود را دوباره بارگذاری کند، چون یک برنامه هنوز یک دستگاه بلوتوث حذف‌شده را باز نگه داشته است. برنامه‌هایی را که صدا پخش می‌کنند یا از بلوتوث استفاده می‌کنند ببندید و دوباره امتحان کنید.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>بستن</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>تگ‌های NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>یک تگ را روی خواننده بزنید و نامی به آن بدهید. به دکمه‌ای تبدیل می‌شود که می‌توانید نگاشت کنید.</value></data>
@@ -5312,7 +5315,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>مدخل باقی‌مانده لایه «{0}» برداشته شود؟ به نگاشت‌ها و ماکروهای پایه شما دست زده نمی‌شود.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>نگه داشتن</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>پاک‌سازی درایورهای قدیمی</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 از HIDMaestro استفاده می‌کند و دیگر به این درایورهای قدیمی نیازی ندارد: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge از HIDMaestro استفاده می‌کند و دیگر به این درایورهای قدیمی نیازی ندارد: {0}.
 
 آیا می‌خواهید PadForge اکنون آن‌ها را حذف نصب کند؟ این کار به دسترسی سرپرست نیاز دارد و ممکن است کمی طول بکشد.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>هنگام پاک‌سازی خطایی رخ داد: {0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>برای مدت مشخص</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>تا توقف</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>زمان</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>روی هر DualSense و DualSense Edge این اسلات پخش می‌شود. اثر ماشه خود بازی و اثر مودهای بازی اولویت دارند و وقتی اثر تمام شود، تنظیم کارت «ماشه‌های تطبیقی» برمی‌گردد. منطقه‌ها از 0 در حالت آزاد تا 9 در فشار کامل هستند. کمان، چهارنعل و مکانیکی اثرهای رسمی DualSense نیستند و یک به‌روزرسانی فریم‌ور ممکن است آن‌ها را حذف کند. کنترلرهای Xbox با روشن بودن «تبدیل لرزش‌های ماشه تطبیقی»، اثرهای لرزشی را به‌صورت لرزش ماشه حس می‌کنند.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>روی هر DualSense، DualSense Edge و Flydigi Apex این اسلات پخش می‌شود. اثر ماشه خود بازی و اثر مودهای بازی اولویت دارند و وقتی اثر تمام شود، تنظیم کارت «ماشه‌های تطبیقی» برمی‌گردد. منطقه‌ها از 0 در حالت آزاد تا 9 در فشار کامل هستند. کمان، چهارنعل و مکانیکی اثرهای رسمی DualSense نیستند و یک به‌روزرسانی فریم‌ور ممکن است آن‌ها را حذف کند. کنترلرهای Xbox با روشن بودن «تبدیل لرزش‌های ماشه تطبیقی»، اثرهای لرزشی را به‌صورت لرزش ماشه حس می‌کنند.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} روی {1} به مدت {2} میلی‌ثانیه</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} روی {1} تا وقتی نگه داشته شود</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} روی {1} تا توقف</value></data>

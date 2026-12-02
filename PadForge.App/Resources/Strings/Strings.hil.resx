@@ -944,7 +944,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Tuo nga trigger</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Ibaylo ang motor sang wala nga trigger kag tuo nga trigger</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>I-convert ang mga vibration sang adaptive trigger</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kon ginagamit sang game ini nga slot subong virtual DualSense, ukon nagapadala ang game mod sang mga trigger effect, ang mga adaptive trigger effect nga pareho sang vibration nagadalagan sa mga impulse trigger motor sang sini nga controller. Ang mga effect nga pareho sang resistance wala sing katumbas nga vibration kag ginapabay-an.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kon ginagamit sang game ini nga slot subong virtual DualSense, nagapadala ang game mod sang mga trigger effect, ukon nagapadalagan ang isa ka macro sang Epekto sang adaptive trigger, ang mga adaptive trigger effect nga pareho sang vibration nagadalagan sa mga impulse trigger motor sang sini nga controller. Ang mga effect nga pareho sang resistance wala sing katumbas nga vibration kag ginapabay-an.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>Ginakontrol sang {0} ini nga mga trigger. Magabalik ang mga setting diri kon mag-untat ini.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>Nagapadala ang {0} sang mga trigger effect. Kon naka-on ang I-convert ang mga vibration sang adaptive trigger, nagadalagan diri ang ila mga vibration.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>Ginakontrol sang {0} ini nga mga suga. Magabalik ang mga setting diri kon mag-untat ini.</value></data>
@@ -2895,9 +2895,12 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Handa na. I-unplug ang controller kag pinduta ang PS button. Magapakita ini sa imo listahan sang device.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Wala sang DualShock 3 nga nakit-an sa USB. Ikonekta ini paagi sa USB cable kag tilawi liwat.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Indi i-install sang Windows ang USB driver sang PadForge para sa DualShock 3, kay ang iya signing certificate indi ginasaligan sa sini nga PC.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Ginsikway sang Windows ang USB driver sang PadForge sa sini nga PC, kag wala man ginbaton sang kaugalingon nga WinUSB driver sang Windows ang controller.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Indi ma-install ang Bluetooth driver para sa mga PlayStation controller.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Wala sing Bluetooth radio nga available. I-on ang Bluetooth kag tilawi liwat. Ang pairing kinahanglan lang para sa wireless nga hampang. Ang controller nga nakakonekta paagi sa cable nagaobra bisan wala sini.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Wala natapos ang pairing. Ang hakbang nga napaslawan ginapakita sa ibabaw.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Indi ma-load liwat sang Windows ang iya Bluetooth driver, kay ang isa ka ginkuha nga Bluetooth device ginauyatan pa nga bukas sang: {0}. Isira ukon i-restart ang tagsa sini, dayon tilawi liwat.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Indi ma-load liwat sang Windows ang iya Bluetooth driver, kay may programa nga nagauyat pa nga bukas sang isa ka ginkuha nga Bluetooth device. Isira ang mga programa nga nagapatunog ukon nagagamit sang Bluetooth, dayon tilawi liwat.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Sirhi</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Mga NFC tag</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>I-tap ang tag sa reader kag hatagi ini sang ngalan. Mangin button ini nga mahimo mo i-map.</value></data>
@@ -3481,7 +3484,7 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Kuhaon ang nabilin nga layer entry nga “{0}”? Indi matandog ang imo mga Base mapping kag macro.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Tipigi</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Paglimpyo sang daan nga driver</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Ang PadForge v3 nagagamit sang HIDMaestro kag indi na kinahanglan ang daan nga driver: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Ang PadForge nagagamit sang HIDMaestro kag indi na kinahanglan ang daan nga driver: {0}.
 
 Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang permiso sang administrator kag mahimo magdugay sing diutay.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>May sala sa paglimpyo: {0}</value></data>
@@ -4395,7 +4398,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Sa sulod sang ginset nga tion</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Tubtob mauntat</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Tion</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Nagadalagan sa tanan nga DualSense kag DualSense Edge sa sini nga slot. Una ang kaugalingon nga trigger effect sang dula kag sang game mod, kag nagabalik ang setting sang card nga Mga adaptive trigger kon matapos ang epekto. Ang mga zone halin sa 0 kon nagapahuway tubtob 9 kon bug-os nga ginaganot. Ang Pana, Galloping kag Makina indi opisyal nga mga epekto sang DualSense, kag mahimo nga kuhaon sila sang isa ka firmware update. Ang mga Xbox controller nga naka-on ang I-convert ang mga vibration sang adaptive trigger nagabatyag sang nagakurog nga mga epekto subong trigger rumble.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Nagadalagan sa tanan nga DualSense, DualSense Edge kag Flydigi Apex sa sini nga slot. Una ang kaugalingon nga trigger effect sang dula kag sang game mod, kag nagabalik ang setting sang card nga Mga adaptive trigger kon matapos ang epekto. Ang mga zone halin sa 0 kon nagapahuway tubtob 9 kon bug-os nga ginaganot. Ang Pana, Galloping kag Makina indi opisyal nga mga epekto sang DualSense, kag mahimo nga kuhaon sila sang isa ka firmware update. Ang mga Xbox controller nga naka-on ang I-convert ang mga vibration sang adaptive trigger nagabatyag sang nagakurog nga mga epekto subong trigger rumble.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} sa {1} sa sulod sang {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} sa {1} samtang ginauyatan</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} sa {1} tubtob mauntat</value></data>
@@ -5415,7 +5418,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Isira sa system tray</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Ipabilin nga nagadalagan ang PadForge kon i-click mo ang Close ukon pinduton ang Alt+F4. Gamita ang Exit sa menu sang system tray para mag-guwa.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ipabilin ang PadForge sa notification area kon i-minimize mo ang window, imbes sa taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Ipabilin nga natago ang window kon magsugod ang PadForge. Nagadalagan kag nagama-map ini pareho sang kinaandan.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Nagasugod ang PadForge sa system tray, ukon naka-minimize sa taskbar kon naka-off ang I-minimize sa system tray. Nagadalagan kag nagama-map ini pareho sang kinaandan.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Awtomatiko nga sugdan ang PadForge kon mag-sign in ka sa Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Ang PadForge nagadalagan halin sa {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Wala mahimo sang PadForge ang lock nga nagapabilin sini sa isa lang ka nagadalagan nga kopya, gani wala ini nagsugod.</value></data>

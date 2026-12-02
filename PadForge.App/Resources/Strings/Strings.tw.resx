@@ -1087,6 +1087,8 @@
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Wɔanhu DualShock 3 biara wɔ USB so. Fa USB cable de bɔ so na sɔ hwɛ bio.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetooth radio biara nni hɔ. Bue Bluetooth na sɔ hwɛ bio. Wohia nkabom ma agodie a cable nni mu nkutoo. Controller a wɔde cable abɔ so no yɛ adwuma a ɛnhia saa.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Nkabom no anwie. Anammɔn a ɛanyɛ yie no da adi wɔ soro hɔ.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows antumi ansan amfa ne Bluetooth driver no anhyɛ mu, efisɛ Bluetooth adwinnade a wɔayi afi hɔ no da so bue wɔ eyinom nsam: {0}. To biara mu anaa san hyɛ no ase bio, na sɔ hwɛ bio.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows antumi ansan amfa ne Bluetooth driver no anhyɛ mu, efisɛ dwumadi bi da so kura Bluetooth adwinnade a wɔayi afi hɔ no bue. To dwumadi a ɛbɔ nnyigyei anaa ɛde Bluetooth di dwuma no mu, na sɔ hwɛ bio.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>To mu</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC tag ahorow</value></data>
   <data name="Nfc_TapPrompt" xml:space="preserve"><value>Fa tag bi ka reader no.</value></data>
@@ -2530,4 +2532,9 @@
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Device a aka ho overlay</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Device a wɔahyehyɛ no din ne virtual controllers a ɛkanyan, bere a ɛka ho.</value></data>
   <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller a ɛwɔ Windows WinUSB driver so</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows anpene PadForge USB driver no so wɔ PC yi so, na Windows ankasa ne WinUSB driver no nso anfa controller no.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ntumi nkenkan screen no wɔ PC yi so seesei, na ɛkɔ so sɔ hwɛ. Save a Snapshot wɔ Nhyehyɛe mu kyerɛw nea ɛde baa.</value></data>
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge de HIDMaestro di dwuma na enhia driver dedaw no bio: {0}.
+
+Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye bere kakra.</value></data>
 </root>

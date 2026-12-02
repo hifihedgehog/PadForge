@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Guānbì shí zuìxiǎohuà dào xìtǒng tuōpán</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Diǎnjī guānbì ànniǔ huò àn Alt+F4 hòu, PadForge jiāng jìxù yùnxíng. Yào tuìchū chéngxù, qǐng zài xìtǒng tuōpán càidān zhōng xuǎnzé “Tuìchū”.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Zuìxiǎohuà chuāngkǒu shí jiāng PadForge liú zài tōngzhī qūyù, ér bú shì rènwùlán.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge qǐdòng shí bǎochí chuāngkǒu yǐncáng. Tā zhàocháng yùnxíng bìng jìnxíng yìngshè.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge qǐdòng shí jìnrù xìtǒng tuōpán, rú guānbì le “Zuìxiǎohuà dào xìtǒng tuōpán”, zé zuìxiǎohuà dào rènwùlán. Tā zhàocháng yùnxíng bìng jìnxíng yìngshè.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Dēnglù Windows shí zìdòng qǐdòng PadForge. Cǐ xiàng kāiqǐ shí, cóng kuàijié fāngshì, jiǎoběn huò qítā chéngxù qǐdòng PadForge yě bú huì xiǎnshì Windows de tíshì.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge cóng {0} yùnxíng.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge wúfǎ chuàngjiàn quèbǎo zhǐ yùnxíng yí gè fùběn de suǒ, yīncǐ wèi qǐdòng.</value></data>
@@ -1779,7 +1779,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Yòu bānjī</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Jiāohuàn zuǒ yòu bānjī mǎdá</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Zhuǎnhuàn zìshìyìng bānjī zhèndòng</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Dāng yóuxì jiāng cǐ cáowèi zuòwéi xūnǐ DualSense qūdòng, huò yóuxì mózǔ fāsòng bānjī xiàoguǒ shí, zhèndònglèi zìshìyìng bānjī xiàoguǒ huì tōngguò cǐ kòngzhìqì de chōngjī bānjī mǎdá bōfàng. Zǔlìlèi xiàoguǒ méiyǒu zhèndòng děngjiàwù, jiāng bèi hūlüè.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Dāng yóuxì jiāng cǐ cáowèi zuòwéi xūnǐ DualSense qūdòng, yóuxì mózǔ fāsòng bānjī xiàoguǒ, huò hóng bōfàng “Zìshìyìng bānjī xiàoguǒ” shí, zhèndònglèi zìshìyìng bānjī xiàoguǒ huì tōngguò cǐ kòngzhìqì de chōngjī bānjī mǎdá bōfàng. Zǔlìlèi xiàoguǒ méiyǒu zhèndòng děngjiàwù, jiāng bèi hūlüè.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} zhèngzài shèzhì zhèxiē bānjī. Tā tíngzhǐ hòu, cǐ chù de shèzhì huì huīfù.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} zhèngzài fāsòng bānjī xiàoguǒ. Kāiqǐ "Zhuǎnhuàn zìshìyìng bānjī zhèndòng" hòu, tāmen de zhèndòng huì zài cǐ bōfàng.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} zhèngzài shèzhì zhèxiē dēng. Tā tíngzhǐ hòu, cǐ chù de shèzhì huì huīfù.</value></data>
@@ -4512,9 +4512,12 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Jiùxù. Bá xià kòngzhìqì bìng àn PS ànniǔ, tā huì chūxiàn zài nǐ de shèbèi lièbiǎo zhōng.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Wèi zài USB shàng zhǎodào DualShock 3. Qǐng yòng USB xiàn liánjiē hòu chóngshì.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Cǐ diànnǎo bú xìnrèn PadForge USB qūdòng chéngxù de qiānmíng zhèngshū, yīncǐ Windows bú huì wèi DualShock 3 ānzhuāng gāi qūdòng chéngxù.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows zài cǐ diànnǎo shàng jùjué le PadForge de USB qūdòng chéngxù, Windows zìdài de WinUSB qūdòng chéngxù yě wèi néng jiēguǎn gāi kòngzhìqì.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Wúfǎ ānzhuāng PlayStation kòngzhìqì de lányá qūdòng chéngxù.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Méiyǒu kěyòng de lányá shōufāqì. Qǐng dǎkāi lányá hòu chóngshì. Pèiduì jǐn yòng yú wúxiàn liánjiē. Yòng xiàn liánjiē de kòngzhìqì wúxū pèiduì yě néng yòng.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Pèiduì wèi wánchéng. Shībài de bùzhòu xiǎnshì zài shàngfāng.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows wúfǎ chóngxīn jiāzǎi qí lányá qūdòng chéngxù, yīnwèi yǐ yíchú de lányá shèbèi réng bèi yǐxià xiàng zhànyòng: {0}. Qǐng tuìchū huò chóngqǐ měi yī xiàng, ránhòu zàicì chángshì.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows wúfǎ chóngxīn jiāzǎi qí lányá qūdòng chéngxù, yīnwèi yǒu chéngxù réng zhànyòng zhe yǐ yíchú de lányá shèbèi. Qǐng tuìchū bōfàng shēngyīn huò shǐyòng lányá de chéngxù, ránhòu zàicì chángshì.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Guānbì</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC biāoqiān</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Jiāng biāoqiān kàojìn dúkǎqì bìng wèi qí mìngmíng. Tā huì chéngwéi kě yìngshè de ànniǔ.</value></data>
@@ -5193,7 +5196,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Yào yízhí liúyǐ de “{0}” céng tiáomù ma? Jīchǔ céng de yìngshè hé hóng bù huì shòudào yǐngxiǎng.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Bǎoliú</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Jiù qūdòng chéngxù qīnglǐ</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 shǐyòng HIDMaestro, bù zài xūyào yǐxià jiù qūdòng chéngxù: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge shǐyòng HIDMaestro, bù zài xūyào yǐxià jiù qūdòng chéngxù: {0}.
 
 Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng quánxiàn, kěnéng xūyào yìdiǎn shíjiān.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Qīnglǐ shí fāshēng cuòwù: {0}</value></data>
@@ -6141,7 +6144,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Bǎochí gùdìng shíjiān</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Zhídào tíngzhǐ</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Shíjiān</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Zài cǐ cáowèi de suǒyǒu DualSense hé DualSense Edge shàng bōfàng. Yóuxì zìshēn de bānjī xiàoguǒ hé yóuxì mózǔ de xiàoguǒ yōuxiān, xiàoguǒ jiéshù hòu, “Zìshìyìng bānjī” kǎpiàn de shèzhì huì huīfù. Qūyù cóng jìngzhǐ shí de 0 dào wánquán ànxià shí de 9. Gōng, Bēnchí hé Jīqì bù shì guānfāng de DualSense xiàoguǒ, gùjiàn gēngxīn kěnéng huì yíchú tāmen. Kāiqǐ Zhuǎnhuàn zìshìyìng bānjī zhèndòng hòu, Xbox kòngzhìqì kě bǎ zhèndòng xiàoguǒ gǎnshòu wéi bānjī zhèndòng.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Zài cǐ cáowèi de suǒyǒu DualSense, DualSense Edge hé Flydigi Apex shàng bōfàng. Yóuxì zìshēn de bānjī xiàoguǒ hé yóuxì mózǔ de xiàoguǒ yōuxiān, xiàoguǒ jiéshù hòu, “Zìshìyìng bānjī” kǎpiàn de shèzhì huì huīfù. Qūyù cóng jìngzhǐ shí de 0 dào wánquán ànxià shí de 9. Gōng, Bēnchí hé Jīqì bù shì guānfāng de DualSense xiàoguǒ, gùjiàn gēngxīn kěnéng huì yíchú tāmen. Kāiqǐ Zhuǎnhuàn zìshìyìng bānjī zhèndòng hòu, Xbox kòngzhìqì kě bǎ zhèndòng xiàoguǒ gǎnshòu wéi bānjī zhèndòng.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1}: {0}, chíxù {2} háomiǎo</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1}: {0}, ànzhù qījiān</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1}: {0}, zhídào tíngzhǐ</value></data>

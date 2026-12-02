@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>الإغلاق إلى علبة النظام</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>يبقي PadForge قيد التشغيل عندما تنقر «إغلاق» أو تضغط Alt+F4. استخدم «خروج» في قائمة علبة النظام للإنهاء.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>يبقي PadForge في منطقة الإعلام عند تصغير النافذة، بدلا من شريط المهام.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>يبقي النافذة مخفية عند بدء PadForge. يعمل البرنامج وينفذ التعيينات كالمعتاد.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>يبدأ PadForge في علبة النظام، أو مصغرا على شريط المهام عندما يكون «التصغير إلى علبة النظام» متوقفا. يعمل البرنامج وينفذ التعيينات كالمعتاد.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>تشغيل PadForge تلقائيا عند تسجيل دخولك إلى Windows. ما دام هذا الخيار مفعلا، يبدأ PadForge أيضا من دون مطالبة Windows من اختصار أو سكربت أو برنامج آخر.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>يعمل PadForge من {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>تعذر على PadForge إنشاء القفل الذي يبقيه نسخة واحدة قيد التشغيل، لذا لم يبدأ.</value></data>
@@ -1780,7 +1780,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>الزناد الأيمن</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>تبديل محركي الزنادين الأيسر والأيمن</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>تحويل اهتزازات الأزندة التكيفية</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>عندما تشغّل لعبة هذه الخانة كوحدة DualSense ظاهرية، أو يرسل تعديل لعبة تأثيرات الأزندة، تعمل تأثيرات الأزندة التكيفية من نمط الاهتزاز على محركات الأزندة النبضية في وحدة التحكم هذه. تأثيرات نمط المقاومة ليس لها مقابل اهتزازي ويتم تجاهلها.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>عندما تشغّل لعبة هذه الخانة كوحدة DualSense ظاهرية، أو يرسل تعديل لعبة تأثيرات الأزندة، أو يشغّل ماكرو «تأثير الزناد التكيفي»، تعمل تأثيرات الأزندة التكيفية من نمط الاهتزاز على محركات الأزندة النبضية في وحدة التحكم هذه. تأثيرات نمط المقاومة ليس لها مقابل اهتزازي ويتم تجاهلها.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} يضبط هذه الأزندة. تعود الإعدادات هنا عندما يتوقف.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} يرسل تأثيرات الأزندة. عند تشغيل تحويل اهتزازات الأزندة التكيفية، تعمل اهتزازاتها هنا.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} يضبط هذه الأضواء. تعود الإعدادات هنا عندما يتوقف.</value></data>
@@ -4518,9 +4518,12 @@
   <data name="Ds3Pair_Success" xml:space="preserve"><value>جاهز. افصل وحدة التحكم واضغط زر PS. ستظهر في قائمة أجهزتك.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>لم يتم العثور على DualShock 3 على USB. وصّله بكبل USB وحاول مرة أخرى.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>لن يثبت Windows برنامج تشغيل USB الخاص ببرنامج PadForge لوحدة DualShock 3، لأن شهادة توقيعه غير موثوقة على هذا الكمبيوتر.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>رفض Windows برنامج تشغيل USB الخاص ببرنامج PadForge على هذا الكمبيوتر، ولم يتعرف برنامج تشغيل WinUSB المضمّن في Windows على وحدة التحكم أيضا.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>تعذر تثبيت برنامج تشغيل Bluetooth لوحدات تحكم PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>لا يتوفر راديو Bluetooth. شغّل Bluetooth وحاول مرة أخرى. الإقران مطلوب للعب اللاسلكي فقط. وحدة التحكم الموصولة بكبل تعمل بدونه.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>لم يكتمل الإقران. الخطوة التي فشلت معروضة أعلاه.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>تعذر على Windows إعادة تحميل برنامج تشغيل Bluetooth، لأن جهاز Bluetooth تمت إزالته لا يزال مفتوحا لدى: {0}. أغلق كلا منها أو أعد تشغيله، ثم حاول مرة أخرى.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>تعذر على Windows إعادة تحميل برنامج تشغيل Bluetooth، لأن أحد البرامج لا يزال يبقي جهاز Bluetooth تمت إزالته مفتوحا. أغلق البرامج التي تشغّل الصوت أو تستخدم Bluetooth، ثم حاول مرة أخرى.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>إغلاق</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>علامات NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>قرّب علامة من القارئ وسمّها. تصبح زرا يمكنك تعيينه.</value></data>
@@ -5199,7 +5202,7 @@
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>إزالة إدخال الطبقة المتبقي «{0}»؟ لن تتأثر تعيينات الطبقة الأساسية ووحدات الماكرو.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>إبقاء</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>تنظيف برامج التشغيل القديمة</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>يستخدم PadForge v3 تقنية HIDMaestro ولم يعد يحتاج إلى برامج التشغيل القديمة: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>يستخدم PadForge تقنية HIDMaestro ولم يعد يحتاج إلى برامج التشغيل القديمة: {0}.
 
 هل تريد أن يلغي PadForge تثبيتها الآن؟ يتطلب هذا صلاحيات مرتفعة وقد يستغرق لحظة.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>حدث خطأ أثناء التنظيف: {0}</value></data>
@@ -6185,7 +6188,7 @@
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>لمدة محددة</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>حتى الإيقاف</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>المدة</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>يعمل على كل DualSense وDualSense Edge في هذه الخانة. تأثير الزناد الخاص باللعبة وتأثير تعديل اللعبة لهما الأولوية، ويعود إعداد بطاقة «الأزندة التكيفية» عند انتهاء التأثير. تمتد المناطق من 0 عند السكون إلى 9 عند الضغط الكامل. قوس وعدو الخيل وآلة ليست تأثيرات رسمية في DualSense، وقد يزيلها تحديث للبرنامج الثابت. تشعر وحدات تحكم Xbox عند تفعيل تحويل اهتزازات الأزندة التكيفية بالتأثيرات الاهتزازية على هيئة اهتزاز في الزناد.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>يعمل على كل DualSense وDualSense Edge وFlydigi Apex في هذه الخانة. تأثير الزناد الخاص باللعبة وتأثير تعديل اللعبة لهما الأولوية، ويعود إعداد بطاقة «الأزندة التكيفية» عند انتهاء التأثير. تمتد المناطق من 0 عند السكون إلى 9 عند الضغط الكامل. قوس وعدو الخيل وآلة ليست تأثيرات رسمية في DualSense، وقد يزيلها تحديث للبرنامج الثابت. تشعر وحدات تحكم Xbox عند تفعيل تحويل اهتزازات الأزندة التكيفية بالتأثيرات الاهتزازية على هيئة اهتزاز في الزناد.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} على {1} لمدة {2} مللي ثانية</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} على {1} أثناء الضغط</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} على {1} حتى الإيقاف</value></data>

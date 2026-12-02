@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Закрывать в системный трей</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge продолжает работать, когда вы нажимаете кнопку закрытия окна или Alt+F4. Чтобы выйти, выберите «Выход» в меню значка в системном трее.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>При сворачивании окна PadForge остается в области уведомлений, а не на панели задач.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>При запуске PadForge окно остается скрытым. Программа работает и выполняет назначения как обычно.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge запускается в системном трее или, если параметр «Сворачивать в системный трей» выключен, свернутым на панель задач. Программа работает и выполняет назначения как обычно.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Запускать PadForge автоматически при входе в Windows. Пока это включено, PadForge также запускается без запроса Windows из ярлыка, скрипта или другой программы.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge запускается из {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge не смог создать блокировку, которая допускает только одну работающую копию, поэтому не запустился.</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Правый триггер</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Поменять местами моторы левого и правого триггеров</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Преобразовывать вибрации адаптивных триггеров</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Когда игра управляет этим слотом как виртуальным DualSense или игровой мод отправляет эффекты триггеров, вибрационные эффекты адаптивных триггеров воспроизводятся на моторах импульсных триггеров этого контроллера. У эффектов сопротивления нет вибрационного аналога, и они игнорируются.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Когда игра управляет этим слотом как виртуальным DualSense, игровой мод отправляет эффекты триггеров или макрос воспроизводит «Эффект адаптивного триггера», вибрационные эффекты адаптивных триггеров воспроизводятся на моторах импульсных триггеров этого контроллера. У эффектов сопротивления нет вибрационного аналога, и они игнорируются.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} задает эти триггеры. Когда это прекратится, вернутся настройки с этой вкладки.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} отправляет эффекты триггеров. Если включено «Преобразовывать вибрации адаптивных триггеров», их вибрации воспроизводятся здесь.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} задает эту подсветку. Когда это прекратится, вернутся настройки с этой вкладки.</value></data>
@@ -4638,9 +4638,12 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Готово. Отсоедините контроллер и нажмите кнопку PS. Он появится в списке устройств.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>DualShock 3 на USB не найден. Подключите его кабелем USB и повторите попытку.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows не установит драйвер USB от PadForge для DualShock 3, потому что сертификат его подписи не считается доверенным на этом ПК.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows отклонил драйвер USB от PadForge на этом ПК, и собственный драйвер WinUSB из состава Windows тоже не принял контроллер.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Не удалось установить драйвер Bluetooth для контроллеров PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Радиомодуль Bluetooth недоступен. Включите Bluetooth и повторите попытку. Сопряжение нужно только для беспроводной игры. Контроллер, подключенный кабелем, работает и без него.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Сопряжение не завершилось. Шаг, на котором произошел сбой, показан выше.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows не удалось заново загрузить свой драйвер Bluetooth, потому что удаленное устройство Bluetooth по-прежнему занято: {0}. Закройте или перезапустите каждый из них и повторите попытку.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows не удалось заново загрузить свой драйвер Bluetooth, потому что какая-то программа по-прежнему держит открытым удаленное устройство Bluetooth. Закройте программы, воспроизводящие звук или использующие Bluetooth, и повторите попытку.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Закрыть</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Метки NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Приложите метку к считывателю и назовите ее. Она станет кнопкой, которую можно назначить.</value></data>
@@ -5312,7 +5315,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Убрать оставшуюся запись слоя «{0}»? Назначения и макросы базового слоя затронуты не будут.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Оставить</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Очистка устаревших драйверов</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 использует HIDMaestro, и устаревшие драйверы ему больше не нужны: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge использует HIDMaestro, и устаревшие драйверы ему больше не нужны: {0}.
 
 Хотите, чтобы PadForge удалил их сейчас? Потребуются права администратора, и это может занять некоторое время.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>При очистке произошла ошибка: {0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Заданное время</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>До остановки</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Время</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Воспроизводится на каждом DualSense и DualSense Edge в этом слоте. Собственный эффект триггера игры и эффект игрового мода имеют приоритет, а настройка карточки «Адаптивные триггеры» возвращается, когда эффект заканчивается. Зоны идут от 0 в покое до 9 при полном нажатии. Лук, Галоп и Механизм не являются официальными эффектами DualSense, и обновление прошивки может их убрать. На контроллерах Xbox с включенной настройкой «Преобразовывать вибрации адаптивных триггеров» вибрирующие эффекты ощущаются как вибрация триггеров.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Воспроизводится на каждом DualSense, DualSense Edge и Flydigi Apex в этом слоте. Собственный эффект триггера игры и эффект игрового мода имеют приоритет, а настройка карточки «Адаптивные триггеры» возвращается, когда эффект заканчивается. Зоны идут от 0 в покое до 9 при полном нажатии. Лук, Галоп и Механизм не являются официальными эффектами DualSense, и обновление прошивки может их убрать. На контроллерах Xbox с включенной настройкой «Преобразовывать вибрации адаптивных триггеров» вибрирующие эффекты ощущаются как вибрация триггеров.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1}: {0}, {2} мс</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1}: {0} при удержании</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1}: {0} до остановки</value></data>

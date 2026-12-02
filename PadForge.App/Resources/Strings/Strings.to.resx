@@ -588,6 +588,7 @@
   <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Lanu</value></data>
   <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Lanu lahi taha</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>ʻOku puke ʻe Windows ʻa e sikilini he taimi ni, ko ia ʻoku tauhi ʻe he maama hono lanu fakamuimui.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>ʻOku ʻikai lava ʻe PadForge ke lau ʻa e sikiliini ʻi he PC ko ʻeni ʻi he taimi ni pea ʻoku kei feinga pē. ʻOku tohiʻi ʻe he Save a Snapshot ʻi he Fokotuʻutuʻu ʻa e ʻuhinga.</value></data>
 
   <!-- v3.2+ Input Reactive overlay (separate dropdown layered on top of base mode) -->
 
@@ -1386,6 +1387,8 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Naʻe ʻikai lava ke fokotuʻu ʻa e driver Bluetooth ki he ngaahi controller PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>ʻOku ʻikai ha letiō Bluetooth. Fakaʻā ʻa e Bluetooth pea toe feinga. ʻOku fie maʻu pē ʻa e fakahoko ki he vaʻinga taʻe uaea. ʻOku ngāue ha controller ʻoku hokotaki ʻaki ha uaea taʻe ʻi ai ia.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Naʻe ʻikai kakato ʻa e fakahoko. ʻOku fakahā ʻi ʻolunga ʻa e sitepu naʻe ʻikai lava.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Naʻe ʻikai lava ʻe Windows ke toe fakaheka hono driver Bluetooth, koeʻuhi ʻoku kei fakaava pē ha meʻangāue Bluetooth kuo toʻo ʻe: {0}. Tāpuni pe toe kamata takitaha, pea toe feinga.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Naʻe ʻikai lava ʻe Windows ke toe fakaheka hono driver Bluetooth, koeʻuhi ʻoku kei fakaava pē ʻe ha polokalama ha meʻangāue Bluetooth kuo toʻo. Tāpuni ʻa e ngaahi polokalama ʻoku nau fakaongo leʻo pe ngāueʻaki ʻa e Bluetooth, pea toe feinga.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tāpuni</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ngaahi tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Pāʻi ha tag ki he reader pea fakahingoa ia. ʻE hoko ia ko ha button te ke lava ʻo mape.</value></data>
@@ -1555,6 +1558,9 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Nfc_WaitingController" xml:space="preserve"><value>Pāʻi ha tag ki hoʻo controller Switch…</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Tauhi</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Fakamaʻa ʻo e ngaahi draiva motuʻa</value></data>
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>ʻOku ngāueʻaki ʻe PadForge ʻa e HIDMaestro pea ʻoku ʻikai toe fie maʻu ʻa e ngaahi driver motuʻa: {0}.
+
+ʻOku ke loto ke toʻo kinautolu ʻe PadForge he taimi ni? ʻOku fie maʻu heni ʻa e ngofua ʻa e admin pea ʻe fie maʻu ha kiʻi taimi siʻi.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Naʻe ʻi ai ha fehalaaki ʻi hono fakamaʻa: {0}</value></data>
   <data name="About_Libinput" xml:space="preserve">
     <value>libinput</value>
@@ -3149,4 +3155,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ʻo e fakafehokotaki ʻa e naunau</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ko e hingoa ʻo ha naunau kuo mape mo e ngaahi virtual controller ʻoku ne puleʻi, ʻi heʻene fakafehokotaki.</value></data>
   <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller ʻi he driver WinUSB ʻo Windows</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Naʻe taliteʻi ʻe Windows ʻa e driver USB ʻa PadForge ʻi he PC ko ʻeni, pea naʻe ʻikai foki tali ʻe he driver WinUSB ʻa Windows tonu ʻa e controller.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kamata ʻa PadForge ʻi he system tray, pe fakasiʻisiʻi ʻi he taskbar ʻo kapau ʻoku tāmateʻi ʻa e Minimize to System Tray. ʻOku ngāue mo fakafehokotaki ia ʻo hangē ko e angamaheni.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Ko e meʻangāue fakaongo ʻoku ne maʻu ʻa e ngaahi leʻo ngalulu. ʻOku muimui ʻa e Angamaheni ʻo e sisitemi ki he meʻangāue fakaongo angamaheni ʻa Windows. Kapau ʻe mole ʻa e meʻangāue kuo fili, ʻe kei tāmateʻi pē ʻa e ongo kae ʻoua kuo foki mai.</value></data>
 </root>

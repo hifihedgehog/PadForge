@@ -347,7 +347,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Akatony ho any amin'ny tray</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Tazony mandeha i PadForge rehefa manindry ny Akatona na Alt+F4 ianao. Ampiasao ny Hiala ao amin'ny menu tray raha hiala.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Tazony ao amin'ny faritra fampandrenesana i PadForge rehefa akelezinao ny varavarankely, fa tsy ao amin'ny taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Tazony miafina ny varavarankely rehefa manomboka i PadForge. Mandeha sy mampifanaraka toy ny mahazatra izy.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Manomboka ao amin'ny tray i PadForge, na akelezina eo amin'ny taskbar rehefa maty ny Akelezo ho any amin'ny tray. Mandeha sy mampifanaraka toy ny mahazatra izy.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Alefaso ho azy i PadForge rehefa miditra amin'ny Windows ianao.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Mandeha avy amin'ny {0} i PadForge.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Fanavaozana</value></data>
@@ -924,7 +924,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Gâchette havanana</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Ampifamadiho ny motera an'ny Trigger ankavia sy Trigger ankavanana</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Ampiasao ny vibration an'ny adaptive trigger</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Rehefa mitondra ity slot ity ho DualSense virtoaly ny lalao iray, na mandefa effet gâchette ny mod lalao iray, dia alefa amin'ny motera impulse trigger an'ity contrôleur ity ireo effet adaptive trigger karazana vibration. Tsy manana vibration mitovy aminy ireo effet karazana fanoherana ka tsy raharahina.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Rehefa mitondra ity slot ity ho DualSense virtoaly ny lalao iray, mandefa effet gâchette ny mod lalao iray, na mamoaka Effet adaptive trigger ny macro iray, dia alefa amin'ny motera impulse trigger an'ity contrôleur ity ireo effet adaptive trigger karazana vibration. Tsy manana vibration mitovy aminy ireo effet karazana fanoherana ka tsy raharahina.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} no mandrindra ireo gâchette ireo. Miverina ireo fikirakirana eto rehefa mijanona izy.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>Mandefa effet gâchette ny {0}. Rehefa mandeha ny “Ampiasao ny vibration an'ny adaptive trigger”, dia eto no alefa ny vibration-ny.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} no mandrindra ireo jiro ireo. Miverina ireo fikirakirana eto rehefa mijanona izy.</value></data>
@@ -1151,6 +1151,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Fanalefahana</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Ampielezo amin'ny jiron'ity fitaovana ity ny efijery</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Tazonin'ny Windows aloha ny efijery, koa mitazona ny lokony farany ny jiro.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>Tsy afaka mamaky ny écran amin'ity PC ity i PadForge amin'izao fotoana izao ary manandrana hatrany izy. Mandrakitra ny antony ny Tehirizo ny toe-javatra ankehitriny ao amin'ny Fikirakirana.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Avereno ny efijery</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Avereno ny faritry ny efijery</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Avereno ny sisiny ankavia</value></data>
@@ -3057,9 +3058,12 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Vonona. Esory ny tariby ny contrôleur ary tsindrio ny bokotra PS. Hiseho ao amin'ny lisitry ny fitaovanao izy.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Tsy misy DualShock 3 hita amin'ny USB. Ampifandraiso amin'ny tariby USB izy ary andramo indray.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Tsy hametraka ny driver USB an'ny PadForge ho an'ny DualShock 3 i Windows, satria tsy itokisana amin'ity PC ity ny certificat fanaovan-tsonia azy.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Nolavin'i Windows ny driver USB an'ny PadForge amin'ity PC ity, ary tsy nandray ny contrôleur koa ny driver WinUSB an'ny Windows mihitsy.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Tsy afaka napetraka ny driver Bluetooth ho an'ny contrôleur PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Tsy misy radio Bluetooth azo ampiasaina. Alefaso ny Bluetooth ary andramo indray. Ilaina amin'ny filalaovana tsy misy tariby ihany ny fampifandraisana. Mandeha tsy misy izany ny contrôleur mifandray amin'ny tariby.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Tsy vita ny appairage. Aseho etsy ambony ny dingana tsy nahomby.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Tsy afaka namerina nampiditra ny driver Bluetooth-ny i Windows, satria mbola tazonin'ireto misokatra ny fitaovana Bluetooth iray efa nesorina: {0}. Akatony na avereno atomboka ny tsirairay, dia andramo indray.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Tsy afaka namerina nampiditra ny driver Bluetooth-ny i Windows, satria mbola misy programa iray mitazona misokatra fitaovana Bluetooth efa nesorina. Akatony ireo programa mamoaka feo na mampiasa Bluetooth, dia andramo indray.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Akatony</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Kitiho eo amin'ny mpamaky ny tag iray ary omeo anarana. Lasa bokotra azonao atao mapping izy.</value></data>
@@ -3425,6 +3429,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Mandefa ny vibration an'ny lalao ho feo ambany amin'ny bass shaker na subwoofer.</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Fitaovana fivoahana</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Ny fitaovana famoahana feo izay mandray ireo feon'ny vibration. Manaraka ny fitaovana famoahana feo par défaut an'ny Windows ny Par défaut an'ny rafitra. Raha manjavona ny fitaovana voafidy, dia mijanona maty ny feo mandra-piveriny.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Averina ny fitaovana fivoahana</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Tsy mandeha ny fivoahan'ny feo.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Mandefa amin'ny {0}.</value></data>
@@ -3460,6 +3465,9 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Esorina ve ny layer “{0}” sisa tavela? Tsy hokasihina ny mapping sy macro Fototra anao.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Tazomy</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Fanadiovana ireo pilote taloha</value></data>
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Mampiasa HIDMaestro i PadForge ary tsy mila ireo pilote taloha intsony: {0}.
+
+Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary mety haharitra kely.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Nisy hadisoana nitranga nandritra ny fanadiovana: {0}</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Hivoaka</value></data>
   <data name="About_Libinput" xml:space="preserve">
@@ -4208,6 +4216,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Mandritra ny fotoana voafaritra</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Mandra-pijanony</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Fotoana</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Mandeha amin'ny DualSense, DualSense Edge ary Flydigi Apex rehetra amin'ity slot ity. Ny effet trigger an'ny lalao sy ny an'ny mod lalao no mialoha, ary miverina ny fikirakirana ao amin'ny karatra Adaptive Triggers rehefa vita ny effet. Manomboka amin'ny 0 rehefa tsy voatsindry ka hatramin'ny 9 rehefa voasintona tanteraka ny faritra. Tsy effet ofisialy an'ny DualSense ny Bow, Galloping ary Machine, ary mety hanala azy ireo ny fanavaozana firmware. Mahatsapa ireo effet mihovitrovitra ho vibration trigger ireo contrôleur Xbox izay mandeha ny Ampiasao ny vibration an'ny adaptive trigger.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} amin'ny {1} mandritra ny {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} amin'ny {1} raha mbola tazomina</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} amin'ny {1} mandra-pijanony</value></data>

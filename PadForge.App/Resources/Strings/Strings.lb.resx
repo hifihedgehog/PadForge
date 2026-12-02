@@ -1061,7 +1061,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Beim Zoumaachen an den Infoberäich</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge leeft weider, wann Dir op Zoumaachen klickt oder Alt+F4 dréckt. Fir d'Programm zouzemaachen, benotzt de Menü am Infoberäich.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>PadForge bleift beim Minimiséieren am Infoberäich amplaz an der Taskleescht.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>D'Fënster bleift verstoppt, wann PadForge start. Et leeft a schafft wéi gewinnt.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge start am Infoberäich, oder minimiséiert an der Taskleescht, wann „An den Infoberäich minimiséieren“ aus ass. Et leeft a schafft wéi gewinnt.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge automatesch starten, wann Dir Iech bei Windows umellt. Soulaang dëst un ass, start PadForge och ouni d'Fro vu Windows, wann et vun enger Verknüpfung, engem Skript oder engem anere Programm gestart gëtt.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge leeft vun {0} aus.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge konnt d'Spär net uleeën, déi et op eng eenzeg lafend Kopie begrenzt, dofir ass et net gestart.</value></data>
@@ -1771,7 +1771,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Rietsen Trigger</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Lénks a riets Trigger-Motoren tauschen</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Vibratioune vun adaptiven Trigger iwwersetzen</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Wann e Spill dëse Slot als virtuellen DualSense steiert oder e Spill-Mod Trigger-Effekter schéckt, ginn d'adaptiv Trigger-Effekter vun der Aart Vibratioun op den Impulse-Trigger-Motore vun dësem Controller ofgespillt. Effekter vun der Aart Widderstand hu keng Entspriechung als Vibratioun a ginn ignoréiert.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Wann e Spill dëse Slot als virtuellen DualSense steiert, e Spill-Mod Trigger-Effekter schéckt oder e Makro en „Effekt fir adaptiv Trigger“ ofspillt, ginn d'adaptiv Trigger-Effekter vun der Aart Vibratioun op den Impulse-Trigger-Motore vun dësem Controller ofgespillt. Effekter vun der Aart Widderstand hu keng Entspriechung als Vibratioun a ginn ignoréiert.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} setzt dës Trigger. D'Astellungen hei kommen zréck, wann en ophält.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} schéckt Trigger-Effekter. Wann „Vibratioune vun adaptiven Trigger iwwersetzen“ un ass, ginn hir Vibratiounen hei ofgespillt.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} setzt dës Luuchten. D'Astellungen hei kommen zréck, wann en ophält.</value></data>
@@ -2028,7 +2028,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Glättung</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Bildschierm iwwer d'Luuchte vun dësem Apparat verdeelen</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows hält de Bildschierm am Moment, dofir behält d'Luucht hir lescht Faarf.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge kann de Bildschierm op dësem PC elo net liesen a probéiert weider. „Save Snapshot“ an den Astellungen hält de Grond fest.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge kann de Bildschierm op dësem PC elo net liesen a probéiert weider. „Eng Momentopnam späicheren“ an den Astellungen hält de Grond fest.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Bildschierm zrécksetzen</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Bildschiermberäich zrécksetzen</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Lénke Rand zrécksetzen</value></data>
@@ -4501,9 +4501,12 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Prett. Zitt de Controller of an dréckt dat PS-Knäppchen. En erschéngt an Ärer Apparatelëscht.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Keen DualShock 3 um USB fonnt. Verbannt en mat engem USB-Kabel a probéiert nach eng Kéier.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows installéiert den USB-Treiber vu PadForge fir den DualShock 3 net, well säin Ënnerschrëftzertifikat op dësem PC net vertrauenswierdeg ass.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows huet den USB-Treiber vu PadForge op dësem PC refuséiert, an den eegene WinUSB-Treiber vu Windows huet de Controller och net ugeholl.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>De Bluetooth-Treiber fir PlayStation-Controller konnt net installéiert ginn.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Kee Bluetooth-Funkmodul disponibel. Schalt Bluetooth un a probéiert nach eng Kéier. Koppelen ass nëmme néideg, fir ouni Kabel ze spillen. E Controller mat Kabel funktionéiert och ouni.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>D'Kopplung ass net fäerdeg ginn. De Schrëtt, deen net geklappt huet, steet uewendriwwer.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows konnt säi Bluetooth-Treiber net nei lueden, well e Bluetooth-Apparat, deen ewechgeholl gouf, nach ëmmer oppe gehale gëtt vun: {0}. Maacht jidderee vun hinnen zou oder start en nei, a probéiert dann nach eng Kéier.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows konnt säi Bluetooth-Treiber net nei lueden, well e Programm e Bluetooth-Apparat, deen ewechgeholl gouf, nach ëmmer oppen hält. Maacht Programmer zou, déi Toun ofspillen oder Bluetooth benotzen, a probéiert dann nach eng Kéier.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Zoumaachen</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-Tags</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Haalt en Tag un de Lieser a gitt him en Numm. E gëtt e Knäppchen, deen Dir zouuerdne kënnt.</value></data>
@@ -5178,7 +5181,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Den iwwerbleiwenden Entrag vun der Schicht „{0}“ ewechhuelen? Är Basis-Zouuerdnungen a Makroe bleiwen onberéiert.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Behalen</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Al Treiber ewechmaachen</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 benotzt HIDMaestro a brauch déi al Treiber net méi: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge benotzt HIDMaestro a brauch déi al Treiber net méi: {0}.
 
 Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e Moment daueren.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Beim Ewechmaache vun den alen Treiber ass e Feeler opgetrueden: {0}</value></data>
@@ -6141,7 +6144,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Fir eng festgeluecht Zäit</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Bis e gestoppt gëtt</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Zäit</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Spillt op all DualSense an DualSense Edge op dësem Slot. Den eegenen Trigger-Effekt vun engem Spill an deen vun engem Spill-Mod hu Virrang, an d'Astellung vun der Kaart „Adaptiv Trigger“ kënnt zréck, wann den Effekt ophält. Zonen ginn vun 0 a Rou bis 9 bei vollem Zéien. Bou, Galopp a Maschinn sinn keng offiziell DualSense-Effekter, an e Firmware-Update kéint se ewechhuelen. Xbox-Controller mat „Vibratioune vun adaptiven Trigger iwwersetzen“ aktivéiert spieren déi vibréierend Effekter als Trigger-Vibratioun.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Spillt op all DualSense, DualSense Edge a Flydigi Apex op dësem Slot. Den eegenen Trigger-Effekt vun engem Spill an deen vun engem Spill-Mod hu Virrang, an d'Astellung vun der Kaart „Adaptiv Trigger“ kënnt zréck, wann den Effekt ophält. Zonen ginn vun 0 a Rou bis 9 bei vollem Zéien. Bou, Galopp a Maschinn sinn keng offiziell DualSense-Effekter, an e Firmware-Update kéint se ewechhuelen. Xbox-Controller mat „Vibratioune vun adaptiven Trigger iwwersetzen“ aktivéiert spieren déi vibréierend Effekter als Trigger-Vibratioun.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} op {1} fir {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} op {1}, soulaang gehale gëtt</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} op {1}, bis e gestoppt gëtt</value></data>

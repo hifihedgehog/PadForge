@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Luk til meddelelsesområdet</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Lad PadForge køre videre, når du klikker på Luk eller trykker på Alt+F4. Brug Afslut i menuen i meddelelsesområdet for at afslutte.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Hold PadForge i meddelelsesområdet i stedet for på proceslinjen, når du minimerer vinduet.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Hold vinduet skjult, når PadForge starter. Programmet kører og tildeler som normalt.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Start PadForge i meddelelsesområdet eller minimeret på proceslinjen, når Minimer til meddelelsesområdet er slået fra. Programmet kører og tildeler som normalt.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Start PadForge automatisk, når du logger på Windows. Mens dette er slået til, starter PadForge også uden Windows' spørgsmål fra en genvej, et script eller et andet program.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge kører fra {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge kunne ikke oprette den lås, der begrænser det til én kørende kopi, så det startede ikke.</value></data>
@@ -1909,7 +1909,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Højre trigger</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Byt om på venstre og højre triggermotor</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Omsæt vibrationer fra adaptive triggere</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Når et spil styrer denne plads som en virtuel DualSense, eller et spilmod sender triggereffekter, afspilles de vibrationsbaserede effekter for adaptive triggere på denne controllers Impulse Trigger-motorer. Modstandsbaserede effekter har ingen vibrationsmodstykke og ignoreres.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Når et spil styrer denne plads som en virtuel DualSense, et spilmod sender triggereffekter, eller en makro afspiller en adaptiv triggereffekt, afspilles de vibrationsbaserede effekter for adaptive triggere på denne controllers Impulse Trigger-motorer. Modstandsbaserede effekter har ingen vibrationsmodstykke og ignoreres.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} styrer disse triggere. Indstillingerne her vender tilbage, når det stopper.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} sender triggereffekter. Når Omsæt vibrationer fra adaptive triggere er slået til, afspilles deres vibrationer her.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} styrer disse lys. Indstillingerne her vender tilbage, når det stopper.</value></data>
@@ -2166,7 +2166,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Udjævning</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Fordel skærmen over denne enheds lys</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows holder skærmen tilbage lige nu, så lyset beholder sin sidste farve.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge kan ikke læse skærmen på denne pc lige nu og bliver ved med at prøve. Gem øjebliksbillede under Indstillinger registrerer årsagen.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge kan ikke læse skærmen på denne pc lige nu og bliver ved med at prøve. Gem et øjebliksbillede under Indstillinger registrerer årsagen.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Nulstil skærm</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Nulstil skærmområde</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Nulstil venstre kant</value></data>
@@ -4638,9 +4638,12 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Klar. Tag controlleren ud, og tryk på PS-knappen. Den vises på din enhedsliste.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Der blev ikke fundet nogen DualShock 3 via USB. Tilslut den med et USB-kabel, og prøv igen.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows vil ikke installere USB-driveren til DualShock 3 fra PadForge, fordi dens signeringscertifikat ikke er betroet på denne pc.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows afviste USB-driveren fra PadForge på denne pc, og Windows' egen WinUSB-driver tog heller ikke imod controlleren.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Bluetooth-driveren til PlayStation-controllere kunne ikke installeres.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Ingen Bluetooth-radio er tilgængelig. Slå Bluetooth til, og prøv igen. Parring er kun nødvendig for trådløst spil. En controller, der er tilsluttet med kabel, virker uden.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Parringen blev ikke fuldført. Det trin, der mislykkedes, vises ovenfor.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows kunne ikke genindlæse sin Bluetooth-driver, fordi en fjernet Bluetooth-enhed stadig holdes åben af: {0}. Luk eller genstart hver af dem, og prøv igen.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows kunne ikke genindlæse sin Bluetooth-driver, fordi et program stadig holder en fjernet Bluetooth-enhed åben. Luk programmer, der afspiller lyd eller bruger Bluetooth, og prøv igen.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Luk</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-tags</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Hold et tag mod læseren, og giv det et navn. Det bliver en knap, du kan tildele.</value></data>
@@ -5312,7 +5315,7 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Vil du fjerne den tiloversblevne lagpost ”{0}”? Dine tildelinger og makroer i Basis bliver ikke rørt.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Behold</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Oprydning af ældre drivere</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 bruger HIDMaestro og har ikke længere brug for de(n) ældre driver(e): {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge bruger HIDMaestro og har ikke længere brug for de(n) ældre driver(e): {0}.
 
 Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettigheder og kan tage et øjeblik.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Der opstod en fejl under oprydningen: {0}</value></data>
@@ -6324,7 +6327,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>I et bestemt tidsrum</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Indtil den stoppes</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Tid</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Afspilles på alle DualSense og DualSense Edge på denne plads. Et spils egen triggereffekt og et spilmods effekt har forrang, og indstillingen på kortet Adaptive triggere vender tilbage, når effekten slutter. Zoner går fra 0 i hvile til 9 ved fuldt træk. Bue, Galop og Maskine er ikke officielle DualSense-effekter, og en firmwareopdatering kan fjerne dem. Xbox-controllere med Omsæt vibrationer fra adaptive triggere slået til mærker de vibrerende effekter som triggervibration.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Afspilles på alle DualSense, DualSense Edge og Flydigi Apex på denne plads. Et spils egen triggereffekt og et spilmods effekt har forrang, og indstillingen på kortet Adaptive triggere vender tilbage, når effekten slutter. Zoner går fra 0 i hvile til 9 ved fuldt træk. Bue, Galop og Maskine er ikke officielle DualSense-effekter, og en firmwareopdatering kan fjerne dem. Xbox-controllere med Omsæt vibrationer fra adaptive triggere slået til mærker de vibrerende effekter som triggervibration.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} på {1} i {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} på {1}, mens den holdes nede</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} på {1}, indtil den stoppes</value></data>

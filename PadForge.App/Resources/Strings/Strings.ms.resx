@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Tutup ke Dulang Sistem</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Pastikan PadForge terus berjalan apabila anda klik Tutup atau tekan Alt+F4. Gunakan Keluar dalam menu dulang sistem untuk keluar.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pastikan PadForge dalam kawasan pemberitahuan apabila anda mengecilkan tetingkap, dan bukan pada bar tugas.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Pastikan tetingkap tersembunyi apabila PadForge bermula. Ia berjalan dan memetakan seperti biasa.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge dimulakan dalam dulang sistem, atau diminimumkan pada bar tugas apabila Kecilkan ke Dulang Sistem dimatikan. Ia berjalan dan memetakan seperti biasa.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Mulakan PadForge secara automatik apabila anda log masuk ke Windows. Semasa ini dihidupkan, PadForge juga bermula tanpa gesaan Windows daripada pintasan, skrip atau program lain.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge berjalan dari {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge tidak dapat membuat kunci yang mengehadkannya kepada satu salinan yang berjalan, jadi ia tidak dimulakan.</value></data>
@@ -1780,7 +1780,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Pencetus Kanan</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Tukar Motor Pencetus Kiri dan Kanan</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Terjemah Getaran Pencetus Adaptif</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Apabila permainan memacu slot ini sebagai DualSense maya, atau mod permainan menghantar kesan pencetus, kesan pencetus adaptif gaya getaran dimainkan pada motor pencetus impuls pengawal ini. Kesan gaya rintangan tiada setara getaran dan diabaikan.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Apabila permainan memacu slot ini sebagai DualSense maya, mod permainan menghantar kesan pencetus, atau makro memainkan Kesan Pencetus Adaptif, kesan pencetus adaptif gaya getaran dimainkan pada motor pencetus impuls pengawal ini. Kesan gaya rintangan tiada setara getaran dan diabaikan.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} sedang menetapkan pencetus ini. Tetapan di sini kembali apabila ia berhenti.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} sedang menghantar kesan pencetus. Dengan Terjemah Getaran Pencetus Adaptif dihidupkan, getarannya dimainkan di sini.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} sedang menetapkan lampu ini. Tetapan di sini kembali apabila ia berhenti.</value></data>
@@ -4517,9 +4517,12 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Sedia. Cabut pengawal dan tekan butang PS. Ia akan muncul dalam senarai peranti anda.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Tiada DualShock 3 ditemui pada USB. Sambungkannya dengan kabel USB dan cuba lagi.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows tidak akan memasang pemacu USB PadForge untuk DualShock 3, kerana sijil tandatangannya tidak dipercayai pada PC ini.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows menolak pemacu USB PadForge pada PC ini, dan pemacu WinUSB Windows sendiri juga tidak menerima pengawal itu.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Pemacu Bluetooth untuk pengawal PlayStation tidak dapat dipasang.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Tiada radio Bluetooth tersedia. Hidupkan Bluetooth dan cuba lagi. Penggandingan hanya diperlukan untuk permainan tanpa wayar. Pengawal bersambung kabel berfungsi tanpanya.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Penggandingan tidak selesai. Langkah yang gagal ditunjukkan di atas.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows tidak dapat memuatkan semula pemacu Bluetooth miliknya, kerana peranti Bluetooth yang dialih keluar masih dibuka oleh: {0}. Tutup atau mulakan semula setiap satu, kemudian cuba lagi.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows tidak dapat memuatkan semula pemacu Bluetooth miliknya, kerana sesuatu program masih membuka peranti Bluetooth yang dialih keluar. Tutup program yang memainkan bunyi atau menggunakan Bluetooth, kemudian cuba lagi.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tutup</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Ketik tag pada pembaca dan namakannya. Ia menjadi butang yang boleh anda petakan.</value></data>
@@ -5151,7 +5154,7 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Memainkan getaran dan maklum balas daya permainan yang diterima pengawal maya ini sebagai nada frekuensi rendah pada output audio yang dipilih. Mematikannya mengekalkan setiap tetapan.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Tetap Semula Penghalaan Getaran</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Peranti Output</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Peranti main balik yang menerima nada getaran. Lalai sistem mengikut peranti main balik lalai Windows. Jika peranti yang dipilih hilang, audio kekal mati sehingga ia kembali.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Peranti main balik yang menerima nada getaran. Lalai Sistem mengikut peranti main balik lalai Windows. Jika peranti yang dipilih hilang, audio kekal mati sehingga ia kembali.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Tetap Semula Peranti Output</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Output audio tidak berjalan.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Bermain ke {0}.</value></data>
@@ -5198,7 +5201,7 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Alih keluar entri lapisan "{0}" yang tertinggal? Pemetaan dan makro Asas anda tidak akan disentuh.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Kekalkan</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Pembersihan Pemacu Warisan</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 menggunakan HIDMaestro dan tidak lagi memerlukan pemacu warisan: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge menggunakan HIDMaestro dan tidak lagi memerlukan pemacu warisan: {0}.
 
 Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian keistimewaan dan mungkin mengambil sedikit masa.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Pembersihan menemui ralat: {0}</value></data>
@@ -6168,7 +6171,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Untuk Masa Tertentu</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Sehingga Dihentikan</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Masa</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Dimainkan pada setiap DualSense dan DualSense Edge pada slot ini. Kesan pencetus permainan sendiri dan kesan mod permainan didahulukan, dan tetapan kad Pencetus Adaptif kembali apabila kesan tamat. Zon bermula dari 0 ketika rehat hingga 9 ketika tarikan penuh. Busur, Berderap dan Mesin bukan kesan rasmi DualSense, dan kemas kini perisian tegar boleh membuangnya. Pengawal Xbox dengan Terjemah Getaran Pencetus Adaptif dihidupkan merasai kesan bergetar sebagai getaran pencetus.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Dimainkan pada setiap DualSense, DualSense Edge dan Flydigi Apex pada slot ini. Kesan pencetus permainan sendiri dan kesan mod permainan didahulukan, dan tetapan kad Pencetus Adaptif kembali apabila kesan tamat. Zon bermula dari 0 ketika rehat hingga 9 ketika tarikan penuh. Busur, Berderap dan Mesin bukan kesan rasmi DualSense, dan kemas kini perisian tegar boleh membuangnya. Pengawal Xbox dengan Terjemah Getaran Pencetus Adaptif dihidupkan merasai kesan bergetar sebagai getaran pencetus.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} pada {1} selama {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} pada {1} semasa ditahan</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} pada {1} sehingga dihentikan</value></data>

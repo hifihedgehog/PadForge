@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>បិទទៅថាសប្រព័ន្ធ</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>រក្សា PadForge ឲ្យដំណើរការ ពេលអ្នកចុច «បិទ» ឬចុច Alt+F4។ ប្រើ «ចាកចេញ» ក្នុងម៉ឺនុយថាសប្រព័ន្ធ ដើម្បីបិទកម្មវិធី។</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>រក្សា PadForge នៅក្នុងតំបន់ជូនដំណឹង ពេលអ្នកបង្រួមបង្អួច ជំនួសឲ្យនៅលើរបារភារកិច្ច។</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>រក្សាបង្អួចឲ្យលាក់ពេល PadForge ចាប់ផ្ដើម។ វាដំណើរការ និងម៉ាបដូចធម្មតា។</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>ចាប់ផ្ដើម PadForge នៅក្នុងថាសប្រព័ន្ធ ឬបង្រួមនៅលើរបារភារកិច្ច នៅពេល «បង្រួមទៅថាសប្រព័ន្ធ» បិទ។ វាដំណើរការ និងម៉ាបដូចធម្មតា។</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ចាប់ផ្ដើម PadForge ដោយស្វ័យប្រវត្តិ ពេលអ្នកចូល Windows។ ខណៈនេះបើក PadForge ក៏ចាប់ផ្ដើមដោយគ្មានការសួររបស់ Windows ពីផ្លូវកាត់ ស្គ្រីប ឬកម្មវិធីផ្សេងទៀតដែរ។</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ដំណើរការពី {0}។</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge មិនអាចបង្កើតសោដែលរក្សាឱ្យវាដំណើរការតែមួយច្បាប់បានទេ ដូច្នេះវាមិនបានចាប់ផ្ដើមទេ។</value></data>
@@ -1780,7 +1780,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>ទ្រីហ្គឺស្ដាំ</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>ប្ដូរម៉ូទ័រទ្រីហ្គឺឆ្វេង និងស្ដាំ</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>បម្លែងការញ័រទ្រីហ្គឺបន្សាំ</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>នៅពេលហ្គេមបញ្ជារន្ធនេះជា DualSense និម្មិត ឬម៉ូដហ្គេមផ្ញើបែបផែនទ្រីហ្គឺ បែបផែនទ្រីហ្គឺបន្សាំប្រភេទញ័រ លេងលើម៉ូទ័រទ្រីហ្គឺ Impulse របស់ឧបករណ៍បញ្ជានេះ។ បែបផែនប្រភេទទប់ទល់ មិនមានសមមូលជាការញ័រទេ ហើយត្រូវបានរំលង។</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>នៅពេលហ្គេមបញ្ជារន្ធនេះជា DualSense និម្មិត ម៉ូដហ្គេមផ្ញើបែបផែនទ្រីហ្គឺ ឬម៉ាក្រូចាក់ «បែបផែនទ្រីហ្គឺបន្សាំ» បែបផែនទ្រីហ្គឺបន្សាំប្រភេទញ័រ លេងលើម៉ូទ័រទ្រីហ្គឺ Impulse របស់ឧបករណ៍បញ្ជានេះ។ បែបផែនប្រភេទទប់ទល់ មិនមានសមមូលជាការញ័រទេ ហើយត្រូវបានរំលង។</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} កំពុងកំណត់ទ្រីហ្គឺទាំងនេះ។ ការកំណត់នៅទីនេះនឹងត្រឡប់មកវិញ នៅពេលវាឈប់។</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} កំពុងផ្ញើបែបផែនទ្រីហ្គឺ។ នៅពេលបើក «បម្លែងការញ័រទ្រីហ្គឺបន្សាំ» ការញ័ររបស់វាលេងនៅទីនេះ។</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} កំពុងកំណត់ភ្លើងទាំងនេះ។ ការកំណត់នៅទីនេះនឹងត្រឡប់មកវិញ នៅពេលវាឈប់។</value></data>
@@ -4516,9 +4516,12 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Ds3Pair_Success" xml:space="preserve"><value>រួចរាល់។ ដកឧបករណ៍បញ្ជាចេញ ហើយចុចប៊ូតុង PS។ វានឹងលេចឡើងក្នុងបញ្ជីឧបករណ៍របស់អ្នក។</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>រកមិនឃើញ DualShock 3 តាម USB ទេ។ ភ្ជាប់វាដោយខ្សែ USB ហើយព្យាយាមម្ដងទៀត។</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows នឹងមិនដំឡើងដ្រាយវ័រ USB របស់ PadForge សម្រាប់ DualShock 3 ទេ ព្រោះវិញ្ញាបនបត្រចុះហត្ថលេខារបស់វាមិនត្រូវបានទុកចិត្តលើកុំព្យូទ័រនេះ។</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows បានបដិសេធដ្រាយវ័រ USB របស់ PadForge លើកុំព្យូទ័រនេះ ហើយដ្រាយវ័រ WinUSB ផ្ទាល់របស់ Windows ក៏មិនបានទទួលយកឧបករណ៍បញ្ជាដែរ។</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>មិនអាចដំឡើងដ្រាយវ័រ Bluetooth សម្រាប់ឧបករណ៍បញ្ជា PlayStation បានទេ។</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>មិនមានវិទ្យុ Bluetooth ទេ។ បើក Bluetooth ហើយព្យាយាមម្ដងទៀត។ ការផ្គូផ្គងត្រូវការតែសម្រាប់ការលេងឥតខ្សែប៉ុណ្ណោះ។ ឧបករណ៍បញ្ជាដែលភ្ជាប់ដោយខ្សែដំណើរការដោយគ្មានវា។</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ការផ្គូផ្គងមិនបានបញ្ចប់ទេ។ ជំហានដែលបរាជ័យត្រូវបានបង្ហាញខាងលើ។</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows មិនអាចផ្ទុកដ្រាយវ័រ Bluetooth របស់វាឡើងវិញបានទេ ព្រោះឧបករណ៍ Bluetooth ដែលត្រូវបានដកចេញ នៅតែត្រូវបានបើកទុកដោយ៖ {0}។ សូមបិទ ឬចាប់ផ្ដើមនីមួយៗឡើងវិញ រួចព្យាយាមម្ដងទៀត។</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows មិនអាចផ្ទុកដ្រាយវ័រ Bluetooth របស់វាឡើងវិញបានទេ ព្រោះកម្មវិធីមួយនៅតែបើកទុកឧបករណ៍ Bluetooth ដែលត្រូវបានដកចេញ។ សូមបិទកម្មវិធីដែលចាក់សំឡេង ឬប្រើ Bluetooth រួចព្យាយាមម្ដងទៀត។</value></data>
   <data name="Common_Close" xml:space="preserve"><value>បិទ</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>ស្លាក NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>ប៉ះស្លាកមួយលើឧបករណ៍អាន ហើយដាក់ឈ្មោះវា។ វាក្លាយជាប៊ូតុងដែលអ្នកអាចម៉ាប។</value></data>
@@ -5196,7 +5199,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>លុបធាតុស្រទាប់ «{0}» ដែលនៅសល់ឬ? ការម៉ាប និងម៉ាក្រូនៃស្រទាប់មូលដ្ឋានរបស់អ្នកនឹងមិនត្រូវបានប៉ះពាល់ទេ។</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>រក្សា</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>សម្អាតដ្រាយវ័រចាស់</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 ប្រើ HIDMaestro ហើយលែងត្រូវការដ្រាយវ័រចាស់ទាំងនេះទៀតហើយ៖ {0}។
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ប្រើ HIDMaestro ហើយលែងត្រូវការដ្រាយវ័រចាស់ទាំងនេះទៀតហើយ៖ {0}។
 
 តើអ្នកចង់ឱ្យ PadForge លុបការដំឡើងពួកវាឥឡូវនេះទេ? ការនេះត្រូវការសិទ្ធិអ្នកគ្រប់គ្រង ហើយអាចចំណាយពេលបន្តិច។</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>ការសម្អាតបានជួបកំហុស៖ {0}</value></data>
@@ -6164,7 +6167,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>សម្រាប់រយៈពេលកំណត់</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>រហូតដល់ត្រូវបានបញ្ឈប់</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>រយៈពេល</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>ចាក់នៅលើ DualSense និង DualSense Edge នីមួយៗនៅលើរន្ធនេះ។ បែបផែនទ្រីហ្គឺរបស់ហ្គេមផ្ទាល់ និងរបស់ម៉ូដហ្គេម មានអាទិភាពមុន ហើយការកំណត់នៃកាត «ទ្រីហ្គឺបន្សាំ» ត្រឡប់មកវិញនៅពេលបែបផែនបញ្ចប់។ តំបន់មានពី 0 នៅពេលសម្រាក ដល់ 9 នៅពេលទាញពេញ។ ធ្នូ ការបោលសេះ និងម៉ាស៊ីន មិនមែនជាបែបផែនផ្លូវការរបស់ DualSense ទេ ហើយការធ្វើបច្ចុប្បន្នភាពហ្វឺមវែរអាចលុបវាចោល។ ឧបករណ៍បញ្ជា Xbox ដែលបើក «បម្លែងការញ័រទ្រីហ្គឺបន្សាំ» មានអារម្មណ៍ថាបែបផែនញ័រជាការញ័រទ្រីហ្គឺ។</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>ចាក់នៅលើ DualSense, DualSense Edge និង Flydigi Apex នីមួយៗនៅលើរន្ធនេះ។ បែបផែនទ្រីហ្គឺរបស់ហ្គេមផ្ទាល់ និងរបស់ម៉ូដហ្គេម មានអាទិភាពមុន ហើយការកំណត់នៃកាត «ទ្រីហ្គឺបន្សាំ» ត្រឡប់មកវិញនៅពេលបែបផែនបញ្ចប់។ តំបន់មានពី 0 នៅពេលសម្រាក ដល់ 9 នៅពេលទាញពេញ។ ធ្នូ ការបោលសេះ និងម៉ាស៊ីន មិនមែនជាបែបផែនផ្លូវការរបស់ DualSense ទេ ហើយការធ្វើបច្ចុប្បន្នភាពហ្វឺមវែរអាចលុបវាចោល។ ឧបករណ៍បញ្ជា Xbox ដែលបើក «បម្លែងការញ័រទ្រីហ្គឺបន្សាំ» មានអារម្មណ៍ថាបែបផែនញ័រជាការញ័រទ្រីហ្គឺ។</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} លើ {1} រយៈពេល {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} លើ {1} ពេលសង្កត់ជាប់</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} លើ {1} រហូតដល់ត្រូវបានបញ្ឈប់</value></data>

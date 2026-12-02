@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Zatvori u područje obavijesti</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge nastavlja raditi kada kliknete Zatvori ili pritisnete Alt+F4. Za izlaz upotrijebite Izlaz u izborniku područja obavijesti.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pri minimiziranju prozora PadForge ostaje u području obavijesti umjesto na programskoj traci.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Prozor ostaje skriven pri pokretanju programa PadForge. Program radi i mapira kao i obično.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Program PadForge pokreće se u području obavijesti, a kada je isključeno Minimiziraj u područje obavijesti, minimiziran na programskoj traci. Program radi i mapira kao i obično.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automatski pokreni PadForge kada se prijavite u Windows. Dok je ovo uključeno, PadForge se pokreće i bez upita sustava Windows iz prečaca, skripte ili drugog programa.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge radi iz mape {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nije mogao stvoriti zaključavanje koje ograničava rad na jednu pokrenutu kopiju, pa se nije pokrenuo.</value></data>
@@ -1780,7 +1780,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Desni okidač</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Zamijeni motore lijevog i desnog okidača</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Pretvori vibracije adaptivnih okidača</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kada igra upravlja ovim utorom kao virtualnim kontrolerom DualSense ili modifikacija igre šalje efekte okidača, vibracijski efekti adaptivnih okidača reproduciraju se na motorima impulsnih okidača ovog kontrolera. Efekti otpora nemaju vibracijski ekvivalent pa se zanemaruju.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kada igra upravlja ovim utorom kao virtualnim kontrolerom DualSense modifikacija igre šalje efekte okidača ili makro reproducira Efekt adaptivnog okidača, vibracijski efekti adaptivnih okidača reproduciraju se na motorima impulsnih okidača ovog kontrolera. Efekti otpora nemaju vibracijski ekvivalent pa se zanemaruju.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} postavlja ove okidače. Postavke ovdje vraćaju se kada prestane.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} šalje efekte okidača. Kada je uključeno Pretvori vibracije adaptivnih okidača, njihove se vibracije reproduciraju ovdje.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} postavlja ova svjetla. Postavke ovdje vraćaju se kada prestane.</value></data>
@@ -4519,9 +4519,12 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Spremno. Isključite kontroler i pritisnite gumb PS. Pojavit će se na vašem popisu uređaja.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Na USB-u nije pronađen DualShock 3. Povežite ga USB kabelom i pokušajte ponovno.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows neće instalirati USB upravljački program za DualShock 3 koji isporučuje PadForge jer njegov certifikat za potpisivanje nije pouzdan na ovom računalu.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows je na ovom računalu odbio USB upravljački program koji isporučuje PadForge, a ni vlastiti WinUSB upravljački program sustava Windows nije preuzeo kontroler.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Bluetooth upravljački program za PlayStation kontrolere nije moguće instalirati.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Nije dostupan nijedan Bluetooth radio. Uključite Bluetooth i pokušajte ponovno. Uparivanje je potrebno samo za bežično igranje. Kontroler povezan kabelom radi i bez njega.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Uparivanje nije dovršeno. Korak koji nije uspio prikazan je iznad.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows nije mogao ponovno učitati svoj Bluetooth upravljački program jer uklonjeni Bluetooth uređaj još uvijek drže otvorenim: {0}. Zatvorite ili ponovno pokrenite svaki od njih, a zatim pokušajte ponovno.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows nije mogao ponovno učitati svoj Bluetooth upravljački program jer neki program još uvijek drži otvoren uklonjeni Bluetooth uređaj. Zatvorite programe koji reproduciraju zvuk ili koriste Bluetooth, a zatim pokušajte ponovno.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Zatvori</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC oznake</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Prislonite oznaku na čitač i imenujte je. Postaje gumb koji možete mapirati.</value></data>
@@ -5200,7 +5203,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Ukloniti zaostali unos sloja „{0}“? Vaša mapiranja i makroi osnovnog sloja neće se dirati.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Zadrži</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Čišćenje naslijeđenih upravljačkih programa</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 koristi HIDMaestro i više mu nisu potrebni naslijeđeni upravljački programi: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge koristi HIDMaestro i više mu nisu potrebni naslijeđeni upravljački programi: {0}.
 
 Želite li da ih PadForge sada deinstalira? Za to su potrebna administratorska prava i može potrajati.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Pri čišćenju je došlo do pogreške: {0}</value></data>
@@ -6170,7 +6173,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Određeno vrijeme</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Do zaustavljanja</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Vrijeme</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Pokreće se na svim kontrolerima DualSense i DualSense Edge na ovom utoru. Vlastiti efekt okidača igre i efekt modifikacije igre imaju prednost, a postavka na kartici Adaptivni okidači vraća se kad efekt završi. Zone idu od 0 u mirovanju do 9 pri punom pritisku. Luk, Galop i Stroj nisu službeni efekti kontrolera DualSense, a ažuriranje firmvera moglo bi ih ukloniti. Xbox kontroleri s uključenom postavkom Pretvori vibracije adaptivnih okidača osjećaju vibrirajuće efekte kao vibraciju okidača.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Pokreće se na svim kontrolerima DualSense, DualSense Edge i Flydigi Apex na ovom utoru. Vlastiti efekt okidača igre i efekt modifikacije igre imaju prednost, a postavka na kartici Adaptivni okidači vraća se kad efekt završi. Zone idu od 0 u mirovanju do 9 pri punom pritisku. Luk, Galop i Stroj nisu službeni efekti kontrolera DualSense, a ažuriranje firmvera moglo bi ih ukloniti. Xbox kontroleri s uključenom postavkom Pretvori vibracije adaptivnih okidača osjećaju vibrirajuće efekte kao vibraciju okidača.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} na {1} tijekom {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} na {1} dok se drži</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} na {1} do zaustavljanja</value></data>

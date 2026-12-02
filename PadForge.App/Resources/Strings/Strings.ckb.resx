@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>داخستن بۆ سینی سیستەم</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge با کار بکات کاتێک کلیک لە داخستن دەکەیت یان Alt+F4 دادەگریت. بۆ دەرچوون، «دەرچوون» لە مێنیوی سینی سیستەم بەکاربهێنە.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>PadForge لە ناوچەی ئاگادارکردنەوەدا بهێڵەوە کاتێک پەنجەرەکە بچووک دەکەیتەوە، نەک لە شریتی ئەرک.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>پەنجەرەکە شاراوە بهێڵەوە کاتێک PadForge دەست پێدەکات. وەک هەمیشە کاردەکات و دەبەستێتەوە.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge لە سینی سیستەمدا دەست پێدەکات، یان کاتێک «بچووککردنەوە بۆ سینی سیستەم» کوژاوەیە، بە بچووککراوەیی لەسەر شریتی ئەرکەکان. وەک هەمیشە کاردەکات و دەبەستێتەوە.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge خۆکارانە دەست پێبکە کاتێک دەچیتە ناو Windows ەوە. لە کاتێکدا ئەمە هەڵکراوە، PadForge هەروەها بەبێ پرسیاری Windows لە ڕێگەی کورتەڕێیەک، سکریپتێک یان بەرنامەیەکی ترەوە دەست پێدەکات.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge لە {0} ەوە کار دەکات.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge نەیتوانی ئەو قوفڵە دروست بکات کە تەنها یەک لەبەرگیراوەی کاراوی دەهێڵێتەوە، بۆیە دەستی پێنەکرد.</value></data>
@@ -1777,7 +1777,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>تریگەری ڕاست</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>گۆڕینەوەی مۆتۆرەکانی تریگەری چەپ و ڕاست</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>وەرگێڕانی لەرزینەکانی تریگەری ئەداپتیڤ</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>کاتێک یارییەک ئەم شوێنە وەک DualSense ی مەجازی بەکاردەهێنێت، یان مۆدێکی یاری کاریگەرییەکانی تریگەر دەنێرێت، کاریگەرییە لەرزینئامێزەکانی تریگەری ئەداپتیڤ لەسەر مۆتۆرەکانی Impulse Trigger ی ئەم کۆنترۆڵەرە لێدەدرێن. کاریگەرییە بەرگرییەکان هاوتای لەرزینیان نییە و پشتگوێ دەخرێن.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>کاتێک یارییەک ئەم شوێنە وەک DualSense ی مەجازی بەکاردەهێنێت، مۆدێکی یاری کاریگەرییەکانی تریگەر دەنێرێت، یان ماکرۆیەک «کاریگەریی تریگەری ئەداپتیڤ» لێدەدات، کاریگەرییە لەرزینئامێزەکانی تریگەری ئەداپتیڤ لەسەر مۆتۆرەکانی Impulse Trigger ی ئەم کۆنترۆڵەرە لێدەدرێن. کاریگەرییە بەرگرییەکان هاوتای لەرزینیان نییە و پشتگوێ دەخرێن.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ئەم تریگەرانە ڕێک دەخات. کاتێک دەوەستێت ڕێکخستنەکانی ئێرە دەگەڕێنەوە.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} کاریگەرییەکانی تریگەر دەنێرێت. کاتێک «وەرگێڕانی لەرزینەکانی تریگەری ئەداپتیڤ» چالاک بێت، لەرزینەکانیان لێرە لێدەدرێن.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ئەم ڕووناکییانە ڕێک دەخات. کاتێک دەوەستێت ڕێکخستنەکانی ئێرە دەگەڕێنەوە.</value></data>
@@ -4503,9 +4503,12 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Ds3Pair_Success" xml:space="preserve"><value>ئامادەیە. کۆنترۆڵەرەکە جیا بکەرەوە و دوگمەی PS دابگرە. لە لیستی ئامێرەکانتدا دەردەکەوێت.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>هیچ DualShock 3 لەسەر USB نەدۆزرایەوە. بە کێبڵی USB پەیوەستی بکە و دووبارە هەوڵ بدەرەوە.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>ویندۆز درایڤەری USBی PadForge بۆ DualShock 3 دانامەزرێنێت، چونکە بڕوانامەی واژۆکەی لەسەر ئەم کۆمپیوتەرە متمانەپێکراو نییە.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>ویندۆز لەسەر ئەم کۆمپیوتەرە درایڤەری USBی PadForge ی ڕەتکردەوە، و درایڤەری WinUSB ی خودی ویندۆزیش کۆنترۆڵەرەکەی وەرنەگرت.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>درایڤەری بلووتوس بۆ کۆنترۆڵەرەکانی PlayStation دانەمەزرا.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>هیچ ڕادیۆیەکی بلووتوس بەردەست نییە. بلووتوس هەڵبکە و دووبارە هەوڵ بدەرەوە. جووتکردن تەنها بۆ یاریی بێتەل پێویستە. کۆنترۆڵەرێکی بە کێبڵ پەیوەستکراو بەبێ ئەوە کار دەکات.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>جووتکردن تەواو نەبوو. ئەو هەنگاوەی سەرکەوتوو نەبوو لە سەرەوە پیشان دراوە.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>ویندۆز نەیتوانی درایڤەری بلووتوسەکەی دووبارە باربکاتەوە، چونکە ئامێرێکی بلووتوسی لابراو هێشتا بە کراوەیی ڕاگیراوە لەلایەن: {0}. هەریەکەیان دابخە یان دووبارە دەستی پێبکەرەوە، پاشان دووبارە هەوڵ بدەرەوە.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>ویندۆز نەیتوانی درایڤەری بلووتوسەکەی دووبارە باربکاتەوە، چونکە بەرنامەیەک هێشتا ئامێرێکی بلووتوسی لابراو بە کراوەیی ڕادەگرێت. ئەو بەرنامانە دابخە کە دەنگ لێدەدەن یان بلووتوس بەکاردەهێنن، پاشان دووبارە هەوڵ بدەرەوە.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>داخستن</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>تاگەکانی NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>تاگێک لەسەر خوێنەرەکە دابنێ و ناوی لێبنێ. دەبێتە دوگمەیەک کە دەتوانیت بیبەستیتەوە.</value></data>
@@ -5184,7 +5187,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>تۆماری ماوەی چینی "{0}" لاببرێت؟ بەستنەوە و ماکرۆکانی بنچینەت دەستکاری ناکرێن.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>هێشتنەوە</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>پاککردنەوەی درایڤەرە کۆنەکان</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 بە HIDMaestro کار دەکات و چیتر پێویستی بەم درایڤەرە کۆنانە نییە: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge بە HIDMaestro کار دەکات و چیتر پێویستی بەم درایڤەرە کۆنانە نییە: {0}.
 
 دەتەوێت PadForge ئێستا لایان ببات؟ ئەمە دەسەڵاتی بەڕێوەبەری پێویستە و لەوانەیە کەمێک بخایەنێت.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>پاککردنەوە تووشی هەڵەیەک بوو: {0}</value></data>
@@ -6167,7 +6170,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>بۆ ماوەیەکی دیاریکراو</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>تا وەستاندن</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>کات</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>لەسەر هەر DualSense و DualSense Edge لەم شوێنەدا لێدەدرێت. کاریگەریی تریگەری خودی یارییەک و هی مۆدێکی یاری لە پێشترن، و ڕێکخستنی کارتی تریگەرە ئەداپتیڤەکان کاتێک کاریگەرییەکە کۆتایی دێت دەگەڕێتەوە. ناوچەکان لە 0 لە کاتی پشوودا تا 9 کاتێک بە تەواوی ڕاکێشراوە دەڕۆن. کەوان، غاردان و مەکینە کاریگەریی فەرمیی DualSense نین، و لەوانەیە نوێکردنەوەیەکی فێرموێر لایانبەرێت. کۆنترۆڵەرەکانی Xbox کە وەرگێڕانی لەرزینەکانی تریگەری ئەداپتیڤیان چالاکە، کاریگەرییە لەرزۆکەکان وەک لەرزینی تریگەر هەست پێدەکەن.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>لەسەر هەر DualSense، DualSense Edge و Flydigi Apex لەم شوێنەدا لێدەدرێت. کاریگەریی تریگەری خودی یارییەک و هی مۆدێکی یاری لە پێشترن، و ڕێکخستنی کارتی تریگەرە ئەداپتیڤەکان کاتێک کاریگەرییەکە کۆتایی دێت دەگەڕێتەوە. ناوچەکان لە 0 لە کاتی پشوودا تا 9 کاتێک بە تەواوی ڕاکێشراوە دەڕۆن. کەوان، غاردان و مەکینە کاریگەریی فەرمیی DualSense نین، و لەوانەیە نوێکردنەوەیەکی فێرموێر لایانبەرێت. کۆنترۆڵەرەکانی Xbox کە وەرگێڕانی لەرزینەکانی تریگەری ئەداپتیڤیان چالاکە، کاریگەرییە لەرزۆکەکان وەک لەرزینی تریگەر هەست پێدەکەن.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} لەسەر {1} بۆ {2} ملیچرکە</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} لەسەر {1} تا ڕاگیرابێت</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} لەسەر {1} تا وەستاندن</value></data>

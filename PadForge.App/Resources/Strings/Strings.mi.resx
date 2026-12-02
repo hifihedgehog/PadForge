@@ -523,7 +523,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Kati ki te pae pūnaha</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Kia rere tonu a PadForge ina pāwhiri koe i Kati, ina pēhi rānei i Alt+F4. Whakamahia a Puta i te tahua o te pae pūnaha hei puta.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Kia noho a PadForge ki te wāhi pānui ina whakaiti koe i te matapihi, kaua ki te pae mahi.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kia huna tonu te matapihi ina tīmata a PadForge. Ka rere, ka mahere hoki pērā i te tikanga.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Ka tīmata a PadForge ki te pae pūnaha, ka whakaitia rānei ki te pae mahi ina weto a Whakaiti ki te pae pūnaha. Ka rere, ka mahere hoki pērā i te tikanga.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ka tīmata aunoa a PadForge ina takiuru koe ki Windows. I te wā e kā ana tēnei, ka tīmata hoki a PadForge me te kore pātai a Windows mai i tētahi pokatata, tētahi hōtuhi, tētahi atu hōtaka rānei.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Ka rere a PadForge mai i {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Kāore i taea e PadForge te hanga i te raka e mau ai ia ki tētahi tārua kotahi e rere ana, nō reira kāore ia i tīmata.</value></data>
@@ -2762,6 +2762,8 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Kua rite. Unuhia te Controller, ka pēhi i te pātene PS. Ka puta ki tō rārangi pūrere.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Kāore he DualShock 3 i kitea i te USB. Tūhonoa ki tētahi taura USB, ka whakamātau anō.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Kāore i oti te hono. Kei runga ake te hipanga i rahua.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Kāore i taea e Windows te uta anō i tana taraiwa Bluetooth, nā te mea kei te puritia tonu tētahi pūrere Bluetooth kua tangohia kia tuwhera e: {0}. Katia, whakaarahia anō rānei ia mea, kātahi ka ngana anō.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Kāore i taea e Windows te uta anō i tana taraiwa Bluetooth, nā te mea kei te pupuri tonu tētahi hōtaka i tētahi pūrere Bluetooth kua tangohia kia tuwhera. Katia ngā hōtaka e pūrei oro ana, e whakamahi ana rānei i te Bluetooth, kātahi ka ngana anō.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Kati</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ngā tūtohu NFC</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Ingoa</value></data>
@@ -2997,7 +2999,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Pad_Section_Hands" xml:space="preserve"><value>Ngā ringa</value></data>
   <data name="Pad_Section_Sticks" xml:space="preserve"><value>Ngā stick me ngā trigger</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Pūrere huaputa</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Te pūrere pūrei ka whiwhi i ngā oro wiri. Ka whai te taunoa pūnaha i te pūrere pūrei taunoa o Windows. Ki te ngaro te pūrere kua tīpakohia, ka weto tonu te oro kia hoki mai rā anō.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Te pūrere pūrei ka whiwhi i ngā oro wiri. Ka whai te Taunoa pūnaha i te pūrere pūrei taunoa o Windows. Ki te ngaro te pūrere kua tīpakohia, ka weto tonu te oro kia hoki mai rā anō.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Tautuhi anō i te pūrere huaputa</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Kāore te huaputa oro i te rere.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>E pūrei ana ki {0}.</value></data>
@@ -5085,4 +5087,9 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Whakaaturanga pūrere kāore i maheretia</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Whakaaturanga momotu pūrere</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Whakaaturanga hono pūrere</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>I whakakāhore a Windows i te taraiwa USB a PadForge i tēnei PC, ā, kāore hoki te taraiwa WinUSB ake a Windows i tango i te controller.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>Kāore e taea e PadForge te pānui i te mata i tēnei PC i tēnei wā, ā, ka ngana tonu. Ka tuhia te take e Save a Snapshot i Tautuhinga.</value></data>
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Ka whakamahi a PadForge i a HIDMaestro, ā, kua kore e hiahiatia ngā taraiwa tawhito: {0}.
+
+Kei te pīrangi koe kia wetetāutahia e PadForge ēnei ināianei? Me whai mana kaiwhakahaere tēnei, ā, ka roa paku pea.</value></data>
 </root>

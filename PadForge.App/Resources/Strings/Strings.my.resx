@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>ပိတ်လျှင် စနစ်ထရေးသို့ ပို့ရန်</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ပိတ်ရန် ကို နှိပ်သည့်အခါ သို့မဟုတ် Alt+F4 ကို နှိပ်သည့်အခါ PadForge ကို ဆက်လည်ပတ်စေပါ။ အပြီးထွက်ရန် စနစ်ထရေး မီနူးရှိ ထွက်ရန် ကို အသုံးပြုပါ။</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ဝင်းဒိုးကို အသေးချုံ့သည့်အခါ PadForge ကို တက်စ်ဘားပေါ်တွင် မဟုတ်ဘဲ အသိပေးချက်နေရာတွင် ထားပါ။</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge စတင်သည့်အခါ ဝင်းဒိုးကို ဝှက်ထားပါ။ ၎င်းသည် ပုံမှန်အတိုင်း လည်ပတ်ပြီး မက်ပ်လုပ်သည်။</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge သည် စနစ်ထရေးတွင် စတင်သည်၊ သို့မဟုတ် “စနစ်ထရေးသို့ အသေးချုံ့ရန်” ပိတ်ထားလျှင် taskbar ပေါ်တွင် အသေးချုံ့လျက် စတင်သည်။ ၎င်းသည် ပုံမှန်အတိုင်း လည်ပတ်ပြီး မက်ပ်လုပ်သည်။</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows သို့ ဝင်ရောက်သည့်အခါ PadForge ကို အလိုအလျောက် စတင်ပါ။ ဤအရာ ဖွင့်ထားစဉ် PadForge သည် shortcut၊ script သို့မဟုတ် အခြား ပရိုဂရမ်တစ်ခုမှလည်း Windows ၏ မေးမြန်းချက် မပါဘဲ စတင်သည်။</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge သည် {0} မှ လည်ပတ်သည်။</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge သည် ၎င်းကို တစ်ခုတည်းသာ လည်ပတ်စေသော သော့ခတ်မှုကို ပြုလုပ်၍ မရသဖြင့် မစတင်ခဲ့ပါ။</value></data>
@@ -1780,7 +1780,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>ညာ ထရီဂါ</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>ဘယ်နှင့်ညာ ထရီဂါ မော်တာများကို လဲလှယ်ရန်</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>အလိုက်သင့်ထရီဂါ တုန်ခါမှုများကို ပြောင်းလဲအသုံးချရန်</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ဂိမ်းတစ်ခုက ဤဆလော့ကို ဗာချွယ် DualSense အဖြစ် မောင်းနှင်သည့်အခါ သို့မဟုတ် ဂိမ်းမော့ဒ်တစ်ခုက ထရီဂါ အာနိသင်များ ပို့သည့်အခါ တုန်ခါမှုပုံစံ အလိုက်သင့်ထရီဂါ အာနိသင်များကို ဤကွန်ထရိုလာ၏ impulse ထရီဂါ မော်တာများပေါ်တွင် ဖွင့်သည်။ ခုခံမှုပုံစံ အာနိသင်များတွင် တုန်ခါမှု အစားထိုးစရာ မရှိသဖြင့် လျစ်လျူရှုသည်။</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ဂိမ်းတစ်ခုက ဤဆလော့ကို ဗာချွယ် DualSense အဖြစ် မောင်းနှင်သည့်အခါ၊ ဂိမ်းမော့ဒ်တစ်ခုက ထရီဂါ အာနိသင်များ ပို့သည့်အခါ သို့မဟုတ် မက်ခရိုတစ်ခုက “အလိုက်သင့် ထရီဂါ အက်ဖက်” ကို ဖွင့်သည့်အခါ တုန်ခါမှုပုံစံ အလိုက်သင့်ထရီဂါ အာနိသင်များကို ဤကွန်ထရိုလာ၏ impulse ထရီဂါ မော်တာများပေါ်တွင် ဖွင့်သည်။ ခုခံမှုပုံစံ အာနိသင်များတွင် တုန်ခါမှု အစားထိုးစရာ မရှိသဖြင့် လျစ်လျူရှုသည်။</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} သည် ဤထရီဂါများကို သတ်မှတ်နေသည်။ ၎င်း ရပ်သွားသည့်အခါ ဤနေရာရှိ ဆက်တင်များ ပြန်အသက်ဝင်မည်။</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} သည် ထရီဂါ အာနိသင်များကို ပို့နေသည်။ “အလိုက်သင့်ထရီဂါ တုန်ခါမှုများကို ပြောင်းလဲအသုံးချရန်” ဖွင့်ထားလျှင် ၎င်းတို့၏ တုန်ခါမှုများကို ဤနေရာတွင် ဖွင့်မည်။</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} သည် ဤမီးများကို သတ်မှတ်နေသည်။ ၎င်း ရပ်သွားသည့်အခါ ဤနေရာရှိ ဆက်တင်များ ပြန်အသက်ဝင်မည်။</value></data>
@@ -2037,7 +2037,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>ချောမွေ့စေမှု</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>ဖန်သားပြင်ကို ဤစက်ပစ္စည်း၏ မီးများတစ်လျှောက် ဖြန့်ရန်</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows သည် ယခု ဖန်သားပြင်ကို ကိုင်ထားသောကြောင့် မီးသည် ၎င်း၏ နောက်ဆုံး အရောင်ကို ဆက်ထားသည်။</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge သည် ယခု ဤ PC ပေါ်ရှိ ဖန်သားပြင်ကို ဖတ်၍ မရသေးဘဲ ဆက်ကြိုးစားနေသည်။ ဆက်တင်များရှိ “Snapshot သိမ်းရန်” က အကြောင်းရင်းကို မှတ်တမ်းတင်သည်။</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge သည် ယခု ဤ PC ပေါ်ရှိ ဖန်သားပြင်ကို ဖတ်၍ မရသေးဘဲ ဆက်ကြိုးစားနေသည်။ ဆက်တင်များရှိ “ခဏတာမှတ်တမ်း သိမ်းရန်” က အကြောင်းရင်းကို မှတ်တမ်းတင်သည်။</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>ဖန်သားပြင်ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>မျက်နှာပြင် ဧရိယာကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>ဘယ်ဘက် အစွန်းကို ပြန်လည်သတ်မှတ်ရန်</value></data>
@@ -4514,9 +4514,12 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Ds3Pair_Success" xml:space="preserve"><value>အဆင်သင့်ပါ။ ကွန်ထရိုလာကို ဖြုတ်ပြီး PS ခလုတ်ကို နှိပ်ပါ။ ၎င်းသည် သင့်စက်ပစ္စည်း စာရင်းတွင် ပေါ်လာမည်။</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB တွင် DualShock 3 မတွေ့ပါ။ ၎င်းကို USB ကြိုးဖြင့် ချိတ်ဆက်ပြီး ထပ်ကြိုးစားပါ။</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>PadForge ၏ USB ဒရိုက်ဗာ၏ လက်မှတ်ထိုး အသိအမှတ်ပြုလွှာကို ဤ PC တွင် မယုံကြည်သောကြောင့် Windows သည် DualShock 3 အတွက် ထိုဒရိုက်ဗာကို ထည့်သွင်းမည် မဟုတ်ပါ။</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows သည် ဤ PC တွင် PadForge ၏ USB ဒရိုက်ဗာကို ငြင်းပယ်ခဲ့ပြီး Windows ၏ ကိုယ်ပိုင် WinUSB ဒရိုက်ဗာကလည်း ကွန်ထရိုလာကို လက်မခံခဲ့ပါ။</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation ကွန်ထရိုလာများအတွက် Bluetooth ဒရိုက်ဗာကို ထည့်သွင်း၍ မရပါ။</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetooth ရေဒီယို မရနိုင်ပါ။ Bluetooth ကို ဖွင့်ပြီး ထပ်ကြိုးစားပါ။ ကြိုးမဲ့ ကစားရန်အတွက်သာ တွဲချိတ်ရန် လိုအပ်သည်။ ကြိုးဖြင့် ချိတ်ထားသော ကွန်ထရိုလာသည် တွဲချိတ်ခြင်း မပါဘဲ အလုပ်လုပ်သည်။</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>တွဲချိတ်ခြင်း မပြီးဆုံးပါ။ မအောင်မြင်ခဲ့သော အဆင့်ကို အပေါ်တွင် ပြထားသည်။</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows သည် ၎င်း၏ Bluetooth ဒရိုက်ဗာကို ပြန်လည်တင်၍ မရပါ၊ အကြောင်းမှာ ဖယ်ရှားထားသော Bluetooth စက်ပစ္စည်းတစ်ခုကို အောက်ပါတို့က ဖွင့်ထားဆဲ ဖြစ်သည်: {0}။ တစ်ခုစီကို ပိတ်ပါ သို့မဟုတ် ပြန်စပြီးမှ ထပ်ကြိုးစားပါ။</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows သည် ၎င်း၏ Bluetooth ဒရိုက်ဗာကို ပြန်လည်တင်၍ မရပါ၊ အကြောင်းမှာ ပရိုဂရမ်တစ်ခုက ဖယ်ရှားထားသော Bluetooth စက်ပစ္စည်းတစ်ခုကို ဖွင့်ထားဆဲ ဖြစ်သည်။ အသံဖွင့်သော သို့မဟုတ် Bluetooth သုံးသော ပရိုဂရမ်များကို ပိတ်ပြီးမှ ထပ်ကြိုးစားပါ။</value></data>
   <data name="Common_Close" xml:space="preserve"><value>ပိတ်</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC တဂ်များ</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>ဖတ်စက်ပေါ်တွင် တက်ဂ်တစ်ခု ထိပြီး အမည်ပေးပါ။ ၎င်းသည် သင် မက်ပ်လုပ်နိုင်သော ခလုတ်တစ်ခု ဖြစ်လာသည်။</value></data>
@@ -5147,7 +5150,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>ဤဗာချွယ်ကွန်ထရိုလာ လက်ခံသော ဂိမ်း၏ တုန်ခါမှုနှင့် အားပြန်တုံ့ပြန်မှုကို ရွေးထားသော အသံအထွက်တွင် ကြိမ်နှုန်းနိမ့် အသံများအဖြစ် ဖွင့်သည်။ ပိတ်လိုက်လျှင် ဆက်တင်အားလုံးကို ဆက်ထားသည်။</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>တုန်ခါမှု လမ်းကြောင်းပေးခြင်းကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>အထွက် စက်ပစ္စည်း</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>တုန်ခါမှု အသံများကို လက်ခံသော အသံဖွင့် စက်ပစ္စည်း။ စနစ်မူလသည် Windows ၏ မူလ အသံဖွင့် စက်ပစ္စည်းအတိုင်း ဖြစ်သည်။ ရွေးထားသော စက်ပစ္စည်း ပျောက်သွားလျှင် ၎င်း ပြန်ပေါ်လာသည်အထိ အသံ ပိတ်ထားသည်။</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>တုန်ခါမှု အသံများကို လက်ခံသော အသံဖွင့် စက်ပစ္စည်း။ စနစ် မူလသည် Windows ၏ မူလ အသံဖွင့် စက်ပစ္စည်းအတိုင်း ဖြစ်သည်။ ရွေးထားသော စက်ပစ္စည်း ပျောက်သွားလျှင် ၎င်း ပြန်ပေါ်လာသည်အထိ အသံ ပိတ်ထားသည်။</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>အထွက် စက်ပစ္စည်းကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>အသံအထွက် အလုပ်မလုပ်နေပါ။</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>{0} သို့ ဖွင့်နေသည်။</value></data>
@@ -5194,7 +5197,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>ကျန်နေသော “{0}” အလွှာထည့်သွင်းချက်ကို ဖယ်ရှားမလား။ သင်၏ အခြေခံ မက်ပင်းများနှင့် မက်ခရိုများကို မထိခိုက်ပါ။</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>ထားရှိမည်</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>ဒရိုက်ဗာအဟောင်းများ ရှင်းလင်းခြင်း</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 သည် HIDMaestro ကို အသုံးပြုပြီး ဒရိုက်ဗာအဟောင်း(များ) မလိုအပ်တော့ပါ: {0}။
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge သည် HIDMaestro ကို အသုံးပြုပြီး ဒရိုက်ဗာအဟောင်း(များ) မလိုအပ်တော့ပါ: {0}။
 
 PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ်ပစ်စေလိုပါသလား။ ၎င်းအတွက် စီမံခန့်ခွဲသူခွင့်ပြုချက် လိုအပ်ပြီး အချိန်အနည်းငယ် ကြာနိုင်သည်။</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>ရှင်းလင်းစဉ် အမှားတစ်ခု ဖြစ်ပေါ်ခဲ့သည်: {0}</value></data>
@@ -6158,7 +6161,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>သတ်မှတ်ချိန်အတွင်း</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>ရပ်သည်အထိ</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>အချိန်</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>ဤဆလော့ရှိ DualSense နှင့် DualSense Edge တိုင်းတွင် ဖွင့်သည်။ ဂိမ်း၏ ကိုယ်ပိုင် ထရီဂါ အက်ဖက်နှင့် ဂိမ်းမော့ဒ်၏ အက်ဖက်တို့က ဦးစားပေးခံရပြီး အက်ဖက် ပြီးဆုံးသောအခါ အလိုက်သင့် ထရီဂါများ ကတ်၏ ဆက်တင် ပြန်လည်သက်ရောက်သည်။ ဇုန်များသည် ငြိမ်နေချိန် 0 မှ အပြည့်ဆွဲချိန် 9 အထိ ဖြစ်သည်။ လေးမြား၊ မြင်းပြေး နှင့် စက် တို့သည် တရားဝင် DualSense အက်ဖက်များ မဟုတ်သဖြင့် ဖမ်းဝဲ အပ်ဒိတ်တစ်ခုက ၎င်းတို့ကို ဖယ်ရှားနိုင်သည်။ “အလိုက်သင့်ထရီဂါ တုန်ခါမှုများကို ပြောင်းလဲအသုံးချရန်” ဖွင့်ထားသော Xbox ကွန်ထရိုလာများသည် တုန်ခါသည့် အက်ဖက်များကို ထရီဂါ တုန်ခါမှုအဖြစ် ခံစားရသည်။</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>ဤဆလော့ရှိ DualSense၊ DualSense Edge နှင့် Flydigi Apex တိုင်းတွင် ဖွင့်သည်။ ဂိမ်း၏ ကိုယ်ပိုင် ထရီဂါ အက်ဖက်နှင့် ဂိမ်းမော့ဒ်၏ အက်ဖက်တို့က ဦးစားပေးခံရပြီး အက်ဖက် ပြီးဆုံးသောအခါ အလိုက်သင့် ထရီဂါများ ကတ်၏ ဆက်တင် ပြန်လည်သက်ရောက်သည်။ ဇုန်များသည် ငြိမ်နေချိန် 0 မှ အပြည့်ဆွဲချိန် 9 အထိ ဖြစ်သည်။ လေးမြား၊ မြင်းပြေး နှင့် စက် တို့သည် တရားဝင် DualSense အက်ဖက်များ မဟုတ်သဖြင့် ဖမ်းဝဲ အပ်ဒိတ်တစ်ခုက ၎င်းတို့ကို ဖယ်ရှားနိုင်သည်။ “အလိုက်သင့်ထရီဂါ တုန်ခါမှုများကို ပြောင်းလဲအသုံးချရန်” ဖွင့်ထားသော Xbox ကွန်ထရိုလာများသည် တုန်ခါသည့် အက်ဖက်များကို ထရီဂါ တုန်ခါမှုအဖြစ် ခံစားရသည်။</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{2} ms ကြာ {1} ပေါ်တွင် {0}</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>ဖိထားစဉ် {1} ပေါ်တွင် {0}</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>ရပ်သည်အထိ {1} ပေါ်တွင် {0}</value></data>

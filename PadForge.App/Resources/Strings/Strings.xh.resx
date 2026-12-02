@@ -479,7 +479,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Vala uye kwi-system tray</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Gcina i-PadForge isebenza xa ucofa iqhosha lokuvala okanye ucinezela Alt+F4. Sebenzisa i-Exit kwimenyu ye-system tray ukuze uphume.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Gcina i-PadForge kwindawo yezaziso xa unciphisa ifestile, endaweni yokuba kwi-taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Gcina ifestile ifihliwe xa i-PadForge iqala. Isebenza kwaye imephe njengesiqhelo.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Qalisa i-PadForge kwi-system tray, okanye incitshisiwe kwi-taskbar xa isetingi ethi Nciphisa uye kwi-system tray icimile. Isebenza kwaye imephe njengesiqhelo.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Qalisa i-PadForge ngokuzenzekelayo xa ungena kwi-Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>I-PadForge isebenza ukusuka ku-{0}.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Soloko ubonisa kwi-system tray</value></data>
@@ -974,7 +974,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>I-trigger yasekunene</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Tshintshanisa iimoto ze-trigger yasekhohlo neyasekunene</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Guqula ukungcangcazela kwe-adaptive trigger</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Xa umdlalo uqhuba esi sithuba njenge-DualSense ebonakalayo, okanye i-mod yomdlalo ithumela iziphumo ze-trigger, iziphumo ze-adaptive trigger zohlobo lokungcangcazela zidlala kwiimoto ze-impulse trigger zesi silawuli. Iziphumo zohlobo lokuxhathisa azinakulingana nokungcangcazela kwaye ziyatyeshelwa.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Xa umdlalo uqhuba esi sithuba njenge-DualSense ebonakalayo, i-mod yomdlalo ithumela iziphumo ze-trigger, okanye i-macro idlala i-Adaptive Trigger Effect, iziphumo ze-adaptive trigger zohlobo lokungcangcazela zidlala kwiimoto ze-impulse trigger zesi silawuli. Iziphumo zohlobo lokuxhathisa azinakulingana nokungcangcazela kwaye ziyatyeshelwa.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} imisela ii-trigger ezi. Iisetingi ezilapha ziya kubuyela xa iyeka.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ithumela iziphumo ze-trigger. Xa i-Guqula ukungcangcazela kwe-adaptive trigger ivuliwe, ukungcangcazela kwazo kudlala apha.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} imisela ezi zibane. Iisetingi ezilapha ziya kubuyela xa iyeka.</value></data>
@@ -1156,7 +1156,7 @@
   <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Umbala ophakathi</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Ukugudisa</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>I-Windows ibambe isikrini okwangoku, ngoko isibane sigcina umbala waso wokugqibela.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>I-PadForge ayikwazi ukufunda isikrini kule PC okwangoku kwaye iyaqhubeka izama. I-Save Snapshot kwiisetingi irekhoda isizathu.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>I-PadForge ayikwazi ukufunda isikrini kule PC okwangoku kwaye iyaqhubeka izama. I-Save a Snapshot kwiisetingi irekhoda isizathu.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Seta kwakhona isikrini</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Seta kwakhona indawo yesikrini</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Seta kwakhona umda wasekhohlo</value></data>
@@ -2738,9 +2738,12 @@ I-PadForge ayikwazanga ukubhala iinkcukacha kwi-crash.log ecaleni kwe-PadForge.e
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Ilungile. Khupha isilawuli uze ucinezele iqhosha le-PS. Siza kubonakala kuluhlu lwezixhobo zakho.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Akukho DualShock 3 ifunyenweyo kwi-USB. Yiqhagamshele ngentambo ye-USB uze uzame kwakhona.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>I-Windows ayizukufaka idrayiva ye-USB ye-PadForge ye-DualShock 3, kuba isatifikethi sayo sokusayina asithenjwa kule PC.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>I-Windows ayiyamkelanga idrayiva ye-USB ye-PadForge kule PC, kwaye nedrayiva ye-WinUSB ye-Windows ngokwayo ayisithathanga isilawuli.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Idrayiva ye-Bluetooth yezilawuli ze-PlayStation ayikwazanga ukufakwa.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Akukho radio ye-Bluetooth ifumanekayo. Vula i-Bluetooth uze uzame kwakhona. Ukudibanisa kufuneka kuphela ekudlaleni ngaphandle kwentambo. Isilawuli esiqhagamshelwe ngentambo sisebenza ngaphandle kwako.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Ukudibanisa akugqitywanga. Inyathelo elisilelayo liboniswe ngasentla.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>I-Windows ayikwazanga ukulayisha kwakhona idrayiva yayo ye-Bluetooth, kuba isixhobo se-Bluetooth esisusiweyo sisabanjwe sivulekile ngezi: {0}. Vala okanye uqalise kwakhona nganye, uze uzame kwakhona.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>I-Windows ayikwazanga ukulayisha kwakhona idrayiva yayo ye-Bluetooth, kuba inkqubo isabambe isixhobo se-Bluetooth esisusiweyo sivulekile. Vala iinkqubo ezidlala isandi okanye ezisebenzisa i-Bluetooth, uze uzame kwakhona.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Vala</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Iithegi ze-NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Chukumisa ithegi kwisifundi, uze uyinike igama. Iba liqhosha onokulenzela imephu.</value></data>
@@ -3127,7 +3130,7 @@ I-PadForge ayikwazanga ukubhala iinkcukacha kwi-crash.log ecaleni kwe-PadForge.e
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>Akukwazekanga ukulinganisa. Beka isilawuli phantsi uzame kwakhona.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Gcina</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Ukucocwa kweedrayiva ezindala</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>I-PadForge v3 isebenzisa i-HIDMaestro kwaye ayisazidingi iidrayiva ezindala: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>I-PadForge isebenzisa i-HIDMaestro kwaye ayisazidingi iidrayiva ezindala: {0}.
 
 Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kunokuthatha umzuzwana.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Kuvele impazamo ekucoceni: {0}</value></data>
@@ -3661,6 +3664,7 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Okwexesha elimisiweyo</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Ide imiswe</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Ixesha</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Idlala kuyo yonke i-DualSense, DualSense Edge kunye ne-Flydigi Apex kwesi sithuba. Isiphumo se-trigger somdlalo ngokwawo nesemod yomdlalo ziza kuqala, kwaye isetingi yekhadi elithi Ii-adaptive trigger ibuya xa isiphumo siphela. Iindawo zisuka ku-0 xa iphumle ukuya ku-9 xa itsalwe ngokupheleleyo. I-Bow, i-Galloping ne-Machine asiziziphumo ezisemthethweni ze-DualSense, kwaye uhlaziyo lwe-firmware lunokuzisusa. Izilawuli ze-Xbox ezinesetingi ethi Guqula ukungcangcazela kwe-adaptive trigger ivuliwe ziva iziphumo ezingcangcazelayo njengokungcangcazela kwe-trigger.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} ku-{1}, {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} ku-{1} ngelixa ibanjiwe</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ku-{1} ide imiswe</value></data>
@@ -5249,4 +5253,5 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Seta kwakhona ukuvula i-haptics yokucofa</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Seta kwakhona amandla okucofa</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Amandla okubetha okuncinci ngakunye. Ku-100% i-Steam Controller 2026 ibetha ngamandla njengoko isenza ngokwayo. Kwi-DualSense okanye kwi-DualShock 4, ukubetha kwabelana ngee-motor nokungcangcazela komdlalo, kwaye kudlala okona kunamandla kwezi zimbini.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Isixhobo sokudlala esifumana iithowuni zokungcangcazela. Okungagqibekanga kwenkqubo kulandela isixhobo sokudlala esingagqibekanga se-Windows. Ukuba isixhobo esikhethiweyo siyanyamalala, isandi sihlala sicimile de sibuye.</value></data>
 </root>

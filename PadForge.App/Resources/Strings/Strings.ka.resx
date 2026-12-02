@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>სისტემურ უჯრაში დახურვა</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge-ის გაშვებული დატოვება, როცა დააწკაპუნებთ „დახურვაზე“ ან დააჭერთ Alt+F4-ს. გასასვლელად გამოიყენეთ „გასვლა“ სისტემური უჯრის მენიუში.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>PadForge-ის შეტყობინებების არეში დატოვება ფანჯრის ჩაკეცვისას, ამოცანათა ზოლის ნაცვლად.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>ფანჯრის დამალვა PadForge-ის გაშვებისას. ის ჩვეულებრივ მუშაობს და მიბმებს ამუშავებს.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge-ის გაშვება სისტემურ უჯრაში, ან ჩაკეცილი სახით ამოცანების პანელზე, როცა „სისტემურ უჯრაში ჩაკეცვა“ გამორთულია. ის ჩვეულებრივ მუშაობს და მიბმებს ამუშავებს.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge-ის ავტომატური გაშვება Windows-ში შესვლისას. სანამ ეს ჩართულია, PadForge ჩაირთვება Windows-ის მოთხოვნის გარეშეც ბმულიდან, სკრიპტიდან ან სხვა პროგრამიდან.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge გაშვებულია აქედან: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge-მა ვერ შექმნა ბლოკი, რომელიც მხოლოდ ერთ გაშვებულ ასლს ინარჩუნებს, ამიტომ არ გაეშვა.</value></data>
@@ -1780,7 +1780,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>მარჯვენა ტრიგერი</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>მარცხენა და მარჯვენა ტრიგერის ძრავების გაცვლა</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>ადაპტური ტრიგერის ვიბრაციების გადათარგმნა</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>როცა თამაში ამ სლოტს ვირტუალურ DualSense-ად მართავს ან თამაშის მოდი ტრიგერის ეფექტებს აგზავნის, ადაპტური ტრიგერის ვიბრაციული ტიპის ეფექტები ამ კონტროლერის იმპულსური ტრიგერის ძრავებზე უკრავს. წინააღმდეგობის ტიპის ეფექტებს ვიბრაციული ეკვივალენტი არ აქვს და ისინი იგნორირებულია.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>როცა თამაში ამ სლოტს ვირტუალურ DualSense-ად მართავს თამაშის მოდი ტრიგერის ეფექტებს აგზავნის ან მაკრო უკრავს „ადაპტური ტრიგერის ეფექტს“, ადაპტური ტრიგერის ვიბრაციული ტიპის ეფექტები ამ კონტროლერის იმპულსური ტრიგერის ძრავებზე უკრავს. წინააღმდეგობის ტიპის ეფექტებს ვიბრაციული ეკვივალენტი არ აქვს და ისინი იგნორირებულია.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ადგენს ამ ტრიგერებს. აქ მოცემული პარამეტრები დაბრუნდება, როცა ის შეჩერდება.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} აგზავნის ტრიგერის ეფექტებს. როცა ჩართულია ადაპტური ტრიგერის ვიბრაციების გადათარგმნა, მათი ვიბრაციები აქ უკრავს.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ადგენს ამ განათებას. აქ მოცემული პარამეტრები დაბრუნდება, როცა ის შეჩერდება.</value></data>
@@ -4515,9 +4515,12 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Ds3Pair_Success" xml:space="preserve"><value>მზადაა. გამოაძვრინეთ კონტროლერი და დააჭირეთ PS ღილაკს. ის გამოჩნდება თქვენი მოწყობილობების სიაში.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-ზე DualShock 3 ვერ მოიძებნა. დააკავშირეთ USB კაბელით და სცადეთ ხელახლა.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows არ დააყენებს PadForge-ის USB დრაივერს DualShock 3-ისთვის, რადგან მისი ხელმოწერის სერტიფიკატი ამ კომპიუტერზე სანდო არ არის.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows-მა ამ კომპიუტერზე უარყო PadForge-ის USB დრაივერი და Windows-ის საკუთარმა WinUSB დრაივერმაც ვერ აიღო კონტროლერი.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation-ის კონტროლერების Bluetooth დრაივერი ვერ დაყენდა.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetooth რადიო მიუწვდომელია. ჩართეთ Bluetooth და სცადეთ ხელახლა. დაწყვილება საჭიროა მხოლოდ უსადენო თამაშისთვის. სადენით დაკავშირებული კონტროლერი მის გარეშეც მუშაობს.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>დაწყვილება არ დასრულდა. ვერშესრულებული ნაბიჯი ზემოთ არის ნაჩვენები.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows-მა ვერ ჩატვირთა ხელახლა თავისი Bluetooth დრაივერი, რადგან ამოღებული Bluetooth მოწყობილობა ჯერ კიდევ ღიაა შემდეგის მიერ: {0}. დახურეთ ან გადატვირთეთ თითოეული, შემდეგ სცადეთ ხელახლა.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows-მა ვერ ჩატვირთა ხელახლა თავისი Bluetooth დრაივერი, რადგან რომელიღაც პროგრამა ჯერ კიდევ ღიად ამყოფებს ამოღებულ Bluetooth მოწყობილობას. დახურეთ პროგრამები, რომლებიც ხმას უკრავენ ან Bluetooth-ს იყენებენ, შემდეგ სცადეთ ხელახლა.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>დახურვა</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ტეგები</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>მიადეთ ტეგი მკითხველს და დაარქვით სახელი. ის ხდება ღილაკი, რომლის მიბმაც შეგიძლიათ.</value></data>
@@ -5196,7 +5199,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>ამოვშალოთ შრის დარჩენილი ჩანაწერი „{0}“? თქვენი ძირითადი მიბმები და მაკროები არ შეიცვლება.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>დატოვება</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>ძველი დრაივერების გასუფთავება</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 იყენებს HIDMaestro-ს და ძველი დრაივერები ({0}) მას აღარ სჭირდება.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge იყენებს HIDMaestro-ს და ძველი დრაივერები ({0}) მას აღარ სჭირდება.
 
 გსურთ, PadForge-მა ახლა წაშალოს ისინი? ამას ადმინისტრატორის უფლებები სჭირდება და შეიძლება ცოტა დრო დასჭირდეს.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>გასუფთავებისას მოხდა შეცდომა: {0}</value></data>
@@ -6158,7 +6161,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>განსაზღვრული დროით</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>შეჩერებამდე</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>დრო</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>მოქმედებს ამ სლოტზე ყველა DualSense-სა და DualSense Edge-ზე. თამაშის საკუთარი ტრიგერის ეფექტი და თამაშის მოდისა პრიორიტეტულია, ხოლო „ადაპტური ტრიგერები“ ბარათის პარამეტრი ეფექტის დასრულებისას ბრუნდება. ზონები იწყება 0-დან მოსვენებისას და მთავრდება 9-ით სრულ დაჭერაზე. მშვილდი, ჭენება და მექანიზმი DualSense-ის ოფიციალური ეფექტები არ არის და ფირმვერის განახლებამ შეიძლება ისინი მოხსნას. Xbox-ის კონტროლერებზე, როცა ჩართულია „ადაპტური ტრიგერის ვიბრაციების გადათარგმნა“, ვიბრაციული ეფექტები ტრიგერის ვიბრაციად იგრძნობა.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>მოქმედებს ამ სლოტზე ყველა DualSense-ზე, DualSense Edge-ზე და Flydigi Apex-ზე. თამაშის საკუთარი ტრიგერის ეფექტი და თამაშის მოდისა პრიორიტეტულია, ხოლო „ადაპტური ტრიგერები“ ბარათის პარამეტრი ეფექტის დასრულებისას ბრუნდება. ზონები იწყება 0-დან მოსვენებისას და მთავრდება 9-ით სრულ დაჭერაზე. მშვილდი, ჭენება და მექანიზმი DualSense-ის ოფიციალური ეფექტები არ არის და ფირმვერის განახლებამ შეიძლება ისინი მოხსნას. Xbox-ის კონტროლერებზე, როცა ჩართულია „ადაპტური ტრიგერის ვიბრაციების გადათარგმნა“, ვიბრაციული ეფექტები ტრიგერის ვიბრაციად იგრძნობა.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}, ტრიგერი: {1}, {2} მწმ</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}, ტრიგერი: {1}, დაჭერისას</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}, ტრიგერი: {1}, შეჩერებამდე</value></data>

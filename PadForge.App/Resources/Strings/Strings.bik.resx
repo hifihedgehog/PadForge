@@ -657,7 +657,7 @@
   <data name="Pad_ImpulseTriggers_LeftTrigger" xml:space="preserve"><value>Trigger sa wala</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Trigger sa tuo</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>I-convert an mga vibration kan adaptive trigger</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kun pinapadalagan kan sarong game an slot na ini bilang virtual DualSense, o kun nagpapadara nin mga trigger effect an sarong game mod, napapadalagan an mga adaptive trigger effect na klase nin vibration sa mga impulse trigger motor kan controller na ini. Mayong katumbas na vibration an mga effect na klase nin resistance kaya dai sinda pinapansin.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kun pinapadalagan kan sarong game an slot na ini bilang virtual DualSense, kun nagpapadara nin mga trigger effect an sarong game mod, o kun nagpapadalagan nin Epekto kan adaptive trigger an sarong macro, napapadalagan an mga adaptive trigger effect na klase nin vibration sa mga impulse trigger motor kan controller na ini. Mayong katumbas na vibration an mga effect na klase nin resistance kaya dai sinda pinapansin.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>Itinatao kan {0} an mga trigger na ini. Nagbabalik an mga setting digdi kun magpondo ini.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>Nagpapadara nin mga trigger effect an {0}. Kun naka-on an I-convert an mga vibration kan adaptive trigger, digdi napapadalagan an mga vibration kaini.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>Itinatao kan {0} an mga ilaw na ini. Nagbabalik an mga setting digdi kun magpondo ini.</value></data>
@@ -2219,9 +2219,12 @@
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Andam na. I-unplug an controller asin pindoton an PS button. Maluwas ini sa listahan kan saimong mga device.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Mayong nahanap na DualShock 3 sa USB. Ikonektar ini gamit an USB cable dangan probaran giraray.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Dai i-install kan Windows an USB driver kan PadForge para sa DualShock 3, huli ta dai pinagtitiwalaan sa PC na ini an signing certificate kaini.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Dai inako kan Windows an USB driver kan PadForge sa PC na ini, asin dai man kinua kan sadiring WinUSB driver kan Windows an controller.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Dai na-install an Bluetooth driver para sa mga PlayStation controller.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Mayong magamit na Bluetooth radio. I-on an Bluetooth dangan probaran giraray. Kaipuhan sana an pag-pair para sa wireless na pagkawat. Gumagana an controller na konektado sa cable maski mayo iyan.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Dai natapos an pag-pair. Nahihiling sa ibabaw an step na nag-fail.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Dai na-load giraray kan Windows an Bluetooth driver kaini, huli ta an sarong hinaling Bluetooth device bukas pa man na kinakapotan kan: {0}. Isara o i-restart an lambang saro, dangan probaran giraray.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Dai na-load giraray kan Windows an Bluetooth driver kaini, huli ta may programa na kinakapotan pa man na bukas an sarong hinaling Bluetooth device. Isara an mga programa na nagpapatunog o naggagamit nin Bluetooth, dangan probaran giraray.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Isara</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Mga NFC tag</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Itapik an tag sa reader asin pangaranan ini. Magigin ini button na puede mong i-map.</value></data>
@@ -2741,7 +2744,7 @@
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Hal-on an natadang entry kan layer na “{0}”? Dai gagalawon an mga Base mapping asin macro mo.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Itada</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Paglinig kan mga daan na driver</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>An PadForge v3 naggagamit nin HIDMaestro asin dai na kaipuhan an (mga) daan na driver: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>An PadForge naggagamit nin HIDMaestro asin dai na kaipuhan an (mga) daan na driver: {0}.
 
 Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevation asin puedeng mag-abot nin dikit na oras.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Nagkaigwa nin error an paglinig: {0}</value></data>
@@ -3636,7 +3639,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Sa napiling oras</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Sagkod na mapundo</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Oras</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Nagpapadalagan sa kada DualSense asin DualSense Edge sa slot na ini. Mas inuuna an sadiring trigger effect kan game asin an sa game mod, asin nagbabalik an setting kan card na Adaptive Triggers pag natapos an epekto. An mga zone poon 0 kun pahingalo sagkod 9 kun bilog na ginuyod. An Pana, Galloping asin Makina bako opisyal na epekto kan DualSense, asin puedeng halion iyan kan sarong firmware update. An mga Xbox controller na bukas an I-convert an mga vibration kan adaptive trigger namamatean an mga nagkukurog na epekto bilang trigger rumble.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Nagpapadalagan sa kada DualSense, DualSense Edge asin Flydigi Apex sa slot na ini. Mas inuuna an sadiring trigger effect kan game asin an sa game mod, asin nagbabalik an setting kan card na Adaptive Triggers pag natapos an epekto. An mga zone poon 0 kun pahingalo sagkod 9 kun bilog na ginuyod. An Pana, Galloping asin Makina bako opisyal na epekto kan DualSense, asin puedeng halion iyan kan sarong firmware update. An mga Xbox controller na bukas an I-convert an mga vibration kan adaptive trigger namamatean an mga nagkukurog na epekto bilang trigger rumble.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} sa {1} sa laog nin {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} sa {1} mantang dinidiinan</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} sa {1} sagkod na mapundo</value></data>
@@ -3741,7 +3744,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Ipinapatanog an rumble kan game asin force feedback na inaako kan virtual na controller na ini bilang mga tono na hababa an frequency sa napiling audio output. Kun patayon ini, dai nababago an gabos na setting.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>I-reset an routing kan rumble</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Device nin output</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>An playback device na nag-aako kan mga tono nin rumble. An system default nagsusunod sa default na playback device kan Windows. Kun mawara an napiling device, patay an audio sagkod na magbalik ini.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>An playback device na nag-aako kan mga tono nin rumble. An Default kan sistema nagsusunod sa default na playback device kan Windows. Kun mawara an napiling device, patay an audio sagkod na magbalik ini.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>I-reset an device nin output</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Dai nagdadalagan an audio output.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Nagtatanog sa {0}.</value></data>
@@ -4555,7 +4558,7 @@ Dai naisurat kan PadForge an mga detalye sa crash.log sa lado kan PadForge.exe. 
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Isara sa system tray</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Padanayon na nagdadalagan an PadForge kun i-click mo an Close o pindoton an Alt+F4. Gamiton an Exit sa menu kan system tray para magsara.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Itago an PadForge sa notification area kun i-minimize mo an window, imbes na sa taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Itago an window pag nagpuon an PadForge. Nagdadalagan asin nagma-map ini siring sa dati.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Nagpupuon an PadForge sa system tray, o naka-minimize sa taskbar kun patay an I-minimize sa system tray. Nagdadalagan asin nagma-map ini siring sa dati.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Awtomatikong puonan an PadForge pag nag-sign in ka sa Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Nagdadalagan an PadForge hale sa {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Dai nagibo kan PadForge an lock na nagsisiguro na saro sana an nagdadalagan na kopya kaini, kaya dai ini nagpuon.</value></data>

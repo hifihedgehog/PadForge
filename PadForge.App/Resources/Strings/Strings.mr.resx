@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>सिस्टम ट्रेमध्ये बंद करा</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>बंद करा क्लिक केल्यावर किंवा Alt+F4 दाबल्यावर PadForge चालू ठेवा. बाहेर पडण्यासाठी सिस्टम ट्रे मेनूमधील बाहेर पडा वापरा.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>विंडो मिनिमाइझ करता तेव्हा PadForge टास्कबारऐवजी सूचना क्षेत्रात ठेवा.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge सुरू होताना विंडो लपलेली ठेवा. ते नेहमीप्रमाणे चालते आणि मॅप करते.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge सिस्टम ट्रेमध्ये सुरू होते, किंवा “सिस्टम ट्रेमध्ये मिनिमाइझ करा” बंद असल्यास टास्कबारवर मिनिमाइझ होऊन सुरू होते. ते नेहमीप्रमाणे चालते आणि मॅप करते.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>तुम्ही Windows मध्ये साइन इन करता तेव्हा PadForge आपोआप सुरू करा. हे चालू असताना PadForge शॉर्टकट, स्क्रिप्ट किंवा दुसऱ्या प्रोग्रामकडून Windows च्या प्रॉम्प्टशिवायही सुरू होते.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} मधून चालते.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge एकावेळी एकच प्रत चालू ठेवणारे लॉक तयार करू शकले नाही, म्हणून ते सुरू झाले नाही.</value></data>
@@ -1777,7 +1777,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>उजवा ट्रिगर</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>डावी आणि उजवी ट्रिगर मोटर अदलाबदल करा</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>अडॅप्टिव्ह ट्रिगर कंपनांचे भाषांतर करा</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>जेव्हा एखादा गेम हा स्लॉट व्हर्च्युअल DualSense म्हणून चालवतो, किंवा गेम मॉड ट्रिगर प्रभाव पाठवतो, तेव्हा कंपन-प्रकारचे अडॅप्टिव्ह ट्रिगर प्रभाव या कंट्रोलरच्या इम्पल्स ट्रिगर मोटरवर वाजतात. प्रतिकार-प्रकारच्या प्रभावांना कंपनाचा समतुल्य नसतो आणि ते दुर्लक्षित केले जातात.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>जेव्हा एखादा गेम हा स्लॉट व्हर्च्युअल DualSense म्हणून चालवतो, गेम मॉड ट्रिगर प्रभाव पाठवतो, किंवा मॅक्रो “अडॅप्टिव्ह ट्रिगर इफेक्ट” वाजवतो, तेव्हा कंपन-प्रकारचे अडॅप्टिव्ह ट्रिगर प्रभाव या कंट्रोलरच्या इम्पल्स ट्रिगर मोटरवर वाजतात. प्रतिकार-प्रकारच्या प्रभावांना कंपनाचा समतुल्य नसतो आणि ते दुर्लक्षित केले जातात.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} हे ट्रिगर सेट करत आहे. ते थांबल्यावर येथील सेटिंग्ज परत येतात.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ट्रिगर प्रभाव पाठवत आहे. अडॅप्टिव्ह ट्रिगर कंपनांचे भाषांतर करा चालू असल्यास त्यांची कंपने येथे वाजतात.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} हे लाइट सेट करत आहे. ते थांबल्यावर येथील सेटिंग्ज परत येतात.</value></data>
@@ -2034,7 +2034,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>स्मूदिंग</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>स्क्रीन या डिव्हाइसच्या दिव्यांवर पसरवा</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows सध्या स्क्रीन धरून ठेवत आहे, म्हणून दिवा त्याचा शेवटचा रंग ठेवतो.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ला या PC वरील स्क्रीन आत्ता वाचता येत नाही आणि ते प्रयत्न करत राहते. सेटिंग्जमधील स्नॅपशॉट सेव्ह करा कारण नोंदवते.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ला या PC वरील स्क्रीन आत्ता वाचता येत नाही आणि ते प्रयत्न करत राहते. सेटिंग्जमधील “स्नॅपशॉट जतन करा” कारण नोंदवते.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>डिस्प्ले रीसेट करा</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>स्क्रीन क्षेत्र रीसेट करा</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>डावी कड रीसेट करा</value></data>
@@ -4516,9 +4516,12 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>तयार. कंट्रोलर काढा आणि PS बटण दाबा. तो तुमच्या डिव्हाइस यादीत दिसेल.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB वर DualShock 3 सापडला नाही. तो USB केबलने जोडा आणि पुन्हा प्रयत्न करा.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows DualShock 3 साठी PadForge चा USB ड्रायव्हर इन्स्टॉल करणार नाही, कारण त्याचे साइनिंग प्रमाणपत्र या PC वर विश्वासार्ह नाही.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows ने या PC वर PadForge चा USB ड्रायव्हर नाकारला, आणि Windows च्या स्वतःच्या WinUSB ड्रायव्हरनेही कंट्रोलर स्वीकारला नाही.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation कंट्रोलरसाठी ब्लूटूथ ड्रायव्हर इन्स्टॉल करता आला नाही.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>ब्लूटूथ रेडिओ उपलब्ध नाही. ब्लूटूथ चालू करा आणि पुन्हा प्रयत्न करा. पेअरिंग फक्त वायरलेस वापरासाठी लागते. केबलने जोडलेला कंट्रोलर त्याशिवाय चालतो.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>पेअरिंग पूर्ण झाले नाही. अयशस्वी झालेला टप्पा वर दाखवला आहे.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ला त्याचा ब्लूटूथ ड्रायव्हर पुन्हा लोड करता आला नाही, कारण काढलेले ब्लूटूथ डिव्हाइस अजूनही यांनी उघडे धरले आहे: {0}. प्रत्येक बंद करा किंवा रीस्टार्ट करा आणि पुन्हा प्रयत्न करा.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ला त्याचा ब्लूटूथ ड्रायव्हर पुन्हा लोड करता आला नाही, कारण एखादा प्रोग्राम अजूनही काढलेले ब्लूटूथ डिव्हाइस उघडे धरून आहे. आवाज वाजवणारे किंवा ब्लूटूथ वापरणारे प्रोग्राम बंद करा आणि पुन्हा प्रयत्न करा.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>बंद करा</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC टॅग</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>रीडरवर टॅगला टॅप करा आणि त्याला नाव द्या. तो तुम्ही मॅप करू शकता असे बटण बनतो.</value></data>
@@ -5150,7 +5153,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>या व्हर्च्युअल कंट्रोलरला मिळणारे गेम कंपन आणि फोर्स फीडबॅक निवडलेल्या ऑडिओ आउटपुटवर कमी-वारंवारतेच्या टोन म्हणून वाजवते. बंद केल्याने प्रत्येक सेटिंग तशीच राहते.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>कंपन रूटिंग रीसेट करा</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>आउटपुट डिव्हाइस</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>कंपन टोन मिळवणारे प्लेबॅक डिव्हाइस. सिस्टीम डिफॉल्ट Windows च्या डिफॉल्ट प्लेबॅक डिव्हाइसला अनुसरते. निवडलेले डिव्हाइस गायब झाल्यास, ते परत येईपर्यंत ऑडिओ बंद राहतो.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>कंपन टोन मिळवणारे प्लेबॅक डिव्हाइस. सिस्टम डिफॉल्ट Windows च्या डिफॉल्ट प्लेबॅक डिव्हाइसला अनुसरते. निवडलेले डिव्हाइस गायब झाल्यास, ते परत येईपर्यंत ऑडिओ बंद राहतो.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>आउटपुट डिव्हाइस रीसेट करा</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>ऑडिओ आउटपुट चालू नाही.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>{0} वर वाजत आहे.</value></data>
@@ -5197,7 +5200,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>उरलेली “{0}” लेयर नोंद काढायची? तुमचे बेस मॅपिंग आणि मॅक्रो बदलले जाणार नाहीत.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>ठेवा</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>जुना ड्रायव्हर क्लीनअप</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 HIDMaestro वापरते आणि त्याला आता जुन्या ड्रायव्हरची गरज नाही: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro वापरते आणि त्याला आता जुन्या ड्रायव्हरची गरज नाही: {0}.
 
 PadForge ने ते आता अनइन्स्टॉल करावेत का? यासाठी प्रशासक परवानगी लागते आणि थोडा वेळ लागू शकतो.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>क्लीनअपमध्ये त्रुटी आली: {0}</value></data>
@@ -6165,7 +6168,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>ठरावीक वेळेसाठी</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>थांबवेपर्यंत</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>वेळ</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>या स्लॉटवरील प्रत्येक DualSense आणि DualSense Edge वर प्ले होते. गेमचा स्वतःचा ट्रिगर इफेक्ट आणि गेम मॉडचा आधी लागू होतो, आणि इफेक्ट संपल्यावर अडॅप्टिव्ह ट्रिगर कार्डवरील सेटिंग परत येते. झोन विश्रांतीवेळी 0 पासून पूर्ण दाबाला 9 पर्यंत असतात. धनुष्य, सरपट आणि यंत्र हे अधिकृत DualSense इफेक्ट नाहीत, आणि फर्मवेअर अपडेटने ते काढले जाऊ शकतात. “अडॅप्टिव्ह ट्रिगर कंपनांचे भाषांतर करा” चालू असलेल्या Xbox कंट्रोलरवर कंपन करणारे इफेक्ट ट्रिगर कंपन म्हणून जाणवतात.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>या स्लॉटवरील प्रत्येक DualSense, DualSense Edge आणि Flydigi Apex वर प्ले होते. गेमचा स्वतःचा ट्रिगर इफेक्ट आणि गेम मॉडचा आधी लागू होतो, आणि इफेक्ट संपल्यावर अडॅप्टिव्ह ट्रिगर कार्डवरील सेटिंग परत येते. झोन विश्रांतीवेळी 0 पासून पूर्ण दाबाला 9 पर्यंत असतात. धनुष्य, सरपट आणि यंत्र हे अधिकृत DualSense इफेक्ट नाहीत, आणि फर्मवेअर अपडेटने ते काढले जाऊ शकतात. “अडॅप्टिव्ह ट्रिगर कंपनांचे भाषांतर करा” चालू असलेल्या Xbox कंट्रोलरवर कंपन करणारे इफेक्ट ट्रिगर कंपन म्हणून जाणवतात.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1} वर {0}, {2} ms साठी</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1} वर {0}, दाबून ठेवेपर्यंत</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1} वर {0}, थांबवेपर्यंत</value></data>

@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Затвори во областа за известувања</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge продолжува да работи кога ќе кликнете „Затвори“ или ќе притиснете Alt+F4. За да излезете, користете „Излез“ во менито во областа за известувања.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>PadForge останува во областа за известувања кога ќе го минимизирате прозорецот, наместо на лентата со задачи.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Прозорецот останува скриен кога ќе се стартува PadForge. Програмата работи и мапира како и обично.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge се стартува во областа за известувања, или минимизиран на лентата со задачи кога „Минимизирај во областа за известувања“ е исклучено. Програмата работи и мапира како и обично.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge се стартува автоматски кога ќе се најавите на Windows. Додека ова е вклучено, PadForge се стартува и без прашањето на Windows од кратенка, скрипта или друга програма.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge работи од {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge не можеше да ја создаде бравата што спречува работа на повеќе од една копија, па не се стартуваше.</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Десен тригер</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Замени ги моторите на левиот и десниот тригер</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Преведувај ги вибрациите на адаптивните тригери</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Кога играта го управува овој слот како виртуелен DualSense или некој мод за игра испраќа ефекти на тригерите, ефектите на адаптивните тригери од типот вибрација се репродуцираат на моторите на импулсните тригери на овој контролер. Ефектите од типот отпор немаат еквивалент во вибрации и се игнорираат.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Кога играта го управува овој слот како виртуелен DualSense, некој мод за игра испраќа ефекти на тригерите или макро ја пушта дејноста „Ефект на адаптивен тригер“, ефектите на адаптивните тригери од типот вибрација се репродуцираат на моторите на импулсните тригери на овој контролер. Ефектите од типот отпор немаат еквивалент во вибрации и се игнорираат.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ги поставува овие тригери. Поставките тука се враќаат кога ќе престане.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} испраќа ефекти на тригерите. Со вклучено „Преведувај ги вибрациите на адаптивните тригери“, нивните вибрации се репродуцираат тука.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ги поставува овие светла. Поставките тука се враќаат кога ќе престане.</value></data>
@@ -4638,9 +4638,12 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Готово. Исклучете го кабелот на контролерот и притиснете го копчето PS. Ќе се појави во списокот со уреди.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Не е пронајден DualShock 3 на USB. Поврзете го со USB-кабел и обидете се повторно.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows нема да го инсталира USB-двигателот на PadForge за DualShock 3, бидејќи неговиот сертификат за потпишување не е доверлив на овој компјутер.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows го одби USB-двигателот на PadForge на овој компјутер, а ниту сопствениот WinUSB-двигател на Windows го презеде контролерот.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Bluetooth-двигателот за контролерите PlayStation не можеше да се инсталира.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Нема достапно Bluetooth-радио. Вклучете го Bluetooth и обидете се повторно. Спарувањето е потребно само за безжично играње. Контролер поврзан со кабел работи и без него.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Спарувањето не заврши. Чекорот што не успеа е прикажан погоре.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows не можеше повторно да го вчита својот Bluetooth-двигател, бидејќи отстранет Bluetooth-уред сè уште го држи отворен: {0}. Затворете или рестартирајте го секој од нив, па обидете се повторно.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows не можеше повторно да го вчита својот Bluetooth-двигател, бидејќи некоја програма сè уште држи отворен отстранет Bluetooth-уред. Затворете ги програмите што пуштаат звук или користат Bluetooth, па обидете се повторно.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Затвори</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-ознаки</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Допрете ознака на читачот и именувајте ја. Станува копче што можете да го мапирате.</value></data>
@@ -5312,7 +5315,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Да се отстрани преостанатиот запис за слојот „{0}“? Вашите мапирања и макроа во основниот слој нема да се допрат.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Задржи</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Чистење на застарените двигатели</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 користи HIDMaestro и повеќе не му се потребни застарените двигатели: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge користи HIDMaestro и повеќе не му се потребни застарените двигатели: {0}.
 
 Дали сакате PadForge да ги деинсталира сега? Ова бара администраторски права и може да потрае малку.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>При чистењето се појави грешка: {0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Одредено време</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Додека не се запре</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Време</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Се пушта на секој DualSense и DualSense Edge на овој слот. Сопствениот ефект на тригер на играта и оној на мод за игра имаат предност, а поставката од картичката „Адаптивни тригери“ се враќа кога ефектот ќе заврши. Зоните одат од 0 при мирување до 9 при полно влечење. Лак, Галоп и Машина не се официјални ефекти на DualSense, а ажурирање на фирмверот може да ги отстрани. Контролерите Xbox со вклучено „Преведувај ги вибрациите на адаптивните тригери“ ги чувствуваат вибрирачките ефекти како вибрации на тригерот.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Се пушта на секој DualSense, DualSense Edge и Flydigi Apex на овој слот. Сопствениот ефект на тригер на играта и оној на мод за игра имаат предност, а поставката од картичката „Адаптивни тригери“ се враќа кога ефектот ќе заврши. Зоните одат од 0 при мирување до 9 при полно влечење. Лак, Галоп и Машина не се официјални ефекти на DualSense, а ажурирање на фирмверот може да ги отстрани. Контролерите Xbox со вклучено „Преведувај ги вибрациите на адаптивните тригери“ ги чувствуваат вибрирачките ефекти како вибрации на тригерот.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} на {1} за {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} на {1} додека се држи</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} на {1} додека не се запре</value></data>

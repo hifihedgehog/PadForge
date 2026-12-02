@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>സിസ്റ്റം ട്രേയിലേക്ക് അടയ്ക്കുക</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>അടയ്ക്കുക ക്ലിക്ക് ചെയ്യുമ്പോഴോ Alt+F4 അമർത്തുമ്പോഴോ PadForge പ്രവർത്തനം തുടരും. പുറത്തുകടക്കാൻ സിസ്റ്റം ട്രേ മെനുവിലെ പുറത്തുകടക്കുക ഉപയോഗിക്കുക.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>വിൻഡോ ചെറുതാക്കുമ്പോൾ PadForge-നെ ടാസ്ക്ബാറിനു പകരം അറിയിപ്പ് ഏരിയയിൽ നിലനിർത്തുക.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ആരംഭിക്കുമ്പോൾ വിൻഡോ മറച്ചുവെക്കുക. അത് സാധാരണ പോലെ പ്രവർത്തിക്കുകയും മാപ്പ് ചെയ്യുകയും ചെയ്യും.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge സിസ്റ്റം ട്രേയിൽ ആരംഭിക്കും, “സിസ്റ്റം ട്രേയിലേക്ക് ചെറുതാക്കുക” ഓഫായിരിക്കുമ്പോൾ ടാസ്ക്ബാറിൽ ചെറുതാക്കിയ നിലയിൽ ആരംഭിക്കും. അത് സാധാരണ പോലെ പ്രവർത്തിക്കുകയും മാപ്പ് ചെയ്യുകയും ചെയ്യും.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows-ൽ സൈൻ ഇൻ ചെയ്യുമ്പോൾ PadForge സ്വയമേവ ആരംഭിക്കുക. ഇത് ഓണായിരിക്കുമ്പോൾ, ഒരു ഷോർട്ട്കട്ടിൽ നിന്നോ സ്ക്രിപ്റ്റിൽ നിന്നോ മറ്റൊരു പ്രോഗ്രാമിൽ നിന്നോ PadForge Windows-ന്റെ ചോദ്യമില്ലാതെയും ആരംഭിക്കുന്നു.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge പ്രവർത്തിക്കുന്നത് {0}-ൽ നിന്നാണ്.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>ഒരേസമയം ഒരു പകർപ്പ് മാത്രം പ്രവർത്തിപ്പിക്കാനുള്ള ലോക്ക് PadForge-ന് ഉണ്ടാക്കാനായില്ല, അതിനാൽ അത് ആരംഭിച്ചില്ല.</value></data>
@@ -1778,7 +1778,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>വലത് ട്രിഗർ</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>ഇടത്, വലത് ട്രിഗർ മോട്ടോറുകൾ പരസ്പരം മാറ്റുക</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>അഡാപ്റ്റീവ് ട്രിഗർ വൈബ്രേഷനുകൾ പരിവർത്തനം ചെയ്യുക</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ഒരു ഗെയിം ഈ സ്ലോട്ടിനെ വെർച്വൽ DualSense ആയി നിയന്ത്രിക്കുമ്പോഴോ ഒരു ഗെയിം മോഡ് ട്രിഗർ ഇഫക്റ്റുകൾ അയയ്ക്കുമ്പോഴോ, വൈബ്രേഷൻ രീതിയിലുള്ള അഡാപ്റ്റീവ് ട്രിഗർ ഇഫക്റ്റുകൾ ഈ കൺട്രോളറിന്റെ ഇംപൾസ് ട്രിഗർ മോട്ടോറുകളിൽ പ്ലേ ചെയ്യും. പ്രതിരോധ രീതിയിലുള്ള ഇഫക്റ്റുകൾക്ക് തത്തുല്യമായ വൈബ്രേഷൻ ഇല്ല, അവ അവഗണിക്കപ്പെടുന്നു.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ഒരു ഗെയിം ഈ സ്ലോട്ടിനെ വെർച്വൽ DualSense ആയി നിയന്ത്രിക്കുമ്പോഴോ, ഒരു ഗെയിം മോഡ് ട്രിഗർ ഇഫക്റ്റുകൾ അയയ്ക്കുമ്പോഴോ, ഒരു മാക്രോ “അഡാപ്റ്റീവ് ട്രിഗർ ഇഫക്റ്റ്” പ്ലേ ചെയ്യുമ്പോഴോ, വൈബ്രേഷൻ രീതിയിലുള്ള അഡാപ്റ്റീവ് ട്രിഗർ ഇഫക്റ്റുകൾ ഈ കൺട്രോളറിന്റെ ഇംപൾസ് ട്രിഗർ മോട്ടോറുകളിൽ പ്ലേ ചെയ്യും. പ്രതിരോധ രീതിയിലുള്ള ഇഫക്റ്റുകൾക്ക് തത്തുല്യമായ വൈബ്രേഷൻ ഇല്ല, അവ അവഗണിക്കപ്പെടുന്നു.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ഈ ട്രിഗറുകൾ സജ്ജമാക്കുന്നു. അത് നിർത്തുമ്പോൾ ഇവിടത്തെ ക്രമീകരണങ്ങൾ തിരികെ വരും.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ട്രിഗർ ഇഫക്റ്റുകൾ അയയ്ക്കുന്നു. അഡാപ്റ്റീവ് ട്രിഗർ വൈബ്രേഷനുകൾ പരിവർത്തനം ചെയ്യുക ഓണായിരിക്കുമ്പോൾ, അവയുടെ വൈബ്രേഷനുകൾ ഇവിടെ പ്ലേ ചെയ്യും.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ഈ ലൈറ്റുകൾ സജ്ജമാക്കുന്നു. അത് നിർത്തുമ്പോൾ ഇവിടത്തെ ക്രമീകരണങ്ങൾ തിരികെ വരും.</value></data>
@@ -4508,9 +4508,12 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Ds3Pair_Success" xml:space="preserve"><value>തയ്യാർ. കൺട്രോളർ അൺപ്ലഗ് ചെയ്ത് PS ബട്ടൺ അമർത്തുക. ഇത് നിങ്ങളുടെ ഉപകരണ പട്ടികയിൽ കാണപ്പെടും.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-യിൽ DualShock 3 കണ്ടെത്തിയില്ല. USB കേബിൾ ഉപയോഗിച്ച് ബന്ധിപ്പിച്ച് വീണ്ടും ശ്രമിക്കുക.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>DualShock 3-നുള്ള PadForge-ന്റെ USB ഡ്രൈവർ Windows ഇൻസ്റ്റാൾ ചെയ്യില്ല, കാരണം അതിന്റെ സൈനിംഗ് സർട്ടിഫിക്കറ്റ് ഈ PC-യിൽ വിശ്വസനീയമല്ല.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>ഈ PC-യിൽ PadForge-ന്റെ USB ഡ്രൈവർ Windows നിരസിച്ചു, Windows-ന്റെ സ്വന്തം WinUSB ഡ്രൈവറും കൺട്രോളറിനെ സ്വീകരിച്ചില്ല.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation കൺട്രോളറുകൾക്കുള്ള ബ്ലൂടൂത്ത് ഡ്രൈവർ ഇൻസ്റ്റാൾ ചെയ്യാനായില്ല.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>ബ്ലൂടൂത്ത് റേഡിയോ ലഭ്യമല്ല. ബ്ലൂടൂത്ത് ഓൺ ചെയ്ത് വീണ്ടും ശ്രമിക്കുക. വയർലെസ് പ്ലേയ്ക്ക് മാത്രമേ ജോടിയാക്കൽ ആവശ്യമുള്ളൂ. കേബിൾ ഘടിപ്പിച്ച കൺട്രോളർ അതില്ലാതെ പ്രവർത്തിക്കും.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ജോടിയാക്കൽ പൂർത്തിയായില്ല. പരാജയപ്പെട്ട ഘട്ടം മുകളിൽ കാണിച്ചിരിക്കുന്നു.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows-ന് അതിന്റെ ബ്ലൂടൂത്ത് ഡ്രൈവർ വീണ്ടും ലോഡ് ചെയ്യാനായില്ല, കാരണം നീക്കം ചെയ്ത ബ്ലൂടൂത്ത് ഉപകരണം ഇപ്പോഴും തുറന്നുവെച്ചിരിക്കുന്നത് ഇവയാണ്: {0}. ഓരോന്നും അടയ്ക്കുകയോ റീസ്റ്റാർട്ട് ചെയ്യുകയോ ചെയ്ത ശേഷം വീണ്ടും ശ്രമിക്കുക.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows-ന് അതിന്റെ ബ്ലൂടൂത്ത് ഡ്രൈവർ വീണ്ടും ലോഡ് ചെയ്യാനായില്ല, കാരണം ഒരു പ്രോഗ്രാം നീക്കം ചെയ്ത ബ്ലൂടൂത്ത് ഉപകരണം ഇപ്പോഴും തുറന്നുവെച്ചിരിക്കുന്നു. ശബ്ദം പ്ലേ ചെയ്യുന്നതോ ബ്ലൂടൂത്ത് ഉപയോഗിക്കുന്നതോ ആയ പ്രോഗ്രാമുകൾ അടച്ച ശേഷം വീണ്ടും ശ്രമിക്കുക.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>അടയ്ക്കുക</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ടാഗുകൾ</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>റീഡറിൽ ഒരു ടാഗ് ടാപ്പ് ചെയ്ത് അതിന് പേര് നൽകുക. അത് നിങ്ങൾക്ക് മാപ്പ് ചെയ്യാവുന്ന ഒരു ബട്ടണാകും.</value></data>
@@ -5189,7 +5192,7 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>ശേഷിച്ച “{0}” ലെയർ എൻട്രി നീക്കം ചെയ്യണോ? നിങ്ങളുടെ ബേസ് മാപ്പിംഗുകളും മാക്രോകളും മാറ്റമില്ലാതെ തുടരും.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>നിലനിർത്തുക</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>പഴയ ഡ്രൈവർ ക്ലീനപ്പ്</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 HIDMaestro ഉപയോഗിക്കുന്നു, ഇനി ഈ പഴയ ഡ്രൈവർ (ഡ്രൈവറുകൾ) ആവശ്യമില്ല: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro ഉപയോഗിക്കുന്നു, ഇനി ഈ പഴയ ഡ്രൈവർ (ഡ്രൈവറുകൾ) ആവശ്യമില്ല: {0}.
 
 PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ്യണോ? ഇതിന് എലവേഷൻ ആവശ്യമാണ്, അൽപ്പസമയം എടുത്തേക്കാം.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>ക്ലീനപ്പിനിടെ ഒരു പിശക് ഉണ്ടായി: {0}</value></data>
@@ -6159,7 +6162,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>നിശ്ചിത സമയത്തേക്ക്</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>നിർത്തുന്നതുവരെ</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>സമയം</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>ഈ സ്ലോട്ടിലെ എല്ലാ DualSense, DualSense Edge കൺട്രോളറുകളിലും പ്ലേ ചെയ്യുന്നു. ഗെയിമിന്റെ സ്വന്തം ട്രിഗർ ഇഫക്റ്റിനും ഒരു ഗെയിം മോഡിന്റേതിനും മുൻഗണനയുണ്ട്, ഇഫക്റ്റ് അവസാനിക്കുമ്പോൾ അഡാപ്റ്റീവ് ട്രിഗറുകൾ കാർഡിലെ ക്രമീകരണം തിരിച്ചുവരും. സോണുകൾ വിശ്രമത്തിൽ 0 മുതൽ പൂർണ്ണ വലിവിൽ 9 വരെയാണ്. വില്ല്, കുതിച്ചോട്ടം, യന്ത്രം എന്നിവ ഔദ്യോഗിക DualSense ഇഫക്റ്റുകളല്ല, ഒരു ഫേംവെയർ അപ്ഡേറ്റ് അവ നീക്കം ചെയ്തേക്കാം. അഡാപ്റ്റീവ് ട്രിഗർ വൈബ്രേഷനുകൾ പരിവർത്തനം ചെയ്യുക ഓണാക്കിയ Xbox കൺട്രോളറുകൾ വൈബ്രേറ്റ് ഇഫക്റ്റുകൾ ട്രിഗർ റംബിളായി അനുഭവിക്കുന്നു.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>ഈ സ്ലോട്ടിലെ എല്ലാ DualSense, DualSense Edge, Flydigi Apex കൺട്രോളറുകളിലും പ്ലേ ചെയ്യുന്നു. ഗെയിമിന്റെ സ്വന്തം ട്രിഗർ ഇഫക്റ്റിനും ഒരു ഗെയിം മോഡിന്റേതിനും മുൻഗണനയുണ്ട്, ഇഫക്റ്റ് അവസാനിക്കുമ്പോൾ അഡാപ്റ്റീവ് ട്രിഗറുകൾ കാർഡിലെ ക്രമീകരണം തിരിച്ചുവരും. സോണുകൾ വിശ്രമത്തിൽ 0 മുതൽ പൂർണ്ണ വലിവിൽ 9 വരെയാണ്. വില്ല്, കുതിച്ചോട്ടം, യന്ത്രം എന്നിവ ഔദ്യോഗിക DualSense ഇഫക്റ്റുകളല്ല, ഒരു ഫേംവെയർ അപ്ഡേറ്റ് അവ നീക്കം ചെയ്തേക്കാം. അഡാപ്റ്റീവ് ട്രിഗർ വൈബ്രേഷനുകൾ പരിവർത്തനം ചെയ്യുക ഓണാക്കിയ Xbox കൺട്രോളറുകൾ വൈബ്രേറ്റ് ഇഫക്റ്റുകൾ ട്രിഗർ റംബിളായി അനുഭവിക്കുന്നു.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1}-ൽ {0}, {2} ms-ന്</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1}-ൽ {0}, അമർത്തിപ്പിടിക്കുമ്പോൾ</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1}-ൽ {0}, നിർത്തുന്നതുവരെ</value></data>

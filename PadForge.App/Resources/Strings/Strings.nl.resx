@@ -711,7 +711,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Bij sluiten naar systeemvak</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge blijft actief als u op Sluiten klikt of Alt+F4 indrukt. Kies Afsluiten in het systeemvakmenu om het programma af te sluiten.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Houd PadForge in het systeemvak wanneer je het venster minimaliseert, in plaats van op de taakbalk.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Houd het venster verborgen wanneer PadForge start. Het draait en wijst toe zoals altijd.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge start in het systeemvak, of geminimaliseerd op de taakbalk als Minimaliseren naar systeemvak uit staat. Het draait en wijst toe zoals altijd.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Start PadForge automatisch wanneer je je aanmeldt bij Windows. Zolang dit aan staat, start PadForge ook zonder de prompt van Windows vanuit een snelkoppeling, een script of een ander programma.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge draait vanuit {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge kon de vergrendeling niet maken die het tot één draaiende kopie beperkt, dus het is niet gestart.</value></data>
@@ -2735,7 +2735,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Vloeiend maken</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Scherm verspreiden over de lampjes van dit apparaat</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows houdt het scherm even vast, dus het licht behoudt zijn laatste kleur.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge kan het scherm op deze pc nu niet lezen en blijft het proberen. Momentopname opslaan in Instellingen legt de reden vast.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge kan het scherm op deze pc nu niet lezen en blijft het proberen. Een momentopname opslaan in Instellingen legt de reden vast.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Beeldscherm herstellen</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Schermgebied herstellen</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Linkerrand herstellen</value></data>
@@ -2922,7 +2922,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Rechtertrigger</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Linker- en rechtertriggermotor verwisselen</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Adaptieve-triggertrillingen vertalen</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Wanneer een game dit slot als virtuele DualSense aanstuurt of een gamemod trigger-effecten verstuurt, worden de trillingsachtige adaptieve-triggereffecten afgespeeld op de impulstriggermotoren van deze controller. Weerstandsachtige effecten hebben geen trillingsequivalent en worden genegeerd.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Wanneer een game dit slot als virtuele DualSense aanstuurt, een gamemod trigger-effecten verstuurt of een macro een Adaptief triggereffect afspeelt, worden de trillingsachtige adaptieve-triggereffecten afgespeeld op de impulstriggermotoren van deze controller. Weerstandsachtige effecten hebben geen trillingsequivalent en worden genegeerd.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} stelt deze triggers in. De instellingen hier komen terug wanneer het stopt.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} verstuurt trigger-effecten. Met Adaptieve-triggertrillingen vertalen ingeschakeld worden de trillingen hier afgespeeld.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} stelt deze lampjes in. De instellingen hier komen terug wanneer het stopt.</value></data>
@@ -4079,10 +4079,13 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Selecteer een apparaat om de instellingen te zien en de invoer te testen.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Geen Bluetooth-adapter beschikbaar. Schakel Bluetooth in en probeer het opnieuw. Koppelen is alleen nodig voor draadloos spelen, met een kabel werkt de controller ook zo.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Koppelen is niet voltooid. De mislukte stap staat hierboven.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows kon zijn Bluetooth-stuurprogramma niet opnieuw laden, omdat een verwijderd Bluetooth-apparaat nog open wordt gehouden door: {0}. Sluit ze af of start ze opnieuw, en probeer het daarna opnieuw.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows kon zijn Bluetooth-stuurprogramma niet opnieuw laden, omdat een programma een verwijderd Bluetooth-apparaat nog open houdt. Sluit programma's die geluid afspelen of Bluetooth gebruiken af en probeer het daarna opnieuw.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Het Bluetooth-stuurprogramma voor PlayStation-controllers kon niet worden geïnstalleerd.</value></data>
   <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Sluit de DualShock 3 aan met een USB-kabel en klik op Koppelen. PadForge schrijft deze PC naar de controller en registreert hem. Koppel na afloop de controller los en druk op de PS-knop om via Bluetooth te verbinden.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Geen DualShock 3 gevonden via USB. Sluit hem aan met een USB-kabel en probeer het opnieuw.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows installeert het USB-stuurprogramma van PadForge voor de DualShock 3 niet, omdat het ondertekeningscertificaat op deze pc niet wordt vertrouwd.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows heeft het USB-stuurprogramma van PadForge op deze pc geweigerd, en ook het eigen WinUSB-stuurprogramma van Windows heeft de controller niet overgenomen.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Klaar. Koppel de controller los en druk op de PS-knop. Hij verschijnt dan in je apparatenlijst.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>De controller wordt ingesteld. Houd hem via USB aangesloten.</value></data>
   <data name="Engine_Forging" xml:space="preserve"><value>Smeden</value></data>
@@ -5276,7 +5279,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Overgebleven laagvermelding "{0}" verwijderen? Je Base-toewijzingen en macro’s blijven onaangetast.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Behouden</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Oude stuurprogramma's opruimen</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 gebruikt HIDMaestro en heeft de volgende oude stuurprogramma's niet meer nodig: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge gebruikt HIDMaestro en heeft de volgende oude stuurprogramma's niet meer nodig: {0}.
 
 Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en het kan even duren.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Er is een fout opgetreden bij het opruimen: {0}</value></data>
@@ -6299,7 +6302,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Gedurende een ingestelde tijd</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Tot gestopt</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Tijd</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Speelt af op elke DualSense en DualSense Edge in dit slot. Het eigen triggereffect van een game en dat van een gamemod gaan voor, en de instelling van de kaart Adaptieve triggers keert terug als het effect eindigt. Zones lopen van 0 in rust tot 9 bij volledig indrukken. Boog, Galop en Machine zijn geen officiële DualSense-effecten en een firmware-update kan ze verwijderen. Bij Xbox-controllers voelen de trillende effecten als triggertrilling als de schakelaar Adaptieve-triggertrillingen vertalen aan staat.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Speelt af op elke DualSense, DualSense Edge en Flydigi Apex in dit slot. Het eigen triggereffect van een game en dat van een gamemod gaan voor, en de instelling van de kaart Adaptieve triggers keert terug als het effect eindigt. Zones lopen van 0 in rust tot 9 bij volledig indrukken. Boog, Galop en Machine zijn geen officiële DualSense-effecten en een firmware-update kan ze verwijderen. Bij Xbox-controllers voelen de trillende effecten als triggertrilling als de schakelaar Adaptieve-triggertrillingen vertalen aan staat.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} op {1} gedurende {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} op {1} zolang ingedrukt</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} op {1} tot gestopt</value></data>

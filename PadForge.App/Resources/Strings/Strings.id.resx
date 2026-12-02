@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Tutup ke baki sistem</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge tetap berjalan saat Anda mengeklik Tutup atau menekan Alt+F4. Gunakan Keluar di menu baki sistem untuk keluar.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Menaruh PadForge di area pemberitahuan saat Anda memperkecil jendela, bukan di bilah tugas.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Jendela tetap tersembunyi saat PadForge dimulai. PadForge berjalan dan memetakan seperti biasa.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge dimulai di baki sistem, atau diperkecil di bilah tugas saat Perkecil ke baki sistem nonaktif. PadForge berjalan dan memetakan seperti biasa.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Mulai PadForge secara otomatis saat Anda masuk ke Windows. Selama ini aktif, PadForge juga dimulai tanpa permintaan Windows dari pintasan, skrip, atau program lain.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge berjalan dari {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge tidak dapat membuat kunci yang membatasinya pada satu salinan yang berjalan, jadi PadForge tidak dimulai.</value></data>
@@ -1909,7 +1909,7 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Pelatuk kanan</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Tukar motor pelatuk kiri dan kanan</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Terjemahkan getaran pelatuk adaptif</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Saat game menggerakkan slot ini sebagai DualSense virtual, atau mod game mengirim efek pelatuk, efek pelatuk adaptif bergaya getaran dimainkan pada motor pelatuk impuls kontroler ini. Efek bergaya hambatan tidak memiliki padanan getaran dan diabaikan.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Saat game menggerakkan slot ini sebagai DualSense virtual, mod game mengirim efek pelatuk, atau makro memainkan Efek pelatuk adaptif, efek pelatuk adaptif bergaya getaran dimainkan pada motor pelatuk impuls kontroler ini. Efek bergaya hambatan tidak memiliki padanan getaran dan diabaikan.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} sedang mengatur pelatuk ini. Pengaturan di sini berlaku kembali saat itu berhenti.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} mengirim efek pelatuk. Dengan Terjemahkan getaran pelatuk adaptif aktif, getarannya dimainkan di sini.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} sedang mengatur lampu ini. Pengaturan di sini berlaku kembali saat itu berhenti.</value></data>
@@ -4638,9 +4638,12 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Siap. Cabut kontroler dan tekan tombol PS. Kontroler akan muncul di daftar perangkat Anda.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Tidak ditemukan DualShock 3 di USB. Sambungkan dengan kabel USB dan coba lagi.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows tidak mau menginstal driver USB PadForge untuk DualShock 3, karena sertifikat penandatanganannya tidak dipercaya di PC ini.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows menolak driver USB PadForge di PC ini, dan driver WinUSB bawaan Windows juga tidak mengambil alih kontroler.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Driver Bluetooth untuk kontroler PlayStation tidak dapat diinstal.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Tidak ada radio Bluetooth yang tersedia. Nyalakan Bluetooth dan coba lagi. Penyandingan hanya diperlukan untuk bermain nirkabel. Kontroler yang tersambung dengan kabel berfungsi tanpa penyandingan.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Penyandingan tidak selesai. Langkah yang gagal ditampilkan di atas.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows tidak dapat memuat ulang driver Bluetooth, karena perangkat Bluetooth yang dilepas masih ditahan terbuka oleh: {0}. Tutup atau mulai ulang masing-masing, lalu coba lagi.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows tidak dapat memuat ulang driver Bluetooth, karena sebuah program masih menahan perangkat Bluetooth yang dilepas tetap terbuka. Tutup program yang memutar suara atau memakai Bluetooth, lalu coba lagi.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tutup</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tempelkan tag ke pembaca lalu beri nama. Tag itu menjadi tombol yang bisa dipetakan.</value></data>
@@ -5312,7 +5315,7 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Hapus entri lapisan "{0}" yang tersisa? Pemetaan dan makro Dasar Anda tidak akan disentuh.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Pertahankan</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Pembersihan driver lama</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 memakai HIDMaestro dan tidak lagi memerlukan driver lama: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge memakai HIDMaestro dan tidak lagi memerlukan driver lama: {0}.
 
 Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerlukan hak administrator dan mungkin memakan waktu sejenak.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Pembersihan mengalami kesalahan: {0}</value></data>
@@ -6324,7 +6327,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Selama waktu tertentu</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Sampai dihentikan</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Waktu</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Diputar pada setiap DualSense dan DualSense Edge di slot ini. Efek pelatuk dari game itu sendiri dan dari mod game didahulukan, dan pengaturan kartu Pelatuk adaptif kembali saat efek berakhir. Zona berkisar dari 0 saat diam sampai 9 saat ditarik penuh. Busur, Berlari kencang, dan Mesin bukan efek resmi DualSense, dan pembaruan firmware bisa menghapusnya. Kontroler Xbox dengan Terjemahkan getaran pelatuk adaptif aktif merasakan efek getar sebagai getaran pelatuk.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Diputar pada setiap DualSense, DualSense Edge, dan Flydigi Apex di slot ini. Efek pelatuk dari game itu sendiri dan dari mod game didahulukan, dan pengaturan kartu Pelatuk adaptif kembali saat efek berakhir. Zona berkisar dari 0 saat diam sampai 9 saat ditarik penuh. Busur, Berlari kencang, dan Mesin bukan efek resmi DualSense, dan pembaruan firmware bisa menghapusnya. Kontroler Xbox dengan Terjemahkan getaran pelatuk adaptif aktif merasakan efek getar sebagai getaran pelatuk.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} pada {1} selama {2} md</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} pada {1} selama ditahan</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} pada {1} sampai dihentikan</value></data>

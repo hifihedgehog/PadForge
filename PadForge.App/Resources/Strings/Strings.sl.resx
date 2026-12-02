@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Zapri v območje za obvestila</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge se izvaja naprej, ko kliknete „Zapri“ ali pritisnete Alt+F4. Za izhod uporabite ukaz „Izhod“ v meniju območja za obvestila.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ko pomanjšate okno, PadForge ostane v območju za obvestila namesto v opravilni vrstici.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Ob zagonu programa PadForge naj okno ostane skrito. Program se izvaja in preslikuje kot običajno.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Zažene PadForge v območju za obvestila ali pomanjšan v opravilni vrstici, kadar je izklopljeno Pomanjšaj v območje za obvestila. Program se izvaja in preslikuje kot običajno.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Samodejno zaženi PadForge, ko se vpišete v Windows. Dokler je to vklopljeno, se PadForge zažene tudi brez poziva sistema Windows, iz bližnjice, skripte ali drugega programa.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge se izvaja iz {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ni mogel ustvariti ključavnice, ki omogoča samo en zagnan izvod, zato se ni zagnal.</value></data>
@@ -1909,7 +1909,7 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Desni sprožilec</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Zamenjaj motorja levega in desnega sprožilca</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Pretvori vibracije prilagodljivih sprožilcev</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ko igra to režo upravlja kot navidezni DualSense ali ko modifikacija igre pošilja učinke sprožilcev, se vibracijski učinki prilagodljivih sprožilcev predvajajo na motorjih impulznih sprožilcev tega krmilnika. Učinki upora nimajo vibracijske ustreznice in so prezrti.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ko igra to režo upravlja kot navidezni DualSense, modifikacija igre pošilja učinke sprožilcev ali makro predvaja Učinek prilagodljivega sprožilca, se vibracijski učinki prilagodljivih sprožilcev predvajajo na motorjih impulznih sprožilcev tega krmilnika. Učinki upora nimajo vibracijske ustreznice in so prezrti.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} nastavlja te sprožilce. Nastavitve tukaj se vrnejo, ko neha.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} pošilja učinke sprožilcev. Če je vklopljeno Pretvori vibracije prilagodljivih sprožilcev, se njihove vibracije predvajajo tukaj.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} nastavlja te lučke. Nastavitve tukaj se vrnejo, ko neha.</value></data>
@@ -4638,9 +4638,12 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Pripravljeno. Izključite krmilnik in pritisnite gumb PS. Prikazal se bo na seznamu naprav.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Na USB ni bilo najdenega krmilnika DualShock 3. Povežite ga s kablom USB in poskusite znova.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows ne bo namestil gonilnika USB programa PadForge za DualShock 3, ker njegovo potrdilo za podpisovanje na tem računalniku ni zaupanja vredno.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows je zavrnil gonilnik USB programa PadForge v tem računalniku, krmilnika pa ni prevzel niti gonilnik WinUSB, ki je del sistema Windows.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Gonilnika Bluetooth za krmilnike PlayStation ni bilo mogoče namestiti.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Radio Bluetooth ni na voljo. Vklopite Bluetooth in poskusite znova. Seznanjanje je potrebno le za brezžično igranje. Krmilnik, povezan s kablom, deluje tudi brez njega.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Seznanjanje se ni dokončalo. Korak, ki ni uspel, je prikazan zgoraj.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ni mogel znova naložiti gonilnika Bluetooth, ker odstranjeno napravo Bluetooth še vedno drži odprto: {0}. Zaprite ali znova zaženite vsakega od njih in poskusite znova.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ni mogel znova naložiti gonilnika Bluetooth, ker neki program še vedno drži odprto odstranjeno napravo Bluetooth. Zaprite programe, ki predvajajo zvok ali uporabljajo Bluetooth, in poskusite znova.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Zapri</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Oznake NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Oznako prislonite na bralnik in jo poimenujte. Postane gumb, ki ga lahko preslikate.</value></data>
@@ -5265,7 +5268,7 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Vibriranje igre in povratno silo, ki ju prejme ta navidezni krmilnik, predvaja kot nizkofrekvenčne tone na izbranem zvočnem izhodu. Izklop ohrani vse nastavitve.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Ponastavi usmerjanje vibriranja</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Izhodna naprava</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Predvajalna naprava, ki prejema tone vibriranja. Sistemska privzeta naprava sledi privzeti predvajalni napravi sistema Windows. Če izbrana naprava izgine, zvok ostane izklopljen, dokler se ne vrne.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Predvajalna naprava, ki prejema tone vibriranja. Privzeto v sistemu sledi privzeti predvajalni napravi sistema Windows. Če izbrana naprava izgine, zvok ostane izklopljen, dokler se ne vrne.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Ponastavi izhodno napravo</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Zvočni izhod ne deluje.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Predvajanje na {0}.</value></data>
@@ -5312,7 +5315,7 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Ali želite odstraniti preostali vnos plasti „{0}“? Vaše preslikave in makri v osnovi ostanejo nedotaknjeni.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Ohrani</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Čiščenje starejših gonilnikov</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 uporablja HIDMaestro in ne potrebuje več starejših gonilnikov: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge uporablja HIDMaestro in ne potrebuje več starejših gonilnikov: {0}.
 
 Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lahko traja nekaj trenutkov.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Pri čiščenju je prišlo do napake: {0}</value></data>
@@ -6324,7 +6327,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Določen čas</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Do ustavitve</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Čas</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Predvaja se na vseh krmilnikih DualSense in DualSense Edge v tej reži. Lasten učinek sprožilca igre in učinek modifikacije igre imata prednost, nastavitev na kartici Prilagodljivi sprožilci pa se vrne, ko se učinek konča. Cone potekajo od 0 pri mirovanju do 9 pri polnem pritisku. Lok, Galop in Stroj niso uradni učinki DualSense, zato bi jih posodobitev vdelane programske opreme lahko odstranila. Krmilniki Xbox z vklopljeno možnostjo Pretvori vibracije prilagodljivih sprožilcev vibrirajoče učinke začutijo kot vibriranje sprožilcev.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Predvaja se na vseh krmilnikih DualSense, DualSense Edge in Flydigi Apex v tej reži. Lasten učinek sprožilca igre in učinek modifikacije igre imata prednost, nastavitev na kartici Prilagodljivi sprožilci pa se vrne, ko se učinek konča. Cone potekajo od 0 pri mirovanju do 9 pri polnem pritisku. Lok, Galop in Stroj niso uradni učinki DualSense, zato bi jih posodobitev vdelane programske opreme lahko odstranila. Krmilniki Xbox z vklopljeno možnostjo Pretvori vibracije prilagodljivih sprožilcev vibrirajoče učinke začutijo kot vibriranje sprožilcev.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}, sprožilec: {1}, {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}, sprožilec: {1}, med držanjem</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}, sprožilec: {1}, do ustavitve</value></data>

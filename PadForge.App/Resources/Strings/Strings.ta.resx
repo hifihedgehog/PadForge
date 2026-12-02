@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>சிஸ்டம் டிரேக்கு மூடு</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>மூடு என்பதைக் கிளிக் செய்தாலும் Alt+F4 அழுத்தினாலும் PadForge இயங்கிக்கொண்டே இருக்கும். வெளியேற, சிஸ்டம் டிரே மெனுவில் உள்ள வெளியேறு என்பதைப் பயன்படுத்தவும்.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>சாளரத்தைச் சிறிதாக்கும்போது PadForge-ஐப் பணிப்பட்டியில் அல்லாமல் அறிவிப்புப் பகுதியில் வைத்திருக்கும்.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge தொடங்கும்போது சாளரத்தை மறைத்து வைத்திருக்கும். அது வழக்கம்போல் இயங்கி மேப் செய்யும்.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge தொடங்கும்போது சாளரம் சிஸ்டம் டிரேயில் இருக்கும், சிஸ்டம் டிரேக்குச் சிறிதாக்கு அணைந்திருந்தால் டாஸ்க்பாரில் சிறிதாக்கப்பட்டிருக்கும். அது வழக்கம்போல் இயங்கி மேப் செய்யும்.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>நீங்கள் Windows-இல் உள்நுழையும்போது PadForge-ஐத் தானாகத் தொடங்கும். இது இயக்கத்தில் இருக்கும்போது, ஒரு குறுக்குவழி, ஸ்கிரிப்ட் அல்லது வேறொரு நிரலிலிருந்தும் Windows-இன் கேள்வி இல்லாமல் PadForge தொடங்கும்.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} இலிருந்து இயங்குகிறது.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge-ஆல் ஒரு நேரத்தில் ஒரு நகலை மட்டும் இயங்க வைக்கும் பூட்டை உருவாக்க முடியவில்லை, எனவே அது தொடங்கவில்லை.</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>வலது டிரிகர்</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>இடது மற்றும் வலது டிரிகர் மோட்டார்களை இடமாற்று</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>அடாப்டிவ் டிரிகர் அதிர்வுகளை மாற்று</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ஒரு கேம் இந்த ஸ்லாட்டை மெய்நிகர் DualSense ஆக இயக்கும்போது அல்லது கேம் மோட் டிரிகர் விளைவுகளை அனுப்பும்போது, அதிர்வு வகை அடாப்டிவ் டிரிகர் விளைவுகள் இந்தக் கட்டுப்படுத்தியின் இம்பல்ஸ் டிரிகர் மோட்டார்களில் இயங்கும். எதிர்ப்பு வகை விளைவுகளுக்கு இணையான அதிர்வு இல்லை, அவை புறக்கணிக்கப்படும்.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ஒரு கேம் இந்த ஸ்லாட்டை மெய்நிகர் DualSense ஆக இயக்கும்போது, கேம் மோட் டிரிகர் விளைவுகளை அனுப்பும்போது அல்லது மேக்ரோ அடாப்டிவ் டிரிகர் விளைவை இயக்கும்போது, அதிர்வு வகை அடாப்டிவ் டிரிகர் விளைவுகள் இந்தக் கட்டுப்படுத்தியின் இம்பல்ஸ் டிரிகர் மோட்டார்களில் இயங்கும். எதிர்ப்பு வகை விளைவுகளுக்கு இணையான அதிர்வு இல்லை, அவை புறக்கணிக்கப்படும்.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} இந்த டிரிகர்களை அமைக்கிறது. அது நிற்கும்போது இங்குள்ள அமைப்புகள் திரும்பும்.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} டிரிகர் விளைவுகளை அனுப்புகிறது. அடாப்டிவ் டிரிகர் அதிர்வுகளை மாற்று இயக்கத்தில் இருந்தால், அவற்றின் அதிர்வுகள் இங்கே இயங்கும்.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} இந்த விளக்குகளை அமைக்கிறது. அது நிற்கும்போது இங்குள்ள அமைப்புகள் திரும்பும்.</value></data>
@@ -4638,9 +4638,12 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Ds3Pair_Success" xml:space="preserve"><value>தயார். கட்டுப்படுத்தியைக் கழற்றி PS பொத்தானை அழுத்தவும். அது உங்கள் சாதனப் பட்டியலில் தோன்றும்.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-யில் DualShock 3 எதுவும் கிடைக்கவில்லை. USB கேபிள் மூலம் அதை இணைத்து மீண்டும் முயலவும்.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>DualShock 3-க்கான PadForge-இன் USB இயக்கியை Windows நிறுவாது, ஏனெனில் அதன் கையொப்பச் சான்றிதழ் இந்த PC-யில் நம்பகமானதாக இல்லை.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>இந்த PC-யில் PadForge-இன் USB இயக்கியை Windows நிராகரித்தது, Windows-இன் சொந்த WinUSB இயக்கியும் கட்டுப்படுத்தியை ஏற்கவில்லை.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation கட்டுப்படுத்திகளுக்கான Bluetooth இயக்கியை நிறுவ முடியவில்லை.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetooth ரேடியோ எதுவும் கிடைக்கவில்லை. Bluetooth-ஐ ஆன் செய்து மீண்டும் முயலவும். வயர்லெஸ் முறையில் விளையாடுவதற்கு மட்டுமே இணைசேர்ப்பு தேவை. கேபிள் மூலம் இணைக்கப்பட்ட கட்டுப்படுத்தி அது இல்லாமலே வேலை செய்யும்.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>இணைசேர்ப்பு முடியவில்லை. தோல்வியடைந்த படி மேலே காட்டப்பட்டுள்ளது.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows-ஆல் தனது Bluetooth இயக்கியை மீண்டும் ஏற்ற முடியவில்லை, ஏனெனில் அகற்றப்பட்ட ஒரு Bluetooth சாதனத்தை இவை இன்னும் திறந்து வைத்துள்ளன: {0}. ஒவ்வொன்றையும் மூடவும் அல்லது மீண்டும் தொடங்கவும், பிறகு மீண்டும் முயலவும்.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows-ஆல் தனது Bluetooth இயக்கியை மீண்டும் ஏற்ற முடியவில்லை, ஏனெனில் அகற்றப்பட்ட Bluetooth சாதனத்தை ஒரு நிரல் இன்னும் திறந்து வைத்துள்ளது. ஒலி இயக்கும் அல்லது Bluetooth பயன்படுத்தும் நிரல்களை மூடிவிட்டு, மீண்டும் முயலவும்.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>மூடு</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC டேக்குகள்</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>ரீடரில் ஒரு டேக்கைத் தட்டி அதற்குப் பெயரிடுங்கள். அது நீங்கள் மேப் செய்யக்கூடிய பொத்தானாகும்.</value></data>
@@ -5312,7 +5315,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>மீதமுள்ள "{0}" அடுக்குப் பதிவை அகற்றவா? உங்கள் அடிப்படை மேப்பிங்குகளும் மேக்ரோக்களும் தொடப்படாது.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>வைத்திரு</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>மரபு இயக்கிச் சுத்தம்</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 HIDMaestro-ஐப் பயன்படுத்துகிறது, மரபு இயக்கிகள் இனி தேவையில்லை: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro-ஐப் பயன்படுத்துகிறது, மரபு இயக்கிகள் இனி தேவையில்லை: {0}.
 
 PadForge இப்போதே அவற்றை நிறுவல் நீக்க வேண்டுமா? இதற்கு நிர்வாகி அனுமதி தேவை, சிறிது நேரம் ஆகலாம்.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>சுத்தம் செய்யும்போது பிழை ஏற்பட்டது: {0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>குறிப்பிட்ட நேரத்திற்கு</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>நிறுத்தும் வரை</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>நேரம்</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>இந்த ஸ்லாட்டில் உள்ள ஒவ்வொரு DualSense மற்றும் DualSense Edge-லும் இயங்கும். கேமின் சொந்த டிரிகர் விளைவும் கேம் மோடின் விளைவும் முன்னுரிமை பெறும், விளைவு முடிந்ததும் அடாப்டிவ் டிரிகர்கள் கார்டின் அமைப்பு திரும்பும். மண்டலங்கள் ஓய்வில் 0 முதல் முழு இழுப்பில் 9 வரை செல்லும். வில், குதிரை ஓட்டம், இயந்திரம் ஆகியவை அதிகாரப்பூர்வ DualSense விளைவுகள் அல்ல, நிலைபொருள் புதுப்பிப்பு அவற்றை நீக்கக்கூடும். அடாப்டிவ் டிரிகர் அதிர்வுகளை மாற்று இயக்கப்பட்ட Xbox கட்டுப்படுத்திகள் அதிர்வு விளைவுகளை டிரிகர் அதிர்வாக உணரும்.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>இந்த ஸ்லாட்டில் உள்ள ஒவ்வொரு DualSense, DualSense Edge மற்றும் Flydigi Apex-லும் இயங்கும். கேமின் சொந்த டிரிகர் விளைவும் கேம் மோடின் விளைவும் முன்னுரிமை பெறும், விளைவு முடிந்ததும் அடாப்டிவ் டிரிகர்கள் கார்டின் அமைப்பு திரும்பும். மண்டலங்கள் ஓய்வில் 0 முதல் முழு இழுப்பில் 9 வரை செல்லும். வில், குதிரை ஓட்டம், இயந்திரம் ஆகியவை அதிகாரப்பூர்வ DualSense விளைவுகள் அல்ல, நிலைபொருள் புதுப்பிப்பு அவற்றை நீக்கக்கூடும். அடாப்டிவ் டிரிகர் அதிர்வுகளை மாற்று இயக்கப்பட்ட Xbox கட்டுப்படுத்திகள் அதிர்வு விளைவுகளை டிரிகர் அதிர்வாக உணரும்.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1}: {0}, {2} ms-க்கு</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1}: {0}, பிடித்திருக்கும் வரை</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1}: {0}, நிறுத்தும் வரை</value></data>

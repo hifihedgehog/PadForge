@@ -627,7 +627,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Klosem i go long sistem tre</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge i stap ron taem yu klik Klos o presem Alt+F4. Yusum Aot long menu blong sistem tre blong finisim.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Kipim PadForge long ples blong notis taem yu mekem windo i smol, i no long taskba.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kipim windo i haed taem PadForge i stat. Hem i ron mo i mapem olsem oltaem.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge i stat long sistem tre, o i stat smol long taskba taem Mekem i smol i go long sistem tre i of. Hem i ron mo i mapem olsem oltaem.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Statem PadForge hem wan taem yu saen long Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge i ran long {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge i no save mekem lok we i kipim wan kopi nomo i ran, ale hem i no stat.</value></data>
@@ -1178,7 +1178,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Raet triga</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Jenisim ples blong mota blong Lef triga mo Raet triga</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Tanem seksek blong Adaptive triga</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Taem wan gem i yusum slot ia olsem wan virtual DualSense, o wan mod blong gem i sendem efek blong triga, ol efek blong adaptive triga we oli seksek oli plei long ol mota blong impulse triga blong kontrola ia. Ol efek we oli pusum triga i gobak oli no gat seksek we i sem olsem, ale oli no plei.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Taem wan gem i yusum slot ia olsem wan virtual DualSense, wan mod blong gem i sendem efek blong triga, o wan makro i pleim Efek blong adaptiv triga, ol efek blong adaptive triga we oli seksek oli plei long ol mota blong impulse triga blong kontrola ia. Ol efek we oli pusum triga i gobak oli no gat seksek we i sem olsem, ale oli no plei.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} i stap setem ol triga ia. Ol seting long ples ia bambae oli kambak taem hem i stop.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} i sendem ol efek blong triga. Taem Tanem seksek blong Adaptive triga i on, seksek blong olgeta i plei long ples ia.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} i stap setem ol laet ia. Ol seting long ples ia bambae oli kambak taem hem i stop.</value></data>
@@ -3308,9 +3308,12 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Hem i redi. Tekemaot kebol mo presem PS baton. Bambae i kamaot long lis blong divaes blong yu.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>I no faenem DualShock 3 long USB. Konektem wetem wan USB kebol mo traem bakegen.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows bambae i no instolem USB draeva blong PadForge blong DualShock 3, from setifiket blong saen blong hem i no trastem long PC ia.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows i no akseptem USB draeva blong PadForge long PC ia, mo WinUSB draeva blong Windows hem wan tu i no tekem kontrola.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PadForge i no save instolem Bluetooth draeva blong ol PlayStation kontrola.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>I no gat Bluetooth radio. Openem Bluetooth mo traem bakegen. Yu nidim joen nomo blong plei we i no gat waea. Wan kontrola we i konek wetem kebol i wok we i no nidim.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Joenem i no finis. Step we i no wok i stap antap.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows i no save lodem bakegen Bluetooth draeva blong hem, from wan Bluetooth divaes we i aot i stap open yet long: {0}. Klosem o statem bakegen evriwan, afta traem bakegen.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows i no save lodem bakegen Bluetooth draeva blong hem, from wan program i holem yet wan Bluetooth divaes we i aot i stap open. Klosem ol program we oli plei saon o oli yusum Bluetooth, afta traem bakegen.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Klosem</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ol NFC tag</value></data>
   <data name="Nfc_TapPrompt" xml:space="preserve"><value>Tajem wan tag long rida.</value></data>
@@ -3791,7 +3794,7 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Tekemaot layer “{0}” we i stap yet? Ol mapping mo makro blong Base blong yu bambae oli no jenis.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Kipim</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Klinim ol olfala draeva</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 i yusum HIDMaestro mo i no nidim ol olfala draeva ia: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge i yusum HIDMaestro mo i no nidim ol olfala draeva ia: {0}.
 
 Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i save tekem smol taem.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Wan rong i kamaot taem i stap klinim: {0}</value></data>
@@ -4560,7 +4563,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Blong wan taem we yu setem</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Kasem we i stop</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Taem</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>I pleim long evri DualSense mo DualSense Edge long slot ia. Efek blong triga blong gem mo blong mod blong gem oli kam fastaem, mo seting blong kad Adaptive triga i kambak taem efek i finis. Ol zon oli go long 0 taem i res kasem 9 taem yu pulum olgeta. Bow, Hos i ron mo Machine oli no ofisol efek blong DualSense, mo wan apdet blong fomwea i save tekemaot olgeta. Ol Xbox kontrola we Tanem seksek blong Adaptive triga i on oli filim ol efek blong seksek olsem seksek long triga.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>I pleim long evri DualSense, DualSense Edge mo Flydigi Apex long slot ia. Efek blong triga blong gem mo blong mod blong gem oli kam fastaem, mo seting blong kad Adaptive triga i kambak taem efek i finis. Ol zon oli go long 0 taem i res kasem 9 taem yu pulum olgeta. Bow, Hos i ron mo Machine oli no ofisol efek blong DualSense, mo wan apdet blong fomwea i save tekemaot olgeta. Ol Xbox kontrola we Tanem seksek blong Adaptive triga i on oli filim ol efek blong seksek olsem seksek long triga.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} long {1} blong {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} long {1} taem yu holem</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} long {1} kasem we i stop</value></data>

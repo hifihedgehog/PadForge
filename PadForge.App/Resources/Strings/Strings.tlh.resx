@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>vep yoSDaq yISoQmoH</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>SoQmoH leQ DarISDI' ghap Alt+F4 Da'uyDI', PadForge yIQapmoHtaH. bupmeH, vep yoS HIDjolevDaq 'elHa' yIlo'.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Qorwagh DamachmoHDI', vep yoSDaq PadForge yIpol, Qu' naQDaq yIpolQo'.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>taghDI' PadForge, Qorwagh yISo'taH. motlh Qap 'ej nel.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>taghDI' PadForge, vep yoSDaq Qorwagh yIpol, pagh vep yoSDaq yImachmoH chu'Ha'lu'chugh, Qu' naQDaq Qorwagh yImachmoH. motlh Qap 'ej nel.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows DangaQHa'moHDI', PadForge yItagh. Dochvam chu'taHvIS, qIghvo', ghItlhvo' latlh nIqHomvo' ghap PadForge taghlu'DI', Windows yu'meH Qorwagh 'anglu'be'.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>{0} Daq Qap PadForge.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>wa' QaptaHbogh velqa' neH chaw'bogh Durghang chenmoHlaHbe'pu' PadForge, vaj taghbe'.</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>nIH chu'wI'</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>poS chu'wI' nguSDI' nIH chu'wI' nguSDI' je yItam</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>'omlaHbogh chu'wI' waltaHghach yImugh</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>DualSense velqa' lo'taHvIS Daqvam SeHchugh Quj, pagh chu'wI' wanI'mey ngeHchugh Quj choHmoHwI', SeHjanvam Hong chu'wI' nguSDI'meyDaq Qap 'omlaHbogh chu'wI' wanI'mey walbogh. waltaHghach rap ghajbe' 'ombogh wanI'mey. vaj buSHa'lu'.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>DualSense velqa' lo'taHvIS Daqvam SeHchugh Quj, pagh chu'wI' wanI'mey ngeHchugh Quj choHmoHwI', pagh 'omlaHbogh chu'wI' wanI' chu'chugh mIw, SeHjanvam Hong chu'wI' nguSDI'meyDaq Qap 'omlaHbogh chu'wI' wanI'mey walbogh. waltaHghach rap ghajbe' 'ombogh wanI'mey. vaj buSHa'lu'.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>chu'wI'meyvam SeHtaH {0}. mevDI', naDev chegh DuHmey.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>chu'wI' wanI'mey ngeHtaH {0}. 'omlaHbogh chu'wI' waltaHghach yImugh chu'taHvIS, naDev Qap waltaHghachchaj.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>wovmoHwI'meyvam SeHtaH {0}. mevDI', naDev chegh DuHmey.</value></data>
@@ -2167,7 +2167,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>HabmoHghach</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>janvam wovmoHwI'meyDaq jIH yIrIbmoH</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>DaH jIH 'uch Windows, vaj rItlhDaj Qav pol wovmoHwI'.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>DaH De'wI'vamDaq jIH laDlaHbe' PadForge, 'ej nIDtaH. DuHmeyDaq ghu' mIllogh yIpol leQ meq qon.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>DaH De'wI'vamDaq jIH laDlaHbe' PadForge, 'ej nIDtaH. DuHmeyDaq DaH Dotlh yIpol leQ meq qon.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>HaSta yImotlhmoH</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>jIH mIch yImotlhmoH</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>poS HeH yImotlhmoH</value></data>
@@ -4652,9 +4652,12 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Ds3Pair_Success" xml:space="preserve"><value>SuH. SeHjan yIrarHa' 'ej PS leQ yI'uy. jan tetlhlIjDaq nargh.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB lo'lu'taHvIS DualShock 3 tu'lu'be'. USB jaSrob lo'taHvIS yIrar 'ej yInIDqa'.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>DualShock 3 vaD PadForge USB SeHwI' nIqHom jombe' Windows, De'wI'vamDaq Qoyje'Daj voqlu'be'mo'.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>De'wI'vamDaq PadForge USB SeHwI' nIqHom jomQo' Windows, 'ej SeHjan Hevbe' Windows WinUSB SeHwI' nIqHom je.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation SeHjanmey vaD Bluetooth SeHwI' nIqHom jomlaHbe' PadForge.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetooth Se' HablI' tu'lu'be'. Bluetooth yIchu' 'ej yInIDqa'. jaSrob Hutlhbogh QujmeH neH nelnISlu'. SeHjan jaSrob rarbogh nelbe'chugh Qap.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>nelmeH mIw rInbe'. DungDaq mIw lujbogh 'anglu'.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Bluetooth SeHwI' nIqHomDaj chu'qa'laHbe' Windows, Bluetooth jan teqlu'pu'bogh poSmoHtaHmo' nIqHommeyvam: {0}. Hoch yIbup pagh yItaghqa', ghIq yInIDqa'.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Bluetooth SeHwI' nIqHomDaj chu'qa'laHbe' Windows, Bluetooth jan teqlu'pu'bogh poSmoHtaHmo' nIqHom. wab chu'bogh pagh Bluetooth lo'bogh nIqHommey tIbup, ghIq yInIDqa'.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>yISoQmoH</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC permey</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>laDwI'Daq per yIHot 'ej yIpong. leQ DanellaHbogh moj.</value></data>
@@ -5286,7 +5289,7 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>SeHjan velqa'vam Hevbogh Quj jelmoHghach cheghbogh Surma' je chu', wab mejmoHghach wIvlu'pu'bogh Daq pun chaDvay' wabmey rur. Dachu'Ha'DI', DuHmey Hoch pollu'.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>jelmoHghach He yImotlhmoH</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>mejmoHghach jan</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>jelmoHghach wabmey Hevbogh wab chu'wI' jan. pat motlh: Windows wab chu'wI' jan motlh tlha'. jan wIvlu'pu'bogh ngabchugh, cheghpa' chu'Ha'taH wab.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>jelmoHghach wabmey Hevbogh wab chu'wI' jan. De'wI' pat motlh: Windows wab chu'wI' jan motlh tlha'. jan wIvlu'pu'bogh ngabchugh, cheghpa' chu'Ha'taH wab.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>mejmoHghach jan yImotlhmoH</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>QaptaHbe' wab mejmoHghach.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>{0} Daq chu'taH.</value></data>
@@ -5333,7 +5336,7 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>“{0}” patlh ratlhbogh Dateq'a'? Base patlh neltaHghachmeylIj mIwmeylIj je DIch Hotlu'be'.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>yIpol</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>'ISyar SeHwI' nIqHom Say'moHghach</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>HIDMaestro lo' PadForge v3, 'ej 'ISyar SeHwI' nIqHommey poQbe'choH: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>HIDMaestro lo' PadForge, 'ej 'ISyar SeHwI' nIqHommey poQbe'choH: {0}.
 
 DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Say'moHtaHvIS Qagh tu'lu': {0}</value></data>
@@ -6371,7 +6374,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>poH wIvlu'bogh</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>mevmoHlu'pa'</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>poH</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Daqvam DualSense DualSense Edge je Hoch QapmoH. Quj chu'wI' wanI' Quj choHmeH nIqHom wanI' je lo'lu' wa'DIch, 'ej wanI' rInDI' chu'wI'mey 'omlaHbogh 'echletHom DuH chegh. leSDI' 0 'oH mIch, 'ej Hoch Hoqlu'DI' 9 'oH. HurwI', qettaHghach, jo' je DualSense wanI'mey lugh DI'on 'oHbe', 'ej jan nIqHom De' chu' lu'Qaw'laH. Xbox SeHjanmey 'omlaHbogh chu'wI' waltaHghach yImugh chu'lu'pu'DI', chu'wI' jelmoHghach rur waltaHbogh wanI'mey.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Daqvam DualSense DualSense Edge Flydigi Apex je Hoch QapmoH. Quj chu'wI' wanI' Quj choHmeH nIqHom wanI' je lo'lu' wa'DIch, 'ej wanI' rInDI' chu'wI'mey 'omlaHbogh 'echletHom DuH chegh. leSDI' 0 'oH mIch, 'ej Hoch Hoqlu'DI' 9 'oH. HurwI', qettaHghach, jo' je DualSense wanI'mey lugh DI'on 'oHbe', 'ej jan nIqHom De' chu' lu'Qaw'laH. Xbox SeHjanmey 'omlaHbogh chu'wI' waltaHghach yImugh chu'lu'pu'DI', chu'wI' jelmoHghach rur waltaHbogh wanI'mey.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1}Daq {0}, {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1}Daq {0}, 'uylu'taHvIS</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1}Daq {0}, mevmoHlu'pa'</value></data>

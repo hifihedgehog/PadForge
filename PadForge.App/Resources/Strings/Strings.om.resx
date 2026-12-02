@@ -348,7 +348,7 @@
   <data name="Settings_ThemeNew" xml:space="preserve"><value>Teemii haaraa…</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Foddaa</value></data>
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Amala jalqabuu fi xiqqeessuu.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Yeroo PadForge jalqabu foddaa dhokfamee tursi. Akkuma yeroo hundaa hojjeta, ni ramadas.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge system tray keessatti jalqaba, ykn yoo Minimize to System Tray cufame taskbar irratti xiqqeeffamee jalqaba. Akkuma yeroo hundaa hojjeta, ni ramadas.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Yeroo Windows seentu PadForge ofumaan jalqabi.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} irraa hojjeta.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Haaromsa</value></data>
@@ -2190,9 +2190,12 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Qophaa'eera. Kontirolaa baasiitii qabduu PS tuqi. Tarree meeshaa kee keessatti ni mul'ata.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>DualShock 3 USB irratti hin argamne. Keebilii USB'n walqabsiisiitii irra deebi'ii yaali.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows draayivarii USB PadForge kan DualShock 3 hin fe'u, sababni isaas ragaan mallattoo isaa PC kana irratti hin amanamu.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows draayivarii USB PadForge PC kana irratti didee jira, draayivariin WinUSB Windows mataa isaas kontirolaa hin fudhanne.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Draayivariin Bluetooth kontirolaawwan PlayStation fe'amuu hin dandeenye.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Raadiyoon Bluetooth hin jiru. Bluetooth banuun irra deebi'ii yaali. Walqabsiisni kan barbaachisu taphachuu sararaa malee qofaaf. Kontirolaan keebiliin walqabate isa malee ni hojjeta.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Walqabsiisni hin xumuramne. Tarkaanfiin hin milkoofne olitti agarsiifameera.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows draayivarii Bluetooth isaa irra deebi'ee fe'uu hin dandeenye, sababni isaas meeshaan Bluetooth haqame tokko ammallee kanneen kanaan banamee qabameera: {0}. Tokkoon tokkoon isaanii cufi ykn irra deebi'ii jalqabi, achiis irra deebi'ii yaali.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows draayivarii Bluetooth isaa irra deebi'ee fe'uu hin dandeenye, sababni isaas sagantaan tokko ammallee meeshaa Bluetooth haqame banamee qabata. Sagantaalee sagalee taphachiisan ykn Bluetooth fayyadaman cufi, achiis irra deebi'ii yaali.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Cufi</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Taagiiwwan NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Taagii tokko dubbisaa irratti tuqi, maqaas itti kenni. Qabduu ati walqabsiisuu dandeessu ta'a.</value></data>
@@ -2492,6 +2495,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Maakroo fi baafata</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Meeshaa bahiinsaa, chaanaloota, cimina, sagalee mootora tokkoon tokkoof</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Meeshaa bahiinsaa</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Meeshaa taphachiisaa sagalee rumble fudhatu. Durtii sirnaa meeshaa taphachiisaa durtii Windows hordofa. Yoo meeshaan filatame bade, hanga deebi'utti sagaleen cufamee tura.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Meeshaa bahiinsaa deebisi</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Bahiinsi sagalee hojii irra hin jiru.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>{0} irratti taphachiisaa jira.</value></data>
@@ -2524,7 +2528,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Galmee sadarkaa “{0}” hafe haquu barbaaddaa? Walqabsiisawwanii fi maakroolee Base kee hin tuqaman.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Eegi</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Qulqulleessa draayivarii durii</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 HIDMaestro fayyadama, draayivarii durii kana immoo hin barbaachisu: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro fayyadama, draayivarii durii kana immoo hin barbaachisu: {0}.
 
 PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo muraasas fudhachuu danda'a.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Qulqulleessa irratti dogoggorri uumame: {0}</value></data>
@@ -4525,4 +4529,5 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Haaptiksii cuqaasuu dandeessisi deebisi</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Cimina cuqaasuu deebisi</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Cimina tiikii tokkoon tokkoo. 100% irratti Steam Controller 2026 akkuma mataa isaatiin cimina walfakkaatuun tiikii taphachiisa. DualSense ykn DualShock 4 irratti tiikiin mootorota raafama taphaa waliin qooddata, kan lamaan keessaa caalaa cimaan taphata.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge amma PC kana irratti iskiriinii dubbisuu hin danda'u, yaaluu itti fufa. Save a Snapshot Qindaa'ina keessaa sababa galmeessa.</value></data>
 </root>

@@ -1852,9 +1852,12 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Ua sauni. Aveese le uaea o le controller ma ʻoʻomi le faʻamau PS. O le a faʻaali i lau lisi o masini.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>E leai se DualShock 3 na maua i le USB. Faʻafesoʻotaʻi i se uaea USB ma toe taumafai.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>E lē faʻapipiʻi e Windows le driver USB a PadForge mo le DualShock 3, ona e lē faʻatuatuaina lona tusi faʻamaonia saini i lenei PC.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Na teena e Windows le driver USB a PadForge i lenei PC, ma e leʻi taliaina foʻi e le driver WinUSB a Windows lava ia le controller.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Na lē mafai ona faʻapipiʻi le driver Bluetooth mo controller PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>E leai se leitio Bluetooth. Ki le Bluetooth ma toe taumafai. E manaʻomia le pair na o le taʻalo uaealesi. E galue se controller ua fesoʻotaʻi i le uaea e aunoa ma ia.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Na lē uma le pair. O loʻo faʻaali i luga le laasaga na lē manuia.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Na lē mafai e Windows ona toe utaina lona driver Bluetooth, ona o loʻo tatala pea se masini Bluetooth ua aveʻese e: {0}. Tapuni pe toe amata taʻitasi, ona toe taumafai lea.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Na lē mafai e Windows ona toe utaina lona driver Bluetooth, ona o loʻo tatala pea e se polokalame se masini Bluetooth ua aveʻese. Tapuni polokalame e taina ai leo pe faʻaaogā le Bluetooth, ona toe taumafai lea.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tapuni</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Paʻi se tag i le reader ma faʻaigoa. E avea ma faʻamau e mafai ona e faʻafanua.</value></data>
@@ -2654,6 +2657,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Mo se taimi ua seti</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Seʻia taofi</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Taimi</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>E taina i DualSense, DualSense Edge ma Flydigi Apex uma i lenei slot. O le aafiaga trigger a le taaloga lava ia ma le aafiaga a se mod taaloga e muamua, ma e toe foʻi le seti a le kata Adaptive Triggers pe a uma le aafiaga. O sone e amata mai le 0 pe a malolo seʻia oʻo i le 9 pe a toso atoa. O Bow, Galloping ma Machine e lē o ni aafiaga aloaʻia a DualSense, ma e ono aveʻesea e se faʻafouga firmware. O controller Xbox ua ki ai le Translate Adaptive Trigger Vibrations e lagona aafiaga gatete o se gatete o le trigger.</value></data>
   <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Seti Lanu o Ki</value></data>
   <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Faʻamamā Lanu o Ki</value></data>
   <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Faʻamumu ki i se lanu i luga o keyboard ma isi masini e faʻamumu e lenei masini taʻalo faʻafoliga: tumau, mou malie, pe faitau i lalo ki e tasi i le taimi.</value></data>
@@ -3177,7 +3181,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Tapuni i le System Tray</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Taofi pea le PadForge o galue pe a e kiliki Tapuni pe ʻoʻomi Alt+F4. Faʻaaogā le Ulufafo i le lisi o le system tray e tuʻu ai.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Taofi le PadForge i le notification area pe a e faʻaitiitia le faʻamalama, nai lo le taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Taofi le faʻamalama ia nanā pe a amata le PadForge. E galue ma faʻafanua e pei ona masani ai.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Amata le PadForge i le System Tray, pe faʻaitiitia i le taskbar pe a tape le Faʻaitiitia i le System Tray. E galue ma faʻafanua e pei ona masani ai.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Amata le PadForge pe a e saini i totonu o Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>E galue PadForge mai {0}.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Faʻaali Pea i le System Tray</value></data>
@@ -4205,4 +4209,10 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Toe setiina Faʻagaoioi le Haptics o le kiliki</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Toe setiina le Malosi o le kiliki</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Le malosi o tick taʻitasi. I le 100% e faia e se Steam Controller 2026 se tick e malosi e pei lava o lona lava tick. I se DualSense po o se DualShock 4, e faʻasoa e le tick afi ma le gatete a le taʻaloga, ma e taina le mea e sili ona malosi i le lua.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Pe a faʻatonutonu e se taaloga lenei slot o se DualSense virtual, pe lafo mai e se mod taaloga ni aafiaga trigger, pe taina e se macro se Adaptive Trigger Effect, o aafiaga adaptive trigger e gatete e taina i afi impulse trigger o lenei controller. O aafiaga e tetee e leai se gatete e tutusa ma ia, ma e lē amanaiaina.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>E lē mafai e PadForge ona faitau le lau i lenei PC i le taimi nei, ma o loʻo taumafai pea. O Save a Snapshot i Seti e faʻamaumau ai le mafuaʻaga.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>O le masini taina leo e maua ai leo gatete. O Masani o le PC e mulimuli i le masini taina leo masani a Windows. Afai e mou atu le masini ua filifilia, e tape pea le leo seʻia toe foʻi mai.</value></data>
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>E faʻaaogā e PadForge le HIDMaestro ma ua lē toe manaʻomia le driver tuai: {0}.
+
+E te manaʻo e aveʻese e PadForge i latou nei? E manaʻomia ai le faʻatagaga a le pule ma e ono umi teisi.</value></data>
 </root>

@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Хаахад мэдэгдлийн хэсэгт үлдэх</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Хаах дээр дарах эсвэл Alt+F4 дарахад PadForge ажилласаар байна. Гарахын тулд мэдэгдлийн хэсгийн цэс дэх “Гарах”-ыг ашиглана уу.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Цонхыг багасгахад PadForge-ийг ажлын мөрөнд биш, мэдэгдлийн хэсэгт байлгана.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge эхлэхэд цонхыг нуусан хэвээр байлгана. Програм ердийнхөөрөө ажиллаж, оноолтоо хийнэ.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge мэдэгдлийн хэсэгт эхэлнэ, эсвэл “Мэдэгдлийн хэсэг рүү багасгах” унтраалттай үед даалгаврын мөрөнд багассан байдлаар эхэлнэ. Програм ердийнхөөрөө ажиллаж, оноолтоо хийнэ.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows-д нэвтрэхэд PadForge-ийг автоматаар эхлүүлнэ. Энэ асаалттай үед PadForge нь товчлол, скрипт эсвэл өөр програмаас Windows-ийн асуулгагүйгээр эхэлнэ.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge дараах байршлаас ажиллаж байна: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge зөвхөн нэг хуулбараар ажиллуулах түгжээг үүсгэж чадаагүй тул эхэлсэнгүй.</value></data>
@@ -1780,7 +1780,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Баруун гох</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Зүүн ба баруун гохны моторыг солих</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Дасан зохицох гохны чичиргээг хөрвүүлэх</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Тоглоом энэ слотыг виртуал DualSense болгон удирдах эсвэл тоглоомын мод гохны эффект илгээх үед чичиргээ төрлийн дасан зохицох гохны эффектүүд энэ контроллерийн импульсийн гохны мотор дээр тоглогдоно. Эсэргүүцэл төрлийн эффектүүдэд чичиргээний дүйцэл байхгүй тул тэдгээрийг үл тооно.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Тоглоом энэ слотыг виртуал DualSense болгон удирдах, тоглоомын мод гохны эффект илгээх, эсвэл макро “Дасан зохицох гохны эффект” тоглуулах үед чичиргээ төрлийн дасан зохицох гохны эффектүүд энэ контроллерийн импульсийн гохны мотор дээр тоглогдоно. Эсэргүүцэл төрлийн эффектүүдэд чичиргээний дүйцэл байхгүй тул тэдгээрийг үл тооно.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} эдгээр гохыг тохируулж байна. Түүнийг зогсоход энд хийсэн тохиргоо сэргэнэ.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} гохны эффект илгээж байна. «Дасан зохицох гохны чичиргээг хөрвүүлэх» асаалттай үед тэдгээрийн чичиргээ энд тоглогдоно.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} эдгээр гэрлийг тохируулж байна. Түүнийг зогсоход энд хийсэн тохиргоо сэргэнэ.</value></data>
@@ -2037,7 +2037,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Зөөлрүүлэлт</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Дэлгэцийг энэ төхөөрөмжийн гэрлүүдэд тараах</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows одоогоор дэлгэцийг барьж байгаа тул гэрэл сүүлийн өнгөө хадгална.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge одоо энэ компьютер дээр дэлгэцийг уншиж чадахгүй байгаа бөгөөд оролдсоор байна. Тохиргоо хэсгийн Save Snapshot шалтгааныг бичиж авна.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge одоо энэ компьютер дээр дэлгэцийг уншиж чадахгүй байгаа бөгөөд оролдсоор байна. Тохиргоо хэсгийн “Агшин зураг хадгалах” шалтгааныг бичиж авна.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Дэлгэцийг дахин тохируулах</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Дэлгэцийн хэсгийг дахин тохируулах</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Зүүн ирмэгийг дахин тохируулах</value></data>
@@ -4519,9 +4519,12 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Бэлэн. Контроллерыг салгаад PS товчийг дарна уу. Энэ нь таны төхөөрөмжийн жагсаалтад гарч ирнэ.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-д DualShock 3 олдсонгүй. USB кабелиар холбоод дахин оролдоно уу.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows DualShock 3-д зориулсан PadForge-ийн USB драйверыг суулгахгүй, учир нь түүний гарын үсгийн гэрчилгээ энэ компьютер дээр итгэмжлэгдээгүй.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows энэ компьютер дээр PadForge-ийн USB драйверыг татгалзсан бөгөөд Windows-ын өөрийн WinUSB драйвер ч контроллерийг хүлээн аваагүй.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation контроллеруудын Bluetooth драйверыг суулгаж чадсангүй.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetooth радио алга. Bluetooth-ийг асаагаад дахин оролдоно уу. Хослуулах нь зөвхөн утасгүй тоглоход хэрэгтэй. Кабелиар холбогдсон контроллер үүнгүйгээр ажиллана.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Хослуулалт дуусаагүй. Амжилтгүй болсон алхам дээр харагдаж байна.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows Bluetooth драйвераа дахин ачаалж чадсангүй, учир нь хасагдсан Bluetooth төхөөрөмжийг дараах нь нээлттэй барьсаар байна: {0}. Тус бүрийг хааж эсвэл дахин эхлүүлээд дахин оролдоно уу.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows Bluetooth драйвераа дахин ачаалж чадсангүй, учир нь нэг програм хасагдсан Bluetooth төхөөрөмжийг нээлттэй барьсаар байна. Дуу тоглуулдаг эсвэл Bluetooth ашигладаг програмуудыг хаагаад дахин оролдоно уу.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Хаах</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC шошго</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Уншигч дээр шошго хүргэж нэр өгнө үү. Энэ нь оноож болох товчлуур болно.</value></data>
@@ -5200,7 +5203,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Үлдсэн “{0}” давхаргын бичилтийг устгах уу? Таны Base давхаргын оноолт болон макронууд өөрчлөгдөхгүй.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Үлдээх</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Хуучин драйвер цэвэрлэх</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 нь HIDMaestro ашигладаг тул дараах хуучин драйвер(ууд) шаардлагагүй болсон: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge нь HIDMaestro ашигладаг тул дараах хуучин драйвер(ууд) шаардлагагүй болсон: {0}.
 
 PadForge одоо тэдгээрийг устгах уу? Үүнд администраторын эрх шаардлагатай бөгөөд хэсэг хугацаа зарцуулж магадгүй.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Цэвэрлэх үед алдаа гарлаа: {0}</value></data>
@@ -6166,7 +6169,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Тогтоосон хугацаанд</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Зогсоох хүртэл</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Хугацаа</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Энэ слот дээрх бүх DualSense болон DualSense Edge дээр тоглоно. Тоглоомын өөрийн гохны эффект болон тоглоомын модын эффект түрүүлж, эффект дуусахад “Дасан зохицох гох” картын тохиргоо буцаж ажиллана. Бүсүүд тайван үеийн 0-ээс бүрэн дарсан үеийн 9 хүртэл. Нум, Давхих, Машин нь DualSense-ийн албан ёсны эффект биш бөгөөд фирмвэрийн шинэчлэл тэдгээрийг устгаж болно. Дасан зохицох гохны чичиргээг хөрвүүлэх асаалттай Xbox контроллерууд чичирхийлэх эффектүүдийг гохны чичиргээ болгон мэдэрнэ.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Энэ слот дээрх бүх DualSense, DualSense Edge болон Flydigi Apex дээр тоглоно. Тоглоомын өөрийн гохны эффект болон тоглоомын модын эффект түрүүлж, эффект дуусахад “Дасан зохицох гох” картын тохиргоо буцаж ажиллана. Бүсүүд тайван үеийн 0-ээс бүрэн дарсан үеийн 9 хүртэл. Нум, Давхих, Машин нь DualSense-ийн албан ёсны эффект биш бөгөөд фирмвэрийн шинэчлэл тэдгээрийг устгаж болно. Дасан зохицох гохны чичиргээг хөрвүүлэх асаалттай Xbox контроллерууд чичирхийлэх эффектүүдийг гохны чичиргээ болгон мэдэрнэ.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1} дээр {0}, {2} мс</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1} дээр {0}, дарж барих үед</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1} дээр {0}, зогсоох хүртэл</value></data>

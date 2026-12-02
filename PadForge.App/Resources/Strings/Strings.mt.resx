@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Agħlaq fis-system tray</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Żomm PadForge għaddej meta tikklikkja Agħlaq jew tagħfas Alt+F4. Uża Oħroġ fil-menu tat-tray tas-sistema biex toħroġ.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Żomm PadForge fiż-żona tan-notifiki meta timinimizza t-tieqa, minflok fuq it-taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Żomm it-tieqa moħbija meta PadForge jibda. Jaħdem u jagħmel il-mappjar bħas-soltu.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge jibda fis-system tray, jew minimizzat fuq it-taskbar meta Minimizza fis-system tray ikun mitfi. Jaħdem u jagħmel il-mappjar bħas-soltu.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ibda PadForge awtomatikament meta tidħol f'Windows. Sakemm din tkun mixgħula, PadForge jibda wkoll mingħajr il-prompt ta' Windows minn shortcut, script jew programm ieħor.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge jaħdem minn {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ma setax joħloq il-lock li jżommu f'kopja waħda li taħdem, għalhekk ma bediex.</value></data>
@@ -1780,7 +1780,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Trigger tal-lemin</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Aqleb il-muturi tat-trigger tax-xellug u tal-lemin</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Ittraduċi l-vibrazzjonijiet tat-triggers adattivi</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Meta logħba tħaddem dan is-slot bħala DualSense virtwali, jew mod ta' logħba jibgħat effetti tat-triggers, l-effetti tat-triggers adattivi tat-tip vibrazzjoni jindaqqu fuq il-muturi tal-impulse triggers ta' dan il-kontrollur. L-effetti tat-tip reżistenza m'għandhomx ekwivalenti ta' vibrazzjoni u jiġu injorati.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Meta logħba tħaddem dan is-slot bħala DualSense virtwali, mod ta' logħba jibgħat effetti tat-triggers, jew makro jdoqq Effett tat-trigger adattiv, l-effetti tat-triggers adattivi tat-tip vibrazzjoni jindaqqu fuq il-muturi tal-impulse triggers ta' dan il-kontrollur. L-effetti tat-tip reżistenza m'għandhomx ekwivalenti ta' vibrazzjoni u jiġu injorati.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} qed jikkontrolla dawn it-triggers. Is-settings ta' hawn jerġgħu lura meta jieqaf.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} qed jibgħat effetti tat-triggers. Meta “Ittraduċi l-vibrazzjonijiet tat-triggers adattivi” tkun mixgħula, il-vibrazzjonijiet tagħhom jindaqqu hawn.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} qed jikkontrolla dawn id-dwal. Is-settings ta' hawn jerġgħu lura meta jieqaf.</value></data>
@@ -2037,7 +2037,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Illixxar</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Xerred l-iskrin fuq id-dwal ta' dan l-apparat</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows qed iżomm l-iskrin għalissa, għalhekk id-dawl iżomm l-aħħar kulur tiegħu.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ma jistax jaqra l-iskrin ta' dan il-PC bħalissa u jibqa' jipprova. Save Snapshot fis-Settings jirreġistra r-raġuni.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ma jistax jaqra l-iskrin ta' dan il-PC bħalissa u jibqa' jipprova. Salva snapshot fis-Settings jirreġistra r-raġuni.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Irrisettja l-iskrin</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Irrisettja ż-żona tal-iskrin</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Irrisettja x-xifer tax-xellug</value></data>
@@ -4489,9 +4489,12 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Lest. Skonnettja l-kejbil tal-kontrollur u agħfas il-buttuna PS. Se jidher fil-lista tal-apparati tiegħek.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Ma nstab l-ebda DualShock 3 fuq USB. Qabbdu b'kejbil USB u erġa' pprova.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows mhux se jinstalla d-driver USB ta' PadForge għad-DualShock 3, għax iċ-ċertifikat tal-iffirmar tiegħu mhuwiex fdat fuq dan il-PC.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows irrifjuta d-driver USB ta' PadForge fuq dan il-PC, u anki d-driver WinUSB ta' Windows stess ma ħax il-kontrollur.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Id-driver Bluetooth għall-kontrolluri PlayStation ma setax jiġi installat.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>M'hemm l-ebda radju Bluetooth disponibbli. Ixgħel il-Bluetooth u erġa' pprova. L-ippearjar huwa meħtieġ biss għal-logħob mingħajr fili. Kontrollur konness b'kejbil jaħdem mingħajru.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>L-ippearjar ma tlestiex. Il-pass li falla jidher hawn fuq.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ma setax jerġa' jgħabbi d-driver Bluetooth tiegħu, għax apparat Bluetooth li tneħħa għadu miftuħ minn: {0}. Agħlaq jew erġa' ibda kull wieħed, imbagħad erġa' pprova.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ma setax jerġa' jgħabbi d-driver Bluetooth tiegħu, għax programm għadu jżomm miftuħ apparat Bluetooth li tneħħa. Agħlaq il-programmi li jdoqqu ħoss jew jużaw il-Bluetooth, imbagħad erġa' pprova.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Agħlaq</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tikketti NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Poġġi tikketta fuq il-qarrej u semmiha. Issir buttuna li tista' timmappja.</value></data>
@@ -5170,7 +5173,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Tneħħi l-entrata tas-saff "{0}" li fadal? Il-mappjar u l-makros tal-Base tiegħek mhux se jintmissu.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Żommhom</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Tneħħija tad-drivers qodma</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 juża HIDMaestro u m'għadux jeħtieġ id-driver(s) qodma: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge juża HIDMaestro u m'għadux jeħtieġ id-driver(s) qodma: {0}.
 
 Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministratur u jista' jieħu ftit ħin.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>It-tindif iltaqa' ma' żball: {0}</value></data>
@@ -6134,7 +6137,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Għal ħin stabbilit</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Sakemm jitwaqqaf</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Ħin</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Idoqq fuq kull DualSense u DualSense Edge f'dan is-slot. L-effett tat-trigger tal-logħba stess u dak ta' mod tal-logħba jiġu l-ewwel, u l-issettjar tal-karta Triggers adattivi jerġa' lura meta jispiċċa l-effett. Iż-żoni jmorru minn 0 meta ma jintmissx sa 9 meta jinġibed kompletament. Qaws, Galopp u Magna mhumiex effetti uffiċjali tad-DualSense, u aġġornament tal-firmware jista' jneħħihom. Kontrolluri Xbox b'Ittraduċi l-vibrazzjonijiet tat-triggers adattivi mixgħul iħossu l-effetti li jivvibraw bħala rumble fit-triggers.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Idoqq fuq kull DualSense, DualSense Edge u Flydigi Apex f'dan is-slot. L-effett tat-trigger tal-logħba stess u dak ta' mod tal-logħba jiġu l-ewwel, u l-issettjar tal-karta Triggers adattivi jerġa' lura meta jispiċċa l-effett. Iż-żoni jmorru minn 0 meta ma jintmissx sa 9 meta jinġibed kompletament. Qaws, Galopp u Magna mhumiex effetti uffiċjali tad-DualSense, u aġġornament tal-firmware jista' jneħħihom. Kontrolluri Xbox b'Ittraduċi l-vibrazzjonijiet tat-triggers adattivi mixgħul iħossu l-effetti li jivvibraw bħala rumble fit-triggers.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} fuq {1} għal {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} fuq {1} waqt li jinżamm</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} fuq {1} sakemm jitwaqqaf</value></data>

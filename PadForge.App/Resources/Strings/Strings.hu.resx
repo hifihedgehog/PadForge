@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Bezárás a rendszertálcára</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>A PadForge tovább fut, amikor a Bezárás gombra kattint vagy megnyomja az Alt+F4 billentyűkombinációt. A kilépéshez használja a rendszertálca menüjének Kilépés parancsát.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Az ablak kis méretre állításakor a PadForge a tálca helyett az értesítési területen marad.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>A PadForge indulásakor az ablak rejtve marad. A program a szokott módon fut és végzi a hozzárendeléseket.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>A PadForge a rendszertálcán indul, vagy kicsinyítve a tálcán, ha a Kicsinyítés a rendszertálcára ki van kapcsolva. A program a szokott módon fut és végzi a hozzárendeléseket.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>A PadForge automatikus indítása a Windowsba való bejelentkezéskor. Amíg ez be van kapcsolva, a PadForge a Windows kérdése nélkül is elindul parancsikonból, szkriptből vagy másik programból.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>A PadForge innen fut: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>A PadForge nem tudta létrehozni azt a zárat, amely egyetlen futó példányra korlátozza, ezért nem indult el.</value></data>
@@ -1909,7 +1909,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Jobb ravasz</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>A bal és a jobb ravaszmotor felcserélése</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Adaptív ravasz vibrációinak átfordítása</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ha egy játék virtuális DualSense-ként hajtja ezt a foglalatot, vagy egy játékmod ravaszeffektusokat küld, a vibráció jellegű adaptívravasz-effektusok ennek a kontrollernek az impulzusravasz-motorjain szólalnak meg. Az ellenállás jellegű effektusoknak nincs vibrációs megfelelőjük, ezért a program figyelmen kívül hagyja őket.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ha egy játék virtuális DualSense-ként hajtja ezt a foglalatot, egy játékmod ravaszeffektusokat küld, vagy egy makró Adaptív ravaszhatást játszik le, a vibráció jellegű adaptívravasz-effektusok ennek a kontrollernek az impulzusravasz-motorjain szólalnak meg. Az ellenállás jellegű effektusoknak nincs vibrációs megfelelőjük, ezért a program figyelmen kívül hagyja őket.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} beállítja ezeket a ravaszokat. Az itteni beállítások visszatérnek, amint leáll.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ravaszeffektusokat küld. Ha az Adaptív ravasz vibrációinak átfordítása be van kapcsolva, a vibrációk itt szólalnak meg.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} beállítja ezeket a fényeket. Az itteni beállítások visszatérnek, amint leáll.</value></data>
@@ -4638,9 +4638,12 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Kész. Húzza ki a kontrollert, és nyomja meg a PS gombot. Meg fog jelenni az eszközlistában.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Nem található DualShock 3 USB-n. Csatlakoztassa USB-kábellel, majd próbálja újra.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>A Windows nem telepíti a PadForge DualShock 3-hoz való USB-illesztőprogramját, mert az aláíró tanúsítványa nem megbízható ezen a számítógépen.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>A Windows elutasította a PadForge USB-illesztőprogramját ezen a számítógépen, és a Windows saját WinUSB-illesztőprogramja sem vette át a kontrollert.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Nem sikerült telepíteni a PlayStation kontrollerek Bluetooth-illesztőprogramját.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Nem érhető el Bluetooth-rádió. Kapcsolja be a Bluetooth-t, majd próbálja újra. Párosításra csak a vezeték nélküli játékhoz van szükség. A kábellel csatlakoztatott kontroller enélkül is működik.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>A párosítás nem fejeződött be. A sikertelen lépés fent látható.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>A Windows nem tudta újratölteni a Bluetooth-illesztőprogramját, mert egy eltávolított Bluetooth-eszközt még mindig nyitva tart: {0}. Zárja be vagy indítsa újra mindegyiket, majd próbálja újra.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>A Windows nem tudta újratölteni a Bluetooth-illesztőprogramját, mert egy program még mindig nyitva tart egy eltávolított Bluetooth-eszközt. Zárja be a hangot lejátszó vagy a Bluetooth-t használó programokat, majd próbálja újra.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Bezárás</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-címkék</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Érintsen egy címkét az olvasóra, és nevezze el. Gombbá válik, amelyet hozzárendelhet.</value></data>
@@ -5312,7 +5315,7 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Eltávolítja a megmaradt „{0}” rétegbejegyzést? Az Alap hozzárendelései és makrói érintetlenek maradnak.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Megtartás</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Régi illesztőprogramok eltávolítása</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>A PadForge v3 a HIDMaestro illesztőprogramot használja, és már nincs szüksége a következő régi illesztőprogram(ok)ra: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>A PadForge a HIDMaestro illesztőprogramot használja, és már nincs szüksége a következő régi illesztőprogram(ok)ra: {0}.
 
 Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosultság szükséges, és eltarthat egy ideig.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Hiba történt az eltávolítás során: {0}</value></data>
@@ -6324,7 +6327,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Megadott ideig</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Leállításig</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Idő</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Minden ezen a foglalaton lévő DualSense és DualSense Edge kontrolleren lejátszódik. A játék saját ravaszhatása és a játékmodé élvez elsőbbséget, az Adaptív ravaszok kártya beállítása pedig a hatás végén tér vissza. A zónák 0-tól (nyugalmi helyzet) 9-ig (teljes lehúzás) futnak. Az Íj, a Vágta és a Gép nem hivatalos DualSense-hatások, és egy firmware-frissítés eltávolíthatja őket. Az Xbox kontrollereken, ha az Adaptív ravasz vibrációinak átfordítása be van kapcsolva, a vibráló hatások ravaszrezgésként érezhetők.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Minden ezen a foglalaton lévő DualSense, DualSense Edge és Flydigi Apex kontrolleren lejátszódik. A játék saját ravaszhatása és a játékmodé élvez elsőbbséget, az Adaptív ravaszok kártya beállítása pedig a hatás végén tér vissza. A zónák 0-tól (nyugalmi helyzet) 9-ig (teljes lehúzás) futnak. Az Íj, a Vágta és a Gép nem hivatalos DualSense-hatások, és egy firmware-frissítés eltávolíthatja őket. Az Xbox kontrollereken, ha az Adaptív ravasz vibrációinak átfordítása be van kapcsolva, a vibráló hatások ravaszrezgésként érezhetők.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}, ravasz: {1}, {2} ms-ig</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}, ravasz: {1}, amíg nyomva van</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}, ravasz: {1}, leállításig</value></data>

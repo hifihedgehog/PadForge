@@ -802,7 +802,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Fèmen nan zòn notifikasyon an</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Kenbe PadForge ap mache lè ou klike Fèmen oswa peze Alt+F4. Sèvi ak Sòti nan meni zòn notifikasyon an pou kite pwogram nan.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Kenbe PadForge nan zòn notifikasyon an lè ou minimize fenèt la, olye nan ba travay la.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kenbe fenèt la kache lè PadForge demare. Li mache epi li asiyen tankou abitid.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge demare nan zòn notifikasyon an, oswa minimize sou ba tach la lè Minimize nan zòn notifikasyon an etenn. Li mache epi li asiyen tankou abitid.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Demare PadForge otomatikman lè ou konekte nan Windows. Pandan sa a limen, PadForge demare tou san demann Windows lan depi yon rakousi, yon script oswa yon lòt pwogram.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ap mache apati {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge pa t ka kreye kadna ki fè sèlman yon kopi li kouri, kidonk li pa t demare.</value></data>
@@ -1481,7 +1481,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Gachèt dwat</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Chanje plas motè gachèt gòch ak dwat yo</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Tradui vibrasyon gachèt adaptatif yo</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Lè yon jwèt kontwole plas sa a kòm yon DualSense vityèl, oswa yon mod jwèt voye efè gachèt, efè gachèt adaptatif ki se vibrasyon yo jwe sou motè gachèt Impulse kontwolè sa a. Efè ki se rezistans pa gen ekivalan an vibrasyon, kidonk yo inyore yo.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Lè yon jwèt kontwole plas sa a kòm yon DualSense vityèl, yon mod jwèt voye efè gachèt, oswa yon macro jwe yon Efè gachèt adaptatif, efè gachèt adaptatif ki se vibrasyon yo jwe sou motè gachèt Impulse kontwolè sa a. Efè ki se rezistans pa gen ekivalan an vibrasyon, kidonk yo inyore yo.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ap regle gachèt sa yo. Paramèt isit yo ap retounen lè li sispann.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ap voye efè gachèt. Lè "Tradui vibrasyon gachèt adaptatif yo" aktive, vibrasyon yo jwe isit la.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ap regle limyè sa yo. Paramèt isit yo ap retounen lè li sispann.</value></data>
@@ -1734,7 +1734,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Adousisman</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Gaye ekran an sou limyè aparèy sa a</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows kenbe ekran an pou kounye a, kidonk limyè a kenbe dènye koulè li.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge pa ka li ekran an sou PC sa a kounye a epi li kontinye eseye. Sove kaptire nan Paramèt anrejistre rezon an.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge pa ka li ekran an sou PC sa a kounye a epi li kontinye eseye. Anrejistre yon kopi nan Paramèt anrejistre rezon an.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Reyinisyalize ekran</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Reyinisyalize zòn ekran</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Reyinisyalize bò agoch</value></data>
@@ -4166,9 +4166,12 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Pare. Dekonekte kontwolè a epi peze bouton PS la. L ap parèt nan lis aparèy ou.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Pa gen DualShock 3 sou USB. Konekte l ak yon kab USB epi eseye ankò.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows p ap enstale pilòt USB PadForge pou DualShock 3 la, paske PC sa a pa fè sètifika siyati li konfyans.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows refize pilòt USB PadForge la sou PC sa a, epi pwòp pilòt WinUSB Windows la pa t pran kontwolè a nonplis.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Pilòt Bluetooth pou kontwolè PlayStation yo pa t ka enstale.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Pa gen radyo Bluetooth disponib. Limen Bluetooth epi eseye ankò. Ou bezwen asosye sèlman pou jwe san fil. Yon kontwolè ki konekte ak kab mache san sa.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Asosyasyon an pa t fini. Etap ki echwe a parèt anlè a.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows pa t ka rechaje pilòt Bluetooth li a, paske yon aparèy Bluetooth ki te retire toujou louvri, e se sa yo ki kenbe l: {0}. Fèmen oswa redemare chak ladan yo, epi eseye ankò.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows pa t ka rechaje pilòt Bluetooth li a, paske yon pwogram toujou kenbe yon aparèy Bluetooth ki te retire louvri. Fèmen pwogram ki jwe son oswa ki sèvi ak Bluetooth, epi eseye ankò.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Fèmen</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Etikèt NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tape yon etikèt sou lektè a epi ba l yon non. Li vin yon bouton ou ka asiyen.</value></data>
@@ -4816,7 +4819,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Retire antre kouch « {0} » ki rete a? Asiyasyon ak makwo Base ou yo p ap chanje.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Konsève</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Netwayaj ansyen pilòt yo</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 sèvi ak HIDMaestro epi li pa bezwen ansyen pilòt sa yo ankò: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge sèvi ak HIDMaestro epi li pa bezwen ansyen pilòt sa yo ankò: {0}.
 
 Èske w vle PadForge dezenstale yo kounye a? Sa mande dwa administratè epi li ka pran yon ti tan.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Netwayaj la rankontre yon erè: {0}</value></data>
@@ -5778,7 +5781,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Pou yon tan fiks</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Jiskaske yo kanpe l</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Tan</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Jwe sou chak DualSense ak DualSense Edge nan plas sa a. Efè gachèt pwòp yon jwèt ak efè yon mod jwèt pase anvan, epi paramèt kat Gachèt adaptatif la retounen lè efè a fini. Zòn yo soti 0 an repo rive 9 lè gachèt la peze nèt. Bow, Galloping ak Machine pa efè DualSense ofisyèl, epi yon mizajou firmware ka retire yo. Kontwolè Xbox ki gen Tradui vibrasyon gachèt adaptatif yo aktive santi efè vibrasyon yo kòm vibrasyon gachèt.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Jwe sou chak DualSense, DualSense Edge ak Flydigi Apex nan plas sa a. Efè gachèt pwòp yon jwèt ak efè yon mod jwèt pase anvan, epi paramèt kat Gachèt adaptatif la retounen lè efè a fini. Zòn yo soti 0 an repo rive 9 lè gachèt la peze nèt. Bow, Galloping ak Machine pa efè DualSense ofisyèl, epi yon mizajou firmware ka retire yo. Kontwolè Xbox ki gen Tradui vibrasyon gachèt adaptatif yo aktive santi efè vibrasyon yo kòm vibrasyon gachèt.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} sou {1} pandan {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} sou {1} pandan yo kenbe l</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} sou {1} jiskaske yo kanpe l</value></data>

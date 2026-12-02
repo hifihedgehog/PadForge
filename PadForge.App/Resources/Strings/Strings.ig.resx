@@ -1034,7 +1034,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Trigger aka nri</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Gbanwee ebe motor trigger aka ekpe na nke trigger aka nri</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Tụgharịa ịma jijiji adaptive trigger</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Mgbe egwuregwu na-eji slot a dị ka virtual DualSense, ma ọ bụ mod egwuregwu na-eziga mmetụta trigger, mmetụta adaptive trigger nke ụdị ịma jijiji na-egwu na motor impulse trigger nke controller a. Mmetụta ụdị nguzogide enweghị ihe yiri ya n'ịma jijiji, a na-eleghara ha anya.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Mgbe egwuregwu na-eji slot a dị ka virtual DualSense, mod egwuregwu na-eziga mmetụta trigger, ma ọ bụ macro na-egwu Mmetụta adaptive trigger, mmetụta adaptive trigger nke ụdị ịma jijiji na-egwu na motor impulse trigger nke controller a. Mmetụta ụdị nguzogide enweghị ihe yiri ya n'ịma jijiji, a na-eleghara ha anya.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} na-ahazi trigger ndị a. Ntọala ndị dị ebe a ga-alọghachi mgbe ọ kwụsịrị.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} na-eziga mmetụta trigger. Mgbe Tụgharịa ịma jijiji adaptive trigger gbanyere, ịma jijiji ha na-egwu ebe a.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} na-ahazi ọkụ ndị a. Ntọala ndị dị ebe a ga-alọghachi mgbe ọ kwụsịrị.</value></data>
@@ -1227,7 +1227,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Agba nkezi</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Gbasaa ihuenyo n'ọkụ niile nke ngwaọrụ a</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows jidere ihuenyo ugbu a, ya mere ọkụ ahụ na-edebe agba ikpeazụ ya.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge enweghị ike ịgụ ihuenyo na PC a ugbu a, ọ na-anwakwa. Save Snapshot na Ntọala na-edekọ ihe kpatara ya.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge enweghị ike ịgụ ihuenyo na PC a ugbu a, ọ na-anwakwa. Save a Snapshot na Ntọala na-edekọ ihe kpatara ya.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Tọgharịa ihuenyo</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Tọgharịa mpaghara ihuenyo</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Tọgharịa nsọtụ aka ekpe</value></data>
@@ -2588,9 +2588,12 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Ọ dịla njikere. Wepụ eriri na controller ahụ ma pịa bọtịn PS. Ọ ga-apụta na ndepụta ngwaọrụ gị.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Achọtaghị DualShock 3 na USB. Kwụnye ya site na eriri USB ma nwaa ọzọ.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows agaghị etinye draịva USB nke PadForge maka DualShock 3, n'ihi na a tụkwasịghị asambodo mbinye aka ya obi na PC a.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows jụrụ draịva USB nke PadForge na PC a, draịva WinUSB nke Windows n'onwe ya ewereghịkwa controller ahụ.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Enweghị ike itinye draịva Bluetooth maka controller PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Enweghị redio Bluetooth dị. Gbanye Bluetooth ma nwaa ọzọ. Njikọ dị mkpa naanị maka egwuregwu na-enweghị waya. Controller ejiri eriri jikọọ na-arụ ọrụ na-enweghị ya.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Njikọ emechaghị. E gosiri nzọụkwụ dara n'elu.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows enweghị ike itinyeghachi draịva Bluetooth ya, n'ihi na ndị a ka na-ejide otu ngwaọrụ Bluetooth e wepụrụ ka ọ meghee: {0}. Mechie ma ọ bụ malitegharịa nke ọ bụla, wee nwaa ọzọ.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows enweghị ike itinyeghachi draịva Bluetooth ya, n'ihi na otu mmemme ka na-ejide otu ngwaọrụ Bluetooth e wepụrụ ka ọ meghee. Mechie mmemme ndị na-akpọ ụda ma ọ bụ na-eji Bluetooth, wee nwaa ọzọ.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Mechie</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Metụ tag aka na reader ma nye ya aha. Ọ ga-aghọ bọtịn ị nwere ike ikenye.</value></data>
@@ -4252,7 +4255,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Mechie gaa na tray sistemụ</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mee ka PadForge na-arụ ọrụ mgbe ị pịrị Mechie ma ọ bụ pịa Alt+F4. Jiri Pụọ na menu tray sistemụ iji pụọ.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Debe PadForge na mpaghara ọkwa mgbe i mere ka window pere mpe, kama na taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Zoo window mgbe PadForge malitere. Ọ na-arụ ọrụ ma na-ahazi dịka ọ na-adị.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge na-amalite na tray sistemụ, ma ọ bụ pere mpe na taskbar mgbe Mee ka ọ pere mpe gaa na tray sistemụ gbanyụrụ. Ọ na-arụ ọrụ ma na-ahazi dịka ọ na-adị.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Malite PadForge n'onwe ya mgbe ị banyere na Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge na-agba site na {0}.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge enweghị ike ịgụ faịlụ ahụ.</value></data>
@@ -5207,4 +5210,8 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Tọgharịa Gbanye Haptics ịpị</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Tọgharịa Ike ịpị</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Ike nke ịkụ ọ bụla. Na 100%, Steam Controller 2026 na-akụ ike dị ka ọ na-eme n'onwe ya. Na DualSense ma ọ bụ DualShock 4, ịkụ ahụ na rumble egwuregwu na-ekerịta motor, nke ka ike n'ime ha abụọ na-akpọ.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Ngwaọrụ ọkpụkpọ na-anata ụda ịma jijiji. Ndabara sistemụ na-agbaso ngwaọrụ ọkpụkpọ ndabara nke Windows. Ọ bụrụ na ngwaọrụ a họpụtara apụ, ụda ga-anọ gbanyụọ ruo mgbe ọ laghachiri.</value></data>
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge na-eji HIDMaestro, ọ dịghịzi mkpa driver ochie ndị a: {0}.
+
+Ị chọrọ ka PadForge wepụ ha ugbu a? Nke a chọrọ ikike onye nchịkwa, ọ nwekwara ike were obere oge.</value></data>
 </root>

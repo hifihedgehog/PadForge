@@ -711,7 +711,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>閉じるときにシステムトレイへ格納</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>閉じるボタンをクリックするかAlt+F4を押しても、PadForgeは動作を続けます。終了するには、システムトレイのメニューから「終了」を選択してください。</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ウィンドウを最小化したとき、タスクバーではなく通知領域に PadForge を置いておきます。</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge の起動時にウィンドウを非表示のままにします。動作とマッピングはいつもどおり続きます。</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge をシステムトレイで起動し、「システムトレイに最小化する」がオフの場合はタスクバーに最小化して起動します。動作とマッピングはいつもどおり続きます。</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows にサインインしたときに PadForge を自動で起動します。オンの間は、ショートカット、スクリプト、ほかのプログラムからの起動でも、PadForge は Windows の確認画面なしで起動します。</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge は {0} から実行されています。</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge は、同時に 1 つだけ実行するためのロックを作成できなかったため、起動しませんでした。</value></data>
@@ -2902,7 +2902,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>右トリガー</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>左右のトリガーモーターを入れ替える</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>アダプティブトリガーの振動を変換</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ゲームがこのスロットを仮想 DualSense として駆動する場合、またはゲーム MOD がトリガーエフェクトを送信する場合、振動系のアダプティブトリガーエフェクトをこのコントローラーのインパルストリガーモーターで再生します。抵抗系のエフェクトは振動に相当するものがないため無視されます。</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ゲームがこのスロットを仮想 DualSense として駆動する場合、ゲーム MOD がトリガーエフェクトを送信する場合、またはマクロが「アダプティブトリガーエフェクト」を再生する場合、振動系のアダプティブトリガーエフェクトをこのコントローラーのインパルストリガーモーターで再生します。抵抗系のエフェクトは振動に相当するものがないため無視されます。</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} がこれらのトリガーを設定しています。停止すると、ここでの設定に戻ります。</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} がトリガーエフェクトを送信しています。「アダプティブトリガーの振動を変換」をオンにすると、その振動がここで再生されます。</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} がこれらのライトを設定しています。停止すると、ここでの設定に戻ります。</value></data>
@@ -4059,10 +4059,13 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Devices_EmptyHint" xml:space="preserve"><value>デバイスを選択すると、設定を確認して入力をテストできます。</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>利用できる Bluetooth アダプターがありません。Bluetooth をオンにしてやり直してください。ペアリングはワイヤレス接続にのみ必要です。ケーブル接続なら不要です。</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ペアリングは完了しませんでした。失敗した手順は上に表示されています。</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows が Bluetooth ドライバーを再読み込みできなかったのは、取り外された Bluetooth デバイスが次のものによって開かれたままになっているためです: {0}。それぞれを終了または再起動してから、やり直してください。</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows が Bluetooth ドライバーを再読み込みできなかったのは、プログラムが取り外された Bluetooth デバイスを開いたままにしているためです。音声を再生するプログラムや Bluetooth を使うプログラムを終了してから、やり直してください。</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation コントローラー用の Bluetooth ドライバーをインストールできませんでした。</value></data>
   <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 を USB ケーブルで接続し、「ペアリング」をクリックします。PadForge がこの PC をコントローラーに書き込み、登録します。完了したらケーブルを抜き、PS ボタンを押して Bluetooth で接続してください。</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB 上に DualShock 3 が見つかりません。USB ケーブルで接続して、もう一度お試しください。</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>この PC では署名証明書が信頼されていないため、Windows は DualShock 3 用の PadForge USB ドライバーをインストールしません。</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>この PC では Windows が PadForge の USB ドライバーを拒否し、Windows 標準の WinUSB ドライバーもコントローラーを使用できませんでした。</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>準備完了です。ケーブルを抜き、PS ボタンを押してください。デバイス一覧に表示されます。</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>コントローラーを設定中です。USB 接続のままにしてください。</value></data>
   <data name="Engine_Forging" xml:space="preserve"><value>鍛造中</value></data>
@@ -5256,7 +5259,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>残っているレイヤー項目「{0}」を削除しますか？Base のマッピングとマクロには影響しません。</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>保持</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>以前のドライバーのクリーンアップ</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 は HIDMaestro を使用するため、次の以前のドライバーは不要になりました: {0}。
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge は HIDMaestro を使用するため、次の以前のドライバーは不要になりました: {0}。
 
 今すぐアンインストールしますか？ 管理者権限が必要で、少し時間がかかる場合があります。</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>クリーンアップ中にエラーが発生しました: {0}</value></data>
@@ -6279,7 +6282,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>指定した時間</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>停止されるまで</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>時間</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>このスロットのすべての DualSense と DualSense Edge で再生されます。ゲーム自身のトリガーエフェクトとゲーム MOD のエフェクトが優先され、エフェクトが終わると「アダプティブトリガー」カードの設定に戻ります。ゾーンは、静止時の 0 から最大まで引いたときの 9 までです。弓、ギャロップ、マシンは DualSense の公式エフェクトではないため、ファームウェアの更新で使えなくなる可能性があります。「アダプティブトリガーの振動を変換」をオンにした Xbox コントローラーでは、振動するエフェクトがトリガーのランブルとして感じられます。</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>このスロットのすべての DualSense、DualSense Edge、Flydigi Apex で再生されます。ゲーム自身のトリガーエフェクトとゲーム MOD のエフェクトが優先され、エフェクトが終わると「アダプティブトリガー」カードの設定に戻ります。ゾーンは、静止時の 0 から最大まで引いたときの 9 までです。弓、ギャロップ、マシンは DualSense の公式エフェクトではないため、ファームウェアの更新で使えなくなる可能性があります。「アダプティブトリガーの振動を変換」をオンにした Xbox コントローラーでは、振動するエフェクトがトリガーのランブルとして感じられます。</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1}に{0} ({2} ms)</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1}に{0} (押している間)</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1}に{0} (停止するまで)</value></data>

@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Sulge teavitusalale</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge jääb tööle, kui klõpsate nuppu Sulge või vajutate Alt+F4. Väljumiseks kasutage teavitusala menüüs käsku Välju.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Akna minimeerimisel jääb PadForge tegumiriba asemel teavitusalale.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge'i käivitumisel jääb aken peidetuks. Programm töötab ja vastendab tavapäraselt.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge käivitub teavitusalal või minimeerituna tegumiribal, kui Minimeeri teavitusalale on välja lülitatud. Programm töötab ja vastendab tavapäraselt.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Käivita PadForge automaatselt, kui logite Windowsi sisse. Kui see on sees, käivitub PadForge ka ilma Windowsi viipata otsetee, skripti või muu programmi kaudu.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge töötab asukohast {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ei saanud luua lukku, mis lubab töötada ainult ühel koopial, seega ta ei käivitunud.</value></data>
@@ -1775,7 +1775,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Parem päästik</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Vaheta vasaku ja parema päästiku mootorid</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Teisenda adaptiivsete päästikute vibratsioonid</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kui mäng juhib seda pesa virtuaalse DualSense'ina või mängumod saadab päästikuefekte, esitatakse vibratsioonitüüpi adaptiivsete päästikute efektid selle kontrolleri impulsspäästikute mootoritel. Takistustüüpi efektidel pole vibratsioonivastet ja neid eiratakse.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kui mäng juhib seda pesa virtuaalse DualSense'ina, mängumod saadab päästikuefekte või makro esitab Adaptiivse päästiku efekti, esitatakse vibratsioonitüüpi adaptiivsete päästikute efektid selle kontrolleri impulsspäästikute mootoritel. Takistustüüpi efektidel pole vibratsioonivastet ja neid eiratakse.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} määrab neid päästikuid. Siinsed sätted taastuvad, kui see lõpetab.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} saadab päästikuefekte. Kui säte „Teisenda adaptiivsete päästikute vibratsioonid“ on sees, esitatakse nende vibratsioonid siin.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} määrab neid tulesid. Siinsed sätted taastuvad, kui see lõpetab.</value></data>
@@ -2032,7 +2032,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Silumine</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Jaota ekraan üle selle seadme tulede</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows hoiab ekraani praegu kinni, seega jääb tuli oma viimase värvi juurde.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ei saa selles arvutis ekraani praegu lugeda ja proovib edasi. Põhjuse salvestab Seadetes Salvesta hetktõmmis.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ei saa selles arvutis ekraani praegu lugeda ja proovib edasi. Põhjuse salvestab Sätetes Salvesta hetktõmmis.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Lähtesta ekraan</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Lähtesta ekraaniala</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Lähtesta vasak serv</value></data>
@@ -4514,9 +4514,12 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Valmis. Eemaldage kontroller kaablist ja vajutage PS-nuppu. See ilmub teie seadmeloendisse.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB kaudu ei leitud ühtegi DualShock 3 kontrollerit. Ühendage see USB-kaabliga ja proovige uuesti.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows ei installi PadForge'i USB-draiverit DualShock 3 jaoks, sest selle allkirjastamissertifikaat pole selles arvutis usaldusväärne.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows lükkas PadForge'i USB-draiveri selles arvutis tagasi ja ka Windowsi enda WinUSB-draiver ei võtnud kontrollerit üle.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation-kontrollerite Bluetoothi draiverit ei saanud installida.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetoothi raadiot pole saadaval. Lülitage Bluetooth sisse ja proovige uuesti. Sidumist on vaja ainult juhtmeta mängimiseks. Kaabliga ühendatud kontroller töötab ka ilma selleta.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Sidumine ei lõppenud. Nurjunud samm on näidatud ülal.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ei saanud oma Bluetoothi draiverit uuesti laadida, sest eemaldatud Bluetooth-seadet hoiavad endiselt avatuna: {0}. Sulgege või taaskäivitage igaüks neist ja proovige uuesti.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ei saanud oma Bluetoothi draiverit uuesti laadida, sest mõni programm hoiab endiselt eemaldatud Bluetooth-seadet avatuna. Sulgege programmid, mis esitavad heli või kasutavad Bluetoothi, ja proovige uuesti.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Sulge</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-sildid</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Puudutage sildiga lugejat ja pange sellele nimi. Sellest saab nupp, mida saate vastendada.</value></data>
@@ -5148,7 +5151,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Esitab selle virtuaalse kontrolleri vastu võetud mängu vibratsiooni ja jõutagasiside valitud heliväljundis madalsageduslike toonidena. Väljalülitamisel säilivad kõik sätted.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Lähtesta vibratsiooni suunamine</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Väljundseade</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Taasesitusseade, mis vibratsioonitoonid vastu võtab. Süsteemi vaikesäte järgib Windowsi vaiketaasesitusseadet. Kui valitud seade kaob, jääb heli välja, kuni seade naaseb.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Taasesitusseade, mis vibratsioonitoonid vastu võtab. Süsteemi vaikeseade järgib Windowsi vaiketaasesitusseadet. Kui valitud seade kaob, jääb heli välja, kuni seade naaseb.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Lähtesta väljundseade</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Heliväljund ei tööta.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Esitatakse seadmesse {0}.</value></data>
@@ -5195,7 +5198,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Kas eemaldada üle jäänud kihi „{0}“ kirje? Teie põhikihi vastendusi ja makrosid ei puudutata.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Säilita</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Vanade draiverite eemaldamine</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 kasutab draiverit HIDMaestro ja ei vaja enam vanu draivereid: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge kasutab draiverit HIDMaestro ja ei vaja enam vanu draivereid: {0}.
 
 Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud õigusi ja see võib veidi aega võtta.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Eemaldamisel ilmnes viga: {0}</value></data>
@@ -6162,7 +6165,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Kindla aja jooksul</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Kuni peatamiseni</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Aeg</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Esitatakse igal sellel pesal oleval DualSense'il ja DualSense Edge'il. Mängu enda päästikuefekt ja mängumodi oma on eelisjärjekorras ning kaardi Adaptiivsed päästikud säte naaseb, kui efekt lõpeb. Tsoonid ulatuvad 0-st puhkeolekus 9-ni täielikul tõmbel. Amb, Galopp ja Masin ei ole ametlikud DualSense'i efektid ja püsivara värskendus võib need eemaldada. Xbox-kontrollerid, kus on sisse lülitatud Teisenda adaptiivsete päästikute vibratsioonid, tunnevad vibreerivaid efekte päästiku vibratsioonina.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Esitatakse igal sellel pesal oleval DualSense'il, DualSense Edge'il ja Flydigi Apex'il. Mängu enda päästikuefekt ja mängumodi oma on eelisjärjekorras ning kaardi Adaptiivsed päästikud säte naaseb, kui efekt lõpeb. Tsoonid ulatuvad 0-st puhkeolekus 9-ni täielikul tõmbel. Amb, Galopp ja Masin ei ole ametlikud DualSense'i efektid ja püsivara värskendus võib need eemaldada. Xbox-kontrollerid, kus on sisse lülitatud Teisenda adaptiivsete päästikute vibratsioonid, tunnevad vibreerivaid efekte päästiku vibratsioonina.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}: {1}, {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}: {1}, kuni hoitakse</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}: {1}, kuni peatamiseni</value></data>

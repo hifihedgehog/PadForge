@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>පද්ධති තැටියට වසන්න</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ඔබ වසන්න ක්ලික් කළ විට හෝ Alt+F4 එබූ විට PadForge ධාවනය වෙමින් තබා ගන්න. ඉවත් වීමට පද්ධති තැටි මෙනුවේ පිටවන්න භාවිත කරන්න.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ඔබ කවුළුව අවම කළ විට, PadForge කාර්ය තීරුව වෙනුවට දැනුම්දීම් ප්‍රදේශයේ තබා ගන්න.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ආරම්භ වන විට කවුළුව සඟවා තබන්න. එය සුපුරුදු පරිදි ධාවනය වී සිතියම්ගත කරයි.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge පද්ධති තැටියේ ආරම්භ කරන්න, නැතහොත් “පද්ධති තැටියට අවම කරන්න” අක්‍රිය විට කාර්ය තීරුවේ අවම කර ආරම්භ කරන්න. එය සුපුරුදු පරිදි ධාවනය වී සිතියම්ගත කරයි.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ඔබ Windows වෙත පුරනය වූ විට PadForge ස්වයංක්‍රීයව ආරම්භ කරන්න. මෙය ක්‍රියාත්මක අතරතුර, කෙටිමඟකින්, ස්ක්‍රිප්ටයකින් හෝ වෙනත් වැඩසටහනකින් PadForge Windows හි විමසුමකින් තොරව ද ආරම්භ වේ.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ධාවනය වන්නේ {0} සිටය.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>ධාවනය වන පිටපත් එකකට සීමා කරන අගුල සෑදීමට PadForge හට නොහැකි වූ බැවින්, එය ආරම්භ නොවීය.</value></data>
@@ -1779,7 +1779,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>දකුණු ට්‍රිගරය</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>වම් සහ දකුණු ට්‍රිගර මෝටර මාරු කරන්න</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>අනුවර්තී ට්‍රිගර කම්පන පරිවර්තනය කරන්න</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ක්‍රීඩාවක් මෙම ස්ලොට් එක අතථ්‍ය DualSense එකක් ලෙස පාලනය කරන විට, හෝ ක්‍රීඩා මොඩ් එකක් ට්‍රිගර ප්‍රයෝග එවන විට, කම්පන ආකාරයේ අනුවර්තී ට්‍රිගර ප්‍රයෝග මෙම පාලකයේ ආවේග ට්‍රිගර මෝටර මත වාදනය වේ. ප්‍රතිරෝධ ආකාරයේ ප්‍රයෝගවලට කම්පන සමානකමක් නැති බැවින් ඒවා නොසලකා හරිනු ලැබේ.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>ක්‍රීඩාවක් මෙම ස්ලොට් එක අතථ්‍ය DualSense එකක් ලෙස පාලනය කරන විට, ක්‍රීඩා මොඩ් එකක් ට්‍රිගර ප්‍රයෝග එවන විට, හෝ මැක්‍රෝවක් “අනුවර්තී ට්‍රිගර ප්‍රයෝගය” වාදනය කරන විට, කම්පන ආකාරයේ අනුවර්තී ට්‍රිගර ප්‍රයෝග මෙම පාලකයේ ආවේග ට්‍රිගර මෝටර මත වාදනය වේ. ප්‍රතිරෝධ ආකාරයේ ප්‍රයෝගවලට කම්පන සමානකමක් නැති බැවින් ඒවා නොසලකා හරිනු ලැබේ.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} මෙම ට්‍රිගර සකසමින් සිටී. එය නතර වූ විට මෙහි සැකසීම් නැවත ක්‍රියාත්මක වේ.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ට්‍රිගර ප්‍රයෝග යවමින් සිටී. “අනුවර්තී ට්‍රිගර කම්පන පරිවර්තනය කරන්න” සක්‍රිය විට, ඒවායේ කම්පන මෙහි වාදනය වේ.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} මෙම ආලෝක සකසමින් සිටී. එය නතර වූ විට මෙහි සැකසීම් නැවත ක්‍රියාත්මක වේ.</value></data>
@@ -2036,7 +2036,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>සුමට කිරීම</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>තිරය මෙම උපාංගයේ ආලෝක පුරා පතුරුවන්න</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows දැනට තිරය අල්ලාගෙන සිටින බැවින්, ආලෝකය එහි අවසාන වර්ණය තබා ගනී.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge හට දැන් මෙම පරිගණකයේ තිරය කියවිය නොහැකි අතර එය දිගටම උත්සාහ කරයි. සැකසීම් තුළ “ස්නැප්ෂොට් සුරකින්න” හේතුව සටහන් කරයි.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge හට දැන් මෙම පරිගණකයේ තිරය කියවිය නොහැකි අතර එය දිගටම උත්සාහ කරයි. සැකසීම් තුළ “ස්නැප්ෂොට් එකක් සුරකින්න” හේතුව සටහන් කරයි.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>සංදර්ශකය යළි සකසන්න</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>තිර ප්‍රදේශය යළි සකසන්න</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>වම් දාරය යළි සකසන්න</value></data>
@@ -4502,9 +4502,12 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Ds3Pair_Success" xml:space="preserve"><value>සූදානම්. පාලකය ගලවා PS බොත්තම ඔබන්න. එය ඔබේ උපාංග ලැයිස්තුවේ දිස්වනු ඇත.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB මත DualShock 3 එකක් හමු නොවීය. එය USB කේබලයකින් සම්බන්ධ කර නැවත උත්සාහ කරන්න.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>PadForge හි අත්සන් කිරීමේ සහතිකය මෙම පරිගණකයේ විශ්වාසනීය නොවන නිසා, DualShock 3 සඳහා PadForge හි USB ධාවකය Windows ස්ථාපනය නොකරයි.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows මෙම පරිගණකයේ PadForge හි USB ධාවකය ප්‍රතික්ෂේප කළ අතර, Windows හි තමන්ගේම WinUSB ධාවකයද පාලකය භාර නොගත්තේය.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation පාලක සඳහා Bluetooth ධාවකය ස්ථාපනය කළ නොහැකි විය.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetooth රේඩියෝවක් නොමැත. Bluetooth සක්‍රිය කර නැවත උත්සාහ කරන්න. යුගල කිරීම අවශ්‍ය වන්නේ රැහැන් රහිත ක්‍රීඩාව සඳහා පමණි. කේබලයෙන් සම්බන්ධ කළ පාලකයක් එය නොමැතිව ක්‍රියා කරයි.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>යුගල කිරීම සම්පූර්ණ නොවීය. අසාර්ථක වූ පියවර ඉහත පෙන්වා ඇත.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows හට එහි Bluetooth ධාවකය නැවත පූරණය කළ නොහැකි විය, මන්ද ඉවත් කළ Bluetooth උපාංගයක් තවමත් මේවා විසින් විවෘතව තබාගෙන ඇත: {0}. එක එකක් වසා දමන්න හෝ නැවත ආරම්භ කරන්න, ඉන්පසු නැවත උත්සාහ කරන්න.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows හට එහි Bluetooth ධාවකය නැවත පූරණය කළ නොහැකි විය, මන්ද වැඩසටහනක් තවමත් ඉවත් කළ Bluetooth උපාංගයක් විවෘතව තබාගෙන ඇත. ශබ්දය වාදනය කරන හෝ Bluetooth භාවිත කරන වැඩසටහන් වසා දමන්න, ඉන්පසු නැවත උත්සාහ කරන්න.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>වසන්න</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ටැග්</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>කියවනය මත ටැගයක් තට්ටු කර එයට නමක් දෙන්න. එය ඔබට සිතියම්ගත කළ හැකි බොත්තමක් බවට පත්වේ.</value></data>
@@ -5183,7 +5186,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>ඉතිරිව ඇති "{0}" ස්ථර ඇතුළත් කිරීම ඉවත් කරන්නද? ඔබේ මූලික සිතියම්ගත කිරීම් සහ මැක්‍රෝ වලට කිසිදු බලපෑමක් නොවේ.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>තබා ගන්න</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>පැරණි ධාවක පිරිසිදු කිරීම</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 HIDMaestro භාවිත කරන අතර, මෙම පැරණි ධාවක තවදුරටත් අවශ්‍ය නොවේ: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro භාවිත කරන අතර, මෙම පැරණි ධාවක තවදුරටත් අවශ්‍ය නොවේ: {0}.
 
 PadForge විසින් ඒවා දැන් අස්ථාපනය කිරීමට ඔබ කැමතිද? මේ සඳහා පරිපාලක අවසර අවශ්‍ය වන අතර මඳ වේලාවක් ගත විය හැක.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>පිරිසිදු කිරීමේදී දෝෂයක් ඇති විය: {0}</value></data>
@@ -6149,7 +6152,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>නියමිත කාලයක් සඳහා</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>නවත්වන තුරු</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>කාලය</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>මෙම ස්ලොට් එකේ සෑම DualSense සහ DualSense Edge එකක් මතම වාදනය වේ. ක්‍රීඩාවක තමන්ගේම ට්‍රිගර ප්‍රයෝගයට සහ ක්‍රීඩා මොඩ් එකක ප්‍රයෝගයට ප්‍රමුඛතාව ලැබෙන අතර, ප්‍රයෝගය අවසන් වූ විට අනුවර්තී ට්‍රිගර කාඩ්පතේ සැකසුම නැවත ක්‍රියාත්මක වේ. කලාප නිශ්චලව ඇති විට 0 සිට සම්පූර්ණයෙන් ඇද ඇති විට 9 දක්වා විහිදේ. දුන්න, අශ්ව දිවීම සහ යන්ත්‍රය නිල DualSense ප්‍රයෝග නොවන අතර, ස්ථිරාංග යාවත්කාලීනයකින් ඒවා ඉවත් විය හැක. “අනුවර්තී ට්‍රිගර කම්පන පරිවර්තනය කරන්න” සක්‍රිය කර ඇති Xbox පාලකවලට කම්පන ප්‍රයෝග ට්‍රිගර කම්පනය ලෙස දැනේ.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>මෙම ස්ලොට් එකේ සෑම DualSense, DualSense Edge සහ Flydigi Apex එකක් මතම වාදනය වේ. ක්‍රීඩාවක තමන්ගේම ට්‍රිගර ප්‍රයෝගයට සහ ක්‍රීඩා මොඩ් එකක ප්‍රයෝගයට ප්‍රමුඛතාව ලැබෙන අතර, ප්‍රයෝගය අවසන් වූ විට අනුවර්තී ට්‍රිගර කාඩ්පතේ සැකසුම නැවත ක්‍රියාත්මක වේ. කලාප නිශ්චලව ඇති විට 0 සිට සම්පූර්ණයෙන් ඇද ඇති විට 9 දක්වා විහිදේ. දුන්න, අශ්ව දිවීම සහ යන්ත්‍රය නිල DualSense ප්‍රයෝග නොවන අතර, ස්ථිරාංග යාවත්කාලීනයකින් ඒවා ඉවත් විය හැක. “අනුවර්තී ට්‍රිගර කම්පන පරිවර්තනය කරන්න” සක්‍රිය කර ඇති Xbox පාලකවලට කම්පන ප්‍රයෝග ට්‍රිගර කම්පනය ලෙස දැනේ.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1} මත {2} ms සඳහා {0}</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>ඔබාගෙන සිටින අතරතුර {1} මත {0}</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>නවත්වන තුරු {1} මත {0}</value></data>

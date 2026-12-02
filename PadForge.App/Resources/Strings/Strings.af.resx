@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Sluit na stelselbalk</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Hou PadForge aan die gang wanneer jy op Sluit klik of Alt+F4 druk. Gebruik Verlaat in die stelselbalkkieslys om te stop.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Hou PadForge in die kennisgewingarea wanneer jy die venster minimeer, in plaas van op die taakbalk.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Hou die venster versteek wanneer PadForge begin. Dit loop en wys toe soos gewoonlik.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Begin PadForge in die stelselbalk, of geminimeer op die taakbalk wanneer Minimeer na stelselbalk af is. Dit loop en wys toe soos gewoonlik.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Begin PadForge outomaties wanneer jy by Windows aanmeld. Solank dit aan is, begin PadForge ook sonder Windows se venster vanaf 'n kortpad, 'n skrip of 'n ander program.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge loop vanaf {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge kon nie die slot maak wat dit tot een lopende kopie beperk nie, so dit het nie begin nie.</value></data>
@@ -1779,7 +1779,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Regtersneller</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Ruil linker- en regtersnellermotors om</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Vertaal aanpasbare-snellervibrasies</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Wanneer 'n speletjie hierdie gleuf as 'n virtuele DualSense aandryf, of 'n speletjie-mod snellereffekte stuur, speel die vibrasie-agtige aanpasbare-snellereffekte op hierdie controller se impulssnellermotors. Weerstand-agtige effekte het geen vibrasie-ekwivalent nie en word geïgnoreer.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Wanneer 'n speletjie hierdie gleuf as 'n virtuele DualSense aandryf, 'n speletjie-mod snellereffekte stuur, of 'n makro 'n Aanpasbare-snellereffek speel, speel die vibrasie-agtige aanpasbare-snellereffekte op hierdie controller se impulssnellermotors. Weerstand-agtige effekte het geen vibrasie-ekwivalent nie en word geïgnoreer.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} stel hierdie snellers. Die instellings hier keer terug wanneer dit ophou.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} stuur snellereffekte. Met Vertaal aanpasbare-snellervibrasies aan, speel hul vibrasies hier.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} stel hierdie ligte. Die instellings hier keer terug wanneer dit ophou.</value></data>
@@ -2036,7 +2036,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Gladmaking</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Versprei die skerm oor hierdie toestel se ligte</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows hou die skerm vir eers vas, so die lig behou sy laaste kleur.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge kan nie nou die skerm op hierdie rekenaar lees nie en probeer steeds. Stoor momentopname in Instellings teken die rede op.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge kan nie nou die skerm op hierdie rekenaar lees nie en probeer steeds. Stoor 'n kiekie in Instellings teken die rede op.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Stel skerm terug</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Stel skermarea terug</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Stel linkerrand terug</value></data>
@@ -4447,9 +4447,12 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Gereed. Trek die controller uit en druk die PS-knoppie. Dit sal in jou toestellys verskyn.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Geen DualShock 3 op USB gevind nie. Koppel dit met 'n USB-kabel aan en probeer weer.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows sal nie PadForge se USB-drywer vir die DualShock 3 installeer nie, omdat sy ondertekeningsertifikaat nie op hierdie rekenaar vertrou word nie.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows het PadForge se USB-drywer op hierdie rekenaar geweier, en Windows se eie WinUSB-drywer het ook nie die controller gevat nie.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Die Bluetooth-drywer vir PlayStation-controllers kon nie geïnstalleer word nie.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Geen Bluetooth-radio is beskikbaar nie. Skakel Bluetooth aan en probeer weer. Paring is slegs nodig vir draadlose spel. 'n Controller wat met 'n kabel gekoppel is, werk daarsonder.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Paring het nie voltooi nie. Die stap wat misluk het, word hierbo gewys.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows kon nie sy Bluetooth-drywer herlaai nie, omdat 'n verwyderde Bluetooth-toestel steeds oopgehou word deur: {0}. Sluit of herbegin elkeen, en probeer dan weer.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows kon nie sy Bluetooth-drywer herlaai nie, omdat 'n program steeds 'n verwyderde Bluetooth-toestel oophou. Sluit programme wat klank speel of Bluetooth gebruik, en probeer dan weer.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Maak toe</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-tags</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Hou 'n tag teen die leser en gee dit 'n naam. Dit word 'n knoppie wat jy kan karteer.</value></data>
@@ -5128,7 +5131,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Verwyder die oorblywende “{0}”-laaginskrywing? Jou basistoewysings en makro's sal nie aangeraak word nie.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Behou</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Opruiming van ou drywers</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 gebruik HIDMaestro en het nie meer die ou drywer(s) nodig nie: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge gebruik HIDMaestro en het nie meer die ou drywer(s) nodig nie: {0}.
 
 Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en kan 'n oomblik neem.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Opruiming het 'n fout teëgekom: {0}</value></data>
@@ -6030,7 +6033,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Vir 'n vasgestelde tyd</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Totdat dit gestop word</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Tyd</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Speel op elke DualSense en DualSense Edge op hierdie gleuf. 'n Speletjie se eie snellereffek en 'n speletjie-mod s'n kry voorrang, en die instelling van die Aanpasbare snellers-kaart keer terug wanneer die effek eindig. Sones loop van 0 in rus tot 9 by vol trek. Boog, Galop en Masjien is nie amptelike DualSense-effekte nie, en 'n firmware-opdatering kan hulle verwyder. Xbox-controllers met Vertaal aanpasbare-snellervibrasies aan voel die vibrerende effekte as snellervibrasie.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Speel op elke DualSense, DualSense Edge en Flydigi Apex op hierdie gleuf. 'n Speletjie se eie snellereffek en 'n speletjie-mod s'n kry voorrang, en die instelling van die Aanpasbare snellers-kaart keer terug wanneer die effek eindig. Sones loop van 0 in rus tot 9 by vol trek. Boog, Galop en Masjien is nie amptelike DualSense-effekte nie, en 'n firmware-opdatering kan hulle verwyder. Xbox-controllers met Vertaal aanpasbare-snellervibrasies aan voel die vibrerende effekte as snellervibrasie.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} op {1} vir {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} op {1} terwyl dit gehou word</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} op {1} totdat dit gestop word</value></data>

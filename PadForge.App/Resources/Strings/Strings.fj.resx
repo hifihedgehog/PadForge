@@ -594,7 +594,7 @@
   <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Roka</value></data>
   <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Roka e levu duadua</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>E taura tiko na Windows na sikirini ena gauna qo, o koya e maroroya ga kina na rarama na kena roka iotioti.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>E sega ni rawa ni wilika na PadForge na sikirini ena PC qo ena gauna qo ka tovolea tiko ga. E vola na Save Snapshot ena Settings na vuna.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>E sega ni rawa ni wilika na PadForge na sikirini ena PC qo ena gauna qo ka tovolea tiko ga. E vola na Save a Snapshot ena Settings na vuna.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Reset na sikirini</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Reset na tikina ni sikirini</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Reset na bati imawi</value></data>
@@ -1388,8 +1388,11 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Sa vakarau. Cavuta laivi na controller ka taqara na bulukau PS. Ena basika ena nomu lisi ni iyaya.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>E sega ni kunei e dua na DualShock 3 ena USB. Vakasemata ena dua na USB cable ka tovolea tale.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Ena sega ni vakacuruma na Windows na USB driver ni PadForge me baleta na DualShock 3, ni sega ni vakabauti ena PC qo na nona signing certificate.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>E cakitaka na Windows na USB driver ni PadForge ena PC qo, ka sega tale ga ni taura na controller na WinUSB driver ni Windows.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>E sega ni rawa ni vakacurumi na Bluetooth driver ni PlayStation controller.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>E sega ni oti na pairing. E vakaraitaki e cake na ikalawa e calata.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>E sega ni rawa ni vakacuruma tale na Windows na nona Bluetooth driver, ni se dolava tiko e dua na Bluetooth device e sa kau tani o ira qo: {0}. Sogota se vakatekivuna tale yadua, ka qai tovolea tale.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>E sega ni rawa ni vakacuruma tale na Windows na nona Bluetooth driver, ni se dolava tiko e dua na porokaramu e dua na Bluetooth device e sa kau tani. Sogota na porokaramu e vakatagitaka na rorogo se vakayagataka na Bluetooth, ka qai tovolea tale.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Sogota</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tara e dua na tag ena reader ka vakayacana. Ena yaco me dua na bulukau o rawa ni map.</value></data>
   <data name="Nfc_TapPrompt" xml:space="preserve"><value>Tara e dua na tag ena reader.</value></data>

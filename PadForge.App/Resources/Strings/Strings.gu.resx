@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>સિસ્ટમ ટ્રેમાં બંધ કરો</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Close ક્લિક કરો અથવા Alt+F4 દબાવો ત્યારે PadForge ચાલુ રાખો. છોડવા માટે સિસ્ટમ ટ્રે મેનૂમાં Exit વાપરો.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>વિન્ડો મિનિમાઇઝ કરો ત્યારે PadForge ને ટાસ્કબાર પર નહીં, સૂચના ક્ષેત્રમાં રાખો.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge શરૂ થાય ત્યારે વિન્ડો છુપાયેલી રાખો. તે હંમેશની જેમ ચાલે છે અને મેપ કરે છે.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ને સિસ્ટમ ટ્રેમાં શરૂ કરો, અથવા સિસ્ટમ ટ્રેમાં મિનિમાઇઝ કરો બંધ હોય ત્યારે ટાસ્કબાર પર મિનિમાઇઝ કરીને શરૂ કરો. તે હંમેશની જેમ ચાલે છે અને મેપ કરે છે.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows માં સાઇન ઇન કરો ત્યારે PadForge આપોઆપ શરૂ કરો. આ ચાલુ હોય ત્યારે PadForge શૉર્ટકટ, સ્ક્રિપ્ટ કે બીજા પ્રોગ્રામથી Windows ના પ્રૉમ્પ્ટ વિના પણ શરૂ થાય છે.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} માંથી ચાલે છે.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge એ એક જ નકલ ચાલે તે માટેનું લૉક બનાવી શક્યું નહીં, તેથી તે શરૂ થયું નહીં.</value></data>
@@ -1777,7 +1777,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>જમણું ટ્રિગર</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>ડાબા અને જમણા ટ્રિગર મોટર અદલાબદલ કરો</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>અડેપ્ટિવ ટ્રિગર વાઇબ્રેશન રૂપાંતરિત કરો</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>જ્યારે કોઈ રમત આ સ્લોટને વર્ચ્યુઅલ DualSense તરીકે ચલાવે, અથવા કોઈ ગેમ મોડ ટ્રિગર ઇફેક્ટ મોકલે, ત્યારે વાઇબ્રેશન પ્રકારના અડેપ્ટિવ ટ્રિગર ઇફેક્ટ આ કંટ્રોલરના ઇમ્પલ્સ ટ્રિગર મોટર પર વાગે છે. પ્રતિરોધ પ્રકારના ઇફેક્ટને વાઇબ્રેશનમાં કોઈ સમકક્ષ નથી, તેથી અવગણવામાં આવે છે.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>જ્યારે કોઈ રમત આ સ્લોટને વર્ચ્યુઅલ DualSense તરીકે ચલાવે, કોઈ ગેમ મોડ ટ્રિગર ઇફેક્ટ મોકલે, અથવા કોઈ મેક્રો અડેપ્ટિવ ટ્રિગર ઇફેક્ટ વગાડે, ત્યારે વાઇબ્રેશન પ્રકારના અડેપ્ટિવ ટ્રિગર ઇફેક્ટ આ કંટ્રોલરના ઇમ્પલ્સ ટ્રિગર મોટર પર વાગે છે. પ્રતિરોધ પ્રકારના ઇફેક્ટને વાઇબ્રેશનમાં કોઈ સમકક્ષ નથી, તેથી અવગણવામાં આવે છે.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} આ ટ્રિગર સેટ કરી રહ્યું છે. તે અટકે ત્યારે અહીંના સેટિંગ્સ પાછા આવે છે.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ટ્રિગર ઇફેક્ટ મોકલી રહ્યું છે. અડેપ્ટિવ ટ્રિગર વાઇબ્રેશન રૂપાંતરિત કરો ચાલુ હોય ત્યારે તેમના વાઇબ્રેશન અહીં વાગે છે.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} આ લાઇટ સેટ કરી રહ્યું છે. તે અટકે ત્યારે અહીંના સેટિંગ્સ પાછા આવે છે.</value></data>
@@ -4512,9 +4512,12 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Ds3Pair_Success" xml:space="preserve"><value>તૈયાર. કંટ્રોલર કાઢી લો અને PS બટન દબાવો. તે તમારી ઉપકરણ યાદીમાં દેખાશે.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB પર કોઈ DualShock 3 મળ્યું નથી. તેને USB કેબલથી જોડો અને ફરી પ્રયાસ કરો.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows DualShock 3 માટે PadForge નો USB ડ્રાઇવર ઇન્સ્ટૉલ કરશે નહીં, કારણ કે તેનું સાઇનિંગ પ્રમાણપત્ર આ PC પર વિશ્વસનીય નથી.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows એ આ PC પર PadForge નો USB ડ્રાઇવર નકાર્યો, અને Windows નો પોતાનો WinUSB ડ્રાઇવર પણ કંટ્રોલરને સંભાળી શક્યો નહીં.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation કંટ્રોલર માટેનો Bluetooth ડ્રાઇવર ઇન્સ્ટૉલ થઈ શક્યો નહીં.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>કોઈ Bluetooth રેડિયો ઉપલબ્ધ નથી. Bluetooth ચાલુ કરો અને ફરી પ્રયાસ કરો. પેરિંગ ફક્ત વાયરલેસ રમત માટે જરૂરી છે. કેબલથી જોડાયેલું કંટ્રોલર તેના વગર કામ કરે છે.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>પેરિંગ પૂર્ણ થયું નહીં. જે પગલું નિષ્ફળ થયું તે ઉપર બતાવ્યું છે.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows તેનો Bluetooth ડ્રાઇવર ફરી લોડ કરી શક્યું નહીં, કારણ કે દૂર કરેલું Bluetooth ઉપકરણ હજુ પણ આના દ્વારા ખુલ્લું રાખેલું છે: {0}. દરેકને બંધ કરો અથવા ફરી શરૂ કરો, પછી ફરી પ્રયાસ કરો.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows તેનો Bluetooth ડ્રાઇવર ફરી લોડ કરી શક્યું નહીં, કારણ કે કોઈ પ્રોગ્રામ હજુ પણ દૂર કરેલું Bluetooth ઉપકરણ ખુલ્લું રાખે છે. અવાજ વગાડતા અથવા Bluetooth વાપરતા પ્રોગ્રામ બંધ કરો, પછી ફરી પ્રયાસ કરો.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>બંધ કરો</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ટૅગ</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>રીડર પર ટેગ ટેપ કરો અને તેને નામ આપો. તે મેપ કરી શકાય તેવું બટન બને છે.</value></data>
@@ -5146,7 +5149,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>આ વર્ચ્યુઅલ કંટ્રોલરને મળતા રમતના રમ્બલ અને ફોર્સ ફીડબેકને પસંદ કરેલા ઑડિયો આઉટપુટ પર નીચી-આવૃત્તિના ટોન તરીકે વગાડે છે. બંધ કરવાથી દરેક સેટિંગ જળવાઈ રહે છે.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>રમ્બલ રૂટિંગ રીસેટ કરો</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>આઉટપુટ ઉપકરણ</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>રમ્બલ ટોન મેળવતું પ્લેબેક ઉપકરણ. System default Windows ના ડિફોલ્ટ પ્લેબેક ઉપકરણને અનુસરે છે. પસંદ કરેલું ઉપકરણ ગાયબ થાય તો તે પાછું આવે ત્યાં સુધી ઑડિયો બંધ રહે છે.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>રમ્બલ ટોન મેળવતું પ્લેબેક ઉપકરણ. સિસ્ટમ ડિફોલ્ટ Windows ના ડિફોલ્ટ પ્લેબેક ઉપકરણને અનુસરે છે. પસંદ કરેલું ઉપકરણ ગાયબ થાય તો તે પાછું આવે ત્યાં સુધી ઑડિયો બંધ રહે છે.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>આઉટપુટ ઉપકરણ રીસેટ કરો</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>ઑડિયો આઉટપુટ ચાલી રહ્યું નથી.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>{0} પર વાગી રહ્યું છે.</value></data>
@@ -5193,7 +5196,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>બાકી રહેલી “{0}” લેયર એન્ટ્રી દૂર કરવી છે? તમારા બેઝ મેપિંગ અને મેક્રોને અસર થશે નહીં.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>રાખો</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>જૂના ડ્રાઇવરની સફાઈ</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 HIDMaestro વાપરે છે અને હવે જૂના ડ્રાઇવર(ઓ)ની જરૂર નથી: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro વાપરે છે અને હવે જૂના ડ્રાઇવર(ઓ)ની જરૂર નથી: {0}.
 
 શું તમે ઇચ્છો છો કે PadForge તેમને હમણાં અનઇન્સ્ટૉલ કરે? આ માટે એલિવેશન જરૂરી છે અને થોડો સમય લાગી શકે છે.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>સફાઈ દરમિયાન ભૂલ આવી: {0}</value></data>
@@ -6163,7 +6166,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>નિર્ધારિત સમય માટે</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>બંધ ન થાય ત્યાં સુધી</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>સમય</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>આ સ્લોટ પરના દરેક DualSense અને DualSense Edge પર ચાલે છે. ગેમની પોતાની ટ્રિગર ઇફેક્ટ અને ગેમ મોડની ઇફેક્ટ પહેલા આવે છે, અને ઇફેક્ટ પૂરી થતાં અડેપ્ટિવ ટ્રિગર કાર્ડનું સેટિંગ પાછું આવે છે. ઝોન આરામની સ્થિતિમાં 0 થી પૂર્ણ ખેંચાણ પર 9 સુધી ચાલે છે. ધનુષ્ય, ઘોડાની દોડ અને મશીન સત્તાવાર DualSense ઇફેક્ટ્સ નથી, અને ફર્મવેર અપડેટ તેમને દૂર કરી શકે છે. અડેપ્ટિવ ટ્રિગર વાઇબ્રેશન રૂપાંતરિત કરો ચાલુ હોય ત્યારે Xbox કંટ્રોલર વાઇબ્રેટિંગ ઇફેક્ટ્સને ટ્રિગર રમ્બલ તરીકે અનુભવે છે.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>આ સ્લોટ પરના દરેક DualSense, DualSense Edge અને Flydigi Apex પર ચાલે છે. ગેમની પોતાની ટ્રિગર ઇફેક્ટ અને ગેમ મોડની ઇફેક્ટ પહેલા આવે છે, અને ઇફેક્ટ પૂરી થતાં અડેપ્ટિવ ટ્રિગર કાર્ડનું સેટિંગ પાછું આવે છે. ઝોન આરામની સ્થિતિમાં 0 થી પૂર્ણ ખેંચાણ પર 9 સુધી ચાલે છે. ધનુષ્ય, ઘોડાની દોડ અને મશીન સત્તાવાર DualSense ઇફેક્ટ્સ નથી, અને ફર્મવેર અપડેટ તેમને દૂર કરી શકે છે. અડેપ્ટિવ ટ્રિગર વાઇબ્રેશન રૂપાંતરિત કરો ચાલુ હોય ત્યારે Xbox કંટ્રોલર વાઇબ્રેટિંગ ઇફેક્ટ્સને ટ્રિગર રમ્બલ તરીકે અનુભવે છે.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1} પર {0}, {2} ms માટે</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1} પર {0}, પકડેલું હોય ત્યાં સુધી</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1} પર {0}, બંધ ન થાય ત્યાં સુધી</value></data>

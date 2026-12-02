@@ -1799,6 +1799,8 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Draebara ya Bluetooth ya dikhontroulara tša PlayStation e paletšwe go tsenywa.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Ga go radio ya Bluetooth ye e hwetšagalago. Bulela Bluetooth gomme o leke gape. Go kopanya go hlokega fela go bapala ntle le thapo. Khontroulara ye e kgokagantšwego ka thapo e šoma ntle le go kopanya.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Go kopanya ga se gwa phethega. Kgato ye e paletšwego e bontšhitšwe ka godimo.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows e paletšwe ke go laiša gape draebara ya yona ya Bluetooth, ka gobane sedirišwa sa Bluetooth seo se ntšhitšwego se sa swerwe se bulegile ke: {0}. Tswalela goba o thome gape le lengwe le le lengwe, ke moka o leke gape.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows e paletšwe ke go laiša gape draebara ya yona ya Bluetooth, ka gobane lenaneo le sa swere sedirišwa sa Bluetooth seo se ntšhitšwego se bulegile. Tswalela mananeo ao a bapalago modumo goba a šomišago Bluetooth, ke moka o leke gape.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tswalela</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Dithege tša NFC</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Leina</value></data>
@@ -2962,7 +2964,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Trigger ya lagoja</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Fapanya dimotoro tša trigger ya lanngele le ya lagoja</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Fetolela dithothomelo tša di-trigger tša adaptive</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ge papadi e šomiša slot ye bjalo ka DualSense ya virtual, goba mod ya papadi e romela di-effect tša trigger, di-effect tša adaptive trigger tša mohuta wa thothomelo di bapala go dimotoro tša impulse trigger tša khontroulara ye. Di-effect tša mohuta wa kganetšo ga di na thothomelo ye e lekanago gomme di a hlokomologwa.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ge papadi e šomiša slot ye bjalo ka DualSense ya virtual, mod ya papadi e romela di-effect tša trigger, goba macro e bapala Effect ya adaptive trigger, di-effect tša adaptive trigger tša mohuta wa thothomelo di bapala go dimotoro tša impulse trigger tša khontroulara ye. Di-effect tša mohuta wa kganetšo ga di na thothomelo ye e lekanago gomme di a hlokomologwa.</value></data>
   <data name="Pad_Shift_Flyout" xml:space="preserve"><value>Flyout</value></data>
   <data name="Pad_Shift_Flyout_Stay" xml:space="preserve"><value>Ge layer e šoma</value></data>
   <data name="Pad_Shift_Flyout_Brief" xml:space="preserve"><value>Metsotswana ye 2</value></data>
@@ -3979,4 +3981,11 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ya sedirišwa seo se sa mapwago</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ya go kgaogana ga sedirišwa</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya go kgokagana ga sedirišwa</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows e ganne draebara ya USB ya PadForge go PC ye, gomme draebara ya WinUSB ya Windows ka boyona le yona ga se ya amogela khontroulara.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge e thoma go system tray, goba e fokoditšwe go taskbar ge Minimize to System Tray e timilwe. E šoma le go mapa bjalo ka mehleng.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ga e kgone go bala sekirini go PC ye bjale gomme e tšwela pele go leka. Save a Snapshot go Dipeakanyo e ngwala lebaka.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Sedirišwa sa go bapala modumo seo se amogelago medumo ya rumble. Tlwaelo ya sistimi e latela sedirišwa sa go bapala modumo sa tlwaelo sa Windows. Ge sedirišwa seo se kgethilwego se nyamelela, modumo o dula o timilwe go fihlela se boa.</value></data>
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge e šomiša HIDMaestro gomme ga e sa hloka didraebara tša kgale: {0}.
+
+Na o nyaka gore PadForge e di tloše bjale? Se se hloka ditokelo tša molaodi gomme se ka tšea nakwana.</value></data>
 </root>

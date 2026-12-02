@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Sistem tepsisine kapat</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Kapat'a tıkladığınızda veya Alt+F4'e bastığınızda PadForge çalışmaya devam eder. Çıkmak için sistem tepsisi menüsündeki Çıkış'ı kullanın.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pencereyi simge durumuna küçülttüğünüzde PadForge görev çubuğu yerine bildirim alanında durur.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge başladığında pencere gizli kalır. Program her zamanki gibi çalışır ve eşleme yapar.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge'u sistem tepsisinde başlatır, Sistem tepsisine küçült kapalıysa görev çubuğunda küçültülmüş başlatır. Program her zamanki gibi çalışır ve eşleme yapar.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows'ta oturum açtığınızda PadForge'u otomatik olarak başlatır. Bu açıkken PadForge, bir kısayoldan, bir betikten ya da başka bir programdan da Windows'un istemi olmadan başlar.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge şuradan çalışıyor: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge'un yalnızca tek kopyanın çalışmasını sağlayan kilidi oluşturamadı, bu yüzden başlamadı.</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Sağ tetik</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Sol ve sağ tetik motorlarının yerini değiştir</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Uyarlanabilir tetik titreşimlerini çevir</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Bir oyun bu yuvayı sanal DualSense olarak kullandığında veya bir oyun modu tetik efektleri gönderdiğinde, titreşim türündeki uyarlanabilir tetik efektleri bu kontrolcünün Impulse tetik motorlarında oynatılır. Direnç türündeki efektlerin titreşim karşılığı yoktur ve yok sayılır.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Bir oyun bu yuvayı sanal DualSense olarak kullandığında, bir oyun modu tetik efektleri gönderdiğinde veya bir makro Uyarlanabilir tetik efekti oynattığında, titreşim türündeki uyarlanabilir tetik efektleri bu kontrolcünün Impulse tetik motorlarında oynatılır. Direnç türündeki efektlerin titreşim karşılığı yoktur ve yok sayılır.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} bu tetikleri ayarlıyor. Durduğunda buradaki ayarlar geri gelir.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} tetik efektleri gönderiyor. “Uyarlanabilir tetik titreşimlerini çevir” açıkken titreşimleri burada oynatılır.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} bu ışıkları ayarlıyor. Durduğunda buradaki ayarlar geri gelir.</value></data>
@@ -4638,9 +4638,12 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Hazır. Kontrolcüyü çıkarın ve PS düğmesine basın. Cihaz listenizde görünecek.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB üzerinde DualShock 3 bulunamadı. USB kablosuyla bağlayıp yeniden deneyin.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>İmzalama sertifikasına bu bilgisayarda güvenilmediği için Windows, PadForge'un DualShock 3 USB sürücüsünü kurmuyor.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows, PadForge'un USB sürücüsünü bu bilgisayarda reddetti ve Windows'un kendi WinUSB sürücüsü de kontrolcüyü devralmadı.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation kontrolcüleri için Bluetooth sürücüsü kurulamadı.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Kullanılabilir bir Bluetooth radyosu yok. Bluetooth'u açıp yeniden deneyin. Eşleştirme yalnızca kablosuz kullanım için gereklidir. Kabloyla bağlı bir kontrolcü eşleştirme olmadan çalışır.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Eşleştirme tamamlanmadı. Başarısız olan adım yukarıda gösterilir.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows, Bluetooth sürücüsünü yeniden yükleyemedi çünkü kaldırılan bir Bluetooth aygıtını şunlar hâlâ açık tutuyor: {0}. Her birini kapatın veya yeniden başlatın, sonra yeniden deneyin.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows, Bluetooth sürücüsünü yeniden yükleyemedi çünkü bir program kaldırılan bir Bluetooth aygıtını hâlâ açık tutuyor. Ses çalan veya Bluetooth kullanan programları kapatıp yeniden deneyin.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Kapat</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC etiketleri</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Okuyucuya bir etiket dokundurun ve ona ad verin. Eşleyebileceğiniz bir düğme olur.</value></data>
@@ -5312,7 +5315,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Artakalan "{0}" katman girdisi kaldırılsın mı? Temel eşlemelerinize ve makrolarınıza dokunulmaz.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Koru</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Eski sürücü temizliği</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3, HIDMaestro kullanır ve şu eski sürücülere artık ihtiyaç duymaz: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge, HIDMaestro kullanır ve şu eski sürücülere artık ihtiyaç duymaz: {0}.
 
 PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve biraz zaman alabilir.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Temizlik sırasında bir hata oluştu: {0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Belirli bir süre</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Durdurulana kadar</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Süre</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Bu yuvadaki her DualSense ve DualSense Edge üzerinde oynar. Oyunun kendi tetik efekti ve bir oyun modunun efekti önceliklidir, efekt bitince Uyarlanabilir tetikler kartındaki ayar geri gelir. Bölgeler boşta 0'dan tam çekişte 9'a kadar gider. Yay, Dörtnala ve Makine resmî DualSense efektleri değildir ve bir donanım yazılımı güncellemesi bunları kaldırabilir. Uyarlanabilir tetik titreşimlerini çevir açıkken Xbox kontrolcüleri titreşimli efektleri tetik titreşimi olarak hisseder.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Bu yuvadaki her DualSense, DualSense Edge ve Flydigi Apex üzerinde oynar. Oyunun kendi tetik efekti ve bir oyun modunun efekti önceliklidir, efekt bitince Uyarlanabilir tetikler kartındaki ayar geri gelir. Bölgeler boşta 0'dan tam çekişte 9'a kadar gider. Yay, Dörtnala ve Makine resmî DualSense efektleri değildir ve bir donanım yazılımı güncellemesi bunları kaldırabilir. Uyarlanabilir tetik titreşimlerini çevir açıkken Xbox kontrolcüleri titreşimli efektleri tetik titreşimi olarak hisseder.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}, {1} üzerinde {2} ms boyunca</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}, {1} üzerinde basılı tutulduğu sürece</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}, {1} üzerinde durdurulana kadar</value></data>

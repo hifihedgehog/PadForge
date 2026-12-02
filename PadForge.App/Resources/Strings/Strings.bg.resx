@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Затваряне в областта за уведомяване</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge продължава да работи, когато щракнете „Затвори“ или натиснете Alt+F4. За да излезете, използвайте „Изход“ в менюто на областта за уведомяване.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>При минимизиране на прозореца PadForge остава в областта за уведомяване вместо в лентата на задачите.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Прозорецът остава скрит при стартиране на PadForge. Програмата работи и съпоставя както обикновено.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Стартира PadForge в областта за уведомяване или минимизиран в лентата на задачите, когато „Минимизиране в областта за уведомяване“ е изключено. Програмата работи и съпоставя както обикновено.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge се стартира автоматично, когато влезете в Windows. Докато това е включено, PadForge се стартира и без подканата на Windows от пряк път, скрипт или друга програма.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge се изпълнява от {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge не можа да създаде заключването, което позволява работа само на едно копие, затова не стартира.</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Десен спусък</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Размяна на моторите на левия и десния спусък</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Преобразуване на вибрациите на адаптивните спусъци</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Когато игра управлява този слот като виртуален DualSense или игрови мод изпраща ефекти на спусъците, вибрационните ефекти на адаптивните спусъци се възпроизвеждат от моторите на импулсните спусъци на този контролер. Ефектите със съпротивление нямат вибрационен еквивалент и се пренебрегват.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Когато игра управлява този слот като виртуален DualSense, игрови мод изпраща ефекти на спусъците или макрос пуска „Ефект на адаптивен спусък“, вибрационните ефекти на адаптивните спусъци се възпроизвеждат от моторите на импулсните спусъци на този контролер. Ефектите със съпротивление нямат вибрационен еквивалент и се пренебрегват.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} задава тези спусъци. Настройките тук се връщат, когато спре.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} изпраща ефекти на спусъците. При включено „Преобразуване на вибрациите на адаптивните спусъци“ вибрациите им се възпроизвеждат тук.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} задава тези светлини. Настройките тук се връщат, когато спре.</value></data>
@@ -2166,7 +2166,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Изглаждане</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Разпредели екрана по светлините на устройството</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows задържа екрана за момента, затова светлината запазва последния си цвят.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge не може да чете екрана на този компютър в момента и продължава да опитва. „Запиши моментна снимка“ в „Настройки“ записва причината.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge не може да чете екрана на този компютър в момента и продължава да опитва. „Запази моментна снимка“ в „Настройки“ записва причината.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Нулиране на дисплея</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Нулиране на областта от екрана</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Нулиране на левия ръб</value></data>
@@ -4638,9 +4638,12 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Готово. Изключете кабела на контролера и натиснете бутона PS. Той ще се появи в списъка ви с устройства.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Не е намерен DualShock 3, свързан чрез USB. Свържете го с USB кабел и опитайте отново.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows няма да инсталира USB драйвера на PadForge за DualShock 3, защото сертификатът му за подписване не е доверен на този компютър.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows отказа USB драйвера на PadForge на този компютър и собственият WinUSB драйвер на Windows също не пое контролера.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Bluetooth драйверът за контролери PlayStation не можа да бъде инсталиран.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Няма наличен Bluetooth адаптер. Включете Bluetooth и опитайте отново. Сдвояването е нужно само за безжична игра. Контролер, свързан с кабел, работи и без него.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Сдвояването не завърши. Неуспешната стъпка е показана по-горе.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows не успя да презареди своя Bluetooth драйвер, защото премахнато Bluetooth устройство все още се държи отворено от: {0}. Затворете или рестартирайте всяко от тях и опитайте отново.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows не успя да презареди своя Bluetooth драйвер, защото някаква програма все още държи отворено премахнато Bluetooth устройство. Затворете програмите, които възпроизвеждат звук или използват Bluetooth, и опитайте отново.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Затвори</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC етикети</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Докоснете етикет до четеца и му дайте име. Той се превръща в бутон, който можете да съпоставите.</value></data>
@@ -5312,7 +5315,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Да се премахне ли останалият запис за слоя „{0}“? Съпоставянията и макросите на основния слой няма да бъдат засегнати.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Запази</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Почистване на старите драйвери</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 използва HIDMaestro и вече не се нуждае от старите драйвери: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge използва HIDMaestro и вече не се нуждае от старите драйвери: {0}.
 
 Искате ли PadForge да ги деинсталира сега? Това изисква администраторски права и може да отнеме малко време.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>При почистването възникна грешка: {0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>За определено време</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>До спиране</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Време</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Пуска се на всеки DualSense и DualSense Edge на този слот. Собственият ефект на спусъка на играта и този на игровия мод имат предимство, а настройката от картата „Адаптивни спусъци“ се връща, когато ефектът свърши. Зоните вървят от 0 в покой до 9 при пълно натискане. Лък, Галоп и Машина не са официални ефекти на DualSense и актуализация на фърмуера може да ги премахне. Контролерите на Xbox с включено Преобразуване на вибрациите на адаптивните спусъци усещат вибриращите ефекти като вибрация на спусъка.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Пуска се на всеки DualSense, DualSense Edge и Flydigi Apex на този слот. Собственият ефект на спусъка на играта и този на игровия мод имат предимство, а настройката от картата „Адаптивни спусъци“ се връща, когато ефектът свърши. Зоните вървят от 0 в покой до 9 при пълно натискане. Лък, Галоп и Машина не са официални ефекти на DualSense и актуализация на фърмуера може да ги премахне. Контролерите на Xbox с включено Преобразуване на вибрациите на адаптивните спусъци усещат вибриращите ефекти като вибрация на спусъка.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} на {1} за {2} мс</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} на {1} докато е задържан</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} на {1} до спиране</value></data>

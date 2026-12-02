@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Itxi jakinarazpen-areara</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mantendu PadForge exekutatzen Itxi botoian klik egitean edo Alt+F4 sakatzean. Programatik irteteko, erabili jakinarazpen-areako menuko Irten aukera.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mantendu PadForge jakinarazpen-arean leihoa minimizatzean, ataza-barran egon beharrean.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Mantendu leihoa ezkutatuta PadForge abiaraztean. Ohi bezala exekutatzen eta esleitzen du.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge jakinarazpen-arean abiarazten da, edo minimizatuta zereginen barran Minimizatu jakinarazpen-areara desaktibatuta dagoenean. Ohi bezala exekutatzen eta esleitzen du.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Abiarazi PadForge automatikoki Windows-en saioa hastean. Hau aktibatuta dagoen bitartean, PadForge Windows-en gonbitorik gabe ere abiarazten da lasterbide batetik, script batetik edo beste programa batetik.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge hemendik exekutatzen da: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge-k ezin izan du kopia bakar bat exekutatzen uzten duen blokeoa sortu, beraz ez da abiatu.</value></data>
@@ -1780,7 +1780,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Eskuineko katua</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Trukatu ezkerreko eta eskuineko katuen motorrak</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Bihurtu katu moldagarrien bibrazioak</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Joko batek zirrikitu hau DualSense birtual gisa kontrolatzen duenean edo joko-mod batek katu-efektuak bidaltzen dituenean, bibrazio motako katu moldagarrien efektuak kontrolagailu honen inpultso-katuen motorretan erreproduzitzen dira. Erresistentzia motako efektuek ez dute bibraziozko baliokiderik, eta ez ikusi egiten zaie.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Joko batek zirrikitu hau DualSense birtual gisa kontrolatzen duenean, joko-mod batek katu-efektuak bidaltzen dituenean edo makro batek Katu moldagarrien efektua jotzen duenean, bibrazio motako katu moldagarrien efektuak kontrolagailu honen inpultso-katuen motorretan erreproduzitzen dira. Erresistentzia motako efektuek ez dute bibraziozko baliokiderik, eta ez ikusi egiten zaie.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} katu hauek ezartzen ari da. Hemengo ezarpenak itzuliko dira hura gelditzen denean.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} katu-efektuak bidaltzen ari da. «Bihurtu katu moldagarrien bibrazioak» aktibatuta dagoenean, haien bibrazioak hemen erreproduzitzen dira.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} argi hauek ezartzen ari da. Hemengo ezarpenak itzuliko dira hura gelditzen denean.</value></data>
@@ -2037,7 +2037,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Leuntzea</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Zabaldu pantaila gailu honen argi guztietan</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windowsek pantaila hartuta dauka oraingoz, beraz argiak azken kolorea mantentzen du.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge-k ezin du PC honetako pantaila irakurri orain eta saiatzen jarraitzen du. Ezarpenetako Gorde argazkia aukerak arrazoia erregistratzen du.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge-k ezin du PC honetako pantaila irakurri orain eta saiatzen jarraitzen du. Ezarpenetako Gorde argazki bat aukerak arrazoia erregistratzen du.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Berrezarri pantaila</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Berrezarri pantailaren area</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Berrezarri ezkerreko ertza</value></data>
@@ -4514,9 +4514,12 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Prest. Deskonektatu kontrolagailua eta sakatu PS botoia. Zure gailu-zerrendan agertuko da.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Ez da DualShock 3 kontrolagailurik aurkitu USB bidez. Konektatu USB kable batekin eta saiatu berriro.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows-ek ez du instalatuko PadForge-ren DualShock 3 kontrolagailurako USB kontrolatzailea, haren sinadura-ziurtagiria ez delako fidagarritzat hartzen PC honetan.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows-ek PadForge-ren USB kontrolatzailea baztertu du PC honetan, eta Windows-en berezko WinUSB kontrolatzaileak ere ez du kontrolagailua hartu.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Ezin izan da PlayStation kontrolagailuetarako Bluetooth kontrolatzailea instalatu.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Ez dago Bluetooth irratirik erabilgarri. Aktibatu Bluetooth eta saiatu berriro. Parekatzea haririk gabe jolasteko soilik behar da. Kable bidez konektatutako kontrolagailuak hura gabe funtzionatzen du.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Parekatzea ez da osatu. Huts egin duen urratsa goian ageri da.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows-ek ezin izan du bere Bluetooth kontrolatzailea berriro kargatu, kendutako Bluetooth gailu bat oraindik irekita mantentzen dutelako: {0}. Itxi edo berrabiarazi bakoitza, eta saiatu berriro.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows-ek ezin izan du bere Bluetooth kontrolatzailea berriro kargatu, programa batek kendutako Bluetooth gailu bat oraindik irekita mantentzen duelako. Itxi soinua erreproduzitzen duten edo Bluetooth erabiltzen duten programak, eta saiatu berriro.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Itxi</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC etiketak</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Hurbildu etiketa bat irakurgailura eta eman izena. Esleitu dezakezun botoi bihurtzen da.</value></data>
@@ -5195,7 +5198,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>"{0}" geruza-sarrera soberakina kendu nahi duzu? Zure oinarrizko esleipenak eta makroak ez dira ukituko.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Mantendu</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Kontrolatzaile zaharren garbiketa</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3-k HIDMaestro erabiltzen du eta ez ditu jada kontrolatzaile zahar hauek behar: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge-k HIDMaestro erabiltzen du eta ez ditu jada kontrolatzaile zahar hauek behar: {0}.
 
 PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak behar ditu eta une bat har dezake.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Garbiketan errore bat gertatu da: {0}</value></data>
@@ -6162,7 +6165,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Denbora jakin batez</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Gelditu arte</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Denbora</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>DualSense eta DualSense Edge guztietan jotzen da zirrikitu honetan. Jokoaren berezko katu-efektuak eta joko-modenak lehentasuna dute, eta Katu moldagarriak txarteleko ezarpena itzultzen da efektua amaitzean. Zonak 0tik (atsedenean) 9ra (erabat tiratuta) doaz. Arkua, Galopea eta Makina ez dira DualSense-ren efektu ofizialak, eta firmware eguneratze batek kendu ditzake. Xbox kontrolagailuek, Bihurtu katu moldagarrien bibrazioak aktibatuta dutenean, bibrazio-efektuak katuen bibrazio gisa sentitzen dituzte.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>DualSense, DualSense Edge eta Flydigi Apex guztietan jotzen da zirrikitu honetan. Jokoaren berezko katu-efektuak eta joko-modenak lehentasuna dute, eta Katu moldagarriak txarteleko ezarpena itzultzen da efektua amaitzean. Zonak 0tik (atsedenean) 9ra (erabat tiratuta) doaz. Arkua, Galopea eta Makina ez dira DualSense-ren efektu ofizialak, eta firmware eguneratze batek kendu ditzake. Xbox kontrolagailuek, Bihurtu katu moldagarrien bibrazioak aktibatuta dutenean, bibrazio-efektuak katuen bibrazio gisa sentitzen dituzte.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}, {1} katuan, {2} ms-z</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}, {1} katuan, eutsi bitartean</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}, {1} katuan, gelditu arte</value></data>

@@ -504,7 +504,7 @@
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Fi àwòṣe kún…</value></data>
   <data name="Settings_ThemeAddTip" xml:space="preserve"><value>Fi fáìlì àwòṣe kan sínú àkójọ. PadForge máa ń kà á níbi tí ó wà, kò sì da nǹkan kan kọ.</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Fèrèsé</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Jẹ́ kí fèrèsé wà ní pamọ́ nígbà tí PadForge bá bẹ̀rẹ̀. Ó ń ṣiṣẹ́, ó sì ń so pọ̀ bí ó ti máa ń ṣe.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Bẹ̀rẹ̀ PadForge nínú system tray, tàbí ní kékeré lórí taskbar nígbà tí Minimize to System Tray bá wà ní pípa. Ó ń ṣiṣẹ́, ó sì ń so pọ̀ bí ó ti máa ń ṣe.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Bẹ̀rẹ̀ PadForge láìfọwọ́yí nígbà tí o bá wọlé sí Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ń ṣiṣẹ́ láti {0}.</value></data>
   <data name="HIDMaestroUninstall_Title" xml:space="preserve"><value>Yọ HIDMaestro kúrò lórí ẹ̀rọ</value></data>
@@ -894,7 +894,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Tírígà ọ̀tún</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Pààrọ̀ mọ́tò tírígà òsì àti ọ̀tún</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Túmọ̀ ìmìtìtì adaptive trigger</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Nígbà tí eré kan bá ń darí àyè yìí gẹ́gẹ́ bí DualSense àfarawé, tàbí tí mod eré kan bá ń fi àwọn ipa tírígà ránṣẹ́, àwọn ipa adaptive trigger tí ó jẹ́ ti ìmìtìtì máa ṣiṣẹ́ lórí àwọn mọ́tò impulse trigger ẹ̀rọ ìdarí yìí. Àwọn ipa tí ó jẹ́ ti ìdènà kò ní ohun tí ó dọ́gba ní ìmìtìtì, a sì ń fojú fò wọ́n.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Nígbà tí eré kan bá ń darí àyè yìí gẹ́gẹ́ bí DualSense àfarawé, tí mod eré kan bá ń fi àwọn ipa tírígà ránṣẹ́, tàbí tí macro kan bá ń ṣe Adaptive Trigger Effect, àwọn ipa adaptive trigger tí ó jẹ́ ti ìmìtìtì máa ṣiṣẹ́ lórí àwọn mọ́tò impulse trigger ẹ̀rọ ìdarí yìí. Àwọn ipa tí ó jẹ́ ti ìdènà kò ní ohun tí ó dọ́gba ní ìmìtìtì, a sì ń fojú fò wọ́n.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ń ṣètò àwọn tírígà wọ̀nyí. Ètò ibí yìí yóò padà nígbà tí ó bá dúró.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ń fi àwọn ipa tírígà ránṣẹ́. Pẹ̀lú Túmọ̀ ìmìtìtì adaptive trigger ní títàn, ìmìtìtì wọn máa ṣiṣẹ́ níbí.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ń ṣètò àwọn ìmọ́lẹ̀ wọ̀nyí. Ètò ibí yìí yóò padà nígbà tí ó bá dúró.</value></data>
@@ -2620,9 +2620,12 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Ó ti ṣetán. Yọ okùn ẹ̀rọ ìdarí náà kí o sì tẹ bọ́tìnnì PS. Yóò hàn nínú àkójọ ẹ̀rọ rẹ.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>A kò rí DualShock 3 lórí USB. Fi okùn USB so ó mọ́ kọ̀ǹpútà, kí o sì gbìyànjú lẹ́ẹ̀kan sí i.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows kò ní fi awakọ̀ USB PadForge fún DualShock 3 sórí ẹ̀rọ, nítorí pé a kò gbẹ́kẹ̀lé ìwé ẹ̀rí ìbuwọ́lù rẹ̀ lórí PC yìí.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows kọ awakọ̀ USB PadForge lórí PC yìí, awakọ̀ WinUSB ti Windows fúnra rẹ̀ kò sì gba ẹ̀rọ ìdarí náà pẹ̀lú.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>A kò lè fi awakọ̀ Bluetooth fún àwọn ẹ̀rọ ìdarí PlayStation sórí ẹ̀rọ.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Kò sí rédíò Bluetooth kankan. Tan Bluetooth kí o sì gbìyànjú lẹ́ẹ̀kan sí i. Síso pọ̀ wúlò fún eré aláìlókùn nìkan. Ẹ̀rọ ìdarí tí a fi okùn so ń ṣiṣẹ́ láìsí rẹ̀.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Síso pọ̀ kò parí. Ìgbésẹ̀ tí ó kùnà wà lókè.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows kò lè tún awakọ̀ Bluetooth rẹ̀ gbé wọlé, nítorí pé àwọn wọ̀nyí ṣì di ẹ̀rọ Bluetooth kan tí a ti yọ kúrò mú ní ṣíṣí: {0}. Pa ọ̀kọ̀ọ̀kan wọn tàbí tún un bẹ̀rẹ̀, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows kò lè tún awakọ̀ Bluetooth rẹ̀ gbé wọlé, nítorí pé ìṣàfilọ́lẹ̀ kan ṣì di ẹ̀rọ Bluetooth kan tí a ti yọ kúrò mú ní ṣíṣí. Pa àwọn ìṣàfilọ́lẹ̀ tí ń dún ohùn tàbí tí ń lo Bluetooth, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Pa dé</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Àwọn táàgì NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Fi táàgì kan kan ẹ̀rọ olùkà náà kí o sì fún un ní orúkọ. Ó máa di bọ́tìnnì tí o lè so pọ̀.</value></data>
@@ -2999,7 +3002,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Ó ń mú ìmìtìtì eré àti force feedback tí ẹ̀rọ ìdarí àfarawé yìí gbà dún gẹ́gẹ́ bí ohùn ìsàlẹ̀ lórí ìjáde ohùn tí a yàn. Pípa á ń pa gbogbo ètò mọ́.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Tún ìdarí ìmìtìtì tò</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Ẹ̀rọ ìjáde</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Ẹ̀rọ ìjáde ohùn tí ń gba àwọn ohùn ìmìtìtì. Àìyípadà ètò ń tẹ̀lé ẹ̀rọ ìjáde ohùn àìyípadà ti Windows. Bí ẹ̀rọ tí a yàn bá pòórá, ohùn yóò wà ní pípa títí yóò fi padà dé.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Ẹ̀rọ ìjáde ohùn tí ń gba àwọn ohùn ìmìtìtì. System Default ń tẹ̀lé ẹ̀rọ ìjáde ohùn àìyípadà ti Windows. Bí ẹ̀rọ tí a yàn bá pòórá, ohùn yóò wà ní pípa títí yóò fi padà dé.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Tún ẹ̀rọ ìjáde tò</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Ìjáde ohùn kò ṣiṣẹ́.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Ń dún sí {0}.</value></data>
@@ -3043,7 +3046,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Ṣé kí a yọ ìpele “{0}” tí ó ṣẹ́kù kúrò? A kò ní fọwọ́ kan àwọn ìsopọ̀ àti macro Base rẹ.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Pa mọ́</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Ìfọ̀mọ́ awakọ̀ àtijọ́</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 ń lo HIDMaestro, kò sì nílò àwọn awakọ̀ àtijọ́ wọ̀nyí mọ́: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ń lo HIDMaestro, kò sì nílò àwọn awakọ̀ àtijọ́ wọ̀nyí mọ́: {0}.
 
 Ṣé o fẹ́ kí PadForge yọ wọ́n kúrò nísinsìnyí? Èyí nílò àṣẹ alábòójútó, ó sì lè gba ìgbà díẹ̀.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Ìṣòro kan ṣẹlẹ̀ nígbà ìfọ̀mọ́: {0}</value></data>
@@ -3797,6 +3800,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Fún àkókò kan pàtó</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Títí a ó fi dá a dúró</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Àkókò</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ó ń ṣiṣẹ́ lórí gbogbo DualSense, DualSense Edge àti Flydigi Apex lórí àyè yìí. Ipa tírígà ti eré fúnra rẹ̀ àti ti mod eré ló máa kọ́kọ́ ṣiṣẹ́, ètò káàdì Àwọn tírígà adaptive sì máa padà nígbà tí ipa náà bá parí. Àwọn agbègbè ń lọ láti 0 nígbà ìsinmi dé 9 nígbà tí a bá fà á dé òpin. Bow, Galloping àti Machine kì í ṣe àwọn ipa DualSense tí a fọwọ́ sí, ìmúdójúìwọ̀n firmware sì lè yọ wọ́n kúrò. Àwọn ẹ̀rọ ìdarí Xbox tí Túmọ̀ ìmìtìtì adaptive trigger wà ní títàn lórí wọn máa ń ní ìmọ̀lára àwọn ipa ìmìtìtì gẹ́gẹ́ bí ìmìtìtì tírígà.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} lórí {1} fún {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} lórí {1} nígbà tí a bá dì í mú</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} lórí {1} títí a ó fi dá a dúró</value></data>

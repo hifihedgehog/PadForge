@@ -2367,9 +2367,12 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Allinña. Controlta hurquy, PS botónta ñit'iy. Dispositivokuna listaykipi rikhurinqa.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Mana DualShock 3 USB-pi tarikunchu. USB cablewan tinkichiy, watiqmanta ruway.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows mana PadForge-pa USB driverninta DualShock 3 paq churanqachu, firma certificadon kay PC-pi mana confiasqa kasqanrayku.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows-qa kay PC-pi PadForge-pa USB driverninta mana chaskirqanchu, Windows-pa kikin WinUSB driverninpas manataq controlta hap'irqanchu.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation controlkunapaq Bluetooth driverta mana churayta atikurqanchu.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Mana Bluetooth radio kanchu. Bluetooth-ta hap'ichiy, watiqmanta ruway. Emparejayqa mana cableyuq pukllanallapaq. Cablewan tinkisqa controlqa mana emparejaspa llamk'an.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Emparejayqa mana tukukurqanchu. Pantasqa ruwayqa hanaqpi rikuchisqa.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows-qa Bluetooth driverninta mana watiqmanta cargayta atirqanchu, urqhusqa Bluetooth dispositivota kaykuna kichasqallaraq hap'ichkasqankurayku: {0}. Sapankata wichq'ay utaq watiqmanta qallarichiy, chaymanta watiqmanta ruway.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows-qa Bluetooth driverninta mana watiqmanta cargayta atirqanchu, huk programa urqhusqa Bluetooth dispositivota kichasqallaraq hap'ichkasqanrayku. Audiota tocaq utaq Bluetooth-ta llamk'achiq programakunata wichq'ay, chaymanta watiqmanta ruway.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Wisq'ay</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC etiquetakuna</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Huk tagta lectorpi llamiy, sutinta churay. Asignayta atinayki botonman tukun.</value></data>
@@ -2794,7 +2797,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Puchusqa “{0}” capa entradata urquymanchu? Base asignacionniykikunaqa macroykikunapas mana llamiykusqachu kanqa.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Waqaychay</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Ñawpa driverkunata pichay</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 HIDMaestro-ta llamk'achin, manaña ñawpa driver(kuna)ta munanchu: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro-ta llamk'achin, manaña ñawpa driver(kuna)ta munanchu: {0}.
 
 PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, huk ratotaq unayanman.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Pichayqa huk pantayta tarirqan: {0}</value></data>
@@ -3382,7 +3385,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Churasqa tiempopaq</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Sayachinankama</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Tiempo</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Kay slotpi sapa DualSense, DualSense Edge ima nisqapi pukllan. Pukllaypa kikin gatillo efectonqa, pukllay modpa efectonpas ñawpaqta rinku, Adaptativo gatillokuna tarjetap configuraciónnintaq efecto tukukuptin kutimun. Zonakunaqa samaypi 0-manta tukuy aysaypi 9-kama. Arco, Galope, Máquina ima mana DualSense-pa oficial efectonkunachu, firmware musuqyachiytaq paykunata qichunman. Translate Adaptive Trigger Vibrations hap'ichisqa Xbox controlkunaqa vibrakuq efectokunata gatillo vibración hina sientenku.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Kay slotpi sapa DualSense, DualSense Edge, Flydigi Apex ima nisqapi pukllan. Pukllaypa kikin gatillo efectonqa, pukllay modpa efectonpas ñawpaqta rinku, Adaptativo gatillokuna tarjetap configuraciónnintaq efecto tukukuptin kutimun. Zonakunaqa samaypi 0-manta tukuy aysaypi 9-kama. Arco, Galope, Máquina ima mana DualSense-pa oficial efectonkunachu, firmware musuqyachiytaq paykunata qichunman. Translate Adaptive Trigger Vibrations hap'ichisqa Xbox controlkunaqa vibrakuq efectokunata gatillo vibración hina sientenku.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}, {1}-pi, {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}, {1}-pi, hap'isqa kachkaptin</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}, {1}-pi, sayachinankama</value></data>
@@ -3478,7 +3481,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Kay virtual control chaskisqan pukllay rumbleta force feedbacktawan akllasqa audio lluqsiypi uray frecuencia tonokuna hina tocan. Wañuchiyqa sapa churayta waqaychan.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Rumble pusayta ñawpaqman kutichiy</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Lluqsiy dispositivo</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Rumble tonokunata chaskiq tocana dispositivo. Sistemaq akllasqanqa Windows-pa tocana dispositivonta qatin. Akllasqa dispositivo chinkaptin, audio kutimunankama wañusqa qhipakun.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Rumble tonokunata chaskiq tocana dispositivo. Sistemapa predeterminadonqa Windows-pa tocana dispositivonta qatin. Akllasqa dispositivo chinkaptin, audio kutimunankama wañusqa qhipakun.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Lluqsiy dispositivota ñawpaqman kutichiy</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Audio lluqsiyqa mana llamk'ashanchu.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>{0} nisqaman tocashan.</value></data>
@@ -4035,7 +4038,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Sistemapa bandejanman wisq'ay</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Wisq'ay ñit'iqtiyki utaq Alt+F4 ñit'iqtiyki PadForge-ta llamk'achkaqta saqiy. Lluqsinaykipaq bandejapa menunpi Lluqsiy nisqata llamk'achiy.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ventanata huch'uyachiqtiyki, PadForge-ta willakuy areapi waqaychay, tareakuna barrapi rantinmanta.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge qallariqtin ventanata pakasqata waqaychay. Imayna kaqllata llamk'an, asignanpas.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge-ta sistemapa bandejanpi qallarichiy, utaq Sistemapa bandejanman huch'uyachiy wañusqa kaptin, tareakuna barrapi huch'uyachisqata. Imayna kaqllata llamk'an, asignanpas.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows-man yaykuqtiyki PadForge-ta kikillanmanta qallarichiy.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge nisqaqa {0} nisqamanta llamk'an.</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Kachachkallay</value></data>
@@ -5091,4 +5094,6 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Ñawpaqman kutichiy: ñit'iy háptica hap'ichiy</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Ñawpaqman kutichiy: ñit'iy intensidad</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Sapa pulsopa kallpan. 100% nisqapi Steam Controller 2026-pa pulsonqa kikin pulson hina kallpayuq. DualSense utaq DualShock 4-pi, pulsoqa motorkunata pukllaypa vibracionninwan rakinakun, iskayninmanta aswan kallpayuqtaq uyarikun.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Huk pukllay kay slotta DualSense virtual hina kamachiptin, huk pukllay mod gatillo efectokunata kachaptin, utaq huk macro Gatillo adaptativo efectota pukllachiptin, vibración hina adaptativo gatillo efectokunaqa kay controlpa impulse trigger motorninkunapi pukllanku. Resistencia hina efectokunaqa mana vibración kaqniyuqchu, manataq kasusqachu.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge-qa kunanqa kay PC-pi pantallata mana ñawinchayta atinchu, watiqmanta watiqmanta kallpachakun. Allinchaykunapi Save a Snapshot imaraykuchus kasqanta waqaychan.</value></data>
 </root>

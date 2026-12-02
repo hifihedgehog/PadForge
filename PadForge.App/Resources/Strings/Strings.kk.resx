@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Жабғанда хабарландыру аймағында қалдыру</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>«Жабу» түймесін немесе Alt+F4 пернелерін басқанда PadForge жұмысын жалғастырады. Шығу үшін хабарландыру аймағындағы мәзірден «Шығу» пунктін таңдаңыз.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Терезені кішірейткенде PadForge тапсырмалар тақтасында емес, хабарландыру аймағында тұрады.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge іске қосылғанда терезе жасырын тұрады. Бағдарлама әдеттегідей жұмыс істеп, тағайындауларды орындайды.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge хабарландыру аймағында немесе «Хабарландыру аймағына кішірейту» өшірулі болса, тапсырмалар тақтасында кішірейтілген күйде іске қосылады. Бағдарлама әдеттегідей жұмыс істеп, тағайындауларды орындайды.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows жүйесіне кіргенде PadForge автоматты түрде іске қосылады. Бұл қосулы тұрғанда PadForge Windows сұрауынсыз таңбашадан, скриптен немесе басқа бағдарламадан да іске қосылады.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge мына жерден жұмыс істейді: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge өзінің тек бір данасы жұмыс істеуін қамтамасыз ететін құлыпты жасай алмады, сондықтан іске қосылмады.</value></data>
@@ -1780,7 +1780,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Оң триггер</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Сол және оң триггер моторларын алмастыру</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Бейімделгіш триггер дірілдерін түрлендіру</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ойын бұл ұяшықты виртуалды DualSense ретінде басқарғанда немесе ойын моды триггер эффектілерін жібергенде, діріл түріндегі бейімделгіш триггер эффектілері осы контроллердің импульстік триггер моторларында ойнатылады. Кедергі түріндегі эффектілердің діріл баламасы жоқ, сондықтан олар еленбейді.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ойын бұл ұяшықты виртуалды DualSense ретінде басқарғанда ойын моды триггер эффектілерін жібергенде немесе макрос «Бейімделгіш триггер эффектісін» ойнатқанда, діріл түріндегі бейімделгіш триггер эффектілері осы контроллердің импульстік триггер моторларында ойнатылады. Кедергі түріндегі эффектілердің діріл баламасы жоқ, сондықтан олар еленбейді.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} осы триггерлерді орнатып тұр. Тоқтағанда осындағы параметрлер қайтады.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} триггер эффектілерін жіберіп тұр. Бейімделгіш триггер дірілдерін түрлендіру қосулы болғанда, олардың дірілдері осында ойнатылады.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} осы жарықтарды орнатып тұр. Тоқтағанда осындағы параметрлер қайтады.</value></data>
@@ -2037,7 +2037,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Тегістеу</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Экранды осы құрылғының шамдарына жаю</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows экранды әзірге ұстап тұр, сондықтан шам соңғы түсін сақтайды.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge осы компьютерде экранды қазір оқи алмайды және әрекетін жалғастыруда. Себебін Параметрлердегі «Снимокты сақтау» жазады.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge осы компьютерде экранды қазір оқи алмайды және әрекетін жалғастыруда. Себебін Параметрлердегі «Үзіндіні сақтау» жазады.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Дисплейді қалпына келтіру</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Экран аймағын қалпына келтіру</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Сол жақ жиегін қалпына келтіру</value></data>
@@ -4518,9 +4518,12 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Дайын. Контроллерді ажыратып, PS түймесін басыңыз. Ол құрылғылар тізіміңізде пайда болады.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB арқылы DualShock 3 табылмады. Оны USB кабелімен қосып, қайталап көріңіз.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows DualShock 3 үшін PadForge USB драйверін орнатпайды, себебі оның қолтаңба сертификатына бұл компьютерде сенім жоқ.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows бұл компьютерде PadForge USB драйверін қабылдамады, ал Windows жүйесінің өзінің WinUSB драйвері де контроллерді қолдана алмады.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation контроллерлеріне арналған Bluetooth драйверін орнату мүмкін болмады.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetooth радиосы қолжетімсіз. Bluetooth қосып, қайталап көріңіз. Жұптастыру тек сымсыз ойын үшін қажет. Кабельмен қосылған контроллер онсыз да жұмыс істейді.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Жұптастыру аяқталмады. Сәтсіз аяқталған қадам жоғарыда көрсетілген.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows өзінің Bluetooth драйверін қайта жүктей алмады, себебі жойылған Bluetooth құрылғысын мына бағдарламалар әлі ашық ұстап тұр: {0}. Әрқайсысын жабыңыз немесе қайта іске қосыңыз, содан кейін қайталап көріңіз.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows өзінің Bluetooth драйверін қайта жүктей алмады, себебі қандай да бір бағдарлама жойылған Bluetooth құрылғысын әлі ашық ұстап тұр. Дыбыс ойнататын немесе Bluetooth қолданатын бағдарламаларды жабыңыз, содан кейін қайталап көріңіз.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Жабу</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC белгілері</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Белгіні оқу құрылғысына тигізіп, оған ат беріңіз. Ол сәйкестендіруге болатын түймеге айналады.</value></data>
@@ -5199,7 +5202,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Қалған «{0}» қабат жазбасын жою керек пе? Негізгі тағайындауларыңыз бен макростарыңызға тиіспейді.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Қалдыру</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Ескі драйверлерді тазалау</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 HIDMaestro қолданады және ескі драйверлерді қажет етпейді: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro қолданады және ескі драйверлерді қажет етпейді: {0}.
 
 PadForge оларды қазір жойсын ба? Ол үшін әкімші құқықтары қажет және біраз уақыт алуы мүмкін.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Тазалау кезінде қате шықты: {0}</value></data>
@@ -6167,7 +6170,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Белгіленген уақытқа</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Тоқтатылғанша</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Уақыт</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Осы ұяшықтағы әрбір DualSense және DualSense Edge құрылғысында ойнайды. Ойынның өз триггер эффектісі мен ойын модының эффектісі бірінші орында, ал эффект аяқталғанда «Бейімделгіш триггерлер» карточкасының параметрі қайтады. Аймақтар тыныштықтағы 0-ден толық басылған 9-ға дейін жүреді. Bow, Galloping және Machine ресми DualSense эффектілері емес, микробағдарламаны жаңарту оларды жоюы мүмкін. Бейімделгіш триггер дірілдерін түрлендіру қосулы Xbox контроллерлері дірілдеу эффектілерін триггер дірілі ретінде сезінеді.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Осы ұяшықтағы әрбір DualSense, DualSense Edge және Flydigi Apex құрылғысында ойнайды. Ойынның өз триггер эффектісі мен ойын модының эффектісі бірінші орында, ал эффект аяқталғанда «Бейімделгіш триггерлер» карточкасының параметрі қайтады. Аймақтар тыныштықтағы 0-ден толық басылған 9-ға дейін жүреді. Bow, Galloping және Machine ресми DualSense эффектілері емес, микробағдарламаны жаңарту оларды жоюы мүмкін. Бейімделгіш триггер дірілдерін түрлендіру қосулы Xbox контроллерлері дірілдеу эффектілерін триггер дірілі ретінде сезінеді.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}: {1}, {2} мс</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}: {1}, ұсталып тұрғанда</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}: {1}, тоқтатылғанша</value></data>

@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Cau i'r Hambwrdd System</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Cadwch PadForge yn rhedeg pan fyddwch yn clicio Cau neu'n pwyso Alt+F4. Defnyddiwch Gadael yn newislen yr hambwrdd system i adael.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Cadwch PadForge yn yr ardal hysbysu pan fyddwch yn lleihau'r ffenestr, yn hytrach nag ar y bar tasgau.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Cadwch y ffenestr yn guddiedig pan fydd PadForge yn cychwyn. Mae'n rhedeg ac yn mapio fel arfer.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Mae PadForge yn cychwyn yn yr hambwrdd system, neu wedi'i leihau ar y bar tasgau pan fydd Lleihau i'r Hambwrdd System wedi'i ddiffodd. Mae'n rhedeg ac yn mapio fel arfer.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Cychwyn PadForge yn awtomatig pan fyddwch yn mewngofnodi i Windows. Tra bo hwn ymlaen, mae PadForge hefyd yn cychwyn heb anogwr Windows o lwybr byr, sgript neu raglen arall.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Mae PadForge yn rhedeg o {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Nid oedd PadForge yn gallu creu'r clo sy'n ei gyfyngu i un copi sy'n rhedeg, felly ni chychwynnodd.</value></data>
@@ -1778,7 +1778,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Sbardun De</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Cyfnewid Moduron Sbardun Chwith a De</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Cyfieithu Dirgryniadau Sbardun Addasol</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Pan fydd gêm yn gyrru'r slot hwn fel DualSense rhithwir, neu pan fydd mod gêm yn anfon effeithiau sbardun, mae'r effeithiau sbardun addasol arddull dirgryniad yn chwarae ar foduron sbardun impwls y rheolydd hwn. Nid oes gan effeithiau arddull gwrthiant gywerth dirgryniad ac fe'u hanwybyddir.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Pan fydd gêm yn gyrru'r slot hwn fel DualSense rhithwir, pan fydd mod gêm yn anfon effeithiau sbardun, neu pan fydd macro yn chwarae Effaith Sbardun Addasol, mae'r effeithiau sbardun addasol arddull dirgryniad yn chwarae ar foduron sbardun impwls y rheolydd hwn. Nid oes gan effeithiau arddull gwrthiant gywerth dirgryniad ac fe'u hanwybyddir.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>Mae {0} yn gosod y sbardunau hyn. Daw'r gosodiadau yma yn ôl pan fydd yn stopio.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>Mae {0} yn anfon effeithiau sbardun. Gyda Cyfieithu Dirgryniadau Sbardun Addasol wedi'i droi ymlaen, mae eu dirgryniadau'n chwarae yma.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>Mae {0} yn gosod y goleuadau hyn. Daw'r gosodiadau yma yn ôl pan fydd yn stopio.</value></data>
@@ -2035,7 +2035,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Llyfnhau</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Lledaenu'r sgrin ar draws goleuadau'r ddyfais hon</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Mae Windows yn dal y sgrin am y tro, felly mae'r golau'n cadw ei liw olaf.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>Ni all PadForge ddarllen y sgrin ar y PC hwn ar hyn o bryd ac mae'n dal i geisio. Mae Cadw cipolwg yn y Gosodiadau yn cofnodi'r rheswm.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>Ni all PadForge ddarllen y sgrin ar y PC hwn ar hyn o bryd ac mae'n dal i geisio. Mae Cadw Ciplun yn y Gosodiadau yn cofnodi'r rheswm.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Ailosod yr arddangosfa</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Ailosod ardal y sgrin</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Ailosod yr ymyl chwith</value></data>
@@ -4517,9 +4517,12 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Yn barod. Datgysylltwch y rheolydd a gwasgwch y botwm PS. Bydd yn ymddangos yn eich rhestr dyfeisiau.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Heb ganfod DualShock 3 ar USB. Cysylltwch ef â chebl USB a rhowch gynnig arall arni.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Ni fydd Windows yn gosod gyrrwr USB PadForge ar gyfer y DualShock 3, oherwydd nid yw ei dystysgrif lofnodi yn cael ei hymddiried ar y PC hwn.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Gwrthododd Windows yrrwr USB PadForge ar y PC hwn, ac ni wnaeth gyrrwr WinUSB Windows ei hun gymryd y rheolydd chwaith.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Nid oedd modd gosod y gyrrwr Bluetooth ar gyfer rheolyddion PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Nid oes radio Bluetooth ar gael. Trowch Bluetooth ymlaen a rhowch gynnig arall arni. Dim ond ar gyfer chwarae diwifr y mae angen paru. Mae rheolydd wedi'i gysylltu â chebl yn gweithio hebddo.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Ni chwblhaodd y paru. Dangosir y cam a fethodd uchod.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Methodd Windows ailosod ei yrrwr Bluetooth, oherwydd bod dyfais Bluetooth a dynnwyd yn dal ar agor gan: {0}. Caewch neu ailgychwynnwch bob un, yna rhowch gynnig arall arni.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Methodd Windows ailosod ei yrrwr Bluetooth, oherwydd bod rhaglen yn dal i gadw dyfais Bluetooth a dynnwyd ar agor. Caewch raglenni sy'n chwarae sain neu'n defnyddio Bluetooth, yna rhowch gynnig arall arni.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Cau</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tagiau NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tapiwch dag ar y darllenydd a rhowch enw iddo. Mae'n dod yn fotwm y gallwch ei fapio.</value></data>
@@ -5198,7 +5201,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Tynnu'r cofnod haen "{0}" sydd ar ôl? Ni chaiff eich mapiadau Sylfaen na'ch macros eu cyffwrdd.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Cadw</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Glanhau Hen Yrwyr</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Mae PadForge v3 yn defnyddio HIDMaestro ac nid oes angen yr hen yrwyr arno mwyach: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Mae PadForge yn defnyddio HIDMaestro ac nid oes angen yr hen yrwyr arno mwyach: {0}.
 
 Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac efallai y bydd yn cymryd eiliad.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Daeth y glanhau ar draws gwall: {0}</value></data>
@@ -6178,7 +6181,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Am Amser Penodol</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Nes ei Atal</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Amser</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Yn chwarae ar bob DualSense a DualSense Edge ar y slot hwn. Mae effaith sbardun gêm ei hun ac effaith modiau gêm yn cael blaenoriaeth, ac mae gosodiad y cerdyn Sbardunau Addasol yn dychwelyd pan ddaw'r effaith i ben. Mae ardaloedd yn rhedeg o 0 wrth orffwys i 9 wrth dynnu'n llawn. Nid yw Bwa, Carlamu a Pheiriant yn effeithiau DualSense swyddogol, a gallai diweddariad cadarnwedd eu tynnu. Mae rheolyddion Xbox gyda Cyfieithu Dirgryniadau Sbardun Addasol ymlaen yn teimlo'r effeithiau dirgrynol fel dirgryniad sbardun.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Yn chwarae ar bob DualSense, DualSense Edge a Flydigi Apex ar y slot hwn. Mae effaith sbardun gêm ei hun ac effaith modiau gêm yn cael blaenoriaeth, ac mae gosodiad y cerdyn Sbardunau Addasol yn dychwelyd pan ddaw'r effaith i ben. Mae ardaloedd yn rhedeg o 0 wrth orffwys i 9 wrth dynnu'n llawn. Nid yw Bwa, Carlamu a Pheiriant yn effeithiau DualSense swyddogol, a gallai diweddariad cadarnwedd eu tynnu. Mae rheolyddion Xbox gyda Cyfieithu Dirgryniadau Sbardun Addasol ymlaen yn teimlo'r effeithiau dirgrynol fel dirgryniad sbardun.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} ar {1} am {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} ar {1} tra'n cael ei ddal</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ar {1} nes ei atal</value></data>

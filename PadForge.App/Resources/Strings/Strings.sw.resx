@@ -1062,7 +1062,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Funga hadi trei ya mfumo</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Endelea kuendesha PadForge unapobofya Funga au kubonyeza Alt+F4. Tumia Toka kwenye menyu ya trei ya mfumo ili kufunga.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Weka PadForge kwenye eneo la arifa unapopunguza dirisha, badala ya upau wa kazi.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Weka dirisha limefichwa PadForge inapoanza. Inaendesha na kupanga ramani kama kawaida.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Anzisha PadForge kwenye trei ya mfumo, au ikiwa imepunguzwa kwenye upau wa kazi wakati Punguza hadi trei ya mfumo imezimwa. Inaendesha na kupanga ramani kama kawaida.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Anzisha PadForge kiotomatiki unapoingia kwenye Windows. Hii ikiwa imewashwa, PadForge pia huanza bila ombi la Windows kutoka kwenye njia ya mkato, hati au programu nyingine.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge inaendesha kutoka {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge haikuweza kuunda kufuli inayoiwezesha kuendesha nakala moja tu, kwa hiyo haikuanza.</value></data>
@@ -1776,7 +1776,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Kichochezi cha Kulia</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Badilishana Motor za Vichochezi vya Kushoto na Kulia</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Tafsiri Mitetemo ya Vichochezi Vinavyojirekebisha</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Mchezo unapoendesha nafasi hii kama DualSense pepe, au mod ya mchezo inapotuma athari za vichochezi, athari za vichochezi vinavyojirekebisha za aina ya mtetemo huchezwa kwenye motor za vichochezi vya impulse vya kidhibiti hiki. Athari za aina ya upinzani hazina kitu sawa na mtetemo na hupuuzwa.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Mchezo unapoendesha nafasi hii kama DualSense pepe, mod ya mchezo inapotuma athari za vichochezi, au makro inapocheza Athari ya Kichochezi Kinachojirekebisha, athari za vichochezi vinavyojirekebisha za aina ya mtetemo huchezwa kwenye motor za vichochezi vya impulse vya kidhibiti hiki. Athari za aina ya upinzani hazina kitu sawa na mtetemo na hupuuzwa.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} inaweka vichochezi hivi. Mipangilio ya hapa hurudi inapoacha.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} inatuma athari za vichochezi. Ikiwa Tafsiri Mitetemo ya Vichochezi Vinavyojirekebisha imewashwa, mitetemo yake huchezwa hapa.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} inaweka taa hizi. Mipangilio ya hapa hurudi inapoacha.</value></data>
@@ -2033,7 +2033,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Ulainishaji</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Sambaza Skrini kwenye Taa za Kifaa Hiki</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows inashikilia skrini kwa sasa, kwa hivyo taa inabaki na rangi yake ya mwisho.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge haiwezi kusoma skrini kwenye PC hii kwa sasa na inaendelea kujaribu. Hifadhi Snapshot kwenye Mipangilio hurekodi sababu.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge haiwezi kusoma skrini kwenye PC hii kwa sasa na inaendelea kujaribu. Hifadhi Picha ya Hali kwenye Mipangilio hurekodi sababu.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Weka Upya Skrini</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Weka Upya Eneo la Skrini</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Weka Upya Ukingo wa Kushoto</value></data>
@@ -4513,9 +4513,12 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Tayari. Chomoa kidhibiti na ubonyeze kitufe cha PS. Kitaonekana kwenye orodha ya vifaa vyako.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Hakuna DualShock 3 iliyopatikana kwenye USB. Iunganishe kwa kebo ya USB na ujaribu tena.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows haitasakinisha kiendeshi cha USB cha PadForge cha DualShock 3, kwa sababu cheti chake cha kusaini hakiaminiwi kwenye PC hii.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows ilikataa kiendeshi cha USB cha PadForge kwenye PC hii, na kiendeshi cha WinUSB cha Windows chenyewe pia hakikuchukua kidhibiti.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Kiendeshi cha Bluetooth cha vidhibiti vya PlayStation hakikuweza kusakinishwa.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Hakuna redio ya Bluetooth inayopatikana. Washa Bluetooth na ujaribu tena. Kuoanisha kunahitajika kwa uchezaji usiotumia waya pekee. Kidhibiti kilichounganishwa kwa kebo hufanya kazi bila hilo.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Kuoanisha hakukukamilika. Hatua iliyoshindwa inaonyeshwa hapo juu.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows haikuweza kupakia upya kiendeshi cha Bluetooth, kwa sababu kifaa cha Bluetooth kilichoondolewa bado kimeshikiliwa wazi na: {0}. Funga au anzisha upya kila kimoja, kisha ujaribu tena.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows haikuweza kupakia upya kiendeshi cha Bluetooth, kwa sababu programu bado imeshikilia wazi kifaa cha Bluetooth kilichoondolewa. Funga programu zinazocheza sauti au kutumia Bluetooth, kisha ujaribu tena.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Funga</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tagi za NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Gusa tagi kwenye kisomaji na uipe jina. Inakuwa kitufe unachoweza kuwekea ramani.</value></data>
@@ -5147,7 +5150,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Hucheza mtetemo wa mchezo na force feedback ambayo kidhibiti pepe hiki hupokea kama toni za masafa ya chini kwenye towe la sauti lililochaguliwa. Kuzima huhifadhi kila mpangilio.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Weka Upya Uelekezaji wa Mtetemo</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Kifaa cha Towe</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Kifaa cha kucheza kinachopokea toni za mtetemo. Chaguomsingi la mfumo hufuata kifaa chaguomsingi cha kucheza cha Windows. Kifaa kilichochaguliwa kikitoweka, sauti hubaki imezimwa hadi kirudi.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Kifaa cha kucheza kinachopokea toni za mtetemo. Chaguomsingi la Mfumo hufuata kifaa chaguomsingi cha kucheza cha Windows. Kifaa kilichochaguliwa kikitoweka, sauti hubaki imezimwa hadi kirudi.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Weka Upya Kifaa cha Towe</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Towe la sauti halifanyi kazi.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Inacheza kwenye {0}.</value></data>
@@ -5194,7 +5197,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Ondoa ingizo lililobaki la tabaka la "{0}"? Ramani zako za Msingi na makro hazitaguswa.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Bakiza</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Usafishaji wa Viendeshi vya Zamani</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 hutumia HIDMaestro na haihitaji tena kiendeshi/viendeshi vya zamani: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge hutumia HIDMaestro na haihitaji tena kiendeshi/viendeshi vya zamani: {0}.
 
 Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza kuchukua muda kidogo.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Usafishaji umekutana na hitilafu: {0}</value></data>
@@ -6159,7 +6162,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Kwa Muda Uliowekwa</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Hadi Isimamishwe</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Muda</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Hucheza kwenye kila DualSense na DualSense Edge kwenye nafasi hii. Athari ya kichochezi ya mchezo wenyewe na ya mod ya mchezo hutangulia, na mpangilio wa kadi ya Vichochezi Vinavyojirekebisha hurudi athari inapoisha. Maeneo huanzia 0 kichochezi kikiwa kimetulia hadi 9 kikivutwa kikamilifu. Upinde, Mbio za Farasi na Mashine si athari rasmi za DualSense, na sasisho la firmware linaweza kuziondoa. Vidhibiti vya Xbox ambavyo Tafsiri Mitetemo ya Vichochezi Vinavyojirekebisha imewashwa huhisi athari za mtetemo kama mtetemo wa kichochezi.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Hucheza kwenye kila DualSense, DualSense Edge na Flydigi Apex kwenye nafasi hii. Athari ya kichochezi ya mchezo wenyewe na ya mod ya mchezo hutangulia, na mpangilio wa kadi ya Vichochezi Vinavyojirekebisha hurudi athari inapoisha. Maeneo huanzia 0 kichochezi kikiwa kimetulia hadi 9 kikivutwa kikamilifu. Upinde, Mbio za Farasi na Mashine si athari rasmi za DualSense, na sasisho la firmware linaweza kuziondoa. Vidhibiti vya Xbox ambavyo Tafsiri Mitetemo ya Vichochezi Vinavyojirekebisha imewashwa huhisi athari za mtetemo kama mtetemo wa kichochezi.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} kwenye {1} kwa ms {2}</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} kwenye {1} ikishikiliwa</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} kwenye {1} hadi isimamishwe</value></data>

@@ -291,7 +291,7 @@
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Gattako endabika…</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Eddirisa</value></data>
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Engeri gy'etandika n'engeri gy'ekendeezebwa.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Eddirisa lisigale nga likwekeddwa PadForge bw'etandika. Ekola era eteekako nga bulijjo.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge etandikira mu system tray, oba nga ekendeezeddwa ku taskbar nga Minimize to System Tray ezikiddwa. Ekola era eteekako nga bulijjo.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tandika PadForge yokka bw'oyingira mu Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ekola okuva mu {0}.</value></data>
   <data name="Update_Checking" xml:space="preserve"><value>Okukebera oba waliwo enkyusa empya…</value></data>
@@ -1241,6 +1241,8 @@
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Tewali DualShock 3 ezuuliddwa ku USB. Gyunge ne waya ya USB ogezeeko nate.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Driver ya Bluetooth eya controller za PlayStation tesobodde kuteekebwamu.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Okugatta tekuwedde. Omutendera ogulemye gulagiddwa waggulu.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows tesobodde kuddamu kutikka driver yaayo eya Bluetooth, kubanga bino bikyakutte ekyuma kya Bluetooth ekyaggyiddwawo nga kiggule: {0}. Ggala oba ddamu otandike buli kimu, oluvannyuma ddamu ogezeeko.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows tesobodde kuddamu kutikka driver yaayo eya Bluetooth, kubanga pulogulaamu ekyakutte ekyuma kya Bluetooth ekyaggyiddwawo nga kiggule. Ggala pulogulaamu ezikuba amaloboozi oba ezikozesa Bluetooth, oluvannyuma ddamu ogezeeko.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Ggalawo</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag za NFC</value></data>
   <data name="Nfc_TapPrompt" xml:space="preserve"><value>Kwasa tag ku reader.</value></data>
@@ -2935,4 +2937,9 @@
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay y'ekyuma ekitatekeddwako</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay y'ekyuma ekisaliddwako</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay y'ekyuma ekiyungiddwa</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows egaanye driver ya USB eya PadForge ku PC eno, era ne driver ya WinUSB eya Windows yennyini nayo tekkirizza controller.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge tesobola kusoma screen ku PC eno kati, era egenda mu maaso okugezaako. Save a Snapshot mu Ensengeka ewandiika ensonga.</value></data>
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ekozesa HIDMaestro era tekyetaaga driver enkadde: {0}.
+
+Oyagala PadForge ziggyeemu kati? Kino kyetaaga olukusa lwa administrator era kiyinza okutwala akaseera.</value></data>
 </root>

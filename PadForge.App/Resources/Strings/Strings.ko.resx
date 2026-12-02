@@ -711,7 +711,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>닫을 때 시스템 트레이로 최소화</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>닫기 버튼을 클릭하거나 Alt+F4를 눌러도 PadForge는 계속 실행됩니다. 프로그램을 끝내려면 시스템 트레이 메뉴에서 종료를 선택하세요.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>창을 최소화할 때 작업 표시줄 대신 알림 영역에 PadForge를 두세요.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge가 시작할 때 창을 숨긴 채로 두세요. 평소처럼 실행되고 매핑합니다.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge를 시스템 트레이에서 시작하거나, 시스템 트레이로 최소화가 꺼져 있으면 작업 표시줄에 최소화된 상태로 시작합니다. 평소처럼 실행되고 매핑합니다.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows에 로그인할 때 PadForge를 자동으로 시작합니다. 이 설정이 켜져 있는 동안에는 바로 가기, 스크립트 또는 다른 프로그램에서 시작해도 PadForge가 Windows의 확인 창 없이 시작됩니다.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge는 {0}에서 실행됩니다.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge가 한 번에 하나만 실행되게 하는 잠금을 만들지 못해 시작하지 않았습니다.</value></data>
@@ -2902,7 +2902,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>오른쪽 트리거</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>왼쪽과 오른쪽 트리거 모터 교체</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>적응형 트리거 진동 변환</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>게임이 이 슬롯을 가상 DualSense로 구동하거나 게임 모드가 트리거 효과를 보낼 때, 진동형 적응형 트리거 효과를 이 컨트롤러의 임펄스 트리거 모터로 재생합니다. 저항형 효과는 진동으로 대응할 수 없어 무시됩니다.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>게임이 이 슬롯을 가상 DualSense로 구동하거나, 게임 모드가 트리거 효과를 보내거나, 매크로가 어댑티브 트리거 효과를 재생할 때, 진동형 적응형 트리거 효과를 이 컨트롤러의 임펄스 트리거 모터로 재생합니다. 저항형 효과는 진동으로 대응할 수 없어 무시됩니다.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0}이(가) 이 트리거를 설정 중입니다. 중단하면 여기의 설정이 다시 적용됩니다.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0}이(가) 트리거 효과를 보내는 중입니다. 적응형 트리거 진동 변환을 켜면 해당 진동이 여기에서 재생됩니다.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0}이(가) 이 조명을 설정 중입니다. 중단하면 여기의 설정이 다시 적용됩니다.</value></data>
@@ -4059,10 +4059,13 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Devices_EmptyHint" xml:space="preserve"><value>장치를 선택하면 설정을 보고 입력을 테스트할 수 있습니다.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>사용 가능한 블루투스 어댑터가 없습니다. 블루투스를 켜고 다시 시도하세요. 페어링은 무선 연결에만 필요합니다. 케이블로 연결하면 없어도 작동합니다.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>페어링이 완료되지 않았습니다. 실패한 단계는 위에 표시됩니다.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>제거된 Bluetooth 장치를 다음이 계속 열어 두고 있어 Windows가 Bluetooth 드라이버를 다시 불러오지 못했습니다: {0}. 각각 종료하거나 다시 시작한 다음 다시 시도하세요.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>제거된 Bluetooth 장치를 어떤 프로그램이 계속 열어 두고 있어 Windows가 Bluetooth 드라이버를 다시 불러오지 못했습니다. 소리를 재생하거나 Bluetooth를 사용하는 프로그램을 종료한 다음 다시 시도하세요.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation 컨트롤러용 Bluetooth 드라이버를 설치할 수 없습니다.</value></data>
   <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3를 USB 케이블로 연결한 다음 페어링을 클릭하세요. PadForge가 이 PC 정보를 컨트롤러에 기록하고 등록합니다. 완료되면 컨트롤러를 분리하고 PS 버튼을 눌러 Bluetooth로 연결하세요.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB에서 DualShock 3를 찾을 수 없습니다. USB 케이블로 연결한 후 다시 시도하세요.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>이 PC에서 서명 인증서를 신뢰하지 않으므로 Windows가 DualShock 3용 PadForge USB 드라이버를 설치하지 않습니다.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows가 이 PC에서 PadForge의 USB 드라이버를 거부했고, Windows의 WinUSB 드라이버도 컨트롤러를 인식하지 못했습니다.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>준비되었습니다. 컨트롤러를 분리하고 PS 버튼을 누르세요. 장치 목록에 나타납니다.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>컨트롤러를 설정하는 중입니다. USB 연결을 유지하세요.</value></data>
   <data name="Engine_Forging" xml:space="preserve"><value>벼리는 중</value></data>
@@ -5256,7 +5259,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>남아 있는 레이어 항목 "{0}"을(를) 제거할까요? Base 매핑과 매크로는 그대로 유지됩니다.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>유지</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>이전 드라이버 정리</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3는 HIDMaestro를 사용하므로 다음 이전 드라이버는 더 이상 필요하지 않습니다: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge는 HIDMaestro를 사용하므로 다음 이전 드라이버는 더 이상 필요하지 않습니다: {0}.
 
 지금 제거할까요? 관리자 권한이 필요하며 시간이 조금 걸릴 수 있습니다.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>정리 중 오류가 발생했습니다: {0}</value></data>
@@ -6279,7 +6282,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>정해진 시간 동안</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>정지할 때까지</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>시간</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>이 슬롯의 모든 DualSense와 DualSense Edge에서 재생됩니다. 게임 자체의 트리거 효과와 게임 모드의 효과가 우선하며, 효과가 끝나면 어댑티브 트리거 카드의 설정으로 돌아갑니다. 구간은 정지 시 0에서 끝까지 당겼을 때 9까지입니다. 활, 질주, 기계는 공식 DualSense 효과가 아니므로 펌웨어 업데이트로 사라질 수 있습니다. 적응형 트리거 진동 변환을 켠 Xbox 컨트롤러에서는 진동 효과가 트리거 진동으로 느껴집니다.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>이 슬롯의 모든 DualSense, DualSense Edge, Flydigi Apex에서 재생됩니다. 게임 자체의 트리거 효과와 게임 모드의 효과가 우선하며, 효과가 끝나면 어댑티브 트리거 카드의 설정으로 돌아갑니다. 구간은 정지 시 0에서 끝까지 당겼을 때 9까지입니다. 활, 질주, 기계는 공식 DualSense 효과가 아니므로 펌웨어 업데이트로 사라질 수 있습니다. 적응형 트리거 진동 변환을 켠 Xbox 컨트롤러에서는 진동 효과가 트리거 진동으로 느껴집니다.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1}에서 {0}, {2} ms 동안</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1}에서 {0}, 누르는 동안</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1}에서 {0}, 정지할 때까지</value></data>

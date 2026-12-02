@@ -425,7 +425,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Kwala ho tray ya sistimi</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Boloka PadForge e sebetsa ha o tobetsa Kwala kapa Alt+F4. Sebedisa Tswa ho menu ya tray ya sistimi ho tswa.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Boloka PadForge sebakeng sa ditsebiso ha o nyenyefatsa fensetere, ho ena le ho taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Boloka fensetere e patehile ha PadForge e qala. E sebetsa mme e etsa mapping jwalo ka tlwaelo.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Qala PadForge ho tray ya sistimi, kapa e nyenyefaditswe ho taskbar ha Nyenyefatsa ho tray ya sistimi e timile. E sebetsa mme e etsa mapping jwalo ka tlwaelo.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Qala PadForge ka bo yona ha o kena ho Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge e sebetsa ho tswa ho {0}.</value></data>
   <data name="HIDMaestroUninstall_Title" xml:space="preserve"><value>Tlosa HIDMaestro</value></data>
@@ -859,7 +859,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Trigger ya letona</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Fapanya di-motor tsa trigger ya letshehadi le ya letona</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Fetolela ho thothomela ha adaptive trigger</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ha papadi e tsamaisa slot ena e le DualSense ya virtual, kapa mod ya papadi e romela di-effect tsa trigger, di-effect tsa adaptive trigger tsa mofuta wa ho thothomela di bapala ho di-motor tsa impulse trigger tsa controller ena. Di-effect tsa mofuta wa kganetso ha di na ho thothomela ho lekanang mme di a hlokomolohuwa.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ha papadi e tsamaisa slot ena e le DualSense ya virtual, mod ya papadi e romela di-effect tsa trigger, kapa macro e bapala Phello ya Adaptive Trigger, di-effect tsa adaptive trigger tsa mofuta wa ho thothomela di bapala ho di-motor tsa impulse trigger tsa controller ena. Di-effect tsa mofuta wa kganetso ha di na ho thothomela ho lekanang mme di a hlokomolohuwa.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} e fetola di-trigger tsena. Disetting tsa mona di tla kgutla ha e emisa.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} e romela di-effect tsa trigger. Ha Fetolela ho thothomela ha adaptive trigger e butswe, ho thothomela ha tsona ho bapala mona.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} e fetola mabone ana. Disetting tsa mona di tla kgutla ha e emisa.</value></data>
@@ -2493,6 +2493,8 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Driver ya Bluetooth bakeng sa di-controller tsa PlayStation ha e a ka ya kenngwa.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Ha ho radio ya Bluetooth e fumanehang. Bulela Bluetooth mme o leke hape. Ho hokahanya ho hlokahala feela bakeng sa ho bapala ntle le terata. Controller e hokahantsweng ka cable e sebetsa ntle le hona.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Ho hokahanya ha ho a ka ha phethela. Mohato o hlolehileng o bontshitswe ka hodimo.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ha e a ka ya kgona ho kenya driver ya yona ya Bluetooth hape, hobane sesebediswa sa Bluetooth se tlositsweng se ntse se butswe ke: {0}. Kwala kapa o qale hape e nngwe le e nngwe, ebe o leka hape.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ha e a ka ya kgona ho kenya driver ya yona ya Bluetooth hape, hobane lenaneo le ntse le tshwere sesebediswa sa Bluetooth se tlositsweng se butswe. Kwala mananeo a bapalang modumo kapa a sebedisang Bluetooth, ebe o leka hape.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Kwala</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Di-tag tsa NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Kgwatha tag ho reader mme o e fe lebitso. E fetoha konopo eo o ka e mmapang.</value></data>
@@ -3503,7 +3505,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Nako e behilweng</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Ho fihlela e emiswa</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Nako</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>E bapala ho DualSense le DualSense Edge e nngwe le e nngwe e ho slot ena. Phello ya trigger ya papadi ka boyona le ya mod ya papadi di tla pele, mme setlhophiso sa karete ya Di-adaptive trigger se a kgutla ha phello e fela. Dibaka di tloha ho 0 ha e phomotse ho isa ho 9 ha e hulwa ka botlalo. Seqha, Galloping le Motjhini hase diphello tsa semmuso tsa DualSense, mme update ya firmware e ka di tlosa. Ditaolo tsa Xbox tse nang le Fetolela ho thothomela ha adaptive trigger e bulehile di utlwa diphello tse thothomelang jwalo ka ho thothomela ha trigger.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>E bapala ho DualSense, DualSense Edge le Flydigi Apex e nngwe le e nngwe e ho slot ena. Phello ya trigger ya papadi ka boyona le ya mod ya papadi di tla pele, mme setlhophiso sa karete ya Di-adaptive trigger se a kgutla ha phello e fela. Dibaka di tloha ho 0 ha e phomotse ho isa ho 9 ha e hulwa ka botlalo. Seqha, Galloping le Motjhini hase diphello tsa semmuso tsa DualSense, mme update ya firmware e ka di tlosa. Ditaolo tsa Xbox tse nang le Fetolela ho thothomela ha adaptive trigger e bulehile di utlwa diphello tse thothomelang jwalo ka ho thothomela ha trigger.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} ho {1} nakong ya {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} ho {1} ha e ntse e tshwerwe</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ho {1} ho fihlela e emiswa</value></data>
@@ -5247,4 +5249,10 @@ Kopi ya version e fetileng e foldareng ena: {1}</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ya sesebediswa se kgaotsweng</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya sesebediswa se hokahantsweng</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Lebitso la sesebediswa se abetsweng le di-controller tsa virtual tseo se di tsamaisang, ha se hokahana.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows e hanne driver ya USB ya PadForge PC ena, mme driver ya WinUSB ya Windows ka boyona le yona ha e a ka ya nka controller.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ha e kgone ho bala skrine PC ena hona jwale mme e ntse e leka. Save a Snapshot ho Disetting e ngola lebaka.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Sesebediswa sa ho bapala se amohelang medumo ya ho thothomela. Ya kamehla ya sistimi e latela sesebediswa sa ho bapala sa kamehla sa Windows. Haeba sesebediswa se kgethilweng se nyamela, audio e dula e timile ho fihlela se kgutla.</value></data>
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge e sebedisa HIDMaestro mme ha e sa hloka di-driver tsa kgale: {0}.
+
+Na o batla hore PadForge e di tlose hona jwale? Sena se hloka tumello ya motsamaisi mme se ka nka nakwana.</value></data>
 </root>

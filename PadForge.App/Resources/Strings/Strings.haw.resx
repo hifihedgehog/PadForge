@@ -306,7 +306,7 @@
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Hoʻohui i kekahi kumuhana…</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Pukaaniani</value></data>
   <data name="Settings_WindowDesc" xml:space="preserve"><value>ʻAno o ka hoʻomaka a me ka hoʻoliʻiliʻi.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Hūnā ʻia ka pukaaniani ke hoʻomaka ʻo PadForge. Holo a hoʻonohonoho ʻo ia e like me ka maʻamau.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Hoʻomaka ʻo PadForge ma ka system tray, a i ʻole hoʻēmi ʻia ma ka taskbar inā pio ʻo Minimize to System Tray. Holo a hoʻonohonoho ʻo ia e like me ka maʻamau.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Hoʻomaka ʻakomi ʻo PadForge ke komo ʻoe i Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Holo ʻo PadForge mai {0}.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Nā hoʻohou</value></data>
@@ -1589,6 +1589,8 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Ke hoʻonohonoho nei i ka controller. E mālama iā ia i pili ma ka USB.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>ʻAʻohe DualShock 3 i loaʻa ma ka USB. E hoʻopili iā ia me ke kaula USB a e hoʻāʻo hou.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ʻAʻole i pau ka hoʻopili. Hōʻike ʻia ma luna ka hana i hāʻule.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>ʻAʻole hiki iā Windows ke hoʻouka hou i kona driver Bluetooth, no ka mea, ke paʻa hāmama ʻia nei kekahi mea hana Bluetooth i hoʻoneʻe ʻia e: {0}. E pani a e hoʻomaka hou paha i kēlā me kēia, a laila e hoʻāʻo hou.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>ʻAʻole hiki iā Windows ke hoʻouka hou i kona driver Bluetooth, no ka mea, ke paʻa hāmama nei kekahi polokalamu i kekahi mea hana Bluetooth i hoʻoneʻe ʻia. E pani i nā polokalamu e hoʻokani ana i ke kani a i ʻole e hoʻohana ana i ka Bluetooth, a laila e hoʻāʻo hou.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Pani</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Nā lepili NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>E pā i kekahi lepili ma ka mea heluhelu a e kapa inoa iā ia. Lilo ia i pihi hiki iā ʻoe ke hoʻonohonoho.</value></data>
@@ -3325,4 +3327,5 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Pale uhi o ka hāmeʻa i hoʻokaʻawale ʻia</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Pale uhi o ka hāmeʻa i hoʻopili ʻia</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ka inoa o kekahi hāmeʻa i hoʻonohonoho ʻia a me nā controller virtual āna e hoʻokele ai, ke hoʻopili ʻia ʻo ia.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Ua hōʻole ʻo Windows i ka driver USB o PadForge ma kēia PC, a ʻaʻole hoʻi i lawe ka driver WinUSB ponoʻī o Windows i ka controller.</value></data>
 </root>

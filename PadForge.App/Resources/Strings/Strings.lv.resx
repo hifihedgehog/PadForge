@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Aizvērt uz paziņojumu apgabalu</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge turpina darboties, kad noklikšķināt uz „Aizvērt” vai nospiežat Alt+F4. Lai izietu, paziņojumu apgabala izvēlnē izmantojiet „Iziet”.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Minimizējot logu, PadForge paliek paziņojumu apgabalā, nevis uzdevumjoslā.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kad PadForge startē, logs paliek paslēpts. Programma darbojas un piesaista ievadi kā parasti.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Palaists PadForge atrodas paziņojumu apgabalā vai, ja iestatījums „Minimizēt uz paziņojumu apgabalu” ir izslēgts, ir minimizēts uzdevumjoslā. Programma darbojas un piesaista ievadi kā parasti.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automātiski startēt PadForge, kad pierakstāties sistēmā Windows. Kamēr tas ir ieslēgts, PadForge startē arī bez Windows uzaicinājuma no saīsnes, skripta vai citas programmas.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge darbojas no {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nevarēja izveidot bloķētāju, kas ļauj darboties tikai vienai kopijai, tāpēc tas netika startēts.</value></data>
@@ -1909,7 +1909,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Labā mēlīte</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Samainīt kreisās un labās mēlītes motorus</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Pārveidot adaptīvo mēlīšu vibrācijas</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kad spēle vada šo slotu kā virtuālu DualSense vai spēles modifikācija sūta mēlīšu efektus, vibrācijas tipa adaptīvo mēlīšu efekti tiek atskaņoti šī kontrollera impulsa mēlīšu motoros. Pretestības tipa efektiem nav vibrācijas ekvivalenta, un tie tiek ignorēti.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kad spēle vada šo slotu kā virtuālu DualSense, spēles modifikācija sūta mēlīšu efektus vai makross atskaņo darbību „Adaptīvās mēlītes efekts”, vibrācijas tipa adaptīvo mēlīšu efekti tiek atskaņoti šī kontrollera impulsa mēlīšu motoros. Pretestības tipa efektiem nav vibrācijas ekvivalenta, un tie tiek ignorēti.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} iestata šīs mēlītes. Šeit norādītie iestatījumi atgriežas, kad iestatīšana beidzas.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} sūta mēlīšu efektus. Ja ir ieslēgts „Pārveidot adaptīvo mēlīšu vibrācijas”, to vibrācijas tiek atskaņotas šeit.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} iestata šīs gaismas. Šeit norādītie iestatījumi atgriežas, kad iestatīšana beidzas.</value></data>
@@ -4638,9 +4638,12 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Gatavs. Atvienojiet kontrolleri un nospiediet PS pogu. Tas parādīsies jūsu ierīču sarakstā.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB savienojumā nav atrasts DualShock 3. Pievienojiet to ar USB kabeli un mēģiniet vēlreiz.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows neinstalēs PadForge USB draiveri kontrollerim DualShock 3, jo tā parakstīšanas sertifikāts šajā datorā nav uzticams.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows šajā datorā noraidīja PadForge USB draiveri, un Windows paša WinUSB draiveris kontrolleri arī neuzņēma.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Nevarēja instalēt Bluetooth draiveri PlayStation kontrolleriem.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Nav pieejams Bluetooth radio. Ieslēdziet Bluetooth un mēģiniet vēlreiz. Savienošana pārī nepieciešama tikai bezvadu spēlei. Ar kabeli pievienots kontrolleris darbojas bez tās.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Savienošana pārī netika pabeigta. Neizdevusies darbība ir parādīta iepriekš.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows nevarēja atkārtoti ielādēt savu Bluetooth draiveri, jo noņemto Bluetooth ierīci joprojām patur atvērtu: {0}. Aizveriet vai restartējiet katru no tiem un mēģiniet vēlreiz.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows nevarēja atkārtoti ielādēt savu Bluetooth draiveri, jo kāda programma joprojām patur atvērtu noņemto Bluetooth ierīci. Aizveriet programmas, kas atskaņo skaņu vai izmanto Bluetooth, un mēģiniet vēlreiz.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Aizvērt</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC birkas</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Pielieciet birku pie lasītāja un nosauciet to. Tā kļūst par pogu, ko varat piesaistīt.</value></data>
@@ -5312,7 +5315,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Noņemt atlikušo slāņa „{0}” ierakstu? Jūsu pamata slāņa piesaistes un makrosi netiks aiztikti.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Paturēt</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Mantoto draiveru tīrīšana</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 izmanto HIDMaestro, un mantotie draiveri vairs nav vajadzīgi: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge izmanto HIDMaestro, un mantotie draiveri vairs nav vajadzīgi: {0}.
 
 Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinātas tiesības, un tas var aizņemt kādu brīdi.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Tīrīšanas laikā radās kļūda: {0}</value></data>
@@ -6324,7 +6327,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Uz noteiktu laiku</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Līdz apturēšanai</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Laiks</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Atskaņo uz katra šī slota DualSense un DualSense Edge. Spēles paša mēlītes efektam un spēļu modifikācijas efektam ir prioritāte, un kartītes Adaptīvās mēlītes iestatījums atgriežas, kad efekts beidzas. Zonas ir no 0 miera stāvoklī līdz 9 pilnā nospiedumā. Loks, Auļošana un Mašīna nav oficiāli DualSense efekti, un aparātprogrammatūras atjauninājums tos varētu noņemt. Xbox kontrolleriem ar ieslēgtu Pārveidot adaptīvo mēlīšu vibrācijas vibrējošie efekti ir jūtami kā mēlīšu vibrācija.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Atskaņo uz katra šī slota DualSense, DualSense Edge un Flydigi Apex. Spēles paša mēlītes efektam un spēļu modifikācijas efektam ir prioritāte, un kartītes Adaptīvās mēlītes iestatījums atgriežas, kad efekts beidzas. Zonas ir no 0 miera stāvoklī līdz 9 pilnā nospiedumā. Loks, Auļošana un Mašīna nav oficiāli DualSense efekti, un aparātprogrammatūras atjauninājums tos varētu noņemt. Xbox kontrolleriem ar ieslēgtu Pārveidot adaptīvo mēlīšu vibrācijas vibrējošie efekti ir jūtami kā mēlīšu vibrācija.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}, {1}, {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}, {1}, kamēr tiek turēts</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}, {1}, līdz apturēšanai</value></data>

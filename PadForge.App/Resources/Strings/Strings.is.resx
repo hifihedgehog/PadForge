@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Loka í kerfisbakka</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Halda PadForge gangandi þegar þú smellir á „Loka“ eða ýtir á Alt+F4. Notaðu „Hætta“ í valmynd kerfisbakkans til að hætta.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Halda PadForge á tilkynningasvæðinu þegar þú lágmarkar gluggann, í stað verkstikunnar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Halda glugganum földum þegar PadForge ræsist. Forritið keyrir og varpar eins og venjulega.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Ræsa PadForge í kerfisbakkanum eða lágmarkað á verkefnastikunni þegar slökkt er á Lágmarka í kerfisbakka. Forritið keyrir og varpar eins og venjulega.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ræsa PadForge sjálfkrafa þegar þú skráir þig inn í Windows. Meðan þetta er í gangi ræsist PadForge líka án fyrirspurnar Windows frá flýtileið, skriftu eða öðru forriti.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge keyrir úr {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge gat ekki búið til læsinguna sem heldur því í einu keyrandi eintaki, svo það ræstist ekki.</value></data>
@@ -1909,7 +1909,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Hægri gikkur</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Víxla mótorum vinstri og hægri gikks</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Umbreyta titringi aðlögunarhæfra gikkja</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Þegar leikur stýrir þessari rauf sem sýndar-DualSense eða leikjabreyting sendir gikkjaáhrif spilast titringsáhrif aðlögunarhæfu gikkjanna á gikkmótorum þessarar leikjastýringar. Viðnámsáhrif eiga sér enga hliðstæðu í titringi og eru hunsuð.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Þegar leikur stýrir þessari rauf sem sýndar-DualSense, leikjabreyting sendir gikkjaáhrif eða fjölvi spilar Áhrif aðlögunarhæfs gikks spilast titringsáhrif aðlögunarhæfu gikkjanna á gikkmótorum þessarar leikjastýringar. Viðnámsáhrif eiga sér enga hliðstæðu í titringi og eru hunsuð.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} stillir þessa gikkja. Stillingarnar hér koma aftur þegar því lýkur.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} sendir gikkjaáhrif. Með Umbreyta titringi aðlögunarhæfra gikkja virkt spilast titringur þeirra hér.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} stillir þessi ljós. Stillingarnar hér koma aftur þegar því lýkur.</value></data>
@@ -4638,9 +4638,12 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Tilbúið. Taktu leikjastýringuna úr sambandi og ýttu á PS-hnappinn. Hún birtist í tækjalistanum þínum.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Engin DualShock 3 fannst á USB. Tengdu hana með USB-snúru og reyndu aftur.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows vill ekki setja upp USB-rekil PadForge fyrir DualShock 3, því undirritunarskilríki hans er ekki treyst á þessari tölvu.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows hafnaði USB-rekli PadForge á þessari tölvu og WinUSB-rekill Windows sjálfs tók heldur ekki við leikjastýringunni.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Ekki tókst að setja upp Bluetooth-rekilinn fyrir PlayStation-leikjastýringar.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Enginn Bluetooth-sendir er tiltækur. Kveiktu á Bluetooth og reyndu aftur. Pörun þarf aðeins fyrir þráðlausa spilun. Leikjastýring tengd með snúru virkar án hennar.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Pörun lauk ekki. Skrefið sem mistókst er sýnt hér fyrir ofan.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows gat ekki endurhlaðið Bluetooth-rekil sinn, því fjarlægt Bluetooth-tæki er enn haldið opnu af: {0}. Lokaðu eða endurræstu hvert þeirra og reyndu aftur.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows gat ekki endurhlaðið Bluetooth-rekil sinn, því forrit heldur enn fjarlægðu Bluetooth-tæki opnu. Lokaðu forritum sem spila hljóð eða nota Bluetooth og reyndu aftur.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Loka</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-merki</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Berðu merki að lesaranum og nefndu það. Það verður að hnappi sem þú getur varpað.</value></data>
@@ -5312,7 +5315,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Fjarlægja afgangsfærslu lagsins „{0}“? Ekki verður hreyft við vörpunum og fjölvum í grunninum.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Halda</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Hreinsun eldri rekla</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 notar HIDMaestro og þarf ekki lengur eldri reklana: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge notar HIDMaestro og þarf ekki lengur eldri reklana: {0}.
 
 Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og getur tekið smástund.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Villa kom upp við hreinsun: {0}</value></data>
@@ -6324,7 +6327,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Í tiltekinn tíma</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Þar til stöðvað</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Tími</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Spilast á hverjum DualSense og DualSense Edge á þessari rauf. Eigin gikkáhrif leiks og leikjabreytingar ganga fyrir og stilling spjaldsins „Aðlögunarhæfir gikkir“ kemur aftur þegar áhrifunum lýkur. Svæði ná frá 0 í hvíld til 9 þegar gikkurinn er alveg inni. Bogi, Stökk og Vél eru ekki opinber DualSense-áhrif og fastbúnaðaruppfærsla gæti fjarlægt þau. Á Xbox-stýringum með kveikt á Umbreyta titringi aðlögunarhæfra gikkja finnast titringsáhrifin sem gikktitringur.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Spilast á hverjum DualSense, DualSense Edge og Flydigi Apex á þessari rauf. Eigin gikkáhrif leiks og leikjabreytingar ganga fyrir og stilling spjaldsins „Aðlögunarhæfir gikkir“ kemur aftur þegar áhrifunum lýkur. Svæði ná frá 0 í hvíld til 9 þegar gikkurinn er alveg inni. Bogi, Stökk og Vél eru ekki opinber DualSense-áhrif og fastbúnaðaruppfærsla gæti fjarlægt þau. Á Xbox-stýringum með kveikt á Umbreyta titringi aðlögunarhæfra gikkja finnast titringsáhrifin sem gikktitringur.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} á {1} í {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} á {1} meðan haldið er inni</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} á {1} þar til stöðvað</value></data>

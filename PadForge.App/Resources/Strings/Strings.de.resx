@@ -711,7 +711,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Beim Schließen in den Infobereich minimieren</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge läuft weiter, wenn Sie auf Schließen klicken oder Alt+F4 drücken. Wählen Sie Beenden im Infobereich-Menü, um das Programm zu beenden.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Behalten Sie PadForge im Infobereich, wenn Sie das Fenster minimieren, statt in der Taskleiste.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Halten Sie das Fenster beim Start von PadForge ausgeblendet. Es läuft und mappt wie gewohnt.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Startet PadForge im Infobereich oder minimiert in der Taskleiste, wenn In den Infobereich minimieren ausgeschaltet ist. Es läuft und mappt wie gewohnt.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Starten Sie PadForge automatisch, wenn Sie sich bei Windows anmelden. Solange dies eingeschaltet ist, startet PadForge auch ohne die Windows-Abfrage von einer Verknüpfung, einem Skript oder einem anderen Programm aus.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge läuft aus {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge konnte die Sperre nicht anlegen, die nur eine laufende Kopie zulässt, und wurde deshalb nicht gestartet.</value></data>
@@ -2715,7 +2715,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Glättung</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Bildschirm auf die Lichter dieses Geräts verteilen</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows hält den Bildschirm gerade gesperrt, daher behält das Licht seine letzte Farbe.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge kann den Bildschirm dieses PCs gerade nicht lesen und versucht es weiter. Momentaufnahme speichern unter Einstellungen hält den Grund fest.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge kann den Bildschirm dieses PCs gerade nicht lesen und versucht es weiter. Eine Momentaufnahme speichern unter Einstellungen hält den Grund fest.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Anzeige zurücksetzen</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Bildschirmbereich zurücksetzen</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Linken Rand zurücksetzen</value></data>
@@ -2902,7 +2902,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Rechter Trigger</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Linken und rechten Trigger-Motor tauschen</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Adaptive-Trigger-Vibrationen übersetzen</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Wenn ein Spiel diesen Slot als virtuellen DualSense ansteuert oder eine Spiel-Mod Trigger-Effekte sendet, werden die vibrationsartigen Adaptive-Trigger-Effekte auf den Impulstrigger-Motoren dieses Controllers wiedergegeben. Widerstandsartige Effekte haben kein Vibrationsäquivalent und werden ignoriert.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Wenn ein Spiel diesen Slot als virtuellen DualSense ansteuert, eine Spiel-Mod Trigger-Effekte sendet oder ein Makro einen Adaptive-Trigger-Effekt abspielt, werden die vibrationsartigen Adaptive-Trigger-Effekte auf den Impulstrigger-Motoren dieses Controllers wiedergegeben. Widerstandsartige Effekte haben kein Vibrationsäquivalent und werden ignoriert.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} setzt diese Trigger. Die Einstellungen hier gelten wieder, sobald das aufhört.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} sendet Trigger-Effekte. Ist „Adaptive-Trigger-Vibrationen übersetzen“ aktiv, werden deren Vibrationen hier wiedergegeben.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} setzt diese Lichter. Die Einstellungen hier gelten wieder, sobald das aufhört.</value></data>
@@ -4059,10 +4059,13 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Wählen Sie ein Gerät aus, um seine Einstellungen zu sehen und seine Eingaben zu testen.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Kein Bluetooth-Adapter verfügbar. Aktiviere Bluetooth und versuche es erneut. Die Kopplung wird nur für den kabellosen Betrieb benötigt. Per Kabel funktioniert der Controller auch so.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Die Kopplung wurde nicht abgeschlossen. Der fehlgeschlagene Schritt wird oben angezeigt.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows konnte seinen Bluetooth-Treiber nicht neu laden, weil ein entferntes Bluetooth-Gerät weiterhin geöffnet gehalten wird von: {0}. Beenden oder starten Sie jedes davon neu und versuchen Sie es dann erneut.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows konnte seinen Bluetooth-Treiber nicht neu laden, weil ein Programm weiterhin ein entferntes Bluetooth-Gerät geöffnet hält. Beenden Sie Programme, die Ton wiedergeben oder Bluetooth verwenden, und versuchen Sie es dann erneut.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Der Bluetooth-Treiber für PlayStation-Controller konnte nicht installiert werden.</value></data>
   <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Verbinden Sie den DualShock 3 mit einem USB-Kabel und klicken Sie dann auf Koppeln. PadForge schreibt diesen PC in den Controller und registriert ihn. Trennen Sie danach den Controller und drücken Sie die PS-Taste, um sich über Bluetooth zu verbinden.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Kein DualShock 3 über USB gefunden. Verbinden Sie ihn mit einem USB-Kabel und versuchen Sie es erneut.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows installiert den USB-Treiber von PadForge für den DualShock 3 nicht, da dessen Signaturzertifikat auf diesem PC nicht vertrauenswürdig ist.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows hat den USB-Treiber von PadForge auf diesem PC abgelehnt, und auch der eigene WinUSB-Treiber von Windows hat den Controller nicht übernommen.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Bereit. Trennen Sie den Controller und drücken Sie die PS-Taste. Er erscheint dann in Ihrer Geräteliste.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Controller wird eingerichtet. Lassen Sie ihn über USB verbunden.</value></data>
   <data name="Engine_Forging" xml:space="preserve"><value>Schmieden</value></data>
@@ -5256,7 +5259,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Verbleibenden Layer-Eintrag "{0}" entfernen? Deine Base-Zuordnungen und Makros bleiben unberührt.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Behalten</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Bereinigung alter Treiber</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 verwendet HIDMaestro und benötigt die folgenden alten Treiber nicht mehr: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge verwendet HIDMaestro und benötigt die folgenden alten Treiber nicht mehr: {0}.
 
 Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann einen Moment dauern.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Bei der Bereinigung ist ein Fehler aufgetreten: {0}</value></data>
@@ -6279,7 +6282,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Für eine festgelegte Zeit</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Bis zum Stoppen</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Zeit</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Wirkt auf jedem DualSense und DualSense Edge an diesem Slot. Der eigene Trigger-Effekt eines Spiels und der eines Spiel-Mods haben Vorrang, und die Einstellung der Karte „Adaptive Trigger“ kehrt zurück, wenn der Effekt endet. Zonen laufen von 0 in Ruhe bis 9 bei vollem Druck. Bogen, Galopp und Maschine sind keine offiziellen DualSense-Effekte, und ein Firmware-Update könnte sie entfernen. Xbox-Controller mit aktivierter Option Adaptive-Trigger-Vibrationen übersetzen spüren die Vibrationseffekte als Trigger-Vibration.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Wirkt auf jedem DualSense, DualSense Edge und Flydigi Apex an diesem Slot. Der eigene Trigger-Effekt eines Spiels und der eines Spiel-Mods haben Vorrang, und die Einstellung der Karte „Adaptive Trigger“ kehrt zurück, wenn der Effekt endet. Zonen laufen von 0 in Ruhe bis 9 bei vollem Druck. Bogen, Galopp und Maschine sind keine offiziellen DualSense-Effekte, und ein Firmware-Update könnte sie entfernen. Xbox-Controller mit aktivierter Option Adaptive-Trigger-Vibrationen übersetzen spüren die Vibrationseffekte als Trigger-Vibration.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} auf {1} für {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} auf {1}, solange gehalten</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} auf {1} bis zum Stoppen</value></data>

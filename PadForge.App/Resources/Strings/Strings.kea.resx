@@ -699,7 +699,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Fitxa pa bandeja di sistema</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mantem PadForge ta funsiona ora ki bu klika Fitxa o karga Alt+F4. Uza Sai na menu di bandeja di sistema pa sai.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mantem PadForge na área di notifikason ora ki bu minimiza janela, en bes di na barra di tarefas.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Mantem janela skondidu ora ki PadForge kumesa. E ta funsiona i ta mapia sima sempri.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kumesa PadForge na bandeja di sistema, o minimizadu na barra di tarefas ora ki Minimiza pa bandeja di sistema sta disligadu. E ta funsiona i ta mapia sima sempri.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Kumesa PadForge automatikamenti ora ki bu entra na Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ta roda di {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ka konsigi kria trava ki ta manti-l na un sô kópia ki sta ta roda, pur isu e ka inisia.</value></data>
@@ -1226,7 +1226,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Gatilhu direitu</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Troka motor di gatilhu skerdu ku motor di Gatilhu direitu</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Traduzi vibrasons di gatilhu adaptativu</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ora ki un jogu ta kontrola es slot suma un DualSense virtual, o un mod di jogu ta manda efeitus di gatilhu, efeitus di gatilhu adaptativu di tipu vibrason ta toka na motoris di gatilhu impulse di es komandu. Efeitus di tipu resisténsia ka ten ekivalenti di vibrason i es ta ignoradu.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ora ki un jogu ta kontrola es slot suma un DualSense virtual, un mod di jogu ta manda efeitus di gatilhu, o un makro ta toka un Efeitu di gatilhu adaptativu, efeitus di gatilhu adaptativu di tipu vibrason ta toka na motoris di gatilhu impulse di es komandu. Efeitus di tipu resisténsia ka ten ekivalenti di vibrason i es ta ignoradu.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} sta ta kontrola es gatilhus. Konfigurason di li ta volta kantu el para.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} sta ta manda efeitus di gatilhu. Ku Traduzi vibrasons di gatilhu adaptativu ligadu, ses vibrasons ta toka li.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} sta ta kontrola es iluminason. Konfigurason di li ta volta kantu el para.</value></data>
@@ -1436,7 +1436,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Suavizason</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Spadja ekran pa luzis di es dispozitivu</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows sta ta sigura ekran pa gosi, pur isu lus ta manti se últimu kor.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ka podi lé ekran na es PC gosi i e ta kontinua ta tenta. Save Snapshot na Konfigurason ta grava razon.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ka podi lé ekran na es PC gosi i e ta kontinua ta tenta. Guarda un kaptura na Konfigurason ta grava razon.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Ripoi ekran</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Ripoi área di ekran</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Ripoi borda skerda</value></data>
@@ -3441,9 +3441,12 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Prontu. Dizliga kabu di komandu i karga botãu PS. E ta parse na bu lista di dispozitivu.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Ka atxa nenhun DualShock 3 na USB. Konekta-l ku un kabu USB i tenta otu bes.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows ka ta instala driver USB di PadForge pa DualShock 3, pamodi si sertifikadu di asinatura ka e konfiável na es PC.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows ka aseita driver USB di PadForge na es PC, i driver WinUSB di própi Windows tanbe ka toma kontu di komandu.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Ka konsigi instala driver Bluetooth pa komandus PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Ka ten nenhun rádiu Bluetooth disponível. Liga Bluetooth i tenta otu bes. Emparelhamentu e só pa jogu sen fiu. Un komandu konektadu ku kabu ta funsiona sen el.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Emparelhamentu ka kaba. Pasu ki faia sta mostradu riba.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ka konsigi torna karrega se driver Bluetooth, pamodi un dispozitivu Bluetooth ki foi tiradu inda sta abertu pa: {0}. Fitxa o reinisia kada un, dipôs tenta otu bes.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ka konsigi torna karrega se driver Bluetooth, pamodi un programa inda sta ta manti abertu un dispozitivu Bluetooth ki foi tiradu. Fitxa programas ki ta toka som o ki ta uza Bluetooth, dipôs tenta otu bes.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Fitxa</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tags NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Toka un tag na leitor i da-l un nómi. E ta bira un botãu ki bu podi mapia.</value></data>
@@ -3897,7 +3900,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Ta toka vibrason di jogu i force feedback ki es komandu virtual ta resebe suma tons di frekuénsia baxu na saída di áudiu skodjidu. Disliga-l ta manti tudu konfigurason.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Ripoi roteamentu di vibrason</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Dispozitivu di saída</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Dispozitivu di riprodusãu ki ta resebe tons di vibrason. Padrãu di sistema ta sigi dispozitivu di riprodusãu padrãu di Windows. Si dispozitivu skodjidu dizaparse, áudiu ta fika disligadu ti ki e volta.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Dispozitivu di riprodusãu ki ta resebe tons di vibrason. Padron di sistema ta sigi dispozitivu di riprodusãu padrãu di Windows. Si dispozitivu skodjidu dizaparse, áudiu ta fika disligadu ti ki e volta.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Ripoi dispozitivu di saída</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Saída di áudiu ka sta ta funsiona.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Ta toka na {0}.</value></data>
@@ -3944,7 +3947,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Tira entrada di kamada “{0}” ki sobra? Bu mapeamentus i makrus di Base ta fika sen mudansa.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Manti</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Linpeza di driver antigu</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 ta uza HIDMaestro i dja ka meste driver antigu: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ta uza HIDMaestro i dja ka meste driver antigu: {0}.
 
 Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e pode leba un bokadu di tempu.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Ten un eru na linpeza: {0}</value></data>
@@ -4800,7 +4803,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Duranti un tenpu difinidu</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Ti ki e para</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Tenpu</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ta toka na tudu DualSense i DualSense Edge na es slot. Efeitu di gatilhu di propi jogu i di un mod di jogu ta ben primeru, i konfigurason di kartãu Gatilhus adaptativu ta volta kantu efeitu ta kaba. Zonas ta bai di 0 na ripozu ti 9 ku gatilhu tudu puxadu. Arku, Galopi i Mákina ka é efeitus ofisial di DualSense, i un atualizason di firmware podi tira-s. Komandu Xbox ku Traduzi vibrasons di gatilhu adaptativu ligadu ta xinti efeitus ki ta vibra komu vibrason di gatilhu.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ta toka na tudu DualSense, DualSense Edge i Flydigi Apex na es slot. Efeitu di gatilhu di propi jogu i di un mod di jogu ta ben primeru, i konfigurason di kartãu Gatilhus adaptativu ta volta kantu efeitu ta kaba. Zonas ta bai di 0 na ripozu ti 9 ku gatilhu tudu puxadu. Arku, Galopi i Mákina ka é efeitus ofisial di DualSense, i un atualizason di firmware podi tira-s. Komandu Xbox ku Traduzi vibrasons di gatilhu adaptativu ligadu ta xinti efeitus ki ta vibra komu vibrason di gatilhu.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} na {1} duranti {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} na {1} enkuantu e sta siguradu</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} na {1} ti ki e para</value></data>

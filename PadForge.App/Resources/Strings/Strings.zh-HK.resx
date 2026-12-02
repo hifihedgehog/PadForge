@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>關閉時縮到系統匣</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>按一下「關閉」或按 Alt+F4 時，PadForge 會繼續執行。如要結束程式，請使用系統匣選單中的「結束」。</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>最小化視窗時，把 PadForge 保留在通知區域，而不是工作列上。</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge 啟動時保持視窗隱藏。程式會照常執行和對應。</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge 會啟動到系統匣，在「最小化到系統匣」關閉時則以最小化狀態顯示在工作列。程式會照常執行和對應。</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>登入 Windows 時自動啟動 PadForge。此選項開啟時，從捷徑、指令碼或其他程式啟動 PadForge，也不會出現 Windows 的提示。</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge 從 {0} 執行。</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge 無法建立限制只能執行一個副本的鎖定，因此沒有啟動。</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>右扳機</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>對調左右扳機馬達</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>轉換自適應扳機震動</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>當遊戲把此插槽當作虛擬 DualSense 驅動，或遊戲模組傳送扳機效果時，震動類的自適應扳機效果會在此控制器的脈衝扳機馬達上播放。阻力類效果沒有對應的震動，會被忽略。</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>當遊戲把此插槽當作虛擬 DualSense 驅動、遊戲模組傳送扳機效果，或巨集播放自適應扳機效果時，震動類的自適應扳機效果會在此控制器的脈衝扳機馬達上播放。阻力類效果沒有對應的震動，會被忽略。</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} 正在設定這些扳機。停止後會恢復這裡的設定。</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} 正在傳送扳機效果。開啟「轉換自適應扳機震動」後，其震動會在此播放。</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} 正在設定這些燈光。停止後會恢復這裡的設定。</value></data>
@@ -4638,9 +4638,12 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Ds3Pair_Success" xml:space="preserve"><value>已就緒。請拔除控制器，然後按 PS 按鈕。它會在你的裝置清單中出現。</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>在 USB 上找不到 DualShock 3。請以 USB 線連接，然後再試一次。</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>這部電腦不信任 PadForge 的 DualShock 3 USB 驅動程式的簽署憑證，因此 Windows 不會安裝該驅動程式。</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows 已拒絕這部電腦上 PadForge 的 USB 驅動程式，而 Windows 本身的 WinUSB 驅動程式亦未能接管控制器。</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>無法安裝 PlayStation 控制器的藍牙驅動程式。</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>沒有可用的藍牙無線電。請開啟藍牙，然後再試一次。只有無線遊玩才需要配對。以線連接的控制器無需配對亦可使用。</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>配對未能完成。失敗的步驟已在上方顯示。</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows 無法重新載入藍牙驅動程式，因為已移除的藍牙裝置仍被以下項目開啟著：{0}。請結束或重新啟動每一項，然後再試一次。</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows 無法重新載入藍牙驅動程式，因為有程式仍開啟著已移除的藍牙裝置。請結束會播放聲音或使用藍牙的程式，然後再試一次。</value></data>
   <data name="Common_Close" xml:space="preserve"><value>關閉</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC 標籤</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>把標籤輕觸讀取器並為它命名。它會成為你可以對應的按鈕。</value></data>
@@ -5312,7 +5315,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>要移除遺留的「{0}」層項目嗎？你的基礎層對應和巨集不會受影響。</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>保留</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>清理舊版驅動程式</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 使用 HIDMaestro，不再需要以下舊版驅動程式：{0}。
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge 使用 HIDMaestro，不再需要以下舊版驅動程式：{0}。
 
 要讓 PadForge 現在把它們解除安裝嗎？此操作需要提升權限，可能需要一點時間。</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>清理時發生錯誤：{0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>持續指定時間</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>直至停止</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>時間</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>會在此插槽上的每個 DualSense 和 DualSense Edge 播放。遊戲本身的扳機效果和遊戲模組的效果優先，效果結束後會恢復「自適應扳機」卡片的設定。區由靜止時的 0 至完全按下時的 9。Bow、Galloping 和 Machine 不是官方的 DualSense 效果，韌體更新後可能會移除。開啟「轉換自適應扳機震動」後，Xbox 控制器會把震動效果感受為扳機震動。</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>會在此插槽上的每個 DualSense、DualSense Edge 和 Flydigi Apex 播放。遊戲本身的扳機效果和遊戲模組的效果優先，效果結束後會恢復「自適應扳機」卡片的設定。區由靜止時的 0 至完全按下時的 9。Bow、Galloping 和 Machine 不是官方的 DualSense 效果，韌體更新後可能會移除。開啟「轉換自適應扳機震動」後，Xbox 控制器會把震動效果感受為扳機震動。</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1}：{0}，持續 {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1}：{0}，按住期間</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1}：{0}，直至停止</value></data>

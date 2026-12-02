@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>বন্ধ করলে সিস্টেম ট্রেতে রাখুন</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>“বন্ধ করুন”-এ ক্লিক করলে বা Alt+F4 চাপলেও PadForge চালু রাখে। পুরোপুরি বন্ধ করতে সিস্টেম ট্রে মেনুর “প্রস্থান” ব্যবহার করুন।</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>উইন্ডো মিনিমাইজ করলে PadForge-কে টাস্কবারের বদলে নোটিফিকেশন এরিয়ায় রাখে।</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge চালু হওয়ার সময় উইন্ডোটি লুকিয়ে রাখে। এটি যথারীতি চলে ও ম্যাপ করে।</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge সিস্টেম ট্রেতে চালু করে, অথবা “সিস্টেম ট্রেতে মিনিমাইজ করুন” বন্ধ থাকলে টাস্কবারে মিনিমাইজ অবস্থায় চালু করে। এটি যথারীতি চলে ও ম্যাপ করে।</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>আপনি Windows-এ সাইন ইন করলে PadForge স্বয়ংক্রিয়ভাবে চালু করে। এটি চালু থাকলে শর্টকাট, স্ক্রিপ্ট বা অন্য প্রোগ্রাম থেকে চালালেও PadForge Windows-এর প্রম্পট ছাড়াই চালু হয়।</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge চলছে {0} থেকে।</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>একটির বেশি কপি চলা ঠেকানোর লক PadForge তৈরি করতে পারেনি, তাই এটি চালু হয়নি।</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>ডান ট্রিগার</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>বাম ও ডান ট্রিগার মোটর অদলবদল করুন</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>অ্যাডাপ্টিভ ট্রিগারের কম্পন রূপান্তর করুন</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>কোনো গেম এই স্লটকে ভার্চুয়াল DualSense হিসেবে চালালে, বা কোনো গেম মড ট্রিগার ইফেক্ট পাঠালে, কম্পন-ধরনের অ্যাডাপ্টিভ ট্রিগার ইফেক্টগুলো এই কন্ট্রোলারের ইমপালস ট্রিগার মোটরে চলে। প্রতিরোধ-ধরনের ইফেক্টের কোনো কম্পন-সমতুল্য নেই, তাই সেগুলো উপেক্ষা করা হয়।</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>কোনো গেম এই স্লটকে ভার্চুয়াল DualSense হিসেবে চালালে, কোনো গেম মড ট্রিগার ইফেক্ট পাঠালে, বা কোনো ম্যাক্রো “অ্যাডাপ্টিভ ট্রিগার ইফেক্ট” চালালে, কম্পন-ধরনের অ্যাডাপ্টিভ ট্রিগার ইফেক্টগুলো এই কন্ট্রোলারের ইমপালস ট্রিগার মোটরে চলে। প্রতিরোধ-ধরনের ইফেক্টের কোনো কম্পন-সমতুল্য নেই, তাই সেগুলো উপেক্ষা করা হয়।</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} এই ট্রিগারগুলো সেট করছে। এটি থামলে এখানকার সেটিংস ফিরে আসবে।</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ট্রিগার ইফেক্ট পাঠাচ্ছে। অ্যাডাপ্টিভ ট্রিগারের কম্পন রূপান্তর করুন চালু থাকলে সেগুলোর কম্পন এখানে চলবে।</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} এই লাইটগুলো সেট করছে। এটি থামলে এখানকার সেটিংস ফিরে আসবে।</value></data>
@@ -2166,7 +2166,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>মসৃণকরণ</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>স্ক্রিনকে এই ডিভাইসের সব আলোয় ছড়িয়ে দিন</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows এখন স্ক্রিন ধরে রেখেছে, তাই আলো তার শেষ রং ধরে রাখছে।</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge এখন এই পিসিতে স্ক্রিন পড়তে পারছে না এবং চেষ্টা চালিয়ে যাচ্ছে। সেটিংসে “স্ন্যাপশট সংরক্ষণ করুন” কারণটি রেকর্ড করে।</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge এখন এই পিসিতে স্ক্রিন পড়তে পারছে না এবং চেষ্টা চালিয়ে যাচ্ছে। সেটিংসে “একটি স্ন্যাপশট সংরক্ষণ করুন” কারণটি রেকর্ড করে।</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>ডিসপ্লে রিসেট করুন</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>স্ক্রিনের এলাকা রিসেট করুন</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>বাম প্রান্ত রিসেট করুন</value></data>
@@ -4638,9 +4638,12 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="Ds3Pair_Success" xml:space="preserve"><value>প্রস্তুত। কন্ট্রোলারটি খুলে নিন এবং PS বোতাম চাপুন। এটি আপনার ডিভাইসের তালিকায় দেখা যাবে।</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-তে কোনো DualShock 3 পাওয়া যায়নি। USB কেবল দিয়ে এটি সংযুক্ত করে আবার চেষ্টা করুন।</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows DualShock 3-এর জন্য PadForge-এর USB ড্রাইভার ইনস্টল করবে না, কারণ এর সাইনিং সার্টিফিকেট এই পিসিতে বিশ্বস্ত নয়।</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows এই পিসিতে PadForge-এর USB ড্রাইভার প্রত্যাখ্যান করেছে, এবং Windows-এর নিজস্ব WinUSB ড্রাইভারও কন্ট্রোলারটিকে নেয়নি।</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation কন্ট্রোলারের Bluetooth ড্রাইভার ইনস্টল করা যায়নি।</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>কোনো Bluetooth রেডিও উপলব্ধ নেই। Bluetooth চালু করে আবার চেষ্টা করুন। পেয়ারিং কেবল তারবিহীনভাবে খেলার জন্য দরকার। USB কেবলে সংযুক্ত কন্ট্রোলার এটি ছাড়াই কাজ করে।</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>পেয়ারিং সম্পন্ন হয়নি। যে ধাপটি ব্যর্থ হয়েছে তা উপরে দেখানো হয়েছে।</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows তার Bluetooth ড্রাইভার আবার লোড করতে পারেনি, কারণ সরিয়ে ফেলা একটি Bluetooth ডিভাইস এখনও খোলা রেখেছে: {0}। প্রতিটি বন্ধ করুন বা রিস্টার্ট করুন, তারপর আবার চেষ্টা করুন।</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows তার Bluetooth ড্রাইভার আবার লোড করতে পারেনি, কারণ একটি প্রোগ্রাম সরিয়ে ফেলা একটি Bluetooth ডিভাইস এখনও খোলা রেখেছে। যেসব প্রোগ্রাম শব্দ চালায় বা Bluetooth ব্যবহার করে সেগুলো বন্ধ করুন, তারপর আবার চেষ্টা করুন।</value></data>
   <data name="Common_Close" xml:space="preserve"><value>বন্ধ করুন</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ট্যাগ</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>রিডারে একটি ট্যাগ ছোঁয়ান ও নাম দিন। এটি একটি বোতাম হয়ে যায়, যা আপনি ম্যাপ করতে পারবেন।</value></data>
@@ -5312,7 +5315,7 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>রয়ে যাওয়া "{0}" লেয়ারের এন্ট্রিটি সরাবেন? আপনার বেস ম্যাপিং ও ম্যাক্রোতে হাত দেওয়া হবে না।</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>রাখুন</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>পুরোনো ড্রাইভার পরিষ্কার</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 HIDMaestro ব্যবহার করে, তাই এই পুরোনো ড্রাইভারগুলোর আর দরকার নেই: {0}।
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro ব্যবহার করে, তাই এই পুরোনো ড্রাইভারগুলোর আর দরকার নেই: {0}।
 
 PadForge কি এখনই সেগুলো আনইনস্টল করবে? এর জন্য অ্যাডমিন অধিকার লাগবে এবং কিছুটা সময় লাগতে পারে।</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>পরিষ্কারের সময় একটি ত্রুটি ঘটেছে: {0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>নির্দিষ্ট সময়ের জন্য</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>থামানো পর্যন্ত</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>সময়</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>এই স্লটের প্রতিটি DualSense ও DualSense Edge-এ চলে। গেমের নিজস্ব ট্রিগার ইফেক্ট এবং গেম মডের ইফেক্ট আগে আসে, আর ইফেক্ট শেষ হলে অ্যাডাপ্টিভ ট্রিগার কার্ডের সেটিং ফিরে আসে। জোন বিশ্রামে 0 থেকে পুরো চাপে 9 পর্যন্ত চলে। ধনুক, ঘোড়ার দৌড় ও মেশিন DualSense-এর অফিসিয়াল ইফেক্ট নয়, এবং ফার্মওয়্যার আপডেটে এগুলো সরে যেতে পারে। অ্যাডাপ্টিভ ট্রিগারের কম্পন রূপান্তর করুন চালু থাকলে Xbox কন্ট্রোলার কম্পনের ইফেক্টগুলো ট্রিগার রাম্বল হিসেবে অনুভব করে।</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>এই স্লটের প্রতিটি DualSense, DualSense Edge ও Flydigi Apex-এ চলে। গেমের নিজস্ব ট্রিগার ইফেক্ট এবং গেম মডের ইফেক্ট আগে আসে, আর ইফেক্ট শেষ হলে অ্যাডাপ্টিভ ট্রিগার কার্ডের সেটিং ফিরে আসে। জোন বিশ্রামে 0 থেকে পুরো চাপে 9 পর্যন্ত চলে। ধনুক, ঘোড়ার দৌড় ও মেশিন DualSense-এর অফিসিয়াল ইফেক্ট নয়, এবং ফার্মওয়্যার আপডেটে এগুলো সরে যেতে পারে। অ্যাডাপ্টিভ ট্রিগারের কম্পন রূপান্তর করুন চালু থাকলে Xbox কন্ট্রোলার কম্পনের ইফেক্টগুলো ট্রিগার রাম্বল হিসেবে অনুভব করে।</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1}-এ {0}, {2} ms ধরে</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1}-এ {0}, ধরে রাখা পর্যন্ত</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1}-এ {0}, থামানো পর্যন্ত</value></data>

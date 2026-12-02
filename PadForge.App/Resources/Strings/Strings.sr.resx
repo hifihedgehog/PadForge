@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Затвори у системску палету</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge наставља да ради када кликнете на „Затвори“ или притиснете Alt+F4. Да бисте изашли, користите „Изађи“ у менију системске палете.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Када минимизујете прозор, PadForge остаје у области за обавештења уместо на траци задатака.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Прозор остаје сакривен када се PadForge покрене. Програм ради и мапира као и обично.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge се покреће у системској палети, или минимизован на траци задатака када је искључено „Минимизуј у системску палету“. Програм ради и мапира као и обично.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge се аутоматски покреће када се пријавите у Windows. Док је ово укључено, PadForge се покреће и без Windows упита из пречице, скрипте или другог програма.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ради из {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge није могао да направи браву која га држи на једној покренутој копији, па се није покренуо.</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Десни окидач</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Замени моторе левог и десног окидача</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Преведи вибрације адаптивних окидача</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Када игра управља овим слотом као виртуелним DualSense контролером, или мод за игру шаље ефекте окидача, вибрациони ефекти адаптивних окидача репродукују се на моторима импулсних окидача овог контролера. Ефекти отпора немају вибрациони еквивалент и занемарују се.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Када игра управља овим слотом као виртуелним DualSense контролером, мод за игру шаље ефекте окидача или макро пушта Ефекат адаптивног окидача, вибрациони ефекти адаптивних окидача репродукују се на моторима импулсних окидача овог контролера. Ефекти отпора немају вибрациони еквивалент и занемарују се.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} подешава ове окидаче. Подешавања овде се враћају када престане.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} шаље ефекте окидача. Када је укључено „Преведи вибрације адаптивних окидача“, њихове вибрације се репродукују овде.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} подешава ова светла. Подешавања овде се враћају када престане.</value></data>
@@ -4638,9 +4638,12 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Спремно. Искључите контролер и притисните PS дугме. Појавиће се на листи уређаја.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Није пронађен DualShock 3 на USB вези. Повежите га USB каблом и покушајте поново.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows неће инсталирати PadForge USB драјвер за DualShock 3, јер његов сертификат за потписивање није поуздан на овом рачунару.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows је одбио PadForge USB драјвер на овом рачунару, а ни WinUSB драјвер који је део система Windows није преузео контролер.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Bluetooth драјвер за PlayStation контролере није могао да се инсталира.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetooth радио није доступан. Укључите Bluetooth и покушајте поново. Упаривање је потребно само за бежично играње. Контролер повезан каблом ради и без њега.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Упаривање није довршено. Корак који није успео приказан је изнад.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows није могао поново да учита Bluetooth драјвер, јер уклоњени Bluetooth уређај још увек држе отвореним: {0}. Затворите или поново покрените сваки од њих, па покушајте поново.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows није могао поново да учита Bluetooth драјвер, јер неки програм још увек држи отвореним уклоњени Bluetooth уређај. Затворите програме који пуштају звук или користе Bluetooth, па покушајте поново.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Затвори</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ознаке</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Прислоните ознаку на читач и дајте јој назив. Постаје дугме које можете мапирати.</value></data>
@@ -5312,7 +5315,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Уклонити преостали унос слоја „{0}“? Ваша мапирања и макрои основног слоја неће бити дирани.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Задржи</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Уклањање старих драјвера</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 користи HIDMaestro и више му нису потребни стари драјвери: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge користи HIDMaestro и више му нису потребни стари драјвери: {0}.
 
 Да ли желите да их PadForge сада деинсталира? Ово захтева администраторска права и може потрајати.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Током уклањања дошло је до грешке: {0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Задато време</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Док се не заустави</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Време</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Пушта се на сваком уређају DualSense и DualSense Edge на овом слоту. Сопствени ефекат окидача игре и ефекат мода игре имају предност, а подешавање са картице „Адаптивни окидачи“ враћа се када ефекат заврши. Зоне иду од 0 у мировању до 9 при пуном притиску. Лук, Галоп и Машина нису званични ефекти уређаја DualSense и фирмвер их може уклонити. Xbox контролери са укљученим подешавањем Преведи вибрације адаптивних окидача осећају вибрирајуће ефекте као вибрацију окидача.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Пушта се на сваком уређају DualSense, DualSense Edge и Flydigi Apex на овом слоту. Сопствени ефекат окидача игре и ефекат мода игре имају предност, а подешавање са картице „Адаптивни окидачи“ враћа се када ефекат заврши. Зоне иду од 0 у мировању до 9 при пуном притиску. Лук, Галоп и Машина нису званични ефекти уређаја DualSense и фирмвер их може уклонити. Xbox контролери са укљученим подешавањем Преведи вибрације адаптивних окидача осећају вибрирајуће ефекте као вибрацију окидача.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}, {1}, {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}, {1}, док се држи</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}, {1}, док се не заустави</value></data>

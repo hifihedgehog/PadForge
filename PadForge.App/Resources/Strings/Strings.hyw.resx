@@ -1066,7 +1066,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Փակել ծանուցումներու գօտիին մէջ</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge-ը աշխատող պահել, երբ սեղմէք «Փակել» կամ Alt+F4։ Ելլելու համար գործածեցէք ծանուցումներու գօտիի ցանկին «Ելք»-ը։</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>PadForge-ը ծանուցումներու գօտիին մէջ պահել պատուհանը փոքրացնելու ատեն՝ առաջադրանքներու վահանակին փոխարէն։</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Պատուհանը թաքցուած պահել, երբ PadForge-ը կը գործարկուի։ Ան կ՚աշխատի եւ կը համապատասխանեցնէ սովորականին պէս։</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge-ը կը գործարկուի ծանուցումներու գօտիին մէջ, կամ փոքրացուած առաջադրանքներու գօտիին վրայ, երբ «Փոքրացնել ծանուցումներու գօտիին մէջ» կարգաւորումը անջատ է։ Ան կ՚աշխատի եւ կը համապատասխանեցնէ սովորականին պէս։</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge-ը ինքնաբերաբար գործարկել, երբ Windows մուտք գործէք։ Մինչ ասիկա միացած է, PadForge-ը կը գործարկուի նաեւ առանց Windows-ի հարցումին՝ դիւրանցումէ մը, սքրիփթէ մը կամ ուրիշ ծրագիրէ մը։</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge-ը կ՚աշխատի հետեւեալ տեղէն՝ {0}։</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge-ը չկրցաւ ստեղծել այն կողպէքը, որ զայն մէկ աշխատող օրինակի կը սահմանափակէ, ուստի չսկսաւ։</value></data>
@@ -1778,7 +1778,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Աջ ձգան</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Փոխանակել ձախ եւ աջ ձգանի մոթորները</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Թարգմանել յարմարուող ձգանի թրթռումները</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Երբ խաղ մը այս խցիկը կը վարէ որպէս վիրթուալ DualSense, կամ խաղի յաւելուած մը ձգանի էֆեքթներ կը ղրկէ, թրթռումի տեսակի յարմարուող ձգանի էֆեքթները կը նուագուին այս կառավարիչին Impulse ձգանի մոթորներուն վրայ։ Դիմադրութեան տեսակի էֆեքթները թրթռումի համարժէք չունին եւ կ'անտեսուին։</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Երբ խաղ մը այս խցիկը կը վարէ որպէս վիրթուալ DualSense, խաղի յաւելուած մը ձգանի էֆեքթներ կը ղրկէ, կամ մակրօ մը «Յարմարուող ձգանի ազդեցութիւն» կը նուագէ, թրթռումի տեսակի յարմարուող ձգանի էֆեքթները կը նուագուին այս կառավարիչին Impulse ձգանի մոթորներուն վրայ։ Դիմադրութեան տեսակի էֆեքթները թրթռումի համարժէք չունին եւ կ'անտեսուին։</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} այս ձգանները կը կարգաւորէ։ Հոսկէ կարգաւորումները կը վերադառնան, երբ ան կենայ։</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ձգանի էֆեքթներ կը ղրկէ։ Երբ «Թարգմանել յարմարուող ձգանի թրթռումները» միացած է, անոնց թրթռումները հոս կը նուագուին։</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} այս լոյսերը կը կարգաւորէ։ Հոսկէ կարգաւորումները կը վերադառնան, երբ ան կենայ։</value></data>
@@ -2035,7 +2035,7 @@
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Հարթեցում</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Տարածել պաստառը այս սարքին լոյսերուն վրայ</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows-ը առայժմ կը պահէ պաստառը, ուստի լոյսը կը պահէ իր վերջին գոյնը։</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge-ը այս պահուն չի կրնար կարդալ այս համակարգիչին պաստառը եւ կը շարունակէ փորձել։ Կարգաւորումներուն մէջի «Save Snapshot»-ը կը գրանցէ պատճառը։</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge-ը այս պահուն չի կրնար կարդալ այս համակարգիչին պաստառը եւ կը շարունակէ փորձել։ Կարգաւորումներուն մէջի «Պահել ակնթարթ մը» կոճակը կը գրանցէ պատճառը։</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Վերակայել պաստառը</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Վերակայել պաստառի մասը</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Վերակայել ձախ եզրը</value></data>
@@ -4490,9 +4490,12 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Պատրաստ է։ Անջատեցէք կառավարիչը եւ սեղմեցէք PS կոճակը։ Անիկա պիտի երեւի ձեր սարքերու ցանկին մէջ։</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-ով DualShock 3 չգտնուեցաւ։ Միացուցէք զայն USB լարով եւ նորէն փորձեցէք։</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows-ը չի տեղադրեր PadForge-ի USB վարիչը DualShock 3-ի համար, որովհետեւ անոր ստորագրութեան վկայականը այս համակարգիչին վրայ վստահելի չէ։</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows-ը մերժեց PadForge-ի USB վարիչը այս համակարգիչին վրայ, եւ Windows-ի սեփական WinUSB վարիչն ալ կառավարիչը չընդունեց։</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation կառավարիչներու Bluetooth վարիչը չկրցաւ տեղադրուիլ։</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetooth ռատիո հասանելի չէ։ Միացուցէք Bluetooth-ը եւ նորէն փորձեցէք։ Զուգաւորումը պէտք է միայն անլար խաղի համար։ Լարով միացած կառավարիչը կ'աշխատի առանց անոր։</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Զուգաւորումը չաւարտեցաւ։ Ձախողած քայլը ցուցադրուած է վերեւ։</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows-ը չկրցաւ վերաբեռնել իր Bluetooth վարիչը, որովհետեւ հեռացուած Bluetooth սարք մը տակաւին բաց կը պահուի հետեւեալներուն կողմէ՝ {0}։ Փակեցէք կամ վերագործարկեցէք իւրաքանչիւրը, ապա նորէն փորձեցէք։</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows-ը չկրցաւ վերաբեռնել իր Bluetooth վարիչը, որովհետեւ ծրագիր մը տակաւին բաց կը պահէ հեռացուած Bluetooth սարք մը։ Փակեցէք ձայն նուագող կամ Bluetooth օգտագործող ծրագիրները, ապա նորէն փորձեցէք։</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Գոցել</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC պիտակներ</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Պիտակ մը հպեցէք ընթերցիչին եւ անուանեցէք զայն։ Ան կը դառնայ կոճակ մը, որ կրնաք համապատասխանեցնել։</value></data>
@@ -5171,7 +5174,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Ջնջե՞լ «{0}» շերտի մնացած մուտքը։ Ձեր հիմնական համապատասխանեցումները եւ մաքրօները անփոփոխ պիտի մնան։</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Պահել</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Հին վարիչներու մաքրում</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3-ը կ'օգտագործէ HIDMaestro եւ այլեւս կարիք չունի հին վարիչներուն՝ {0}։
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge-ը կ'օգտագործէ HIDMaestro եւ այլեւս կարիք չունի հին վարիչներուն՝ {0}։
 
 Կ'ուզէ՞ք, որ PadForge զանոնք հիմա ապատեղադրէ։ Ասիկա վարչական իրաւունքներ կը պահանջէ եւ կրնայ քիչ մը ժամանակ առնել։</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Մաքրման ընթացքին սխալ մը պատահեցաւ՝ {0}</value></data>
@@ -6130,7 +6133,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Որոշ ժամանակ</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Մինչեւ դադրեցնելը</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Ժամանակ</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Կը կատարուի այս խցիկի իւրաքանչիւր DualSense-ի եւ DualSense Edge-ի վրայ։ Խաղի սեփական ձգանի ազդեցութիւնը եւ խաղի յաւելուածինը նախապատւութիւն ունին, եւ «Յարմարուող ձգաններ» քարտի կարգաւորումը կը վերադառնայ, երբ ազդեցութիւնը աւարտի։ Գօտիները կ՚երթան 0-էն (հանգիստ) մինչեւ 9 (լման քաշուած)։ Աղեղը, Արշաւը եւ Մեքենան DualSense-ի պաշտօնական ազդեցութիւններ չեն, եւ ներկառուցուած ծրագրի թարմացում մը կրնայ զանոնք հեռացնել։ «Թարգմանել յարմարուող ձգանի թրթռումները» միացուած ունեցող Xbox կառավարիչները թրթռացող ազդեցութիւնները կը զգան իբրեւ ձգանի թրթռում։</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Կը կատարուի այս խցիկի իւրաքանչիւր DualSense-ի, DualSense Edge-ի եւ Flydigi Apex-ի վրայ։ Խաղի սեփական ձգանի ազդեցութիւնը եւ խաղի յաւելուածինը նախապատւութիւն ունին, եւ «Յարմարուող ձգաններ» քարտի կարգաւորումը կը վերադառնայ, երբ ազդեցութիւնը աւարտի։ Գօտիները կ՚երթան 0-էն (հանգիստ) մինչեւ 9 (լման քաշուած)։ Աղեղը, Արշաւը եւ Մեքենան DualSense-ի պաշտօնական ազդեցութիւններ չեն, եւ ներկառուցուած ծրագրի թարմացում մը կրնայ զանոնք հեռացնել։ «Թարգմանել յարմարուող ձգանի թրթռումները» միացուած ունեցող Xbox կառավարիչները թրթռացող ազդեցութիւնները կը զգան իբրեւ ձգանի թրթռում։</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}՝ {1}, {2} մվ</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}՝ {1}, մինչ սեղմուած է</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}՝ {1}, մինչեւ դադրեցնելը</value></data>

@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Închidere în zona de notificare</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Păstrează PadForge în execuție când faceți clic pe Închidere sau apăsați Alt+F4. Pentru a ieși, folosiți Ieșire din meniul din zona de notificare.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Păstrează PadForge în zona de notificare când minimizați fereastra, în loc de bara de activități.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Păstrează fereastra ascunsă când pornește PadForge. Programul rulează și mapează ca de obicei.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge pornește în zona de notificare sau, când Minimizare în zona de notificare este dezactivată, minimizat pe bara de activități. Programul rulează și mapează ca de obicei.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Pornește PadForge automat când vă conectați la Windows. Cât timp este activat, PadForge pornește și fără solicitarea Windows dintr-o scurtătură, un script sau alt program.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge rulează din {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nu a putut crea blocajul care îl limitează la o singură copie în execuție, deci nu a pornit.</value></data>
@@ -1909,7 +1909,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Trăgaci drept</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Interschimbare motoare trăgaci stâng și drept</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Conversie vibrații trăgace adaptive</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Când un joc controlează acest slot ca DualSense virtual sau o modificare de joc trimite efecte de trăgaci, efectele de tip vibrație ale trăgacelor adaptive se redau pe motoarele trăgacelor cu impuls ale acestui controler. Efectele de tip rezistență nu au echivalent în vibrații și sunt ignorate.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Când un joc controlează acest slot ca DualSense virtual, o modificare de joc trimite efecte de trăgaci sau o macrocomandă redă un Efect pentru trăgacele adaptive, efectele de tip vibrație ale trăgacelor adaptive se redau pe motoarele trăgacelor cu impuls ale acestui controler. Efectele de tip rezistență nu au echivalent în vibrații și sunt ignorate.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} setează aceste trăgace. Setările de aici revin când se oprește.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} trimite efecte de trăgaci. Cu Conversie vibrații trăgace adaptive activată, vibrațiile lor se redau aici.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} setează aceste lumini. Setările de aici revin când se oprește.</value></data>
@@ -4638,9 +4638,12 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Gata. Deconectați controlerul și apăsați butonul PS. Va apărea în lista de dispozitive.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Nu s-a găsit niciun DualShock 3 pe USB. Conectați-l printr-un cablu USB și încercați din nou.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows nu va instala driverul USB al PadForge pentru DualShock 3, deoarece certificatul său de semnare nu este de încredere pe acest PC.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows a refuzat driverul USB al PadForge pe acest PC, iar nici driverul WinUSB propriu al Windows nu a preluat controlerul.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Driverul Bluetooth pentru controlerele PlayStation nu a putut fi instalat.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Nu este disponibil niciun radio Bluetooth. Activați Bluetooth și încercați din nou. Asocierea este necesară doar pentru jocul fără fir. Un controler conectat prin cablu funcționează și fără ea.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Asocierea nu s-a finalizat. Pasul care a eșuat este afișat mai sus.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows nu a putut reîncărca driverul său Bluetooth, deoarece un dispozitiv Bluetooth eliminat este încă ținut deschis de: {0}. Închideți sau reporniți fiecare dintre ele, apoi încercați din nou.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows nu a putut reîncărca driverul său Bluetooth, deoarece un program încă ține deschis un dispozitiv Bluetooth eliminat. Închideți programele care redau sunete sau folosesc Bluetooth, apoi încercați din nou.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Închidere</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Etichete NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Atingeți cititorul cu o etichetă și dați-i un nume. Devine un buton pe care îl puteți mapa.</value></data>
@@ -5312,7 +5315,7 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Eliminați intrarea rămasă pentru stratul „{0}”? Mapările și macrocomenzile din Bază nu vor fi afectate.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Păstrare</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Curățarea driverelor vechi</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 folosește HIDMaestro și nu mai are nevoie de driverele vechi: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge folosește HIDMaestro și nu mai are nevoie de driverele vechi: {0}.
 
 Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de administrator, iar operațiunea poate dura câteva momente.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Curățarea a întâmpinat o eroare: {0}</value></data>
@@ -6324,7 +6327,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Pentru o durată stabilită</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Până la oprire</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Durată</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Se redă pe toate controlerele DualSense și DualSense Edge de pe acest slot. Efectul propriu al unui joc și cel al unei modificări de joc au prioritate, iar setarea din cardul Trăgace adaptive revine când efectul se încheie. Zonele merg de la 0 în repaus până la 9 la apăsare completă. Arc, Galop și Mașină nu sunt efecte oficiale DualSense, iar o actualizare de firmware le-ar putea elimina. Controlerele Xbox cu Conversie vibrații trăgace adaptive activată simt efectele vibrante ca vibrații de trăgaci.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Se redă pe toate controlerele DualSense, DualSense Edge și Flydigi Apex de pe acest slot. Efectul propriu al unui joc și cel al unei modificări de joc au prioritate, iar setarea din cardul Trăgace adaptive revine când efectul se încheie. Zonele merg de la 0 în repaus până la 9 la apăsare completă. Arc, Galop și Mașină nu sunt efecte oficiale DualSense, iar o actualizare de firmware le-ar putea elimina. Controlerele Xbox cu Conversie vibrații trăgace adaptive activată simt efectele vibrante ca vibrații de trăgaci.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} pe {1} timp de {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} pe {1} cât timp este menținut</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} pe {1} până la oprire</value></data>

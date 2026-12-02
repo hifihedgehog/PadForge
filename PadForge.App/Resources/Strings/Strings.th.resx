@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>ปิดไปที่ถาดระบบ</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ให้ PadForge ทำงานต่อเมื่อคุณคลิก “ปิด” หรือกด Alt+F4 ใช้ “ออก” ในเมนูถาดระบบเพื่อออกจากโปรแกรม</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>เก็บ PadForge ไว้ในพื้นที่แจ้งเตือนเมื่อคุณย่อหน้าต่าง แทนที่จะอยู่บนแถบงาน</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>ซ่อนหน้าต่างไว้เมื่อ PadForge เริ่มทำงาน โปรแกรมจะทำงานและแมปตามปกติ</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>เริ่ม PadForge ในถาดระบบ หรือแบบย่อไว้บนแถบงานเมื่อปิด “ย่อไปที่ถาดระบบ” โปรแกรมจะทำงานและแมปตามปกติ</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>เริ่ม PadForge โดยอัตโนมัติเมื่อคุณลงชื่อเข้าใช้ Windows ขณะที่เปิดตัวเลือกนี้ PadForge จะเริ่มโดยไม่ผ่านการแจ้งเตือนของ Windows เมื่อเรียกจากทางลัด สคริปต์ หรือโปรแกรมอื่นด้วย</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ทำงานจาก {0}</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge สร้างตัวล็อกที่จำกัดให้ทำงานได้เพียงสำเนาเดียวไม่ได้ จึงไม่ได้เริ่มทำงาน</value></data>
@@ -1909,7 +1909,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>ทริกเกอร์ขวา</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>สลับมอเตอร์ทริกเกอร์ซ้ายและขวา</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>แปลงการสั่นของอะแดปทีฟทริกเกอร์</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>เมื่อเกมสั่งงานช่องนี้ในฐานะ DualSense เสมือน หรือม็อดเกมส่งเอฟเฟกต์ทริกเกอร์ เอฟเฟกต์อะแดปทีฟทริกเกอร์แบบสั่นจะเล่นบนมอเตอร์อิมพัลส์ทริกเกอร์ของคอนโทรลเลอร์นี้ ส่วนเอฟเฟกต์แบบแรงต้านไม่มีการสั่นที่เทียบเท่ากันจึงถูกข้ามไป</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>เมื่อเกมสั่งงานช่องนี้ในฐานะ DualSense เสมือน ม็อดเกมส่งเอฟเฟกต์ทริกเกอร์ หรือมาโครเล่นเอฟเฟกต์อะแดปทีฟทริกเกอร์ เอฟเฟกต์อะแดปทีฟทริกเกอร์แบบสั่นจะเล่นบนมอเตอร์อิมพัลส์ทริกเกอร์ของคอนโทรลเลอร์นี้ ส่วนเอฟเฟกต์แบบแรงต้านไม่มีการสั่นที่เทียบเท่ากันจึงถูกข้ามไป</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} กำลังตั้งค่าทริกเกอร์เหล่านี้ การตั้งค่าที่นี่จะกลับมาเมื่อหยุด</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} กำลังส่งเอฟเฟกต์ทริกเกอร์ เมื่อเปิด แปลงการสั่นของอะแดปทีฟทริกเกอร์ ไว้ การสั่นของเอฟเฟกต์เหล่านั้นจะเล่นที่นี่</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} กำลังตั้งค่าไฟเหล่านี้ การตั้งค่าที่นี่จะกลับมาเมื่อหยุด</value></data>
@@ -4638,9 +4638,12 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Ds3Pair_Success" xml:space="preserve"><value>พร้อมแล้ว ถอดสายคอนโทรลเลอร์แล้วกดปุ่ม PS คอนโทรลเลอร์จะปรากฏในรายการอุปกรณ์ของคุณ</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>ไม่พบ DualShock 3 บน USB เชื่อมต่อด้วยสาย USB แล้วลองอีกครั้ง</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows ไม่ยอมติดตั้งไดรเวอร์ USB ของ PadForge สำหรับ DualShock 3 เพราะใบรับรองการลงนามของไดรเวอร์ไม่ได้รับความเชื่อถือบนพีซีเครื่องนี้</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows ปฏิเสธไดรเวอร์ USB ของ PadForge บนพีซีเครื่องนี้ และไดรเวอร์ WinUSB ของ Windows เองก็ไม่รับคอนโทรลเลอร์เช่นกัน</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>ติดตั้งไดรเวอร์ Bluetooth สำหรับคอนโทรลเลอร์ PlayStation ไม่ได้</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>ไม่มีวิทยุ Bluetooth ที่ใช้ได้ เปิด Bluetooth แล้วลองอีกครั้ง การจับคู่จำเป็นสำหรับการเล่นแบบไร้สายเท่านั้น คอนโทรลเลอร์ที่ต่อสายใช้งานได้โดยไม่ต้องจับคู่</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>การจับคู่ไม่เสร็จสมบูรณ์ ขั้นตอนที่ล้มเหลวแสดงอยู่ด้านบน</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows โหลดไดรเวอร์ Bluetooth ใหม่ไม่ได้ เพราะอุปกรณ์ Bluetooth ที่ถูกถอดออกยังถูกเปิดค้างไว้โดย: {0} ให้ปิดหรือรีสตาร์ทแต่ละรายการ แล้วลองอีกครั้ง</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows โหลดไดรเวอร์ Bluetooth ใหม่ไม่ได้ เพราะมีโปรแกรมเปิดอุปกรณ์ Bluetooth ที่ถูกถอดออกค้างไว้อยู่ ให้ปิดโปรแกรมที่เล่นเสียงหรือใช้ Bluetooth แล้วลองอีกครั้ง</value></data>
   <data name="Common_Close" xml:space="preserve"><value>ปิด</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>แท็ก NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>แตะแท็กที่เครื่องอ่านแล้วตั้งชื่อ แท็กจะกลายเป็นปุ่มที่คุณแมปได้</value></data>
@@ -5312,7 +5315,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>นำรายการเลเยอร์ "{0}" ที่ค้างอยู่ออกหรือไม่? การแมปและแมโครของฐานจะไม่ถูกแตะต้อง</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>เก็บไว้</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>การล้างไดรเวอร์รุ่นเก่า</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 ใช้ HIDMaestro และไม่ต้องใช้ไดรเวอร์รุ่นเก่าอีกต่อไป: {0}
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ใช้ HIDMaestro และไม่ต้องใช้ไดรเวอร์รุ่นเก่าอีกต่อไป: {0}
 
 คุณต้องการให้ PadForge ถอนการติดตั้งไดรเวอร์เหล่านี้ตอนนี้หรือไม่? การดำเนินการนี้ต้องใช้สิทธิ์ผู้ดูแลระบบและอาจใช้เวลาสักครู่</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>การล้างพบข้อผิดพลาด: {0}</value></data>
@@ -6324,7 +6327,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>ตามเวลาที่กำหนด</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>จนกว่าจะหยุด</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>เวลา</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>เล่นบน DualSense และ DualSense Edge ทุกตัวของช่องนี้ เอฟเฟกต์ทริกเกอร์ของเกมเองและของม็อดเกมมาก่อน และการตั้งค่าในการ์ดอะแดปทีฟทริกเกอร์จะกลับมาเมื่อเอฟเฟกต์จบ โซนไล่จาก 0 เมื่อไม่ได้ดึงไปถึง 9 เมื่อดึงสุด ธนู ม้าควบ และเครื่องจักรไม่ใช่เอฟเฟกต์ทางการของ DualSense และการอัปเดตเฟิร์มแวร์อาจเอาออก คอนโทรลเลอร์ Xbox ที่เปิด “แปลงการสั่นของอะแดปทีฟทริกเกอร์” จะรู้สึกเอฟเฟกต์แบบสั่นเป็นการสั่นของทริกเกอร์</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>เล่นบน DualSense, DualSense Edge และ Flydigi Apex ทุกตัวของช่องนี้ เอฟเฟกต์ทริกเกอร์ของเกมเองและของม็อดเกมมาก่อน และการตั้งค่าในการ์ดอะแดปทีฟทริกเกอร์จะกลับมาเมื่อเอฟเฟกต์จบ โซนไล่จาก 0 เมื่อไม่ได้ดึงไปถึง 9 เมื่อดึงสุด ธนู ม้าควบ และเครื่องจักรไม่ใช่เอฟเฟกต์ทางการของ DualSense และการอัปเดตเฟิร์มแวร์อาจเอาออก คอนโทรลเลอร์ Xbox ที่เปิด “แปลงการสั่นของอะแดปทีฟทริกเกอร์” จะรู้สึกเอฟเฟกต์แบบสั่นเป็นการสั่นของทริกเกอร์</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} บน{1} เป็นเวลา {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} บน{1} ขณะกดค้าง</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} บน{1} จนกว่าจะหยุด</value></data>

@@ -1954,9 +1954,12 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Yagadzirira. Bvisa kontiroura wodzvanya bhatani re-PS. Ichaonekwa murondedzero yemidziyo yako.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Hapana DualShock 3 yawanikwa pa-USB. Ibatanidze netambo ye-USB woedza zvakare.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows haizoisi dhiraivha ye-USB ye-PadForge ye-DualShock 3, nekuti chitupa chayo chekusaina hachivimbwi paPC ino.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows yaramba dhiraivha ye-USB ye-PadForge paPC ino, uye dhiraivha ye-WinUSB yeWindows pachayo haina kutorawo kontiroura.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Dhiraivha ye-Bluetooth yekontiroura dze-PlayStation haina kugona kuiswa.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Hapana Bluetooth radio iripo. Batidza Bluetooth woedza zvakare. Kubatanidza kunodiwa chete pakutamba pasina tambo. Kontiroura yakabatana netambo inoshanda pasina kubatanidza.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Kubatanidza hakuna kupera. Danho rakundikana rinoratidzwa pamusoro.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows haina kugona kuisa zvakare dhiraivha yayo ye-Bluetooth, nekuti mudziyo we-Bluetooth wakabviswa uchiri kubatwa wakavhurika na: {0}. Vhara kana kutangazve chimwe nechimwe, wozoedza zvakare.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows haina kugona kuisa zvakare dhiraivha yayo ye-Bluetooth, nekuti purogiramu ichiri kubata mudziyo we-Bluetooth wakabviswa wakavhurika. Vhara mapurogiramu anoridza manzwi kana anoshandisa Bluetooth, wozoedza zvakare.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Vhara</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag dze-NFC</value></data>
   <data name="Nfc_TapPrompt" xml:space="preserve"><value>Isa tag pachiverengi.</value></data>
@@ -2309,7 +2312,7 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Bvisa layer “{0}” yasara here? Mamapping nemamacro ako eBase haazobatwi.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Chengeta</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Kucheneswa kwemadhiraivha ekare</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 inoshandisa HIDMaestro uye haichadi madhiraivha ekare aya: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge inoshandisa HIDMaestro uye haichadi madhiraivha ekare aya: {0}.
 
 Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogona kutora kanguva.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Kuchenesa kwasangana nechikanganiso: {0}</value></data>
@@ -2897,6 +2900,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Kwenguva yakatarwa</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Kusvikira yamiswa</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Nguva</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Inoridza pa-DualSense, DualSense Edge uye Flydigi Apex yega yega iri paslot iyi. Efekiti yetrigger yemutambo pachawo neye-mod yemutambo zvinotanga, uye marongero ekadhi re-Adaptive Triggers anodzoka kana efekiti yapera. Nzvimbo dzinobva pa0 pakuzorora kusvika pa9 pakudhonzwa kwakazara. Bow, Galloping uye Machine hadzisi maefekiti epamutemo e-DualSense, uye kuvandudzwa kwe-firmware kunogona kuadzima. Kontiroura dze-Xbox dzine Translate Adaptive Trigger Vibrations yakabatidzwa dzinonzwa maefekiti anodedera sekudedera kwetrigger.</value></data>
   <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Isa mavara emakiyi</value></data>
   <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Bvisa mavara emakiyi</value></data>
   <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Bvisa mavara ese emakiyi</value></data>
@@ -2942,7 +2946,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Inoridza kudedera kwemutambo neforce feedback zvinogamuchirwa nekontiroura yenhema iyi semanzwi akaderera paaudio output yakasarudzwa. Kuzvidzima kunochengeta marongero ese.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Dzorera kutumirwa kwekudedera</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Mudziyo wekubudisa</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Mudziyo wekuridza unogamuchira manzwi ekudedera. Zvakajairwa zvesystem zvinotevera mudziyo wekuridza wakajairwa weWindows. Kana mudziyo wakasarudzwa ukanyangarika, audio inoramba yakadzimwa kusvikira wadzoka.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Mudziyo wekuridza unogamuchira manzwi ekudedera. System Default inotevera mudziyo wekuridza wakajairwa weWindows. Kana mudziyo wakasarudzwa ukanyangarika, audio inoramba yakadzimwa kusvikira wadzoka.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Dzorera mudziyo wekubudisa</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Audio output haisi kushanda.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Kuri kuridza pa{0}.</value></data>
@@ -3435,7 +3439,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Settings_AutoStart" xml:space="preserve"><value>Tanga injini kana PadForge yavhurwa</value></data>
   <data name="Settings_HideDevices" xml:space="preserve"><value>Viga midziyo kumitambo</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Hwindo</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Chengeta hwindo rakavanzika kana PadForge yatanga. Inoshanda nekumepa sezvinowanzoitika.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Tanga PadForge mu-system tray, kana yakaderedzwa pa-taskbar kana Minimize to System Tray yakadzimwa. Inoshanda nekumepa sezvinowanzoitika.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tanga PadForge pachayo kana wapinda muWindows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge inomhanya kubva pa{0}.</value></data>
   <data name="ThemeBuilder_ArtUnreadable" xml:space="preserve"><value>PadForge haigone kuverenga mufananidzo weSteam wemutambo uyu.</value></data>
@@ -4366,4 +4370,6 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Dzorera simba rekudzvanya</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Simba rekurova kwega kwega. Pa100%, Steam Controller 2026 inorova zvine simba sezvainoita pachayo. Pa-DualSense kana DualShock 4, kurova kunogovana mota nekudedera kwemutambo, uye chine simba pazviri zviviri ndicho chinoridzwa.</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay yemudziyo usina kumepwa</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kana mutambo uchityaira slot iyi se-DualSense ye-virtual, mod yemutambo ichitumira maefekiti etrigger, kana macro ichiridza Adaptive Trigger Effect, maefekiti e-adaptive trigger erudzi rwekudedera anoridzwa pamamota e-impulse trigger ekontiroura iyi. Maefekiti erudzi rwekudzivisa haana kudedera kwakaenzana nawo uye anofuratirwa.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge haikwanisi kuverenga skrini paPC ino izvozvi uye inoramba ichiedza. Save a Snapshot mu-Marongero inonyora chikonzero.</value></data>
 </root>

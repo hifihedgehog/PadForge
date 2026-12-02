@@ -888,7 +888,7 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Kannawan a trigger</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Sukatan dagiti motor ti Kannigid ken Kannawan a trigger</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Ipatarus dagiti vibration ti adaptive trigger</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>No ti ay-ayam ket mangpatpataray iti daytoy a slot kas virtual DualSense, wenno mangipatulod ti game mod kadagiti trigger effect, agandar dagiti adaptive trigger effect a kas vibration kadagiti impulse trigger motor daytoy a controller. Awan ti katupag a vibration dagiti effect a kas resistance, isu a saan a maikaskaso dagitoy.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>No ti ay-ayam ket mangpatpataray iti daytoy a slot kas virtual DualSense, mangipatulod ti game mod kadagiti trigger effect, wenno mangiyandar ti macro iti Epekto ti adaptive trigger, agandar dagiti adaptive trigger effect a kas vibration kadagiti impulse trigger motor daytoy a controller. Awan ti katupag a vibration dagiti effect a kas resistance, isu a saan a maikaskaso dagitoy.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ti mangbalbaliw kadagitoy a trigger. Agsubli dagiti settings ditoy no agsardeng daytoy.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>Mangipatpatulod ti {0} kadagiti trigger effect. No nakasindi ti Ipatarus dagiti vibration ti adaptive trigger, agandar ditoy dagiti vibration-da.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ti mangbalbaliw kadagitoy a silaw. Agsubli dagiti settings ditoy no agsardeng daytoy.</value></data>
@@ -2758,9 +2758,12 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Nakasagana. Ikkaten ti cable ti controller ket ipindut ti PS button. Agparangto dayta iti listaan dagiti devicem.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Awan ti nasarakan a DualShock 3 iti USB. Ikonekta dayta babaen ti USB cable ket padasen manen.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Saan nga ikabil ti Windows ti USB driver ti PadForge para iti DualShock 3, gapu ta saan a mapagtalkan ti signing certificate-na iti daytoy a PC.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Saan nga inawat ti Windows ti USB driver ti PadForge iti daytoy a PC, ket saan met nga inala ti bukod a WinUSB driver ti Windows ti controller.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Saan a naikabil ti Bluetooth driver para kadagiti controller ti PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Awan ti magun-od a Bluetooth radio. Isindi ti Bluetooth ket padasen manen. Kasapulan laeng ti panag-pair para iti wireless a panagay-ayam. Agandar ti controller a nakakonekta babaen ti cable uray awan dayta.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Saan a nalpas ti panag-pair. Naipakita iti ngato ti addang a napaay.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Saan a nabaelan ti Windows nga ikarga manen ti Bluetooth driver-na, gapu ta adda naikkat a Bluetooth device a nakalukat pay laeng babaen ti: {0}. Irikep wenno i-restart ti tunggal maysa, sa padasen manen.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Saan a nabaelan ti Windows nga ikarga manen ti Bluetooth driver-na, gapu ta adda programa a mangtengtengngel pay laeng a nakalukat iti naikkat a Bluetooth device. Irikep dagiti programa nga agpatokar iti uni wenno agus-usar iti Bluetooth, sa padasen manen.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Irikep</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Dagiti NFC tag</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Itapikmo ti tag iti reader ken naganam. Agbalin daytoy a butones a mabalinmo nga i-map.</value></data>
@@ -3883,6 +3886,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Iti naituding nga oras</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Agingga a maisardeng</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Oras</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Agandar iti tunggal DualSense, DualSense Edge ken Flydigi Apex iti daytoy a slot. Umuna ti bukod a trigger effect ti ay-ayam ken ti trigger effect ti game mod, ket agsubli ti setting ti kard a Dagiti adaptive trigger no malpas ti effect. Manipud 0 dagiti zone no naka-inana agingga iti 9 no naguyod a naan-anay. Saan nga opisial a DualSense effect dagiti Bow, Galloping ken Machine, ket mabalin nga ikkaten dagitoy ti firmware update. Mariknan dagiti Xbox controller a naka-on ti Ipatarus dagiti vibration ti adaptive trigger dagiti agbibbibrar nga effect kas trigger rumble.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} iti {1} iti las-ud ti {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} iti {1} bayat a maiggaman</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} iti {1} agingga a maisardeng</value></data>
@@ -4680,7 +4684,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Irikep iti system tray</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Agtalinaed nga agtartaray ti PadForge no i-click-mo ti Close wenno ipindotmo ti Alt+F4. Usarem ti Exit iti menu ti system tray tapno rumuar.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Agtalinaed ti PadForge iti notification area no pabassitem ti window, imbes nga iti taskbar.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Agtalinaed a nailemmeng ti window no mangrugi ti PadForge. Agtaray ken ag-map a kas kadawyan.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Mangrugi ti PadForge iti system tray, wenno a napabassit iti taskbar no naiddep ti Pabassiten iti system tray. Agtaray ken ag-map a kas kadawyan.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automatiko nga irugi ti PadForge no sumrekka iti Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Agtaray ti PadForge manipud iti {0}.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Kanayon nga ipakita iti system tray</value></data>
@@ -5663,4 +5667,8 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ti saan a na-map a device</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ti panagdiskonekta ti device</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ti panagkonekta ti device</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>Saan a mabasa ti PadForge ti screen iti daytoy a PC ita, ket padpadasenna latta. Mairekord ti rason babaen ti Idulin ti snapshot iti Settings.</value></data>
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Agus-usar ti PadForge iti HIDMaestro ket saanen a kasapulan dagiti daan a driver: {0}.
+
+Kayatmo kadi nga i-uninstall ti PadForge dagitoy ita? Kasapulan daytoy ti pammalubos ti administrator ket mabalin a mabayag bassit.</value></data>
 </root>

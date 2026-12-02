@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Stäng till systemfältet</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Låt PadForge fortsätta köras när du klickar på Stäng eller trycker på Alt+F4. Använd Avsluta i systemfältets meny för att avsluta.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Behåll PadForge i meddelandefältet när du minimerar fönstret, i stället för i aktivitetsfältet.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Håll fönstret dolt när PadForge startar. Programmet körs och mappar som vanligt.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Starta PadForge i systemfältet, eller minimerat i aktivitetsfältet när Minimera till systemfältet är av. Programmet körs och mappar som vanligt.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Starta PadForge automatiskt när du loggar in i Windows. Medan detta är på startar PadForge också utan Windows uppmaning från en genväg, ett skript eller ett annat program.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge körs från {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge kunde inte skapa låset som håller det till en enda körande kopia, så det startade inte.</value></data>
@@ -1909,7 +1909,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Höger avtryckare</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Byt plats på vänster och höger avtryckarmotor</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Översätt vibrationer från adaptiva avtryckare</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>När ett spel styr den här platsen som en virtuell DualSense, eller en spelmodd skickar avtryckareffekter, spelas de vibrationsliknande effekterna för adaptiva avtryckare upp på den här handkontrollens impulsavtryckarmotorer. Motståndsliknande effekter har ingen motsvarighet som vibration och ignoreras.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>När ett spel styr den här platsen som en virtuell DualSense, en spelmodd skickar avtryckareffekter eller ett makro spelar upp Effekt för adaptiv avtryckare, spelas de vibrationsliknande effekterna för adaptiva avtryckare upp på den här handkontrollens impulsavtryckarmotorer. Motståndsliknande effekter har ingen motsvarighet som vibration och ignoreras.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} styr de här avtryckarna. Inställningarna här återkommer när den slutar.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} skickar avtryckareffekter. Med Översätt vibrationer från adaptiva avtryckare aktiverat spelas deras vibrationer upp här.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} styr de här lamporna. Inställningarna här återkommer när den slutar.</value></data>
@@ -2166,7 +2166,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Utjämning</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Fördela skärmen över enhetens lampor</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows håller skärmen låst just nu, så lampan behåller sin senaste färg.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge kan inte läsa skärmen på den här datorn just nu och försöker igen. Spara ögonblicksbild under Inställningar registrerar orsaken.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge kan inte läsa skärmen på den här datorn just nu och försöker igen. Spara en ögonblicksbild under Inställningar registrerar orsaken.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Återställ skärm</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Återställ skärmområde</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Återställ vänsterkant</value></data>
@@ -4638,9 +4638,12 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Klar. Koppla ur handkontrollen och tryck på PS-knappen. Den visas i din enhetslista.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Ingen DualShock 3 hittades på USB. Anslut den med en USB-kabel och försök igen.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows installerar inte USB-drivrutinen från PadForge för DualShock 3, eftersom dess signeringscertifikat inte är betrott på den här datorn.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows nekade USB-drivrutinen från PadForge på den här datorn, och Windows egen WinUSB-drivrutin tog inte över handkontrollen heller.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Bluetooth-drivrutinen för PlayStation-handkontroller kunde inte installeras.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Ingen Bluetooth-radio är tillgänglig. Slå på Bluetooth och försök igen. Parkoppling behövs bara för trådlöst spelande. En kabelansluten handkontroll fungerar utan den.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Parkopplingen slutfördes inte. Steget som misslyckades visas ovan.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows kunde inte läsa in Bluetooth-drivrutinen igen, eftersom en borttagen Bluetooth-enhet fortfarande hålls öppen av: {0}. Avsluta eller starta om var och en och försök igen.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows kunde inte läsa in Bluetooth-drivrutinen igen, eftersom ett program fortfarande håller en borttagen Bluetooth-enhet öppen. Avsluta program som spelar upp ljud eller använder Bluetooth och försök igen.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Stäng</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-taggar</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Håll en tagg mot läsaren och ge den ett namn. Den blir en knapp som du kan mappa.</value></data>
@@ -5312,7 +5315,7 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Ta bort den kvarblivna lagerposten ”{0}”? Dina mappningar och makron i Bas påverkas inte.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Behåll</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Rensning av äldre drivrutiner</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 använder HIDMaestro och behöver inte längre de äldre drivrutinerna: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge använder HIDMaestro och behöver inte längre de äldre drivrutinerna: {0}.
 
 Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet och kan ta en stund.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Ett fel uppstod vid rensningen: {0}</value></data>
@@ -6324,7 +6327,7 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Under en inställd tid</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Tills den stoppas</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Tid</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Spelas på varje DualSense och DualSense Edge på den här platsen. Ett spels egen avtryckareffekt och en spelmodds effekt går först, och inställningen på kortet Adaptiva avtryckare återkommer när effekten tar slut. Zoner går från 0 i vila till 9 vid full indragning. Pilbåge, Galopp och Maskin är inte officiella DualSense-effekter, och en firmware-uppdatering kan ta bort dem. Xbox-handkontroller med Översätt vibrationer från adaptiva avtryckare på känner de vibrerande effekterna som avtryckarvibration.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Spelas på varje DualSense, DualSense Edge och Flydigi Apex på den här platsen. Ett spels egen avtryckareffekt och en spelmodds effekt går först, och inställningen på kortet Adaptiva avtryckare återkommer när effekten tar slut. Zoner går från 0 i vila till 9 vid full indragning. Pilbåge, Galopp och Maskin är inte officiella DualSense-effekter, och en firmware-uppdatering kan ta bort dem. Xbox-handkontroller med Översätt vibrationer från adaptiva avtryckare på känner de vibrerande effekterna som avtryckarvibration.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} på {1} i {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} på {1} medan den hålls ned</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} på {1} tills den stoppas</value></data>

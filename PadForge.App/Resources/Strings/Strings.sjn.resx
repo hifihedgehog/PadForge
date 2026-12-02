@@ -1167,7 +1167,7 @@
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Holo na dast</value></data>
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Heb PadForge norol ir nistal Holo egor Alt+F4. Maetho Uthwen vi narth i dast na haenad.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Heb PadForge vi tast ir níthal i henneth, ú vi rib carthas.</value></data>
-  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Heb i henneth toblannen ir PadForge iesta. Nor a sesta sui senu.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Iesto PadForge vi dast, egor níthannen vi rib carthas ir Nítho na dast lorn. Nor a sesta sui senu.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Iesto PadForge ir minnal Windows. Lo hen cui, PadForge iesta eithro pen ceth Windows o râd thent, teithas egor curu egel.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge cuia o {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ú-pol adab i sarth i boda PadForge tad cuia, sui ú-iestant.</value></data>
@@ -1909,7 +1909,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Tas fuir</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Gwistad carf pothad tas chair a tas fuir</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Pothad tasath nevianner</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ir telias maetha i rein hen sui DualSense nem, egor ir carthas telias menna pothad tasath, telir in pothad tasath mi carf pothad tasath i maethas hen. In dadhrad tasath pen pothad, a ú-telir.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Ir telias maetha i rein hen sui DualSense nem, ir carthas telias menna pothad tasath, egor ir carthas lenia Carth tas cammui, telir in pothad tasath mi carf pothad tasath i maethas hen. In dadhrad tasath pen pothad, a ú-telir.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} sesta i dasath hen. I chilith sen dammenir ir posta.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} menna pothad tasath. Ir Pothad tasath nevianner cui, telir sí.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} sesta i celias hen. I chilith sen dammenir ir posta.</value></data>
@@ -2167,7 +2167,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Pathad</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Anno i chenedril thar ilphen celias i garf hen</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows gar i chenedril hí, a i celias heb crui meth în.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ú-pol ceth i chenedril mi garf nediad hen hí, a ritha nui. Haudho em mi Settings teitha i chaeth.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ú-pol ceth i chenedril mi garf nediad hen hí, a ritha nui. Haudho em mi Cilith teitha i chaeth.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Redhio cenedril</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Redhio gardh cenedril</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Redhio rhîf chair</value></data>
@@ -4652,9 +4652,12 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Ferui. Dannodo i maethas a nisto i sarn PS. Nevitha ne narth carf lín.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Pen DualShock 3 bo USB. Ianno hon gu lain USB a ritho ad.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows ú panna i maeth USB PadForge an DualShock 3, a chaeth i ú estelia i garf nediad hen i dêw dîn.</value></data>
+  <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows bodant i maeth USB PadForge mi garf nediad hen, a i maeth WinUSB Windows ú pol manga i maethas.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Ú pol panna i maeth Bluetooth an maethais PlayStation.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Pen carf Bluetooth. Echuido Bluetooth a ritho ad. Ialthad boe an telias pen-lain ero. Maethas gu lain maetha pen hon.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Ialthad ú crannen. I pâd i dhew tanannen or.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ú pol panna nui i maeth Bluetooth în, a chaeth i garf Bluetooth haedannen eno edrannen adh: {0}. Posto egor iesto nui ilphen, a ritho ad.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ú pol panna nui i maeth Bluetooth în, a chaeth curu eno edra carf Bluetooth haedannen. Posto i chyry i leniar egor maethar Bluetooth, a ritho ad.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Holo</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Sarth NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Apho sarth bo i lathron a anno eneth an hon. Nevitha sarn i pol sesta.</value></data>
@@ -5286,7 +5289,7 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Lenia i pothad telias a dangweth balt i gav maethas nem hen sui lhôn tofn bo i etholad lhôn cilen. Lorthad hon heb ilphen cilith.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Redhio mennad pothad</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Carf etholad</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>I garf i gav lhôn pothad. Senu curu: i garf senu Windows. Ir i garf cilen haena, i lhôn bâr lorn naden i dammen în.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>I garf i gav lhôn pothad. Senu Carf Nediad: i garf senu Windows. Ir i garf cilen haena, i lhôn bâr lorn naden i dammen în.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Redhio carf etholad</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Etholad lhôn ú cui.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Lenia na {0}.</value></data>
@@ -5333,7 +5336,7 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Haedo i rib talan “{0}” i bâr? Theinas a carthas Base lín ú gwistannen.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Hebo</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Glannad maeth iaur</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 maetha HIDMaestro a ú aníra i maeth iaur: {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge maetha HIDMaestro a ú aníra i maeth iaur: {0}.
 
 Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Dŷl vi glannad: {0}</value></data>
@@ -6371,7 +6374,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>An lû sestannen</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Naden postad</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Lû</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Lenia bo pân DualSense a DualSense Edge bo i rein hen. Carth tas i thelias a carth gwistad telias tolar minui, a cilith i sam Tasath cammad dammen ir i garth methed. I said cor o 0 ir îdh na 9 ir thagad pant. Cû, Lobrob a Drinnad ú certh DualSense iaur, a cŷl curu ivil pol haeda hain. Maethais Xbox ir Pothad tasath nevianner cui maetha i certh pothad sui pothad tas.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Lenia bo pân DualSense, DualSense Edge a Flydigi Apex bo i rein hen. Carth tas i thelias a carth gwistad telias tolar minui, a cilith i sam Tasath cammad dammen ir i garth methed. I said cor o 0 ir îdh na 9 ir thagad pant. Cû, Lobrob a Drinnad ú certh DualSense iaur, a cŷl curu ivil pol haeda hain. Maethais Xbox ir Pothad tasath nevianner cui maetha i certh pothad sui pothad tas.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} bo {1} an {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} bo {1} ir mangannen</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} bo {1} naden postad</value></data>

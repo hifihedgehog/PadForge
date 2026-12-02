@@ -1,4 +1,4 @@
-openrgb	6b681e3c3769755e20d0a89759abf38719d1d76f
+openrgb	252dbed47ffdca6e8d47eec5800e28180091f09b
 A4TechController	Hid	Bloody B820R	2522	64016	2	65362	528	-1	1
 A4TechController	Hid	Bloody W60 Pro	2522	14314	2	65331	1321	-1	1
 A4TechController	Hid	Bloody W70 Max	2522	31215	2	65331	1304	-1	1
@@ -323,6 +323,8 @@ GigabyteAorusLaptopController	Hid	Gigabyte Aorus 17X Keyboard	1044	31295	3	65281
 GigabyteAorusLaptopController	Hid	Gigabyte Aorus 17X Backlight	1044	31298	3	65281	1	-1	1
 GigabyteAorusLaptopController	Hid	Gigabyte Aorus 15BKF Keyboard	1044	31299	3	65281	1	-1	1
 GigabyteAorusLaptopController	Hid	Gigabyte Aorus 15BKF Backlight	1044	31300	3	65281	1	-1	1
+GigabyteAorusLaptopController	Hid	Gigabyte Aorus 16X Keyboard	1044	32773	3	65281	1	-1	1
+GigabyteAorusLaptopController	Hid	Gigabyte Aorus 16X Backlight	1044	32786	3	65281	1	-1	1
 HPOmenLaptopController	Device	HP Omen 4-Zone Laptop Keyboard	-1	-1	-1	-1	-1	-1	1
 HYTEKeyboardController	Hid	HYTE Keeb TKL	13314	768	-1	65297	240	-1	1
 HyperXKeyboardController	Hid	HyperX Alloy Elite 2	2385	5905	3	65424	-1	-1	1

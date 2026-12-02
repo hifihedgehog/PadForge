@@ -18,8 +18,8 @@ import sys
 
 PINS = {
     "ckb-next": "e22eaf2fba7f93764b4c6d4413bb83eeca75d10a",
-    "libratbag": "8235b5bb6032dea15901ab58a8218956f4494d08",
-    "g-helper": "aa0037c5326d002ecee316873dcf17de61fac228",
+    "libratbag": "1aec93b2f81036014063fb8a9ac194a1c71bdec8",
+    "g-helper": "f4b1435fecdee4b6bf4e9c0efa1d25944a8237b6",
     "asusctl": "321b1114a0ac3782d67aa39201682effb749f4d9",
     "tuxedo-drivers": "07a681fc52c4ae0c90991247c1c1d8a62740eda4",
     "ite8291r3-ctl": "4b43277ce0806c11baf1ab601c3e7734ffb2fedf",

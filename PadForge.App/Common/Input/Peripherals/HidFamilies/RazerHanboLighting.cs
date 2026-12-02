@@ -7,9 +7,9 @@ namespace PadForge.Common.Input.Peripherals
     /// <summary>
     /// The Razer Hanbo Chroma liquid cooler (0F35), lit as OpenRGB's
     /// RazerHanboController lights it (#557), on the collection of usage
-    /// page FF00, usage 1, on interface 0 (RazerControllerDetect.cpp:483,
-    /// read into <see cref="RazerHidTable"/>). openrazer has no driver for
-    /// it.
+    /// page FF00, usage 1, on interface 0 (RazerControllerDetect.cpp:484 at
+    /// 252dbed4, read into <see cref="RazerHidTable"/>). openrazer has no
+    /// driver for it.
     ///
     /// <para>The wire. The cooler declares no report ID, and every report
     /// is 65 bytes written with hid_write: byte 0 the ID 00 hidapi needs on

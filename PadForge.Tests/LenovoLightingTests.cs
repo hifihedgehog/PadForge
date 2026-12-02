@@ -41,7 +41,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheTables_AreOpenRgbsAtThePinnedCommit()
         {
-            Assert.Equal("6b681e3c3769755e20d0a89759abf38719d1d76f", LenovoLights.OpenRgbCommit);
+            Assert.Equal("252dbed47ffdca6e8d47eec5800e28180091f09b", LenovoLights.OpenRgbCommit);
             // LenovoDevices.h:1739-1855: 101 keys, Escape first, Right Arrow last.
             Assert.Equal(101, LenovoLights.Legion7Gen7and8AnsiLeds.Length);
             Assert.Equal(new LenovoLed(0x01, "Key: Escape"), LenovoLights.Legion7Gen7and8AnsiLeds[0]);

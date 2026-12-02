@@ -5,10 +5,11 @@ using PadForge.Common.Input.Peripherals.HidFamilies;
 namespace PadForge.Common.Input.Peripherals
 {
     /// <summary>
-    /// The keyboards (0414:7A3F, 0414:7A43) and backlights (0414:7A42,
-    /// 0414:7A44) of Gigabyte's Aorus 17X and 15BKF laptops that OpenRGB's
-    /// GigabyteAorusLaptopController lights (#557). The collections are
-    /// OpenRGB's registrations (GigabyteAorusLaptopControllerDetect.cpp:58-61),
+    /// The keyboards (0414:7A3F, 0414:7A43, 0414:8005) and backlights
+    /// (0414:7A42, 0414:7A44, 0414:8012) of Gigabyte's Aorus 17X, 15BKF and
+    /// 16X laptops that OpenRGB's GigabyteAorusLaptopController lights
+    /// (#557). The collections are OpenRGB's registrations
+    /// (GigabyteAorusLaptopControllerDetect.cpp:61-66 at 252dbed4),
     /// interface 3, usage page 0xFF01, with 9-byte feature reports and, for
     /// the keyboard, 65-byte output reports.
     ///
@@ -54,7 +55,7 @@ namespace PadForge.Common.Input.Peripherals
 
         internal const string OpenRgbFamily = "GigabyteAorusLaptopController";
 
-        /// <summary>The keyboard detectors (GigabyteAorusLaptopControllerDetect.cpp:48-51).</summary>
+        /// <summary>The keyboard detectors (GigabyteAorusLaptopControllerDetect.cpp:51-54 at 252dbed4).</summary>
         internal const string KeyboardDetector = "DetectGigabyteAorusLaptopKeyboardControllers";
 
         /// <summary>GIGABYTE_AORUS_LAPTOP_REPORT_SIZE with the report ID 0, and

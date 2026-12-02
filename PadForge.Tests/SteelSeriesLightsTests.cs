@@ -252,7 +252,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheTables_AreOpenRgbsAtThePinnedCommit()
         {
-            Assert.StartsWith("6b681e3c", SteelSeriesApexLayouts.OpenRgbCommit);
+            Assert.StartsWith("252dbed4", SteelSeriesApexLayouts.OpenRgbCommit);
             Assert.Equal(112, SteelSeriesApexLayouts.Keys.Length);
             Assert.Equal(0x04, SteelSeriesApexLayouts.Keys[0]);
             Assert.Equal(0xFB, SteelSeriesApexLayouts.Keys[111]);

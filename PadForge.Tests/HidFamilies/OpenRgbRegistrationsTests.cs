@@ -112,7 +112,7 @@ namespace PadForge.Tests
                 ["CoolerMasterController"] = 38, ["CorsairPeripheralController"] = 38, ["CorsairPeripheralV2Controller"] = 41,
                 ["CougarController"] = 2, ["DarkProject"] = 1, ["DasKeyboardController"] = 3, ["DuckyKeyboardController"] = 2,
                 ["DygmaRaiseController"] = 1, ["EVGAUSBController"] = 7, ["EVisionKeyboardController"] = 15,
-                ["FnaticStreakController"] = 3, ["GaiZongGaiKeyboardController"] = 9, ["GigabyteAorusLaptopController"] = 4,
+                ["FnaticStreakController"] = 3, ["GaiZongGaiKeyboardController"] = 9, ["GigabyteAorusLaptopController"] = 6,
                 ["HPOmenLaptopController"] = 1, ["HYTEKeyboardController"] = 1, ["HyperXKeyboardController"] = 20,
                 ["IonicoController"] = 2, ["KeychronKeyboardController"] = 1, ["LenovoControllers"] = 24,
                 ["LightSaltController"] = 1, ["MNTKeyboardController"] = 2, ["MSI3ZoneController"] = 1,
@@ -137,8 +137,8 @@ namespace PadForge.Tests
                 Assert.True(windowsBuild.GetValueOrDefault(family, count) == lines, $"{family}: {lines} lines");
                 Assert.Equal(family == "WootingKeyboardController" ? 2 + 3 * 11 : lines, rows.Count);
             }
-            Assert.Equal(483, OpenRgbRegistrations.All.Count(r => inventory.ContainsKey(r.Family)));
-            Assert.Equal(587, OpenRgbRegistrations.All.Length);
+            Assert.Equal(485, OpenRgbRegistrations.All.Count(r => inventory.ContainsKey(r.Family)));
+            Assert.Equal(589, OpenRgbRegistrations.All.Length);
             Assert.DoesNotContain(OpenRgbRegistrations.All, r => r.Family is "HIDLampArrayController" or "LogitechController"
                                                                or "RazerController" or "SteelSeriesController");
         }

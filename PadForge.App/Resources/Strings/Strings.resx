@@ -5334,7 +5334,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Remove the leftover “{0}” layer entry? Your Base mappings and macros will not be touched.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Keep</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Legacy Driver Cleanup</value></data>
-  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 uses HIDMaestro and no longer needs the legacy driver(s): {0}.
+  <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge uses HIDMaestro and no longer needs the legacy driver(s): {0}.
 
 Would you like PadForge to uninstall them now? This requires elevation and may take a moment.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Cleanup encountered an error: {0}</value></data>

@@ -1074,6 +1074,32 @@ namespace PadForge.Tests
             Assert.Equal(-1, unit.HostStreamingIndex);
         }
 
+        /// <summary>The G733 headset's wired firmware (046D:0AFE) refuses
+        /// 0x8070's GetInfo with ERR_LOGITECH_INTERNAL though it has two
+        /// zones. libratbag then takes two zones and walks each, on the two
+        /// product IDs its G733 file names, 0AB5 and 0AFE (HIDPP20_QUIRK_G733,
+        /// hidpp20.c:951-962, data/devices/logitech-g733.device, at
+        /// 1aec93b2). Any other device that refuses GetInfo has no zones.</summary>
+        [Theory]
+        [InlineData(@"\\?\hid#vid_046d&pid_0afe&mi_03&col02#fake", 2)]
+        [InlineData(@"\\?\hid#vid_046d&pid_0ab5&mi_03&col02#fake", 2)]
+        [InlineData(@"\\?\hid#vid_046d&pid_c548&mi_02&col02#fake", 0)]
+        public void AG733_ThatRefusesGetInfo_TakesTwoZones(string path, int zones)
+        {
+            var device = new HidppLightDevice { Name = "G733" };
+            device.Features[0x8070] = 0x0E;
+            device.Zones = new[] { new ushort[] { 0x0000, 0x0001 }, new ushort[] { 0x0000, 0x0001 } };
+            device.Refuse = (f, fn, p) => f == 0x0E && fn == 0 ? (byte?)0x05 : null;
+            var channel = device.Channel(path);
+
+            var unit = device.Describe(channel, out bool incomplete);
+
+            Assert.False(incomplete);
+            Assert.Equal(zones, unit.Zones.Length);
+            Assert.All(unit.Zones, z => Assert.Equal(1, z.StaticEffectIndex));
+            Assert.Equal(Enumerable.Range(0, zones).Select(z => (byte)z), unit.Zones.Select(z => z.Zone));
+        }
+
         /// <summary>A G915 behind a receiver: the first pass finds 0x8071,
         /// and after the batteries the probe looks up 0x8081, walks both
         /// clusters to their Fixed effect and no further, reads the three

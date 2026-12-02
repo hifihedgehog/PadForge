@@ -104,7 +104,7 @@ A trigger can be a touchpad gesture or a mouse gesture instead of a button combo
 3. Pick the gesture you want. It joins the trigger the same as a recorded input.
 
 <!-- SCREENSHOT: macro-add-from-list -->
-![The Add from List dropdown showing gestures alongside buttons and axes](https://padforge.org/docs/images/macro-add-from-list.png)
+![The Add from List dropdown open on the slot's inputs, (Any Device) first](https://padforge.org/docs/images/macro-add-from-list.png)
 
 Touchpad gestures (swipes, taps, pinch, rotate, shape templates) appear only after you enable them on the [Touchpad](../features/touchpad.md) cards in the **Motion & Touch** section. Mouse gestures (flick left, right, up, down, or a plain click) appear for each button picked under **Gesture Buttons** on the **Mouse Gestures** card in the **Sticks & Triggers** section, **Custom** included, and fire only while **Enable Mouse Gestures** is on. Gesture triggers work with every fire mode, including On Release.
 
@@ -236,13 +236,13 @@ Click **Add Action** to add a Button Press step, then pick its kind from the **T
 | **Virtual Buttons** | Button Press, Button Release, Toggle Button, Repeat Button While Held |
 | **Virtual Axes & Wheel** | Set Axis, Hold Axis, Axis Add (Relative), Scale Axis, Set Axis (Latched), Release Axis Latches, Toggle Axis, Repeat Axis While Held, Toggle Wheel Scroll |
 | **Keyboard & Text** | Key Press, Key Release, Toggle Key, Repeat Key While Held, Text Block |
-| **Mouse** | Mouse Move, Mouse Button Press, Mouse Button Release, Toggle Mouse Button, Mouse Scroll, Mouse Wheel Tick, Nudge Cursor, Recenter Mouse, Fix Mouse Position, Limit Mouse Region, Move Mouse to Position |
+| **Mouse** | Mouse Move, Mouse Button Press, Mouse Button Release, Toggle Mouse Button, Mouse Scroll, Mouse Wheel Tick, Nudge Cursor, Recenter Mouse, Fix Mouse Position, Limit Mouse Region, Move Mouse to Position, Center Mouse Steering |
 | **Timing & Flow** | Delay, Combo Break, Cycle Tap List |
 | **Rumble** | Rumble, Stop Rumble, Rumble Trigger Override, Stop Trigger Vibration, Adaptive Trigger Effect, Stop Adaptive Trigger Effect |
 | **Lightbar & LEDs** | Set Lightbar Color, Clear Lightbar Override, Set Lightbar Mode, Cycle Lightbar Modes, Set Guide LED Brightness, Set Chroma Color, Set Key Colors, Clear Key Colors, Show Dreamcast Screen, Show Keyboard Screen, Keyboard Screen Mode, Stopwatch, Pan Keyboard Screen Picture |
 | **Sound & Volume** | Play Sound, Stop Sounds, System Volume, App Volume, Raise Headphone Volume, Lower Headphone Volume |
 | **Motion & Pointer** | Set Gyro Engaged, Gyro Recenter, Set Pointer Mode, Cycle Pointer Modes |
-| **Layers & Overlays** | Switch Layer, Toggle Touchpad Overlay, Toggle Screen Overlay, Toggle Crosshair, Toggle Magnifier, Magnifier (While Held) |
+| **Layers & Overlays** | Switch Layer, Toggle Touchpad Overlay, Toggle Screen Overlay, Toggle Crosshair, Toggle Magnifier, Magnifier (While Held), Toggle Touch Controller, Show Touch Controller Pad, Touch Controller (While Held) |
 | **System & Apps** | Profile Shortcut, Problem Recording, Run Program, Voice Listen (While Held), Disconnect Controller |
 
 ### Button Press / Button Release
@@ -325,7 +325,7 @@ Each fire performs the next tap in the **Steps** list and advances. With **Wrap*
 
 ### Profile Shortcut
 
-Does what a [profile shortcut](profiles.md) does. The **Profile Shortcut** list picks **Specific Profile**, **Next Profile**, **Previous Profile**, **Toggle Window** or **Toggle Virtual Controllers Disabled**. Specific Profile adds a box for the profile's name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on.
+Does what a [profile shortcut](profiles.md) does. The **Profile Shortcut** list picks **Specific Profile**, **Next Profile**, **Previous Profile**, **Show or Hide PadForge** or **Turn Virtual Controllers On or Off**. Specific Profile adds a box for the profile's name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on.
 
 ### Problem Recording
 
@@ -503,6 +503,10 @@ Warp the cursor to a fixed screen spot in one press. One jump, no pinning: the c
 
 Good for map pings, minimap clicks, and menu buttons that always live at the same spot. Community configs imported from the [Steam Workshop](https://padforge.org/docs/guides/steam-workshop-import/) use this action for their cursor-warp bindings.
 
+### Center Mouse Steering
+
+Puts the wheel of every **Mouse Travel** input on the macro's virtual controller back at center. It runs once and the macro moves on. See [Mouse Steering](../features/mouse-steering.md).
+
 ### Set Lightbar Color
 
 Push an RGB color to the slot's lights as a temporary override. The override beats the base lightbar mode and the Input Reactive overlay. Game-driven writes still win at the packet level.
@@ -596,6 +600,20 @@ Turns the [magnifier](../features/magnifier.md) on or off, as its own switch on 
 Shows the [magnifier](../features/magnifier.md) while the macro's trigger is held, for aiming down sights, with the zoom and lens set on the Magnifier page. It lets go 100 ms after the trigger releases. A magnifier already switched on stays on.
 
 The crosshairs, the lens and the spotlight draw over windows on the desktop. A game in exclusive full screen hides all three. In the magnifier's Full Screen mode Windows zooms the crosshairs with everything else, while the lens leaves them out. Windows' full-screen zoom serves one program at a time, and the Magnifier page says so when Windows refuses it.
+
+### Toggle Touch Controller
+
+Turns the [Touch Controller](../features/touch-controller.md) on or off in the profile in use, as its switch on the Touch Controller page does. It runs once and the macro moves on.
+
+### Show Touch Controller Pad
+
+Shows a pad on the [Touch Controller](../features/touch-controller.md) and turns the Touch Controller on. The list picks **Pad by Name**, **Next Pad** or **Previous Pad**. **Pad by Name** adds a box for the pad's name, matched without regard to case, and a name no pad has changes nothing. **Next Pad** and **Previous Pad** step through the pads in name order and go round at either end. It runs once and the macro moves on.
+
+### Touch Controller (While Held)
+
+Shows the Touch Controller's chosen pad while the macro's trigger is held, even with the Touch Controller switched off or its pad hidden to the grip. It lets go 100 ms after the trigger releases, and the pad goes back to how it was. With no pad chosen on the Touch Controller page it shows nothing.
+
+A macro on any slot reaches the Touch Controller, since it is one for the whole PC.
 
 ### Clear Lightbar Override
 
@@ -782,7 +800,7 @@ Consume works for virtual controller buttons, raw device buttons, and touchpad o
 | Type | Actions | Behavior |
 |---|---|---|
 | Sequential | Button Press / Release, Key Press / Release, Mouse Button Press / Release, Mouse Wheel Tick, Nudge Cursor, Move Mouse to Position, Delay, Set Axis, Switch Layer, and every other action not in the next two rows | One at a time, top to bottom. |
-| Continuous | System Volume, App Volume, Mouse Move, Mouse Scroll, Repeat Key While Held, Repeat Button While Held, Repeat Axis While Held, Voice Listen (While Held), Magnifier (While Held) | Every frame, all in parallel. |
+| Continuous | System Volume, App Volume, Mouse Move, Mouse Scroll, Repeat Key While Held, Repeat Button While Held, Repeat Axis While Held, Voice Listen (While Held), Magnifier (While Held), Touch Controller (While Held) | Every frame, all in parallel. |
 | Latched | Toggle Button, Toggle Key, Toggle Mouse Button, Toggle Axis, Toggle Wheel Scroll, Set Axis (Latched) | Fire in sequence, then the latched output persists until the next fire or a release. |
 
 All three mix in one macro. Two Mouse Move actions (X and Y) run in parallel while a Button Press in the same list runs in sequence next to them. A **Combo Break** splits the sequence: everything above it runs on the first press, everything below waits for the next.
@@ -900,4 +918,4 @@ An Extended slot carries up to 128 buttons, set in its **Buttons** field with **
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

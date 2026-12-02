@@ -5,7 +5,8 @@
 
 Automation is the one door outside programs use to reach PadForge: a game launcher that switches profiles, a script that reads a pad or holds a button, an assistant that shows you where a setting lives. It is off until you turn it on. While it is off, no program can reach PadForge, and the page says so.
 
-<!-- SCREENSHOT: extras-automation (the Automation page with a program connected, from the switch down to Activity) -->
+<!-- SCREENSHOT: extras-automation (the Automation page, from Allow Outside Programs down to Level) -->
+![The Automation page under Extras, from Allow Outside Programs down to the Level row](https://padforge.org/docs/images/extras-automation.png)
 
 ---
 
@@ -56,7 +57,7 @@ The card names the program the way Windows knows it, never by the name the progr
 - a script run with no file, through `-c`, `-Command` or `-EncodedCommand`, by the words of its command line, shortened past 200 characters, so each command is a program of its own,
 - an assistant's helper or PadForge's own command line by the program that started it, as **Started by …**, or as **Started by a program PadForge could not identify.** when that program has ended or Windows will not name it,
 - any other program by its path,
-- with its signer, **Signed by …** or **Not signed.**
+- with its signer, **Signed by ….** or **Not signed.**
 
 **Allow** adds the program to **Allowed Programs** at the level the card names. Each of its connections open then works at that level or the level it asked for, whichever is lower. **Don’t Allow** refuses it until PadForge starts again. With no answer in two minutes the card counts as no, and the program waits ten minutes before it may ask again.
 
@@ -76,6 +77,7 @@ At **Change Settings**, a program may change what you can change on the pages, w
 
 | Reason on the card | What asks |
 |---|---|
+| **Makes PadForge run a program.** | A macro's **Run Program** path, **Start at Login**, **Check for Updates Automatically**, **Install Updates Automatically**, **Include Pre-Releases**, **Install and Restart**, the Reset All buttons of the window and update cards, and **Install Visual C++ 2008 Runtime**. |
 | **Opens a file, a folder or a web page.** | Links and buttons that open a place. |
 | **Makes PadForge send keys or mouse input to Windows.** | Keyboard and mouse outputs in a macro or a mapping. |
 | **Imports a profile from outside PadForge.** | Importing a profile or a config file. A card that knows the profile names each extra it holds that listens on the network. |
@@ -88,7 +90,7 @@ For a setting, the card names the setting and the value it would take. For an ex
 
 ### What only you can do
 
-Some controls no program can reach at any level: the whole Automation page, its approvals and the windows it opens, the question card, the Plugins page's own controls, the web and network switches and their cards, the address the controller database downloads from, access codes such as the Web Controller's, the review of a problem recording and **What to Record**, the path of the settings file, and the connected mark in the title bar. A program that tries is refused, and **Activity** shows **Only you can change this**.
+Some controls no program can reach at any level: the whole Automation page, its approvals and the windows it opens, the question card, the Plugins page's own controls, the web and network switches and their cards, **Answer From Another Device** and its pairing window, the address the controller database downloads from, access codes such as the Web Controller's, the review of a problem recording and **What to Record**, the path of the settings file, and the connected mark in the title bar. A program that tries is refused, and **Activity** shows **Only you can change this**.
 
 ---
 
@@ -98,7 +100,7 @@ This card shows while a question waits. Each row gives the whole question, every
 
 ## Allowed Programs
 
-This card lists each program you allowed, while it lists one. A row gives the program, its signer, its level and **Connected now.**, **Last used …** or **Not used yet.**, with **Remove**.
+This card lists each program you allowed, while it lists one. A row gives the program, its signer, its level and **Connected now.**, **Last used ….** or **Not used yet.**, with **Remove**.
 
 **Remove** takes the program off the list. A connection it has open drops to **Commands** at once and lets go of whatever that level does not allow, and the program asks again the next time it connects. Allowing a listed program at a higher level raises it. The list keeps up to 64 programs and drops the one unused longest. It lives in PadForge.xml as `AllowedPrograms`.
 
@@ -159,3 +161,7 @@ No program needs administrator rights to connect. A launcher, a script or an ass
 - [Plugins](plugins.md): programs that add devices.
 - [Scripts](scripts.md): AutoHotkey, Python and PowerShell.
 - [Command Line](../reference/command-line.md): every switch, the exit codes and a PowerShell function for the pipe.
+
+---
+
+*Last updated for PadForge 6.1.0.*

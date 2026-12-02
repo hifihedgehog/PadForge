@@ -85,7 +85,7 @@ Turn on **Enable OpenXR Headset Input** and leave **OpenXR Runtime** on *System 
 
 PadForge asks the runtime for a session that runs without drawing anything, so no game has to be open. It submits no frames, though a given runtime may still show its own status window. A runtime that cannot supply one reports *This runtime cannot supply a background session*, and the headset input stays off while the other two inputs carry on.
 
-Meta's runtime, the one a Quest uses over Link, leaves out the extension PadForge needs for that session in every version Khronos has published an extension list for, the latest being 1.205.0. No list exists for later versions. SteamVR's runtime has it and reads a Quest over Link or Air Link, so choose **SteamVR** under **OpenXR Runtime**. The list holds only runtimes Windows has registered. If SteamVR is missing from it, open SteamVR's settings, go to OpenXR, click *Set SteamVR as OpenXR Runtime*, and leave PadForge on *System Default*. Then turn **Enable OpenXR Headset Input** off and back on, because PadForge reads the system runtime only when that input starts. The SteamVR button makes SteamVR the runtime for every OpenXR program on the PC, and it needs an administrator account. Reading a Quest through SteamVR has not been tried with a headset.
+Meta's OpenXR runtime leaves out the extension PadForge needs for that session in every version Khronos has published an extension list for, the latest being 1.205.0. No list exists for later versions. SteamVR's runtime has it, so choose **SteamVR** under **OpenXR Runtime**. The list holds only runtimes Windows has registered. If SteamVR is missing from it, open SteamVR's settings, go to OpenXR, click *Set SteamVR as OpenXR Runtime*, and leave PadForge on *System Default*. Then turn **Enable OpenXR Headset Input** off and back on, because PadForge reads the system runtime only when that input starts. The SteamVR button makes SteamVR the runtime for every OpenXR program on the PC, and it needs an administrator account. Reading a Quest through SteamVR has not been tried with a headset.
 
 The status line reports each stage:
 
@@ -97,7 +97,7 @@ The status line reports each stage:
 | *Reading [runtime]* | The pose is live and the six axes are moving. |
 | *No OpenXR runtime is installed* | No runtime is registered, or the chosen runtime's library is missing, does not load, or refuses the loader handshake. Install or repair a runtime, or use one of the other two inputs. |
 | *The OpenXR runtime reports no headset* | The runtime started and has no headset attached. On a runtime other than SteamVR, PadForge asks again every two seconds and starts the session once the headset is there, so the line means it is still asking. If the asking stops, the line changes to the one for what stopped it. With SteamVR it asks once, so connect the headset and then turn the input off and on again. |
-| *This runtime cannot supply a background session* | The runtime refused the headless session PadForge needs. Meta's runtime for a Quest on Link is one. Choose **SteamVR** under **OpenXR Runtime**, or follow the steps above when the list lacks it. The line shows only for a runtime that has given no session yet. Once a session has run, a refusal shows the ended line. |
+| *This runtime cannot supply a background session* | The runtime refused the headless session PadForge needs. Meta's OpenXR runtime is one. Choose **SteamVR** under **OpenXR Runtime**, or follow the steps above when the list lacks it. The line shows only for a runtime that has given no session yet. Once a session has run, a refusal shows the ended line. |
 | *The OpenXR session failed. See the diagnostics log.* | The runtime answered the request for the headset with an error, or refused to begin the session it had created, or PadForge's own OpenXR code stopped on an error. The diagnostics log, which **Keep a Diagnostics Log** in Settings turns on, has one line that says which, with the call and the runtime's answer or the error's text. |
 
 **Set Neutral** makes your current position the zero point. It applies to the OpenXR input only, because OpenTrack and FreeTrack already center their own pose before sending it. It re-zeros the headset and both [VR controllers](https://padforge.org/docs/features/vr-controller-input/) together, so hold them where you want their neutral to be.
@@ -133,4 +133,4 @@ Nothing here has run against a live OpenTrack yet. The wire formats come from Op
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

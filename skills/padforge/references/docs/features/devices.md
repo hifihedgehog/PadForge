@@ -41,13 +41,13 @@ Every row is 64 pixels tall, a keyboard's and a mouse's as a controller's, with 
 | **Kind tile** | The device's kind on a square tile, lit while the device is sending input. |
 | **Name and type** | The name the hardware reports (such as "Xbox Wireless Controller"), and under it the type: Gamepad, Joystick, Wheel, Flight Stick, First Person, Supplemental, Mouse, Keyboard, Touchpad, Drawing Tablet, NFC Reader, Consumer Control, MIDI Controller, Microphone, Headset Tracker, Handheld Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, Keyboard Screen, Novint Falcon, Analog Keyboard, Web Menus, Game Telemetry, Twitch Chat, Haptics, Lighting, Program, or Device for anything unclassified. Merged rows read "All Keyboards (Merged)", "All Mice (Merged)", "All Touchpads (Merged)" or "All Consumer Controls (Merged)". |
 | **Link** | Bluetooth, USB, PS/2 or I2C, where PadForge knows it. A wireless receiver reads USB. A virtual device has none. |
-| **Battery** | A meter and the percentage for a connected device that reports a battery level, in gold with the word **Low** at or under the low level set in [Settings](settings.md). While the device charges, a blue bolt follows the meter. It breathes until the level reads 100%, then holds steady. |
+| **Battery** | A meter and the percentage for a connected device that reports a battery level, in gold with the word **Low** at or under the low level set in [Settings](settings.md). While the device charges, a blue bolt follows the meter. It breathes until the level reads 100%, then holds steady. It breathes only while PadForge's window is in front and Windows shows animations, and holds steady otherwise. |
 | **Used By** | A pill for each virtual controller that uses the device, with the type's mark and its number within the type, such as `Xbox #1`. Ember means the device is in use now. On a device that is not connected the pill is steel. A connected game controller that nothing uses shows **Use It** in its place while a controller can still be added. It opens Add a Controller, and the controller made there takes the device. |
 | **Remove (X)** | Shows while the pointer is on the row or the X has the keyboard focus. Tooltip: "Remove this device and its settings". |
 
 Where the table is too narrow for Link and Battery as columns, the two follow the type on the row's second line and Used By keeps its column.
 
-Click a row to select it. Ctrl+click adds a row to the selection or takes it out, Shift+click selects a run of rows, and Esc clears the selection. A selected row has an ember bar at its start and a warm wash that fades toward its end. Drag a row onto a controller in the sidebar to assign the device to it. With several rows selected, dragging any of them assigns every selected device. The line under the table says so: "Drag a device onto a controller in the sidebar to assign it."
+Click a row to select it. Ctrl+click adds a row to the selection or takes it out, Shift+click selects a run of rows, and Esc clears the selection. A selected row has an ember bar at its start and a warm wash that fades toward its end. A selected row that the search or a segment hides stays selected, and shows so again when it returns. Drag a row onto a controller in the sidebar to assign the device to it. With several rows selected, dragging any of them assigns every selected device. The line under the table says so: "Drag a device onto a controller in the sidebar to assign it."
 
 Devices that report no battery (wired pads without one, most wired sticks and wheels) and devices that are not connected show no battery. A battery-equipped pad on a USB cable shows the bolt. The same percentage appears beside the device's name on its controller's card on [Home](dashboard.md), so you can read a controller's charge without opening the Devices page.
 
@@ -63,7 +63,13 @@ If the device is still plugged in, it comes back on the next scan as a fresh dev
 
 A hidden device keeps working. Its controllers, macros, scripts and recordings still read it. Hide from List is not **Hide from Games (HidHide)**, which hides a device from games.
 
+<!-- SCREENSHOT: devices-hidden (the Hidden fold open at the table's end, one of its devices selected) -->
+![The Hidden fold open at the end of the device table, its first device selected and Show in List in the panel](https://padforge.org/docs/images/devices-hidden.png)
+
 ### Several devices
+
+<!-- SCREENSHOT: devices-picked (three devices selected and their one panel) -->
+![Three devices selected, and the panel for all of them with its Used By chips](https://padforge.org/docs/images/devices-picked.png)
 
 With more than one row selected, the panel holds one card for all of them: their kind tiles stacked, "*N* devices selected", their kinds, and the first four names, with "and *N* more" under them past four.
 
@@ -412,6 +418,12 @@ A phone that opens the web controller's [Web Menus](../guides/web-controller.md#
 
 ---
 
+## Touch Controller
+
+With **Show Touch Controller** on, on the Touch Controller page of [Extras](dashboard.md#touch-controller), a row named **Touch Controller** and typed **Gamepad** carries the pad drawn on the touch screen. Every pad you build plays through this one row, so one assignment and one mapping serve them all. The row is online while a pad shows and stays listed when the pad goes. PadForge feeds it, so it has no hiding rows, no Force Raw Joystick Mode and no **Submit Device Mapping**. See [Touch Controller](touch-controller.md).
+
+---
+
 ## Machine and tracker rows
 
 Eight rows on this page come from the PC itself or from a program on it, not from a plugged-in device. Each has no HID path, so the hiding rows and Force Raw Joystick Mode are left out of its panel, and none of them offers **Submit Device Mapping**.
@@ -633,12 +645,11 @@ By default, PadForge uses SDL3's gamepad layer for known gamepads. SDL3 translat
 | Extra buttons go missing | The mapping consumed physical buttons, so they never surface in gamepad mode |
 | Works in joy.cpl but not PadForge | SDL3 mapping is wrong |
 | Off-brand or niche gamepads | Budget controllers, retro adapters, arcade sticks often have wrong database entries |
-| DsHidMini SDF mode | DualShock 3 via SDF needs raw mode. SDL3 drops some buttons. |
 
 ### How to turn it on
 
 1. Select the device's row
-2. In the panel, open **Details** (the switch shows for gamepad-type devices only. It is hidden for sources with no Windows HID path: web controller clients, the touchpad overlay, MIDI devices, NFC readers, microphones, the Hidden Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, keyboard screen, and Novint Falcon rows, and pads reaching this PC over Remote Link. A device that already has Force Raw Joystick Mode on shows the switch whatever its type or source, so you can turn it off.)
+2. In the panel, open **Details** (the switch shows for gamepad-type devices only. It is hidden for sources with no Windows HID path: web controller clients, the touchpad overlay, the Touch Controller, MIDI devices, NFC readers, microphones, the Hidden Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, keyboard screen, and Novint Falcon rows, and pads reaching this PC over Remote Link. A device that already has Force Raw Joystick Mode on shows the switch whatever its type or source, so you can turn it off.)
 3. Turn on **Force Raw Joystick Mode (Bypass Gamepad Remapping)**
 4. Saved right away. Persists across restarts.
 
@@ -747,7 +758,7 @@ Sets how much physical travel (1-100%) maps to full output, with one slider per 
 ### HidHide switch grayed out or missing
 
 - **Grayed out**: HidHide is not installed. Install it from [Driver Management](driver-management.md).
-- **Missing**: the device has no Windows HID path to hide (web controller clients, the touchpad overlay, MIDI devices, NFC readers, microphones, the Hidden Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, keyboard screen, Novint Falcon, Game Telemetry, Twitch Chat, Lighting and Haptics rows, pads reaching this PC over Remote Link), or it is a merged row such as "All Keyboards (Merged)", which stands for many devices and has no HID instance of its own. HidHide cannot cloak either kind, so the switch is left out instead of shown disabled. An analog keyboard row has no switch either, since hiding its analog interface would hide it from the vendor's own software, which a Razer keyboard needs before it reports at all.
+- **Missing**: the device has no Windows HID path to hide (web controller clients, the touchpad overlay, the Touch Controller, MIDI devices, NFC readers, microphones, the Hidden Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, keyboard screen, Novint Falcon, Game Telemetry, Twitch Chat, Lighting and Haptics rows, pads reaching this PC over Remote Link), or it is a merged row such as "All Keyboards (Merged)", which stands for many devices and has no HID instance of its own. HidHide cannot cloak either kind, so the switch is left out instead of shown disabled. An analog keyboard row has no switch either, since hiding its analog interface would hide it from the vendor's own software, which a Razer keyboard needs before it reports at all.
 - **Also missing**: a USB keyboard or mouse switched with **Use Only in PadForge**, and a precision touchpad row. Their card holds **Restore the Windows Driver**, **Give Back to Windows** or **Use Only in PadForge** instead. See [Use Only in PadForge](#use-only-in-padforge).
 
 ---
@@ -774,4 +785,4 @@ Sets how much physical travel (1-100%) maps to full output, with one slider per 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

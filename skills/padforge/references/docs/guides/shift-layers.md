@@ -169,7 +169,7 @@ The flyout scans every slot, starting with the pad you are viewing. Engage a lay
 
 The **Overlays** page under **Extras** carries a **Shift Layer Flyout** switch, on by default. Turn it off and layers still engage, just without the announcement, and the Shift Layer window hides its **Flyout** row.
 
-The same page's **Output** can send the flyout to RivaTuner Statistics Server, which draws it inside a game in exclusive fullscreen, where no window shows. RivaTuner draws no icon, so its line reads **Layer: {name}**. The layer's own **Flyout** time still applies. See [Connection Overlays](../features/connection-overlays.md#through-rivatuner-statistics-server).
+The same page's **Output** can send the flyout to RivaTuner Statistics Server, which draws it inside a game in exclusive fullscreen, where no window shows. RivaTuner draws no icon, so its line reads **Layer: {name}**. The layer's own **Flyout** time still applies. A layer set to **While the Layer Is On** that is engaged while RivaTuner is closed, or when RivaTuner starts again, reaches it within a second of RivaTuner running. See [Connection Overlays](../features/connection-overlays.md#through-rivatuner-statistics-server).
 
 ---
 
@@ -250,4 +250,4 @@ Engagement state does not survive a restart. Toggle's on/off flag, Sticky's one-
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

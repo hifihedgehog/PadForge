@@ -34,7 +34,7 @@ DSX and PadForge cannot both listen on one port. With DSX running on 6969 the li
 
 ### Where mods find the port
 
-Mods read the port from a file DSX writes. Mods made for DSX 2 read `C:\Temp\DualSenseX\DualSenseX_PortNumber.txt`, and some of them stop without it. Mods made for DSX 3.1 read `DSX_UDP_PortNumber.txt` in `%LOCALAPPDATA%\DSX` and use 6969 when it is missing. When the server starts, PadForge creates the first file if it is missing and corrects either file if it names another port. It makes the second file only for a port other than 6969, and it leaves both alone while DSX itself is running.
+Mods read the port from a file DSX writes. Mods made for DSX 2 read `C:\Temp\DualSenseX\DualSenseX_PortNumber.txt`, and some of them stop without it. Mods made for DSX 3.1 read `DSX_UDP_PortNumber.txt` in `%LOCALAPPDATA%\DSX` and use 6969 when it is missing. When the server starts, PadForge creates the first file if it is missing and corrects either file if it names another port. It makes the second file only for a port other than 6969. It leaves both alone while DSX itself is running, and leaves a file alone when it or a folder above it is a link to somewhere else.
 
 ### Run a DSX.exe Stand-In
 
@@ -80,7 +80,7 @@ When they end, your own settings return: the trigger settings in the [Adaptive T
 
 ### What you see while a mod holds something
 
-- On the [Devices](devices.md) page, the selected controller names the program and what it sets, such as *GTA5.exe is setting this controller's triggers and lights*, with a **Clear Mod Effects** button below. A mouse, keyboard or lighting row the virtual controller lights reads *GTA5.exe is setting this device's lights*.
+- On the [Devices](devices.md) page, the selected controller names the program and what it sets, such as *GTA5.exe is setting this controller’s triggers and lights*, with a **Clear Mod Effects** button below. A mouse, keyboard or lighting row the virtual controller lights reads *GTA5.exe is setting this device’s lights*.
 - On the virtual controller's page, the **Adaptive Triggers** and **Impulse Triggers** cards in **Rumble & Haptics** and the **Lighting** card in **Lights & Sound** each show an orange line while a mod sets something there.
 
 ### Games and mods together
@@ -116,4 +116,4 @@ See the technical page, [Game Mods Internals](https://padforge.org/docs/referenc
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

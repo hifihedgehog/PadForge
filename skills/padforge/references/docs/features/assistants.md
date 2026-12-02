@@ -5,7 +5,8 @@
 
 An assistant works through [Automation](automation.md), at the level set there. It reaches PadForge through PadForge's own tools and never by driving the screen: PadForge's instructions to it forbid screenshots to decide clicks, simulated keys or mouse, and turning Automation on or raising its level. When you say "show me", it shows you.
 
-<!-- SCREENSHOT: extras-automation-assistants (the Assistants card with two rows, one added and connected) -->
+<!-- SCREENSHOT: extras-automation-assistants (the Assistants card on the Automation page) -->
+![The Assistants card on the Automation page, with the assistant programs found on this PC](https://padforge.org/docs/images/extras-automation-assistants.png)
 
 ---
 
@@ -26,7 +27,7 @@ The **Assistants** card on the Automation page lists each assistant program on t
 
 A row says **Connected now.** when the program behind a connection is that row's program, as Windows names it. A command npm installed is read for the program it runs, so its row sees it connect too. **It has not connected since** shows for a program added on its row since PadForge started that has not connected after.
 
-**Add** writes PadForge's entry into the program's settings and puts PadForge's skill where that program reads skills. Where the maker gives the program its own add command, PadForge runs that command. Otherwise it edits the program's settings file, under its own key. For a packaged app, the settings file it reads is the one written: its own copy in its package's data folder once that exists, else the documented file. PadForge writes it all from a copy of itself, `PadForge.exe --install`, which it starts with its own rights. **Add** is also your consent for that assistant, for the program its row found, an npm-installed one included: it is allowed at **Change Settings**, capped by the level on the page, and no question card asks. **Remove** takes out the entry and the skill and forgets the consent. Some programs read one place: GitHub Copilot CLI, VS Code and Visual Studio read one skills folder, GitHub Copilot CLI and VS Code one settings file, and Codex and Zed one skills folder. When another program found here still has PadForge added and reads the same place, that place stays, and the row names the program. Remove on that program as well takes it out.
+**Add** writes PadForge's entry into the program's settings and puts PadForge's skill where that program reads skills. Where the maker gives the program its own add command, PadForge runs that command. Otherwise it edits the program's settings file, under its own key. For a packaged app, the settings file it reads is the one written: its own copy in its package's data folder once that exists, else the documented file. PadForge writes it all from a copy of itself, `PadForge.exe --install`, which it starts with its own rights. **Add** is also your consent for that assistant, for the program its row found, an npm-installed one included: it is allowed at **Change Settings**, capped by the level on the page, and no question card asks. **Remove** takes out the entry and the skill and forgets the consent. Some of the programs read one skills folder or one settings file. When another program found here still has PadForge added and reads the same place, that place stays, and the row names the program. Remove on that program as well takes it out.
 
 The menu button beside each row's button holds:
 
@@ -158,7 +159,7 @@ The helper runs its own OAuth 2.1 sign-in: authorization code with PKCE, client 
 3. The sign-in page in your browser shows a six-digit code. PadForge's question card shows **Allow … to work with PadForge from the web?** with a code of its own.
 4. Click **Allow** only when the two codes match.
 
-Outside the five minutes a sign-in is refused, and nothing asks you. A sign-in page lasts three minutes. A web assistant is named by the address its sign-in returns to, never by the name it gives, which the card shows only as **It calls itself …**. A sign-in that returns to a program on this PC carries a warning, since any program here could claim that address.
+Outside the five minutes a sign-in is refused, and nothing asks you. A sign-in page lasts three minutes. A web assistant is named by the address its sign-in returns to, never by the name it gives, which the card shows only as **It calls itself ….**. A sign-in that returns to a program on this PC carries a warning, since any program here could claim that address.
 
 PadForge keeps up to eight web assistants. Their tokens are kept in PadForge.xml as SHA-256 hashes, never the tokens themselves. An access token lasts an hour, and a refresh token 30 days, replaced on every use. **Revoke** removes the assistant and closes its connection at once. While a web assistant is connected, the [connected mark](automation.md#the-connected-mark) shows a globe.
 
@@ -181,7 +182,7 @@ Under the Assistants card's **More**, turn on **Reach PadForge From This Network
 | **Address** | `http://<address>:<port>/mcp` for each private address of this PC, each with **Copy**. |
 | **Port** | The port, with **Change…**, which takes another from 1024 to 49151. Each assistant's saved address names the port, so add each one again after a change. |
 
-Under the port: **Calls and their key cross this network unencrypted. Windows lets them in on private networks only.** When another program holds the port, the row says **Port … is in use by another program.** PadForge never moves to another port by itself, since the reservation, the rule and every assistant's saved address name it.
+Under the port: **Calls and their key cross this network unencrypted. The Windows Firewall rule PadForge makes for this port names private networks only.** When another program holds the port, the row says **Port … is in use by another program. Change it to reach PadForge from this network.** PadForge never moves to another port by itself, since the reservation, the rule and every assistant's saved address name it.
 
 ### Add a network assistant
 
@@ -189,7 +190,7 @@ Under the port: **Calls and their key cross this network unencrypted. Windows le
 
 | For | What to paste |
 |---|---|
-| **Claude Code** | `claude mcp add --transport http padforge http://<address>:<port>/mcp --header "Authorization: Bearer <key>"`, run in a terminal on the other PC. |
+| An assistant program by name | Its own add command with the address and the key filled in, run in a terminal on the other PC. A program is listed only after it was seen connecting this way, to an address on this network over plain HTTP with the key in its header. One program is listed now. |
 | **Any Other Host** | The address and the `Authorization: Bearer <key>` header, added as an MCP server over HTTP in that program's settings. |
 
 Making the key is your consent, so the assistant's first call asks nothing. PadForge keeps up to eight keys. **Assistants on This Network** lists each with its level, when its key was made and last used, its **Reach** and **Revoke**. **Revoke** closes its connection and refuses its next call.
@@ -216,3 +217,7 @@ The device keeps its key in a secure cookie for 400 days, and PadForge keeps onl
 
 - [Automation](automation.md): the level, consent and Activity.
 - [Command Line](../reference/command-line.md): `--mcp`, `--web`, `--tools` and `--call`.
+
+---
+
+*Last updated for PadForge 6.1.0.*

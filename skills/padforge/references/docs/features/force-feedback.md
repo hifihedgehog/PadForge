@@ -114,7 +114,7 @@ If several physical devices share a slot, the test pulse only fires on the devic
 ## Live motor activity
 
 <!-- SCREENSHOT: pad-motor-activity -->
-![Motor Activity with the Raw and Output bars for the left and right motors](https://padforge.org/docs/images/pad-motor-activity.png)
+![Motor Activity at rest, a track each for the left and right motors, with Test Rumble beside them](https://padforge.org/docs/images/pad-motor-activity.png)
 
 The **Motor Activity** well on the Force Feedback card draws two bars on one track for each motor (Left Motor, Right Motor) in real time as games send rumble:
 
@@ -230,7 +230,8 @@ A line above the Force Feedback card says where the rumble goes:
 | *This device has not answered yet. Its rumble plays once it wakes up.* | The Logitech mouse is asleep, unplugged or not answering. |
 | *Rumble plays through the tactile handler in SteelSeries GG.* | GG answers, and this Rival sets the rumble. |
 | *SteelSeries GG drives every tactile Rival at once, so the one on Virtual Controller {0} sets their rumble.* | Another Rival, on the virtual controller numbered `{0}`, sets the rumble. |
-| *Waiting for SteelSeries GG. Rumble plays once GG runs.* | GG does not answer. |
+| *Waiting for SteelSeries GG. Rumble plays once GG runs.* | GG is not running. |
+| *SteelSeries GG is running and does not answer PadForge. Rumble plays once it does.* | GG runs and does not answer. |
 | *Rumble plays on your Razer Sensa HD devices through Razer Synapse.* | Synapse's Sensa runtime answers. |
 | *Waiting for Sensa HD Haptics in Razer Synapse 4. Set the device’s Haptic Source to Sensa HD Games in Synapse.* | Synapse's Sensa runtime does not answer. |
 | *Not Available on ARM64* | A Razer Sensa row in the ARM64 build, from settings the x64 build saved. |
@@ -433,4 +434,4 @@ The default frequencies are starting points, not measured shaker frequencies. Sh
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

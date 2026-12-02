@@ -33,7 +33,7 @@ A dropdown at the top of the page lists each language under its own name, with i
 
 With no language picked, PadForge follows the Windows display language: its own translation, else the one its speakers read. Austrian German reads German, Taiwanese Chinese reads Traditional Chinese, and Norwegian Bokmål and Nynorsk read Norwegian. English reads British English in the regions whose English follows British conventions, such as the United Kingdom, Ireland, Australia, New Zealand, India and South Africa, and American English everywhere else. A language with no translation shows American English.
 
-The interface comes in 112 languages, 46 of them complete. A partial translation shows English wherever it has no string: its translator left out what could not be worded correctly rather than make it up. British English holds only the strings it writes differently and reads the American text for the rest. Galactic Basic is the American text drawn in the Aurebesh alphabet. No native speaker has reviewed the translations.
+The interface comes in 112 languages, 46 of them complete. A partial translation shows English wherever it has no string: its translator left out what could not be worded correctly rather than make it up. British English holds only the strings it writes differently and reads the American text for the rest. Galactic Basic is the American text drawn in the Aurebesh alphabet. The language list keeps every name readable under every language: each own name in its language's letters, Galactic Basic's in Aurebesh, and the English name beside it in Latin letters. No native speaker has reviewed the translations.
 
 Arabic, Central Kurdish, Persian and Urdu lay the interface out right to left. Controller drawings, curves and other pictures keep their left-to-right layout, so a left stick stays on the left. The touchpad overlay, the on-screen menus and the light gun's calibration window stay left to right whole.
 
@@ -41,120 +41,120 @@ Arabic, Central Kurdish, Persian and Urdu lay the interface out right to left. C
 
 | Language | Own name | Tag | Strings |
 |---|---|---|---|
-| Afrikaans | Afrikaans | `af` | 5712 of 6620 |
-| Albanian | Shqip | `sq` | 5829 of 6620 |
-| Amharic | አማርኛ | `am` | 5855 of 6620 |
-| Arabic | العربية | `ar` | 5893 of 6620, right to left |
-| Armenian | Հայերեն | `hy` | 5845 of 6620 |
-| Basque | Euskara | `eu` | 5877 of 6620 |
+| Afrikaans | Afrikaans | `af` | 6646 of 6787 |
+| Albanian | Shqip | `sq` | 6745 of 6787 |
+| Amharic | አማርኛ | `am` | 6719 of 6787 |
+| Arabic | العربية | `ar` | 6773 of 6787, right to left |
+| Armenian | Հայերեն | `hy` | 6720 of 6787 |
+| Basque | Euskara | `eu` | 6754 of 6787 |
 | Belarusian | Беларуская | `be` | all |
 | Bengali | বাংলা | `bn` | all |
-| Bikol | Bikol | `bik` | 1626 of 6620 |
-| Bislama | Bislama | `bi` | 2199 of 6620 |
+| Bikol | Bikol | `bik` | 5574 of 6787 |
+| Bislama | Bislama | `bi` | 5985 of 6787 |
 | Bulgarian | Български | `bg` | all |
-| Burmese | မြန်မာ | `my` | 5874 of 6620 |
+| Burmese | မြန်မာ | `my` | 6740 of 6787 |
 | Cantonese (Traditional) | 廣東話（繁體） | `zh-HK` | all |
-| Cape Verdean Creole | Kabuverdianu | `kea` | 3639 of 6620 |
-| Catalan | Català | `ca` | 5892 of 6620 |
-| Cebuano | Cebuano | `ceb` | 4702 of 6620 |
-| Central Kurdish | کوردیی ناوەندی | `ckb` | 5877 of 6620, right to left |
-| Chichewa | Chichewa | `ny` | 1887 of 6620 |
-| Chinese (Pinyin) | Hànyǔ Pīnyīn | `zh-Latn` | 5802 of 6620 |
+| Cape Verdean Creole | Kabuverdianu | `kea` | 6186 of 6787 |
+| Catalan | Català | `ca` | all |
+| Cebuano | Cebuano | `ceb` | 6510 of 6787 |
+| Central Kurdish | کوردیی ناوەندی | `ckb` | 6742 of 6787, right to left |
+| Chichewa | Chichewa | `ny` | 5053 of 6787 |
+| Chinese (Pinyin) | Hànyǔ Pīnyīn | `zh-Latn` | 6765 of 6787 |
 | Chinese (Simplified) | 中文（简体） | `zh-Hans` | all |
 | Chinese (Traditional) | 中文（繁體） | `zh-Hant` | all |
-| Chuukese | Fosun Chuuk | `chk` | 1004 of 6620 |
-| Croatian | Hrvatski | `hr` | 5884 of 6620 |
+| Chuukese | Fosun Chuuk | `chk` | 1612 of 6787 |
+| Croatian | Hrvatski | `hr` | 6765 of 6787 |
 | Czech | Čeština | `cs` | all |
 | Danish | Dansk | `da` | all |
 | Dutch | Nederlands | `nl` | all |
 | English (United Kingdom) | English (United Kingdom) | `en-GB` | all |
 | English (United States) | English (United States) | `en-US` | all |
-| Estonian | Eesti | `et` | 5883 of 6620 |
-| Fiji Hindi | Fiji Hindi | `hif` | 1520 of 6620 |
-| Fijian | Vosa Vakaviti | `fj` | 826 of 6620 |
+| Estonian | Eesti | `et` | 6777 of 6787 |
+| Fiji Hindi | Fiji Hindi | `hif` | 6132 of 6787 |
+| Fijian | Vosa Vakaviti | `fj` | 3063 of 6787 |
 | Finnish | Suomi | `fi` | all |
 | French | Français | `fr` | all |
 | Galactic Basic (Aurebesh) | Galactic Basic | `en-Qaaa` | all |
-| Georgian | ქართული | `ka` | 5866 of 6620 |
+| Georgian | ქართული | `ka` | 6756 of 6787 |
 | German | Deutsch | `de` | all |
 | Greek | Ελληνικά | `el` | all |
-| Guarani | Avañeʼẽ | `gn` | 1626 of 6620 |
-| Gujarati | ગુજરાતી | `gu` | 5875 of 6620 |
-| Haitian Creole | Kreyòl ayisyen | `ht` | 5212 of 6620 |
-| Hawaiian | ʻŌlelo Hawaiʻi | `haw` | 1521 of 6620 |
-| Hiligaynon | Hiligaynon | `hil` | 2147 of 6620 |
+| Guarani | Avañeʼẽ | `gn` | 3235 of 6787 |
+| Gujarati | ગુજરાતી | `gu` | 6780 of 6787 |
+| Haitian Creole | Kreyòl ayisyen | `ht` | 6740 of 6787 |
+| Hawaiian | ʻŌlelo Hawaiʻi | `haw` | 3103 of 6787 |
+| Hiligaynon | Hiligaynon | `hil` | 6135 of 6787 |
 | Hindi | हिन्दी | `hi` | all |
-| Hmong | Hmoob | `hmn` | 1999 of 6620 |
+| Hmong | Hmoob | `hmn` | 5248 of 6787 |
 | Hungarian | Magyar | `hu` | all |
 | Icelandic | Íslenska | `is` | all |
-| Igbo | Igbo | `ig` | 1859 of 6620 |
-| Ilocano | Ilokano | `ilo` | 1730 of 6620 |
+| Igbo | Igbo | `ig` | 4980 of 6787 |
+| Ilocano | Ilokano | `ilo` | 5444 of 6787 |
 | Indonesian | Bahasa Indonesia | `id` | all |
 | Italian | Italiano | `it` | all |
 | Japanese | 日本語 | `ja` | all |
-| Kannada | ಕನ್ನಡ | `kn` | 5848 of 6620 |
-| Kazakh | Қазақша | `kk` | 5880 of 6620 |
-| Khmer | ភាសាខ្មែរ | `km` | 5880 of 6620 |
-| Kinyarwanda | Ikinyarwanda | `rw` | 2279 of 6620 |
+| Kannada | ಕನ್ನಡ | `kn` | 6761 of 6787 |
+| Kazakh | Қазақша | `kk` | 6762 of 6787 |
+| Khmer | ភាសាខ្មែរ | `km` | 6760 of 6787 |
+| Kinyarwanda | Ikinyarwanda | `rw` | 4229 of 6787 |
 | Klingon | tlhIngan Hol | `tlh` | all |
 | Korean | 한국어 | `ko` | all |
-| Lao | ລາວ | `lo` | 5865 of 6620 |
+| Lao | ລາວ | `lo` | 6724 of 6787 |
 | Latvian | Latviešu | `lv` | all |
-| Lingala | Lingála | `ln` | 2399 of 6620 |
-| Lithuanian | Lietuvių | `lt` | 5880 of 6620 |
-| Luganda | Luganda | `lg` | 1124 of 6620 |
-| Luxembourgish | Lëtzebuergesch | `lb` | 5841 of 6620 |
+| Lingala | Lingála | `ln` | 6033 of 6787 |
+| Lithuanian | Lietuvių | `lt` | 6743 of 6787 |
+| Luganda | Luganda | `lg` | 2732 of 6787 |
+| Luxembourgish | Lëtzebuergesch | `lb` | 6739 of 6787 |
 | Macedonian | Македонски | `mk` | all |
-| Malagasy | Malagasy | `mg` | 2676 of 6620 |
-| Malay | Bahasa Melayu | `ms` | 5881 of 6620 |
-| Malayalam | മലയാളം | `ml` | 5850 of 6620 |
-| Maltese | Malti | `mt` | 5814 of 6620 |
-| Marathi | मराठी | `mr` | 5865 of 6620 |
-| Mongolian | Монгол | `mn` | 5866 of 6620 |
-| Māori | Te Reo Māori | `mi` | 2531 of 6620 |
+| Malagasy | Malagasy | `mg` | 5844 of 6787 |
+| Malay | Bahasa Melayu | `ms` | 6785 of 6787 |
+| Malayalam | മലയാളം | `ml` | 6768 of 6787 |
+| Maltese | Malti | `mt` | 6715 of 6787 |
+| Marathi | मराठी | `mr` | 6771 of 6787 |
+| Mongolian | Монгол | `mn` | 6758 of 6787 |
+| Māori | Te Reo Māori | `mi` | 4845 of 6787 |
 | Nepali | नेपाली | `ne` | all |
-| Northern Sotho | Sepedi | `nso` | 1682 of 6620 |
+| Northern Sotho | Sepedi | `nso` | 3749 of 6787 |
 | Norwegian | Norsk | `no` | all |
-| Oromo | Afaan Oromoo | `om` | 2514 of 6620 |
-| Papiamento | Papiamentu | `pap` | 3339 of 6620 |
+| Oromo | Afaan Oromoo | `om` | 4263 of 6787 |
+| Papiamento | Papiamentu | `pap` | 6182 of 6787 |
 | Persian | فارسی | `fa` | all, right to left |
 | Polish | Polski | `pl` | all |
 | Portuguese (Brazil) | Português (Brasil) | `pt-BR` | all |
-| Portuguese (Portugal) | Português (Portugal) | `pt-PT` | 5885 of 6620 |
-| Quechua (Bolivia) | Qhichwa (Bolivia) | `quh` | 1986 of 6620 |
+| Portuguese (Portugal) | Português (Portugal) | `pt-PT` | 6755 of 6787 |
+| Quechua (Bolivia) | Qhichwa (Bolivia) | `quh` | 4872 of 6787 |
 | Romanian | Română | `ro` | all |
 | Russian | Русский | `ru` | all |
-| Samoan | Gagana Sāmoa | `sm` | 1540 of 6620 |
+| Samoan | Gagana Sāmoa | `sm` | 3979 of 6787 |
 | Serbian | Српски | `sr` | all |
-| Sesotho | Sesotho | `st` | 1544 of 6620 |
-| Shona | ChiShona | `sn` | 1865 of 6620 |
+| Sesotho | Sesotho | `st` | 5036 of 6787 |
+| Shona | ChiShona | `sn` | 4134 of 6787 |
 | Sindarin (Elvish) | Eglathrin | `sjn` | all |
-| Sinhala | සිංහල | `si` | 5841 of 6620 |
+| Sinhala | සිංහල | `si` | 6745 of 6787 |
 | Slovak | Slovenčina | `sk` | all |
 | Slovenian | Slovenščina | `sl` | all |
 | Spanish | Español | `es` | all |
-| Swahili | Kiswahili | `sw` | 5815 of 6620 |
+| Swahili | Kiswahili | `sw` | 6748 of 6787 |
 | Swedish | Svenska | `sv` | all |
-| Tagalog | Tagalog | `fil` | 5691 of 6620 |
+| Tagalog | Tagalog | `fil` | 6591 of 6787 |
 | Tamil | தமிழ் | `ta` | all |
 | Telugu | తెలుగు | `te` | all |
 | Thai | ไทย | `th` | all |
-| Tok Pisin | Tok Pisin | `tpi` | 2539 of 6620 |
-| Tongan | Lea faka-Tonga | `to` | 850 of 6620 |
-| Tswana | Setswana | `tn` | 1518 of 6620 |
+| Tok Pisin | Tok Pisin | `tpi` | 5628 of 6787 |
+| Tongan | Lea faka-Tonga | `to` | 2952 of 6787 |
+| Tswana | Setswana | `tn` | 4325 of 6787 |
 | Turkish | Türkçe | `tr` | all |
-| Twi | Twi | `tw` | 994 of 6620 |
-| Ukrainian | Українська | `uk` | 5881 of 6620 |
+| Twi | Twi | `tw` | 2320 of 6787 |
+| Ukrainian | Українська | `uk` | 6760 of 6787 |
 | Urdu | اردو | `ur` | all, right to left |
 | Vietnamese | Tiếng Việt | `vi` | all |
-| Waray | Winaray | `war` | 1907 of 6620 |
-| Welsh | Cymraeg | `cy` | 5852 of 6620 |
-| Western Armenian | Արեւմտահայերէն | `hyw` | 5837 of 6620 |
-| Xhosa | IsiXhosa | `xh` | 2259 of 6620 |
-| Yoruba | Èdè Yorùbá | `yo` | 2487 of 6620 |
-| Zulu | IsiZulu | `zu` | 3396 of 6620 |
+| Waray | Winaray | `war` | 5825 of 6787 |
+| Welsh | Cymraeg | `cy` | 6777 of 6787 |
+| Western Armenian | Արեւմտահայերէն | `hyw` | 6718 of 6787 |
+| Xhosa | IsiXhosa | `xh` | 5002 of 6787 |
+| Yoruba | Èdè Yorùbá | `yo` | 5130 of 6787 |
+| Zulu | IsiZulu | `zu` | 6160 of 6787 |
 
-Corrections and new translations land as pull requests. `tools/l10n/check_translation.py` checks a translation against the rules every file in the tree passes: placeholders, line breaks, digits, the names that stay in Latin letters, and decimal numbers written with a period.
+`tools/l10n/check_translation.py` in PadForge's source checks a translation against the rules every file in the tree passes: placeholders, line breaks, digits, the names that stay in Latin letters, and decimal numbers written with a period.
 
 > Profile Shortcuts dropdowns keep their picked value when you switch language. See [Profiles](../guides/profiles.md).
 
@@ -575,4 +575,4 @@ Opens the folder that holds `diagnostics.log` in Explorer. It sits beside **Keep
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

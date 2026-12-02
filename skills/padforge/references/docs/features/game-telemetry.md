@@ -157,7 +157,7 @@ Each field reads a number and multiplies it by its **Scale**:
 
 | Column | What it holds |
 |---|---|
-| **Reads Into** | What the field feeds: Speed (km/h), RPM, Max RPM, Gear, Throttle, Brake, Clutch, Handbrake (each 0 to 1), Steering (-1 to 1), Driving (not 0), or a Variable. |
+| **Reads Into** | What the field feeds: Speed (km/h), RPM, Max RPM, Gear, Throttle, Brake, Clutch, Handbrake (each 0 to 1), Steering (-1 to 1), Driving (Not 0), or a Variable. |
 | **Variable Name** | The variable's name, for a field that reads into a variable. |
 | **Offset**, **Type** | For binary: the byte the number starts at, and its type (u8, s8, u16, s16, u32, s32, f32, f64). |
 | **JSON Key** | For JSON: the key, with dots for nested objects (`car.engine.rpm`). |
@@ -172,7 +172,7 @@ Save checks every format and names the first problem: a name with `:` or `|`, tw
 
 ## Adaptive Trigger Effect
 
-Two macro actions in the **Rumble** group play adaptive trigger effects on the DualSense and DualSense Edge controllers on the macro's slot, the effects game mods for DSX use (see [Game Mods](game-mods.md)).
+Two macro actions in the **Rumble** group play adaptive trigger effects on the DualSense and DualSense Edge controllers on the macro's slot, and on a [Flydigi Apex](https://padforge.org/docs/features/flydigi-apex/) 4, 5 or 6 Pro there, the effects game mods for DSX use (see [Game Mods](game-mods.md)). No Flydigi pad was run with this build.
 
 **Adaptive Trigger Effect** plays one effect:
 
@@ -208,4 +208,4 @@ See the technical page, [Game Telemetry Internals](https://padforge.org/docs/ref
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

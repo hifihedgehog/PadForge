@@ -186,7 +186,7 @@ Pulses the controller's haptics as your finger travels across this touchpad, lik
 
 Travel counts the way the Steam Controller 2026's own firmware counts it. A move counts once the finger is 1,500 of the pad's 65,536 units (about 2%) from the last counted point, so a thumb resting on the pad, or pressing it down, never ticks. A tick comes for every 5,000 units counted. Ticks keep coming while the pad is held down. A press and a release each start the count over once the click has held its new state, 8 ms for a press and 16 ms for a release, so the click itself never ticks and a flicker of the click changes nothing. Ticks wait 180 ms after a release while the thumb comes off.
 
-On the Steam Controller 2026 a tick is the pad's own tick effect on the pad that was touched, at +2 dB at 100%, -4 dB at the default 50% and -23 dB at the bottom of the slider. While the pad's audio stream carries a cue (a macro sound, the system mirror, the Test button), the tick plays inside the stream instead, and it does not keep the stream running: 2 s after the cue ends, the ticks are the pad's own again.
+On the Steam Controller 2026 a tick is the pad's own tick effect on the pad that was touched, at +2 dB at 100%, -4 dB at the default 50% and -23 dB at the bottom of the slider. While the pad's audio stream carries a cue (a macro sound, the system mirror, the Test button), the tick plays inside the stream instead, and it does not keep the stream running: 2 s after the cue ends, the ticks are the pad's own again. On the 2015 Steam Controller every tick carries the pad's full gain, +6 dB, the top of the range the pad takes, as its rumble does.
 
 The line appears only when the selected device has a haptic lane PadForge can pulse: Steam Controller (2015 and 2026), Steam Deck, an SInput pad with a touchpad, DualSense, DualSense Edge, and DualShock 4. Laptop trackpads, the on-screen overlay, and web touchpads have nothing to pulse, so the line stays hidden for them.
 
@@ -203,7 +203,7 @@ Plays a click on the controller's haptics when this touchpad is pressed in and a
 | Enable Click Haptics | off | Plays one click when this pad is pressed in and one when it is let go. |
 | Click Intensity | 50% | Strength of each click, 5–100%. At 100% a Steam Controller 2026 clicks as strongly as it does on its own. |
 
-A press counts once the pad's click has held for 8 ms, and a release once the click has been up for 16 ms, so a click that chatters at the pad's threshold plays once. A pad already held down when PadForge starts reading it stays silent until it is let go. The click follows the same click PadForge reads for **Touchpad Click**, so what you feel matches the press a mapping sees. On a Steam Controller 2026 that is the pad's own click, so a press too light for the pad to count as a click plays nothing.
+A press counts once the pad's click has held for 8 ms, and a release once the click has been up for 16 ms, so a click that chatters at the pad's threshold plays once. A pad already held down when PadForge starts reading it stays silent until it is let go. A controller that drops and comes back starts the same way: a pad held when it dropped and let go by the time it returns plays no click, and neither does one pressed while it was gone. The click follows the same click PadForge reads for **Touchpad Click**, so what you feel matches the press a mapping sees. On a Steam Controller 2026 that is the pad's own click, so a press too light for the pad to count as a click plays nothing.
 
 | Device | The click |
 |---|---|
@@ -214,6 +214,8 @@ A press counts once the pad's click has held for 8 ms, and a release once the cl
 | A Remote Link pad | A short tone over the link, as its ticks are. |
 
 A click goes out at once, even right after a tick, and the next tick waits 40 ms behind it, so a tick never lands on a click. Like Swipe Haptics, the line shows only for a device PadForge can pulse, and it is kept per touchpad.
+
+No Steam Controller 2026 had played its own ticks or clicks from PadForge when this build shipped. The Steam Deck's click uses the same inferred left and right codes as its ticks.
 
 ---
 
@@ -290,4 +292,4 @@ Shape matching runs two gesture recognizers on every single-finger shape and kee
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

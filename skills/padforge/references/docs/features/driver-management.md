@@ -46,11 +46,21 @@ On its own, PadForge takes a controller only from no driver, or for WinUSB from 
 
 Five devices lose something to the switch, so they move only when you ask, from the device's entry on the [Devices](devices.md#switch-driver-buttons) page.
 
+### Where Windows refuses PadForge's driver package
+
+A PC that enforces Code Integrity can refuse the packages PadForge signs on it. Windows answers with error 0x800B0109 and logs that the catalog's certificate does not belong to Trusted Root Certificates. A Surface Pro on ARM64 with Memory integrity on refused them with the certificate in place.
+
+After the first refusal PadForge offers no package of its own until it starts again, and binds each controller to Windows' own WinUSB driver, the "WinUsb Device" entry of winusb.inf. It first writes its own interface GUID into the device's settings, so PadForge and SDL find the controller as they do on PadForge's package. That covers the DualShock 3, the Navigation controller and every controller in the WinUSB list above. A bind that does not take puts the controller back on its own driver, and the automatic bind leaves it alone until PadForge starts again. Pairing a DualShock 3, or a click on the Devices page, still tries.
+
+The clone Xbox 360 receivers and the Guitar Hero Live dongle have no route there, because Windows' own xusb22.inf does not name them. They stay without a driver, unread, and the automatic bind does not try them again until PadForge starts again. **Use Only in PadForge** on a keyboard or mouse has no route either, since the task that gives a taken keyboard or mouse back after a crash can only remove PadForge's package. On such a PC the switch fails.
+
+On a device whose entry offers **Restore the Windows Driver**, that button undoes such a bind. **Uninstall** on the **BthPS3 Bluetooth** row undoes it for a DualShock 3 or a Navigation controller. A controller PadForge binds on its own, such as the GameCube adapter, has no button that undoes it, as on PadForge's package. No controller has been run through this route on ARM64 yet.
+
 ---
 
 ## Keyboards, mice and touchpads: Use Only in PadForge
 
-HidHide hides a controller from games. It cannot hide a keyboard or mouse from Windows, because their input reaches Windows through a stack HidHide does not filter. For a keyboard, a mouse or a precision touchpad, the **Input Hiding** section on the [Devices](devices.md) page can show **Use Only in PadForge**. It stands beside **Hide from Games (HidHide)** and **Consume Mapped Inputs (Hooks)**.
+HidHide hides a controller from games. It cannot hide a keyboard or mouse from Windows, because their input reaches Windows through a stack HidHide does not filter. For a keyboard, a mouse or a precision touchpad, the **Settings** card on the [Devices](devices.md) page can show **Use Only in PadForge**. It stands beside **Hide from Games (HidHide)** and **Consume Mapped Inputs (Hooks)**.
 
 **A USB keyboard or mouse.** The button moves the device's USB node to Windows' WinUSB driver. On a receiver or a composite device only that interface moves. Windows then stops typing with the keyboard or moving the pointer with the mouse in every program, even while PadForge is closed, until you click **Restore the Windows Driver**. PadForge reads the device's reports itself and keeps the device's row, so its slots, mappings and macros carry over. The confirmation lists what else leaves Windows with the device: a mouse or keyboard sharing the interface, media keys, power and sleep keys, a game controller, or the link to the maker's software.
 
@@ -72,7 +82,7 @@ Each row of the **Drivers** card starts with a dot beside the driver's name.
 
 | Dot | Meaning |
 |---|---|
-| **Filled** (ember) "Installed" | Driver installed. HidHide shows its installed version beside the status, and HIDMaestro and BthPS3 Bluetooth the version PadForge carries. A filled HIDMaestro dot means its driver is in Windows' driver store, or on Windows on ARM that usbip-win2's host controller is installed, not that a virtual controller is running. The SteamVR row has no version, and its status changes to "Running", "Running, driver connected", or "Running, controllers live" while SteamVR is active. |
+| **Filled** (ember) "Installed" | Driver installed. HidHide, HIDMaestro and BthPS3 Bluetooth show the version installed on the PC beside the status. On Windows on ARM the HIDMaestro row shows no version, since HIDMaestro installs no driver of its own there. A filled HIDMaestro dot means its driver is in Windows' driver store, or on Windows on ARM that usbip-win2's host controller is installed, not that a virtual controller is running. The SteamVR row has no version, and its status changes to "Running", "Running, driver connected", or "Running, controllers live" while SteamVR is active. |
 | **Outline** "Not Installed" | Install before the matching slot type works. |
 
 The HIDMaestro dot fills while the driver is in Windows' driver store, so it stays an outline on a PC that has never created a virtual controller and after **Uninstall**. On Windows on ARM it fills while usbip-win2's virtual USB host controller is installed. The Windows MIDI Services row has its own states, listed under [Windows MIDI Services](#the-settings-row). Driver status lives on the Settings page and nowhere else.
@@ -95,7 +105,7 @@ PadForge runs whether or not the optional drivers are installed. Missing drivers
 
 ## Admin rights
 
-PadForge always runs as administrator. The UAC prompt fires once per launch, when PadForge itself starts. Everything after that (HIDMaestro auto-install, HidHide install and uninstall, the Windows MIDI Services runtime's install and uninstall, the SteamVR install and uninstall, and HidHide whitelist edits) runs inside that same session, so no second prompt appears.
+PadForge always runs as administrator. A start without administrator rights asks Windows for them once, with the UAC prompt, and a start that already has them asks nothing: **Start at Login**, an update's restart, or a terminal opened as administrator. A start that only hands a command-line switch to a running PadForge keeps the rights of the program that started it, and the running PadForge carries the switch out. Inside the running PadForge, everything (HIDMaestro auto-install, HidHide install and uninstall, the Windows MIDI Services runtime's install and uninstall, the SteamVR install and uninstall, and HidHide whitelist edits) runs inside that same session, so no second prompt appears.
 
 ---
 
@@ -127,13 +137,13 @@ HIDMaestro ships 344 device profiles. PadForge's controller pickers offer 143 co
 
 ### Install
 
-HIDMaestro installs itself the first time PadForge creates a virtual controller. There is no Install button. Because PadForge already runs as administrator, no extra prompt appears. The HIDMaestro row of the **Drivers** card fills its dot while the driver is in Windows' driver store, or on Windows on ARM while usbip-win2's host controller is installed, and shows the HIDMaestro version PadForge carries. The Xbox, PlayStation, Nintendo, and Extended slot types are always available, because the driver ships inside PadForge.
+HIDMaestro installs itself the first time PadForge creates a virtual controller. There is no Install button. Because PadForge already runs as administrator, no extra prompt appears. The HIDMaestro row of the **Drivers** card fills its dot while the driver is in Windows' driver store, or on Windows on ARM while usbip-win2's host controller is installed, and shows the version of the HIDMaestro driver installed on the PC. The Xbox, PlayStation, Nintendo, and Extended slot types are always available, because the driver ships inside PadForge.
 
 ### Uninstall
 
-**Uninstall** on the HIDMaestro row removes HIDMaestro from the PC. It first shows what HIDMaestro left: each item it would remove, each item it keeps and why, and any running program that uses HIDMaestro. Such a program blocks the removal until you close it and click **Refresh** in the preview, which reads the PC again. **Also remove usbip-win2 set up by its own installer** also takes what usbip-win2's installer left on a PC where an older PadForge set it up that way, its USB root hub filter included, unless another program uses usbip-win2. Taking the filter off restarts every USB 3 root hub, so the USB devices on them disconnect for a moment.
+**Uninstall** on the HIDMaestro row removes HIDMaestro from the PC. It first shows what HIDMaestro left: each item it would remove, each item it keeps and why, and any running program that uses HIDMaestro. Such a program blocks the removal until you close it and click **Refresh** in the preview, which reads the PC again. **Also remove usbip-win2** also takes what usbip-win2's installer left on a PC where an older PadForge set it up that way, its USB root hub filter included, unless another program uses usbip-win2. Taking the filter off restarts every USB 3 root hub, so the USB devices on them disconnect for a moment.
 
-![The HIDMaestro uninstall preview, with what it removes and what stays](https://padforge.org/docs/images/settings-hidmaestro-uninstall.png)
+![The HIDMaestro uninstall preview, with the items it would remove from this PC](https://padforge.org/docs/images/settings-hidmaestro-uninstall.png)
 
 When you confirm, PadForge stops its engine, and HIDMaestro removes every virtual controller and the records Windows keeps of them, its driver packages, its signing certificate, its registry keys and its files. The controller names and GameInput tables it changed go back to what they held, unless another program changed them since. A file in use under `%ProgramFiles%\HIDMaestro` goes when Windows next starts, and so does the filter's service after a removal that took usbip-win2's filter. The status line says how the removal ended, and one that could not take everything lists what stayed and why. The engine stays stopped, and PadForge installs HIDMaestro again the next time it starts a virtual controller. Other programs that use HIDMaestro lose its driver until they next start.
 
@@ -145,17 +155,17 @@ For the contract between PadForge and HIDMaestro, see [HIDMaestro Deep Dive](htt
 
 ## BthPS3
 
-Nefarius's BthPS3 drivers let a [DualShock 3](https://padforge.org/docs/devices/dualshock-3/), a [PS Move](https://padforge.org/docs/devices/ps-move/) and a Navigation controller connect over the PC's Bluetooth: a profile driver, and a filter on Bluetooth that steers those controllers to it. PadForge carries them and installs them the first time one of those controllers is paired. The **BthPS3 Bluetooth** row of the **Drivers** card fills its dot while either driver is installed, and shows the BthPS3 version PadForge carries.
+Nefarius's BthPS3 drivers let a [DualShock 3](https://padforge.org/docs/devices/dualshock-3/), a [PS Move](https://padforge.org/docs/devices/ps-move/) and a Navigation controller connect over the PC's Bluetooth: a profile driver, and a filter on Bluetooth that steers those controllers to it. PadForge carries them and installs them the first time one of those controllers is paired. The **BthPS3 Bluetooth** row of the **Drivers** card fills its dot while either driver is installed, and shows the version of the installed BthPS3 driver.
 
 ![The BthPS3 Bluetooth row in Settings](https://padforge.org/docs/images/settings-bthps3.png)
 
 ### Uninstall
 
-**Uninstall** on the row removes BthPS3 from the PC. It first lists what it would remove: the filter's registration on Bluetooth, the drivers and their files, and the WinUSB driver PadForge gave PlayStation 3 and Navigation controllers for pairing, with the certificate that signs it. The certificate stays while another of PadForge's WinUSB drivers is signed with it. When BthPS3's own setup installed the drivers, its own uninstaller removes them first.
+**Uninstall** on the row removes BthPS3 from the PC. It first lists what it would remove: the filter's registration on Bluetooth, the drivers and their files, and the WinUSB driver PadForge gave PlayStation 3 and Navigation controllers for pairing, with the certificate that signs it. The certificate stays while another of PadForge's WinUSB drivers is signed with it. On a PC that refused PadForge's package, a DualShock 3 or Navigation controller PadForge put on Windows' own WinUSB driver is listed as **Controller on Windows’ WinUSB driver** and goes back to its own driver. That removal has not been run on ARM64 yet. When BthPS3's own setup installed the drivers, its own uninstaller removes them first.
 
 ![The BthPS3 uninstall preview, listing what it removes](https://padforge.org/docs/images/settings-bthps3-uninstall.png)
 
-The removal waits while a PlayStation controller is connected over Bluetooth. Turn the controller off, then click **Refresh** in the preview. Unloading the drivers while a controller is connected can crash Windows. The drivers stay while DsHidMini is installed, since DsHidMini needs them.
+While the removal would take the drivers, nothing is removed while a PlayStation controller is connected over Bluetooth, or while PadForge cannot check for one: the WinUSB driver, the certificate and the drivers all stay. Turn the controller off, then click **Refresh** in the preview. Unloading the drivers while a controller is connected can crash Windows. The drivers stay while DsHidMini is installed, since DsHidMini needs them.
 
 When you confirm, PadForge stops its engine and Bluetooth switches off for a moment while the drivers unload, then back on. A driver still loaded goes when Windows next starts. The status line says how the removal ended, and one that could not take everything lists what stayed and why. The engine stays stopped. PlayStation 3, Move and Navigation controllers then work over USB, and pairing one installs BthPS3 again. Starting the engine with a PlayStation 3 or Navigation controller plugged in puts its WinUSB driver back.
 
@@ -206,7 +216,7 @@ Other controller utilities (Steam Input, for example) need their own whitelist e
 1. Open **Settings > Drivers**.
 2. Click **Install** on the **HidHide** row. The installer runs inside PadForge's session, which is already running as administrator, so no extra prompt appears.
 
-Turn on **Keep a Diagnostics Log** under **Settings** to see what hiding actually did. Each pass records the devices it hid, the interfaces the visible-row rule held back, which rule the transport sweep used, whether HidHide's whitelist could be read and written, and whether PadForge could still open a device it hid. The log also lists HidHide entries that PadForge did not add, and flags any that names one of PadForge's own virtual controllers, which hides it from every program HidHide does not list. **Save Snapshot** writes HidHide's flags and list, every present XInput interface, and each virtual controller's HID node with its problem code into the history. When hiding is requested and the HidHide control device will not open, the log says so and names the Windows error, instead of failing quietly.
+Turn on **Keep a Diagnostics Log** under **Settings** to see what hiding actually did. Each pass records the devices it hid, the interfaces the visible-row rule held back, which rule the transport sweep used, whether HidHide's whitelist could be read and written, and whether PadForge could still open a device it hid. The log also lists HidHide entries that PadForge did not add, and flags any that names one of PadForge's own virtual controllers, which hides it from every program HidHide does not list. **Save a Snapshot…** writes HidHide's flags and list, every present XInput interface, and each virtual controller's HID node with its problem code into the history. When hiding is requested and the HidHide control device will not open, the log says so and names the Windows error, instead of failing quietly.
 
 ### Uninstall steps
 
@@ -270,7 +280,7 @@ In Legacy API mode Windows keeps the MIDI service off, so PadForge uses the lega
 The legacy API cannot create a port for a MIDI slot, so each slot sends to a port that already exists: a MIDI interface, a synth, or a loopback driver that another program reads.
 
 - While the legacy API runs, the slot's page shows **Output Port** beside its MIDI settings. Pick the port there. A slot set to **None** does not start until a port is picked, and the message line says "Virtual Controller *N* has no Output Port. Pick one on its page."
-- A port that is already in use cannot be opened, and the message line says "The Output Port “*port*” of Virtual Controller *N* is already in use." When another MIDI slot is set to the same port, the line names both: "Virtual Controller *N* and Virtual Controller *M* are set to the same Output Port “*port*”. Pick another port for one of them." The slot that failed starts by itself once either slot has moved to another port. For a port another program holds, close that program, then turn the slot off and on.
+- A port that is already in use cannot be opened, and the message line says "The Output Port “*port*” of Virtual Controller *N* is already in use." When another MIDI slot is set to the same port, the line names both: "Virtual Controller *N* and Virtual Controller *M* are set to the same Output Port “*port*.” Pick another port for one of them." The slot that failed starts by itself once either slot has moved to another port. For a port another program holds, close that program, then turn the slot off and on.
 - Picking another port moves the slot there.
 - A slot whose port is missing, because its device is off or unplugged, does not start, and the message line says "The Output Port “*port*” of Virtual Controller *N* is not connected. The slot starts once the port is back." About a second after the device is back, it starts by itself. A running slot whose device is unplugged closes the port and waits the same way.
 - When a port fails to open for any other reason, the message line says "The Output Port “*port*” of Virtual Controller *N* did not open."
@@ -301,7 +311,7 @@ The runtime behind the VR slot type. PadForge installs it Steam-free from Valve'
 ### Install steps
 
 1. Open **Settings > Drivers**.
-2. On the **SteamVR** row, set **Install Location** if you do not want the default path, by typing a path or using **Browse**. The row only shows while SteamVR is missing.
+2. On the **SteamVR** row, set **Install Location** if you do not want the default path, by typing a path or using **Browse…**. The row only shows while SteamVR is missing.
 3. Click **Install**. The download runs from Valve's servers and the dot fills when it finishes.
 
 ### Uninstall steps
@@ -422,4 +432,4 @@ The slot guards read your saved slots, not what the engine is running, so they h
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

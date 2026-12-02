@@ -34,7 +34,7 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Sensitivity: number, free. `pad/Mapping_MouseCursorSensitivity#row`
 - Sensitivity: number, free. `pad/Mapping_MouseSpeedSensitivity#row`
 - Back to Center: number, free. `pad/Mapping_MouseBackToCenter#row`
-- This axis moves relatively: switch, free. `pad/Mapping_AxisRelative#row`
+- Moves Relatively: switch, free. `pad/Mapping_AxisRelative#row`
 - Travel to Full Lock: number, free. `pad/Mapping_MouseTravelCounts#row`
 - Centering: choice, free. `pad/Mapping_MouseTravelCentering#row`
 - Return Time: number, free. `pad/Mapping_MouseTravelReturnTime#row`
@@ -365,9 +365,9 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Tap Max Travel (In-Box Gestures): number, free. `pad/InBoxGesturesFoldCard/Pad_Touchpad_TapMaxMotion`
 - Long Press (In-Box Gestures): switch, free. `pad/InBoxGesturesFoldCard/Pad_Touchpad_LongPress`
 - Long-Press Duration (In-Box Gestures): number, free. `pad/InBoxGesturesFoldCard/Pad_Touchpad_LongPressTimeWindow`
-- Long Press Max Travel (In-Box Gestures): number, free. `pad/InBoxGesturesFoldCard/Pad_Touchpad_LongPressMaxMotion`
+- Long-Press Max Travel (In-Box Gestures): number, free. `pad/InBoxGesturesFoldCard/Pad_Touchpad_LongPressMaxMotion`
 - Two-Finger Swipes (In-Box Gestures): switch, free. `pad/InBoxGesturesFoldCard/Pad_Touchpad_TwoFingerSwipes`
-- Two Finger Angle (In-Box Gestures): number, free. `pad/InBoxGesturesFoldCard/Pad_Touchpad_TwoFingerAngle`
+- Two-Finger Angle (In-Box Gestures): number, free. `pad/InBoxGesturesFoldCard/Pad_Touchpad_TwoFingerAngle`
 - Pinch / Spread (In-Box Gestures): switch, free. `pad/InBoxGesturesFoldCard/Pad_Touchpad_PinchSpread`
 - Pinch Threshold (In-Box Gestures): number, free. `pad/InBoxGesturesFoldCard/Pad_Touchpad_PinchThreshold`
 - Rotate (In-Box Gestures): switch, free. `pad/InBoxGesturesFoldCard/Pad_Touchpad_Rotate`
@@ -381,10 +381,10 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - + Record New Gesture (Custom Gestures): action, free. `pad.action/CustomGesturesFoldCard/Pad_Touchpad_RecordNew`
 - IR Pointer: card, free. `pad.card/IrPointerCard/Pad_Pointer_Header`
 - Mode (IR Pointer): choice, free. `pad/IrPointerCard/Pad_TriggerMode`
-- FPS Speed Mode (IR Pointer): setting, free. `pad/IrPointerCard/Pad_Pointer_FpsSpeed#Pad_TriggerMode`
+- FPS Speed Mode (IR Pointer): number, free. `pad/IrPointerCard/Pad_Pointer_FpsSpeed#Pad_TriggerMode`
 - Sensor Bar Position (IR Pointer): choice, free, under More. `pad/IrPointerMore/Pad_Pointer_SensorBar`
-- Vertical Offset (IR Pointer): setting, free, under More. `pad/IrPointerMore/Pad_Pointer_Compensation`
-- Smoothing (IR Pointer): setting, free, under More. `pad/IrPointerMore/Pad_Pointer_Smoothing`
+- Vertical Offset (IR Pointer): number, free, under More. `pad/IrPointerMore/Pad_Pointer_Compensation`
+- Smoothing (IR Pointer): number, free, under More. `pad/IrPointerMore/Pad_Pointer_Smoothing`
 
 ### Lights & Sound
 

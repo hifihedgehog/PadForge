@@ -5,7 +5,8 @@
 
 A plugin is a program PadForge starts while the engine runs. It connects to PadForge, declares devices, and sends their inputs, and from then on those devices work like any other: they show on the Devices page, take mappings and feel the game's rumble. A plugin can also declare its own settings and buttons, which PadForge draws in its own style.
 
-<!-- SCREENSHOT: extras-plugins (the Plugins page with the Test Controller card open and one plugin of your own) -->
+<!-- SCREENSHOT: extras-plugins (the Plugins page with the Built In card's Test Controller line open) -->
+![The Plugins page under Extras, with the Built In card's Test Controller line open on its settings](https://padforge.org/docs/images/extras-plugins.png)
 
 ---
 
@@ -23,7 +24,8 @@ A plugin runs while **Run Plugins** is on, the engine runs, and its own switch i
 
 Click **Add a Plugin…**, or drop one file on the page. PadForge reads the file and asks first:
 
-> **Add a Plugin.** This program will run with PadForge’s administrator rights whenever the engine runs.
+> **Add a Plugin**
+> This program will run with PadForge’s administrator rights whenever the engine runs.
 > File: …
 > Signed by: … (or **Not signed**)
 > SHA-256: …
@@ -75,7 +77,7 @@ A plugin keeps a lease by sending a line at least every two seconds (it may ask 
 
 A plugin that has not connected a minute after its start is ended the same way, and counts as a failure. Its card and Home's Plugins tile say it **started but never connected to PadForge** until it connects or stops after five failures.
 
-A plugin may add 16 devices. A device's panel on the Devices page says **Added by …**.
+A plugin may add 16 devices. A device's panel on the Devices page says **Added by ….**.
 
 ---
 
@@ -160,3 +162,7 @@ A plugin speaks protocol 1 on the `PadForge.Automation` pipe: UTF-8 lines, one m
 Feedback arrives as `e rumble`, `e trigrumble`, `e trigfx`, `e led` and `e player` for a device that declared it, and settings as `e setting` and `e press`. The kit's README lists every word.
 
 See also: [Automation](automation.md), [Command Line](../reference/command-line.md).
+
+---
+
+*Last updated for PadForge 6.1.0.*

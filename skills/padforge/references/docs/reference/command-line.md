@@ -102,7 +102,7 @@ A launcher can skip PadForge.exe and talk to the pipe directly. The pipe serves 
 
 Other answers: `error unknown-command`, `error bad-argument`, `error empty` for a blank line, `error too-long` for a line past 1,024 bytes, `error not-allowed` when Automation is off, `error refused` for a program outside your Windows session or below medium integrity, and `error internal`. PadForge answers every connection, a blank line included.
 
-A program's `activate` or `deactivate` that would turn on an extra that listens on the network and is off now (Web Controller, Motion Server, Game Mods, Game Telemetry or Head Tracking's UDP input) is answered at once with `error waiting`. PadForge asks you on its question card first, naming the program, the profile and each extra, and makes the switch if you allow it. If you don't, or nobody answers in two minutes, the profile stays as it was. `error too-many-questions` means the card already holds too many questions to put this one, and nothing changed. A switch that turns on nothing new answers at once. `--profile` and `--default-profile` hand these answers back with exit code 1.
+A program's `activate` or `deactivate` that would turn on an extra that listens on the network and is off now (Web Controller, Motion Server, Game Mods, Game Telemetry or Head Tracking’s UDP input) is answered at once with `error waiting`. PadForge asks you on its question card first, naming the program, the profile and each extra, and makes the switch if you allow it. If you don't, or nobody answers in two minutes, the profile stays as it was. `error too-many-questions` means the card already holds too many questions to put this one, and nothing changed. A switch that turns on nothing new answers at once. `--profile` and `--default-profile` hand these answers back with exit code 1.
 
 ### Check the pipe is PadForge's
 
@@ -159,3 +159,7 @@ Send-PadForge 'state' | ForEach-Object { $_.Substring(3) | ConvertFrom-Json }
 For a launcher such as Playnite or LaunchBox, put the function and one call in the before-start and after-exit script actions, or run `PadForge.exe --profile "Racing"` and `PadForge.exe --default-profile`, which do the same and exit with a code. [Profiles](../guides/profiles.md) has the launcher steps.
 
 See also: [External Control Internals](https://padforge.org/docs/reference/external-control-internals/), [Automation](../features/automation.md).
+
+---
+
+*Last updated for PadForge 6.1.0.*

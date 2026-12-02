@@ -4,7 +4,10 @@
 *A line over the game when a device disconnects or connects, the virtual controllers it drives, a line for a device no virtual controller uses, where the overlays show, RivaTuner Statistics Server for games in exclusive fullscreen, and a device's connection as a value for macros and screens.*
 
 <!-- SCREENSHOT: extras-overlays-what-shows (the Overlays page's What Shows card, every row, Device Kinds under Unmapped Device Overlay) -->
+![The What Shows card on the Overlays page, down to Device Kinds under Unmapped Device Overlay](https://padforge.org/docs/images/extras-overlays-what-shows.png)
+
 <!-- SCREENSHOT: extras-overlays-duration-output (the Duration and Output card) -->
+![The Duration and Output card on the Overlays page, down to the note under Output](https://padforge.org/docs/images/extras-overlays-duration-output.png)
 
 ---
 
@@ -15,12 +18,12 @@ Open **Extras**, then **Overlays**. The **What Shows** card has a row for each o
 | Row | What it shows | Default |
 |---|---|---|
 | **Menu Overlay** | The ring, grid or bar of a menu while it is open. | On |
-| **Shift Layer Flyout** | The layer's name when a shift layer turns on, for the time that layer sets. | On |
-| **Profile Switch Overlay** | The profile's name when the profile changes. | On |
+| **Shift Layer Flyout** | The layer’s name when a shift layer turns on, for the time that layer sets. | On |
+| **Profile Switch Overlay** | The profile’s name when the profile changes. | On |
 | **Controllers On or Off** | Whether the virtual controllers just turned on or off, from the shortcut or a macro. | On |
-| **Device Disconnected Overlay** | A mapped device's name when it disconnects. | Off |
-| **Device Connected Overlay** | A mapped device's name and the virtual controllers it drives, when it connects. | Off |
-| **Unmapped Device Overlay** | A device's name when it connects and no virtual controller uses it. | Off |
+| **Device Disconnected Overlay** | A mapped device’s name when it disconnects. | Off |
+| **Device Connected Overlay** | A mapped device’s name and the virtual controllers it drives, when it connects. | Off |
+| **Unmapped Device Overlay** | A device’s name when it connects and no virtual controller uses it. | Off |
 
 A device is mapped when it is assigned to a virtual controller that exists and is on. A device assigned only to a controller that is off is unmapped.
 
@@ -33,9 +36,9 @@ Every setting on the page is saved in the profile, so each game's profile keeps 
 | Setting | What it does | Default |
 |---|---|---|
 | **Duration** | How long the profile, controller and device overlays stay, 1 to 10 seconds. A disconnect stays twice as long. The Shift Layer Flyout stays as long as its layer sets. | 2 seconds |
-| **Output** | Where the overlays show: **PadForge's Window**, **RivaTuner** or **Both**. | PadForge's Window |
+| **Output** | Where the overlays show: **PadForge’s Window**, **RivaTuner** or **Both**. | PadForge’s Window |
 
-The Menu Overlay always shows in PadForge's window, whatever **Output** says. **Reset All** on the card puts both back to their defaults.
+The Menu Overlay always shows in PadForge's window, whatever **Output** says. **Reset All** on the card puts both back to their defaults. A change of PadForge's language keeps the **Output** choice.
 
 ## The lines
 
@@ -78,9 +81,13 @@ With **RivaTuner** or **Both**, PadForge hands its lines to RivaTuner Statistics
 
 - The profile line reads **Profile: {name}** and the shift layer's line **Layer: {name}**, since RivaTuner draws no icon. The layer's line sits under the other.
 - A device line takes its mark's color: green for a connect, amber for a drop and for a device no virtual controller uses. The controllers overlay is green or red. The colors need RivaTuner's shared memory at version 2.11 or later. RivaTuner 7.3.7's is at 2.21.
-- A line leaves RivaTuner when its time ends. Every PadForge line leaves when the engine stops, when **Output** goes back to **PadForge's Window**, and when PadForge closes.
+- A line leaves RivaTuner when its time ends. Every PadForge line leaves when the engine stops, when **Output** goes back to **PadForge’s Window**, and when PadForge closes.
+- A shift layer set to stay is read back from RivaTuner once a second and written again when RivaTuner lacks it, so the line shows once RivaTuner starts and again after RivaTuner restarts.
+- RivaTuner takes text in the PC's system code page. A letter outside it, such as a Japanese name on a PC set to English, shows as a question mark.
 
 With **RivaTuner** alone, PadForge's window stays hidden, and each overlay keeps its time, so the device overlays still take turns.
+
+The RivaTuner output was checked live with RivaTuner 7.3.7 drawing over the desktop. No game in exclusive fullscreen was run with it, and no RivaTuner whose shared memory is older than 2.21.
 
 ---
 
@@ -93,3 +100,7 @@ An expression that reads a connection stays false until PadForge has listed the 
 ## Offline devices on a screen
 
 [Keyboard screens](https://padforge.org/docs/features/keyboard-screens/) and the [Screen Overlay](screen-overlay.md) have **Offline Devices** in their **Show** list, and so does the **Show Keyboard Screen** macro action. It lists the mapped devices that are not connected, by the names the Devices page shows, and says **All connected** when none is missing.
+
+---
+
+*Last updated for PadForge 6.1.0.*

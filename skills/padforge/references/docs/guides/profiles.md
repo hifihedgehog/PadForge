@@ -39,6 +39,7 @@ Profiles can switch on their own when a game gains focus, from a controller-butt
 | Menus | Per-slot radial and touch [Menus](menus.md): cells, host input, fire mode, and overlay placement. |
 | Touchpad outputs and gestures | Per-slot [Touchpad](../features/touchpad.md) toggles (Stick / D-Pad, Mouse, absolute pointer, swipe haptics, click haptics, gesture detection) plus custom shape templates recorded with the recorder dialog. Different games can carry different gesture catalogs. |
 | Crosshairs, Magnifier and Screen Overlays | The [Crosshair](../features/crosshair.md), [Magnifier](../features/magnifier.md) and [Screen Overlay](../features/screen-overlay.md) settings from Extras. |
+| Overlays | Every setting on the **Overlays** page under Extras: which overlays show, the Unmapped Device Overlay's **Device Kinds**, **Duration** and **Output**. Each game's profile keeps its own. See [Connection Overlays](../features/connection-overlays.md). |
 | Extended slot shape | Per-slot Sticks, Triggers, POVs, and Buttons counts for Extended (HIDMaestro) slots. |
 | Polling rate override | Optional. A profile can carry its own polling rate, set in the profile dialog. While that profile is active it replaces the global Settings value. See [Polling rate override](#polling-rate-override). |
 
@@ -58,7 +59,7 @@ Set Default to your general layout, like a standard Xbox pad for platformers. Ma
 
 ## Auto-switch on app focus
 
-PadForge watches the foreground window at about 30 Hz. When the app in front matches a profile, that profile loads.
+PadForge checks the window in front about 30 times a second while its own window shows. While PadForge is minimized or hidden in the tray, it checks each time Windows reports a new window in front, and once a second. When the app in front matches a profile, that profile loads.
 
 1. Add one or more game executables to a profile.
 2. The matching app gains focus. PadForge loads the profile.
@@ -79,7 +80,7 @@ With **Switch Profiles by Game** on, a line under the card's title names the pro
 | **In front now: game.exe, and no profile has a game set yet** | No profile lists any program. Nothing can auto-switch until you add one. |
 
 <!-- SCREENSHOT: profiles-foreground-readout -->
-![The In front now line on the Automatic Switching card, naming a program a profile loads for](https://padforge.org/docs/images/profiles-foreground-readout.png)
+![The In front now line on the Automatic Switching card, naming the program in front](https://padforge.org/docs/images/profiles-foreground-readout.png)
 
 ---
 
@@ -160,24 +161,24 @@ The active profile's card carries an ember edge and a glow, and its controller p
 
 A profile can carry its own polling rate. In the **New Profile**, **Save As Profile**, or **Edit Profile** dialog, open **More** and pick a value from the **Polling Rate** dropdown.
 
-| Choice | Interval |
-|---|---|
-| **Default (Global Setting)** | Follows **Polling Rate (Unless a Profile Overrides It)** on the [Settings](../features/settings.md) page. |
-| **10000 Hz (0.1 ms)** | 0.1 ms |
-| **8000 Hz (0.125 ms)** | 0.125 ms |
-| **4000 Hz (0.25 ms)** | 0.25 ms |
-| **2000 Hz (0.5 ms)** | 0.5 ms |
-| **1000 Hz (1 ms)** | 1 ms |
-| **500 Hz (2 ms)** | 2 ms |
-| **250 Hz (4 ms)** | 4 ms |
-| **125 Hz (8 ms)** | 8 ms |
-| **60 Hz (16.667 ms)** | 16.667 ms |
+| Choice | Rate | Time between passes |
+|---|---|---|
+| **Use the global rate** | Follows **Polling Rate (Unless a Profile Overrides It)** on the [Settings](../features/settings.md) page. | |
+| **Power saver** | 125 Hz | 8 ms |
+| **Light** | 250 Hz | 4 ms |
+| **Balanced** | 500 Hz | 2 ms |
+| **Responsive** | 1,000 Hz | 1 ms |
+| **Fast** | 2,000 Hz | 0.5 ms |
+| **Faster** | 4,000 Hz | 0.25 ms |
+| **Fastest** | 8,000 Hz | 0.125 ms |
+| **Maximum** | 10,000 Hz | 0.1 ms |
+| **Custom rate** | Any rate from 60 to 10,000 Hz, typed in the box that opens beside the list, with its time between passes shown after it. | |
 
-A profile from before PadForge 6 stored its override as an interval in milliseconds. It converts to the nearest rate, and a rate the list does not hold gets an entry of its own in the dialog.
+A profile from before PadForge 6 stored its override as an interval in whole milliseconds. It converts to the nearest rate in hertz. A rate no level holds, such as one saved at 3 ms, opens on **Custom rate** with the rate in its box, so a save keeps it.
 
 While a profile that carries an override is active, the override sets the loop rate and the global Settings value does nothing. Every other profile, Default included, falls back to the global value.
 
-The Settings page names the profile in charge beside the polling rate box, in gold text:
+The Settings page names the profile in charge on the polling rate's row, in gold text:
 **Overridden while profile “Racing” is active: 125 Hz**. The line is hidden while
 the global value rules.
 
@@ -448,4 +449,4 @@ The **Overlays** page under Extras carries a **Profile Switch Overlay** switch, 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

@@ -12,7 +12,7 @@ PadForge reads chat without signing in to Twitch and never posts in it. Nobody n
 ## Turning it on
 
 1. Open **Extras** in the sidebar and click the **Twitch Chat** tile, in the **More Ways to Play** group.
-2. Type your channel in the **Channel** card's **Channel** box. The name works, and so does the channel's twitch.tv address. A channel name is 1 to 25 letters, digits and underscores.
+2. Type your channel in the **Channel** card's **Channel** box. The name works, and so does the channel's twitch.tv address. A channel name is 1 to 25 letters, digits and `_` characters.
 3. Turn on **Read Twitch Chat** at the top of the page, or the switch on the tile. It is off by default.
 4. Start the input engine. The row opens only while the engine runs.
 
@@ -28,10 +28,10 @@ The page's status card, the tile and the Twitch Chat row on the Devices page sho
 | Line | What it means |
 |---|---|
 | *Enter your channel’s name.* | The switch is on and no channel is set. The row still opens, so you can map its buttons before you have a channel. |
-| *Connecting to `<channel>`'s chat…* | PadForge is reaching Twitch. |
-| *Reading `<channel>`'s chat.* | Joined. Commands play. The status card's flame burns. |
-| *Could not reach `<channel>`'s chat. Trying again.* | The connection failed or dropped. PadForge retries after 1 second, then 2, then 4, up to 30 seconds between tries, and starts over once a connection joins. |
-| *Twitch has no chat for `<channel>`. Check the channel's name.* | The channel does not exist or is suspended. PadForge asks again each minute. |
+| *Connecting to `<channel>`’s chat…* | PadForge is reaching Twitch. |
+| *Reading `<channel>`’s chat.* | Joined. Commands play. The status card's flame burns. |
+| *Could not reach `<channel>`’s chat. Trying again.* | The connection failed or dropped. PadForge retries after 1 second, then 2, then 4, up to 30 seconds between tries, and starts over once a connection joins. |
+| *Twitch has no chat for `<channel>`. Check the channel’s name.* | The channel does not exist or is suspended. PadForge asks again each minute. |
 | *Paused.* | Added after any line above while you have chat control paused. |
 | *Stopped* | The switch is off, the engine is stopped, or the row has not opened yet. |
 
@@ -42,7 +42,7 @@ The page's status card, the tile and the Twitch Chat row on the Devices page sho
 With **Read Twitch Chat** on, a **Twitch Chat** row appears on the Devices page. Its buttons are the command words. Button **Any Command** is held down for as long as any command plays, whatever it says. Every other button is named for its word, such as **!a** or **!jump**.
 
 <!-- SCREENSHOT: devices-twitch-chat -->
-![The Devices page with the Twitch Chat row selected, showing its status line, the Manage Chat Commands button and its word buttons](https://padforge.org/docs/images/devices-twitch-chat.png)
+![The Devices page with the Twitch Chat row selected, showing its status line and the word buttons of its Test Inputs card](https://padforge.org/docs/images/devices-twitch-chat.png)
 
 Assign the row to a slot the way you assign any controller. The default mapping puts each preset word where its name says: **!a** on A, **!lt** on the left trigger, **!up** on D-pad up, and so on. A trigger word presses the trigger all the way. A preset word you removed binds nothing, and a word you added is mapped by hand. On a Nintendo slot the four direction words land on the D-pad, and the face words land by position, so **!a**, the south word, is Switch B.
 
@@ -127,11 +127,11 @@ By default everyone's commands play together. A viewer can ask for sole control 
 
 | Choice | Who approves |
 |---|---|
-| **Only you** | You, as the broadcaster. Viewers' approvals count for nothing. This is the default. |
-| **You and your moderators** | You or any moderator. |
-| **You, your moderators or two other viewers** | You, a moderator, or two other viewers, none of them the one asking. |
+| **Only You** | You, as the broadcaster. Viewers' approvals count for nothing. This is the default. |
+| **You and Your Moderators** | You or any moderator. |
+| **You, Your Moderators or Two Other Viewers** | You, a moderator, or two other viewers, none of them the one asking. |
 
-The two-viewer choice has a weakness: two viewers can be one person with spare accounts. That is why the default is **Only you**.
+The two-viewer choice has a weakness: two viewers can be one person with spare accounts. That is why the default is **Only You**.
 
 While a viewer holds control, only their commands and moderators' commands play. Granting control drops everyone else's waiting commands, and stops the command playing if it came from someone else. Moderators' commands stay. Control ends after five minutes, on `!release`, or when you click **End Claim**.
 
@@ -185,4 +185,4 @@ See [Twitch Chat Internals](https://padforge.org/docs/reference/twitch-chat-inte
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

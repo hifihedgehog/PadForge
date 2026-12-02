@@ -22,7 +22,7 @@ Home is the top entry of the sidebar. Top to bottom it shows:
 
 While no virtual controller exists, Home shows its [first page](#before-the-first-controller) in place of all of them.
 
-The on/off switches of the extras ride the active [profile](../guides/profiles.md), in two shapes. The Motion Server, Game Mods, Game Telemetry, Web Controller, Touchpad Overlay, Screen Overlay, Crosshair and Magnifier settings, the DSX.exe stand-in switch, the three Overlays switches, the Motion Server, Game Mods, Game Telemetry and Web Controller ports, the touchpad overlay's opacity and place, and Game Telemetry's game, forward port and Full Speed are stored in every profile and follow it on each switch. The custom telemetry formats are one list for every profile. The head-tracking UDP and FreeTrack switches are stored as opinions: a profile records one only when you change the switch while that profile is active, a profile with no opinion leaves the switch alone on a profile switch, and the global setting stands until some profile has one. Remote Link and Auto-Reconnect stay global, since a link between two PCs is not a per-game setting. Enable OpenXR Headset Input stays global too, and so do the Web Controller's plain HTTP settings and access code. The Twitch Chat switch, channel and **Who Approves !claim** are global as well, so a profile switch never opens or closes the chat connection. The plain address runs only while the Web Controller runs, so a profile that turns the Web Controller off closes both of its ports.
+The on/off switches of the extras ride the active [profile](../guides/profiles.md), in two shapes. The Motion Server, Game Mods, Game Telemetry, Web Controller, Touchpad Overlay, Screen Overlay, Crosshair and Magnifier settings, the Touch Controller switch and the pad it shows, the DSX.exe stand-in switch, the Overlays page's seven switches, its Device Kinds and its Duration and Output, the Motion Server, Game Mods, Game Telemetry and Web Controller ports, the touchpad overlay's opacity and place, and Game Telemetry's game, forward port and Full Speed are stored in every profile and follow it on each switch. The custom telemetry formats are one list for every profile. The head-tracking UDP and FreeTrack switches are stored as opinions: a profile records one only when you change the switch while that profile is active, a profile with no opinion leaves the switch alone on a profile switch, and the global setting stands until some profile has one. Remote Link and Auto-Reconnect stay global, since a link between two PCs is not a per-game setting. Enable OpenXR Headset Input stays global too, and so do the Web Controller's plain HTTP settings and access code. The Twitch Chat switch, channel and **Who Approves !claim** are global as well, so a profile switch never opens or closes the chat connection. The plain address runs only while the Web Controller runs, so a profile that turns the Web Controller off closes both of its ports.
 
 Driver install status is on the driver cards of the [Settings](settings.md) page. See [Driver Management](driver-management.md).
 
@@ -82,7 +82,7 @@ The heading **Controllers** carries the number of controllers. At its right, **C
 | **State pill** | Top-right | The controller's flame and its state in a word (see below). Click it to turn the controller on or off. Tooltip: "Turn this controller on or off". |
 | **Delete (X)** | After the pill | Removes the controller with one click. Tooltip: "Delete virtual controller". |
 | **Picture** | Body, left | The controller as its page shows it, in the finish chosen there. In color and lit from below while it forges, gray while it does not. A type with no picture shows its symbol. |
-| **Driven by** | Body, right | One row per mapped device: a light that turns ember while the device is sending input ("Sending input now"), its name, a Bluetooth icon on a Bluetooth link, and a battery meter and percentage when the device reports one. A device that is not connected is dimmed and reads "Not connected". With nothing mapped the card reads "No device mapped" and offers **Add Device**, which opens the [Devices](devices.md) page. |
+| **Driven by** | Body, right | One row per mapped device: a light that turns ember while the device is sending input ("Sending input now"), its name, a Bluetooth icon on a Bluetooth link, and a battery meter and percentage when the device reports one, with the blue charging bolt of the [Devices](devices.md#rows) page while it charges. A device that is not connected is dimmed and reads "Not connected". With nothing mapped the card reads "No device mapped" and offers **Add Device**, which opens the [Devices](devices.md) page. |
 | **Waiting line** | Under Driven by | Shown while the controller waits: "It starts when the engine starts.", "It starts when this device connects." or "It starts when one of these devices connects." |
 | **Stage icons** | Foot, left | One icon per configuration stage the controller's devices have: sticks, triggers, gyro, lighting, touchpad and audio. An icon turns ember when that stage carries a setup other than the default. Hover one for what each device has set there. |
 | **Counts** | Foot, right | `2 mapped, 1 connected`. |
@@ -141,9 +141,9 @@ While no extra is on, the heading reads **Extras** and the section holds one lin
 
 ## Extras
 
-![The Extras catalog: fourteen tiles in four groups, each with its switch and its status line](https://padforge.org/docs/images/extras-catalog.png)
+![The Extras catalog: the tiles in four groups, each with its switch and its status line](https://padforge.org/docs/images/extras-catalog.png)
 
-**Extras** is its own sidebar entry, after Profiles. Its catalog holds fourteen tiles in four groups, with a count such as "3 of 14 on" in its head. Each tile has a switch at its corner that turns the extra on or off without leaving the catalog. A click anywhere else on the tile opens the extra's page.
+**Extras** is its own sidebar entry, after Profiles. Its catalog holds fifteen tiles in four groups, with a count such as "3 of 15 on" in its head. Each tile has a switch at its corner that turns the extra on or off without leaving the catalog. A click anywhere else on the tile opens the extra's page.
 
 | Group | Extra | Tile line | Full page |
 |-------|-------|-----------|-----------|
@@ -154,8 +154,9 @@ While no extra is on, the heading reads **Extras** and the section holds one lin
 | Send It Elsewhere | Remote Link | Drive the virtual controllers on another PC. | [Remote Link](../guides/remote-link.md) |
 | Send It Elsewhere | Motion Server | Send controller motion to emulators. | [DSU Motion Server](https://padforge.org/docs/reference/dsu-motion-server/) |
 | Send It Elsewhere | Game Mods | Take trigger and light effects from game mods. | [Game Mods](game-mods.md) |
-| On Screen | Overlays | Show menus, layers and profile switches while you play. | [Overlays](#overlays) |
+| On Screen | Overlays | Show menus, layers, profile switches and device connections while you play. | [Overlays](#overlays) |
 | On Screen | Touchpad Overlay | An on-screen touch surface for PlayStation touchpad games. | [Touchpad Overlay](#touchpad-overlay) |
+| On Screen | Touch Controller | A controller you build, drawn over the game on a touch screen. | [Touch Controller](touch-controller.md) |
 | On Screen | Screen Overlay | A picture, timer or clock above other windows. | [Screen Overlay](screen-overlay.md) |
 | On Screen | Crosshair | Your own crosshair over a game. | [Crosshair](crosshair.md) |
 | On Screen | Magnifier | A zoom lens, a full-screen zoom or a spotlight. | [Magnifier](magnifier.md) |
@@ -178,7 +179,7 @@ The page's switch is **Listen for Game Telemetry**. It listens only while the en
 
 ### Twitch Chat
 
-The page's switch is **Read Twitch Chat**. It reads only while the engine runs. The settings are **Channel**, **Who Approves !claim** (**Only you**, **You and your moderators**, or **You, your moderators or two other viewers**) and **Words Viewers Can Type** with **Manage Chat Commands**. **While You Are Live** holds **Pause** / **Resume**, **Skip**, **Clear Line** and **End Claim**, with the line "Viewers take turns with !claim and skip a command with !skip. The newest 20 commands wait in line, and a command plays for at most 10 seconds." **Picture for Your Broadcast** gives the address to add to OBS while the Web Controller's plain HTTP address runs. See [Twitch Chat](twitch-chat.md).
+The page's switch is **Read Twitch Chat**. It reads only while the engine runs. The settings are **Channel**, **Who Approves !claim** (**Only You**, **You and Your Moderators**, or **You, Your Moderators or Two Other Viewers**) and **Words Viewers Can Type** with **Manage Chat Commands**. **While You Are Live** holds **Pause** / **Resume**, **Skip**, **Clear Line** and **End Claim**, with the line "Viewers take turns with !claim and skip a command with !skip. The newest 20 commands wait in line, and a command plays for at most 10 seconds." **Picture for Your Broadcast** gives the address to add to OBS while the Web Controller's plain HTTP address runs. See [Twitch Chat](twitch-chat.md).
 
 ### Remote Link
 
@@ -208,7 +209,7 @@ The on-screen indicators PadForge shows while you play. Turning one off never ch
 
 The page's own switch, **Overlays**, is on while any of the seven is on. Turned off, it remembers which were on, and turned on again it brings those back. **Reset All** on the card puts every row back to its default.
 
-The **Duration and Output** card sets how long the profile, controller and device overlays stay, 1 to 10 seconds (2 by default, a disconnect twice as long), and where they show: **PadForge's Window**, **RivaTuner** or **Both**. RivaTuner Statistics Server draws the overlays inside a game, exclusive fullscreen included. The Menu Overlay always shows in PadForge's window. Every setting on the page is saved in the profile.
+The **Duration and Output** card sets how long the profile, controller and device overlays stay, 1 to 10 seconds (2 by default, a disconnect twice as long), and where they show: **PadForge’s Window**, **RivaTuner** or **Both**. RivaTuner Statistics Server draws the overlays inside a game, exclusive fullscreen included. The Menu Overlay always shows in PadForge’s window. Every setting on the page is saved in the profile.
 
 ### Touchpad Overlay
 
@@ -222,6 +223,10 @@ An on-screen, transparent touch surface you can place on any monitor. It drives 
 | **Status** | A line that says whether the overlay is showing. |
 
 The overlay tracks finger contacts and feeds them to every controller its **Touchpad Overlay** device is assigned to on the [Devices](devices.md) page. It needs the OS to report touch: a mouse does not draw a finger on it. Three or more fingers on the overlay drag the window to a new spot, and so does a right-button mouse drag. A double tap with one finger, or a press on the bar along the bottom edge, clicks the touchpad. The bar takes a mouse click as well.
+
+### Touch Controller
+
+A pad you build, drawn over the game on a touch screen. **Show Touch Controller** shows it, and it is off by default. PadForge reads every pad as one device, **Touch Controller** on the [Devices](devices.md) page, which you assign to a controller like any pad. See [Touch Controller](touch-controller.md).
 
 ### Screen Overlay
 
@@ -245,4 +250,4 @@ A transparent window above other programs that shows a picture, a timer, the tim
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

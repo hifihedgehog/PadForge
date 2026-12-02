@@ -24,7 +24,7 @@ The card's face holds **Motion Passthrough**, **Calibration**, **Horizontal Sens
 
 ## When the card shows
 
-The card is visible when the selected mapped device reports a motion sensor of either kind. DualSense, DualShock 4, Joy-Con, Switch Pro, Switch 2 Pro, Steam Controller, Steam Deck, the Wii Remote, a handheld PC's own motion sensor, and a Sony headset's head motion all qualify. A device with no gamepad mapping qualifies too, among them the Myo armband, the Rift DK1 and the Windows Mixed Reality motion controllers. Pads with no motion sensor never see the card.
+The card is visible when the selected mapped device reports a motion sensor of either kind. DualSense, DualShock 4, Joy-Con, Switch Pro, Switch 2 Pro, Steam Controller, Steam Deck, the Wii Remote, a handheld PC's own motion sensor, and a Sony headset's head motion all qualify. So do the Flydigi Vader 3, Vader 3 Pro, Vader 4 Pro, Vader 5 Pro, Apex 4, Apex 5 and Apex 6 in the mode SDL's Flydigi driver reads, D-Input on a Vader 3. An Apex 4 sends motion only while its Space Station profile maps the gyro, and a Vader 3 reads its motion on the Vader 3 Pro's scales, which nobody has measured on a Vader 3. No Flydigi pad was run with this build. A device with no gamepad mapping qualifies too, among them the Myo armband, the Rift DK1 and the Windows Mixed Reality motion controllers. Pads with no motion sensor never see the card.
 
 On a device with an accelerometer and no gyroscope, such as a Wii Remote without Motion Plus, the card shows only what reads the accelerometer: the horizon, Grip, Motion Steering, and Gyro Tilt. The rate rows (Motion Passthrough, Calibration, the sensitivities and their More, the live rates) and the Engage, Response Shaping and Reference Frame lines stay hidden.
 
@@ -235,6 +235,9 @@ The stages run in a fixed order: curve first, then this card's Acceleration, the
 ---
 
 ## Engage gates
+
+<!-- SCREENSHOT: pad-gyro-engage (the Gyro card's Engage line) -->
+![The Gyro card's Engage line on the controller page](https://padforge.org/docs/images/pad-gyro-engage.png)
 
 The **Engage** line limits when the gyro is active. Gates are optional. Gyro fires only while every configured gate is active.
 
@@ -513,4 +516,4 @@ Starting values only. Tune against the live rate readout and in-game feel.
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

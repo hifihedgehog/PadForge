@@ -3,7 +3,7 @@
 
 *One mapping table per virtual controller: every physical device assigned to the slot feeds the same table, so inputs from different devices combine inside a single row.*
 
-![The Mappings section in its List view, one row open with its source lines](https://padforge.org/docs/images/pad-mappings.png)
+![The Mappings section in its List view, each row with its sources under the devices that drive the slot](https://padforge.org/docs/images/pad-mappings.png)
 
 ---
 
@@ -138,8 +138,8 @@ Each source carries its own settings:
 | **Flip Output** | Appears when **Half** is on for a centered axis, where the **Invert** box is consumed as the half selector. Reverses the source's result, so a row can select a half and still invert the output. |
 | **Deadzone** | Per-source axis-to-button activation threshold. See [Axis-to-Button Deadzone](#axis-to-button-deadzone). |
 | **Acceleration** | Slider 0–5 with a reset button, shown on continuous sources (the family that can take **Half**), except the gravity-tilt pairs **Gyro Lean X / Y** and **Gyro Tilt X / Y**, whose engine path never reads it. Fast motion is amplified: the value scales by 1 + acceleration × \|value\|, then re-clamps to range. 0 (the default) keeps the response flat. [Steam Workshop imports](https://padforge.org/docs/guides/steam-workshop-import/) land Steam's mouse acceleration here on stick-hosted rows. |
-| **Sensitivity** | A per-source multiplier with a reset button, shown on five source families only: Gyro rate axes (0.1–10.0, where 1.0 is the engine default of 500°/s reaching full deflection), Gyro Lean X / Y (0.001–5.0, where 1.0 reaches full deflection at 90° of tilt), Mouse Position (0.1–5.0, where 1.0 reaches full stick deflection at 10% of screen width from center), IR Pointer (0.1–5.0, where 1.0 reaches full deflection at the edge of the camera's field of view, or at the screen's edge on a remote calibrated as a light gun), and Mouse Motion (0.1–5.0). Gyro Tilt X / Y has no dial: its gain is the degree range on the **Gyro Tilt** card in the **Motion & Touch** section (see [rate versus tilt](../guides/gyro.md#rate-versus-tilt)). Plain axis, slider, and Gamepad stick or trigger sources have no Sensitivity dial. Shape those with the [source shaping](#source-shaping) rows, or in the [Sticks & Triggers](stick-deadzones.md) section: gamepad sticks with the Sensitivity Curves, Keyboard + Mouse pointer sticks with that card's own Sensitivity multiplier. |
-| **Do Not Inherit** | A row setting rather than a per-source one. Shown only while you are editing a shift layer whose activator inherits unmapped targets. Keeps this one row's target off instead of falling through to Base. See [Shift layers](#shift-layers). |
+| **Sensitivity** | A per-source multiplier with a reset button, shown on six source families only: Gyro rate axes (0.1–10.0, where 1.0 is the engine default of 500°/s reaching full deflection), Gyro Lean X / Y (0.001–5.0, where 1.0 reaches full deflection at 90° of tilt), Mouse Position (0.1–5.0, where 1.0 reaches full stick deflection at 10% of screen width from center), Mouse Speed (0.1–10.0, where 1.0 reaches full deflection at 16,000 counts a second, at every polling rate and mouse report rate), IR Pointer (0.1–5.0, where 1.0 reaches full deflection at the edge of the camera's field of view, or at the screen's edge on a remote calibrated as a light gun), and Mouse Motion (0.1–5.0). Mouse Travel and Wheel Travel sources carry their own settings instead (see [Mouse Steering](mouse-steering.md)). Gyro Tilt X / Y has no dial: its gain is the degree range on the **Gyro Tilt** card in the **Motion & Touch** section (see [rate versus tilt](../guides/gyro.md#rate-versus-tilt)). Plain axis, slider, and Gamepad stick or trigger sources have no Sensitivity dial. Shape those with the [source shaping](#source-shaping) rows, or in the [Sticks & Triggers](stick-deadzones.md) section: gamepad sticks with the Sensitivity Curves, Keyboard + Mouse pointer sticks with that card's own Sensitivity multiplier. |
+| **Do Not Inherit** | A row setting rather than a per-source one. Shown only while you are editing a shift layer set to **Fall Through to Base**. Keeps this one row's target off instead of falling through to Base. See [Shift layers](#shift-layers). |
 
 ### Direction badges
 
@@ -179,7 +179,7 @@ The most common multi-source row: the physical stick for coarse movement, gyro f
 
 1. On the **Right Stick X** row, keep the stick source and click **Add Source**.
 2. Set the second source to **Gyro Yaw** (or **Gyro Horizontal**) for rate aiming, or **Gyro Tilt X** for tilt that holds.
-3. The **Combine** picker appears under the sources and auto-selects **Strongest**: whichever source pushes harder wins, so the stick takes over the moment you push it and gyro handles fine aim the rest of the time. Steam and DS4Windows arbitrate the same way.
+3. The **Combine** picker appears under the sources and auto-selects **Strongest**: whichever source pushes harder wins, so the stick takes over the moment you push it and gyro handles fine aim the rest of the time.
 4. Repeat on **Right Stick Y** with **Gyro Pitch** or **Gyro Tilt Y**.
 
 **Combined** adds the two instead, clipping at full deflection when both push the same way, and **Average** halves both. See the [gyro guide's rate-versus-tilt section](../guides/gyro.md#rate-versus-tilt) for which gyro source fits which feel.
@@ -373,11 +373,11 @@ A shift layer is a second mapping table on the same slot, switched on by an acti
 
 Each slot can carry any number of shift layers, each with its own activator and its own row set.
 
-By default a layer **replaces** Base: targets without a row on the layer output nothing while the layer is active. Check **Inherit Unmapped Targets from Base** in the activator dialog to overlay instead, so unmapped targets fall through to Base. While you are editing an inheriting layer, a **Do Not Inherit** switch appears in each row's Options column to keep that one target off rather than falling through.
+By default a layer **replaces** Base: targets without a row on the layer output nothing while the layer is active. Set **Unmapped Controls** in the Shift Layer window to **Fall Through to Base** to overlay instead, so unmapped targets keep their Base rows. While you are editing such a layer, an open row shows a **Do Not Inherit** switch beside **Combine** to keep that one target off rather than falling through.
 
 Activators can also wait for the release edge: the **Fire on Release** option flips the layer when the button is let go instead of when it is pressed (Toggle, Latch, Cycle, and Sticky modes).
 
-Right-click a layer pill for **Configure Activator…**, **Rename Layer…**, **Copy Layer Rows**, **Paste Rows into Layer**, **Clear Layer Rows**, and **Delete Layer**. Copy and Paste move a whole layer's row set between layers, including across slots, and work on the Base pill too.
+Right-click a layer chip for **Configure Activator…**, **Rename Layer…**, **Copy Layer Rows**, **Paste Rows into Layer**, **Clear Layer Rows**, and **Delete Layer**. Copy and Paste move a whole layer's row set between layers, including across slots, and work on the Base chip too.
 
 See [Shift Layers](../guides/shift-layers.md) for the full activator reference, mode list (Hold, Toggle, Latch, Cycle, Sticky, No Button), and per-layer options.
 
@@ -454,7 +454,7 @@ For unrecognized devices or Force Raw Joystick Mode, the source picker shows num
 | **Gyro Pitch**, **Gyro Yaw**, **Gyro Roll** | Calibrated gyro rate axes on devices with motion |
 | **Gyro Horizontal (Yaw + Roll)** | Blended horizontal-turn axis that combines yaw and roll, so aiming works the same whether the pad is held flat or upright |
 | **Gyro Lean X**, **Gyro Lean Y** | Sustained tilt from gravity. 90° of tilt from the resting grip reads full scale, the value holds while the tilt holds, and the per-source Sensitivity dial scales it. Gyro Recenter re-zeroes the grip. |
-| **Gyro Tilt X**, **Gyro Tilt Y** | The adjustable-range tilt pair. Full deflection at the range set on the **Gyro Tilt** card in the **Motion & Touch** section (default 25°), with a tilt deadzone. The closest match to Steam's Joystick Deflection mode. |
+| **Gyro Tilt X**, **Gyro Tilt Y** | The adjustable-range tilt pair. Full deflection at the range set on the **Gyro Tilt** card in the **Motion & Touch** section (default 25°), with a tilt deadzone. |
 | **Left Joy-Con Gyro Pitch**, **Left Joy-Con Gyro Yaw**, **Left Joy-Con Gyro Roll**, **Left Joy-Con Gyro Horizontal (Yaw + Roll)** | The left half's own gyro on a combined Joy-Con pair. Offered only when the pair reports the second sensor. |
 | **Right Joy-Con Gyro Pitch**, **Right Joy-Con Gyro Yaw**, **Right Joy-Con Gyro Roll**, **Right Joy-Con Gyro Horizontal (Yaw + Roll)** | The right half's own gyro on a combined Joy-Con pair. On a pair the plain Gyro axes read both halves averaged, so these keep the raw right half reachable. Offered only when the pair reports the second sensor. |
 | **IR Pointer X**, **IR Pointer Y** | Wii Remote pointer position from the sensor bar. While the camera can't see the bar they hold their last reading, where 4.5.3 and earlier read center. On a Namco GunCon 2 the picker lists them as **Gun Aim X** and **Gun Aim Y**, and they hold the same way while the gun points off the screen. |
@@ -567,7 +567,7 @@ Auto-mapping fills the **Motion Gyro** and **Motion Accelerometer** rows for pad
 
 ## Motion Pitch, Yaw and Roll
 
-These three rows give the virtual controller motion from any input: a stick, a trigger, a button, a key. Push the stick and the game sees the controller turn or lean. reWASD calls the same idea a Virtual Gyroscope. The rows sit under Motion Gyro and Motion Accelerometer on every slot that carries motion to the game: PlayStation, Nintendo, and Extended on a Valve profile.
+These three rows give the virtual controller motion from any input: a stick, a trigger, a button, a key. Push the stick and the game sees the controller turn or lean. The rows sit under Motion Gyro and Motion Accelerometer on every slot that carries motion to the game: PlayStation, Nintendo, and Extended on a Valve profile.
 
 <!-- SCREENSHOT: mapping-motion-rows -->
 ![The Motion Roll row open in the mapping grid of a PlayStation slot](https://padforge.org/docs/images/mapping-motion-rows.png)
@@ -608,7 +608,7 @@ The **Nintendo Switch 2 Pro Controller** and **Steam Deck Controller** presets h
 
 ## Button pressure
 
-A DualShock 3 measures how hard twelve of its buttons are pressed: the four face buttons, the four D-pad directions, L1, R1, L2 and R2. Both DualShock 3 presets on a PlayStation slot send that pressure. **DualShock 3 (SIXAXIS): Full** sends it the way the pad reports it to Sony's sixaxis driver and DsHidMini's SXS mode, the form PCSX2 reads pressure from through its SDL input source and RPCS3 through its DualShock 3 handler. HIDMaestro added that preset in version 1.10.0. The plain **DualShock 3 (SIXAXIS)** preset sends it in the pad's own USB report from HIDMaestro 2.4.1, which the next release carries. PadForge 6.0.0 and 6.0.1 ship HIDMaestro 2.3.0, where the plain preset sends no pressure. Each preset's grid adds ten rows after **L2** and **R2**: **✕ Pressure**, **○ Pressure**, **◻ Pressure**, **△ Pressure**, **L1 Pressure**, **R1 Pressure**, and one for each D-pad direction. L2 and R2 need no pressure rows, because the L2 and R2 rows are their pressure.
+A DualShock 3 measures how hard twelve of its buttons are pressed: the four face buttons, the four D-pad directions, L1, R1, L2 and R2. Both DualShock 3 presets on a PlayStation slot send that pressure. **DualShock 3 (SIXAXIS): Full** sends it the way the pad reports it to Sony's sixaxis driver and DsHidMini's SXS mode, the form PCSX2 reads pressure from through its SDL input source and RPCS3 through its DualShock 3 handler. HIDMaestro added that preset in version 1.10.0. The plain **DualShock 3 (SIXAXIS)** preset sends it in the pad's own USB report from HIDMaestro 2.4.1. PadForge 6.1.0 carries HIDMaestro 2.4.2, so both presets send pressure. PadForge 6.0.0 and 6.0.1 carried HIDMaestro 2.3.0, where the plain preset sends none. Each preset's grid adds ten rows after **L2** and **R2**: **✕ Pressure**, **○ Pressure**, **◻ Pressure**, **△ Pressure**, **L1 Pressure**, **R1 Pressure**, and one for each D-pad direction. L2 and R2 need no pressure rows, because the L2 and R2 rows are their pressure.
 
 A pressure row reads its source the way the L2 row does: released is no pressure, a full press is full pressure. The button's own row still decides whether the button is pressed, and its pressure goes out only while it is. A turbo, a macro that consumes the press, SOCD cleaning, or a shift layer that releases the button releases its pressure with it. A pressed button whose pressure row is empty, or reads nothing, goes out fully pressed, so a key, a macro, or a pad without pressure sensors presses it all the way. Any press past released goes out as at least the lightest pressure, 1 of 255, so a very light press never turns into a full one.
 
@@ -643,7 +643,7 @@ The per-device payload covers every assigned device on the source slot, whicheve
 
 Some things travel with conditions. The full row table (every source on every layer), shift layers, menus, and SOCD pairs cross only between slots that share a layout: Xbox and PlayStation share one, Nintendo and Extended share another. A Nintendo slot and a Valve profile count as two layouts. Between two Switch presets, or two Valve profiles of different controllers, the whole table still crosses, and each binding, each SOCD pair and each row's own deadzone moves to the control with the same role. Across layouts, the Base layer's bindings translate by position or by role instead (see below), and the target slot keeps its own shift layers, menus and SOCD pairs. A Bass Shakers setup names an audio output by its Windows endpoint ID, so pasted on another PC it stays selected but plays nothing until you pick an output that exists there (it never falls back to the default output on its own). A macro whose shift-layer scope the target slot does not declare arrives unscoped rather than gated on a layer the target cannot show.
 
-There is no per-row copy. To move a whole layer's table between layers or slots, use the layer pill's right-click **Copy Layer Rows** and **Paste Rows into Layer** (see [Shift layers](#shift-layers)).
+There is no per-row copy. To move a whole layer's table between layers or slots, use the layer chip's right-click **Copy Layer Rows** and **Paste Rows into Layer** (see [Shift layers](#shift-layers)).
 
 ### Cross-type translation
 
@@ -751,4 +751,4 @@ The clone replaces that device's existing rows on the slot with its own inputs. 
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

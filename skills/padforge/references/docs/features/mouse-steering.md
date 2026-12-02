@@ -19,7 +19,7 @@ Open the **Source** picker on a mapping row of a controller that has a mouse ass
 | **Mouse Position X**, **Mouse Position Y** | Where the pointer is on its monitor, from its center or from where it was when steering began. | Yes |
 | **Mouse Travel X**, **Mouse Travel Y** | How far the mouse has moved, held where the hand leaves it, as a wheel is. | Yes |
 | **Wheel Travel** | Scroll notches held as a position, at full precision on a fine-scrolling wheel. | Yes |
-| **Wheel Travel Sideways** | The sideways wheel's notches held as a position, at full precision on a fine-scrolling wheel. | Yes |
+| **Wheel Travel Sideways** | The sideways wheel’s notches held as a position, at full precision on a fine-scrolling wheel. | Yes |
 | **Mouse Scroll** | A push for each notch, back to rest at once. | No |
 
 The wheels are read per mouse in Windows' own units, 120 to a notch, so a fine-scrolling wheel's smaller steps count in full. Wheel Travel is positive up, the sideways wheel positive to the right.
@@ -41,10 +41,10 @@ Every setting has its own reset button.
 | Setting | Range | Default | What it does |
 |---|---|---|---|
 | **Travel to Full Lock** | 100 to 50,000 counts | 2,000 | How far the mouse or the wheel moves from center to full lock, in the counts it reports. A higher number steers finer and takes more hand travel. |
-| **Centering** | Off, Spring, From Telemetry, From the Game's Force | Off | What brings the wheel back. |
+| **Centering** | Off, Spring, From Telemetry, From the Game’s Force | Off | What brings the wheel back. |
 | **Return Time** | 0 to 5 seconds | 0.75 | How long Spring takes to bring the wheel 95% of the way back. 0 centers it at once. Shows under Spring and From Telemetry. |
 | **Steer** | Always, While Held and Center, While Held and Stay, Toggle | Always | Whether an input gates the steering. |
-| **Steer Input** | a button on the same device | none | The input Steer reads. Shows when Steer is not Always. |
+| **Steer Input** | a button or key on any device of this controller | none | The input Steer reads. Shows when Steer is not Always. With none picked, the mouse always steers. |
 | **Smoothing** | 0 to 100 ms | 0 | Evens out a mouse that reports unevenly. The stick trails the hand by about this long. 0 is off. |
 | **Lock at Speed** | 20 to 100% | 100 | How much of the lock is left at 200 km/h. Shows while [Game Telemetry](game-telemetry.md) is on. |
 
@@ -68,6 +68,10 @@ Every setting has its own reset button.
 
 A row saved with the older **While Held** keeps what it did: on a travel source with Centering Off it reads as While Held and Stay, and otherwise as While Held and Center.
 
+### Center Mouse Steering
+
+The macro action **Center Mouse Steering**, under **Mouse** in a macro's action list, puts the wheel of every Mouse Travel input on this virtual controller back at center. The mouse steers from center on the next pass. See [Macros](../guides/macros.md).
+
 ### Mouse Speed
 
 | Setting | Range | Default | What it does |
@@ -75,7 +79,7 @@ A row saved with the older **While Held** keeps what it did: on a travel source 
 | **Sensitivity** | 0.1 to 10× | 1.00 | How much of the stick a speed gives. At 1.00 the stick reaches full deflection at 16,000 counts a second, at every polling rate and mouse report rate. |
 | **Back to Center** | 0 to 2 seconds | 0 | Once the mouse slows or stops, the stick comes back no faster than this. 0 lets it come back with the mouse. |
 
-Mouse Speed also takes Smoothing, Steer and Steer Input. Its scale no longer changes with the polling rate or the mouse's report rate, and a mapping made before reads the same at 1,000 Hz, PadForge's default.
+Mouse Speed also takes Smoothing, Steer and Steer Input. Its scale does not change with the polling rate or the mouse's report rate. A mapping made before 6.1.0 reads as it did at 1,000 Hz, PadForge's default polling rate.
 
 ### Mouse Position
 
@@ -90,7 +94,7 @@ Position is measured on the monitor the pointer is on. Mouse Position also takes
 
 ## A trackball or a spinner
 
-SDL reads a generic controller through DirectInput, which reads every axis as a position, so a trackball or spinner that shows up as a joystick reads as a plain axis. On the source's line of that axis, turn on **This axis moves relatively** to tell PadForge the axis moves this way. The axis then holds a position as Mouse Travel does and takes the travel settings above. The switch shows on an axis or slider of any device that is not a mouse or a keyboard.
+SDL reads a generic controller through DirectInput, which reads every axis as a position, so a trackball or spinner that shows up as a joystick reads as a plain axis. On the source's line of that axis, turn on **Moves Relatively** to tell PadForge the axis moves this way. The axis then holds a position as Mouse Travel does and takes the travel settings above. The switch shows on an axis or slider of any device that is not a mouse or a keyboard.
 
 ## Centimeters
 
@@ -103,3 +107,7 @@ Set **Mouse DPI** in the mouse's **Settings** card on the Devices page: the coun
 The travel, centering, steer and sensitivity settings of a row's mouse source are catalog entries. An [assistant](assistants.md) at Change Settings reads and sets them as you do on the row, and only the ones the row shows.
 
 See also: [Steering with any stick](https://padforge.org/docs/guides/steering/), [Wheels](https://padforge.org/docs/features/wheel/), [Wheel Centering](https://padforge.org/docs/features/wheel-centering/).
+
+---
+
+*Last updated for PadForge 6.1.0.*

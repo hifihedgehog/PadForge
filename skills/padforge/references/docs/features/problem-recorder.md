@@ -5,7 +5,8 @@
 
 A problem recording is one zip that holds what PadForge saw while the problem happened: your settings and devices, every input and output, force feedback, timing, the window and its errors, what programs asked through Automation, and PadForge's diagnostics lines. A developer can replay it as the devices that made it. Private values are replaced before anything is written, and you read the result, part by part, before you save it.
 
-<!-- SCREENSHOT: settings-record-problem (the Diagnostics card with Record a Problem recording) -->
+<!-- SCREENSHOT: settings-record-problem (Record a Problem on the Diagnostics card, idle) -->
+![Record a Problem on the Diagnostics card in Settings, with its Start Recording button](https://padforge.org/docs/images/settings-record-problem.png)
 
 ---
 
@@ -46,7 +47,7 @@ For a problem that comes once an evening, turn on **Keep the Last 60 Seconds** u
 
 ## Read Your Recording
 
-When you stop, the recording opens over the page as **Read Your Recording**: when it ran, how long, and why it stopped (**Stopped by you.**, **Stopped by itself at …**, **Stopped by a macro.** and so on).
+When you stop, the recording opens over the page as **Read Your Recording**: when it ran, how long, and why it stopped (**Stopped by you.**, **Stopped by itself at ….**, **Stopped by a macro.** and so on).
 
 The left side lists the **Summary** and the eight parts. Click a part to see it as it will be shared, with its size as text and in the zip. Turn a part's switch off to leave it out of what you save.
 
@@ -157,3 +158,7 @@ While PadForge is frozen, open Task Manager, go to **Details**, right-click the 
 
 - [Troubleshooting: Logs and diagnostics](../troubleshooting.md#logs-and-diagnostics)
 - [Plugins: Replay](plugins.md#replay)
+
+---
+
+*Last updated for PadForge 6.1.0.*

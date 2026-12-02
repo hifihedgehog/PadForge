@@ -117,7 +117,7 @@ A customizable virtual joystick. Up to 8 axes, 128 buttons, 4 POV hats. The **Pr
 
 Sim titles (DCS World, MSFS, X-Plane, iRacing) read DirectInput best. Extended slots also deliver [force feedback](force-feedback.md) to sim titles that support it.
 
-![Extended (HIDMaestro) controller: the Preset picker in the header, the schematic of the live HID layout and the Extended card below](https://padforge.org/docs/images/pad-extended-configbar.png)
+![Extended (HIDMaestro) controller: the Preset picker in the header and the Extended card below, with its product string, VID, PID and counts](https://padforge.org/docs/images/pad-extended-configbar.png)
 
 #### Valve personas
 
@@ -133,9 +133,9 @@ Five profiles in the Extended picker are Valve pads. Pick one and the slot takes
 
 A composite persona rides the real USB stack, so Steam and SDL see Valve hardware and run their own handshake against it. On the bench, live Steam claimed the Steam Controller (Composite) persona: it opened the device, reserved an XInput slot, took the input stream, and loaded its Steam Controller configuration. Stock SDL3 claims it as a Steam Controller with two touchpads, a gyro, and an accelerometer. What Steam does with the persona's motion data and haptics has not been checked on a live session.
 
-![Extended slot on the Steam Controller profile: the Valve row names in the grid and the 2015 pad's own body in the preview](https://padforge.org/docs/images/pad-extended-steam-controller.png)
+![Extended slot on the Steam Controller (2026) profile, the 2026 pad's own body in the preview](https://padforge.org/docs/images/pad-extended-steam-controller.png)
 
-![Extended slot on the Steam Deck profile: the Deck's body with both trackpads and the four rear buttons](https://padforge.org/docs/images/pad-extended-steam-deck.png)
+![Extended slot on the Steam Deck profile, the Deck's body with both trackpads](https://padforge.org/docs/images/pad-extended-steam-deck.png)
 
 The mapping grid uses Valve's names. Buttons are A, B, X, Y, L1, R1, L3, Steam, and the pad clicks (Left Pad Click, Right Pad Click) on every profile, plus R3 on the Steam Deck and the 2026 pad, then per pad:
 
@@ -435,4 +435,4 @@ Each pairing of a device and a controller has its own mappings, deadzones and se
 
 ---
 
-*Last updated for PadForge 6.0.0.*
+*Last updated for PadForge 6.1.0.*

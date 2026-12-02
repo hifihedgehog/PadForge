@@ -8,7 +8,8 @@ A script reaches PadForge through [Automation](automation.md), at the level set 
 !!! warning "Anti-cheat"
     Some online games' anti-cheat flags a player while AutoHotkey runs, or while a script drives the game. Check a game's rules before a script drives it.
 
-<!-- SCREENSHOT: extras-automation-scripts (the Scripts card with one library current, one older and one not installed) -->
+<!-- SCREENSHOT: extras-automation-scripts (the Scripts card on the Automation page) -->
+![The Scripts card on the Automation page, with a row for each language's library](https://padforge.org/docs/images/extras-automation-scripts.png)
 
 ---
 
@@ -19,7 +20,7 @@ The **Scripts** card on the Automation page has a row for each language. Each ro
 | Line | Button |
 |---|---|
 | **Checking…** | None until the check answers |
-| **PadForge’s library is installed for … and current. A script starts with …** | **Open Folder** |
+| **PadForge’s library is installed for … and current. A script starts with ….** | **Open Folder** |
 | **PadForge’s library is not installed for ….** | **Install** |
 | **PadForge’s library is current for … and not installed for ….** | **Install** |
 | **PadForge’s library for … differs from this PadForge’s copy.** | **Update** |
@@ -65,7 +66,7 @@ A script asks for **Send Inputs** unless it connects first with another level. I
     Connect-PadForge 'Steer Assist' -Level send-inputs -Reach own
     ```
 
-The level is `read`, `send-inputs` or `change-settings`. The reach is `own`, or `all`, the default, which leaves the reach to the script's row. With `own`, the script never has all of PadForge: it drives and changes the devices it adds and the ones you pick on its row, and it still reads every device. A script can narrow its reach this way and never widen it.
+The level is `commands`, `read`, `send-inputs` or `change-settings`. The reach is `own`, or `all`, the default, which leaves the reach to the script's row. With `own`, the script never has all of PadForge: it drives and changes the devices it adds and the ones you pick on its row, and it still reads every device. A script can narrow its reach this way and never widen it.
 
 ---
 
@@ -665,3 +666,7 @@ Each example is one of the files PadForge's tests run against a test pipe, in ea
     ```
 
 See also: [Automation](automation.md), [Plugins](plugins.md), [Command Line](../reference/command-line.md).
+
+---
+
+*Last updated for PadForge 6.1.0.*

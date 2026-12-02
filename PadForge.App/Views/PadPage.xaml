@@ -1294,14 +1294,17 @@
                                            VerticalAlignment="Center" Margin="0,0,8,0"/>
                         <!-- The name takes what the marks leave and wraps there, and
                              the marks stand right after it: the grid is only as wide
-                             as the two need. -->
+                             as the two need. Its lines are 17 apart, so two fit in its
+                             34: the face's own spacing at 13 is over 17, and the second
+                             line was cut, the name trimmed on one line beside a mark
+                             (seen in the 6.1.0 screenshots). -->
                         <Grid HorizontalAlignment="Left" VerticalAlignment="Center">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Name="DeviceName" Text="{Binding LineDeviceLabel}" FontSize="13" FontWeight="SemiBold" LineHeight="17"
+                                <TextBlock x:Name="DeviceName" Text="{Binding LineDeviceLabel}" FontSize="13" FontWeight="SemiBold" LineHeight="17" LineStackingStrategy="BlockLineHeight"
                                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                            TextWrapping="Wrap" MaxHeight="34" TextTrimming="CharacterEllipsis"/>
                                 <TextBlock x:Name="AwayNote" Text="{Binding Home_Device_NotConnected, Source={x:Static strings:Strings.Instance}}" FontSize="12"

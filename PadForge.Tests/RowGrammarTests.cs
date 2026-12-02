@@ -334,6 +334,43 @@ namespace PadForge.Tests
             Assert.False(PadForge.Controls.PartBodyPanel.Widths(999, 900, PadForge.Controls.SettingRow.DefaultReach, 22, 318).SideBySide);
         }
 
+        /// <summary>A source's device name shows on two lines before it is
+        /// trimmed, as its 34 allows. Its lines took the face's own spacing,
+        /// over 17 at 13, so the second did not fit and a name beside the Trim
+        /// Stick mark read "DualSense Wirele…" on one line (seen in the 6.1.0
+        /// screenshots). The name is drawn as the page writes it, in the body
+        /// face, at the width that mark left it.</summary>
+        [Fact]
+        public void ASourcesDeviceNameShowsOnTwoLines()
+        {
+            var name = Named(Page(), "DeviceName");
+            string family = (string)XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "App.xaml")).Descendants()
+                .Single(e => e.Name.LocalName == "FontFamily" && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "BodyFontFamily"));
+            double Number(string attribute) => double.Parse((string)name.Attribute(attribute), CultureInfo.InvariantCulture);
+            double height = 0;
+            var thread = new System.Threading.Thread(() =>
+            {
+                var text = new System.Windows.Controls.TextBlock
+                {
+                    Text = "DualSense Wireless Controller",
+                    FontFamily = new System.Windows.Media.FontFamily(family),
+                    FontSize = Number("FontSize"),
+                    LineHeight = Number("LineHeight"),
+                    MaxHeight = Number("MaxHeight"),
+                    TextWrapping = System.Windows.TextWrapping.Wrap,
+                    TextTrimming = System.Windows.TextTrimming.CharacterEllipsis,
+                };
+                if (name.Attribute("LineStackingStrategy") is { } strategy)
+                    text.LineStackingStrategy = System.Enum.Parse<System.Windows.LineStackingStrategy>(strategy.Value);
+                text.Measure(new System.Windows.Size(108, double.PositiveInfinity));
+                height = text.DesiredSize.Height;
+            });
+            thread.SetApartmentState(System.Threading.ApartmentState.STA);
+            thread.Start();
+            Assert.True(thread.Join(30000));
+            Assert.True(height >= 2 * Number("LineHeight") - 0.5, "the name takes " + height + ", one line");
+        }
+
         /// <summary>The Lighting Hold picker is capped at its widest option
         /// in the language, so in English its reset stands in the column of
         /// the card's resets. A row asks for its picker's cap, and the 534

@@ -74,4 +74,81 @@ namespace PadForge.Tests
             Assert.Empty(LowerWords(value));
         }
     }
+
+    /// <summary>
+    /// A key's legend in the key lights picture is whole. Num Lock's "NumLk"
+    /// is wider at the picture's legend size than its key, and was cut to
+    /// "Num…" where every other key showed its legend (seen in the 6.1.0
+    /// screenshots). A legend wider than its key is drawn smaller to fit,
+    /// and a pick, which draws the key's edge, does not change its size.
+    /// </summary>
+    [Collection("WpfApplicationSingleton")]
+    public class KeyLightsLegendTests
+    {
+        private static IEnumerable<T> Under<T>(DependencyObject root) where T : DependencyObject
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = VisualTreeHelper.GetChild(root, i);
+                if (child is T match) yield return match;
+                foreach (var below in Under<T>(child)) yield return below;
+            }
+        }
+
+        [Fact]
+        public void ALongLegendIsDrawnWholeInsideItsKey()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var map = new LightMap(new[]
+                {
+                    new LightInfo(0, LightKind.Key, 0x29, LightKeySource.Device),   // Esc
+                    new LightInfo(1, LightKind.Key, 0x53, LightKeySource.Device),   // Num Lock
+                    new LightInfo(2, LightKind.Key, 0x04, LightKeySource.Device),   // A
+                    new LightInfo(3, LightKind.Key, 0x59, LightKeySource.Device),   // keypad 1
+                });
+                var card = new KeyColorsCardViewModel();
+                card.Attach(new DeviceSlotConfig(), map, new[] { new ShiftLayerInfo { LayerMask = "Base", LayerName = "Base" } });
+                var view = new KeyLightsView { Source = card };
+                var window = new Window
+                {
+                    Content = view, Width = 900, Height = 400, ShowActivated = false, ShowInTaskbar = false,
+                    Left = -10000, Top = -10000, WindowStyle = WindowStyle.None,
+                };
+                try
+                {
+                    window.Show();
+                    dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                    window.UpdateLayout();
+
+                    var legend = Under<TextBlock>(view).Single(t => t.Text == "NumLk");
+                    var key = Under<PadForge.Controls.ClickBorder>(view).Single(b => Under<TextBlock>(b).Contains(legend));
+                    double whole = new FormattedText(legend.Text, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
+                        new Typeface(legend.FontFamily, legend.FontStyle, legend.FontWeight, legend.FontStretch),
+                        legend.FontSize, Brushes.Black, 1.0).Width;
+                    Assert.True(whole > key.ActualWidth - KeyLightsView.LegendInset,
+                        $"control: NumLk ({whole:0.0}) fits its key ({key.ActualWidth:0.0}) at the legend's size, so this test shows nothing");
+                    // Laid out at its whole width, then drawn inside the key.
+                    // Layout rounding takes up to half a unit off a width.
+                    Assert.True(legend.ActualWidth >= whole - 0.5, $"NumLk was given {legend.ActualWidth:0.0} of its {whole:0.0}");
+                    var drawn = legend.TransformToAncestor(key).TransformBounds(new Rect(legend.RenderSize));
+                    Assert.True(drawn.Left >= -0.01 && drawn.Right <= key.ActualWidth + 0.01, $"NumLk stands at {drawn} in a key {key.ActualWidth:0.0} wide");
+
+                    // A pick draws the key's edge and keeps the legend's size.
+                    double before = drawn.Width;
+                    card.SetSelection(new[] { 1 });
+                    dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                    window.UpdateLayout();
+                    double picked = legend.TransformToAncestor(key).TransformBounds(new Rect(legend.RenderSize)).Width;
+                    Assert.Equal(before, picked, 3);
+
+                    // A legend that fits keeps the legend size.
+                    var esc = Under<TextBlock>(view).Single(t => t.Text == "Esc");
+                    var escKey = Under<PadForge.Controls.ClickBorder>(view).Single(b => Under<TextBlock>(b).Contains(esc));
+                    Assert.Equal(esc.ActualWidth, esc.TransformToAncestor(escKey).TransformBounds(new Rect(esc.RenderSize)).Width, 3);
+                }
+                finally { window.Close(); }
+            }, TimeSpan.FromMinutes(2), "The key lights legend test timed out.");
+        }
+    }
 }

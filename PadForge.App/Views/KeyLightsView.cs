@@ -60,6 +60,10 @@ namespace PadForge.Views
 
         private const double ChipHeight = 26, ChipGap = 6, ChipMinWidth = 56, LegendSize = 10;
 
+        /// <summary>How much narrower than its key a legend's room is: a
+        /// picked key's edge on each side.</summary>
+        internal const double LegendInset = 4;
+
         private const int WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101, WM_SYSKEYDOWN = 0x0104, WM_SYSKEYUP = 0x0105;
         private const int VK_TAB = 0x09, VK_SNAPSHOT = 0x2C;
 
@@ -406,13 +410,25 @@ namespace PadForge.Views
         {
             bool big = chip || light.Kind is LightKind.Key or LightKind.Zone;
             string legend = _card.LegendOf(index) ?? Legend(light, layout, edgeNumber);
+            // A legend wider than its key is drawn smaller to fit, as a
+            // board prints a long legend smaller: cut, Num Lock's read
+            // "Num…" where every other key showed its whole legend. The
+            // room is the face inside a picked key's 2 edge, so a pick
+            // never changes the legend's size.
             var text = new TextBlock
             {
                 Text = big ? legend : string.Empty,
                 FontSize = LegendSize,
+                IsHitTestVisible = false,
+            };
+            var fit = new Viewbox
+            {
+                Child = text,
+                Stretch = Stretch.Uniform,
+                StretchDirection = StretchDirection.DownOnly,
+                MaxWidth = Math.Max(0, box.Width - LegendInset),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
-                TextTrimming = TextTrimming.CharacterEllipsis,
                 IsHitTestVisible = false,
             };
             var order = new TextBlock
@@ -425,7 +441,7 @@ namespace PadForge.Views
                 Visibility = Visibility.Collapsed,
             };
             var face = new Grid();
-            face.Children.Add(text);
+            face.Children.Add(fit);
             face.Children.Add(order);
             var border = new ClickBorder
             {

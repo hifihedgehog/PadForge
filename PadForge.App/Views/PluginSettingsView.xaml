@@ -44,11 +44,15 @@
                 </DataTrigger>
             </Style.Triggers>
         </Style>
+        <!-- A switch's or a button's words, under its row from the control
+             column to the card's edge, as the Extras page's row notes stand
+             (ExtraRowNote). Beside the control they pushed it to the end of
+             the row's reach, so a card's switches stood in two columns and
+             the words wrapped in what the reach left. -->
         <Style x:Key="PluginNote" TargetType="TextBlock">
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="0,0,14,0"/>
+            <Setter Property="Margin" Value="{Binding NoteMargin, ElementName=Root}"/>
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
         </Style>
         <Style x:Key="PluginButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
@@ -164,50 +168,63 @@
                         <Setter Property="ContentTemplate">
                             <Setter.Value>
                                 <DataTemplate>
-                                    <controls:SettingRow MinHeight="50" ToolTip="{Binding HoverHelp}">
-                                        <TextBlock Style="{StaticResource PluginLabel}" Text="{Binding Name}"/>
-                                        <TextBlock Style="{StaticResource PluginNote}" Text="{Binding Help}" controls:SettingRow.Fills="True"
+                                    <StackPanel>
+                                        <controls:SettingRow MinHeight="50" ToolTip="{Binding HoverHelp}">
+                                            <TextBlock Style="{StaticResource PluginLabel}" Text="{Binding Name}"/>
+                                            <ContentControl Content="{Binding}" Focusable="False" IsTabStop="False" VerticalAlignment="Center">
+                                                <ContentControl.Style>
+                                                    <Style TargetType="ContentControl">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding KindWord}" Value="switch">
+                                                                <Setter Property="ContentTemplate" Value="{StaticResource KindSwitch}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding KindWord}" Value="number">
+                                                                <Setter Property="ContentTemplate" Value="{StaticResource KindNumber}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding KindWord}" Value="choice">
+                                                                <Setter Property="ContentTemplate" Value="{StaticResource KindChoice}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding KindWord}" Value="text">
+                                                                <Setter Property="ContentTemplate" Value="{StaticResource KindText}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding KindWord}" Value="status">
+                                                                <Setter Property="ContentTemplate" Value="{StaticResource KindStatus}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding KindWord}" Value="button">
+                                                                <Setter Property="ContentTemplate" Value="{StaticResource KindButton}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding KindWord}" Value="pad">
+                                                                <Setter Property="ContentTemplate" Value="{StaticResource KindPad}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding KindWord}" Value="input">
+                                                                <Setter Property="ContentTemplate" Value="{StaticResource KindInput}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ContentControl.Style>
+                                            </ContentControl>
+                                            <reset:SettingResetButton Command="{Binding ResetCommand}" SettingLabel="{Binding Name}"
+                                                                      Visibility="{Binding CanReset, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                        </controls:SettingRow>
+                                        <TextBlock Style="{StaticResource PluginNote}" Text="{Binding Help}"
                                                    Visibility="{Binding HelpInRow, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                        <ContentControl Content="{Binding}" Focusable="False" IsTabStop="False" VerticalAlignment="Center">
-                                            <ContentControl.Style>
-                                                <Style TargetType="ContentControl">
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding KindWord}" Value="switch">
-                                                            <Setter Property="ContentTemplate" Value="{StaticResource KindSwitch}"/>
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding KindWord}" Value="number">
-                                                            <Setter Property="ContentTemplate" Value="{StaticResource KindNumber}"/>
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding KindWord}" Value="choice">
-                                                            <Setter Property="ContentTemplate" Value="{StaticResource KindChoice}"/>
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding KindWord}" Value="text">
-                                                            <Setter Property="ContentTemplate" Value="{StaticResource KindText}"/>
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding KindWord}" Value="status">
-                                                            <Setter Property="ContentTemplate" Value="{StaticResource KindStatus}"/>
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding KindWord}" Value="button">
-                                                            <Setter Property="ContentTemplate" Value="{StaticResource KindButton}"/>
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding KindWord}" Value="pad">
-                                                            <Setter Property="ContentTemplate" Value="{StaticResource KindPad}"/>
-                                                        </DataTrigger>
-                                                        <DataTrigger Binding="{Binding KindWord}" Value="input">
-                                                            <Setter Property="ContentTemplate" Value="{StaticResource KindInput}"/>
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </ContentControl.Style>
-                                        </ContentControl>
-                                        <reset:SettingResetButton Command="{Binding ResetCommand}" SettingLabel="{Binding Name}"
-                                                                  Visibility="{Binding CanReset, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                    </controls:SettingRow>
+                                    </StackPanel>
                                 </DataTemplate>
                             </Setter.Value>
                         </Setter>
                         <Setter Property="Visibility" Value="{Binding IsShown, Converter={StaticResource BoolToVisibilityConverter}}"/>
                         <Style.Triggers>
+                            <!-- A status with no line yet is not drawn: its name
+                                 alone stood beside nothing, as the Test
+                                 Controller's Reads per Second does while it is
+                                 off. -->
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding KindWord}" Value="status"/>
+                                    <Condition Binding="{Binding StatusText}" Value=""/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </MultiDataTrigger>
                             <!-- A paragraph runs the row's width. -->
                             <DataTrigger Binding="{Binding KindWord}" Value="help">
                                 <Setter Property="ContentTemplate">

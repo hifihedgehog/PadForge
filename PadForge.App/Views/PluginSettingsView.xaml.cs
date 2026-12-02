@@ -12,7 +12,12 @@ namespace PadForge.Views
     public partial class PluginSettingsView : UserControl
     {
         public static readonly DependencyProperty LabelWidthProperty = DependencyProperty.Register(
-            nameof(LabelWidth), typeof(double), typeof(PluginSettingsView), new PropertyMetadata(260.0));
+            nameof(LabelWidth), typeof(double), typeof(PluginSettingsView), new PropertyMetadata(260.0, OnLabelWidthChanged));
+
+        private static readonly DependencyPropertyKey NoteMarginKey = DependencyProperty.RegisterReadOnly(
+            nameof(NoteMargin), typeof(Thickness), typeof(PluginSettingsView), new PropertyMetadata(NoteMarginFor(260.0)));
+
+        public static readonly DependencyProperty NoteMarginProperty = NoteMarginKey.DependencyProperty;
 
         public static readonly DependencyProperty CompactMarginProperty = DependencyProperty.Register(
             nameof(CompactMargin), typeof(Thickness), typeof(PluginSettingsView), new PropertyMetadata(new Thickness(272, 0, 0, 0)));
@@ -26,6 +31,17 @@ namespace PadForge.Views
             get => (double)GetValue(LabelWidthProperty);
             set => SetValue(LabelWidthProperty, value);
         }
+
+        /// <summary>Where a switch's or a button's words stand under its row:
+        /// from the control column, the label's width and the 12 after it,
+        /// as the Extras page's row notes do, 4 up into the row's foot and
+        /// 10 over the next row.</summary>
+        public Thickness NoteMargin => (Thickness)GetValue(NoteMarginProperty);
+
+        internal static Thickness NoteMarginFor(double labelWidth) => new(labelWidth + 12, -4, 12, 10);
+
+        private static void OnLabelWidthChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+            => d.SetValue(NoteMarginKey, NoteMarginFor((double)e.NewValue));
 
         /// <summary>Where a compact row starts: under the controls on the
         /// Plugins page, at the card's edge on the device panel.</summary>

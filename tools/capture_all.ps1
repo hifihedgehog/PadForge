@@ -1841,6 +1841,87 @@ $script:SyntheticGuids = @(
     "fafa1111-2222-3333-4444-555566667777"   # Novint Falcon
 )
 
+# The synthetic rows that carry a serial, by GUID, with the identity STEP 0
+# gives them. Each serial is an RFC 7042 documentation address, which belongs
+# to no real pad. STEP 0 builds the two rows from here, and a run that
+# reuses a staged file (tail mode, the Direct path of an -Only run) gives a
+# real row of the same identity the same serial (Set-StandInSerial). The
+# DualShock 3's is bare hex, the form PadForge records for one paired
+# through BthPS3. The DualSense's is dashed, the form SDL gives its serial
+# (SDL_hidapi_ps5.c), and it parses as a Bluetooth address, which the Quick
+# Charge row needs (DeviceRowViewModel.ComputeShowQuickCharge).
+$script:StandInSerials = @{
+    "ffff1111-2222-3333-4444-555566667777" = @{ Name = "DualShock 3"; Vid = "1356"; ProdId = "616"; Serial = "00005e005302" }
+    "bbbb2222-3333-4444-5555-666677778888" = @{ Name = "DualSense Wireless Controller"; Vid = "1356"; ProdId = "3302"; Serial = "00-00-5e-00-53-01" }
+}
+
+# A real device row stands in the frames its synthetic row was made for when
+# STEP 0 keeps the real row in the synthetic's place, and a synthetic row
+# that carries a serial is made for a frame that shows it: the Details card
+# of devices-dossier showed the owner's DualShock 3 address in the 6.1.0 run.
+# So every real row of that identity, any row but the synthetic's own GUID,
+# takes the synthetic's documentation serial. It is given the run's copy of
+# the settings file only: STEP 0's injection and the reused-file block, both
+# after the owner's file went to the backup, which keeps its own. A row
+# with no serial, or with this one already, is left as it is, so a second
+# pass changes nothing. Returns how many rows took the serial.
+function Set-StandInSerial {
+    param($DevicesNode, [string]$Vid, [string]$ProdId, [string]$Name, [string]$Serial, [string]$OwnGuid)
+    $changed = 0
+    if ($null -eq $DevicesNode -or -not $Serial) { return $changed }
+    foreach ($realRow in $DevicesNode.SelectNodes("Device")) {
+        $rg = $realRow.SelectSingleNode("InstanceGuid")
+        $rv = $realRow.SelectSingleNode("VendorId"); $rp = $realRow.SelectSingleNode("ProdId")
+        $rn = $realRow.SelectSingleNode("ProductName"); $rs = $realRow.SelectSingleNode("SerialNumber")
+        if ($null -eq $rg -or $null -eq $rv -or $null -eq $rp -or $null -eq $rn -or $null -eq $rs) { continue }
+        if ($rg.InnerText -eq $OwnGuid) { continue }
+        if ($rv.InnerText -ne $Vid -or $rp.InnerText -ne $ProdId -or $rn.InnerText -ne $Name) { continue }
+        if (-not $rs.InnerText.Trim() -or $rs.InnerText -eq $Serial) { continue }
+        $rs.InnerText = $Serial
+        $changed++
+        Write-Host ("  (real '{0}' shows the documentation serial in this run's copy)" -f $Name)
+    }
+    return $changed
+}
+
+# Two named NFC tags (#150), so the NFC reader's Test Inputs card lists
+# named tags above its Any NFC Tag row (nfc-live-preview), as the docs show
+# it, and Register / Manage NFC Tags opens on them. The shape is
+# AppSettingsData.NfcTags: a Tag per tag, its Uid, Name and Button as
+# attributes, buttons from 1, since 0 is Any NFC Tag (NfcTagRegistry). The
+# UIDs are made up, seven bytes as an NTAG's are. The list replaces whatever
+# the file held, so no tag of the owner's reaches a frame, and a list that
+# already holds just these two is left as it is. STEP 0 and the reused-file
+# block call it on the run's copy, after the owner's file went to the
+# backup. True when it changed the list.
+$script:StagedNfcTags = @(
+    @{ Uid = "04A1B2C3D4E580"; Name = "Living Room Card"; Button = "1" },
+    @{ Uid = "04C5D6E7F80180"; Name = "Desk Figure"; Button = "2" }
+)
+function Set-StagedNfcTags {
+    param($Doc, $AppSettings)
+    if ($null -eq $Doc -or $null -eq $AppSettings) { return $false }
+    $list = $AppSettings.SelectSingleNode("NfcTags")
+    if ($list) {
+        $now = @($list.SelectNodes("Tag") | ForEach-Object { "{0}|{1}|{2}" -f $_.GetAttribute("Uid"), $_.GetAttribute("Name"), $_.GetAttribute("Button") })
+        $want = @($script:StagedNfcTags | ForEach-Object { "{0}|{1}|{2}" -f $_.Uid, $_.Name, $_.Button })
+        if ($list.ChildNodes.Count -eq $want.Count -and (($now -join "`n") -eq ($want -join "`n"))) { return $false }
+    } else {
+        $list = $Doc.CreateElement("NfcTags")
+        $AppSettings.AppendChild($list) | Out-Null
+    }
+    $list.RemoveAll()
+    foreach ($t in $script:StagedNfcTags) {
+        $tagEl = $Doc.CreateElement("Tag")
+        $tagEl.SetAttribute("Uid", $t.Uid)
+        $tagEl.SetAttribute("Name", $t.Name)
+        $tagEl.SetAttribute("Button", $t.Button)
+        $list.AppendChild($tagEl) | Out-Null
+    }
+    Write-Host "  Set two named NFC tags"
+    return $true
+}
+
 # A synthetic device row stands in for hardware nobody plugged in, so it may
 # not carry a real device's serial or SDL GUID. On 2026-10-08 the published
 # analog keyboard, NFC reader and MIDI keyboard shots showed the owner's Steam
@@ -4215,26 +4296,13 @@ try {
             if ($null -ne $vn -and $null -ne $pn -and $null -ne $nn -and
                 (Test-DeviceIdentityExists $vn.InnerText $pn.InnerText $nn.InnerText $g)) {
                 foreach ($old in $left) { [void]$devicesNode.RemoveChild($old) }
-                # The real row stands in the frames the synthetic row was
-                # made for, and a synthetic row that carries a serial is made
-                # for a frame that shows it: the Details card of
-                # devices-dossier showed the owner's DualShock 3 address in
-                # the 6.1.0 run. In this run's copy the real row takes the
-                # synthetic row's documentation address. The owner's file
-                # keeps its own, restored in STEP 4.
+                # The real row stands in this synthetic row's frames, so it
+                # takes the synthetic's documentation serial where it carries
+                # one (Set-StandInSerial).
                 $docSerial = $node.SelectSingleNode("SerialNumber")
-                if ($null -ne $docSerial -and $docSerial.InnerText.Trim()) {
-                    foreach ($realRow in $devicesNode.SelectNodes("Device")) {
-                        $rg = $realRow.SelectSingleNode("InstanceGuid")
-                        $rv = $realRow.SelectSingleNode("VendorId"); $rp = $realRow.SelectSingleNode("ProdId")
-                        $rn = $realRow.SelectSingleNode("ProductName"); $rs = $realRow.SelectSingleNode("SerialNumber")
-                        if ($null -eq $rg -or $null -eq $rv -or $null -eq $rp -or $null -eq $rn -or $null -eq $rs) { continue }
-                        if ($rg.InnerText -eq $g) { continue }
-                        if ($rv.InnerText -ne $vn.InnerText -or $rp.InnerText -ne $pn.InnerText -or $rn.InnerText -ne $nn.InnerText) { continue }
-                        if (-not $rs.InnerText.Trim()) { continue }
-                        $rs.InnerText = $docSerial.InnerText
-                        Write-Host ("  (real '{0}' shows the documentation serial in this run's copy)" -f $nn.InnerText)
-                    }
+                if ($null -ne $docSerial) {
+                    [void](Set-StandInSerial -DevicesNode $devicesNode -Vid $vn.InnerText -ProdId $pn.InnerText `
+                        -Name $nn.InnerText -Serial $docSerial.InnerText.Trim() -OwnGuid $g)
                 }
                 if ($left.Count -gt 0) {
                     Write-Host ("  (real '{0}' already enumerated, the synthetic row an earlier run left is removed)" -f $nn.InnerText)
@@ -4358,15 +4426,14 @@ try {
         # "PLAYSTATION(R)3 Controller" is a Windows HID string the app no
         # longer shows, and four shots shipped with it. A machine with a
         # cached DualShock 3 keeps its real record, which the dedupe below
-        # prefers.
-        $ds3 = New-WiiDevice "ffff1111-2222-3333-4444-555566667777" "DualShock 3" 1356 616 "\\?\bthps3bus#{53f88889-1aaf-4353-a047-556b69ec6da6}&dev&vid_054c&pid_0268#a&dummy&1&bt"
+        # prefers. Its identity and serial are $script:StandInSerials'.
+        $ds3Id = $script:StandInSerials["ffff1111-2222-3333-4444-555566667777"]
+        $ds3 = New-WiiDevice "ffff1111-2222-3333-4444-555566667777" $ds3Id.Name ([int]$ds3Id.Vid) ([int]$ds3Id.ProdId) "\\?\bthps3bus#{53f88889-1aaf-4353-a047-556b69ec6da6}&dev&vid_054c&pid_0268#a&dummy&1&bt"
         $n = $ds3.SelectSingleNode("HasGyro"); if ($n) { $n.InnerText = "true" }
         $n = $ds3.SelectSingleNode("HasAccel"); if ($n) { $n.InnerText = "true" }
-        # The Details card's Serial Number row needs a serial. RFC 7042 sets
-        # 00-00-5E-00-53-00 through -FF aside for documentation, so this
-        # address belongs to no real pad. Bare hex, the form PadForge records
-        # for a DualShock 3 paired through BthPS3.
-        $n = $ds3.SelectSingleNode("SerialNumber"); if ($n) { $n.InnerText = "00005e005302" }
+        # The Details card's Serial Number row needs a serial, a
+        # documentation address ($script:StandInSerials).
+        $n = $ds3.SelectSingleNode("SerialNumber"); if ($n) { $n.InnerText = $ds3Id.Serial }
         Add-DeviceOnce $ds3
         # Steam Controller 2015 (#202 haptic high-tone + #209 home-LED steam
         # lane): VID 0x28DE PID 0x1102 trips IsSteamController2015 and the
@@ -4421,16 +4488,16 @@ try {
         #
         # DualSense: gyro + accel + touchpad true so every conditional tab
         # on the Pad page realizes.
-        $ds5 = New-WiiDevice "bbbb2222-3333-4444-5555-666677778888" "DualSense Wireless Controller" 1356 3302 "HID\VID_054C&PID_0CE6\dummy"
+        $ds5Id = $script:StandInSerials["bbbb2222-3333-4444-5555-666677778888"]
+        $ds5 = New-WiiDevice "bbbb2222-3333-4444-5555-666677778888" $ds5Id.Name ([int]$ds5Id.Vid) ([int]$ds5Id.ProdId) "HID\VID_054C&PID_0CE6\dummy"
         foreach ($f in @("HasGyro", "HasAccel", "HasTouchpad")) {
             $n = $ds5.SelectSingleNode($f); if ($n) { $n.InnerText = "true" }
         }
         # devices-quick-charge needs the Quick Charge row, which draws only
         # for a Bluetooth path or a serial that parses as a Bluetooth address
-        # (DeviceRowViewModel.ComputeShowQuickCharge). An RFC 7042
-        # documentation address belongs to no real pad. Dashed, the form SDL
-        # gives a DualSense's serial (SDL_hidapi_ps5.c).
-        $n = $ds5.SelectSingleNode("SerialNumber"); if ($n) { $n.InnerText = "00-00-5e-00-53-01" }
+        # (DeviceRowViewModel.ComputeShowQuickCharge), a documentation
+        # address that parses as one ($script:StandInSerials).
+        $n = $ds5.SelectSingleNode("SerialNumber"); if ($n) { $n.InnerText = $ds5Id.Serial }
         Add-DeviceOnce $ds5
         # PlayStation Move (#277): VID 0x054C PID 0x03D5, motion-only wand.
         $move = New-WiiDevice "bbbb3333-3333-4444-5555-666677778888" "PlayStation Move Motion Controller" 1356 981 "HID\VID_054C&PID_03D5\dummy"
@@ -4812,28 +4879,8 @@ if ($appSettings) {
     $twNode.InnerText = "true"
     Write-Host "  Set EnableTwitchChat=true"
 
-    # Two named NFC tags (#150), so the NFC reader's Test Inputs card lists
-    # named tags above its Any NFC Tag row (nfc-live-preview), as the docs
-    # show it. The shape is AppSettingsData.NfcTags: a Tag per tag, its Uid,
-    # Name and Button as attributes, buttons from 1, since 0 is Any NFC Tag
-    # (NfcTagRegistry). The UIDs are made up, seven bytes as an NTAG's are,
-    # and the list replaces whatever the file held, so no tag of the owner's
-    # reaches a frame. The owner's tags ride the backup and are restored in
-    # STEP 4.
-    $nfcList = $appSettings.SelectSingleNode("NfcTags")
-    if (-not $nfcList) {
-        $nfcList = $xml.CreateElement("NfcTags")
-        $appSettings.AppendChild($nfcList) | Out-Null
-    }
-    $nfcList.RemoveAll()
-    foreach ($nt in @(@("04A1B2C3D4E580", "Living Room Card", "1"), @("04C5D6E7F80180", "Desk Figure", "2"))) {
-        $tagEl = $xml.CreateElement("Tag")
-        $tagEl.SetAttribute("Uid", $nt[0])
-        $tagEl.SetAttribute("Name", $nt[1])
-        $tagEl.SetAttribute("Button", $nt[2])
-        $nfcList.AppendChild($tagEl) | Out-Null
-    }
-    Write-Host "  Set two named NFC tags"
+    # Two named NFC tags, in place of any the file held (Set-StagedNfcTags).
+    [void](Set-StagedNfcTags -Doc $xml -AppSettings $appSettings)
 
     # One custom telemetry format (#531), so the Custom Formats window opens
     # on a format with its fields rather than an empty list. The shape is
@@ -4895,6 +4942,18 @@ if (-not $script:doSetup) {
     }
     $tApp = $tx.PadForgeSettings.SelectSingleNode("AppSettings")
     if ($tApp) {
+        # What STEP 0 now writes and a file an earlier staging saved can lack:
+        # a real row's documentation serial where it stands in for a synthetic
+        # row that carries one, and the two named NFC tags. Both leave a file
+        # that already has them as it is. This is the run's copy: the owner's
+        # file went to the backup before the snapshot or the staged file was
+        # put in its place.
+        $tDevices = $tx.PadForgeSettings.SelectSingleNode("Devices")
+        foreach ($sg in $script:StandInSerials.Keys) {
+            $si = $script:StandInSerials[$sg]
+            [void](Set-StandInSerial -DevicesNode $tDevices -Vid $si.Vid -ProdId $si.ProdId -Name $si.Name -Serial $si.Serial -OwnGuid $sg)
+        }
+        [void](Set-StagedNfcTags -Doc $tx -AppSettings $tApp)
         $tNode = $tApp.SelectSingleNode("Use2DControllerView")
         if (-not $tNode) {
             $tNode = $tx.CreateElement("Use2DControllerView")

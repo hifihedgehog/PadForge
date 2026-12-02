@@ -64,6 +64,7 @@ namespace PadForge.Search
                     return;
                 case SearchTarget.Controller:
                     _openSlot((int)result.Payload);
+                    FocusPad(takeFocus, section: false);
                     return;
                 case SearchTarget.AddController:
                     _openAddController();
@@ -86,6 +87,7 @@ namespace PadForge.Search
                     {
                         pad.OpenSection(PadViewModel.MacrosSection);
                         padVm.SelectedMacro = macro.Item2;
+                        FocusPad(takeFocus, section: true);
                     }
                     return;
                 }
@@ -119,8 +121,8 @@ namespace PadForge.Search
                     if (pad == null || (result.Pad ?? pad.DataContext as PadViewModel) is not PadViewModel padVm) return;
                     _selectNav("Pad" + (padVm.PadIndex + 1));
                     if (!ReferenceEquals(pad.DataContext, padVm)) return;
-                    if (entry.Kind == SearchKind.Section) { pad.OpenSection(entry.Section); return; }
-                    if (entry.Kind == SearchKind.Part) { pad.OpenTab(entry.Tab); return; }
+                    if (entry.Kind == SearchKind.Section) { pad.OpenSection(entry.Section); FocusPad(takeFocus, section: true); return; }
+                    if (entry.Kind == SearchKind.Part) { pad.OpenTab(entry.Tab); FocusPad(takeFocus, section: true); return; }
                     if (entry.Tab >= 0) pad.OpenTab(entry.Tab);
                     break;
                 case SearchPage.Settings:
@@ -148,6 +150,20 @@ namespace PadForge.Search
             }
             var page = _pageOf(entry.Page);
             page?.Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() => Land(result, page, takeFocus, ring)));
+        }
+
+        /// <summary>Search closed and took the result line that had the
+        /// focus with it. A controller, a section or a part of a controller's
+        /// page opened from the keyboard takes the focus: the page's first
+        /// control, or with <paramref name="section"/> the first control of
+        /// the section that shows. A click, and an assistant's show
+        /// (<paramref name="takeFocus"/> false), leave it where it
+        /// is.</summary>
+        private void FocusPad(bool takeFocus, bool section)
+        {
+            if (!takeFocus || !PadPage.KeyboardWasLast() || _pageOf(SearchPage.Pad) is not PadPage pad) return;
+            if (section) pad.TakeSectionFocus();
+            else pad.TakeFocus();
         }
 
         /// <summary>Opens a controller's mapping row for a program's plain
@@ -191,9 +207,11 @@ namespace PadForge.Search
                 _service.Locator.Reset();
                 label = _service.Locator.Find(entry, _service.Index);
             }
-            if (label == null) return;
+            // A place not found on a controller page leaves the focus in the
+            // section that opened, as a section's own result does.
+            if (label == null) { if (page is PadPage) FocusPad(takeFocus, section: true); return; }
             var target = SearchLocator.TargetOf(label, entry);
-            if (target == null) return;
+            if (target == null) { if (page is PadPage) FocusPad(takeFocus, section: true); return; }
             OpenFolds(target, page);
             page.Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
             {

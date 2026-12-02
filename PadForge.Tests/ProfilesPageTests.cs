@@ -306,8 +306,8 @@ namespace PadForge.Tests
             string code = ExtrasPageTests.RepoText("PadForge.App", "Views", "ProfilesPage.xaml.cs");
             Assert.Contains("public event EventHandler<int> ControllerOpenRequested;", code, StringComparison.Ordinal);
             Assert.Contains("ControllerOpenRequested?.Invoke(this, controller.Slot);", code, StringComparison.Ordinal);
-            Assert.Contains("ProfilesPageView.ControllerOpenRequested += (s, slotIndex) => NavigateToSlot(slotIndex);",
-                ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs"), StringComparison.Ordinal);
+            Assert.Matches(@"ProfilesPageView\.ControllerOpenRequested \+= \(s, slotIndex\) =>\s*\{\s*NavigateToSlot\(slotIndex\);",
+                ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs"));
         }
 
         /// <summary>The active card is lit, as the board draws it: an ember

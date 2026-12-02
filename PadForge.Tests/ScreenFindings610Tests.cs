@@ -489,6 +489,52 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>A control inside a section that opens another section,
+        /// as a sound row's Open Macro does, leaves the focus inside the
+        /// section it opens when a key pressed it.</summary>
+        [Fact]
+        public void AKeyThatOpensAnotherSectionFromInsideOne_KeepsTheFocusInIt()
+        {
+            WithPage((vm, page, window, dispatcher) =>
+            {
+                var tabs = (TabControl)page.FindName("SectionTabs");
+                var picture = (RadioButton)page.FindName("TabController");
+                picture.Focus();
+                Assert.Same(picture, FocusManager.GetFocusedElement(window));
+                PadPage.KeyboardWasLastForTest = () => true;
+                try
+                {
+                    vm.SelectedConfigTab = PadViewModel.MacrosTabIndex;
+                    PageRenderDump.Settle(dispatcher);
+                    Assert.Equal(PadViewModel.MacrosSection, vm.SelectedSection);
+                    var at = FocusManager.GetFocusedElement(window);
+                    Assert.True(at is Visual v && v.IsDescendantOf((Visual)tabs.SelectedContent),
+                        "the focus is on " + Describe(at) + ", outside the section");
+                }
+                finally
+                {
+                    PadPage.KeyboardWasLastForTest = null;
+                }
+            });
+        }
+
+        /// <summary>The Profiles page's controller picture and the Overlays
+        /// page's link to Macros &amp; Menus open a controller page from
+        /// another page, and from the keyboard they hand it the focus: the
+        /// picture to the page, the link to the section it opens.</summary>
+        [Fact]
+        public void TheProfilesPictureAndTheOverlaysLink_GiveTheFocusToWhatTheyOpen()
+        {
+            string code = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs");
+            Assert.Matches(new Regex(@"ProfilesPageView\.ControllerOpenRequested \+= \(s, slotIndex\) =>\s*\{\s*NavigateToSlot\(slotIndex\);\s*if \(PadPage\.KeyboardWasLast\(\)\) PadPageView\.TakeFocus\(\);"), code);
+            int menus = code.IndexOf("private void OpenFirstControllerMenus()", StringComparison.Ordinal);
+            Assert.True(menus > 0);
+            string method = code.Substring(menus, code.IndexOf("\n        }", menus, StringComparison.Ordinal) - menus);
+            int open = method.IndexOf("NavigateToSlot(first.PadIndex);", StringComparison.Ordinal);
+            int focus = method.IndexOf("if (PadPage.KeyboardWasLast()) PadPageView.TakeSectionFocus();", StringComparison.Ordinal);
+            Assert.True(open > 0 && focus > open, "the Overlays link leaves the focus on the window");
+        }
+
         /// <summary>A controller made from the keyboard, by a first-run
         /// tile or by Add a Controller, and a Home card opened from the
         /// keyboard, hand the focus to the controller's page once it

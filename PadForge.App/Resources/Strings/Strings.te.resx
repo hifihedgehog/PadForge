@@ -1290,6 +1290,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>డ్రైవర్ ఫైల్</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>డ్రైవర్ ప్యాకేజీ</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge WinUSB డ్రైవర్ ప్యాకేజీ</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>విండోస్ WinUSB డ్రైవర్ పై ఉన్న కంట్రోలర్</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>PadForge డ్రైవర్ సైనింగ్ సర్టిఫికెట్</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>బ్లూటూత్</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>PadForge ఇతర WinUSB డ్రైవర్లు దీనితో సైన్ చేయబడ్డాయి.</value></data>

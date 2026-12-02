@@ -163,7 +163,7 @@ namespace PadForge.Services.TouchController
     }
 
     /// <summary>
-    /// The overlay lane's windows, as the Touch Controller's service drives
+    /// The overlay host's windows, as the Touch Controller's service drives
     /// them (#599). Every call comes on the interface's thread. Before a
     /// Show, before an Update that hides the pad and before a TakeDown, the
     /// service has let every control go on the device. The host drops its
@@ -201,7 +201,7 @@ namespace PadForge.Services.TouchController
     public sealed record TouchControllerArrangeRequest(TouchControllerPad Pad, TouchControllerDisplay Display, TouchControllerLook Look);
 
     /// <summary>
-    /// The arrange lane's surface, as the Touch Controller's service drives
+    /// The Arrange host's surface, as the Touch Controller's service drives
     /// it (#599). Calls come on the interface's thread.
     /// </summary>
     public interface ITouchControllerArrangeHost
@@ -220,7 +220,7 @@ namespace PadForge.Services.TouchController
         bool IsArranging { get; }
     }
 
-    /// <summary>The overlay host before the overlay lane's: it shows
+    /// <summary>The overlay host PadForge runs without windows: it shows
     /// nothing and lets go of the device on every call, so the service, the
     /// device and the macros run and are tested without windows.</summary>
     public sealed class NullTouchControllerOverlayHost : ITouchControllerOverlayHost
@@ -257,8 +257,8 @@ namespace PadForge.Services.TouchController
         }
     }
 
-    /// <summary>The arrange host before the arrange lane's: every Arrange
-    /// ends at once as a Cancel.</summary>
+    /// <summary>The Arrange host PadForge runs without windows: every
+    /// Arrange ends at once as a Cancel.</summary>
     public sealed class NullTouchControllerArrangeHost : ITouchControllerArrangeHost
     {
         public void Arrange(TouchControllerArrangeRequest request, Action<TouchControllerPad> done) => done?.Invoke(null);

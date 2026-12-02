@@ -1109,7 +1109,7 @@ namespace PadForge.Common.Input
 
                     // Trackpads. All three Valve drivers register the left
                     // pad as touchpad 0 and the right as touchpad 1, one
-                    // finger each (SDL_hidapi_steam.c 1654 / 1674,
+                    // finger each (SDL_hidapi_steam.c 1738 / 1758,
                     // _steamdeck.c 268 / 280, _steam_triton.c 269 / 281),
                     // and the slot's touch surface splits the same way:
                     // finger 0 is the left pad, finger 1 the right. A one-

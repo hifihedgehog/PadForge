@@ -27,9 +27,8 @@ namespace PadForge.Services.TouchController
     /// elsewhere: Windows hands a touch on a pixel of alpha 0 to the window
     /// below.
     ///
-    /// <para>Every window lives on one thread of its own that runs a plain
-    /// GetMessage loop, the arrangement the 2026-11-23 probe measured
-    /// (PROBES.md, route B). It reads WM_POINTERDOWN, UPDATE, UP and
+    /// <para>Every window lives on one thread of its own that runs its own
+    /// message loop (<see cref="Loop"/>). It reads WM_POINTERDOWN, UPDATE, UP and
     /// CAPTURECHANGED, answers each and every other pointer message with 0
     /// (WM_POINTERDOWN's page: a pointer message passed to DefWindowProc
     /// becomes a gesture or a mouse click, and consuming some and passing
@@ -244,9 +243,10 @@ namespace PadForge.Services.TouchController
                 }
                 // A hidden top-level window: it hears WM_DISPLAYCHANGE, which
                 // every top-level window is sent, while no pad is up. It is
-                // published before the queue is read, so a call posted while
-                // it was made is read here or wakes the loop.
-                Volatile.Write(ref _control, hwnd);
+                // published with a full fence before the queue is read, so
+                // the read cannot pass the publication, and a call posted
+                // while it was made is read here or wakes the loop.
+                Interlocked.Exchange(ref _control, hwnd);
                 Drain();
                 Loop();
             }
@@ -277,8 +277,9 @@ namespace PadForge.Services.TouchController
         /// </summary>
         private void Loop()
         {
-            _frameTimer = CreateWaitableTimerExW(IntPtr.Zero, null, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION, SYNCHRONIZE | TIMER_MODIFY_STATE);
-            if (_frameTimer == IntPtr.Zero)
+            _frameTimer = NoFrameTimerForTest ? IntPtr.Zero
+                : CreateWaitableTimerExW(IntPtr.Zero, null, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION, SYNCHRONIZE | TIMER_MODIFY_STATE);
+            if (_frameTimer == IntPtr.Zero && !NoFrameTimerForTest)
             {
                 // Before Windows 10 1803 a high-resolution timer cannot be
                 // made: an ordinary one waits to the system timer's tick.
@@ -564,6 +565,11 @@ namespace PadForge.Services.TouchController
             show?.Device.ReleaseAll();
             if (_control != IntPtr.Zero) KillTimer(_control, TimerId);
             _armedFor = long.MinValue;
+            // The drawing memory goes with the pad: the thread lives on
+            // while PadForge runs, and the next Show makes what it draws.
+            PadRenderer.ForgetThreadTargets();
+            OverlayArt.ForgetThreadTargets();
+            _part = Array.Empty<byte>();
         }
 
         /// <summary>Every touch on the controls dropped, routes and all; the
@@ -667,6 +673,9 @@ namespace PadForge.Services.TouchController
                     ReleaseCapture();
                 }
                 t_windows?.Remove(w.Hwnd);
+                // SetProp's page: every property a window was given is
+                // removed before the window is destroyed.
+                RemoveProp(w.Hwnd, TabletPenServiceProperty);
                 DestroyWindow(w.Hwnd);
                 w.Hwnd = IntPtr.Zero;
             }
@@ -1382,7 +1391,8 @@ namespace PadForge.Services.TouchController
         }
 
         /// <summary>One timer at the soonest deadline while a pad is up, none
-        /// while nothing is.</summary>
+        /// while nothing is. Without a frame timer the loop waits only in
+        /// GetMessage, so a waiting frame's deadline is one of them.</summary>
         private void Arm()
         {
             if (_control == IntPtr.Zero) return;
@@ -1397,6 +1407,7 @@ namespace PadForge.Services.TouchController
             if (_gripPressed && !_gripHolding) due = Math.Min(due, _gripDownAt + GripHoldMs);
             if (_menu != null && !_menuPressed) due = Math.Min(due, _menuUntil);
             if (_displaysDue != long.MinValue) due = Math.Min(due, _displaysDue);
+            if (_frameTimer == IntPtr.Zero && _frameDue != long.MinValue) due = Math.Min(due, _frameDue);
             var look = _show.Look;
             if (!_show.HiddenToGrip && _clusters.Count > 0)
             {
@@ -1432,6 +1443,24 @@ namespace PadForge.Services.TouchController
             if (!done.Wait(TimeSpan.FromSeconds(30))) throw new TimeoutException("The overlay's thread did not answer.");
             if (failure != null) throw new InvalidOperationException(failure.Message, failure);
         }
+
+        /// <summary>The touch thread's drawing memory: PadRenderer's and
+        /// OverlayArt's targets, PadRenderer's hit marks and the part
+        /// buffer's size in bytes.</summary>
+        internal (int RendererTargets, bool Marks, int ArtTargets, int PartBytes) DrawingKeptForTest()
+        {
+            var kept = (0, false, 0, 0);
+            OnThreadForTest(() =>
+            {
+                var (targets, marks) = PadRenderer.ThreadKeepsForTest();
+                kept = (targets, marks, OverlayArt.ThreadTargetsForTest(), _part.Length);
+            });
+            return kept;
+        }
+
+        /// <summary>Test seam: the loop makes no frame timer, as when both
+        /// CreateWaitableTimerExW calls fail. Set before the first call.</summary>
+        internal bool NoFrameTimerForTest;
 
         /// <summary>Waits until every call posted so far has run.</summary>
         internal void FlushForTest() => OnThreadForTest(() => { });

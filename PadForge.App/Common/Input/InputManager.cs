@@ -351,10 +351,11 @@ namespace PadForge.Common.Input
 
         /// <summary>Per-(slot, device, touchpad-pad-index) swipe-haptic
         /// travel accumulators (discussion #219), sibling of
-        /// <see cref="GestureContexts"/> with the same key and lifecycle:
-        /// lazily created on the polling thread inside
-        /// <see cref="UpdateGestureContexts"/>, dropped wholesale by
-        /// <see cref="ResetGestureContexts"/>, and dropped per key the
+        /// <see cref="GestureContexts"/> with the same key: lazily created
+        /// on the polling thread inside <see cref="UpdateGestureContexts"/>,
+        /// dropped wholesale by <see cref="ResetGestureContexts"/>, dropped
+        /// per device when the device goes offline
+        /// (<see cref="ForgetTouchpadHaptics"/>), and dropped per key the
         /// moment the pad's settings disable the feature so a re-enable
         /// starts from a fresh seed. Polling thread only.</summary>
         private readonly System.Collections.Concurrent.ConcurrentDictionary<(int Slot, System.Guid DeviceId, int PadIdx), Engine.Touchpad.SwipeHapticsState> SwipePulseStates
@@ -364,7 +365,8 @@ namespace PadForge.Common.Input
         /// haptics (#622). The same lifetime as
         /// <see cref="SwipePulseStates"/>: created on the polling thread,
         /// dropped when the pad's settings turn the feature off, while the
-        /// recorder captures the pad, and wholesale by
+        /// recorder captures the pad, when the device goes offline
+        /// (<see cref="ForgetTouchpadHaptics"/>), and wholesale by
         /// <see cref="ResetGestureContexts"/>.</summary>
         private readonly System.Collections.Concurrent.ConcurrentDictionary<(int Slot, System.Guid DeviceId, int PadIdx), Engine.Touchpad.ClickHapticsState> ClickPulseStates
             = new System.Collections.Concurrent.ConcurrentDictionary<(int, System.Guid, int), Engine.Touchpad.ClickHapticsState>();
@@ -3843,6 +3845,23 @@ namespace PadForge.Common.Input
                 HapticToneService.QueueTouchpadClick(ud.InstanceGuid, padIdx, amp);
             else if (TouchpadPulseService.IsSonyRumblePad(ud))
                 TouchpadPulseService.Pulse(slot, ud.InstanceGuid, amp);
+        }
+
+        /// <summary>Drops one device's swipe travel and click debounce on
+        /// every slot and pad when it goes offline (#622), so its next
+        /// arrival seeds them again: a pad held at the drop and let go by
+        /// the return plays no release click, and one let go at the drop
+        /// and held at the return plays no press. Runs once per drop. With
+        /// no haptic switch on anywhere both tables are empty and it returns
+        /// at once.</summary>
+        internal void ForgetTouchpadHaptics(System.Guid deviceGuid)
+        {
+            if (!ClickPulseStates.IsEmpty)
+                foreach (var entry in ClickPulseStates)
+                    if (entry.Key.DeviceId == deviceGuid) ClickPulseStates.TryRemove(entry.Key, out _);
+            if (!SwipePulseStates.IsEmpty)
+                foreach (var entry in SwipePulseStates)
+                    if (entry.Key.DeviceId == deviceGuid) SwipePulseStates.TryRemove(entry.Key, out _);
         }
 
         /// <summary>Drops every gesture context. Called on profile

@@ -128,6 +128,58 @@ namespace PadForge.Tests
             Assert.Same(otherRemote, got);
         }
 
+        /// <summary>A first-generation Flydigi receiver that arrives with its
+        /// pad off opens on its path, with no serial. When the pad is turned
+        /// on, the SDL fork learns its serial and connects the joystick again
+        /// under a new SDL id on the same path (SDL_hidapi_flydigi.c:1055-1058
+        /// at 50bbb8d7b4), as upstream SDL's PS4 dongle does when its pad
+        /// comes back (SDL_hidapi_ps4.c:1370-1388 at 878e0fc5d). When Step 1
+        /// sees the new joystick before the old row's debounce ends, the
+        /// arrival keeps the path row, with its assignments, and not the
+        /// first offline row of its model.</summary>
+        [Fact]
+        public void ASerialArrivingOnTheSamePath_KeepsThePathRow_WhileItsOldJoystickIsGone()
+        {
+            var otherPad = Row(Guid.NewGuid());
+            Guid pathKey = SdlDeviceWrapper.BuildInstanceGuid(Slot2, Vid, Pid, 0);
+            var pathRow = Row(pathKey, online: true);
+            pathRow.Device = new SdlDeviceWrapper { SdlInstanceId = 4 };
+            Assign(pathKey, 5);
+
+            var got = Arrive(new InputManager(), Slot2, RemoteA);
+
+            Assert.Same(pathRow, got);
+            Assert.Equal(pathKey, got.InstanceGuid);
+            Assert.Equal(Product, otherPad.ProductGuid);
+            Assert.NotEqual(pathKey, otherPad.InstanceGuid);
+            lock (SettingsManager.UserDevices.SyncRoot)
+                Assert.Equal(2, SettingsManager.UserDevices.Items.Count);
+            lock (SettingsManager.UserSettings.SyncRoot)
+            {
+                var us = Assert.Single(SettingsManager.UserSettings.Items);
+                Assert.Equal(pathKey, us.InstanceGuid);
+                Assert.Equal(5, us.MapTo);
+            }
+        }
+
+        /// <summary>The path row is taken only once its joystick has left
+        /// SDL's list: a row whose joystick SDL still lists is in use.</summary>
+        [Fact]
+        public void ThePathRow_IsNotTaken_WhileItsJoystickIsStillListed()
+        {
+            var otherPad = Row(Guid.NewGuid());
+            var pathRow = Row(SdlDeviceWrapper.BuildInstanceGuid(Slot2, Vid, Pid, 0), online: true);
+            pathRow.Device = new SdlDeviceWrapper { SdlInstanceId = 4 };
+
+            var got = new InputManager().FindOrCreateUserDevice(
+                SdlDeviceWrapper.BuildInstanceGuid(Slot2, Vid, Pid, 7, RemoteA),
+                Product, new HashSet<uint> { 4, 7 }, RemoteA,
+                SdlDeviceWrapper.BuildPathInstanceGuid(Slot2, Vid, Pid, RemoteA));
+
+            Assert.NotSame(pathRow, got);
+            Assert.Same(otherPad, got);
+        }
+
         [Fact]
         public void PathIdentity_OnlyForADeviceWithASerialAndAPathOfItsOwn()
         {

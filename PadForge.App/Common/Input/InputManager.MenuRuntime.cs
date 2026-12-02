@@ -117,11 +117,11 @@ namespace PadForge.Common.Input
             public string HostSigHotbar;
             public MappingSource SrcUp, SrcDown, SrcLeft, SrcRight;
             public MappingSource SrcX, SrcY, SrcEngage, SrcClick;
-            /// <summary>Opens With (#603): its one or two inputs, built from
-            /// the menu and rebuilt when one of its fields is replaced, and
-            /// its press state. A Radial Ring or a Touch Grid opens by it, and
-            /// a hotbar's Show or Hide reads it.</summary>
-            public readonly MenuOpenerState Opener = new();
+            /// <summary>Opens With (#603): its one or two inputs as this
+            /// device reads them, built from the menu and rebuilt when one of
+            /// its fields is replaced. A Radial Ring or a Touch Grid opens by
+            /// the slot's press of them (<see cref="MenuOpenerShared"/>), and
+            /// a hotbar's Show or Hide reads this device's press.</summary>
             public MenuOpenLeg OpenA, OpenB;
             public bool OpenSigInitialized;
             public string OpenSigDescriptor, OpenSigDevice, OpenSigAnd, OpenSigAndDevice;
@@ -152,6 +152,124 @@ namespace PadForge.Common.Input
         /// <summary>How long a context stays credible without a tick
         /// (poll hiccups ride through; a deleted menu expires).</summary>
         private const int MenuContextStaleMs = 250;
+
+        /// <summary>Opens With's press state for one Radial Ring or Touch
+        /// Grid on one slot (#603), kept as the Keyboard menu keeps its own,
+        /// one record per (slot, menu) (OskMenuRecord): the menu opens and
+        /// closes once for the slot, whichever of its controllers presses,
+        /// and each input counts as held while any controller that runs the
+        /// menu holds it (OnScreenKeyboard's LegHeld). The poll thread steps
+        /// it, and a device's removal marks that device's read as left. The
+        /// settings it was stepped for are kept, so an edit starts the press
+        /// over.</summary>
+        internal sealed class MenuOpenerShared
+        {
+            public readonly MenuOpenerState Opener = new();
+            public MenuDefinitionEntry Definition;
+            public string SigDescriptor, SigDevice, SigAnd, SigAndDevice;
+            public int SigThreshold;
+            public KeyboardOpenPress SigPress;
+            public long StampMs;
+            /// <summary>Each controller's latest read of the two inputs. An
+            /// array the poll thread replaces when it grows, so a device's
+            /// removal on another thread reads it safely.</summary>
+            public MenuOpenerRead[] Reads = Array.Empty<MenuOpenerRead>();
+        }
+
+        /// <summary>One controller's read of Opens With's two inputs. A read
+        /// older than <see cref="MenuContextStaleMs"/>, or one whose device
+        /// left, counts as let go. An "(Any Device)" input held when the
+        /// controller is first read waits for its release, as a menu's first
+        /// read does (MenuOpener.Step's Seen). An input recorded on a
+        /// controller never waits: every controller reads that one, and the
+        /// press state's own first read covers it.</summary>
+        internal sealed class MenuOpenerRead
+        {
+            public Guid Device;
+            public bool A, B, WaitA, WaitB;
+            public volatile bool Left;
+            public long StampMs;
+
+            public bool Live(long nowMs) => !Left && nowMs - StampMs <= MenuContextStaleMs;
+        }
+
+        private readonly ConcurrentDictionary<(int Slot, int MenuId), MenuOpenerShared> _menuOpeners = new();
+
+        /// <summary>Steps a ring's or a grid's Opens With for its slot
+        /// (#603): notes this device's read of the two inputs, ORs an
+        /// "(Any Device)" input across the controllers whose reads are live,
+        /// and steps the slot's one press state. An input recorded on a
+        /// controller reads that controller from every device's tick, so
+        /// this tick's read is its press. Each device's tick steps the state
+        /// with the reads known then, so a pass's later ticks see the same
+        /// press or a newer one, which MenuOpener.Step takes as the next
+        /// poll. <paramref name="hasB"/> is false for a single input, whose
+        /// <paramref name="b"/> is true. <paramref name="anyA"/> and
+        /// <paramref name="anyB"/> say an input is an "(Any Device)" one.
+        /// Returns whether the menu is open.</summary>
+        private bool StepSharedOpener(int slot, MenuDefinitionEntry def, Guid device, bool a, bool b, bool hasB,
+            bool anyA, bool anyB, bool layerOk, long nowMs)
+        {
+            var key = (slot, def.MenuId);
+            if (!_menuOpeners.TryGetValue(key, out var sh))
+                _menuOpeners[key] = sh = new MenuOpenerShared();
+            if (!ReferenceEquals(sh.Definition, def)
+                || !ReferenceEquals(sh.SigDescriptor, def.OpenDescriptor)
+                || !ReferenceEquals(sh.SigDevice, def.OpenDeviceGuid)
+                || !ReferenceEquals(sh.SigAnd, def.OpenAndDescriptor)
+                || !ReferenceEquals(sh.SigAndDevice, def.OpenAndDeviceGuid)
+                || sh.SigThreshold != def.OpenThreshold
+                || sh.SigPress != def.OpenPress)
+            {
+                sh.Definition = def;
+                sh.SigDescriptor = def.OpenDescriptor;
+                sh.SigDevice = def.OpenDeviceGuid;
+                sh.SigAnd = def.OpenAndDescriptor;
+                sh.SigAndDevice = def.OpenAndDeviceGuid;
+                sh.SigThreshold = def.OpenThreshold;
+                sh.SigPress = def.OpenPress;
+                sh.Opener.Reset();
+                sh.Reads = Array.Empty<MenuOpenerRead>();
+            }
+            sh.StampMs = nowMs;
+            var reads = sh.Reads;
+            MenuOpenerRead mine = null, free = null;
+            for (int i = 0; i < reads.Length; i++)
+            {
+                var r = reads[i];
+                if (r.Device == device) { mine = r; break; }
+                if (free == null && !r.Live(nowMs)) free = r;
+            }
+            bool first = mine == null || mine.Left;
+            if (mine == null)
+            {
+                mine = free;
+                if (mine == null)
+                {
+                    var grown = new MenuOpenerRead[reads.Length + 1];
+                    Array.Copy(reads, grown, reads.Length);
+                    grown[reads.Length] = mine = new MenuOpenerRead();
+                    sh.Reads = reads = grown;
+                }
+                mine.Device = device;
+            }
+            mine.WaitA = anyA && (first ? a : mine.WaitA && a);
+            mine.WaitB = hasB && anyB && (first ? b : mine.WaitB && b);
+            mine.A = a;
+            mine.B = b;
+            mine.StampMs = nowMs;
+            mine.Left = false;
+            bool heldA = a && !mine.WaitA, heldB = b && !mine.WaitB;
+            for (int i = 0; i < reads.Length; i++)
+            {
+                var r = reads[i];
+                if (!r.Live(nowMs)) continue;
+                heldA |= anyA && r.A && !r.WaitA;
+                heldB |= anyB && r.B && !r.WaitB;
+            }
+            return MenuOpener.Step(sh.Opener, def.OpenPress, KeyboardMenuDefaults.OpenPressMs(def),
+                heldA && heldB, layerOk, nowMs);
+        }
 
         /// <summary>Stay-open driver per (slot, menu) (#413). Every device
         /// assigned to the slot evaluates a layer-held menu, and at rest each
@@ -202,6 +320,10 @@ namespace PadForge.Common.Input
                 if (!IsCurrentMenuOwner(sets, kv.Key.Slot, kv.Key.MenuId)
                     || nowMs - kv.Value.StampMs > 10000)
                     _menuDrivers.TryRemove(kv.Key, out _);
+            foreach (var kv in _menuOpeners)
+                if (!IsCurrentMenuOwner(sets, kv.Key.Slot, kv.Key.MenuId)
+                    || nowMs - kv.Value.StampMs > 10000)
+                    _menuOpeners.TryRemove(kv.Key, out _);
             RemoveMenuDirectPresses(k => !IsCurrentMenuOwner(sets, k.Slot, k.MenuId));
             var overlay = _activeMenuOverlay;
             if (overlay != null && !IsCurrentMenuOwner(sets, overlay.Slot, overlay.Menu.MenuId, overlay.Menu))
@@ -220,6 +342,7 @@ namespace PadForge.Common.Input
         {
             MenuContexts.Clear();
             _menuDrivers.Clear();
+            _menuOpeners.Clear();
             InvalidateMenuContextsSnapshot();
             RemoveMenuDirectPresses(_ => true);
             _activeMenuOverlay = null;
@@ -242,6 +365,9 @@ namespace PadForge.Common.Input
             foreach (var kv in _menuDrivers)
                 if (kv.Key.Slot == slot)
                     _menuDrivers.TryRemove(kv.Key, out _);
+            foreach (var kv in _menuOpeners)
+                if (kv.Key.Slot == slot)
+                    _menuOpeners.TryRemove(kv.Key, out _);
             RemoveMenuDirectPresses(k => k.Slot == slot);
             var cur = _activeMenuOverlay;
             if (cur != null && cur.Slot == slot)
@@ -258,6 +384,7 @@ namespace PadForge.Common.Input
                     removed |= MenuContexts.TryRemove(kv.Key, out _);
             if (removed) InvalidateMenuContextsSnapshot();
             _menuDrivers.TryRemove((slot, menuId), out _);
+            _menuOpeners.TryRemove((slot, menuId), out _);
             RemoveMenuDirectPresses(k => k.Slot == slot && k.MenuId == menuId);
             var overlay = _activeMenuOverlay;
             if (overlay != null && overlay.Slot == slot && overlay.Menu?.MenuId == menuId)
@@ -411,6 +538,19 @@ namespace PadForge.Common.Input
             foreach (var kv in _menuDrivers)
                 if (kv.Value.Device == device)
                     _menuDrivers.TryRemove(kv.Key, out _);
+            // Opens With lets go of the device's press, and a ring or grid no
+            // controller reads any more starts over, as its contexts do.
+            long nowMs = MenuClock.NowMs;
+            foreach (var kv in _menuOpeners)
+            {
+                bool live = false;
+                foreach (var r in kv.Value.Reads)
+                {
+                    if (r.Device == device) r.Left = true;
+                    else live |= r.Live(nowMs);
+                }
+                if (!live) _menuOpeners.TryRemove(kv.Key, out _);
+            }
             RemoveMenuDirectPresses(k => k.Device == device);
             foreach (var kv in _voidedDirectPressSeq)
                 if (kv.Key.Device == device) _voidedDirectPressSeq.TryRemove(kv.Key, out _);
@@ -604,11 +744,22 @@ namespace PadForge.Common.Input
                     // opens and closes the menu by its press, and the menu
                     // then runs as a layer-held one does: the surface only
                     // steers. A hotbar's Show or Hide reads it below.
+                    // A ring or a grid is one per slot, so its press is the
+                    // slot's (StepSharedOpener). A hotbar's Show or Hide reads
+                    // this device's press into this device's bar.
                     bool openerSet = EnsureMenuOpener(ctx, def);
-                    bool openerHeld = openerSet && OpenerHeld(ctx, ud, newState, slot);
                     bool opensByOpener = openerSet && !ctx.IsHotbar;
-                    bool openerOpen = opensByOpener && MenuOpener.Step(ctx.Opener, def.OpenPress,
-                        KeyboardMenuDefaults.OpenPressMs(def), openerHeld, layerOk, nowMs);
+                    bool openerHeld = false, openerOpen = false;
+                    if (openerSet)
+                    {
+                        // Both inputs read every poll, so each keeps its hysteresis.
+                        bool legA = OpenLegHeld(ctx.OpenA, ud, newState, slot);
+                        bool legB = ctx.OpenB == null || OpenLegHeld(ctx.OpenB, ud, newState, slot);
+                        openerHeld = legA && legB;
+                        if (opensByOpener)
+                            openerOpen = StepSharedOpener(slot, def, ud.InstanceGuid, legA, legB, ctx.OpenB != null,
+                                ctx.OpenA.Device == Guid.Empty, ctx.OpenB?.Device == Guid.Empty, layerOk, nowMs);
+                    }
                     bool stayOpen = layerHolds || opensByOpener;
 
                     double dz = Math.Clamp(def.EngageDeadzonePercent, 1, 95) / 100.0;
@@ -1036,7 +1187,6 @@ namespace PadForge.Common.Input
             int press = open.ThresholdPercent;
             ctx.OpenA = open.IsEmpty ? null : OpenLeg(open.Descriptor, open.DeviceGuid, press);
             ctx.OpenB = open.IsEmpty || !open.HasAnd ? null : OpenLeg(open.AndDescriptor, open.AndDeviceGuid, press);
-            ctx.Opener.Reset();
             if (edit && !ctx.IsHotbar) ctx.State.Reset();
             return ctx.OpenA != null;
         }
@@ -1056,16 +1206,6 @@ namespace PadForge.Common.Input
                 Device = g,
                 DeviceString = g == Guid.Empty ? null : g.ToString().ToLowerInvariant(),
             };
-        }
-
-        /// <summary>Opens With's press on this context's device (#603): its
-        /// input held, or both inputs of a combination. Both read every poll,
-        /// so each keeps its hysteresis.</summary>
-        private bool OpenerHeld(MenuTickContext ctx, UserDevice ud, CustomInputState state, int slot)
-        {
-            bool a = OpenLegHeld(ctx.OpenA, ud, state, slot);
-            bool b = ctx.OpenB == null || OpenLegHeld(ctx.OpenB, ud, state, slot);
-            return a && b;
         }
 
         /// <summary>One input's press, by the Keyboard menu's rules (LegReads,

@@ -2529,4 +2529,5 @@
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Device a atew overlay</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Device a aka ho overlay</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Device a wɔahyehyɛ no din ne virtual controllers a ɛkanyan, bere a ɛka ho.</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller a ɛwɔ Windows WinUSB driver so</value></data>
 </root>

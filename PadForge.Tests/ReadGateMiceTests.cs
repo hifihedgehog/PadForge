@@ -92,6 +92,8 @@ namespace PadForge.Tests
                 InputManager.ReadPauseFamilyForTest = null;
                 InputManager.MergedRowForTest = null;
                 InputManager.ReadGroupForTest = null;
+                // The listener's ask is static: no other test inherits it.
+                RawInputListener.SetMouseListening(true);
             }
         }
 
@@ -189,6 +191,59 @@ namespace PadForge.Tests
             engine.Im.ReportWindowShown(true);
             engine.Read();
             Assert.True(engine.Im.TouchpadsListenForTest);
+        }
+
+        [Fact]
+        public void TheRawInputListenerTakesTheMice_OnlyWhileAMouseIsRead()
+        {
+            using var engine = new Engine(reported: true);
+            InputManager.ReadPauseFamilyForTest = _ => 5;
+            InputManager.MergedRowForTest = _ => false;
+            var mouse = engine.Add(A, new WebControllerDevice(A.ToString(), "a") { HasRumble = false });
+            ((WebControllerDevice)mouse.Device).SetConnected(true);
+            engine.Read();
+            Assert.False(engine.Im.MiceListenForTest);
+            Assert.False(RawInputListener.MouseListening);
+
+            // Named, it is read and the listener takes the mice.
+            SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = A, MapTo = 0 });
+            engine.Read();
+            Assert.True(engine.Im.MiceListenForTest);
+            Assert.True(RawInputListener.MouseListening);
+
+            // A program or plugin session reads every device, the mice with it.
+            SettingsManager.UserSettings.Items.Clear();
+            engine.Read();
+            Assert.False(engine.Im.MiceListenForTest);
+            engine.Im.ReportProgramReaders(1);
+            engine.Read();
+            Assert.True(engine.Im.MiceListenForTest);
+
+            // So does the window shown.
+            engine.Im.ReportProgramReaders(0);
+            engine.Read();
+            Assert.False(engine.Im.MiceListenForTest);
+            engine.Im.ReportWindowShown(true);
+            engine.Read();
+            Assert.True(engine.Im.MiceListenForTest);
+            Assert.True(RawInputListener.MouseListening);
+        }
+
+        [Fact]
+        public void APausedTouchpad_LeavesTheMiceListenedTo_WhileAMouseIsRead()
+        {
+            using var engine = new Engine(reported: true);
+            InputManager.ReadPauseFamilyForTest = ud => ud.InstanceGuid == A ? 5 : 3;
+            InputManager.MergedRowForTest = _ => false;
+            var mouse = engine.Add(A, new WebControllerDevice(A.ToString(), "a") { HasRumble = false });
+            var pad = engine.Add(B, new WebControllerDevice(B.ToString(), "b") { HasRumble = false });
+            ((WebControllerDevice)mouse.Device).SetConnected(true);
+            ((WebControllerDevice)pad.Device).SetConnected(true);
+            SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = A, MapTo = 0 });
+            engine.Read();
+            Assert.Equal(1, engine.Im.ReadsPausedCount);
+            Assert.True(engine.Im.MiceListenForTest);
+            Assert.False(engine.Im.TouchpadsListenForTest);
         }
 
         [Fact]

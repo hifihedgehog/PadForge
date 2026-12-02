@@ -1290,6 +1290,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Ajuritiedosto</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Ajuripaketti</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge-sovelluksen WinUSB-ajuripaketti</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Ohjain Windowsin WinUSB-ajurilla</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>PadForge-sovelluksen ajurien allekirjoitusvarmenne</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>PadForge-sovelluksen muut WinUSB-ajurit on allekirjoitettu sillä.</value></data>

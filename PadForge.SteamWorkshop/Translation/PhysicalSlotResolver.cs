@@ -219,9 +219,9 @@ namespace PadForge.SteamWorkshop.Translation
         /// <summary>True for controller types whose SDL driver registers
         /// exactly ONE touchpad, so Steam's left_trackpad / right_trackpad
         /// tokens address halves of the same physical pad (#9 B-1). Ground
-        /// truth in the SDL fork clone: SDL_hidapi_ps4.c:738 and
-        /// SDL_hidapi_ps5.c:855 each add a single touchpad, while the
-        /// multi-pad family registers two (SDL_hidapi_steam.c:1317-1318 for
+        /// truth in the SDL fork clone: SDL_hidapi_ps4.c:740 and
+        /// SDL_hidapi_ps5.c:858 each add a single touchpad, while the
+        /// multi-pad family registers two (SDL_hidapi_steam.c:1319-1320 at 50bbb8d7b4 for
         /// gordon, SDL_hidapi_steamdeck.c:411-412 for neptune,
         /// SDL_hidapi_steam_triton.c:590-591 for the SC 2026 family, whose
         /// configs carry controller_type "controller_triton" in the

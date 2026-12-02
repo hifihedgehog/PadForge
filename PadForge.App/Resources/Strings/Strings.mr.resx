@@ -1189,6 +1189,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>ड्रायव्हर फाइल</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>ड्रायव्हर पॅकेज</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge चे WinUSB ड्रायव्हर पॅकेज</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Windows च्या WinUSB ड्रायव्हरवरील कंट्रोलर</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>PadForge चे ड्रायव्हर स्वाक्षरी प्रमाणपत्र</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>ब्लूटूथ</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>PadForge चे इतर WinUSB ड्रायव्हर त्यानेच स्वाक्षरीत आहेत.</value></data>

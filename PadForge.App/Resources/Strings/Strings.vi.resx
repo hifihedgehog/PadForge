@@ -1290,6 +1290,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Tệp trình điều khiển</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Gói trình điều khiển</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Gói trình điều khiển WinUSB của PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Tay cầm trên trình điều khiển WinUSB của Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Chứng chỉ ký trình điều khiển của PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Các trình điều khiển WinUSB khác của PadForge được ký bằng nó.</value></data>

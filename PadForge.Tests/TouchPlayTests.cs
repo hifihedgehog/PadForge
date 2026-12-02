@@ -29,6 +29,9 @@ namespace PadForge.Tests
             return (play, scene, device);
         }
 
+        /// <summary>Every starter, in the enum's order.</summary>
+        internal static IReadOnlyList<TouchControllerStarter> Starters { get; } = Enum.GetValues<TouchControllerStarter>();
+
         internal static TouchControllerPad Gamepad(string sticks = "fixed", int ways = 8) => TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, null, sticks, ways);
 
         internal static int Find(PadScene scene, string kind, int code = -1)
@@ -57,7 +60,7 @@ namespace PadForge.Tests
             return pad;
         }
 
-        private static CustomInputState State(TouchControllerDevice d) => d.PeekState();
+        private static CustomInputState State(TouchControllerDevice d) => d.PublishedForTest;
 
         [Fact]
         public void AButton_IsDownWhileTouched_AndLitAsTheRendererDrawsIt()

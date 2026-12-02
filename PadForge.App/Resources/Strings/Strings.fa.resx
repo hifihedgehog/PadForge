@@ -1290,6 +1290,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>فایل درایور</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>بسته درایور</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>بسته درایور WinUSB مربوط به PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>کنترلر روی درایور WinUSB در Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>گواهی امضای درایور PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>بلوتوث</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>سایر درایورهای WinUSB مربوط به PadForge با آن امضا شده‌اند.</value></data>

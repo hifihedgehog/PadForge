@@ -42,6 +42,14 @@ namespace PadForge.Services.TouchController
         [ThreadStatic] private static DrawingVisual t_visual;
         [ThreadStatic] private static Dictionary<(int, int), RenderTargetBitmap> t_targets;
 
+        /// <summary>Lets go of the calling thread's targets. The touch
+        /// thread calls it when its pad comes down.</summary>
+        internal static void ForgetThreadTargets() => t_targets = null;
+
+        /// <summary>Test seam: how many targets the calling thread
+        /// keeps.</summary>
+        internal static int ThreadTargetsForTest() => t_targets?.Count ?? 0;
+
         /// <summary>The grip: a rounded bar with two short lines across it,
         /// in the middle of its window. <paramref name="mark"/> is the bar's
         /// place inside the window, in its pixels.</summary>

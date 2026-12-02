@@ -189,6 +189,16 @@ namespace PadForge.Engine.Common
             }
         }
 
+        /// <summary>Whether a virtual HID mouse holds button
+        /// <paramref name="hookId"/> now: a press sent that no sent release
+        /// has followed.</summary>
+        public static bool HoldsButton(int hookId)
+        {
+            if (hookId < 0 || hookId >= s_buttonHeld.Length) return false;
+            if (Volatile.Read(ref s_any) == 0) return false;
+            lock (s_lock) return s_buttonHeld[hookId] > s_buttonPendingUps[hookId];
+        }
+
         /// <summary>The mouse hook's question for a button event. A button up
         /// answered yes uses up one sent release and the press it
         /// ends.</summary>

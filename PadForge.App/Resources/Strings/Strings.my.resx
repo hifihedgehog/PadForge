@@ -1189,6 +1189,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>ဒရိုက်ဗာ ဖိုင်</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>ဒရိုက်ဗာ ပက်ကေ့ချ်</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge ၏ WinUSB ဒရိုက်ဗာ ပက်ကေ့ချ်</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Windows ၏ WinUSB ဒရိုက်ဗာပေါ်ရှိ ကွန်ထရိုလာ</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>PadForge ၏ ဒရိုက်ဗာ လက်မှတ်ထိုး certificate</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>PadForge ၏ အခြား WinUSB ဒရိုက်ဗာများကို ၎င်းဖြင့် လက်မှတ်ထိုးထားသည်။</value></data>

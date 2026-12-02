@@ -104,7 +104,7 @@ namespace PadForge.Engine
         /// SDL_ble_switch2joystick.c:2464-2485), and the HID drivers through
         /// HIDAPI_UpdateDeviceProperties (SDL_hidapijoystick.c:1076-1090),
         /// as the PS5 driver does when enhanced mode becomes available
-        /// (SDL_hidapi_ps5.c:847-883). The open read the property once, so
+        /// (SDL_hidapi_ps5.c:850-886 at 50bbb8d7b4). The open read the property once, so
         /// a pad SDL rumbles that got the capability late had none in
         /// PadForge until it was opened again. A joystick without rumble is
         /// asked again every <see cref="RumbleCapabilityRereadMs"/>. A
@@ -2302,7 +2302,7 @@ namespace PadForge.Engine
                     // 1464), while its driver registers two pads and encodes
                     // the click purely in pressure: 0.5 for a finger down,
                     // plus another 0.5 when clicked (SDL_hidapi_steam.c
-                    // 1646-1648 for the left pad, 1666-1668 for the right).
+                    // 1730-1732 for the left pad, 1750-1752 for the right).
                     // Both its "Touchpad N Click" descriptors therefore read
                     // false forever while the pads physically click. Gated on
                     // the button being unmapped, because a DualSense reports
@@ -2643,8 +2643,8 @@ namespace PadForge.Engine
         /// BT D0G 0x1105/0x1106, dongle 0x1142), the same PID set
         /// HapticToneService gates on. Its driver is the ONLY one that
         /// encodes a pad click in touchpad pressure: 0.5 for a finger down
-        /// plus another 0.5 when clicked (SDL_hidapi_steam.c 1646-1648 and
-        /// 1666-1668). Every other driver sends a flat 1.0 for a plain touch
+        /// plus another 0.5 when clicked (SDL_hidapi_steam.c 1730-1732 and
+        /// 1750-1752). Every other driver sends a flat 1.0 for a plain touch
         /// (ps4 1055, ps5 1436, shield 368) or a raw analog value (sinput
         /// 1030), so a pressure-derived click must never be inferred for
         /// them.</summary>

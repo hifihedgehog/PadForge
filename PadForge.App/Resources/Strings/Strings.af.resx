@@ -1189,6 +1189,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Drywerlêer</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Drywerpakket</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge se WinUSB-drywerpakket</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller op Windows se WinUSB-drywer</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>PadForge se drywerondertekeningsertifikaat</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>PadForge se ander WinUSB-drywers is daarmee onderteken.</value></data>

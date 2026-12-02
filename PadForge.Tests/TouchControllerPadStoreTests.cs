@@ -110,7 +110,7 @@ namespace PadForge.Tests
         public void ThePads_SurviveTheActualSaveAndLoad()
         {
             var ids = new List<string>();
-            foreach (var starter in TouchControllerStarters.All)
+            foreach (var starter in TouchPlayTests.Starters)
                 ids.Add(TouchControllerPads.Save(TouchControllerStarters.Make(starter, null, TouchControllerControl.StickFloating, 4)));
             var own = Pad(Control("button", 3), Control("stick", 3, 0.6, 0.5, 0.2, 0.3), Control("slider", 2, 0.05, 0.2, 0.06, 0.3), Control("dpad"), Control("touch", 0, 0.3, 0.1, 0.4, 0.3));
             own.Name = "Mine";
@@ -393,7 +393,7 @@ namespace PadForge.Tests
             var past = new TouchControllerDevice();
             past.SetSurface(TouchControllerSurface.Of(null, null, new[] { 22 }, false, false));
             past.SetButton(22, true);
-            Assert.True(past.PeekState().Buttons[22]);
+            Assert.True(past.PublishedForTest.Buttons[22]);
             Assert.True(past.NumButtons <= 22 && past.RawButtonCount <= 22);
 
             var odd = Pad(Control("button", 22), Control("button", -1), Control("button", 16), Control("stick", 5), Control("stick", -2),

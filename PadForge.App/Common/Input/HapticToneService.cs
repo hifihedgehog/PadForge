@@ -2258,7 +2258,7 @@ namespace PadForge.Common.Input
             if (s.GamepadHandle != IntPtr.Zero)
             {
                 // SDL's 2015 Steam driver forwards the feature ONLY at size == 65
-                // (SDL_hidapi_steam.c:1437: report-id 0x00 + the 64-byte 0x8f blob
+                // (SDL_hidapi_steam.c:1453 at 50bbb8d7b4: report-id 0x00 + the 64-byte 0x8f blob
                 // as one feature report, written at once over USB and queued to the
                 // rumble thread over Bluetooth). Any other size returns
                 // SDL_Unsupported and silently drops the tone. The previous 64-byte

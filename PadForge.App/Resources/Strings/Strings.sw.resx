@@ -1185,6 +1185,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Faili ya kiendeshi</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Kifurushi cha kiendeshi</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Kifurushi cha kiendeshi cha WinUSB cha PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Kidhibiti kwenye kiendeshi cha WinUSB cha Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Cheti cha kusaini kiendeshi cha PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Viendeshi vingine vya WinUSB vya PadForge vimesainiwa nacho.</value></data>

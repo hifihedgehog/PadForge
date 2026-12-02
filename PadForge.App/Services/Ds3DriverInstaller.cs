@@ -33,7 +33,7 @@ namespace PadForge.Services
         // Bluetooth device setup class (BthPS3PSM registers as its lower filter).
         private static readonly Guid BluetoothClass = new Guid("e0cbf06c-cd8b-4647-bb8a-263b43f0f974");
         // Radio device-interface GUID (robust radio locate, HostRadio.cs:134).
-        private static readonly Guid RadioInterface = new Guid("92383b0e-f90e-4ac9-8d44-8c2d0d0ebda2");
+        internal static readonly Guid RadioInterface = new Guid("92383b0e-f90e-4ac9-8d44-8c2d0d0ebda2");
         // BTHPS3_SERVICE_GUID name (BthPS3.h:81) - advertising this service (via the
         // by-ref BthPs3ServiceGuidLocal below) spawns the profile PDO.
         private const string BthPs3ServiceName = "BthPS3Service";
@@ -316,6 +316,78 @@ namespace PadForge.Services
         /// class of wrong-cause reporting that made #283 undiagnosable.</summary>
         internal static string LastWinUsbFailure => _lastWinUsbFailure;
         private static volatile string _lastWinUsbFailure;
+
+        /// <summary><para>True once Windows has refused PadForge's own WinUSB
+        /// package on this PC for its signature. An ARM64 Surface Pro with
+        /// Memory integrity on refused it with PadForge's certificate in Root
+        /// and TrustedPublisher (setupapi.dev.log: "Driver package catalog
+        /// file certificate does not belong to Trusted Root Certificates, and
+        /// Code Integrity is enforced", 0x800B0109), and libwdi issue 289
+        /// records the same refusal on Windows 11 ARM64 for a package x64
+        /// installs. That does not change while PadForge runs, so the package
+        /// is not offered again until the next start: the auto-bind offered
+        /// it every 15 s for as long as the pad stayed plugged in.</para>
+        ///
+        /// <para>Once refused, the pad goes to Windows' own WinUSB driver
+        /// instead (<see cref="BindInboxWinUsb"/>). Only then: the package
+        /// path is the one every x64 PC has paired through.</para></summary>
+        internal static bool PackageRefused => s_packageRefused;
+        private static volatile bool s_packageRefused;
+
+        /// <summary>Notes an error from installing the package and returns
+        /// true when it was the signature refusal, which is then
+        /// remembered.</summary>
+        internal static bool NotePackageInstallError(int err)
+        {
+            if (!IsPackageRefusal(err)) return false;
+            s_packageRefused = true;
+            return true;
+        }
+
+        /// <summary>True for the signature refusal: an HRESULT of the
+        /// certificate facility (0x800Bxxxx, CERT_E_UNTRUSTEDROOT is
+        /// 0x800B0109), or 265, which is how UpdateDriverForPlugAndPlayDevices
+        /// reports CERT_E_UNTRUSTEDROOT in GetLastError (on the Surface Pro,
+        /// "returned err=265" beside setupapi's "exit(00000109)").</summary>
+        internal static bool IsPackageRefusal(int err)
+            => err == 0x109 || ((uint)err & 0xFFFF0000u) == 0x800B0000u;
+
+        /// <summary>Clears the remembered refusal. For the tests.</summary>
+        internal static void ForgetPackageRefusal() => s_packageRefused = false;
+
+        /// <summary>The nodes Windows' own WinUSB did not take, by instance
+        /// ID. Each failed attempt drops the pad off its driver and puts it
+        /// back, so the auto-bind leaves these alone for the rest of the run
+        /// (<see cref="IsUsbPadNeedingWinUsb(Action{string}, string)"/>) and
+        /// only a Pair click tries again. A bind that lands releases
+        /// them.</summary>
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> s_inboxHeld
+            = new(StringComparer.OrdinalIgnoreCase);
+
+        internal static bool InboxBindHeld(string instanceId) => s_inboxHeld.ContainsKey(instanceId);
+
+        internal static void NoteInboxBind(IEnumerable<string> instanceIds, bool landed)
+        {
+            foreach (var id in instanceIds)
+                if (landed) s_inboxHeld.TryRemove(id, out _);
+                else s_inboxHeld[id] = 0;
+        }
+
+        /// <summary>The entry of winusb.inf's class driver list to install,
+        /// by hardware ID: "WinUsb Device", USB\MS_COMP_WINUSB, the driver
+        /// Microsoft's pick-from-a-list procedure names. Never by position:
+        /// the same INF lists the ADB entry, whose HW section writes its own
+        /// DeviceInterfaceGUIDs over the one PadForge's reader looks for.
+        /// -1 when the list has no such entry.</summary>
+        internal static int PickInboxWinUsbDriver(IReadOnlyList<string> hardwareIds)
+        {
+            for (int i = 0; i < hardwareIds.Count; i++)
+                if (string.Equals(hardwareIds[i], InboxWinUsbHardwareId, StringComparison.OrdinalIgnoreCase))
+                    return i;
+            return -1;
+        }
+
+        private const string InboxWinUsbHardwareId = @"USB\MS_COMP_WINUSB";
 
         /// <summary>Ensures a PadForge code-signing certificate exists in
         /// LocalMachine\My and is trusted in Root + TrustedPublisher, and
@@ -618,6 +690,11 @@ namespace PadForge.Services
                     && HasActiveWinUsbInterface(pidToken.ToLowerInvariant()))
                     return true;   // the live pad really is ours
 
+                // This PC refused the package earlier in this run, and
+                // nothing about that changes before PadForge restarts.
+                if (s_packageRefused)
+                    return BindInboxWinUsb(nodes, pidToken, padLabel, log, ct);
+
                 string dir = ExtractDrivers();
                 string winusb = Path.Combine(dir, "WinUSB");
                 log("Preparing the controller over USB...");
@@ -669,37 +746,295 @@ namespace PadForge.Services
                     // ERROR_NO_SUCH_DEVINST: the pad vanished mid-ceremony.
                     // Anything else still gets the poll below, since the
                     // non-forced install may have landed on lenient-ranking
-                    // machines.
+                    // machines. The signature refusal does not: no package
+                    // was installed, and the pad goes to Windows' own WinUSB.
                     log($"Forced WinUSB bind for {hwid} returned err={err}.");
+                    if (NotePackageInstallError(err))
+                    {
+                        log($"Windows refused PadForge's USB driver package on this PC; binding the {padLabel} "
+                            + "to Windows' own WinUSB driver. The package is not offered again until PadForge restarts.");
+                        return BindInboxWinUsb(nodes, pidToken, padLabel, log, ct);
+                    }
                 }
 
-                // The bind takes a moment to re-enumerate the USB node. Done
-                // means the LIVE node(s) report the WINUSB service and our
-                // interface is ACTIVE, not merely that a GUID is registered
-                // somewhere.
-                for (int i = 0; i < 20 && !ct.IsCancellationRequested; i++)
-                {
-                    var now = ListSonyUsbNodes(pidToken);
-                    if (now.Count > 0
-                        && now.All(n => n.Service.Equals("WINUSB", StringComparison.OrdinalIgnoreCase))
-                        && HasActiveWinUsbInterface(pidToken.ToLowerInvariant()))
-                    {
-                        log($"{padLabel} bound to WinUSB.");
-                        return true;
-                    }
-                    Thread.Sleep(250);
-                }
-                // The pad this call is about, not the DualShock 3. Enumerating
-                // that family here reported no DualShock 3 node for a Navigation
-                // controller sitting on the cable, which is the wrong-pad
-                // diagnostic the shared enumeration was added to end.
-                var final = ListSonyUsbNodes(pidToken);
-                log("WinUSB bind did not land: "
-                    + (final.Count == 0 ? $"no {padLabel} node present"
-                        : string.Join(", ", final.Select(n => $"{n.InstanceId} on {(n.Service.Length == 0 ? "(no driver)" : n.Service)}"))));
-                return false;
+                return WaitForWinUsbBind(pidToken, padLabel, log, ct);
             }
             catch (Exception ex) { log("WinUSB bind failed: " + ex.Message); return false; }
+        }
+
+        /// <summary>Waits for a bind to land. The bind takes a moment to
+        /// re-enumerate the USB node. Done means the LIVE node(s) report the
+        /// WINUSB service and our interface is ACTIVE, not merely that a GUID
+        /// is registered somewhere.</summary>
+        private static bool WaitForWinUsbBind(string pidToken, string padLabel, Action<string> log, CancellationToken ct)
+        {
+            for (int i = 0; i < 20 && !ct.IsCancellationRequested; i++)
+            {
+                var now = ListSonyUsbNodes(pidToken);
+                if (now.Count > 0
+                    && now.All(n => n.Service.Equals("WINUSB", StringComparison.OrdinalIgnoreCase))
+                    && HasActiveWinUsbInterface(pidToken.ToLowerInvariant()))
+                {
+                    log($"{padLabel} bound to WinUSB.");
+                    return true;
+                }
+                Thread.Sleep(250);
+            }
+            // The pad this call is about, not the DualShock 3. Enumerating
+            // that family here reported no DualShock 3 node for a Navigation
+            // controller sitting on the cable, which is the wrong-pad
+            // diagnostic the shared enumeration was added to end.
+            var final = ListSonyUsbNodes(pidToken);
+            log("WinUSB bind did not land: "
+                + (final.Count == 0 ? $"no {padLabel} node present"
+                    : string.Join(", ", final.Select(n => $"{n.InstanceId} on {(n.Service.Length == 0 ? "(no driver)" : n.Service)}"))));
+            return false;
+        }
+
+        /// <summary><para>Binds the pad's live nodes to Windows' own WinUSB
+        /// driver, on a PC that refused PadForge's package. Microsoft's
+        /// procedure for a device with no INF of its own ("Installing WinUSB
+        /// by specifying the system-provided device class", WinUSB
+        /// Installation for Developers) picks "WinUsb Device" from
+        /// winusb.inf by hand and then adds DeviceInterfaceGUIDs under the
+        /// device's Device Parameters key, because that entry registers no
+        /// interface. The same two steps by hand bound a device on Windows
+        /// 11 ARM64 after a self-signed package was refused there (libwdi
+        /// issue 289).</para>
+        ///
+        /// <para>The value goes in first, with the GUID PadForge's own
+        /// package writes, so WinUSB registers the same interface when it
+        /// loads and the reader, the SPINT_ACTIVE check and the device-change
+        /// fingerprint all find the pad as before. A node whose value cannot
+        /// be written is left on its driver: on WINUSB with no interface the
+        /// pad would be unreachable and never offered a bind again.</para>
+        ///
+        /// <para>The driver goes on the way Nefarius.Utilities.DeviceManagement
+        /// does it (PnPDevice.InstallNullDriver, then InstallCustomDriver):
+        /// the null driver empties the node's setup class, so a class driver
+        /// list built from winusb.inf alone lists its models. A node that
+        /// takes the null driver and not WinUSB is uninstalled, so it comes
+        /// back on its own driver.</para></summary>
+        private static bool BindInboxWinUsb(List<(string InstanceId, string Service)> nodes,
+            string pidToken, string padLabel, Action<string> log, CancellationToken ct)
+        {
+            _lastWinUsbFailure = "driver-untrusted";
+            var ids = nodes.Select(n => n.InstanceId).ToList();
+            PadForge.Engine.OwnDrops.Settle();
+            foreach (var n in nodes)
+            {
+                if (!WriteDs3InterfaceGuid(n.InstanceId, out int werr))
+                {
+                    log($"Could not name the WinUSB interface of {n.InstanceId} (err={werr}); it stays on "
+                        + $"{(n.Service.Length == 0 ? "(no driver)" : n.Service)}.");
+                    NoteInboxBind(ids, landed: false);
+                    return false;
+                }
+                IPnPDevice dev = null;
+                try
+                {
+                    dev = PnPDevice.GetDeviceByInstanceId(n.InstanceId, DeviceLocationFlags.Normal);
+                    dev.InstallNullDriver(out _);
+                    int ierr = InstallInboxWinUsb(n.InstanceId, log);
+                    if (ierr == 0) continue;
+                    log($"Windows' own WinUSB driver did not install on {n.InstanceId} (err={ierr}).");
+                }
+                catch (Exception ex) { log($"Windows' own WinUSB driver did not install on {n.InstanceId}: {ex.Message}"); }
+                try { dev?.Uninstall(out _); Devcon.Refresh(); } catch { }
+                NoteInboxBind(ids, landed: false);
+                return false;
+            }
+            bool bound = WaitForWinUsbBind(pidToken, padLabel, log, ct);
+            if (!bound && !ct.IsCancellationRequested)
+            {
+                // On WinUSB with no interface: the value is written again and
+                // the pad's port cycled, the "disconnect and reconnect to the
+                // same port" step of Microsoft's procedure, so WinUSB reads it
+                // as it loads.
+                var now = ListSonyUsbNodes(pidToken);
+                if (now.Count > 0 && now.All(n => n.Service.Equals("WINUSB", StringComparison.OrdinalIgnoreCase)))
+                {
+                    foreach (var n in now)
+                    {
+                        if (!WriteDs3InterfaceGuid(n.InstanceId, out _)) continue;
+                        try { PnPDevice.GetDeviceByInstanceId(n.InstanceId, DeviceLocationFlags.Normal).ToUsbPnPDevice().CyclePort(); }
+                        catch (Exception ex) { log($"Could not cycle the port of {n.InstanceId}: {ex.Message}"); }
+                    }
+                    bound = WaitForWinUsbBind(pidToken, padLabel, log, ct);
+                }
+            }
+            if (!bound && !HasActiveWinUsbInterface(pidToken.ToLowerInvariant()))
+            {
+                // On WinUSB with no interface neither SDL nor PadForge can
+                // read the pad, and the auto-bind never offers WINUSB a bind,
+                // so the nodes go back to their own driver.
+                foreach (var n in ListSonyUsbNodes(pidToken)
+                    .Where(n => n.Service.Equals("WINUSB", StringComparison.OrdinalIgnoreCase)))
+                {
+                    try { PnPDevice.GetDeviceByInstanceId(n.InstanceId, DeviceLocationFlags.Normal).Uninstall(out _); }
+                    catch (Exception ex) { log($"Could not return {n.InstanceId} to its own driver: {ex.Message}"); }
+                }
+                try { Devcon.Refresh(); } catch { }
+            }
+            NoteInboxBind(ids, bound);
+            if (bound) _lastWinUsbFailure = null;
+            return bound;
+        }
+
+        private const string Ds3InterfaceGuid = "{B35924D6-3E16-4A9E-9782-5524A4B79BAC}";
+
+        /// <summary>True for a node PadForge bound to Windows' own WinUSB
+        /// (<see cref="BindInboxWinUsb"/>): on the WINUSB service through
+        /// winusb.inf itself, with PadForge's GUID in DeviceInterfaceGUIDs.
+        /// A node on PadForge's package has an oem INF and goes with the
+        /// package. A node on another program's driver (DsHidMini's WUDFRd)
+        /// is not on WINUSB.</summary>
+        internal static bool IsPadForgeInboxBinding(string service, string infPath, IEnumerable<string> interfaceGuids)
+            => string.Equals(service, "WINUSB", StringComparison.OrdinalIgnoreCase)
+               && string.Equals(Path.GetFileName(infPath ?? string.Empty), "winusb.inf", StringComparison.OrdinalIgnoreCase)
+               && (interfaceGuids ?? Array.Empty<string>()).Any(g => string.Equals(g, Ds3InterfaceGuid, StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>The DualShock 3 and Navigation nodes PadForge bound to
+        /// Windows' own WinUSB, for the driver removal. Reads only.</summary>
+        internal static List<string> ListInboxBindings()
+        {
+            var found = new List<string>();
+            foreach (string pid in new[] { Ds3PidToken, NavPidToken })
+            {
+                foreach (var n in ListSonyUsbNodes(pid))
+                {
+                    try
+                    {
+                        if (!n.Service.Equals("WINUSB", StringComparison.OrdinalIgnoreCase)) continue;
+                        var dev = PnPDevice.GetDeviceByInstanceId(n.InstanceId, DeviceLocationFlags.Normal);
+                        string inf = dev.GetCurrentDriver().InfPath;
+                        using var key = Registry.LocalMachine.OpenSubKey(
+                            @"SYSTEM\CurrentControlSet\Enum\" + n.InstanceId + @"\Device Parameters");
+                        if (IsPadForgeInboxBinding(n.Service, inf, key?.GetValue("DeviceInterfaceGUIDs") as string[]))
+                            found.Add(n.InstanceId);
+                    }
+                    catch { }
+                }
+            }
+            return found;
+        }
+
+        /// <summary>Puts a node PadForge bound to Windows' own WinUSB back
+        /// on its own driver: the DeviceInterfaceGUIDs value PadForge wrote
+        /// is deleted, then the node is uninstalled and re-enumerated, the
+        /// way a failed inbox bind is undone.</summary>
+        internal static void RestoreInboxBinding(string instanceId, Action<string> log)
+        {
+            if (OffLimitsForTest) throw new InvalidOperationException("The test host changes no driver.");
+            IntPtr set = SetupDiCreateDeviceInfoList(IntPtr.Zero, IntPtr.Zero);
+            if (set == new IntPtr(-1)) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+            try
+            {
+                var dev = new SP_DEVINFO_DATA { cbSize = Marshal.SizeOf<SP_DEVINFO_DATA>() };
+                if (!SetupDiOpenDeviceInfo(set, instanceId, IntPtr.Zero, 0, ref dev))
+                    throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+                IntPtr hkey = SetupDiCreateDevRegKey(set, ref dev, DICS_FLAG_GLOBAL, 0, DIREG_DEV, IntPtr.Zero, IntPtr.Zero);
+                if (hkey == new IntPtr(-1)) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+                using (var key = RegistryKey.FromHandle(new Microsoft.Win32.SafeHandles.SafeRegistryHandle(hkey, true)))
+                    key.DeleteValue("DeviceInterfaceGUIDs", throwOnMissingValue: false);
+            }
+            finally { SetupDiDestroyDeviceInfoList(set); }
+            PadForge.Engine.OwnDrops.Settle();
+            PnPDevice.GetDeviceByInstanceId(instanceId, DeviceLocationFlags.Normal).Uninstall(out _);
+            Devcon.Refresh();
+            log($"{instanceId} returned to its own driver.");
+        }
+
+        /// <summary>Writes DeviceInterfaceGUIDs (REG_MULTI_SZ) into the
+        /// node's hardware key, Device Parameters, which SetupDiCreateDevRegKey
+        /// opens for DIREG_DEV. The value ds3_winusb.inf's HW section
+        /// writes.</summary>
+        private static bool WriteDs3InterfaceGuid(string instanceId, out int err)
+        {
+            err = 0;
+            if (OffLimitsForTest) { err = 5; return false; }
+            IntPtr set = SetupDiCreateDeviceInfoList(IntPtr.Zero, IntPtr.Zero);
+            if (set == new IntPtr(-1)) { err = Marshal.GetLastWin32Error(); return false; }
+            try
+            {
+                var dev = new SP_DEVINFO_DATA { cbSize = Marshal.SizeOf<SP_DEVINFO_DATA>() };
+                if (!SetupDiOpenDeviceInfo(set, instanceId, IntPtr.Zero, 0, ref dev))
+                { err = Marshal.GetLastWin32Error(); return false; }
+                IntPtr hkey = SetupDiCreateDevRegKey(set, ref dev, DICS_FLAG_GLOBAL, 0, DIREG_DEV, IntPtr.Zero, IntPtr.Zero);
+                if (hkey == new IntPtr(-1)) { err = Marshal.GetLastWin32Error(); return false; }
+                using var key = RegistryKey.FromHandle(new Microsoft.Win32.SafeHandles.SafeRegistryHandle(hkey, true));
+                key.SetValue("DeviceInterfaceGUIDs", new[] { Ds3InterfaceGuid }, RegistryValueKind.MultiString);
+                return true;
+            }
+            catch (Exception ex) { err = ex.HResult; return false; }
+            finally { SetupDiDestroyDeviceInfoList(set); }
+        }
+
+        /// <summary>Installs winusb.inf's "WinUsb Device" entry on a node
+        /// that holds the null driver, and returns 0 or the error. The calls
+        /// and their order are Nefarius.Utilities.DeviceManagement's
+        /// PnPDevice.InstallCustomDriver and devcon's driver-list dump
+        /// (DI_ENUMSINGLEINF with DriverPath, DI_FLAGSEX_ALLOWEXCLUDEDDRVS,
+        /// a class driver list, SetupDiSetSelectedDriver, DiInstallDevice),
+        /// with the entry picked by hardware ID
+        /// (<see cref="PickInboxWinUsbDriver"/>).</summary>
+        private static int InstallInboxWinUsb(string instanceId, Action<string> log)
+        {
+            if (OffLimitsForTest) return 5;
+            IntPtr set = SetupDiCreateDeviceInfoList(IntPtr.Zero, IntPtr.Zero);
+            if (set == new IntPtr(-1)) return Marshal.GetLastWin32Error();
+            var dev = new SP_DEVINFO_DATA { cbSize = Marshal.SizeOf<SP_DEVINFO_DATA>() };
+            bool listBuilt = false;
+            try
+            {
+                if (!SetupDiOpenDeviceInfo(set, instanceId, IntPtr.Zero, 0, ref dev)) return Marshal.GetLastWin32Error();
+                if (!SetupDiSetSelectedDevice(set, ref dev)) return Marshal.GetLastWin32Error();
+                var p = new SP_DEVINSTALL_PARAMS { cbSize = Marshal.SizeOf<SP_DEVINSTALL_PARAMS>() };
+                if (!SetupDiGetDeviceInstallParams(set, ref dev, ref p)) return Marshal.GetLastWin32Error();
+                p.Flags |= DI_ENUMSINGLEINF;
+                p.FlagsEx |= DI_FLAGSEX_ALLOWEXCLUDEDDRVS;
+                p.DriverPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "INF", "winusb.inf");
+                if (!SetupDiSetDeviceInstallParams(set, ref dev, ref p)) return Marshal.GetLastWin32Error();
+                if (!SetupDiBuildDriverInfoList(set, ref dev, SPDIT_CLASSDRIVER)) return Marshal.GetLastWin32Error();
+                listBuilt = true;
+
+                var ids = new List<string>();
+                var drv = new SP_DRVINFO_DATA { cbSize = Marshal.SizeOf<SP_DRVINFO_DATA>() };
+                for (int i = 0; SetupDiEnumDriverInfo(set, ref dev, SPDIT_CLASSDRIVER, i, ref drv); i++)
+                    ids.Add(DriverHardwareId(set, ref dev, ref drv));
+                int pick = PickInboxWinUsbDriver(ids);
+                if (pick < 0)
+                {
+                    log($"winusb.inf listed no WinUsb Device entry, only: {string.Join(", ", ids.Select(i => i ?? "(none)"))}");
+                    return ERROR_NOT_FOUND;
+                }
+                if (!SetupDiEnumDriverInfo(set, ref dev, SPDIT_CLASSDRIVER, pick, ref drv)) return Marshal.GetLastWin32Error();
+                if (!SetupDiSetSelectedDriver(set, ref dev, ref drv)) return Marshal.GetLastWin32Error();
+                if (!DiInstallDevice(IntPtr.Zero, set, ref dev, ref drv, DIIDFLAG_NOFINISHINSTALLUI, out _)) return Marshal.GetLastWin32Error();
+                return 0;
+            }
+            finally
+            {
+                if (listBuilt) SetupDiDestroyDriverInfoList(set, ref dev, SPDIT_CLASSDRIVER);
+                SetupDiDestroyDeviceInfoList(set);
+            }
+        }
+
+        /// <summary>The hardware ID of one driver list entry, the first
+        /// string of SP_DRVINFO_DETAIL_DATA's HardwareID, or null.</summary>
+        private static string DriverHardwareId(IntPtr set, ref SP_DEVINFO_DATA dev, ref SP_DRVINFO_DATA drv)
+        {
+            int size = Marshal.SizeOf<SP_DRVINFO_DETAIL_DATA>();
+            SetupDiGetDriverInfoDetail(set, ref dev, ref drv, IntPtr.Zero, 0, out int need);
+            int len = Math.Max(size, need);
+            IntPtr buf = Marshal.AllocHGlobal(len);
+            try
+            {
+                Marshal.WriteInt32(buf, size);
+                if (!SetupDiGetDriverInfoDetail(set, ref dev, ref drv, buf, len, out _)) return null;
+                return Marshal.PtrToStringUni(buf + (int)Marshal.OffsetOf<SP_DRVINFO_DETAIL_DATA>(nameof(SP_DRVINFO_DETAIL_DATA.HardwareID)));
+            }
+            finally { Marshal.FreeHGlobal(buf); }
         }
 
         /// <summary>Present USB DS3 nodes with their bound service, the
@@ -1261,6 +1596,95 @@ namespace PadForge.Services
         private static extern bool UpdateDriverForPlugAndPlayDevices(
             IntPtr hwndParent, string hardwareId, string fullInfPath, uint installFlags, out bool rebootRequired);
 
+        // Windows' own WinUSB on a node, for a PC that refuses PadForge's
+        // package (BindInboxWinUsb). Values from SetupAPI.h, struct shapes
+        // as Nefarius.Utilities.DeviceManagement's SetupApi.cs declares them.
+        private const int DI_ENUMSINGLEINF = 0x00010000;
+        private const int DI_FLAGSEX_ALLOWEXCLUDEDDRVS = 0x00000800;
+        private const int SPDIT_CLASSDRIVER = 0x1;
+        private const int DICS_FLAG_GLOBAL = 0x1;
+        private const int DIREG_DEV = 0x1;
+        private const int ERROR_NOT_FOUND = 1168;
+        private const int DIIDFLAG_NOFINISHINSTALLUI = 0x2;
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct SP_DEVINSTALL_PARAMS
+        {
+            public int cbSize;
+            public int Flags;
+            public int FlagsEx;
+            public IntPtr hwndParent;
+            public IntPtr InstallMsgHandler;
+            public IntPtr InstallMsgHandlerContext;
+            public IntPtr FileQueue;
+            public IntPtr ClassInstallReserved;
+            public uint Reserved;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)]
+            public string DriverPath;
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct SP_DRVINFO_DATA
+        {
+            public int cbSize;
+            public uint DriverType;
+            public IntPtr Reserved;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]
+            public string Description;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]
+            public string MfgName;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]
+            public string ProviderName;
+            public System.Runtime.InteropServices.ComTypes.FILETIME DriverDate;
+            public ulong DriverVersion;
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct SP_DRVINFO_DETAIL_DATA
+        {
+            public int cbSize;
+            public System.Runtime.InteropServices.ComTypes.FILETIME InfDate;
+            public uint CompatIDsOffset;
+            public uint CompatIDsLength;
+            public IntPtr Reserved;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]
+            public string SectionName;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)]
+            public string InfFileName;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]
+            public string DrvDescription;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 1)]
+            public string HardwareID;
+        }
+
+        [DllImport("setupapi.dll", SetLastError = true)]
+        private static extern IntPtr SetupDiCreateDeviceInfoList(IntPtr classGuid, IntPtr hwndParent);
+        [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "SetupDiOpenDeviceInfoW")]
+        private static extern bool SetupDiOpenDeviceInfo(IntPtr set, string instanceId, IntPtr hwnd, int flags, ref SP_DEVINFO_DATA dev);
+        [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "SetupDiCreateDevRegKeyW")]
+        private static extern IntPtr SetupDiCreateDevRegKey(IntPtr set, ref SP_DEVINFO_DATA dev, int scope, int hwProfile,
+            int keyType, IntPtr infHandle, IntPtr infSectionName);
+        [DllImport("setupapi.dll", SetLastError = true)]
+        private static extern bool SetupDiSetSelectedDevice(IntPtr set, ref SP_DEVINFO_DATA dev);
+        [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "SetupDiGetDeviceInstallParamsW")]
+        private static extern bool SetupDiGetDeviceInstallParams(IntPtr set, ref SP_DEVINFO_DATA dev, ref SP_DEVINSTALL_PARAMS p);
+        [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "SetupDiSetDeviceInstallParamsW")]
+        private static extern bool SetupDiSetDeviceInstallParams(IntPtr set, ref SP_DEVINFO_DATA dev, ref SP_DEVINSTALL_PARAMS p);
+        [DllImport("setupapi.dll", SetLastError = true)]
+        private static extern bool SetupDiBuildDriverInfoList(IntPtr set, ref SP_DEVINFO_DATA dev, int driverType);
+        [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "SetupDiEnumDriverInfoW")]
+        private static extern bool SetupDiEnumDriverInfo(IntPtr set, ref SP_DEVINFO_DATA dev, int driverType, int index, ref SP_DRVINFO_DATA drv);
+        [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "SetupDiGetDriverInfoDetailW")]
+        private static extern bool SetupDiGetDriverInfoDetail(IntPtr set, ref SP_DEVINFO_DATA dev, ref SP_DRVINFO_DATA drv,
+            IntPtr detail, int detailSize, out int requiredSize);
+        [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "SetupDiSetSelectedDriverW")]
+        private static extern bool SetupDiSetSelectedDriver(IntPtr set, ref SP_DEVINFO_DATA dev, ref SP_DRVINFO_DATA drv);
+        [DllImport("setupapi.dll", SetLastError = true)]
+        private static extern bool SetupDiDestroyDriverInfoList(IntPtr set, ref SP_DEVINFO_DATA dev, int driverType);
+        [DllImport("newdev.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern bool DiInstallDevice(IntPtr hwndParent, IntPtr set, ref SP_DEVINFO_DATA dev,
+            ref SP_DRVINFO_DATA drv, int flags, out bool needReboot);
+
         // Serialize the radio-cycle operation, including calls made outside
         // Ds3PairingService._radioGate during driver installation. This gate
         // is part of the July 9 mitigation. It does not control BthPS3's
@@ -1422,6 +1846,9 @@ namespace PadForge.Services
                         svc = dev.GetProperty<string>(DevicePropertyKey.Device_Service) ?? string.Empty;
                     }
                     catch { continue; }
+                    // Windows' own WinUSB did not take this node earlier in
+                    // this run: only a Pair click tries it again.
+                    if (InboxBindHeld(id)) { seen.Add((svc.Length == 0 ? "(no driver)" : svc) + ", held"); continue; }
                     seen.Add(svc.Length == 0 ? "(no driver)" : svc);
                     // Allowlist: bind ONLY on the inbox HID driver or no driver. Every
                     // other service (WINUSB, WUDFRd/DsHidMini, usbccgp on a composite

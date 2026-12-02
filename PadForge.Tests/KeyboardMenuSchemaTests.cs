@@ -126,11 +126,11 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void AMenuOfAnotherStyle_WritesNoKeyboardSetting()
+        public void AMenuOfAnotherStyle_WritesItsOpensWith_AndNoKeyboardSetting()
         {
             var set = new MappingSet();
             var radial = new MenuDefinitionEntry { MenuId = 1, Kind = MenuKind.Radial, CellCount = 4 };
-            // Even with keyboard fields set, as a menu that was a keyboard keeps them.
+            // A menu that was a keyboard keeps its keyboard fields, and writes only its Opens With.
             radial.OpenDescriptor = "Gamepad ButtonX";
             radial.OpenThreshold = 30;
             radial.OpenPress = KeyboardOpenPress.Hold;
@@ -140,12 +140,63 @@ namespace PadForge.Tests
             KeyboardMenuDefaults.Set(radial, KeyboardLayout.Grid, KeyboardControlAction.TypeKey, new KeyboardInput("Button 5"));
             set.Menus.Add(radial);
             string xml = Xml(set);
+            // A ring opens by its Opens With after a restart (#603).
+            foreach (var name in new[] { "OpenDescriptor=", "OpenThreshold=", "OpenPress=", "OpenPressMs=" })
+                Assert.Contains(name, xml);
             foreach (var name in new[]
             {
-                "KeyboardLayout=", "OpenDescriptor=", "OpenDeviceGuid=", "OpenAndDescriptor=", "OpenThreshold=", "OpenPress=",
-                "OpenPressMs=", "OpenOnTextFocus=", "TypesThrough=", "FunctionRow=", "Suggestions=", "Symbols=", "<KeyboardControl",
+                "KeyboardLayout=", "OpenOnTextFocus=", "TypesThrough=", "FunctionRow=", "Suggestions=", "Symbols=", "<KeyboardControl",
             })
                 Assert.DoesNotContain(name, xml);
+        }
+
+        [Fact]
+        public void AMenuOfAnotherStyle_WithNoOpensWith_WritesNoOpensWithSetting()
+        {
+            var set = new MappingSet();
+            foreach (var kind in new[] { MenuKind.Radial, MenuKind.Grid, MenuKind.Hotbar })
+                set.Menus.Add(new MenuDefinitionEntry { MenuId = set.Menus.Count + 1, Kind = kind, CellCount = 4 });
+            string xml = Xml(set);
+            foreach (var name in new[]
+            {
+                "OpenDescriptor=", "OpenDeviceGuid=", "OpenAndDescriptor=", "OpenAndDeviceGuid=", "OpenThreshold=", "OpenPress=",
+                "OpenPressMs=",
+            })
+                Assert.DoesNotContain(name, xml);
+        }
+
+        [Theory]
+        [InlineData(MenuKind.Radial)]
+        [InlineData(MenuKind.Grid)]
+        [InlineData(MenuKind.Hotbar)]
+        public void OpensWith_OnARingGridOrHotbar_SurvivesTheSettingsFile(MenuKind kind)
+        {
+            var menu = new MenuDefinitionEntry { MenuId = 1, Kind = kind, CellCount = 4 };
+            var input = new KeyboardInput("Button 3", G, "Button 4", G2, 40);
+            KeyboardMenuDefaults.SetOpenInput(menu, input);
+            menu.OpenPress = KeyboardOpenPress.Hold;
+            menu.OpenPressMs = 650;
+            var set = new MappingSet();
+            set.Menus.Add(menu);
+            var back = Assert.Single(Read(Xml(set)).Menus);
+            Assert.Equal(input, KeyboardMenuDefaults.OpenInput(back));
+            Assert.Equal(KeyboardOpenPress.Hold, back.OpenPress);
+            Assert.Equal(650, back.OpenPressMs);
+        }
+
+        [Fact]
+        public void AHotbarsShowOrHide_SetInOpensWith_SurvivesTheSettingsFile()
+        {
+            // A hotbar saved with its own Show or Hide, which the first edit
+            // of Opens With clears and replaces (MenuEditorItem.SetKeyboardInput).
+            var bar = new MenuDefinitionEntry { MenuId = 1, Kind = MenuKind.Hotbar, CellCount = 4, HotbarShowDescriptor = "Button 7" };
+            var set = new MappingSet();
+            set.Menus.Add(bar);
+            Assert.Equal(new KeyboardInput("Button 7"), MenuHotbar.ShowInput(Assert.Single(Read(Xml(set)).Menus)));
+            var edited = new KeyboardInput("Button 8", G);
+            KeyboardMenuDefaults.SetOpenInput(bar, edited);
+            bar.HotbarShowDescriptor = "";
+            Assert.Equal(edited, MenuHotbar.ShowInput(Assert.Single(Read(Xml(set)).Menus)));
         }
 
         [Fact]

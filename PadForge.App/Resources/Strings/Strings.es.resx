@@ -834,6 +834,7 @@ Hay una copia de la versión anterior en esta carpeta: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Archivo del controlador</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Paquete de controlador</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Paquete de controlador WinUSB de PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Mando en el controlador WinUSB de Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Certificado de firma de controladores de PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Los otros controladores WinUSB de PadForge están firmados con él.</value></data>

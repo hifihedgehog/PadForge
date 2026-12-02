@@ -234,6 +234,15 @@ namespace PadForge.Tests
         internal static void Set() => PadForge.Engine.PrecisionTouchpadReader.OffLimitsForTest = true;
     }
 
+    /// <summary>The Raw Input listener registers and takes away no mouse
+    /// usage, so a test that pauses or resumes the mice leaves the PC's Raw
+    /// Input as it was.</summary>
+    internal static class RawInputListenerOffLimits
+    {
+        [ModuleInitializer]
+        internal static void Set() => PadForge.Engine.RawInputListener.OffLimitsForTest = true;
+    }
+
     /// <summary>The PC's device tree is not read for a device's link, so a
     /// row's link is what its path and ids say, whatever devices the test
     /// machine holds.</summary>

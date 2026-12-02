@@ -438,13 +438,13 @@ namespace PadForge.Tests
 
         /// <summary>The bit each driver reads for each control of PadForge's
         /// gamepad layout. PS4: the state packet starts after the report ID
-        /// (SDL_hidapi_ps4.c:80-105), the face buttons are the high nibble of
-        /// byte 5 (1064-1071), the hat its low nibble (1073-1105), the
-        /// shoulders, Share, Options and the stick clicks byte 6 (1110-1118),
-        /// PS byte 7 (1130-1134), the triggers bytes 8 and 9 (1137-1140).
-        /// PS5: the sticks and triggers bytes 1 to 6 (SDL_hidapi_ps5.c:83-102),
+        /// (SDL_hidapi_ps4.c:81-106 at 50bbb8d7b4), the face buttons are the high nibble of
+        /// byte 5 (1067-1074), the hat its low nibble (1076-1108), the
+        /// shoulders, Share, Options and the stick clicks byte 6 (1113-1121),
+        /// PS byte 7 (1123-1127), the triggers bytes 8 and 9 (1131-1137).
+        /// PS5: the sticks and triggers bytes 1 to 6 (SDL_hidapi_ps5.c:84-103),
         /// the face buttons and hat byte 8, the shoulders and clicks byte 9,
-        /// PS byte 10 (1282-1349), the triggers 1351-1361.</summary>
+        /// PS byte 10 (1279-1346), the triggers 1353-1356.</summary>
         private static Dictionary<(RecordingField, int), int> DriverBits(bool ps5)
         {
             int face = ps5 ? 64 : 40, row2 = face + 8, row3 = face + 16;
@@ -471,10 +471,10 @@ namespace PadForge.Tests
             };
         }
 
-        /// <summary>The digital trigger bits both drivers read as a full
-        /// trigger with no analog value: byte 6 bits 2 and 3 for the PS4
-        /// (SDL_hidapi_ps4.c:1124-1128), byte 9 bits 2 and 3 for the PS5
-        /// (SDL_hidapi_ps5.c:1351-1361).</summary>
+        /// <summary>The digital trigger bits each driver reads beside the
+        /// analog byte: byte 6 bits 2 and 3 for the PS4
+        /// (SDL_hidapi_ps4.c:1134-1137 at 50bbb8d7b4), byte 9 bits 2 and 3
+        /// for the PS5 (SDL_hidapi_ps5.c:1353-1356 at 50bbb8d7b4).</summary>
         private static (int Left, int Right) DriverTriggerBits(bool ps5) => ps5 ? (74, 75) : (50, 51);
 
         /// <summary>The DirectInput objects Wine lists for a report: values in
@@ -562,7 +562,7 @@ namespace PadForge.Tests
 
             // Left out, each for its fact: on the DualSense, SDL's driver calls
             // the mute button Misc1 (SDL_gamepad.c:1527-1529, b12 being
-            // SDL_hidapi_ps5.c:48-49's microphone, bit 82 = Button 15), and the
+            // SDL_hidapi_ps5.c:49-50's microphone, bit 82 = Button 15), and the
             // DirectInput row calls the touchpad click Misc1 (b13 = Button 14).
             if (ps5)
             {
@@ -575,7 +575,7 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void AProvenPad_IsReadAsItsDriverReadsIt_TheTriggerOnItsButtonToo()
+        public void AProvenPad_IsReadAsItsDriverReadsIt_ATriggerOnItsButtonAloneIsLeftOut()
         {
             var (_, controls) = Listed(DualShock4Report());
             var plan = RecorderReaderPlan.FixedPlan(ReaderClass.Hidapi, RecorderReaderPlan.SonyPad, controls);
@@ -589,9 +589,19 @@ namespace PadForge.Tests
             var e = RecorderReaderPlan.Expected(plan, values, known);
             Assert.Contains(new ExpectedControl(RecordingField.Axis, 0, 65535), e);
             Assert.Contains(new ExpectedControl(RecordingField.Hat, 0, 9000), e);
-            // L2's bit with no analog value is a full trigger (SDL_hidapi_ps4.c:1124-1128).
-            Assert.Contains(new ExpectedControl(RecordingField.Axis, 2, 65535), e);
+            // L2's bit with no analog value reads 0, its last value or a full
+            // trigger, by what SDL has seen of that trigger since it opened the
+            // pad (SDL_hidapi_ps_trigger.h:71-94 at 50bbb8d7b4), so it is left out.
+            Assert.DoesNotContain(e, x => x.Field == RecordingField.Axis && x.Index == 2);
             Assert.Contains(new ExpectedControl(RecordingField.Axis, 5, 0), e);
+            // A trigger whose byte is above 0 is read by its byte, its bit set or not.
+            values[Of(1, 0x34)] = 128;
+            int byByte = Assert.Single(RecorderReaderPlan.Expected(plan, values, known),
+                x => x.Field == RecordingField.Axis && x.Index == 5).Value;
+            Assert.InRange(byByte, 1, 65534);
+            values[Of(9, 8)] = 1;
+            Assert.Contains(new ExpectedControl(RecordingField.Axis, 5, byByte),
+                RecorderReaderPlan.Expected(plan, values, known));
             // Back and Start let Guide go.
             Assert.Contains(new ExpectedControl(RecordingField.Button, 10, 0), e);
             string words = RecorderReaderPlan.MatchWords(plan);

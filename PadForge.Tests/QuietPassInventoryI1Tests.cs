@@ -181,6 +181,7 @@ namespace PadForge.Tests
             new("MenuRuntime", "IsMenuItemFiredByUnrestricted", "long nowMs = MenuClock.NowMs;", 1, "MR-11"),
             new("MenuRuntime", "UpdateMenuDirectPresses", "long nowMs = MenuClock.NowMs;", 1, "MR-9"),
             new("MenuRuntime", "CollectMenuDirectOutputs", "long nowMs = MenuClock.NowMs;", 1, "MR-11"),
+            new("MenuRuntime", "PurgeMenuContextsForDevice", "long nowMs = MenuClock.NowMs;", 1, "MR-13"),
             new("GyroTilt", "PruneGyroTiltGravity", "long now = Environment.TickCount64;", 1, "GT-1"),
             new("GyroSimulation", "PruneGyroSimulation", "long now = Environment.TickCount64;", 1, "GS-1"),
             new("MouseTravel", "BeginTravelReadPass", "BeginTravelReadPass(System.Diagnostics.Stopwatch.GetTimestamp())", 1, "MT-1"),
@@ -384,6 +385,7 @@ namespace PadForge.Tests
             ("RaiseDeviceError", "the report of a pass that threw, a log line and the error event, after the pass failed"),
             ("RaiseEngineError", "the report of a pass that threw, a log line and the error event, after the pass failed"),
             ("RaiseSlotError", "the report of a pass that threw, a log line and the error event, after the pass failed"),
+            ("ForgetTouchpadHaptics", "a device's drop to offline, once per drop, never on a pass that reads it"),
         };
 
         /// <summary>Each InputManager.cs method a scanned file or member

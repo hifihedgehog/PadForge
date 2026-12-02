@@ -244,8 +244,9 @@ namespace PadForge.ViewModels
             _showInListCommand ??= new RelayCommand(() => SetHiddenFromList(_picked.ToList(), false), () => CanShowPicked);
 
         /// <summary>Moves rows to the Hidden fold or back. The device keeps
-        /// working: only this page reads the flag. The pick is let go, since
-        /// the rows have left the list they were picked in.</summary>
+        /// working: this page and the Unmapped Device Overlay, which leaves a
+        /// hidden device out, are the flag's only readers. The pick is let
+        /// go, since the rows have left the list they were picked in.</summary>
         internal void SetHiddenFromList(IReadOnlyList<DeviceRowViewModel> rows, bool hidden)
         {
             var changed = rows.Where(r => r != null && r.IsHiddenFromList != hidden).ToList();

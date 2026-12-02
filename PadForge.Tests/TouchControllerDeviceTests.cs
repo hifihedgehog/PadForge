@@ -156,26 +156,26 @@ namespace PadForge.Tests
             Assert.Empty(touch.GetDeviceObjects());
 
             // A trigger's axis rests at 0 and a stick's at the middle.
-            Assert.Equal(0, full.PeekState().Axis[2]);
-            Assert.Equal(0, full.PeekState().Axis[5]);
-            Assert.Equal(32767, full.PeekState().Axis[0]);
-            Assert.Equal(32767, full.PeekState().Axis[4]);
-            Assert.Equal(-1, full.PeekState().Povs[0]);
-            Assert.Null(full.PeekState().Touchpads);
-            Assert.All(handheld.PeekState().Touchpads[0].FingerContactId, id => Assert.Equal(-1, id));
+            Assert.Equal(0, full.PublishedForTest.Axis[2]);
+            Assert.Equal(0, full.PublishedForTest.Axis[5]);
+            Assert.Equal(32767, full.PublishedForTest.Axis[0]);
+            Assert.Equal(32767, full.PublishedForTest.Axis[4]);
+            Assert.Equal(-1, full.PublishedForTest.Povs[0]);
+            Assert.Null(full.PublishedForTest.Touchpads);
+            Assert.All(handheld.PublishedForTest.Touchpads[0].FingerContactId, id => Assert.Equal(-1, id));
 
             // An axis the pad lacks rests too: the row's mapping stays from
             // pad to pad, and a stick's axis left at 0 reads as pushed to its
             // corner.
             var lacking = Showing(TouchControllerStarter.Racing);
             lacking.SetSurface(TouchControllerPadSurface.Of(TouchControllerStarters.Make(TouchControllerStarter.Handheld)));
-            Assert.Equal(new[] { 32767, 32767, 0, 32767, 32767, 0 }, lacking.PeekState().Axis.Take(6));
-            Assert.Equal(new[] { 32767, 32767, 0, 32767, 32767, 0 }, new TouchControllerDevice().PeekState().Axis.Take(6));
+            Assert.Equal(new[] { 32767, 32767, 0, 32767, 32767, 0 }, lacking.PublishedForTest.Axis.Take(6));
+            Assert.Equal(new[] { 32767, 32767, 0, 32767, 32767, 0 }, new TouchControllerDevice().PublishedForTest.Axis.Take(6));
             lacking.SetButton(10, true);
-            Assert.True(lacking.PeekState().Buttons[10]);
+            Assert.True(lacking.PublishedForTest.Buttons[10]);
             lacking.ReleaseAll();
-            Assert.False(lacking.PeekState().Buttons[10]);
-            Assert.Equal(new[] { 32767, 32767, 0, 32767, 32767, 0 }, lacking.PeekState().Axis.Take(6));
+            Assert.False(lacking.PublishedForTest.Buttons[10]);
+            Assert.Equal(new[] { 32767, 32767, 0, 32767, 32767, 0 }, lacking.PublishedForTest.Axis.Take(6));
             Assert.Equal(new[] { 32767, 32767, 0, 32767, 32767, 0 }, lacking.GetCurrentState().Axis.Take(6));
         }
 
@@ -192,19 +192,19 @@ namespace PadForge.Tests
             device.SetStick(0, 65535, 0);
             Assert.False(device.SetSurface(TouchControllerPadSurface.Of(TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, "Another", "floating", 4))));
             Assert.Equal(0, heard);
-            Assert.True(device.PeekState().Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
 
             Assert.True(device.SetSurface(TouchControllerPadSurface.Of(TouchControllerStarters.Make(TouchControllerStarter.Racing))));
             Assert.Equal(1, heard);
-            var s = device.PeekState();
+            var s = device.PublishedForTest;
             Assert.False(s.Buttons[0]);
             Assert.Equal(32767, s.Axis[0]);
             // A control the new pad lacks is left out.
             device.SetButton(2, true);
             device.SetHat(9000);
-            Assert.False(device.PeekState().Buttons[2]);
-            Assert.Equal(-1, device.PeekState().Povs[0]);
-            Assert.Same(s, device.PeekState());
+            Assert.False(device.PublishedForTest.Buttons[2]);
+            Assert.Equal(-1, device.PublishedForTest.Povs[0]);
+            Assert.Same(s, device.PublishedForTest);
         }
 
         /// <summary>Each setter publishes a new state and leaves the one it
@@ -214,35 +214,35 @@ namespace PadForge.Tests
         public void EveryChangeIsCopyOnWrite_AndNoChangePublishesNothing()
         {
             var device = Showing(TouchControllerStarter.FullGamepad);
-            var before = device.PeekState();
+            var before = device.PublishedForTest;
             device.SetButton(0, true);
-            var pressed = device.PeekState();
+            var pressed = device.PublishedForTest;
             Assert.NotSame(before, pressed);
             Assert.False(before.Buttons[0]);
             Assert.True(pressed.Buttons[0]);
             device.SetButton(0, true);
-            Assert.Same(pressed, device.PeekState());
+            Assert.Same(pressed, device.PublishedForTest);
 
             device.SetAxis(2, 70000);
-            Assert.Equal(65535, device.PeekState().Axis[2]);
+            Assert.Equal(65535, device.PublishedForTest.Axis[2]);
             device.SetAxis(5, -3);
-            Assert.Equal(0, device.PeekState().Axis[5]);
+            Assert.Equal(0, device.PublishedForTest.Axis[5]);
 
             // A stick's two axes land in one change.
-            var beforeStick = device.PeekState();
+            var beforeStick = device.PublishedForTest;
             device.SetStick(3, 100, 200);
-            var stick = device.PeekState();
+            var stick = device.PublishedForTest;
             Assert.Equal((100, 200), (stick.Axis[3], stick.Axis[4]));
             Assert.Equal((32767, 32767), (beforeStick.Axis[3], beforeStick.Axis[4]));
 
             device.SetHat(4500);
-            Assert.Equal(4500, device.PeekState().Povs[0]);
+            Assert.Equal(4500, device.PublishedForTest.Povs[0]);
             device.SetHat(36000);
-            Assert.Equal(-1, device.PeekState().Povs[0]);
+            Assert.Equal(-1, device.PublishedForTest.Povs[0]);
 
             // The poll thread's read is a pooled copy of the state published.
             var read = device.GetCurrentState();
-            Assert.NotSame(device.PeekState(), read);
+            Assert.NotSame(device.PublishedForTest, read);
             Assert.True(read.Buttons[0]);
             Assert.Equal(100, read.Axis[3]);
         }
@@ -257,32 +257,32 @@ namespace PadForge.Tests
             device.SetFinger(0, 0.25f, 0.5f, true, 0.8f);
             device.SetFinger(4, 1.5f, -2f, true);
             device.SetFinger(5, 0.5f, 0.5f, true);
-            var pad = device.PeekState().Touchpads[0];
+            var pad = device.PublishedForTest.Touchpads[0];
             Assert.True(pad.FingerDown[0] && pad.FingerDown[4]);
             Assert.Equal((0.25f, 0.5f, 0.8f), (pad.FingerX[0], pad.FingerY[0], pad.FingerPressure[0]));
             Assert.Equal((1f, 0f), (pad.FingerX[4], pad.FingerY[4]));
             int first = pad.FingerContactId[0];
             Assert.True(first > 0 && pad.FingerContactId[4] > first);
             device.SetFinger(0, 0.3f, 0.5f, true);
-            Assert.Equal(first, device.PeekState().Touchpads[0].FingerContactId[0]);
+            Assert.Equal(first, device.PublishedForTest.Touchpads[0].FingerContactId[0]);
             device.SetFinger(0, 0.3f, 0.5f, false);
-            Assert.Equal(-1, device.PeekState().Touchpads[0].FingerContactId[0]);
-            Assert.Equal(0f, device.PeekState().Touchpads[0].FingerPressure[0]);
+            Assert.Equal(-1, device.PublishedForTest.Touchpads[0].FingerContactId[0]);
+            Assert.Equal(0f, device.PublishedForTest.Touchpads[0].FingerPressure[0]);
             device.SetFinger(0, 0.3f, 0.5f, true);
-            Assert.True(device.PeekState().Touchpads[0].FingerContactId[0] > first);
+            Assert.True(device.PublishedForTest.Touchpads[0].FingerContactId[0] > first);
 
             device.SetTouchpadClick(true);
-            Assert.True(device.PeekState().Buttons[16]);
-            Assert.True(device.PeekState().Touchpads[0].Clicked);
+            Assert.True(device.PublishedForTest.Buttons[16]);
+            Assert.True(device.PublishedForTest.Touchpads[0].Clicked);
             device.SetTouchpadClick(false);
-            Assert.False(device.PeekState().Buttons[16]);
+            Assert.False(device.PublishedForTest.Buttons[16]);
 
             // A pad with no touch area takes no finger and no click.
             var full = Showing(TouchControllerStarter.FullGamepad);
-            var state = full.PeekState();
+            var state = full.PublishedForTest;
             full.SetFinger(0, 0.5f, 0.5f, true);
             full.SetTouchpadClick(true);
-            Assert.Same(state, full.PeekState());
+            Assert.Same(state, full.PublishedForTest);
         }
 
         /// <summary>Let go of everything at once: buttons up, axes at rest,
@@ -304,7 +304,7 @@ namespace PadForge.Tests
                 e.SetTouchpadClick(true);
             });
             device.ReleaseAll();
-            var s = device.PeekState();
+            var s = device.PublishedForTest;
             Assert.False(s.Buttons[0] || s.Buttons[12] || s.Buttons[16]);
             Assert.Equal(32767, s.Axis[0]);
             Assert.Equal(0, s.Axis[2]);
@@ -312,13 +312,13 @@ namespace PadForge.Tests
             Assert.False(s.Touchpads[0].FingerDown[1]);
             Assert.False(s.Touchpads[0].Clicked);
             device.ReleaseAll();
-            Assert.Same(s, device.PeekState());
+            Assert.Same(s, device.PublishedForTest);
 
             // The editor's own release does the same inside one change.
             device.Edit(0, static (e, _) => { e.SetButton(0, true); e.SetFinger(2, 0.1f, 0.1f, true); });
             device.Edit(0, static (e, _) => e.ReleaseAll());
-            Assert.False(device.PeekState().Buttons[0]);
-            Assert.False(device.PeekState().Touchpads[0].FingerDown[2]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
+            Assert.False(device.PublishedForTest.Touchpads[0].FingerDown[2]);
         }
 
         /// <summary>One pointer message's every touch lands in one change:
@@ -327,23 +327,23 @@ namespace PadForge.Tests
         public void AnEdit_LandsEveryControlInOneChange()
         {
             var device = Showing(TouchControllerStarter.FullGamepad);
-            var before = device.PeekState();
+            var before = device.PublishedForTest;
             var seen = new List<CustomInputState>();
             device.Edit(seen, (e, list) =>
             {
                 e.SetButton(0, true);
-                list.Add(device.PeekState());
+                list.Add(device.PublishedForTest);
                 e.SetButton(1, true);
                 e.SetAxis(2, 65535);
-                list.Add(device.PeekState());
+                list.Add(device.PublishedForTest);
             });
             // Nothing is published until the edit ends.
             Assert.All(seen, s => Assert.Same(before, s));
-            var after = device.PeekState();
+            var after = device.PublishedForTest;
             Assert.True(after.Buttons[0] && after.Buttons[1]);
             Assert.Equal(65535, after.Axis[2]);
             device.Edit(0, static (e, _) => { e.SetButton(0, true); e.SetAxis(2, 65535); });
-            Assert.Same(after, device.PeekState());
+            Assert.Same(after, device.PublishedForTest);
         }
 
         /// <summary>The surface a pad gives is what its controls drive: an
@@ -387,7 +387,7 @@ namespace PadForge.Tests
             File.WriteAllText(Path.Combine(Path.GetTempPath(), "PadForgeTouchControllerDeviceBench.txt"), string.Join(Environment.NewLine,
                 FormattableString.Invariant($"the poll's read: {read:F0} ns a pass"),
                 FormattableString.Invariant($"a button's change: {touch:F0} ns")));
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
         }
 
         /// <summary>A quiet slot hears the device (the quiet slots' rule that

@@ -1290,6 +1290,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>驅動程式檔案</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>驅動程式套件</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge 的 WinUSB 驅動程式套件</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>使用 Windows WinUSB 驅動程式的控制器</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>PadForge 的驅動程式簽署憑證</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>藍牙</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>PadForge 其他的 WinUSB 驅動程式都以它簽署。</value></data>

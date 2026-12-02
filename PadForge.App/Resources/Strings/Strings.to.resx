@@ -3148,4 +3148,5 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ʻo e motuhi ʻa e naunau</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ʻo e fakafehokotaki ʻa e naunau</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ko e hingoa ʻo ha naunau kuo mape mo e ngaahi virtual controller ʻoku ne puleʻi, ʻi heʻene fakafehokotaki.</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller ʻi he driver WinUSB ʻo Windows</value></data>
 </root>

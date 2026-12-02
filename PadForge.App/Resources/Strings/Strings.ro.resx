@@ -1290,6 +1290,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Fișier de driver</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Pachet de driver</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Pachet de driver WinUSB din PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controler pe driverul WinUSB din Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Certificatul de semnare a driverelor din PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Celelalte drivere WinUSB ale PadForge sunt semnate cu el.</value></data>

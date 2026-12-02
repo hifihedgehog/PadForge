@@ -610,14 +610,26 @@ namespace PadForge.Views
         // ── The keyboard ──
 
         /// <summary>The keys for the picked control, while no text box has
-        /// the focus: the arrows move it a grid step, with Shift they size
-        /// it, Delete removes it, and Page Down and Page Up pick the next or
-        /// the previous control.</summary>
+        /// the focus and the key is not the Add menu's: the arrows move it a
+        /// grid step, with Shift they size it, Delete removes it, and Page
+        /// Down and Page Up pick the next or the previous control. The open
+        /// Add menu's keys reach this window too, since the menu's parent is
+        /// the Add button, and they stay the menu's.</summary>
         private void OnPreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (Keyboard.FocusedElement is TextBox) return;
             bool size = (Keyboard.Modifiers & ModifierKeys.Shift) != 0;
-            e.Handled = PressKey(e.Key, size);
+            e.Handled = KeyFrom(e.OriginalSource, e.Key, size);
+        }
+
+        /// <summary>A key from <paramref name="source"/>: nothing when the
+        /// source is the Add menu or one of its entries, else
+        /// <see cref="PressKey"/>. True when the key did something.</summary>
+        internal bool KeyFrom(object source, Key key, bool size)
+        {
+            for (var at = source as DependencyObject; at != null; at = LogicalTreeHelper.GetParent(at))
+                if (ReferenceEquals(at, AddMenu)) return false;
+            return PressKey(key, size);
         }
 
         /// <summary>What a key does to the pad, true when it did something:

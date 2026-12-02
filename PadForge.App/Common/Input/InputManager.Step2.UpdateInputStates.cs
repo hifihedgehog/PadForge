@@ -177,7 +177,11 @@ namespace PadForge.Common.Input
                     }
                     else
                     {
-                        // Device handle lost — mark offline.
+                        // Device handle lost — mark offline. Its click and
+                        // swipe haptics seed again on its return, dropped on
+                        // the online-to-offline edge only, so a live remote
+                        // link read while offline costs nothing per pass.
+                        if (ud.IsOnline) ForgetTouchpadHaptics(ud.InstanceGuid);
                         ud.IsOnline = false;
                         Recording.RecordingCapture.Active?.InputLost(ud, PadForge.Engine.Recording.RecordingCodec.OfflineReason.HandleLost);
                         InvalidateGyroTiltGravity(ud.InstanceGuid);
@@ -195,6 +199,9 @@ namespace PadForge.Common.Input
                     if (newState == null)
                     {
                         // Read failed — device may have been disconnected.
+                        // Its click and swipe haptics seed again on its
+                        // return, as above.
+                        if (ud.IsOnline) ForgetTouchpadHaptics(ud.InstanceGuid);
                         ud.IsOnline = false;
                         RecordReadFailed(ud, inputDevice);
                         InvalidateGyroTiltGravity(ud.InstanceGuid);

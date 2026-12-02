@@ -114,6 +114,178 @@ public sealed class PsmAutoDisableWatchTests : IDisposable
     }
 
     [Fact]
+    public void ARadiosArrival_IsToldFromEveryOtherDeviceNotice()
+    {
+        // GUID_BLUETOOTH_RADIO_INTERFACE, the interface a radio registers
+        // (Nefarius.Utilities.Bluetooth HostRadio.cs:134).
+        var radio = new Guid("92383b0e-f90e-4ac9-8d44-8c2d0d0ebda2");
+        var hid = new Guid("4D1E55B2-F16F-11CF-88CB-001111000030");
+        const int arrival = 0x8000, removal = 0x8004, devnodesChanged = 0x0007;
+        const int deviceInterface = 0x5, handle = 0x6;
+        Assert.True(Notice(arrival, deviceInterface, radio));
+        Assert.False(Notice(arrival, deviceInterface, hid));
+        Assert.False(Notice(removal, deviceInterface, radio));
+        Assert.False(Notice(arrival, handle, radio));
+        Assert.False(PsmAutoDisableWatch.IsRadioArrival((IntPtr)devnodesChanged, IntPtr.Zero));
+        Assert.False(PsmAutoDisableWatch.IsRadioArrival((IntPtr)arrival, IntPtr.Zero));
+    }
+
+    /// <summary>A DEV_BROADCAST_DEVICEINTERFACE as Windows sends it: size,
+    /// device type, reserved, then the class GUID at offset 12.</summary>
+    private static bool Notice(int wParam, int deviceType, Guid classGuid)
+    {
+        IntPtr buffer = System.Runtime.InteropServices.Marshal.AllocHGlobal(32);
+        try
+        {
+            System.Runtime.InteropServices.Marshal.WriteInt32(buffer, 0, 30);
+            System.Runtime.InteropServices.Marshal.WriteInt32(buffer, 4, deviceType);
+            System.Runtime.InteropServices.Marshal.WriteInt32(buffer, 8, 0);
+            System.Runtime.InteropServices.Marshal.Copy(classGuid.ToByteArray(), 0, buffer + 12, 16);
+            System.Runtime.InteropServices.Marshal.WriteInt16(buffer, 28, 0);
+            return PsmAutoDisableWatch.IsRadioArrival((IntPtr)wParam, buffer);
+        }
+        finally { System.Runtime.InteropServices.Marshal.FreeHGlobal(buffer); }
+    }
+
+    [Fact]
+    public void ARadioThatArrivesAfterLaunch_IsWatchedFromItsArrival()
+    {
+        const string second = TestRoot + @"\Radio1\Device Parameters";
+        var paths = new[] { Radio, second };
+        var seen = new System.Collections.Concurrent.BlockingCollection<string>();
+        var field = typeof(Ds3PairingService).GetField("s_patchWatch",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        using var watch = new PsmAutoDisableWatch(Registry.CurrentUser, () => paths, seen.Add);
+        watch.Refresh();
+        Assert.Equal(1, watch.WatchedCount); // the second radio is not here yet
+
+        // It arrives, holding the patch state its filter saved.
+        using (var key = Registry.CurrentUser.CreateSubKey(second, writable: true))
+            key.SetValue(PsmAutoDisableWatch.PatchValue, 1, RegistryValueKind.DWord);
+        field.SetValue(null, watch);
+        try
+        {
+            Ds3PairingService.OnBluetoothRadioArrived();
+            var wait = System.Diagnostics.Stopwatch.StartNew();
+            while (watch.WatchedCount < 2 && wait.ElapsedMilliseconds < 5000)
+                System.Threading.Thread.Sleep(10);
+            Assert.Equal(2, watch.WatchedCount);
+
+            // BthPS3 refuses a pad there and its filter saves 0.
+            using (var key = Registry.CurrentUser.OpenSubKey(second, writable: true))
+                key.SetValue(PsmAutoDisableWatch.PatchValue, 0, RegistryValueKind.DWord);
+            Assert.True(seen.TryTake(out string path, 5000), "the late radio's disable was not seen");
+            Assert.Equal(second, path);
+        }
+        finally { field.SetValue(null, null); }
+    }
+
+    [Fact]
+    public void AReArmThatFails_IsTriedAgain_WhilePatchingIsStillOwed()
+    {
+        // The first try reaches no radio, the second arms patching.
+        int tries = 0, retries = 0;
+        bool Rearm() => ++tries > 1;
+        void Retry()
+        {
+            retries++;
+            Ds3PairingService.RearmPsmPatch(Rearm, () => true, Retry);
+        }
+        Ds3PairingService.RearmPsmPatch(Rearm, () => true, Retry);
+        Assert.Equal(2, tries);
+        Assert.Equal(1, retries);
+
+        // Not owed (the policy wants it off, DsHidMini's stack, or a Wii
+        // scan holds it off): one try, no retry.
+        tries = 0;
+        retries = 0;
+        Ds3PairingService.RearmPsmPatch(() => { tries++; return false; }, () => false, () => retries++);
+        Assert.Equal(1, tries);
+        Assert.Equal(0, retries);
+
+        // Armed: no retry, and the owed check, a policy read, is not made.
+        bool asked = false;
+        Ds3PairingService.RearmPsmPatch(() => true, () => asked = true, () => retries++);
+        Assert.False(asked);
+        Assert.Equal(0, retries);
+
+        // It runs on a timer's thread: a policy read that throws is caught
+        // there and ends the retries.
+        Ds3PairingService.RearmPsmPatch(() => false, () => throw new InvalidOperationException("policy read"), () => retries++);
+        Assert.Equal(0, retries);
+    }
+
+    [Fact]
+    public void AReArmThatCannotSucceed_StopsRetrying_AndWaitsForAnArrival()
+    {
+        var owedField = typeof(Ds3PairingService).GetField("s_rearmOwed",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        var triesField = typeof(Ds3PairingService).GetField("s_rearmTries",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        triesField?.SetValue(null, 0);
+        try
+        {
+            // A radio stays present, and its PSM control device never comes
+            // back, so every re-arm fails. Each scheduled retry runs at once
+            // here, and the test stops at 50 in case they never stop.
+            int tries = 0, scheduled = 0;
+            bool Rearm() { tries++; return false; }
+            void Retry() => Ds3PairingService.RetryPsmRearm(() => true, Schedule);
+            void Schedule()
+            {
+                if (++scheduled < 50) Ds3PairingService.RearmPsmPatch(Rearm, () => true, Retry);
+            }
+            Ds3PairingService.RearmPsmPatch(Rearm, () => true, Retry);
+            Assert.Equal(Ds3PairingService.PsmRearmTimerRetries, scheduled);
+            Assert.Equal(Ds3PairingService.PsmRearmTimerRetries + 1, tries);
+            // The next radio's arrival runs it again.
+            Assert.True((bool)owedField.GetValue(null));
+        }
+        finally
+        {
+            owedField.SetValue(null, false);
+            triesField?.SetValue(null, 0);
+        }
+    }
+
+    [Fact]
+    public void ARadioTheFilterHasNotWrittenTo_IsWatched_AndItsFirstDisableIsSeen()
+    {
+        // Every present radio's device key is listed, with or without the
+        // saved value, and a key that is both is listed once.
+        const string saved = @"SYSTEM\CurrentControlSet\Enum\USB\VID_0A12&PID_0001\5&1\Device Parameters";
+        var paths = PsmAutoDisableWatch.WatchPaths(new[] { saved },
+            new[] { @"USB\VID_0A12&PID_0001\5&1", @"USB\VID_8087&PID_0036\5&2" });
+        Assert.Equal(new[] { saved, @"SYSTEM\CurrentControlSet\Enum\USB\VID_8087&PID_0036\5&2\Device Parameters" }, paths);
+
+        // A radio whose key holds no value yet: the filter's first save of 0
+        // is a change to the key, and is seen.
+        const string fresh = TestRoot + @"\Radio2\Device Parameters";
+        Registry.CurrentUser.CreateSubKey(fresh, writable: true).Dispose();
+        var seen = new System.Collections.Concurrent.BlockingCollection<string>();
+        using var watch = new PsmAutoDisableWatch(Registry.CurrentUser, () => new[] { fresh }, seen.Add);
+        watch.Refresh();
+        Assert.Equal(1, watch.WatchedCount);
+        using (var key = Registry.CurrentUser.OpenSubKey(fresh, writable: true))
+            key.SetValue(PsmAutoDisableWatch.PatchValue, 0, RegistryValueKind.DWord);
+        Assert.True(seen.TryTake(out string path, 5000), "the new radio's first disable was not seen");
+        Assert.Equal(fresh, path);
+    }
+
+    [Fact]
+    public void TheMainWindow_HandsARadiosArrivalToTheWatch()
+    {
+        string window = File.ReadAllText(Path.Combine(RepoRoot(), "PadForge.App", "MainWindow.xaml.cs")).Replace("\r\n", "\n");
+        int register = window.IndexOf("filter.dbcc_classguid = Ds3DriverInstaller.RadioInterface;", StringComparison.Ordinal);
+        Assert.True(register > 0, "the window must register for the Bluetooth radio interface");
+        Assert.Contains("_radioNotify = RegisterDeviceNotification(", window.Substring(register, 300));
+        int ask = window.IndexOf("if (msg == WM_DEVICECHANGE && PsmAutoDisableWatch.IsRadioArrival(wParam, lParam))", StringComparison.Ordinal);
+        Assert.True(ask > 0, "a device notice must be asked whether a radio arrived");
+        Assert.Contains("Ds3PairingService.OnBluetoothRadioArrived();", window.Substring(ask, 200));
+        Assert.Contains("UnregisterDeviceNotification(_radioNotify)", window);
+    }
+
+    [Fact]
     public void TheTestHost_WatchesNoRadio()
     {
         // Ds3DriverOffLimits fences the BthPS3 stack for the test process.
@@ -141,6 +313,8 @@ public sealed class PsmAutoDisableWatchTests : IDisposable
         int rearmReconcile = body.IndexOf("ReconcilePsmPatchForCrashSafety(\"auto-disabled\")", StringComparison.Ordinal);
         Assert.True(gate > 0 && end > gate && rearmReconcile > end,
             "the re-arm must end the grace before the reconcile turns patching back on, under the radio gate");
+        // A re-arm that arms no radio is tried again while it is owed.
+        Assert.Contains("}, PsmPatchStillOwed, RetryPsmRearm);", pairing.Substring(rearm, 600));
 
         // A refusal turns every instance off before the re-arm is scheduled,
         // and only a refusal that starts a grace schedules one.

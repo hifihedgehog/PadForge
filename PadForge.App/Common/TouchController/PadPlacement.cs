@@ -516,35 +516,5 @@ namespace PadForge.Common.TouchController
             pad.Controls.Add(wd);
             return wd;
         }
-
-        /// <summary>A small pad made on this screen alone: a stick at the
-        /// lower left, A and B at the lower right and the right trigger above
-        /// them. The four starters New Pad offers are
-        /// <see cref="TouchControllerStarters"/>.</summary>
-        public static FitPad Starter(double width, double height)
-        {
-            // A screen of no size yet is taken as 1280 by 720.
-            if (!(width > 0) || !(height > 0)) { width = 1280; height = 720; }
-            double unit = Math.Min(width, height) / Short;
-            var pad = new FitPad { Name = "Custom Pad" };
-            int way = Held(width, height);
-            pad.Faces[way] = Clamp(width / height, AspectLeast, AspectMost);
-            // The screen in units, and a control put on it by its left, top,
-            // width and height.
-            double wide = width / unit, tall = height / unit;
-            void Put(string kind, int code, double x, double y, double w, double h)
-            {
-                var wd = new FitControl { Kind = kind, Code = code, Label = "" };
-                wd.Choices.Kind = kind;
-                wd.Choices.Code = code;
-                wd.At[way] = Box(x / wide, y / tall, w / wide, h / tall);
-                pad.Controls.Add(wd);
-            }
-            Put(TouchControllerControlKinds.Stick, 0, 8, tall - 44, 34, 34);
-            Put(TouchControllerControlKinds.Button, 0, wide - 38, tall - 28, 16, 16);
-            Put(TouchControllerControlKinds.Button, 1, wide - 22, tall - 44, 16, 16);
-            Put(TouchControllerControlKinds.Slider, 5, wide - 21, tall - 84, 14, 34);
-            return pad;
-        }
     }
 }

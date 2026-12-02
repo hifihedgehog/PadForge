@@ -1290,6 +1290,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Reklaskrá</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Reklapakki</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>WinUSB-reklapakki PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Stýring á WinUSB-rekli Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Undirritunarvottorð PadForge fyrir rekla</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Aðrir WinUSB-reklar PadForge eru undirritaðir með því.</value></data>

@@ -1189,6 +1189,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Fail pemacu</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Pakej pemacu</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Pakej pemacu WinUSB PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Pengawal pada pemacu WinUSB Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Sijil tandatangan pemacu PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Pemacu WinUSB PadForge yang lain ditandatangani dengannya.</value></data>

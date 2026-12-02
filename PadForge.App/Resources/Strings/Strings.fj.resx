@@ -264,6 +264,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Faile ni driver</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Package ni driver</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Package ni driver WinUSB ni PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller e na driver WinUSB ni Windows</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_StillThere" xml:space="preserve"><value>E se tu ga ena PC qo.</value></data>
   <data name="Settings_MidiServices" xml:space="preserve"><value>Windows MIDI Services</value></data>

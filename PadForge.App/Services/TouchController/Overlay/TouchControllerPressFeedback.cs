@@ -26,7 +26,7 @@ namespace PadForge.Services.TouchController
             var slots = SlotsOf(TouchControllerDevice.TouchControllerInstanceGuid);
             if (slots.Count == 0) return;
             if (sound) SoundMacroService.PlayPressClick(slots[0]);
-            if (rumble && engine != null)
+            if (rumble)
                 foreach (int slot in slots) engine.RequestTouchControllerPulse(slot);
         }
 

@@ -1189,6 +1189,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Файл драйвера</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Пакет драйвера</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Пакет драйвера WinUSB від PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Контролер на драйвері WinUSB із Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Сертифікат підпису драйверів PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Ним підписано інші драйвери WinUSB від PadForge.</value></data>

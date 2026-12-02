@@ -834,6 +834,7 @@ Une copie de la version précédente se trouve dans ce dossier : {1}</value></da
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Fichier de pilote</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Package de pilote</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Package de pilote WinUSB de PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Manette sur le pilote WinUSB de Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Certificat de signature de pilote de PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Les autres pilotes WinUSB de PadForge sont signés avec lui.</value></data>

@@ -263,6 +263,92 @@ namespace PadForge.Tests
             Assert.Null(im.ActiveMenuOverlay);
         }
 
+        /// <summary>An "(Any Device)" Opens With on a slot with two
+        /// controllers is one press for the ring, as the Keyboard menu's is: a
+        /// press on either pad opens it and a press on either closes it, the
+        /// ring stays closed after, and a combination's two inputs may be held
+        /// on the two pads.</summary>
+        [Fact]
+        public void AnAnyDeviceOpensWith_OnTwoControllersOfTheSlot_IsOnePressForTheRing()
+        {
+            var def = ArrangeRing(KeyboardOpenPress.Press, MenuFireType.Always);
+            KeyboardMenuDefaults.SetOpenInput(def, new KeyboardInput("Button 4"));
+            var im = WiredManager();
+            var (udA, stA) = AddPad(DevA);
+            var (udB, stB) = AddPad(DevB);
+            void Both(int polls = 1)
+            {
+                for (int i = 0; i < polls; i++)
+                {
+                    im.UpdateMenuContexts(udA, stA);
+                    im.UpdateMenuContexts(udB, stB);
+                    _now += 5;
+                }
+            }
+
+            // A press held when pad B is first read waits for its release,
+            // as each pad's own first read did.
+            stB.Buttons[4] = true;
+            Both(2);
+            Assert.Null(im.ActiveMenuOverlay);
+            stB.Buttons[4] = false;
+            Both();
+            Assert.Null(im.ActiveMenuOverlay);
+
+            stA.Buttons[4] = true;
+            Both();
+            stA.Buttons[4] = false;
+            Both();
+            Assert.NotNull(im.ActiveMenuOverlay);
+            stB.Buttons[4] = true;
+            Both();
+            stB.Buttons[4] = false;
+            Both();
+            Assert.Null(im.ActiveMenuOverlay);
+            // Past the time a context nobody ticks stays credible.
+            Both(60);
+            Assert.Null(im.ActiveMenuOverlay);
+
+            // Opens With split across the two pads: Button 4 on A, Button 5 on B.
+            def.OpenPress = KeyboardOpenPress.WhileHeld;
+            KeyboardMenuDefaults.SetOpenInput(def, new KeyboardInput("Button 4", "", "Button 5"));
+            Both(2);
+            stA.Buttons[4] = true;
+            Both();
+            Assert.Null(im.ActiveMenuOverlay);
+            stB.Buttons[5] = true;
+            Both();
+            Assert.NotNull(im.ActiveMenuOverlay);
+            stA.Buttons[4] = false;
+            Both();
+            Assert.Null(im.ActiveMenuOverlay);
+        }
+
+        /// <summary>A second controller that joins the slot while the first
+        /// holds a combination recorded on the first leaves the ring as it
+        /// is: both read the same named inputs.</summary>
+        [Fact]
+        public void ASecondPadJoiningWhileANamedOpensWithIsHeld_LeavesTheRingOpen()
+        {
+            ArrangeRing(KeyboardOpenPress.Press, MenuFireType.Always);
+            var im = WiredManager();
+            var (udA, stA) = AddPad(DevA);
+            // Pad B is on the slot and first read once the ring is open, as a
+            // pad that connects or wakes then.
+            var (udB, stB) = AddPad(DevB);
+            Tick(im, udA, stA, false, false, false);
+            Tick(im, udA, stA, true, true, false);
+            Assert.NotNull(im.ActiveMenuOverlay);
+
+            for (int i = 0; i < 4; i++)
+            {
+                im.UpdateMenuContexts(udA, stA);
+                im.UpdateMenuContexts(udB, stB);
+                _now += 5;
+                Assert.NotNull(im.ActiveMenuOverlay);
+            }
+        }
+
         [Fact]
         public void AGridOnTheFaceButtons_StepsOnlyWhileOpensWithHoldsItOpen()
         {

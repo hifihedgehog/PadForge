@@ -47,12 +47,6 @@ namespace PadForge.Common.TouchController
         /// controls and the left and right edges of each arrangement.</summary>
         public const double EdgeUnits = 8;
 
-        /// <summary>The starters in the order New Pad offers them.</summary>
-        public static IReadOnlyList<TouchControllerStarter> All { get; } = new[]
-        {
-            TouchControllerStarter.FullGamepad, TouchControllerStarter.Racing, TouchControllerStarter.Handheld, TouchControllerStarter.TouchArea,
-        };
-
         /// <summary>A starter's name in the language in use, which a new pad
         /// made from it takes.</summary>
         public static string NameOf(TouchControllerStarter starter)

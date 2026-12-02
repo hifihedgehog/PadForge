@@ -298,6 +298,106 @@ namespace PadForge.Services
             }
         }
 
+        /// <summary>Set when a re-arm failed with no radio present, so the
+        /// next radio's arrival runs it again.</summary>
+        private static bool s_rearmOwed;
+
+        /// <summary>A Bluetooth radio arrived (#602). The watch reads the
+        /// radio list again off the UI thread, so a radio plugged in after
+        /// launch is watched for BthPS3's refusals, and a re-arm that failed
+        /// with no radio present runs again after the grace.</summary>
+        internal static void OnBluetoothRadioArrived()
+        {
+            var watch = s_patchWatch;
+            if (watch == null) return;
+            ThreadPool.QueueUserWorkItem(_ => watch.Refresh());
+            bool owed;
+            lock (s_rearmSync)
+            {
+                owed = s_rearmOwed;
+                s_rearmOwed = false;
+                s_rearmTries = 0;
+            }
+            if (owed) ScheduleRearm();
+        }
+
+        /// <summary>One re-arm: <paramref name="rearm"/> ends the grace and
+        /// reconciles. When it arms no radio and <paramref name="stillOwed"/>
+        /// says the refusal's answer is still owed, <paramref name="retry"/>
+        /// tries again, so patching left off on every filter instance comes
+        /// back on without a pairing ceremony or a restart. It runs on the
+        /// timer's thread, so a check or retry that throws is logged and ends
+        /// the retries.</summary>
+        internal static void RearmPsmPatch(Func<bool> rearm, Func<bool> stillOwed, Action retry)
+        {
+            if (rearm())
+            {
+                lock (s_rearmSync) s_rearmTries = 0;
+                return;
+            }
+            try
+            {
+                if (stillOwed()) retry();
+            }
+            catch (Exception ex) { LogLine("PSM patch re-arm retry failed: " + ex.Message); }
+        }
+
+        /// <summary>The refusal's answer is still owed while PadForge owns the
+        /// patch, the policy wants it on and no Wii scan holds it off. Read
+        /// only after a failed re-arm.</summary>
+        private static bool PsmPatchStillOwed()
+        {
+            var (dshm, paired, hasNode) = ReadPsmPolicyInputs();
+            var (takeOwnership, wantPatching) = PsmPatchPolicy(dshm, paired, hasNode);
+            return ShouldRearmPsmPatch(true, takeOwnership, wantPatching, Ds3DriverInstaller.PsmEnablingSuspended);
+        }
+
+        /// <summary>Tries the re-arm again after the grace while a radio is
+        /// present, at most <see cref="PsmRearmTimerRetries"/> times. With no
+        /// radio, or once those are spent, the next radio's arrival does, so
+        /// a radio removed for good or a control device that never returns
+        /// leaves no timer running. The check runs under the lock the arrival
+        /// takes, so an arrival during it is not missed.</summary>
+        /// <summary>How many times a failed re-arm is tried again on the
+        /// timer before it waits for a radio's arrival. A reconcile that keeps
+        /// failing with a radio present has a PSM control device that does not
+        /// come back by itself, and a radio's arrival is what brings it.</summary>
+        internal const int PsmRearmTimerRetries = 3;
+
+        /// <summary>Timer retries made since the last re-arm that armed a
+        /// radio, the last refusal's grace or the last radio arrival.</summary>
+        private static int s_rearmTries;
+
+        private static void RetryPsmRearm()
+            => RetryPsmRearm(() => Ds3DriverInstaller.PsmRadioKeyPaths().Count > 0, ScheduleRearm);
+
+        internal static void RetryPsmRearm(Func<bool> radioPresent, Action schedule)
+        {
+            bool owed;
+            lock (s_rearmSync)
+            {
+                owed = s_rearmOwed = s_rearmTries >= PsmRearmTimerRetries || !radioPresent();
+                if (!owed) s_rearmTries++;
+            }
+            if (owed)
+            {
+                LogLine("PSM patching stays off until a Bluetooth radio arrives.");
+                return;
+            }
+            LogLine("PSM patching did not come back on. Trying again after the grace.");
+            schedule();
+        }
+
+        private static void ScheduleRearm()
+        {
+            int delay = PsmRearmDelayMs(ReadAutoEnableFilterDelay());
+            lock (s_rearmSync)
+            {
+                s_rearmTimer ??= new System.Threading.Timer(_ => RearmPsmPatchNow());
+                s_rearmTimer.Change(delay, System.Threading.Timeout.Infinite);
+            }
+        }
+
         private static void OnPsmPatchTurnedOff(string radioKey)
         {
             var (dshm, paired, hasNode) = ReadPsmPolicyInputs();
@@ -316,21 +416,22 @@ namespace PadForge.Services
                     + $"instance and comes back on in {delay / 1000} s.");
             lock (s_rearmSync)
             {
+                s_rearmTries = 0;
                 s_rearmTimer ??= new System.Threading.Timer(_ => RearmPsmPatchNow());
                 s_rearmTimer.Change(delay, System.Threading.Timeout.Infinite);
             }
         }
 
         private static void RearmPsmPatchNow()
-        {
-            lock (_radioGate)
+            => RearmPsmPatch(() =>
             {
-                // Ended first, so a refusal that follows the reconcile's
-                // enable starts a grace of its own.
-                Ds3DriverInstaller.EndPsmRefusalGrace();
-                ReconcilePsmPatchForCrashSafety("auto-disabled");
-            }
-        }
+                lock (_radioGate)
+                {
+                    // Ended first: a refusal after the enable starts a grace.
+                    Ds3DriverInstaller.EndPsmRefusalGrace();
+                    return ReconcilePsmPatchForCrashSafety("auto-disabled");
+                }
+            }, PsmPatchStillOwed, RetryPsmRearm);
 
         private static object ReadAutoEnableFilterDelay()
         {

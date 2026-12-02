@@ -3689,6 +3689,11 @@ namespace PadForge
                     try { UnregisterDeviceNotification(_hidNotify); } catch { }
                     _hidNotify = IntPtr.Zero;
                 }
+                if (_radioNotify != IntPtr.Zero)
+                {
+                    try { UnregisterDeviceNotification(_radioNotify); } catch { }
+                    _radioNotify = IntPtr.Zero;
+                }
 
                 // Show shutdown overlay and ensure window is visible.
                 ShutdownOverlay.Visibility = System.Windows.Visibility.Visible;
@@ -6534,6 +6539,7 @@ namespace PadForge
         // that instead and no longer inherits SDL's cadence.
         private IntPtr _hidNotify = IntPtr.Zero;
         private IntPtr _comPortNotify = IntPtr.Zero;
+        private IntPtr _radioNotify = IntPtr.Zero;
         private const int WM_DEVICECHANGE = 0x0219;
         private const int DBT_DEVICEARRIVAL = 0x8000;
         private const int DBT_DEVICEREMOVECOMPLETE = 0x8004;
@@ -6595,6 +6601,11 @@ namespace PadForge
                 filter.dbcc_classguid = GUID_DEVINTERFACE_COMPORT;
                 System.Runtime.InteropServices.Marshal.StructureToPtr(filter, buffer, false);
                 _comPortNotify = RegisterDeviceNotification(
+                    source.Handle, buffer, DEVICE_NOTIFY_WINDOW_HANDLE);
+                // A Bluetooth radio's arrival, for the PSM patch watch (#602).
+                filter.dbcc_classguid = Ds3DriverInstaller.RadioInterface;
+                System.Runtime.InteropServices.Marshal.StructureToPtr(filter, buffer, false);
+                _radioNotify = RegisterDeviceNotification(
                     source.Handle, buffer, DEVICE_NOTIFY_WINDOW_HANDLE);
             }
             finally
@@ -6674,6 +6685,14 @@ namespace PadForge
             if (msg == WM_DEVICECHANGE && (int)wParam is DBT_DEVICEARRIVAL or DBT_DEVICEREMOVECOMPLETE)
             {
                 try { _inputService?.RequestPeripheralRescan(); }
+                catch { }
+            }
+            // A Bluetooth radio that arrives after launch is watched for
+            // BthPS3's refusals from its arrival (#602). Two fields of the
+            // notice tell it from every other arrival.
+            if (msg == WM_DEVICECHANGE && PsmAutoDisableWatch.IsRadioArrival(wParam, lParam))
+            {
+                try { Ds3PairingService.OnBluetoothRadioArrived(); }
                 catch { }
             }
             return IntPtr.Zero;

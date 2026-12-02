@@ -102,9 +102,9 @@ namespace PadForge.Services.TouchController
         /// <summary>The device the touches write.</summary>
         internal TouchControllerDevice Device => _device;
 
-        /// <summary>The controls whose look changed since the last
-        /// <see cref="TakeChanges"/>, with the look each had before, in the
-        /// order they changed. A control is listed once.</summary>
+        /// <summary>The controls whose look changed since the overlay last
+        /// drew them or cleared the list, with the look each had before, in
+        /// the order they changed. A control is listed once.</summary>
         internal readonly List<(int Control, PadControlLook Before)> Changes = new();
 
         /// <summary>When a touch last landed, moved or lifted, on the

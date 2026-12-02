@@ -283,6 +283,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>File kan driver</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Package kan driver</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>WinUSB driver package kan PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller sa WinUSB driver kan Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Sertipiko sa pag-sign kan mga driver kan PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Pirmado kaini an iba pang WinUSB driver kan PadForge.</value></data>

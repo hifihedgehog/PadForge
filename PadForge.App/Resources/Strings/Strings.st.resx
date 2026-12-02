@@ -481,6 +481,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Faele ya driver</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Package ya driver</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Package ya driver ya WinUSB ya PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller ho driver ya WinUSB ya Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Setifikeiti sa ho saena driver sa PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Di-driver tse ding tsa WinUSB tsa PadForge di saennwe ka sona.</value></data>

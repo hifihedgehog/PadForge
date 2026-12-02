@@ -20,6 +20,52 @@ namespace PadForge.Tests
     /// mirrors, the rest are app-wide, every one is marked dirty when it
     /// changes, has its reset, and comes back with a program's Undo.
     /// </summary>
+    /// <summary>A new language makes the Labels, New Sticks and New D-Pads
+    /// lists again, and their boxes push -1 as they lose the old words. The
+    /// settings stay.</summary>
+    [Collection("CultureSwitching")]
+    public sealed class TouchControllerLanguageTests
+    {
+        [Fact]
+        public void ANewLanguage_LeavesLabelsNewSticksAndNewDpads()
+        {
+            TouchControllerRendererTests.OnSta(() =>
+            {
+                var before = System.Globalization.CultureInfo.CurrentUICulture;
+                try
+                {
+                    PadForge.Resources.Strings.Strings.ChangeCulture(System.Globalization.CultureInfo.GetCultureInfo("en"));
+                    var d = new DashboardViewModel();
+                    d.TouchControllerLabels = TouchControllerLabels.FollowMapping;
+                    d.TouchControllerNewSticks = TouchControllerNewStick.Fixed;
+                    d.TouchControllerNewDpadWays = 4;
+                    var boxes = new[]
+                    {
+                        ("LabelNames", nameof(DashboardViewModel.TouchControllerLabelsIndex)),
+                        ("StickNames", nameof(DashboardViewModel.TouchControllerNewSticksIndex)),
+                        ("DpadNames", nameof(DashboardViewModel.TouchControllerNewDpadsIndex)),
+                    }.Select(b =>
+                    {
+                        var box = new System.Windows.Controls.ComboBox { DataContext = d };
+                        box.SetBinding(System.Windows.Controls.ItemsControl.ItemsSourceProperty, new System.Windows.Data.Binding("TouchControllerPage." + b.Item1));
+                        box.SetBinding(System.Windows.Controls.Primitives.Selector.SelectedIndexProperty,
+                            new System.Windows.Data.Binding(b.Item2) { Mode = System.Windows.Data.BindingMode.TwoWay });
+                        return box;
+                    }).ToList();
+                    Assert.Equal(new[] { 2, 1, 1 }, boxes.Select(b => b.SelectedIndex));
+                    string english = d.TouchControllerPage.LabelNames[2];
+                    PadForge.Resources.Strings.Strings.ChangeCulture(System.Globalization.CultureInfo.GetCultureInfo("de"));
+                    Assert.NotEqual(english, d.TouchControllerPage.LabelNames[2]);
+                    Assert.Equal(TouchControllerLabels.FollowMapping, d.TouchControllerLabels);
+                    Assert.Equal(TouchControllerNewStick.Fixed, d.TouchControllerNewSticks);
+                    Assert.Equal(4, d.TouchControllerNewDpadWays);
+                    GC.KeepAlive(boxes);
+                }
+                finally { PadForge.Resources.Strings.Strings.ChangeCulture(before); }
+            });
+        }
+    }
+
     [Collection("TouchControllerStatics")]
     public sealed class TouchControllerSettingsTests : IDisposable
     {
@@ -141,7 +187,6 @@ namespace PadForge.Tests
             Assert.Equal("", d.TouchControllerPadId);
             Assert.Equal(0.7, d.TouchControllerOpacity);
             Assert.Equal(0, d.TouchControllerFadeIdleSeconds);
-            Assert.False(d.TouchControllerFadesWhenIdle);
             Assert.False(d.TouchControllerFadeWhileOtherPlays);
             Assert.Equal(1.0, d.TouchControllerSize);
             Assert.Equal(TouchControllerLabels.AsWritten, d.TouchControllerLabels);

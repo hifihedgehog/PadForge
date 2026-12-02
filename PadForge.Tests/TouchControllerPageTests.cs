@@ -41,7 +41,7 @@ namespace PadForge.Tests
             WithPage((dash, page, store) =>
             {
                 page.PictureScale = 1.5;
-                var starters = TouchControllerStarters.All;
+                var starters = TouchPlayTests.Starters;
                 for (int i = 0; i < 12; i++) store.Add(starters[i % starters.Count], "Pad " + i.ToString("00", System.Globalization.CultureInfo.InvariantCulture));
                 page.Rebuild();
                 var watch = System.Diagnostics.Stopwatch.StartNew();
@@ -109,9 +109,25 @@ namespace PadForge.Tests
             public event EventHandler StatusChanged;
             public readonly List<string> Arranged = new();
             public readonly List<TouchControllerStarter> New = new();
+            /// <summary>Whether an Arrange asked for opens, as the
+            /// service's does.</summary>
+            public bool OpensArrange;
+            public int Cancels;
             public void Raise() => StatusChanged?.Invoke(this, EventArgs.Empty);
-            public void ArrangePad(string padId) => Arranged.Add(padId);
-            public void ArrangeNewPad(TouchControllerStarter starter) => New.Add(starter);
+            public void ArrangePad(string padId) { Arranged.Add(padId); Open(); }
+            public void ArrangeNewPad(TouchControllerStarter starter) { New.Add(starter); Open(); }
+            private void Open()
+            {
+                if (!OpensArrange) return;
+                Status = Status with { Arranging = true };
+                Raise();
+            }
+            public void CancelArrange()
+            {
+                Cancels++;
+                Status = Status with { Arranging = false };
+                Raise();
+            }
             public IReadOnlyList<string> MappingLabels(TouchControllerPad pad) => new string[pad.Controls.Count];
         }
 
@@ -163,6 +179,87 @@ namespace PadForge.Tests
             string resx = ExtrasPageTests.RepoText("PadForge.App", "Resources", "Strings", "Strings.resx");
             Assert.Contains("<data name=\"Extras_TouchController_Status_Showing_Format\" xml:space=\"preserve\"><value>Showing “{0}” on {1}.</value></data>", resx);
             Assert.Contains("<data name=\"Extras_TouchController_Status_Exclusive_Format\" xml:space=\"preserve\"><value>A game in exclusive full screen hides “{0}” on {1}. Run the game windowed or borderless.</value></data>", resx);
+        }
+
+        /// <summary>While Arrange is open the line names the pad arranged,
+        /// whichever pad shows, and says so with the switch off and no pad
+        /// chosen too.</summary>
+        [Fact]
+        public void WhileArrangeIsOpen_TheLineNamesThePadArranged()
+        {
+            WithPage((dash, page, store) =>
+            {
+                var s = Strings.Instance;
+                var c = System.Globalization.CultureInfo.CurrentCulture;
+                string primary = s.Extras_TouchController_PrimaryDisplay;
+                string a = store.Add(TouchControllerStarter.Racing, "Racing");
+                string b = store.Add(TouchControllerStarter.Handheld, "Handheld");
+                page.Rebuild();
+                dash.TouchControllerPadId = a;
+                var actions = new FakeActions { Status = StatusOf(TouchControllerAbsence.None), OpensArrange = true };
+                page.Attach(actions);
+                page.Arrange(page.Pads.Single(r => r.Id == b));
+                Assert.Equal(string.Format(c, s.Extras_TouchController_Status_Arranging_Format, "Handheld", primary), page.StatusLine);
+                actions.CancelArrange();
+                Assert.Equal(string.Format(c, s.Extras_TouchController_Status_Showing_Format, "Racing", primary), page.StatusLine);
+
+                // New Pad's pad, with the switch off and no pad chosen.
+                actions.Status = new TouchControllerStatus(false, "", null, TouchControllerAbsence.Off, false, false, actions.Status.Display);
+                actions.Raise();
+                page.NewPadCommand.Execute(nameof(TouchControllerStarter.FullGamepad));
+                Assert.Equal(string.Format(c, s.Extras_TouchController_Status_Arranging_Format,
+                    TouchControllerStarters.NameOf(TouchControllerStarter.FullGamepad), primary), page.StatusLine);
+                actions.CancelArrange();
+                Assert.Equal(s.Common_Stopped, page.StatusLine);
+
+                // The grip's Arrange holds the pad shown.
+                actions.Status = StatusOf(TouchControllerAbsence.None, arranging: true);
+                actions.Raise();
+                Assert.Equal(string.Format(c, s.Extras_TouchController_Status_Arranging_Format, "Racing", primary), page.StatusLine);
+                page.Attach(null);
+            });
+        }
+
+        /// <summary>Renaming or removing the pad Arrange has open ends that
+        /// Arrange first, as a Cancel, so its Done cannot write the pad back
+        /// over the change. Another pad's change leaves the Arrange
+        /// open.</summary>
+        [Fact]
+        public void RenameAndRemove_EndTheArrangeOfThatPadFirst()
+        {
+            WithPage((dash, page, store) =>
+            {
+                string a = store.Add(TouchControllerStarter.Racing, "Racing");
+                string b = store.Add(TouchControllerStarter.Handheld, "Handheld");
+                page.Rebuild();
+                var actions = new FakeActions { Status = StatusOf(TouchControllerAbsence.None), OpensArrange = true };
+                page.Attach(actions);
+                page.ConfirmRemove = (_, _) => true;
+
+                page.Arrange(page.Pads.Single(r => r.Id == a));
+                Assert.Equal(a, page.ArrangedId);
+                page.Pads.Single(r => r.Id == b).Name = "Couch";
+                Assert.Equal(0, actions.Cancels);
+                Assert.Equal(a, page.ArrangedId);
+                page.Pads.Single(r => r.Id == a).Name = "Drift";
+                Assert.Equal(1, actions.Cancels);
+                Assert.Null(page.ArrangedId);
+                Assert.Equal("Drift", store.Find(a).Name);
+
+                page.Arrange(page.Pads.Single(r => r.Id == a));
+                Assert.True(page.Remove(page.Pads.Single(r => r.Id == a)));
+                Assert.Equal(2, actions.Cancels);
+                Assert.Null(store.Find(a));
+
+                // The grip's Arrange holds the pad shown.
+                dash.TouchControllerPadId = b;
+                actions.Status = actions.Status with { PadId = b, Arranging = true };
+                actions.Raise();
+                Assert.Equal(b, page.ArrangedId);
+                Assert.True(page.Remove(page.Pads.Single(r => r.Id == b)));
+                Assert.Equal(3, actions.Cancels);
+                page.Attach(null);
+            });
         }
 
         [Fact]
@@ -399,9 +496,9 @@ namespace PadForge.Tests
                 // A long name's copy keeps 40 characters.
                 var longRow = page.Pads.Single(r => r.Id == a);
                 longRow.Name = new string('x', 60);
-                Assert.Equal(TouchControllerPage.NameMost, store.Find(a).Name.Length);
+                Assert.Equal(TouchControllerPadRules.MaxNameLength, store.Find(a).Name.Length);
                 page.Pads.Single(r => r.Id == a).DuplicateCommand.Execute(null);
-                Assert.All(store.Pads, p => Assert.True(p.Name.Length <= TouchControllerPage.NameMost));
+                Assert.All(store.Pads, p => Assert.True(p.Name.Length <= TouchControllerPadRules.MaxNameLength));
 
                 // Rename: trimmed, and an emptied name puts the old one back.
                 var renamed = page.Pads.Single(r => r.Id == a);
@@ -414,9 +511,9 @@ namespace PadForge.Tests
                 Assert.Equal("Drift", renamed.Name);
 
                 // New Pad: each starter by its name, and nothing for a word no starter has.
-                foreach (var starter in TouchControllerStarters.All) page.NewPadCommand.Execute(starter.ToString());
+                foreach (var starter in TouchPlayTests.Starters) page.NewPadCommand.Execute(starter.ToString());
                 page.NewPadCommand.Execute("Nothing");
-                Assert.Equal(TouchControllerStarters.All, actions.New);
+                Assert.Equal(TouchPlayTests.Starters, actions.New);
                 page.Attach(null);
             });
         }
@@ -491,8 +588,7 @@ namespace PadForge.Tests
         [Fact]
         public void APadsName_TakesFortyCharacters()
         {
-            Assert.Equal(TouchControllerPadRules.MaxNameLength, TouchControllerPage.NameMost);
-            Assert.Equal(40, TouchControllerPage.NameMost);
+            Assert.Equal(40, TouchControllerPadRules.MaxNameLength);
             Assert.Equal(new string('a', 40), TouchControllerPage.NameWithin(" " + new string('a', 45) + " "));
             Assert.Equal(string.Empty, TouchControllerPage.NameWithin(null));
             string page = ExtrasPageTests.RepoText("PadForge.App", "Views", "ExtrasPage.xaml");
@@ -542,6 +638,20 @@ namespace PadForge.Tests
         }
 
         // ── Reset All ──
+
+        /// <summary>The Look card's Reset All resets the percent boxes under
+        /// the names they bind, as each row's own Reset does, so text that
+        /// did not convert is read again even at the default.</summary>
+        [Fact]
+        public void TheLookCardsResetAll_ReadsThePercentBoxesAgain()
+        {
+            var dash = new DashboardViewModel();
+            var raised = new List<string>();
+            dash.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            dash.TouchControllerPage.ResetLookCommand.Execute(null);
+            Assert.Contains(nameof(DashboardViewModel.TouchControllerOpacityPercent), raised);
+            Assert.Contains(nameof(DashboardViewModel.TouchControllerSizePercent), raised);
+        }
 
         [Fact]
         public void EachCardsResetAll_PutsBackItsOwnSettings_AndNoOthers()

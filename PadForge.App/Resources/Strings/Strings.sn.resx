@@ -320,6 +320,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Faira redhiraivha</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Pakeji yedhiraivha</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Pakeji yedhiraivha ye-WinUSB ye-PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Kontiroura iri padhiraivha ye-WinUSB ye-Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Chitupa chekusaina dhiraivha che-PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Mamwe madhiraivha e-WinUSB e-PadForge akasainwa nacho.</value></data>

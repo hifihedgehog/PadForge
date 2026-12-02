@@ -153,7 +153,7 @@ namespace PadForge.Common.Input
         // companion zeroed the XInput state after 500 reads of an unchanged
         // SeqNo, and whose driver recycled its handles after every 500 ms
         // without a frame. HIDMaestro dad7b2fc (v1.3.19) ended both, and
-        // 2.4.0 and the bundled 2.4.1 keep that: the companion remaps after
+        // 2.4.0 through the bundled 2.4.2 keep that: the companion remaps after
         // 500 such reads and keeps the last frame's state (companion.c
         // ReadGipDataLocked), and the driver recycles after 8 idle 500 ms
         // waits and keeps the frame it read last (driver.c
@@ -1659,7 +1659,8 @@ namespace PadForge.Common.Input
             if (_controller == null) return;
 
             // Virtual DualSense slots get a per-VC pass-through dispatcher
-            // that forwards DS5 effect messages (Report 0x02 USB / 0x31 BT)
+            // that forwards DS5 effect messages (Report 0x02 USB, 0x31 BT, and
+            // the state packet that carrier reports 0x32 to 0x39 hold)
             // to the assigned physical DualSense via SDL_SendGamepadEffect.
             // Carries adaptive trigger commands, lightbar RGB, audio bytes,
             // and rumble in a single message.  Created here so its lifetime
@@ -1676,8 +1677,9 @@ namespace PadForge.Common.Input
             // `leftMotor` / `rightMotor` (transport-agnostic) plus a
             // pre-stripped `sdlPassthrough` byte[] (47 bytes for DS5, 31
             // for DS4) that's already in USB-equivalent form regardless
-            // of whether the host wrote Report 0x02 (USB) or Report 0x31
-            // (BT framing + CRC32). PadForge forwards `sdlPassthrough`
+            // of whether the host wrote Report 0x02 (USB), Report 0x31
+            // (BT framing + CRC32) or a carrier 0x32 to 0x39 (BT framing,
+            // its state packet only). PadForge forwards `sdlPassthrough`
             // verbatim via SDL_SendGamepadEffect — SDL handles the
             // transport-specific framing for the destination physical pad.
             //
@@ -1752,10 +1754,13 @@ namespace PadForge.Common.Input
                 // decodes every field with CrcValid=false, and forwarding
                 // it re-frames corrupt bytes into a fresh PHYSICAL write
                 // plus poisons the grace-window subsystem mirror. The
-                // length leg covers the CrcValid-true-on-absent-footer
-                // trap exactly as the motor gate below documents. USB
-                // profiles declare no CRC, so CrcValid is trivially true
-                // there and only the length leg bites.
+                // length leg proves a report 0x31 arrived whole, so its
+                // CrcValid is a real comparison. A carrier 0x34 to 0x39
+                // arrives without its checksum (CrcChecked false, CrcValid
+                // true) and is taken, because HIDMaestro decodes it only
+                // when its state packet arrived whole. USB profiles
+                // declare no CRC, so CrcValid is trivially true there and
+                // only the length leg bites.
                 if (_ds5Dispatcher != null
                     && _profile.VendorId == SonyVid
                     // AT LEAST, not exactly, and > 0 so a profile with no
@@ -1765,12 +1770,7 @@ namespace PadForge.Common.Input
                     // LARGEST declared output report (547) and the driver caps
                     // its slot at 256, so RawBytes never equaled the 78-byte
                     // declared size and every effect frame was dropped.
-                    && declaredSize > 0
-                    && e.RawBytes.Length >= declaredSize
-                    && e.CrcValid
-                    && e.Fields.TryGetValue("effectPayload", out var epObj)
-                    && epObj is byte[] effectPayload
-                    && effectPayload.Length > 0)
+                    && SonyForwardPayload(e.Fields, e.RawBytes.Length, declaredSize, e.CrcValid) is byte[] effectPayload)
                 {
                     _ds5Dispatcher.Enqueue(0x02, effectPayload);
                     // Capture per-subsystem state from the external write.
@@ -1788,7 +1788,8 @@ namespace PadForge.Common.Input
                 {
                     // The Sony motor bytes are only TRUSTED behind the full
                     // validity gate. The codec inserts leftMotor/rightMotor
-                    // unconditionally (report ID alone selects the decode),
+                    // unconditionally (the state packet 0x10 arriving whole
+                    // selects the decode, not the report ID alone),
                     // but per the protocol contract (linux-hid
                     // hid-playstation.c, dualsense_output_worker /
                     // ds4_output_worker: motor bytes are assigned only
@@ -1801,7 +1802,10 @@ namespace PadForge.Common.Input
                     //      report can surface partial fields);
                     //   2. CRC valid (CrcValid alone is insufficient: it
                     //      initializes true and is skipped when the footer
-                    //      is absent, hence the length check too);
+                    //      is absent, so for a report 0x31 the length check
+                    //      proves the footer arrived. A carrier 0x34 to 0x39
+                    //      arrives without its checksum, CrcChecked false,
+                    //      and passes on the length and flag legs);
                     //   3. the motor-valid flag asserted. DS4 bit 0
                     //      (0x01), DS5 bits 0/1 (0x03).
                     // Fail any leg → PRESERVE the previous state, for BOTH
@@ -1832,7 +1836,7 @@ namespace PadForge.Common.Input
                     // to the pad once the mirror's grace lapsed. The
                     // DualShock 4 keeps the preserve rule: no reference
                     // pins its firmware the same way.
-                    bool sonyRelease = IsDualSenseVirtual && sonyFrameValid && !sonyMotorsValid;
+                    bool sonyRelease = SonyRumbleReleased(IsDualSenseVirtual, sonyFrameValid, sonyMotorsValid);
                     byte motorLeft  = sonyRelease ? (byte)0 : left;
                     byte motorRight = sonyRelease ? (byte)0 : right;
 
@@ -2243,8 +2247,10 @@ namespace PadForge.Common.Input
         /// mask 0x01, DS5 mask 0x03, per linux-hid hid-playstation.c). A
         /// failing gate means PRESERVE previous motors, never stop.</summary>
         /// <para>The length leg is AT LEAST, not exactly. Its job is to prove
-        /// the declared report's bytes are all present so the CRC footer is in
-        /// range, and an equality made that unsatisfiable on Bluetooth. A BT
+        /// a report 0x31's declared bytes are all present, so its CRC footer
+        /// arrived and was compared. A carrier 0x34 to 0x39 arrives without
+        /// its footer (CrcChecked false, CrcValid true) and passes on this
+        /// leg and the flag leg alone, and an equality made that unsatisfiable on Bluetooth. A BT
         /// DualSense descriptor declares nine output reports (0x31..0x39, up to
         /// 546 payload bytes), so Windows requires every host write to be
         /// OutputReportByteLength = 547 whichever report is being sent. The
@@ -2281,6 +2287,26 @@ namespace PadForge.Common.Input
         internal static bool SonyRumbleClaimed(object validFlag0, byte motorMask, object validFlag2)
             => (validFlag0 is byte vf && (vf & motorMask) != 0)
             || (validFlag2 is byte vf2 && (vf2 & 0x04) != 0);
+
+        /// <summary>The DualSense effect bytes a trusted frame carries for the
+        /// pass-through forward: the decoded effectPayload when the frame passes
+        /// SonyFrameValid and the payload is not empty, otherwise null, and the
+        /// forward is skipped.</summary>
+        internal static byte[] SonyForwardPayload(IReadOnlyDictionary<string, object> fields,
+            int rawByteCount, int declaredSize, bool crcValid)
+            => SonyFrameValid(rawByteCount, declaredSize, crcValid)
+            && fields != null
+            && fields.TryGetValue("effectPayload", out var payload)
+            && payload is byte[] bytes
+            && bytes.Length > 0
+                ? bytes
+                : null;
+
+        /// <summary>Whether a DualSense frame is the release (#434): trusted,
+        /// with every rumble bit clear, so the motors stop. A DualShock 4
+        /// frame never is.</summary>
+        internal static bool SonyRumbleReleased(bool dualSense, bool frameValid, bool motorsValid)
+            => dualSense && frameValid && !motorsValid;
 
         /// <summary>The motors a DualShock 3 output report sets, decoded by
         /// both DualShock 3 (SIXAXIS) profiles at the bytes hid-sony's

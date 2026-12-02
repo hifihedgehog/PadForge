@@ -32,7 +32,7 @@ namespace PadForge.Services.TouchController
     /// arranging or not, the device's registration with each start of the
     /// engine, and why nothing shows. It drives the overlay host and the
     /// arrange host (<see cref="OverlayHost"/>, <see cref="ArrangeHost"/>),
-    /// which do nothing until their lanes set them.
+    /// which show nothing until the app sets its own windows.
     ///
     /// <para>Every trigger (a setting, the profile, the store, the engine,
     /// the display, the grip, a macro) asks for one refresh, posted to the
@@ -107,7 +107,7 @@ namespace PadForge.Services.TouchController
         /// every start of the engine.</summary>
         public TouchControllerDevice Device { get; } = new TouchControllerDevice();
 
-        /// <summary>The overlay lane's windows. Setting it takes down what
+        /// <summary>The overlay host's windows. Setting it takes down what
         /// the last host showed and shows through the new one.</summary>
         public ITouchControllerOverlayHost OverlayHost
         {
@@ -123,7 +123,7 @@ namespace PadForge.Services.TouchController
             }
         }
 
-        /// <summary>The arrange lane's surface. Setting it ends an Arrange
+        /// <summary>The Arrange host's surface. Setting it ends an Arrange
         /// the last one has open as a Cancel.</summary>
         public ITouchControllerArrangeHost ArrangeHost
         {

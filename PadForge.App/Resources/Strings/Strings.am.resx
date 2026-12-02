@@ -1188,6 +1188,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>የአሽከርካሪ ፋይል</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>የአሽከርካሪ ጥቅል</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>የPadForge የWinUSB አሽከርካሪ ጥቅል</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>በWindows WinUSB አሽከርካሪ ላይ ያለ መቆጣጠሪያ</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>የPadForge የአሽከርካሪ መፈረሚያ ሰርተፊኬት</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>የPadForge ሌሎች የWinUSB አሽከርካሪዎች በእሱ የተፈረሙ ናቸው።</value></data>

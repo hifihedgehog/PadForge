@@ -823,6 +823,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Ifayela lomshayeli</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Iphakheji yomshayeli</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Iphakheji yomshayeli we-WinUSB ye-PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Isilawuli kumshayeli we-WinUSB we-Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Isitifiketi sokusayina umshayeli se-PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>I-Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Abanye abashayeli be-WinUSB be-PadForge basayinwe ngaso.</value></data>

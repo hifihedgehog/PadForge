@@ -62,14 +62,76 @@ namespace PadForge.Services
             _disabled = disabled;
         }
 
-        /// <summary>A watch on every radio the filter keeps its state for, or
-        /// null in the test host, which fences the BthPS3 stack.</summary>
+        /// <summary>A watch on every radio the filter keeps its state for and
+        /// every present radio it has not written to yet, or null in the test
+        /// host, which fences the BthPS3 stack.</summary>
         internal static PsmAutoDisableWatch StartForRadios(Action<string> disabled)
         {
             if (Ds3DriverInstaller.OffLimitsForTest) return null;
-            var watch = new PsmAutoDisableWatch(Registry.LocalMachine, Ds3DriverInstaller.PsmRadioKeyPaths, disabled);
+            var watch = new PsmAutoDisableWatch(Registry.LocalMachine,
+                () => WatchPaths(Ds3DriverInstaller.PsmRadioKeyPaths(), RadioInstanceIds()), disabled);
             watch.Refresh();
             return watch;
+        }
+
+        /// <summary>The keys the watch follows: each key the filter saved its
+        /// state in, and the device key of every present radio, so a radio the
+        /// filter has not written to yet is watched for its first save. Each
+        /// key once.</summary>
+        internal static IReadOnlyList<string> WatchPaths(IReadOnlyList<string> saved, IEnumerable<string> radioInstanceIds)
+        {
+            var paths = new List<string>(saved);
+            var listed = new HashSet<string>(saved, StringComparer.OrdinalIgnoreCase);
+            foreach (string id in radioInstanceIds)
+            {
+                string path = @"SYSTEM\CurrentControlSet\Enum\" + id + @"\Device Parameters";
+                if (listed.Add(path)) paths.Add(path);
+            }
+            return paths;
+        }
+
+        private const int DIGCF_PRESENT = 0x2;
+        private const int DIGCF_DEVICEINTERFACE = 0x10;
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct SP_DEVINFO_DATA
+        {
+            public int cbSize;
+            public Guid ClassGuid;
+            public uint DevInst;
+            public IntPtr Reserved;
+        }
+
+        [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern IntPtr SetupDiGetClassDevs(ref Guid g, IntPtr e, IntPtr w, int f);
+        [DllImport("setupapi.dll", SetLastError = true)]
+        private static extern bool SetupDiEnumDeviceInfo(IntPtr s, int i, ref SP_DEVINFO_DATA data);
+        [DllImport("setupapi.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern bool SetupDiGetDeviceInstanceId(IntPtr set, ref SP_DEVINFO_DATA data,
+            System.Text.StringBuilder id, int size, out int required);
+        [DllImport("setupapi.dll")]
+        private static extern bool SetupDiDestroyDeviceInfoList(IntPtr s);
+
+        /// <summary>The device instance ids of the present Bluetooth radios,
+        /// found by their radio interface. Read-only.</summary>
+        private static List<string> RadioInstanceIds()
+        {
+            var ids = new List<string>();
+            Guid radio = Ds3DriverInstaller.RadioInterface;
+            IntPtr set = SetupDiGetClassDevs(ref radio, IntPtr.Zero, IntPtr.Zero, DIGCF_PRESENT | DIGCF_DEVICEINTERFACE);
+            if (set == IntPtr.Zero || set == new IntPtr(-1)) return ids;
+            try
+            {
+                var dev = new SP_DEVINFO_DATA { cbSize = Marshal.SizeOf<SP_DEVINFO_DATA>() };
+                var id = new System.Text.StringBuilder(512);
+                for (int i = 0; SetupDiEnumDeviceInfo(set, i, ref dev); i++)
+                {
+                    id.Clear();
+                    if (SetupDiGetDeviceInstanceId(set, ref dev, id, id.Capacity, out _)) ids.Add(id.ToString());
+                }
+            }
+            finally { SetupDiDestroyDeviceInfoList(set); }
+            return ids;
         }
 
         internal int WatchedCount
@@ -144,6 +206,24 @@ namespace PadForge.Services
             if (!off) return;
             try { _disabled(watch.Path); }
             catch { /* the decision must never take the watch down */ }
+        }
+
+        private const int DBT_DEVICEARRIVAL = 0x8000;
+        private const int DBT_DEVTYP_DEVICEINTERFACE = 0x5;
+
+        private static readonly long RadioLow = BitConverter.ToInt64(Ds3DriverInstaller.RadioInterface.ToByteArray(), 0);
+        private static readonly long RadioHigh = BitConverter.ToInt64(Ds3DriverInstaller.RadioInterface.ToByteArray(), 8);
+
+        /// <summary>True for a WM_DEVICECHANGE notice that a Bluetooth radio's
+        /// device interface arrived, which the main window registers for. It
+        /// reads the notice's device type and class GUID, at offsets 4 and 12
+        /// of DEV_BROADCAST_DEVICEINTERFACE, and nothing else, so any other
+        /// notice costs a compare or three.</summary>
+        internal static bool IsRadioArrival(IntPtr wParam, IntPtr lParam)
+        {
+            if ((long)wParam != DBT_DEVICEARRIVAL || lParam == IntPtr.Zero) return false;
+            if (Marshal.ReadInt32(lParam, 4) != DBT_DEVTYP_DEVICEINTERFACE) return false;
+            return Marshal.ReadInt64(lParam, 12) == RadioLow && Marshal.ReadInt64(lParam, 20) == RadioHigh;
         }
 
         /// <summary>True when the key's patch value reads 0. A missing or

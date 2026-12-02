@@ -1290,6 +1290,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Αρχείο προγράμματος οδήγησης</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Πακέτο προγράμματος οδήγησης</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Πακέτο προγράμματος οδήγησης WinUSB του PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Χειριστήριο στο πρόγραμμα οδήγησης WinUSB των Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Πιστοποιητικό υπογραφής προγραμμάτων οδήγησης του PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Τα υπόλοιπα προγράμματα οδήγησης WinUSB του PadForge είναι υπογεγραμμένα με αυτό.</value></data>

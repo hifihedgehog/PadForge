@@ -1290,6 +1290,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>SeHwI' 'a'baqa'</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>SeHwI' nIqHom vey</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge WinUSB SeHwI' nIqHom vey</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Windows WinUSB SeHwI' nIqHomDaq SeHjan</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>PadForge SeHwI' tlhI'meH Qoyje'</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Qoyje'vam lo'mo' PadForge latlh WinUSB SeHwI' nIqHommey tlhI'lu'pu'.</value></data>

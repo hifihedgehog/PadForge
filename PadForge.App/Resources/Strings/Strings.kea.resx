@@ -812,6 +812,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Fitxeru di driver</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Pakoti di driver</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Pakoti di driver WinUSB di PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Komandu na driver WinUSB di Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Sertifikadu di asinatura di driver di PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Otus driver WinUSB di PadForge sta asinadu ku el.</value></data>

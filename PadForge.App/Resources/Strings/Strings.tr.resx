@@ -1290,6 +1290,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Sürücü dosyası</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Sürücü paketi</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge'un WinUSB sürücü paketi</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Windows'un WinUSB sürücüsündeki kontrolcü</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>PadForge'un sürücü imzalama sertifikası</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>PadForge'un diğer WinUSB sürücüleri bununla imzalanmıştır.</value></data>

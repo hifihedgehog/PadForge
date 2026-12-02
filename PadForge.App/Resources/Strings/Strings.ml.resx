@@ -1189,6 +1189,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>ഡ്രൈവർ ഫയൽ</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>ഡ്രൈവർ പാക്കേജ്</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge-ന്റെ WinUSB ഡ്രൈവർ പാക്കേജ്</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Windows-ന്റെ WinUSB ഡ്രൈവറിലുള്ള കൺട്രോളർ</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>PadForge-ന്റെ ഡ്രൈവർ സൈനിംഗ് സർട്ടിഫിക്കറ്റ്</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>ബ്ലൂടൂത്ത്</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>PadForge-ന്റെ മറ്റ് WinUSB ഡ്രൈവറുകൾ ഇതുപയോഗിച്ച് സൈൻ ചെയ്തിരിക്കുന്നു.</value></data>

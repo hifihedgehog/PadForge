@@ -502,6 +502,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>File han driver</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Package han driver</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>WinUSB nga driver package han PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller ha WinUSB nga driver han Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Signing certificate han driver han PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Naka-sign hini an iba nga WinUSB nga mga driver han PadForge.</value></data>

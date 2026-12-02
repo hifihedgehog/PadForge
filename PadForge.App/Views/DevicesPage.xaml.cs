@@ -202,13 +202,15 @@ namespace PadForge.Views
         private void DeviceList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (_syncingSelection || DataContext is not ViewModels.DevicesViewModel vm || sender is not ListBox changed) return;
-            bool adding = (Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Shift)) != 0;
+            bool adding = (PadForge.Controls.HeldModifiers.Now & (ModifierKeys.Control | ModifierKeys.Shift)) != 0;
             // A list drops its picks when its view is read again (a filter, a
             // row that moved to another list), and that is no pick of the
-            // user's: the pick stays the view model's, and SyncListSelection
-            // puts it back once the list has its rows. A row is taken out of
-            // the pick by Ctrl or Shift, or by picking another.
-            if (e.AddedItems.Count == 0 && !adding) return;
+            // user's, with Ctrl or Shift held or not: every row it drops has
+            // left the list. The pick stays the view model's, and
+            // SyncListSelection puts it back once the list has its rows. A
+            // row is taken out of the pick by Ctrl or Shift on a row the list
+            // still holds, or by picking another.
+            if (e.AddedItems.Count == 0 && (!adding || AllLeft(changed, e.RemovedItems))) return;
             // With no Ctrl or Shift, the rows just picked are the pick, as a
             // plain click makes them: a program that selects a row (the
             // guided walk, a screen reader's Select) picks that row, not that
@@ -229,6 +231,15 @@ namespace PadForge.Views
                 if (vm.IsBatch) BatchCard.BringIntoView();
                 else IdentityCard.BringIntoView();
             }
+        }
+
+        /// <summary>Whether every row a list let go of has left the list,
+        /// as a view read again drops them.</summary>
+        private static bool AllLeft(ListBox list, System.Collections.IList removed)
+        {
+            foreach (object row in removed)
+                if (list.Items.Contains(row)) return false;
+            return true;
         }
 
         /// <summary>The lists share one pick, the view model's: each list

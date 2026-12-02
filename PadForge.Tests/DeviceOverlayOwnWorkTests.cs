@@ -93,6 +93,8 @@ namespace PadForge.Tests
             "PadForge.Engine.OwnDrops.Row(device.InstanceGuid);", "RetireTouchpadMouse(device);")]
         [InlineData("PadForge.App/Services/Ds3DriverInstaller.cs", "string hwid = @\"USB\\VID_054C&\" + pidToken;",
             "PadForge.Engine.OwnDrops.Settle();", "UpdateDriverForPlugAndPlayDevices(IntPtr.Zero, hwid,")]
+        [InlineData("PadForge.App/Services/Ds3DriverInstaller.cs", "private static bool BindInboxWinUsb(",
+            "PadForge.Engine.OwnDrops.Settle();", "dev.InstallNullDriver(out _);")]
         [InlineData("PadForge.Engine/Common/Tablets/TabletNative.cs", "internal static void RestartCollection(string instance, CancellationToken stop)",
             "OwnDrops.Every();", "CM_Disable_DevNode(node, 0);")]
         [InlineData("PadForge.App/Services/Ds3DriverInstaller.cs", "public static void CycleBluetoothRadio(Action<string> log)",

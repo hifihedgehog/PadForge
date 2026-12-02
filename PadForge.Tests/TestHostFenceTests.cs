@@ -230,6 +230,7 @@ namespace PadForge.Tests
         private const string ArrangeWindowFile = "PadForge.App/Views/TouchControllerArrangeWindow.xaml.cs";
         private const string TouchOverlayFile = Services + "TouchController/Overlay/TouchControllerOverlay.cs";
         private const string TouchpadReaderFile = "PadForge.Engine/Common/PrecisionTouchpadReader.cs";
+        private const string RawInputListenerFile = "PadForge.Engine/Common/RawInputListener.cs";
 
         private const string RefusesHost = "if (PadForge.Engine.Common.OutboundNetworkGate.RefusesHost(host))";
         private const string VendorRefuses = "if (PadForge.Engine.Common.VendorProgramGate.Refuses";
@@ -287,6 +288,7 @@ namespace PadForge.Tests
             (ArrangeWindowFile, "TouchControllerArrangeWindow"),
             (TouchOverlayFile, "TouchControllerOverlay"),
             (TouchpadReaderFile, "PrecisionTouchpadReader"),
+            (RawInputListenerFile, "RawInputListener"),
         };
 
         private const string Flag = "OffLimitsForTest";
@@ -353,6 +355,7 @@ namespace PadForge.Tests
             Assert.True(PadForge.Views.TouchControllerArrangeWindow.OffLimitsForTest);
             Assert.True(PadForge.Services.TouchController.TouchControllerOverlay.OffLimitsForTest);
             Assert.True(PadForge.Engine.PrecisionTouchpadReader.OffLimitsForTest);
+            Assert.True(PadForge.Engine.RawInputListener.OffLimitsForTest);
         }
 
         /// <summary>Each flag is a plain field that starts false, and no
@@ -549,6 +552,8 @@ namespace PadForge.Tests
             // walk of the device list.
             new object[] { TouchpadReaderFile, "private static int RegisterTouchPad(uint flags, IntPtr window)", "if (OffLimitsForTest) return RefusedInTestHost;" },
             new object[] { TouchpadReaderFile, "private static IntPtr[] HidHandles()", "if (OffLimitsForTest) return Array.Empty<IntPtr>();" },
+            // The Raw Input listener's registration of the mouse usage alone.
+            new object[] { RawInputListenerFile, "private static int RegisterUsage(ushort usagePage, ushort usage, uint flags, IntPtr window)", "if (OffLimitsForTest) return RefusedInTestHost;" },
 
             // Sound, and the PC's sound settings.
             new object[] { RumbleAudio, "private static EndpointPlayer BuildPlayer(string endpointId, string name,", "if (AudioEndpointAccess.Refuses) return null;" },

@@ -426,6 +426,7 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Ntaub ntawv driver</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Pob driver</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Pob WinUSB driver ntawm PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller nyob ntawm Windows lub driver WinUSB</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Daim ntawv pov thawj kos npe driver ntawm PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>PadForge lwm cov WinUSB driver raug kos npe nrog nws.</value></data>

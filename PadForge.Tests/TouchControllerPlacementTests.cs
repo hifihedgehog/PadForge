@@ -91,7 +91,7 @@ namespace PadForge.Tests
 
         private static IEnumerable<(string Name, TouchControllerPad Pad)> Pads(int made)
         {
-            foreach (var s in TouchControllerStarters.All) yield return (s.ToString(), Starter(s));
+            foreach (var s in TouchPlayTests.Starters) yield return (s.ToString(), Starter(s));
             for (int n = 1; n <= made; n++) yield return ("made pad " + n, MadePad(n));
         }
 
@@ -276,7 +276,7 @@ namespace PadForge.Tests
         [Fact]
         public void Sizes_KeepTheirShape_AgainstTheShorterSide()
         {
-            foreach (var starter in TouchControllerStarters.All)
+            foreach (var starter in TouchPlayTests.Starters)
             {
                 var pad = Starter(starter);
                 foreach (var (w, h) in BothWays())
@@ -306,7 +306,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheStarters_KeepOffTheSideEdges_OnEveryScreen()
         {
-            foreach (var starter in TouchControllerStarters.All)
+            foreach (var starter in TouchPlayTests.Starters)
             {
                 var pad = Starter(starter);
                 foreach (var (w, h) in BothWays())
@@ -359,7 +359,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheTwoArrangements_TheFirstEditHeldTheOtherWay_AndAutoFit()
         {
-            foreach (var starter in TouchControllerStarters.All)
+            foreach (var starter in TouchPlayTests.Starters)
             {
                 var both = PadPlacement.Read(Starter(starter));
                 Assert.True(both.Faces[0] > 1 && both.Faces[1] < 1);
@@ -419,7 +419,7 @@ namespace PadForge.Tests
             Assert.Equal(0.5, second.X + second.W / 2, 9);
             Assert.Equal(0.5, second.Y + second.H / 2, 9);
 
-            var made = PadPlacement.Starter(1280, 720);
+            var made = PadPlacement.Read(TouchControllerPadRules.Clean(new TouchControllerPad { Name = "Empty", Aspect = 16.0 / 9 }));
             int before = made.Controls.Count;
             var first = PadPlacement.Add(made, "button", 2, "", 1280, 720);
             var middle = first.At[0].Value;
@@ -440,7 +440,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheStartersRectangles_AreThePinnedOnes()
         {
-            foreach (var starter in TouchControllerStarters.All)
+            foreach (var starter in TouchPlayTests.Starters)
             {
                 var pad = PadPlacement.Read(Starter(starter));
                 foreach (var (w, h) in new[] { (1280, 800), (1080, 1920), (1000, 1000) })

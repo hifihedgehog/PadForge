@@ -2597,6 +2597,24 @@ namespace PadForge.Views
         private void RumbleAudioEndpoint_DropDownOpened(object sender, EventArgs e)
             => _currentPadVm?.RefreshRumbleAudioEndpoints();
 
+        /// <summary>Show Touch Controller Pad's Pad box (#599): the pads'
+        /// names read again as the list opens, so a pad made or renamed since
+        /// the row was made is offered.</summary>
+        private void TouchControllerPadName_DropDownOpened(object sender, EventArgs e)
+        {
+            if (sender is ComboBox box) RereadChoices(box);
+        }
+
+        /// <summary>Reads an editable box's list again from its binding. The
+        /// typed text stays: a new list without the item the text chose
+        /// clears the selection, which clears the text.</summary>
+        internal static void RereadChoices(ComboBox box)
+        {
+            string text = box.Text;
+            BindingOperations.GetBindingExpression(box, ItemsControl.ItemsSourceProperty)?.UpdateTarget();
+            if (box.Text != text) box.SetCurrentValue(ComboBox.TextProperty, text);
+        }
+
         // ─────────────────────────────────────────────
         //  Centering card (#588)
         // ─────────────────────────────────────────────

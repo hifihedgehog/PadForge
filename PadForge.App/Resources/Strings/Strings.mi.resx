@@ -637,6 +637,7 @@ Kei tēnei kōpaki tētahi tārua o te putanga o mua: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Kōnae taraiwa</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Mōkī taraiwa</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Mōkī taraiwa WinUSB a PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller i te taraiwa WinUSB a Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Tiwhikete waitohu taraiwa a PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Kua waitohua ētahi atu taraiwa WinUSB a PadForge ki tēnei tiwhikete.</value></data>

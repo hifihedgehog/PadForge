@@ -834,6 +834,7 @@ Eine Kopie der vorherigen Version liegt in diesem Ordner: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Treiberdatei</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Treiberpaket</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>WinUSB-Treiberpaket von PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller auf dem WinUSB-Treiber von Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Treibersignaturzertifikat von PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Die anderen WinUSB-Treiber von PadForge sind damit signiert.</value></data>

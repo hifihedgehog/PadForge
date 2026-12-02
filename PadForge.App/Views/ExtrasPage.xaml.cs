@@ -54,6 +54,8 @@ namespace PadForge.Views
                 (_, e) => { e.CanExecute = CurrentExtra != null; e.Handled = true; }));
             IsVisibleChanged += (_, _) => { FollowDisplays(); FollowShellDrop(); FollowTouchController(); FollowOverlays(); };
             DataContextChanged += (_, _) => FollowTouchController();
+            Loaded += (_, _) => FollowWindow(Window.GetWindow(this));
+            Unloaded += (_, _) => FollowWindow(null);
             // The Scripts card keeps its own rows, checked each time it
             // shows (#600 item 26).
             AutomationScriptsCard.DataContext = ScriptsCardModel;
@@ -110,13 +112,28 @@ namespace PadForge.Views
         }
 
         /// <summary>The Overlays page asks whether RivaTuner runs each time
-        /// it shows, for the line under its Output choice (#623). Nothing
-        /// asks on a timer.</summary>
+        /// it shows and each time PadForge's window is activated, for the
+        /// line under its Output choice (#623). A user who starts RivaTuner
+        /// in another window comes back to a page that stayed visible.
+        /// Nothing asks on a timer.</summary>
         private void FollowOverlays()
         {
             if (IsVisible && CurrentExtra == "Overlays")
                 (DataContext as ViewModels.DashboardViewModel)?.RefreshRivaTunerStatus();
         }
+
+        // The window the page is loaded in, whose activation the Overlays
+        // page follows.
+        private Window _window;
+
+        private void FollowWindow(Window window)
+        {
+            if (_window != null) _window.Activated -= OnWindowActivated;
+            _window = window;
+            if (window != null) window.Activated += OnWindowActivated;
+        }
+
+        private void OnWindowActivated(object sender, EventArgs e) => FollowOverlays();
 
         private void Tile_OpenRequested(object sender, RoutedEventArgs e)
         {

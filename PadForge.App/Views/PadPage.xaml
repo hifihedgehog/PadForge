@@ -14936,7 +14936,7 @@
                                             <ComboBoxItem Content="{Binding MacroAction_ShowTouchControllerPad_Previous, Source={x:Static strings:Strings.Instance}}"/>
                                         </ComboBox>
                                         <ComboBox VerticalAlignment="Center" IsEditable="True" Text="{Binding TouchControllerPadName, UpdateSourceTrigger=LostFocus}" MinWidth="200" Margin="8,0,0,0"
-                                                  ItemsSource="{Binding TouchControllerPadChoices}"
+                                                  ItemsSource="{Binding TouchControllerPadChoices}" DropDownOpened="TouchControllerPadName_DropDownOpened"
                                                   Visibility="{Binding ShowsTouchControllerPadName, Converter={StaticResource BoolToVisibilityConverter}}"
                                                   AutomationProperties.Name="{Binding MacroAction_ShowTouchControllerPad_Named, Source={x:Static strings:Strings.Instance}}"/>
                                         <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerPadStep" SettingLabel="{Binding MacroAction_Type_ShowTouchControllerPad, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MacroAction_TouchControllerPadStep_14852"/>

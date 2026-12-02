@@ -328,6 +328,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Driver archivo</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Driver paquete</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge WinUSB driver paquete</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Mando Windows WinUSB driverpe</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_StillThere" xml:space="preserve"><value>Oĩ gueteri ko PC-pe.</value></data>
   <data name="BthPS3Uninstall_RadioOff" xml:space="preserve"><value>Bluetooth nohendýi jey. Emyendy Windows ñembohekópe.</value></data>

@@ -31,7 +31,7 @@ namespace PadForge.Services
     /// </summary>
     internal static class BthPS3Removal
     {
-        internal enum ItemKind { Setup, ClassFilter, Service, DriverFile, DriverPackage, WinUsbPackage, Certificate, Radio }
+        internal enum ItemKind { Setup, ClassFilter, Service, DriverFile, DriverPackage, WinUsbPackage, Certificate, Radio, WinUsbBinding }
 
         internal enum ItemOutcome { WouldRemove, Removed, Kept, Failed }
 
@@ -63,7 +63,8 @@ namespace PadForge.Services
             bool Certificate,
             bool DsHidMini,
             bool Probed,
-            int Connected);
+            int Connected,
+            IReadOnlyList<string> InboxBindings = null);
 
         /// <summary>The steps that change the PC, one call each, so a test can
         /// run a removal against a record of them.</summary>
@@ -80,6 +81,7 @@ namespace PadForge.Services
             bool DeleteDriverFile(string path, Action<string> log);
             void DeletePadForgePackage(Ds3DriverInstaller.DriverPackage package, Action<string> log);
             void RemoveCertificate(Action<string> log);
+            void RestoreInboxBinding(string instanceId, Action<string> log);
         }
 
         /// <summary>Test seam for the read of the PC, null in production.</summary>
@@ -120,7 +122,7 @@ namespace PadForge.Services
             return new MachineState(code, setupName, Ds3DriverInstaller.IsBthPs3ClassFilterRegistered(), services,
                 DriverFilePaths().Where(File.Exists).ToList(), Ds3DriverInstaller.ReadDriverPackages(),
                 Ds3DriverInstaller.HasSigningCertificate(), Ds3DriverInstaller.IsDsHidMiniInstalled(),
-                probed, connected);
+                probed, connected, Ds3DriverInstaller.ListInboxBindings());
         }
 
         private static bool IsBthPs3Package(Ds3DriverInstaller.DriverPackage p)
@@ -152,6 +154,10 @@ namespace PadForge.Services
 
             foreach (var p in m.Packages.Where(IsPadForgeWinUsbPackage))
                 items.Add(new Item(ItemKind.WinUsbPackage, Name(p), ItemOutcome.WouldRemove));
+            // A pad PadForge bound to Windows' own winusb.inf, on a PC that
+            // refused PadForge's package, goes back to its own driver.
+            foreach (string node in m.InboxBindings ?? Array.Empty<string>())
+                items.Add(new Item(ItemKind.WinUsbBinding, node, ItemOutcome.WouldRemove));
             if (m.Certificate)
             {
                 bool signsAnother = m.Packages.Any(p => !IsPadForgeWinUsbPackage(p)
@@ -257,6 +263,8 @@ namespace PadForge.Services
                         scheduled.Add(item.Location);
                     }
                 });
+            foreach (var item in go.Where(i => i.Kind == ItemKind.WinUsbBinding))
+                Try(item, () => steps.RestoreInboxBinding(item.Location, Log));
             foreach (var item in go.Where(i => i.Kind == ItemKind.WinUsbPackage))
                 Try(item, () => steps.DeletePadForgePackage(PackageOf(item), Log));
             if (go.FirstOrDefault(i => i.Kind == ItemKind.Certificate) is { } certificate)
@@ -328,6 +336,7 @@ namespace PadForge.Services
             ItemKind.DriverPackage => Strings.Instance.BthPS3Uninstall_KindPackage,
             ItemKind.WinUsbPackage => Strings.Instance.BthPS3Uninstall_KindWinUsb,
             ItemKind.Certificate => Strings.Instance.BthPS3Uninstall_KindCertificate,
+            ItemKind.WinUsbBinding => Strings.Instance.BthPS3Uninstall_KindWinUsbBinding,
             _ => Strings.Instance.BthPS3Uninstall_KindRadio,
         };
 
@@ -347,6 +356,7 @@ namespace PadForge.Services
             public bool DeleteDriverFile(string path, Action<string> log) => Ds3DriverInstaller.DeleteDriverFile(path, log);
             public void DeletePadForgePackage(Ds3DriverInstaller.DriverPackage package, Action<string> log) => Ds3DriverInstaller.DeletePadForgePackage(package, log);
             public void RemoveCertificate(Action<string> log) => Ds3DriverInstaller.RemoveSigningCertificate(log);
+            public void RestoreInboxBinding(string instanceId, Action<string> log) => Ds3DriverInstaller.RestoreInboxBinding(instanceId, log);
         }
     }
 }

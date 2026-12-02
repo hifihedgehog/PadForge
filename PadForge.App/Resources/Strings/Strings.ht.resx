@@ -925,6 +925,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Fichye pilòt</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Pakè pilòt</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Pakè pilòt WinUSB PadForge la</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Kontwolè sou pilòt WinUSB Windows la</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Sètifika siyati pilòt PadForge la</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Lòt pilòt WinUSB PadForge yo siyen avè l.</value></data>

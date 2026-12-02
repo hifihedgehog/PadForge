@@ -448,6 +448,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Rakitry ny pilote</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Fonosan'ny pilote</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Fonosan'ny pilote WinUSB an'ny PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Contrôleur amin'ny pilote WinUSB an'ny Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Certificat fanaovan-tsonia pilote an'ny PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Voasonia amin'izy io ireo pilote WinUSB hafa an'ny PadForge.</value></data>

@@ -594,9 +594,10 @@ namespace PadForge.Engine.Data
         public bool ConsumeInputEnabled { get; set; }
 
         /// <summary>Whether the Devices page keeps this device in its Hidden
-        /// fold rather than in its group (#611). Only the page reads it: the
-        /// device works as before for its controllers, macros, scripts and
-        /// recordings. Written only while set. It is a new name: the 5.x
+        /// fold rather than in its group (#611). Two readers: the Devices
+        /// page folds it under Hidden, and the Unmapped Device Overlay leaves
+        /// it out. The device works as before for its controllers, macros,
+        /// scripts and recordings. Written only while set. It is a new name: the 5.x
         /// IsHidden flag was removed in fb6718901, and a file that still
         /// carries it opens with the device in its group.</summary>
         [XmlElement]

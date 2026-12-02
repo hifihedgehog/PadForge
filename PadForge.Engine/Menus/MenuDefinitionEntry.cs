@@ -271,49 +271,52 @@ namespace PadForge.Engine.Menus
         [XmlElement("Item")] public List<MenuItemDefinition> Items { get; set; } = new();
 
         // ── Keyboard menus (#566). Schema append-only, and written only for
-        // a keyboard menu, so a radial or grid menu saves as it did. ──
+        // a keyboard menu, so a radial or grid menu saves as it did. Opens
+        // With is the exception: a Radial Ring, a Touch Grid and a Hotbar
+        // take it too (#603), and write it while it is set. ──
 
         /// <summary>The keyboard's layout.</summary>
         [XmlAttribute] public KeyboardLayout KeyboardLayout { get; set; } = KeyboardLayout.Grid;
         public bool ShouldSerializeKeyboardLayout() => Kind == MenuKind.Keyboard;
 
-        /// <summary>Opens With: an input that opens the keyboard and closes
-        /// it on the next press, in the descriptor form a keyboard control
-        /// takes. Empty: no input opens it.</summary>
+        /// <summary>Opens With: an input that opens the menu and closes it
+        /// on the next press, in the descriptor form a keyboard control
+        /// takes. A hotbar's Show or Hide. Empty: no input opens it. A
+        /// keyboard menu writes it empty too, as it always has.</summary>
         [XmlAttribute] public string OpenDescriptor { get; set; } = "";
-        public bool ShouldSerializeOpenDescriptor() => Kind == MenuKind.Keyboard;
+        public bool ShouldSerializeOpenDescriptor() => Kind == MenuKind.Keyboard || !string.IsNullOrEmpty(OpenDescriptor);
 
         /// <summary>The device Opens With reads, or "" for every device that
         /// drives the menu.</summary>
         [XmlAttribute] public string OpenDeviceGuid { get; set; } = "";
-        public bool ShouldSerializeOpenDeviceGuid() => Kind == MenuKind.Keyboard && !string.IsNullOrEmpty(OpenDeviceGuid);
+        public bool ShouldSerializeOpenDeviceGuid() => !string.IsNullOrEmpty(OpenDeviceGuid);
 
         /// <summary>A second input held with Opens With, which makes it a
         /// combination. Empty: none.</summary>
         [XmlAttribute] public string OpenAndDescriptor { get; set; } = "";
-        public bool ShouldSerializeOpenAndDescriptor() => Kind == MenuKind.Keyboard && !string.IsNullOrEmpty(OpenAndDescriptor);
+        public bool ShouldSerializeOpenAndDescriptor() => !string.IsNullOrEmpty(OpenAndDescriptor);
 
         [XmlAttribute] public string OpenAndDeviceGuid { get; set; } = "";
-        public bool ShouldSerializeOpenAndDeviceGuid() => Kind == MenuKind.Keyboard && !string.IsNullOrEmpty(OpenAndDeviceGuid);
+        public bool ShouldSerializeOpenAndDeviceGuid() => !string.IsNullOrEmpty(OpenAndDeviceGuid);
 
         /// <summary>Where an analog Opens With counts as pressed, in percent.
         /// 0 takes the default (KeyboardInput.DefaultThreshold).</summary>
         [XmlAttribute] public int OpenThreshold { get; set; }
-        public bool ShouldSerializeOpenThreshold() => Kind == MenuKind.Keyboard && OpenThreshold > 0;
+        public bool ShouldSerializeOpenThreshold() => OpenThreshold > 0;
 
-        /// <summary>What press of Opens With opens or closes the keyboard,
+        /// <summary>What press of Opens With opens or closes the menu,
         /// as a macro trigger takes its press modes. Steam's Long_Press,
         /// Double_Press and Release activators on a Show Keyboard binding
         /// import here, so a short press of the same button keeps its own
         /// binding.</summary>
         [XmlAttribute] public KeyboardOpenPress OpenPress { get; set; } = KeyboardOpenPress.Press;
-        public bool ShouldSerializeOpenPress() => Kind == MenuKind.Keyboard && OpenPress != KeyboardOpenPress.Press;
+        public bool ShouldSerializeOpenPress() => OpenPress != KeyboardOpenPress.Press;
 
         /// <summary>The hold time of a long or short press, or the press
         /// window of a double, triple or single press, in milliseconds. 0
         /// takes the macro trigger's default for the press.</summary>
         [XmlAttribute] public int OpenPressMs { get; set; }
-        public bool ShouldSerializeOpenPressMs() => Kind == MenuKind.Keyboard && OpenPressMs > 0;
+        public bool ShouldSerializeOpenPressMs() => OpenPressMs > 0;
 
         /// <summary>Opens the keyboard when a text box in a Windows app or a
         /// browser takes focus, and closes it when focus leaves text boxes.</summary>

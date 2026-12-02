@@ -157,14 +157,15 @@ namespace PadForge.Common.Recording
         /// DirectInput row share, each by the report usage that carries it. The
         /// proof, control by control, is RecorderReaderMatchTests.
         /// TheSonyDriversMeaning_IsTheDirectInputRowsThroughTheDescriptor: the
-        /// byte or bit each driver reads (SDL_hidapi_ps4.c:80-105, 1064-1148,
-        /// SDL_hidapi_ps5.c:83-102, 1282-1373) holds the usage the descriptor
+        /// byte or bit each driver reads (SDL_hidapi_ps4.c:81-106, 1067-1145,
+        /// SDL_hidapi_ps5.c:84-103, 1279-1363, at 50bbb8d7b4) holds the usage the descriptor
         /// gives that place (ControllersInfo, dualshock4 and dualsense report
         /// descriptors), and that usage is the one SDL's DirectInput row names
         /// for the control (SDL_gamepad_db.h:239-241) through SDL's numbering.
-        /// Both drivers read a digital trigger with no analog value as a full
-        /// trigger (SDL_hidapi_ps4.c:1124-1128, SDL_hidapi_ps5.c:1351-1361), so
-        /// the comparison reads it so too. The touchpad click and the
+        /// A trigger whose digital bit is set while its analog value is 0 reads
+        /// 0, its last value or a full trigger, by what the driver has seen of
+        /// that trigger since it opened the pad (SDL_hidapi_ps_trigger.h:71-94
+        /// at 50bbb8d7b4), so the comparison leaves it out. The touchpad click and the
         /// DualSense's mute are left out: the DualSense driver calls mute Misc1
         /// (SDL_gamepad.c:1527-1529) where the row calls the touchpad click
         /// Misc1, and PadForge's touchpad block decides the touchpad position
@@ -331,8 +332,8 @@ namespace PadForge.Common.Recording
                     {
                         int f = plan.ProvenFallbackIndex[i];
                         if (f >= 0 && !known[f]) continue;
+                        if (SignedValue(values[c], control) == control.LogicalMin && f >= 0 && values[f] != 0) continue;
                         long full = Linear(values[c], control);
-                        if (SignedValue(values[c], control) == control.LogicalMin && f >= 0 && values[f] != 0) full = 65535;
                         // SDL_GetGamepadAxis takes the joystick axis's whole
                         // range to 0..32767 (SDL_gamepad.c:3862-3866), and
                         // PadForge spreads that to 0..65535 (SdlDeviceWrapper.cs:2128).
@@ -369,7 +370,7 @@ namespace PadForge.Common.Recording
         private static long SignedValue(uint raw, in HidControl c) => RecorderReaderMatch.SignExtend(raw, c.BitSize, c.LogicalMin);
 
         /// <summary>A value spread over 0..65535 by its logical range, as a
-        /// HIDAPI driver spreads a byte (value times 257, SDL_hidapi_ps4.c:1137-1148).</summary>
+        /// HIDAPI driver spreads a byte (value times 257, SDL_hidapi_ps4.c:1138-1145 at 50bbb8d7b4 for the sticks).</summary>
         private static int Linear(uint raw, in HidControl c)
         {
             long value = SignedValue(raw, c);

@@ -1189,6 +1189,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Qūdòng wénjiàn</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Qūdòng chéngxù bāo</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge de WinUSB qūdòng chéngxù bāo</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Shǐyòng Windows WinUSB qūdòng chéngxù de kòngzhìqì</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>PadForge de qūdòng qiānmíng zhèngshū</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Lányá</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>PadForge de qítā WinUSB qūdòng chéngxù dōu shǐyòng tā qiānmíng.</value></data>

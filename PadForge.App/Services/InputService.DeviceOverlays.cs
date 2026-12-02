@@ -477,7 +477,7 @@ namespace PadForge.Services
         {
             string name = LocalizedDeviceName(FindUserDevice(device)) ?? device.ToString();
             PadForge.Engine.SdlDiagLog.WriteLine(
-                $"DEVOVERLAY {name} dropped {drops} times in a minute. Its notes rest for five minutes.");
+                $"DEVOVERLAY {name} dropped {drops} times in a minute. Its overlays rest for five minutes.");
         }
     }
 }

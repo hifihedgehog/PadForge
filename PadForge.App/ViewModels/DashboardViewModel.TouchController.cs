@@ -69,15 +69,8 @@ namespace PadForge.ViewModels
         public int TouchControllerFadeIdleSeconds
         {
             get => _touchControllerFadeIdleSeconds;
-            set
-            {
-                if (SetProperty(ref _touchControllerFadeIdleSeconds, Math.Clamp(value, 0, TouchControllerData.MaxFadeIdleSeconds)))
-                    OnPropertyChanged(nameof(TouchControllerFadesWhenIdle));
-            }
+            set => SetProperty(ref _touchControllerFadeIdleSeconds, Math.Clamp(value, 0, TouchControllerData.MaxFadeIdleSeconds));
         }
-
-        /// <summary>Whether Fade When Idle is on.</summary>
-        public bool TouchControllerFadesWhenIdle => _touchControllerFadeIdleSeconds > 0;
 
         private bool _touchControllerFadeWhileOtherPlays;
 
@@ -126,11 +119,16 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>The Labels list's position, in
-        /// <see cref="Services.TouchControllerLabels"/>'s order.</summary>
+        /// <see cref="Services.TouchControllerLabels"/>'s order. A list made
+        /// again in a new language clears the box's selection and pushes -1,
+        /// which is no choice and changes nothing (MagnifierItem.ModeIndex).</summary>
         public int TouchControllerLabelsIndex
         {
             get => (int)_touchControllerLabels;
-            set => TouchControllerLabels = (PadForge.Services.TouchControllerLabels)value;
+            set
+            {
+                if (value >= 0) TouchControllerLabels = (PadForge.Services.TouchControllerLabels)value;
+            }
         }
 
         private TouchControllerNewStick _touchControllerNewSticks = TouchControllerNewStick.Floating;
@@ -148,11 +146,16 @@ namespace PadForge.ViewModels
             }
         }
 
-        /// <summary>The New Sticks list's position: 0 floating, 1 fixed.</summary>
+        /// <summary>The New Sticks list's position: 0 floating, 1 fixed. A
+        /// -1 is the box's selection cleared by a new list, and changes
+        /// nothing.</summary>
         public int TouchControllerNewSticksIndex
         {
             get => (int)_touchControllerNewSticks;
-            set => TouchControllerNewSticks = (TouchControllerNewStick)value;
+            set
+            {
+                if (value >= 0) TouchControllerNewSticks = (TouchControllerNewStick)value;
+            }
         }
 
         private int _touchControllerNewDpadWays = 8;
@@ -170,11 +173,16 @@ namespace PadForge.ViewModels
             }
         }
 
-        /// <summary>The New D-Pads list's position: 0 eight-way, 1 four-way.</summary>
+        /// <summary>The New D-Pads list's position: 0 eight-way, 1 four-way.
+        /// A -1 is the box's selection cleared by a new list, and changes
+        /// nothing.</summary>
         public int TouchControllerNewDpadsIndex
         {
             get => _touchControllerNewDpadWays == 4 ? 1 : 0;
-            set => TouchControllerNewDpadWays = value == 1 ? 4 : 8;
+            set
+            {
+                if (value >= 0) TouchControllerNewDpadWays = value == 1 ? 4 : 8;
+            }
         }
 
         private bool _touchControllerSlideBetweenButtons = true;

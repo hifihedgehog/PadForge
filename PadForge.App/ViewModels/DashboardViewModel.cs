@@ -1800,11 +1800,13 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>The Output list's position, in
-        /// <see cref="Services.OverlayOutput"/>'s order.</summary>
+        /// <see cref="Services.OverlayOutput"/>'s order. A cleared selection
+        /// writes -1, as a language change swaps the list's words, and leaves
+        /// the Output.</summary>
         public int OverlayOutputIndex
         {
             get => (int)_overlayOutput;
-            set => OverlayOutput = (Services.OverlayOutput)value;
+            set { if (value >= 0) OverlayOutput = (Services.OverlayOutput)value; }
         }
 
         /// <summary>The Output list's choices, in the language in use.</summary>
@@ -1823,8 +1825,8 @@ namespace PadForge.ViewModels
 
         /// <summary>The Output choice includes RivaTuner and RivaTuner does
         /// not run: the line under the choice says so. Asked when the
-        /// Overlays page shows and when the choice changes, never on a
-        /// timer.</summary>
+        /// Overlays page shows, when PadForge's window is activated with the
+        /// page shown and when the choice changes, never on a timer.</summary>
         public bool RivaTunerMissing
         {
             get => _rivaTunerMissing;

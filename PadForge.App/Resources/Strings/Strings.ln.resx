@@ -540,6 +540,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Fichier ya pilote</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Paquet ya pilote</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Paquet ya pilote WinUSB ya PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Manette na pilote WinUSB ya Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Certificat ya signature ya ba pilote ya PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Ba pilote mosusu ya WinUSB ya PadForge esinyami na yango.</value></data>

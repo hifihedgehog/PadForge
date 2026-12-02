@@ -404,6 +404,7 @@ Aia kekahi kope o ka mana mua ma kēia waihona: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Faila driver</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Pūʻolo driver</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Pūʻolo driver WinUSB o PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller ma ka driver WinUSB o Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Palapala hōʻoia kākau inoa driver o PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Ua kākau inoa ʻia nā driver WinUSB ʻē aʻe o PadForge me ia.</value></data>

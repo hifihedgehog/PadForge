@@ -30,7 +30,9 @@ namespace PadForge.Common.Input
         // gathered meanwhile are dropped (DiscardPendingMotion), and the
         // other kinds' reads copy state kept elsewhere, which a pause leaves
         // as it is. While devices are paused and no precision touchpad is
-        // read, the touchpad reader stops listening in the background.
+        // read, the touchpad reader stops listening in the background, and
+        // while devices are paused and no Raw Input mouse is read, the Raw
+        // Input listener stops taking the mice's input.
 
         private const int WindowReader = 1, RemoteLinkReader = 2, ProgramReader = 4;
 
@@ -220,6 +222,10 @@ namespace PadForge.Common.Input
         /// listening follows the pause.</summary>
         private const int TouchpadFamily = 3;
 
+        /// <summary>The Raw Input mouse family, whose listening in the Raw
+        /// Input listener follows the pause.</summary>
+        private const int RawMouseFamily = 5;
+
         /// <summary>The devices that share a read, which pause and resume
         /// together: the mice on one Raw Input handle drain one count between
         /// them (Step 1 moves the touchpad's mice to handle 0 when the
@@ -316,6 +322,9 @@ namespace PadForge.Common.Input
             /// <summary>No precision touchpad is read: the reader may stop
             /// listening in the background.</summary>
             public bool TouchpadsQuiet;
+            /// <summary>No Raw Input mouse is read: the Raw Input listener may
+            /// stop taking the mice's input.</summary>
+            public bool MiceQuiet;
         }
 
         /// <summary>A device the scan decides on, as the poll thread saw it.</summary>
@@ -403,6 +412,7 @@ namespace PadForge.Common.Input
                 _readsPaused = plan.Paused;
                 _readGateOn = true;
                 ListenForTouchpads(!plan.TouchpadsQuiet);
+                ListenForMice(!plan.MiceQuiet);
                 PublishPlanNames(plan.Paused.Count > 0 ? plan.Names : null);
                 // Published before the states go, so a reader off the poll
                 // thread that finds no state finds the pause.
@@ -428,6 +438,7 @@ namespace PadForge.Common.Input
             // its first read hands out only what came since the last pass.
             _readsPaused = new HashSet<UserDevice>(ReferenceEqualityComparer.Instance);
             ListenForTouchpads(true);
+            ListenForMice(true);
         }
 
         // The paused mice of this pass, gathered under the device list's lock.
@@ -635,6 +646,25 @@ namespace PadForge.Common.Input
         {
             _touchpadsListen = listen;
             _ptpReader?.SetListening(listen);
+        }
+
+        // What the Raw Input listener was last asked for. It starts listening.
+        private bool _miceListen = true;
+
+        /// <summary>Test seam: whether the Raw Input listener is asked to take
+        /// the mice's input.</summary>
+        internal bool MiceListenForTest => _miceListen;
+
+        /// <summary>Asks the Raw Input listener to take the mice's input or
+        /// not. A mouse row reads its counts and buttons from the listener
+        /// alone, and every reader outside the mappings (the window, a program
+        /// or plugin session, a recording, a recorder, the On-Screen Keyboard,
+        /// a global macro) reads every device (<see cref="EveryDeviceRead"/>),
+        /// which listens.</summary>
+        private void ListenForMice(bool listen)
+        {
+            _miceListen = listen;
+            RawInputListener.SetMouseListening(listen);
         }
 
         // ── Readers off the poll thread ──
@@ -900,7 +930,11 @@ namespace PadForge.Common.Input
         /// touchpad row online, since an online one is either read or paused,
         /// so the reader listens as it does with every device read, which
         /// costs nothing with no touchpad to report, and the late check then
-        /// has nothing to do.</summary>
+        /// has nothing to do. The Raw Input listener stops taking the mice's
+        /// input when the plan pauses a device and no mouse row is read. A
+        /// mouse that comes back is listed from Raw Input's device list, which
+        /// needs no registration, and the new list moves the key, which reads
+        /// every device until the next plan.</summary>
         private static ReadGatePlan Decide(List<GateDevice> devices, HashSet<Guid> referenced,
             HashSet<Guid> offlineTouchpads, int epoch)
         {
@@ -912,19 +946,25 @@ namespace PadForge.Common.Input
             foreach (var d in devices)
                 if (d.Group != null && Reads(d)) keptGroups.Add(d.Group);
             var paused = new HashSet<UserDevice>(ReferenceEqualityComparer.Instance);
-            bool touchpadRead = false;
+            bool touchpadRead = false, mouseRead = false;
             foreach (var d in devices)
             {
                 if (Reads(d) || (d.Group != null && keptGroups.Contains(d.Group)))
                 {
                     touchpadRead |= d.Family == TouchpadFamily;
+                    mouseRead |= d.Family == RawMouseFamily;
                     continue;
                 }
                 paused.Add(d.Device);
             }
             foreach (var guid in offlineTouchpads)
                 touchpadRead |= referenced.Contains(guid);
-            return new ReadGatePlan { Epoch = epoch, Paused = paused, Names = referenced, TouchpadsQuiet = !touchpadRead && paused.Count > 0 };
+            return new ReadGatePlan
+            {
+                Epoch = epoch, Paused = paused, Names = referenced,
+                TouchpadsQuiet = !touchpadRead && paused.Count > 0,
+                MiceQuiet = !mouseRead && paused.Count > 0,
+            };
         }
     }
 }

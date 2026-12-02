@@ -667,8 +667,10 @@ namespace PadForge.ViewModels
 
         /// <summary>Whether the device stands in the Devices page's Hidden
         /// fold rather than in its group (#611), from its record's
-        /// HiddenFromList. Only the page reads it: the device works as before
-        /// for its controllers, macros, scripts and recordings.</summary>
+        /// HiddenFromList. The page folds it under Hidden, and the Unmapped
+        /// Device Overlay leaves the device out (its record's flag). The device
+        /// works as before for its controllers, macros, scripts and
+        /// recordings.</summary>
         public bool IsHiddenFromList
         {
             get => _isHiddenFromList;

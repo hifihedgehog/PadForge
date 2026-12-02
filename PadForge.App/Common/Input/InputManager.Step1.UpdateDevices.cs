@@ -315,6 +315,17 @@ namespace PadForge.Common.Input
             return true;
         }
 
+        /// <summary>A joystick that arrives for a row still online under
+        /// another wrapper takes the row over with no offline edge, so the
+        /// row's click debounce and swipe travel are dropped here as on one
+        /// (#622). The click held under the old joystick plays no press or
+        /// release click under the new one.</summary>
+        internal void ForgetHapticsOfARowTakenOver(UserDevice ud, ISdlInputDevice wrapper)
+        {
+            if (ud.IsOnline && ud.Device != null && !ReferenceEquals(ud.Device, wrapper))
+                ForgetTouchpadHaptics(ud.InstanceGuid);
+        }
+
         /// <summary>
         /// Step 1: Enumerate all connected SDL joystick devices.
         ///
@@ -473,6 +484,8 @@ namespace PadForge.Common.Input
                     // InstanceGuid from the wrapper.
                     if (ud.InstanceGuid != wrapper.InstanceGuid)
                         wrapper.OverrideInstanceGuid(ud.InstanceGuid);
+
+                    ForgetHapticsOfARowTakenOver(ud, wrapper);
 
                     // Populate from the SDL device.
                     ud.LoadFromSdlDevice(wrapper);
@@ -1437,12 +1450,27 @@ namespace PadForge.Common.Input
                 //    assignments, where the fallback below would hand it the
                 //    first offline entry of its model, another slot's or another
                 //    remote's. From then on its serial finds it in any slot.
+                //    A device on the same path that is still online whose
+                //    joystick has left SDL's list is this device, connected
+                //    again under a new SDL id, as a first-generation Flydigi
+                //    pad is once its serial arrives
+                //    (SDL_hidapi_flydigi.c:1055-1058 at 50bbb8d7b4). It takes
+                //    its entry back as it is, as the flapped-unit rebind above
+                //    does, and its next arrival with the serial renames the
+                //    entry once offline.
                 if (pathGuid != Guid.Empty && pathGuid != instanceGuid)
                 {
                     for (int i = 0; i < devices.Items.Count; i++)
                     {
                         var d = devices.Items[i];
-                        if (d.InstanceGuid != pathGuid || d.IsOnline) continue;
+                        if (d.InstanceGuid != pathGuid) continue;
+                        if (d.IsOnline)
+                        {
+                            if (d.Device != null && livePresentSdlIds != null
+                                && !livePresentSdlIds.Contains(d.Device.SdlInstanceId))
+                                return d;
+                            continue;
+                        }
                         d.InstanceGuid = instanceGuid;
                         MigrateUserSettingGuid(pathGuid, instanceGuid);
                         lock (PendingDeviceGuidMigrationsLock)
@@ -1616,6 +1644,9 @@ namespace PadForge.Common.Input
             if (ud == null) return;
             DisconnectGyroTiltGravity(ud.InstanceGuid);
             DisconnectGyroSimulation(ud.InstanceGuid);
+            // A pad's click and swipe haptics belong to one connection
+            // (#622): the next arrival seeds them again.
+            ForgetTouchpadHaptics(ud.InstanceGuid);
 
             Engine.SdlDiagLog.WriteLine($"DEV - {ud.InstanceName}");
 

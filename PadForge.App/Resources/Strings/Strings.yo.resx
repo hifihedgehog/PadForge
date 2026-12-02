@@ -558,6 +558,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Fáìlì awakọ̀</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Àpò awakọ̀</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Àpò awakọ̀ WinUSB ti PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Ẹ̀rọ ìdarí lórí awakọ̀ WinUSB ti Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Ìwé-ẹ̀rí ìbuwọ́lù awakọ̀ ti PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>A fi í buwọ́lu àwọn awakọ̀ WinUSB mìíràn ti PadForge.</value></data>

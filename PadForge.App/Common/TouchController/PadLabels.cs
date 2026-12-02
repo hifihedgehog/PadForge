@@ -24,7 +24,7 @@ namespace PadForge.Common.TouchController
         {
             [0] = "A", [1] = "B", [2] = "X", [3] = "Y", [4] = "LB", [5] = "RB", [6] = "Back", [7] = "Start",
             [8] = "LS", [9] = "RS", [10] = "Guide", [11] = "M1", [12] = "RP1", [13] = "LP1", [14] = "RP2", [15] = "LP2",
-            [17] = "M2", [18] = "M3",
+            [17] = "M2", [18] = "M3", [19] = "M4", [20] = "M5", [21] = "M6",
         };
 
         /// <summary>A control's label as written in the pad: a button's own

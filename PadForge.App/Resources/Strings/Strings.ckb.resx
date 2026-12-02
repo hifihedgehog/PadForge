@@ -1189,6 +1189,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>فایلی درایڤەر</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>پاکێجی درایڤەر</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>پاکێجی درایڤەری WinUSB ی PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>کۆنترۆڵەر لەسەر درایڤەری WinUSB ی ویندۆز</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>بڕوانامەی واژۆکردنی درایڤەری PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>بلووتوس</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>درایڤەرە WinUSB ەکانی تری PadForge بەم بڕوانامەیە واژۆ کراون.</value></data>

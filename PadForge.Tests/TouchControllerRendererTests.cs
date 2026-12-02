@@ -50,7 +50,7 @@ namespace PadForge.Tests
 
         private static IEnumerable<TouchControllerPad> Pads()
         {
-            foreach (var starter in TouchControllerStarters.All)
+            foreach (var starter in TouchPlayTests.Starters)
             {
                 yield return TouchControllerStarters.Make(starter, null, "fixed", 8);
                 yield return TouchControllerStarters.Make(starter, null, "floating", 4);
@@ -426,6 +426,18 @@ namespace PadForge.Tests
             var following = new[] { "✕", null, "", "R2", null, "Left Stick", "Touchpad" };
             Assert.Equal(new[] { "✕", "LP2", "Jump", "R2", "AX1", "Left Stick", "Touchpad" },
                 PadLabels.For(pad, TouchControllerLabels.FollowMapping, following));
+        }
+
+        /// <summary>Every button slot the store keeps has its short name, Misc
+        /// 4 to 6 among them, as the device's object list names them.</summary>
+        [Fact]
+        public void EveryButtonSlotTheStoreKeeps_HasItsShortName()
+        {
+            var pad = new TouchControllerPad { Name = "Misc", Aspect = 2 };
+            foreach (int code in new[] { 18, 19, 20, 21 })
+                pad.Controls.Add(new TouchControllerControl { Kind = "button", Code = code });
+            Assert.Equal(new[] { "M3", "M4", "M5", "M6" }, PadLabels.For(pad, TouchControllerLabels.AsWritten));
+            Assert.Equal(21, TouchControllerPadRules.MaxButtonCode);
         }
 
         /// <summary>Following the mapping: the first Base row that reads the

@@ -92,7 +92,6 @@ namespace PadForge.Tests
         public void AMouse_DragsOnlyOutOfWindowsDragRectangle_AFingerPastTwentyPixels()
         {
             var s = Open(One(TouchControllerControlKinds.Button, 80, 40, 16, 16));
-            Assert.Equal(TouchControllerArrangeSession.MouseDragDefault, s.MouseDragX);
             s.SetMouseDragDistance(9, 7);
             var (x, y) = Middle(s.RectOf(0));
             s.Down(Mouse, x, y);
@@ -115,8 +114,14 @@ namespace PadForge.Tests
             s.Up(Finger);
             // A distance Windows does not give leaves the default.
             s.SetMouseDragDistance(0, double.NaN);
-            Assert.Equal(TouchControllerArrangeSession.MouseDragDefault, s.MouseDragX);
-            Assert.Equal(TouchControllerArrangeSession.MouseDragDefault, s.MouseDragY);
+            const double near = TouchControllerArrangeSession.MouseDragDefault;
+            var (dx, dy) = Middle(s.RectOf(0));
+            s.Down(Mouse, dx, dy);
+            s.Move(Mouse, dx + near - 1, dy + near - 1);
+            Assert.False(s.ToolsAside);
+            s.Move(Mouse, dx, dy + near);
+            Assert.True(s.ToolsAside);
+            s.Up(Mouse);
         }
 
         [Fact]
@@ -132,7 +137,6 @@ namespace PadForge.Tests
                 Assert.Equal(ArrangeDrag.Move, s.Drag);
                 command(s);
                 Assert.Equal(ArrangeDrag.None, s.Drag);
-                Assert.False(s.PointerDown);
                 var after = Enumerable.Range(0, s.Count).Select(s.RectOf).ToArray();
                 // The finger's later moves move nothing, and its lift ends
                 // nothing.
@@ -350,7 +354,6 @@ namespace PadForge.Tests
             s.Move(Finger, x + 200, y);
             Assert.True(s.ToolsAside);
             s.Lost(Finger);
-            Assert.False(s.PointerDown);
             Assert.False(s.ToolsAside);
             var moved = s.RectOf(0);
             s.Move(Finger, x + 400, y);

@@ -1842,4 +1842,5 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay lupwen device a mwúchútiw</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay lupwen device a riri</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Iten eú device mi map me ekkewe virtual controller a nemeni, lupwen a riri.</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller won ewe WinUSB driver an Windows</value></data>
 </root>

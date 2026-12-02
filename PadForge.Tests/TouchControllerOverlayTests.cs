@@ -31,6 +31,11 @@ namespace PadForge.Tests
 
         private static readonly IntPtr Confident = new(7);
 
+        // The pointer flags (Pointer Flags) a synthetic reading carries that
+        // the windows do not read.
+        internal const uint POINTER_FLAG_INCONTACT = 0x00000004;
+        internal const uint POINTER_FLAG_UP = 0x00040000;
+
         private sealed class Commands : ITouchControllerCommands
         {
             internal readonly List<string> Calls = new();
@@ -47,13 +52,14 @@ namespace PadForge.Tests
 
         private readonly record struct PointerReading(int X, int Y, uint Flags, IntPtr Source);
 
-        private TouchControllerOverlay NewHost()
+        private TouchControllerOverlay NewHost(bool noFrameTimer = false)
         {
             var host = new TouchControllerOverlay(() => null)
             {
                 ClockForTest = () => _now,
                 CoveredForTest = () => _covered,
                 RefreshForTest = () => 60,
+                NoFrameTimerForTest = noFrameTimer,
             };
             host.PointerSeam = id => _pointers.TryGetValue(id, out var p)
                 ? new TouchControllerOverlay.PointerReading(p.X, p.Y, p.Flags, p.Source) : null;
@@ -123,9 +129,10 @@ namespace PadForge.Tests
         private static (string Kind, PadPixelRect Place, IntPtr Hwnd, bool Shown, int[] Controls) Grip(TouchControllerOverlay host)
             => host.WindowsForTest().Single(w => w.Kind == "Grip");
 
-        private (TouchControllerOverlay Host, TouchControllerShow Show, TouchControllerDevice Device) Up(TouchControllerPad pad, TouchControllerLook look = null)
+        private (TouchControllerOverlay Host, TouchControllerShow Show, TouchControllerDevice Device) Up(TouchControllerPad pad, TouchControllerLook look = null,
+            bool noFrameTimer = false)
         {
-            var host = NewHost();
+            var host = NewHost(noFrameTimer);
             var device = DeviceOf(pad);
             var show = ShowOf(pad, device, look);
             host.Show(show);
@@ -257,10 +264,10 @@ namespace PadForge.Tests
             var w = WindowOf(host, a);
             var (x, y) = Middle(show.Scene, a);
             Down(host, w.Hwnd, 11, x, y);
-            Assert.True(device.PeekState().Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
             Assert.True(host.LooksForTest()[a].Pressed);
             Up(host, w.Hwnd, 11);
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
         }
 
         [Fact]
@@ -274,8 +281,8 @@ namespace PadForge.Tests
             var (lx, ly) = Middle(show.Scene, lb);
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay);
             Down(host, WindowOf(host, lb).Hwnd, 2, lx, ly);
-            Assert.True(device.PeekState().Buttons[0]);
-            Assert.True(device.PeekState().Buttons[4]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[4]);
         }
 
         [Fact]
@@ -291,8 +298,8 @@ namespace PadForge.Tests
             Down(host, wa.Hwnd, 3, ax, ay);
             // The pointer stays captured to the window it landed on.
             Move(host, wa.Hwnd, 3, bx, by);
-            Assert.False(device.PeekState().Buttons[0]);
-            Assert.True(device.PeekState().Buttons[1]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[1]);
         }
 
         [Fact]
@@ -309,12 +316,12 @@ namespace PadForge.Tests
             Up(host, WindowOf(host, a).Hwnd, 1);
             // A contact it does not mark is a palm: nothing is pressed.
             Down(host, WindowOf(host, b).Hwnd, 2, bx, by, POINTER_FLAG_INCONTACT);
-            Assert.False(device.PeekState().Buttons[1]);
+            Assert.False(device.PublishedForTest.Buttons[1]);
             // One that loses the mark while held lets go.
             Down(host, WindowOf(host, a).Hwnd, 3, ax, ay);
-            Assert.True(device.PeekState().Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
             Move(host, WindowOf(host, a).Hwnd, 3, ax, ay, POINTER_FLAG_INCONTACT);
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
         }
 
         [Fact]
@@ -325,7 +332,7 @@ namespace PadForge.Tests
             int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay, POINTER_FLAG_INCONTACT, new IntPtr(99));
-            Assert.True(device.PeekState().Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
         }
 
         [Fact]
@@ -338,10 +345,10 @@ namespace PadForge.Tests
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, w.Hwnd, 1, ax, ay);
             Assert.Equal(IntPtr.Zero, host.SendForTest(w.Hwnd, WM_POINTERCAPTURECHANGED, W(1), IntPtr.Zero));
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
             Down(host, w.Hwnd, 2, ax, ay);
             Move(host, w.Hwnd, 2, ax, ay, POINTER_FLAG_CONFIDENCE | POINTER_FLAG_CANCELED);
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
         }
 
         [Fact]
@@ -355,7 +362,7 @@ namespace PadForge.Tests
             Down(host, w.Hwnd, 1, ax, ay);
             _pointers.Remove(1);
             Assert.Equal(IntPtr.Zero, host.SendForTest(w.Hwnd, WM_POINTERUP, W(1), IntPtr.Zero));
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
         }
 
         [Fact]
@@ -368,9 +375,9 @@ namespace PadForge.Tests
             var (ax, ay) = Middle(show.Scene, a);
             var at = (IntPtr)((((int)ay - w.Place.Y) << 16) | (((int)ax - w.Place.X) & 0xFFFF));
             host.SendForTest(w.Hwnd, WM_LBUTTONDOWN, (IntPtr)1, at);
-            Assert.True(device.PeekState().Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
             host.SendForTest(w.Hwnd, WM_LBUTTONUP, IntPtr.Zero, at);
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
         }
 
         [Fact]
@@ -387,7 +394,7 @@ namespace PadForge.Tests
             Pointer(host, 1, ax, ay);
             foreach (uint msg in new[] { WM_POINTERDOWN, WM_POINTERUPDATE, WM_POINTERUP, WM_POINTERCAPTURECHANGED })
                 Assert.Equal(IntPtr.Zero, host.SendForTest(old, msg, W(1), IntPtr.Zero));
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
             Assert.False(IsWindow(old));
         }
 
@@ -401,19 +408,19 @@ namespace PadForge.Tests
             IntPtr At(PadPixelRect place) => (IntPtr)((((int)ay - place.Y) << 16) | (((int)ax - place.X) & 0xFFFF));
             var w = WindowOf(host, a);
             host.SendForTest(w.Hwnd, WM_LBUTTONDOWN, (IntPtr)1, At(w.Place));
-            Assert.True(device.PeekState().Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
             host.Update(ShowOf(pad, device, hidden: true));
             host.Update(ShowOf(pad, device));
             host.FlushForTest();
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
             var again = WindowOf(host, a);
             // The press went with its window: a move presses nothing.
             host.SendForTest(again.Hwnd, WM_MOUSEMOVE, (IntPtr)1, At(again.Place));
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
             host.SendForTest(again.Hwnd, WM_LBUTTONDOWN, (IntPtr)1, At(again.Place));
-            Assert.True(device.PeekState().Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
             host.SendForTest(again.Hwnd, WM_LBUTTONUP, IntPtr.Zero, At(again.Place));
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
         }
 
         [Fact]
@@ -430,14 +437,14 @@ namespace PadForge.Tests
             host.TakeDown();
             host.Show(ShowOf(pad, device, version: 2));
             host.FlushForTest();
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
             var windows = host.WindowsForTest();
             Assert.Equal(show.Scene.ClusterWindows().Count + 1, windows.Count);
             Down(host, WindowOf(host, a).Hwnd, 2, ax, ay);
-            Assert.True(device.PeekState().Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
             host.TakeDown();
             host.FlushForTest();
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
             Assert.Empty(host.WindowsForTest());
         }
 
@@ -458,13 +465,13 @@ namespace PadForge.Tests
             Down(host, w.Hwnd, 1, sx - half, sy);
             int axis = show.Scene.Control(stick).Code;
             long start = _now;
-            int last = device.PeekState().Axis[axis];
+            int last = device.PublishedForTest.Axis[axis];
             for (int m = 1; m <= 240; m++)
             {
                 _now = start + (long)Math.Round(m * 1000.0 / 240);
                 // Across the stick, left to right, a little further each report.
                 Move(host, w.Hwnd, 1, sx - half + 2 * half * m / 240.0, sy);
-                int now = device.PeekState().Axis[axis];
+                int now = device.PublishedForTest.Axis[axis];
                 Assert.True(now > last, "report " + m + " did not reach the device");
                 last = now;
                 host.TickForTest();
@@ -483,6 +490,26 @@ namespace PadForge.Tests
             Assert.Equal(long.MinValue, host.FrameDueForTest());
         }
 
+        /// <summary>A thumb pushed up takes the stick's Y axis below its
+        /// middle, as a physical pad's Left Y reads up.</summary>
+        [Fact]
+        public void AStickPushedUp_ReadsBelowItsMiddleOnItsYAxis()
+        {
+            var pad = TouchPlayTests.Gamepad("fixed");
+            var (host, show, device) = Up(pad);
+            int stick = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Stick);
+            var w = WindowOf(host, stick);
+            var r = show.Scene.Rect(stick);
+            var (sx, sy) = Middle(show.Scene, stick);
+            double half = Math.Min(r.W, r.H) / 2;
+            int y = show.Scene.Control(stick).Code + 1;
+            Down(host, w.Hwnd, 1, sx, sy);
+            Move(host, w.Hwnd, 1, sx, sy - half);
+            Assert.True(device.PublishedForTest.Axis[y] < TouchControllerDevice.AxisMiddle / 4, "up read " + device.PublishedForTest.Axis[y]);
+            Move(host, w.Hwnd, 1, sx, sy + half);
+            Assert.True(device.PublishedForTest.Axis[y] > TouchControllerDevice.AxisMiddle * 7 / 4, "down read " + device.PublishedForTest.Axis[y]);
+        }
+
         [Fact]
         public void APressBetweenFrames_ShowsOnTheNextFrame()
         {
@@ -499,7 +526,7 @@ namespace PadForge.Tests
             // the next refresh.
             _now += 5;
             Up(host, w.Hwnd, 1);
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
             Assert.Single(presents);
             Assert.False(host.LooksForTest()[a].Pressed);
             long due = host.FrameDueForTest();
@@ -511,6 +538,74 @@ namespace PadForge.Tests
             host.TickForTest();
             Assert.Equal(2, presents.Count);
             Assert.Equal(long.MinValue, host.FrameDueForTest());
+        }
+
+        [Fact]
+        public void TakingThePadDown_FreesTheTouchThreadsDrawingMemory()
+        {
+            var pad = TouchPlayTests.Gamepad();
+            var (host, show, _) = Up(pad);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
+            var w = WindowOf(host, a);
+            var (ax, ay) = Middle(show.Scene, a);
+            // A press draws the button's part: the part buffer and the hit
+            // marks are made, besides the windows' targets.
+            Down(host, w.Hwnd, 1, ax, ay);
+            var before = host.DrawingKeptForTest();
+            Assert.True(before.RendererTargets > 0);
+            Assert.True(before.Marks);
+            Assert.True(before.ArtTargets > 0);
+            Assert.True(before.PartBytes > 0);
+            host.TakeDown();
+            Assert.Equal((0, false, 0, 0), host.DrawingKeptForTest());
+        }
+
+        [Fact]
+        public void WithNoFrameTimer_AWaitingFrameIsDrawnAtItsDeadline()
+        {
+            var pad = TouchPlayTests.Gamepad();
+            var (host, show, _) = Up(pad, noFrameTimer: true);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
+            var w = WindowOf(host, a);
+            var (ax, ay) = Middle(show.Scene, a);
+            var presents = new List<long>();
+            host.PresentedForTest = (k, _, ok) => { if (k == "Cluster") lock (presents) presents.Add(_now); };
+            Down(host, w.Hwnd, 1, ax, ay);
+            _now += 5;
+            Up(host, w.Hwnd, 1);
+            Assert.Single(presents);
+            // The loop waits only in GetMessage: the frame's deadline is the
+            // window timer's.
+            long due = host.FrameDueForTest();
+            Assert.Equal(_now - 5 + 17, due);
+            Assert.Equal(due, host.ArmedForTest());
+            _now = due;
+            host.TickForTest();
+            Assert.Equal(2, presents.Count);
+            Assert.Equal(long.MinValue, host.FrameDueForTest());
+        }
+
+        /// <summary>SetProp's page: a property a window was given is removed
+        /// before the window is destroyed.</summary>
+        [Fact]
+        public void EveryWindowProperty_IsRemovedBeforeItsWindowIsDestroyed()
+        {
+            string text = ExtrasPageTests.RepoText("PadForge.App", "Services", "TouchController", "Overlay", "TouchControllerOverlay.cs");
+            Assert.Equal(1, text.Split("SetProp(hwnd, TabletPenServiceProperty,").Length - 1);
+            int remove = text.IndexOf("RemoveProp(w.Hwnd, TabletPenServiceProperty);", StringComparison.Ordinal);
+            int destroy = text.IndexOf("DestroyWindow(w.Hwnd);", StringComparison.Ordinal);
+            Assert.True(remove >= 0 && destroy > remove);
+        }
+
+        /// <summary>The thread publishes its window with a full fence, so its
+        /// read of the queue cannot pass the publication.</summary>
+        [Fact]
+        public void TheThreadsWindow_IsPublishedWithAFullFence()
+        {
+            string text = ExtrasPageTests.RepoText("PadForge.App", "Services", "TouchController", "Overlay", "TouchControllerOverlay.cs");
+            int publish = text.IndexOf("Interlocked.Exchange(ref _control, hwnd);", StringComparison.Ordinal);
+            Assert.True(publish >= 0);
+            Assert.DoesNotContain("Volatile.Write(ref _control", text);
         }
 
         [Fact]
@@ -588,12 +683,12 @@ namespace PadForge.Tests
             Down(host, w.Hwnd, 1, sx - half, sy);
             int axis = show.Scene.Control(stick).Code;
             long start = _now;
-            int last = device.PeekState().Axis[axis];
+            int last = device.PublishedForTest.Axis[axis];
             for (int m = 1; m <= 240; m++)
             {
                 _now = start + (long)Math.Round(m * 1000.0 / 240);
                 Move(host, w.Hwnd, 1, sx - half + 2 * half * m / 240.0, sy);
-                int now = device.PeekState().Axis[axis];
+                int now = device.PublishedForTest.Axis[axis];
                 Assert.True(now > last, "report " + m + " did not reach the device");
                 last = now;
                 host.TickForTest();
@@ -675,7 +770,7 @@ namespace PadForge.Tests
                 long pressedAt = Interlocked.Read(ref clock);
                 Down(host, w.Hwnd, 10 + trial, ax, ay);
                 Up(host, w.Hwnd, 10 + trial);
-                Assert.False(device.PeekState().Buttons[0]);
+                Assert.False(device.PublishedForTest.Buttons[0]);
                 var wait = System.Diagnostics.Stopwatch.StartNew();
                 while (wait.Elapsed.TotalMilliseconds < 500) { lock (armed) if (armed.Count >= 1) break; Thread.Sleep(0); }
                 lock (armed)
@@ -720,22 +815,22 @@ namespace PadForge.Tests
             void Hold(uint id)
             {
                 Down(host, WindowOf(host, a).Hwnd, id, ax, ay);
-                Assert.True(device.PeekState().Buttons[0]);
+                Assert.True(device.PublishedForTest.Buttons[0]);
             }
 
             // A new Show (a display change places the pad again with one).
             Hold(1);
             host.Show(ShowOf(pad, device, version: 2));
             host.FlushForTest();
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
             Move(host, WindowOf(host, a).Hwnd, 1, ax, ay);
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
 
             // Hidden to the grip.
             Hold(2);
             host.Update(ShowOf(pad, device, hidden: true, version: 2));
             host.FlushForTest();
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
             Assert.DoesNotContain(host.WindowsForTest(), w => w.Kind == "Cluster");
             host.Update(ShowOf(pad, device, version: 2));
             host.FlushForTest();
@@ -744,7 +839,7 @@ namespace PadForge.Tests
             Hold(3);
             host.Update(ShowOf(pad, device, Look(size: 1.3), version: 2));
             host.FlushForTest();
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
 
             // TakeDown: the engine stopped, the switch off, PadForge closing.
             show = ShowOf(pad, device, version: 2);
@@ -754,7 +849,7 @@ namespace PadForge.Tests
             var windows = host.WindowsForTest();
             host.TakeDown();
             host.FlushForTest();
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
             Assert.Empty(host.WindowsForTest());
             Assert.All(windows, w => Assert.False(IsWindow(w.Hwnd)));
         }
@@ -769,10 +864,10 @@ namespace PadForge.Tests
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay);
             host.Update(ShowOf(pad, device, Look(opacity: 0.4)));
             host.FlushForTest();
-            Assert.True(device.PeekState().Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
             Assert.True(host.LooksForTest()[a].Pressed);
             Up(host, WindowOf(host, a).Hwnd, 1);
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
         }
 
         [Fact]
@@ -943,14 +1038,14 @@ namespace PadForge.Tests
             host.TickForTest();
             Assert.Equal("Exclusive 1 True", _commands.Taken().Last());
             // The service lets every control go, and the touch is dropped.
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
             Move(host, WindowOf(host, a).Hwnd, 1, ax, ay);
-            Assert.False(device.PeekState().Buttons[0]);
+            Assert.False(device.PublishedForTest.Buttons[0]);
             Assert.True(host.StateForTest().Covered);
             // The windows and the grip stay up and take touches.
             Assert.All(host.WindowsForTest(), w => Assert.True(w.Shown));
             Down(host, WindowOf(host, a).Hwnd, 2, ax, ay);
-            Assert.True(device.PeekState().Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
             Up(host, WindowOf(host, a).Hwnd, 2);
             _covered = false;
             _now += TouchControllerOverlay.TendMs;
@@ -990,7 +1085,7 @@ namespace PadForge.Tests
             int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay);
-            Assert.True(device.PeekState().Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
             Assert.Equal(1, host.StateForTest().Fade);
         }
 
@@ -1060,7 +1155,7 @@ namespace PadForge.Tests
             int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay);
-            Assert.True(device.PeekState().Buttons[0]);
+            Assert.True(device.PublishedForTest.Buttons[0]);
         }
 
         // ── Press feedback ──
@@ -1104,7 +1199,7 @@ namespace PadForge.Tests
             var scene = TouchControllerRendererTests.SceneOf(pad, 1920, 1080);
             var show = new TouchControllerShow(pad, scene, TouchControllerOverlayTests.Look(), new TouchControllerDisplay("", 0, 0, 1920, 1080),
                 device, () => false, false, 1);
-            var reading = new TouchControllerOverlay.PointerReading(0, 0, POINTER_FLAG_CONFIDENCE | POINTER_FLAG_INCONTACT, new IntPtr(1));
+            var reading = new TouchControllerOverlay.PointerReading(0, 0, POINTER_FLAG_CONFIDENCE | TouchControllerOverlayTests.POINTER_FLAG_INCONTACT, new IntPtr(1));
             var host = new TouchControllerOverlay(() => null) { CoveredForTest = () => false };
             host.PointerSeam = _ => reading;
             try
@@ -1185,7 +1280,7 @@ namespace PadForge.Tests
             var scene = TouchControllerRendererTests.SceneOf(pad, 1920, 1080);
             var show = new TouchControllerShow(pad, scene, TouchControllerOverlayTests.Look(), new TouchControllerDisplay("", 0, 0, 1920, 1080),
                 device, () => false, false, 1);
-            var reading = new TouchControllerOverlay.PointerReading(0, 0, POINTER_FLAG_CONFIDENCE | POINTER_FLAG_INCONTACT, new IntPtr(1));
+            var reading = new TouchControllerOverlay.PointerReading(0, 0, POINTER_FLAG_CONFIDENCE | TouchControllerOverlayTests.POINTER_FLAG_INCONTACT, new IntPtr(1));
             // Each posted report carries its own reading: the overlay's thread
             // takes them in the order they were posted.
             var readings = new System.Collections.Concurrent.ConcurrentQueue<TouchControllerOverlay.PointerReading>();

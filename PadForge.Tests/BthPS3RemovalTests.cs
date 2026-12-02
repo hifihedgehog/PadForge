@@ -77,6 +77,7 @@ namespace PadForge.Tests
             public bool DeleteDriverFile(string path, Action<string> log) { Did("file " + Path.GetFileName(path)); return FilePending(path); }
             public void DeletePadForgePackage(Ds3DriverInstaller.DriverPackage package, Action<string> log) => Did("winusb " + package.Published);
             public void RemoveCertificate(Action<string> log) => Did("certificate");
+            public void RestoreInboxBinding(string instanceId, Action<string> log) => Did("unbind " + instanceId);
         }
 
         /// <summary>Runs a removal against reads that return
@@ -121,6 +122,44 @@ namespace PadForge.Tests
             }, report.Items.Select(i => (i.Kind, i.Location)));
             Assert.Null(UninstallBthPS3Dialog.NoteFor(report));
             Assert.True(UninstallBthPS3Dialog.CanRemove(report));
+        }
+
+        private const string InboxPad = @"USB\VID_054C&PID_0268\6&2E5F6FA0&0&1";
+
+        /// <summary>On a PC that refused PadForge's package the pad sits on
+        /// Windows' own winusb.inf, bound by PadForge. The removal puts it
+        /// back on its own driver, with nothing else of BthPS3 on the PC and
+        /// with DsHidMini installed alike, and holds nothing for it.</summary>
+        [Fact]
+        public void APadOnWindowsWinUsb_IsPutBackOnItsOwnDriver()
+        {
+            var report = Plan(Clean with { InboxBindings = new[] { InboxPad } });
+            Assert.Equal(RemovalStatus.Previewed, report.Status);
+            Assert.Equal(Blocker.None, report.Blocker);
+            Assert.Equal(new[] { (ItemKind.WinUsbBinding, InboxPad, ItemOutcome.WouldRemove) },
+                report.Items.Select(i => (i.Kind, i.Location, i.Outcome)));
+
+            var kept = Plan(Installed(dsHidMini: true) with { InboxBindings = new[] { InboxPad } });
+            Assert.Contains(kept.Items, i => i.Kind == ItemKind.WinUsbBinding && i.Outcome == ItemOutcome.WouldRemove);
+
+            var steps = new Recorder();
+            var run = RunWith(steps, Clean with { InboxBindings = new[] { InboxPad } }, Clean);
+            Assert.Contains("unbind " + InboxPad, steps.Calls);
+            Assert.Equal(RemovalStatus.Removed, run.Status);
+            Assert.Equal(ItemOutcome.Removed, run.Items.Single(i => i.Kind == ItemKind.WinUsbBinding).Outcome);
+            Assert.False(string.IsNullOrEmpty(KindText(ItemKind.WinUsbBinding)));
+            Assert.NotEqual(KindText(ItemKind.Radio), KindText(ItemKind.WinUsbBinding));
+        }
+
+        /// <summary>A pad still on Windows' WinUSB after the step is a
+        /// failure the report names.</summary>
+        [Fact]
+        public void APadLeftOnWindowsWinUsb_IsReportedFailed()
+        {
+            var still = Clean with { InboxBindings = new[] { InboxPad } };
+            var run = RunWith(new Recorder(), still, still);
+            Assert.Equal(RemovalStatus.Failed, run.Status);
+            Assert.Equal(ItemOutcome.Failed, run.Items.Single(i => i.Kind == ItemKind.WinUsbBinding).Outcome);
         }
 
         [Fact]

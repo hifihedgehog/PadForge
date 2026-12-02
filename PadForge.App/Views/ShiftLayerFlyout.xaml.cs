@@ -80,8 +80,11 @@ namespace PadForge.Views
         // alone the window is never shown, so its visibility cannot say.
         private bool _up;
 
-        // RivaTuner holds this flyout's line.
+        // This flyout's line was handed to RivaTuner.
         private bool _mirrored;
+
+        // When the line was handed or last checked, for KeepAlive's check.
+        private long _mirroredAt;
 
         public ShiftLayerFlyout()
         {
@@ -239,9 +242,10 @@ namespace PadForge.Views
             _autoDismissTimer.Start();
         }
 
-        /// <summary>Re-arms the auto-dismiss without touching the content.
-        /// The caller sends it on every tick while a layer set to stay is
-        /// on. A steady layer brings no new <see cref="ShowLayer"/>, so
+        /// <summary>Re-arms the auto-dismiss without touching the content,
+        /// and once a second writes RivaTuner's line again when its entry
+        /// does not hold it (#623). The caller sends it on every tick while a layer set to
+        /// stay is on. A steady layer brings no new <see cref="ShowLayer"/>, so
         /// without it the flyout went two seconds in with the layer still
         /// on.
         ///
@@ -258,6 +262,15 @@ namespace PadForge.Views
             // caller shows it again where it goes now (#623).
             if (UsesWindow != (Visibility == Visibility.Visible)) return false;
             if (Rtss != null && UsesRivaTuner != _mirrored) return false;
+            // A layer that stays brings no new ShowLayer. Once a second the
+            // entry is read, and the line is written again when RivaTuner
+            // does not hold it: a write that found no RivaTuner or its lock
+            // held, or a RivaTuner that started again since.
+            if (Rtss != null && _mirrored && Environment.TickCount64 - _mirroredAt >= 1000)
+            {
+                _mirroredAt = Environment.TickCount64;
+                Rtss.Recheck();
+            }
             _autoDismissTimer.Stop();
             _autoDismissTimer.Start();
             return true;
@@ -326,6 +339,7 @@ namespace PadForge.Views
             Rtss.SetLayer(new RtssLine(string.Format(Strings.Instance.Main_LayerLine_Format, LayerNameText.Text),
                 color is Color c ? (c.R << 16) | (c.G << 8) | c.B : null));
             _mirrored = true;
+            _mirroredAt = Environment.TickCount64;
         }
 
         /// <summary>The window goes with no slide, while the layer's time

@@ -332,6 +332,7 @@ Khophi ya phetolelo ya pele e ka foldareng ye: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Faele ya draebara</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Sephuthelwana sa draebara</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Sephuthelwana sa draebara ya WinUSB sa PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Khontroulara go draebara ya WinUSB ya Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Setifikeiti sa go saena draebara sa PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Didraebara tše dingwe tša WinUSB tša PadForge di saenilwe ka sona.</value></data>

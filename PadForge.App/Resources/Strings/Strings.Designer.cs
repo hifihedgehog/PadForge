@@ -1596,6 +1596,7 @@ public class Strings : INotifyPropertyChanged
     public string BthPS3Uninstall_KindFile => Get("BthPS3Uninstall_KindFile");
     public string BthPS3Uninstall_KindPackage => Get("BthPS3Uninstall_KindPackage");
     public string BthPS3Uninstall_KindWinUsb => Get("BthPS3Uninstall_KindWinUsb");
+    public string BthPS3Uninstall_KindWinUsbBinding => Get("BthPS3Uninstall_KindWinUsbBinding");
     public string BthPS3Uninstall_KindCertificate => Get("BthPS3Uninstall_KindCertificate");
     public string BthPS3Uninstall_KindRadio => Get("BthPS3Uninstall_KindRadio");
     public string BthPS3Uninstall_CertificateKept => Get("BthPS3Uninstall_CertificateKept");

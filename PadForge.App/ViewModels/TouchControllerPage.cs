@@ -30,6 +30,9 @@ namespace PadForge.ViewModels
         event EventHandler StatusChanged;
         void ArrangePad(string padId);
         void ArrangeNewPad(TouchControllerStarter starter);
+        /// <summary>Ends the Arrange open now as its Cancel does, the pad
+        /// left as the store keeps it.</summary>
+        void CancelArrange();
         /// <summary>The words each control of <paramref name="pad"/> shows
         /// under Follow the Mapping, null where the mapping names
         /// nothing.</summary>
@@ -83,6 +86,7 @@ namespace PadForge.ViewModels
 
         public void ArrangePad(string padId) => _service.ArrangePad(padId);
         public void ArrangeNewPad(TouchControllerStarter starter) => _service.ArrangeNewPad(starter);
+        public void CancelArrange() => _service.ArrangeHost.Cancel();
 
         public IReadOnlyList<string> MappingLabels(TouchControllerPad pad)
             => PadMappingLabels.Resolve(pad, _service.Device.InstanceGuid, _vm);
@@ -137,6 +141,7 @@ namespace PadForge.ViewModels
 
         private void OnStatusChanged(object sender, EventArgs e)
         {
+            if (!Status.Arranging) Asked(false, null, null);
             OnPropertyChanged(nameof(Status));
             OnPropertyChanged(nameof(IsShowing));
             OnPropertyChanged(nameof(StatusLine));
@@ -193,21 +198,26 @@ namespace PadForge.ViewModels
         public bool IsShowing => Status is { Absence: TouchControllerAbsence.None, Showing: true };
 
         /// <summary>The status card's line, and the tile's.</summary>
-        public string StatusLine => LineOf(Status);
+        public string StatusLine => LineOf(Status, _arrangeAsked ? _arrangedName : null);
 
-        internal static string LineOf(TouchControllerStatus status)
+        /// <summary>The line for <paramref name="status"/>. While Arrange is
+        /// open it names the pad arranged, whatever the switch and the pad
+        /// shown are: <paramref name="arranged"/> when the page asked for
+        /// that Arrange, else the pad shown, which the grip's Arrange
+        /// takes.</summary>
+        internal static string LineOf(TouchControllerStatus status, string arranged = null)
         {
             var s = Strings.Instance;
             var culture = CultureInfo.CurrentCulture;
-            string pad = status.PadName ?? string.Empty;
+            string pad = (status.Arranging ? arranged : null) ?? status.PadName ?? string.Empty;
             string where = DisplayWords(status.Display?.Name);
             return status.Absence switch
             {
+                _ when status.Arranging => string.Format(culture, s.Extras_TouchController_Status_Arranging_Format, pad, where),
                 TouchControllerAbsence.Off => s.Common_Stopped,
                 TouchControllerAbsence.NoPadChosen => s.Extras_TouchController_Status_NoPad,
                 TouchControllerAbsence.PadMissing => s.Extras_TouchController_Status_PadMissing,
                 TouchControllerAbsence.EngineStopped => s.Extras_TouchController_Status_EngineStopped,
-                _ when status.Arranging => string.Format(culture, s.Extras_TouchController_Status_Arranging_Format, pad, where),
                 TouchControllerAbsence.ExclusiveFullScreen => string.Format(culture, s.Extras_TouchController_Status_Exclusive_Format, pad, where),
                 _ when status.HiddenToGrip => string.Format(culture, s.Extras_TouchController_Status_Hidden_Format, pad, where),
                 _ => string.Format(culture, s.Extras_TouchController_Status_Showing_Format, pad, where),
@@ -494,7 +504,46 @@ namespace PadForge.ViewModels
 
         internal bool IsChosen(string id) => !string.IsNullOrEmpty(id) && _d.TouchControllerPadId == id;
 
-        internal void Arrange(TouchControllerPadRow row) => _actions?.ArrangePad(row.Id);
+        internal void Arrange(TouchControllerPadRow row) => AskArrange(row.Id, row.Name, () => _actions.ArrangePad(row.Id));
+
+        // The Arrange the page asked for: the pad's id (none for New Pad's
+        // pad) and its name, kept while that Arrange is open.
+        private bool _arrangeAsked;
+        private string _arrangedId, _arrangedName;
+
+        private void Asked(bool asked, string id, string name)
+        {
+            _arrangeAsked = asked;
+            _arrangedId = id;
+            _arrangedName = name;
+        }
+
+        /// <summary>Asks the service for an Arrange of the pad named. The
+        /// page keeps which pad that is only when the Arrange opens, since
+        /// the service opens none while one is open.</summary>
+        private void AskArrange(string id, string name, Action ask)
+        {
+            if (_actions == null) return;
+            bool open = Status.Arranging;
+            if (!open) Asked(true, id, name);
+            ask();
+            if (!open && !Status.Arranging) Asked(false, null, null);
+            OnPropertyChanged(nameof(StatusLine));
+        }
+
+        /// <summary>The id of the pad the Arrange open now holds: the pad the
+        /// page asked for, else the pad shown, which the grip's Arrange
+        /// takes. Null while no Arrange is open, and for New Pad's
+        /// pad.</summary>
+        internal string ArrangedId => !Status.Arranging ? null : _arrangeAsked ? _arrangedId : Status.PadId;
+
+        /// <summary>Ends the Arrange of the pad <paramref name="id"/> as a
+        /// Cancel, before the page renames or removes that pad, so its Done
+        /// cannot write the pad back over the change.</summary>
+        private void CancelArrangeOf(string id)
+        {
+            if (!string.IsNullOrEmpty(id) && ArrangedId == id) _actions?.CancelArrange();
+        }
 
         /// <summary>A copy of the pad under a new id, named as the copy of
         /// it, at most 40 characters as the store keeps a name.</summary>
@@ -522,14 +571,11 @@ namespace PadForge.ViewModels
                 row.Take(pad ?? row.Pad);
                 return;
             }
+            CancelArrangeOf(row.Id);
             pad.Name = wanted;
             _store.Save(pad);
             Rebuild();
         }
-
-        /// <summary>The longest name a pad keeps: the pad store's limit,
-        /// which the name box holds to.</summary>
-        public const int NameMost = TouchControllerPadRules.MaxNameLength;
 
         /// <summary>A name as the store keeps it, or empty when nothing of it
         /// is kept.</summary>
@@ -537,13 +583,14 @@ namespace PadForge.ViewModels
 
         /// <summary>Removes the pad. A pad a profile shows is removed only
         /// when the user says so, since those profiles then show no pad, and
-        /// the profile in force then shows None. True when it was
-        /// removed.</summary>
+        /// the profile in force then shows None. An Arrange open on the pad
+        /// ends first, as a Cancel. True when it was removed.</summary>
         internal bool Remove(TouchControllerPadRow row)
         {
             string id = row.Id;
             var showing = ProfilesShowing(id);
             if (showing.Count > 0 && ConfirmRemove?.Invoke(row.Name, showing) != true) return false;
+            CancelArrangeOf(id);
             bool removed = _store.Delete(id);
             if (removed && _d.TouchControllerPadId == id) _d.TouchControllerPadId = string.Empty;
             Rebuild();
@@ -582,7 +629,7 @@ namespace PadForge.ViewModels
         public RelayCommand<string> NewPadCommand => _newPadCommand ??= new RelayCommand<string>(name =>
         {
             if (Enum.TryParse(name, out TouchControllerStarter starter) && Enum.IsDefined(starter))
-                _actions?.ArrangeNewPad(starter);
+                AskArrange(null, TouchControllerStarters.NameOf(starter), () => _actions.ArrangeNewPad(starter));
         });
 
         public string StarterFullGamepad => TouchControllerStarters.NameOf(TouchControllerStarter.FullGamepad);
@@ -594,8 +641,8 @@ namespace PadForge.ViewModels
 
         internal static readonly string[] LookSettings =
         {
-            nameof(DashboardViewModel.TouchControllerOpacity), nameof(DashboardViewModel.TouchControllerFadeIdleSeconds),
-            nameof(DashboardViewModel.TouchControllerFadeWhileOtherPlays), nameof(DashboardViewModel.TouchControllerSize),
+            nameof(DashboardViewModel.TouchControllerOpacityPercent), nameof(DashboardViewModel.TouchControllerFadeIdleSeconds),
+            nameof(DashboardViewModel.TouchControllerFadeWhileOtherPlays), nameof(DashboardViewModel.TouchControllerSizePercent),
             nameof(DashboardViewModel.TouchControllerLabelsIndex),
         };
 

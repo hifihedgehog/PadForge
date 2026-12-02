@@ -74,7 +74,7 @@ A game in exclusive fullscreen takes the screen for itself, and no other program
 
 ### Through RivaTuner Statistics Server
 
-With **RivaTuner** or **Both**, PadForge hands its lines to RivaTuner Statistics Server, which draws them inside the game, exclusive fullscreen included, where its On-Screen Display sits. RivaTuner has to be running, with its On-Screen Display on for the game. PadForge does not start it or change its settings. While **Output** names RivaTuner and RivaTuner isn't running, the card says so under the list. It asks when the Overlays page opens and when the choice changes.
+With **RivaTuner** or **Both**, PadForge hands its lines to RivaTuner Statistics Server, which draws them inside the game, exclusive fullscreen included, where its On-Screen Display sits. RivaTuner has to be running, with its On-Screen Display on for the game. PadForge does not start it or change its settings. While **Output** names RivaTuner and RivaTuner isn't running, the card says so under the list. It asks when the Overlays page opens, when you come back to PadForge's window and when the choice changes.
 
 - The profile line reads **Profile: {name}** and the shift layer's line **Layer: {name}**, since RivaTuner draws no icon. The layer's line sits under the other.
 - A device line takes its mark's color: green for a connect, amber for a drop and for a device no virtual controller uses. The controllers overlay is green or red. The colors need RivaTuner's shared memory at version 2.11 or later. RivaTuner 7.3.7's is at 2.21.

@@ -387,6 +387,24 @@ public class GyroSimulationTests
         Assert.False(est.HasValue);
     }
 
+    /// <summary>A Vader 3 or Vader 3 Pro at rest reports 4096 counts on the
+    /// axis that points up. SDL's fork scales its accelerometer by gravity
+    /// over 4096 (SDL_hidapi_flydigi.c:162-171 at 50bbb8d7b4), so the pad
+    /// reads 1 g and the estimate starts. The 256 per g the Vader 3 Pro had
+    /// before read the same counts as 16 g, and it never started.</summary>
+    [Fact]
+    public void AVader3AtRest_StartsTheEstimate_WhereItsOldScaleReadSixteenG()
+    {
+        const float counts = 4096f;
+        var est = new AccelRateEstimator();
+        est.Update(new Vector3(0, counts * (G / 4096f), 0), 0f, 0.1f);
+        Assert.True(est.HasValue);
+
+        est = new AccelRateEstimator();
+        est.Update(new Vector3(0, counts * (G / 256f), 0), 0f, 0.1f);
+        Assert.False(est.HasValue);
+    }
+
     // ── the estimator: smoothing ──
 
     [Theory]

@@ -1901,6 +1901,47 @@ namespace PadForge.Tests
             Assert.Contains("OnOverlayOutputChanged();", handler, StringComparison.Ordinal);
         }
 
+        /// <summary>The Overlays page asks again whether RivaTuner runs when
+        /// PadForge's window is activated, as a user who started RivaTuner
+        /// in another window comes back to a page that stayed visible (#623).
+        /// It follows the window it is loaded in and lets it go when
+        /// unloaded.</summary>
+        [Fact]
+        public void TheOverlaysPage_AsksAgain_WhenItsWindowIsActivated()
+        {
+            string code = ExtrasPageTests.RepoText("PadForge.App", "Views", "ExtrasPage.xaml.cs").Replace("\r", "");
+            Assert.Contains("Loaded += (_, _) => FollowWindow(Window.GetWindow(this));", code, StringComparison.Ordinal);
+            Assert.Contains("Unloaded += (_, _) => FollowWindow(null);", code, StringComparison.Ordinal);
+            string follow = Body(code, "        private void FollowWindow(Window window)\n");
+            Assert.Contains("_window.Activated -= OnWindowActivated;", follow, StringComparison.Ordinal);
+            Assert.Contains("window.Activated += OnWindowActivated;", follow, StringComparison.Ordinal);
+            Assert.Contains("private void OnWindowActivated(object sender, EventArgs e) => FollowOverlays();", code, StringComparison.Ordinal);
+        }
+
+        /// <summary>The diagnostics line and the UI meter's lap name the
+        /// overlays, as the rename to overlays left nothing called notes
+        /// (#623).</summary>
+        [Fact]
+        public void TheSilenceLine_AndTheMetersLap_NameTheOverlays()
+        {
+            string overlays = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.DeviceOverlays.cs");
+            Assert.Contains("dropped {drops} times in a minute. Its overlays rest for five minutes.", overlays, StringComparison.Ordinal);
+            string service = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
+            Assert.Contains("UiThreadMeter.Lap(ref lap, \"deviceoverlays\");", service, StringComparison.Ordinal);
+            Assert.DoesNotContain("devicenotes", service, StringComparison.Ordinal);
+        }
+
+        /// <summary>A language change swaps the Output list's words, which
+        /// clears its selection and writes -1: the Output stays.</summary>
+        [Fact]
+        public void AClearedOutputSelection_LeavesTheOutput()
+        {
+            var vm = new DashboardViewModel();
+            vm.OverlayOutput = OverlayOutput.Both;
+            vm.OverlayOutputIndex = -1;
+            Assert.Equal(OverlayOutput.Both, vm.OverlayOutput);
+        }
+
         /// <summary>The status line under the Output choice asks whether
         /// RivaTuner runs only when the Output includes it, and a test with
         /// no check shows no line.</summary>
@@ -2956,6 +2997,86 @@ namespace PadForge.Tests
                     layer.Close();
                 }
             }, TimeSpan.FromMinutes(2), "The RivaTuner flyout test timed out.");
+        }
+
+        /// <summary>A layer set to stay whose one write found no RivaTuner
+        /// (#623) is written again once RivaTuner runs. The caller only keeps
+        /// it alive, so the flyout writes it, at most once a second.</summary>
+        [Fact]
+        public void AStayingLayerThatFoundNoRivaTuner_IsWrittenOnceItRuns()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                string name = "PadForgeTests.Rtss.LateLayer." + Guid.NewGuid().ToString("N");
+                var lines = new RtssLines(new RtssOverlay(name));
+                var layer = new ShiftLayerFlyout { Rtss = lines, Output = OverlayOutput.RivaTuner };
+                try
+                {
+                    string aim = string.Format(Strings.Instance.Main_LayerLine_Format, "Aim");
+                    layer.ShowLayer("Aim", "#FF6B2C", "");
+                    Assert.False(lines.Holds);
+                    using var rtss = new RtssOverlayTests.FakeRtss(name: name);
+
+                    // Within the second of the last write, nothing is tried.
+                    Assert.True(layer.KeepAlive());
+                    Assert.Equal("", rtss.OwnerOf(1));
+
+                    Pump(dispatcher, 1100);
+                    Assert.True(layer.KeepAlive());
+                    Assert.True(lines.Holds);
+                    Assert.Equal("<C=FF6B2C>" + aim + "<C>", rtss.TextEx2Of(1));
+
+                    // Held, the line is not written again.
+                    int frame = rtss.Frame;
+                    Pump(dispatcher, 1100);
+                    Assert.True(layer.KeepAlive());
+                    Assert.Equal(frame, rtss.Frame);
+                    layer.HideFlyout();
+                    Assert.Equal("", rtss.OwnerOf(1));
+                }
+                finally
+                {
+                    layer.Close();
+                }
+            }, TimeSpan.FromMinutes(2), "The late RivaTuner layer test timed out.");
+        }
+
+        /// <summary>A staying layer whose write landed, then RivaTuner quits
+        /// and starts again with every entry empty (#623): the flyout reads
+        /// what the entry holds, at most once a second, and writes the line
+        /// again.</summary>
+        [Fact]
+        public void AStayingLayer_IsWrittenAgain_WhenRivaTunerStartsAgainUnderIt()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                using var rtss = new RtssOverlayTests.FakeRtss();
+                var lines = new RtssLines(rtss.Writer());
+                var layer = new ShiftLayerFlyout { Rtss = lines, Output = OverlayOutput.RivaTuner };
+                try
+                {
+                    string aim = "<C=FF6B2C>" + string.Format(Strings.Instance.Main_LayerLine_Format, "Aim") + "<C>";
+                    layer.ShowLayer("Aim", "#FF6B2C", "");
+                    Assert.True(lines.Holds);
+                    Assert.Equal(aim, rtss.TextEx2Of(1));
+
+                    // The new RivaTuner's array starts empty.
+                    rtss.View.WriteArray(rtss.EntryAt(1), new byte[rtss.EntrySize], 0, rtss.EntrySize);
+                    Assert.True(layer.KeepAlive());
+                    Assert.Equal("", rtss.OwnerOf(1));
+
+                    Pump(dispatcher, 1100);
+                    Assert.True(layer.KeepAlive());
+                    Assert.Equal(RtssOverlay.Owner, rtss.OwnerOf(1));
+                    Assert.Equal(aim, rtss.TextEx2Of(1));
+                    layer.HideFlyout();
+                    Assert.Equal("", rtss.OwnerOf(1));
+                }
+                finally
+                {
+                    layer.Close();
+                }
+            }, TimeSpan.FromMinutes(2), "The restarted RivaTuner layer test timed out.");
         }
 
         /// <summary>With both outputs the window shows and RivaTuner has the

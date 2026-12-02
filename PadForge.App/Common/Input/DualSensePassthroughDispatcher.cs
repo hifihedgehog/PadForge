@@ -331,7 +331,7 @@ namespace PadForge.Common.Input
         /// <summary>Offsets of the two trigger MODE bytes in the report-ID
         /// stripped payload. Triple-confirmed: the SDL3 fork's
         /// DS5EffectsState_t (rgucRightTriggerEffect at 10,
-        /// rgucLeftTriggerEffect at 21, SDL_hidapi_ps5.c:176) and
+        /// rgucLeftTriggerEffect at 21, SDL_hidapi_ps5.c:177 at 50bbb8d7b4) and
         /// dualsense-tester's field order (adaptiveTriggerRightMode 10,
         /// adaptiveTriggerLeftMode 21, outputStruct.ts).</summary>
         private const int RightTriggerModeOffset = 10;
@@ -371,7 +371,7 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>valid_flag1 bit 2, the lightbar color enable. SDL sets
-        /// exactly this bit to author the bar (SDL_hidapi_ps5.c:761,
+        /// exactly this bit to author the bar (SDL_hidapi_ps5.c:764 at 50bbb8d7b4,
         /// "Enable LED color").</summary>
         private const byte LightbarValidBit = 0x04;
 

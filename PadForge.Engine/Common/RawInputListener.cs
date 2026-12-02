@@ -25,6 +25,9 @@ namespace PadForge.Engine
         private const int WM_INPUT = 0x00FF;
         private const int WM_INPUT_DEVICE_CHANGE = 0x00FE;
         private const int WM_QUIT = 0x0012;
+        /// <summary>Posted to the window when the mice are to be listened to
+        /// again or no longer (<see cref="SetMouseListening"/>).</summary>
+        private const int WM_APP_MOUSE_LISTEN = 0x8000 + 1;
         private const long GIDC_ARRIVAL = 1, GIDC_REMOVAL = 2;
 
         private const ushort HID_USAGE_PAGE_GENERIC = 0x01;
@@ -41,6 +44,7 @@ namespace PadForge.Engine
         private const ushort HID_USAGE_PAGE_CONSUMER = 0x0C;
         private const ushort HID_USAGE_CONSUMER_CONTROL = 0x01;
 
+        private const uint RIDEV_REMOVE = 0x00000001;
         private const uint RIDEV_INPUTSINK = 0x00000100;
         private const uint RIDEV_DEVNOTIFY = 0x00002000;
         private const uint RID_INPUT = 0x10000003;
@@ -484,6 +488,234 @@ namespace PadForge.Engine
 
         private static volatile string _startFailure;
 
+        // ── Listening to the mice ──
+
+        /// <summary>Set in the test host: the mouse usage is never registered
+        /// or removed with Windows, so only a test's own seam reaches it.</summary>
+        internal static bool OffLimitsForTest;
+
+        /// <summary>ERROR_ACCESS_DENIED, the answer of the registration in the
+        /// test host.</summary>
+        private const int RefusedInTestHost = 5;
+
+        /// <summary>Test seam: handed the usage page, usage, flags and window
+        /// of the one usage a change registers or takes away (RIDEV_REMOVE
+        /// with no window), it answers 0 when Windows took it, else the
+        /// error. Null asks Windows.</summary>
+        internal static Func<ushort, ushort, uint, IntPtr, int> MouseRegisterSeam;
+
+        private static volatile bool _mouseListening = true;
+
+        /// <summary>Whether the mouse usage stands registered. Written on the
+        /// pump thread, and by Stop once the pump is gone. Read by
+        /// <see cref="SetMouseListening"/> on any thread.</summary>
+        private static volatile bool _mouseRegistered;
+
+        /// <summary>Whether the listener takes the mice's input. On from the
+        /// start and after every Stop. Off, the mouse usage alone is taken
+        /// away from Windows (RIDEV_REMOVE), so a moving mouse wakes the pump
+        /// for nothing. The keyboard usage and the HID usages stay registered
+        /// as they were, with their RIDEV_DEVNOTIFY arrival and removal
+        /// notices. The mouse usage carries no RIDEV_DEVNOTIFY, and the mice
+        /// are listed from GetRawInputDeviceList, which needs no
+        /// registration, so the device lists see the mice come and go as
+        /// before. The engine decides when nothing reads a mouse
+        /// (InputManager.ReadGate). An ask for the state already asked for
+        /// posts again while the registration differs from it, so a change
+        /// Windows refused is tried again. Any thread.</summary>
+        public static void SetMouseListening(bool listening)
+        {
+            if (_mouseListening == listening && _mouseRegistered == listening) return;
+            _mouseListening = listening;
+            var post = MouseListenPostSeam;
+            if (post != null) { post(); return; }
+            IntPtr hwnd = _hwnd;
+            if (hwnd != IntPtr.Zero) PostMessageW(hwnd, WM_APP_MOUSE_LISTEN, IntPtr.Zero, IntPtr.Zero);
+        }
+
+        /// <summary>Test seam: run in place of the message
+        /// <see cref="SetMouseListening"/> posts to the pump. Null posts
+        /// it.</summary>
+        internal static Action MouseListenPostSeam;
+
+        /// <summary>The state <see cref="SetMouseListening"/> asked for last.</summary>
+        public static bool MouseListening => _mouseListening;
+
+        /// <summary>Whether the mouse usage stands registered, for a test.</summary>
+        internal static bool MouseRegisteredForTest => _mouseRegistered;
+
+        /// <summary>Sets what the pump holds of the mouse registration, for a
+        /// test: the state asked for and the state registered.</summary>
+        internal static void SetMouseStateForTest(bool listening, bool registered)
+        {
+            _mouseListening = listening;
+            _mouseRegistered = registered;
+        }
+
+        /// <summary>Brings the mouse registration to the state asked for.
+        /// Pump thread, and the window is the pump's. Either way every mouse's
+        /// buttons are let go: a button released while the mice were not
+        /// listened to sent no release. On a resume the buttons held at that
+        /// moment are then read once (<see cref="SeedHeldButtons"/>), after
+        /// the registration, so a release that comes between the two arrives
+        /// as a record and lets the button go.</summary>
+        internal static void ApplyMouseListening(IntPtr hwnd)
+        {
+            bool listen = _mouseListening;
+            if (listen == _mouseRegistered) return;
+            uint flags = listen ? RIDEV_INPUTSINK : RIDEV_REMOVE;
+            int error = (MouseRegisterSeam ?? RegisterUsage)(HID_USAGE_PAGE_GENERIC, HID_USAGE_GENERIC_MOUSE,
+                flags, listen ? hwnd : IntPtr.Zero);
+            if (error != 0)
+            {
+                SdlDiagLog.WriteLine($"Raw Input mouse registration with flags 0x{flags:X} refused: error {error}");
+                return;
+            }
+            _mouseRegistered = listen;
+            ReleaseMouseButtons();
+            if (listen) SeedHeldButtons();
+        }
+
+        // ── The buttons held when the mice are listened to again ──
+
+        private const int VK_LBUTTON = 0x01, VK_RBUTTON = 0x02, VK_MBUTTON = 0x04, VK_XBUTTON1 = 0x05, VK_XBUTTON2 = 0x06;
+
+        /// <summary>The virtual keys of the buttons in a mouse state's order:
+        /// left, middle, right, X1, X2.</summary>
+        private static readonly int[] ButtonKeys = { VK_LBUTTON, VK_MBUTTON, VK_RBUTTON, VK_XBUTTON1, VK_XBUTTON2 };
+
+        /// <summary>The buttons read held at the last resume that no record
+        /// has pressed or released since, in a mouse state's order. The merged
+        /// mouse reads them, and so does <see cref="_seededMouse"/>. Written on
+        /// the pump thread.</summary>
+        private static readonly bool[] _seededButtons = new bool[5];
+
+        /// <summary>The one mouse Raw Input listed at the last resume, which
+        /// reads the held buttons as its own, or zero when there were none or
+        /// several.</summary>
+        private static IntPtr _seededMouse;
+
+        /// <summary>Test seam: whether the button with the virtual key is held
+        /// now. Null asks Windows (GetAsyncKeyState).</summary>
+        internal static Func<int, bool> ButtonHeldSeam;
+
+        /// <summary>Test seam: the mice Raw Input lists now. Null asks
+        /// Windows.</summary>
+        internal static Func<IntPtr[]> PresentMiceSeam;
+
+        /// <summary>The buttons PadForge's SendInput output holds now, one
+        /// bit per button in a mouse state's order. Each button event the
+        /// output queues sets or clears its bit, as Windows holds a button by
+        /// its last event.</summary>
+        private static int _ownHeldButtons;
+
+        /// <summary>Notes a button event PadForge's SendInput output queues: the
+        /// button's index in a mouse state's order (left, middle, right, X1,
+        /// X2) and whether it goes down. Any thread.</summary>
+        public static void NoteOwnButton(int index, bool down)
+        {
+            if ((uint)index >= 5) return;
+            int bit = 1 << index;
+            if (down) Interlocked.Or(ref _ownHeldButtons, bit);
+            else Interlocked.And(ref _ownHeldButtons, ~bit);
+        }
+
+        [DllImport("user32.dll")]
+        private static extern short GetAsyncKeyState(int vKey);
+
+        /// <summary>Reads the buttons held now, once, and sets them on the
+        /// merged mouse, and on the mouse itself when Raw Input lists one
+        /// mouse. Windows answers for every mouse together, physical buttons
+        /// as Raw Input reports them (GetAsyncKeyState), so with two or more
+        /// mice no one mouse is given the buttons: a button held on one reads
+        /// up on that mouse until it is pressed again. Windows also reads
+        /// held a button PadForge's own output holds, which is no input, so
+        /// the buttons its SendInput output holds (<see cref="NoteOwnButton"/>)
+        /// and the ones its virtual HID mice hold
+        /// (<see cref="PadForge.Engine.Common.OwnHidOutput.HoldsButton"/>) are
+        /// left out.
+        /// Pump thread, before any record that follows the resume.</summary>
+        private static void SeedHeldButtons()
+        {
+            var held = ButtonHeldSeam ?? (vk => (GetAsyncKeyState(vk) & 0x8000) != 0);
+            int own = Volatile.Read(ref _ownHeldButtons);
+            bool any = false;
+            for (int i = 0; i < ButtonKeys.Length; i++)
+                any |= _seededButtons[i] = (own & (1 << i)) == 0
+                    && !PadForge.Engine.Common.OwnHidOutput.HoldsButton(i) && held(ButtonKeys[i]);
+            if (!any) return;
+            var mice = PresentMice();
+            _seededMouse = mice.Length == 1 ? mice[0] : IntPtr.Zero;
+        }
+
+        /// <summary>The mice Raw Input lists now, PadForge's own virtual mouse
+        /// left out. Empty when the list could not be read.</summary>
+        private static IntPtr[] PresentMice()
+        {
+            var seam = PresentMiceSeam;
+            if (seam != null) return seam();
+            if (OffLimitsForTest) return Array.Empty<IntPtr>();
+            uint count = 0;
+            uint size = (uint)Marshal.SizeOf<RAWINPUTDEVICELIST>();
+            if (ListDevices(null, ref count, size) != 0 || count == 0) return Array.Empty<IntPtr>();
+            var list = new RAWINPUTDEVICELIST[count];
+            uint got = ListDevices(list, ref count, size);
+            if (got == unchecked((uint)-1)) return Array.Empty<IntPtr>();
+            var mice = new List<IntPtr>();
+            for (int i = 0; i < (int)got; i++)
+                if (list[i].dwType == RIM_TYPEMOUSE && !IsOwnVirtualDevice(list[i].hDevice))
+                    mice.Add(list[i].hDevice);
+            return mice.ToArray();
+        }
+
+        /// <summary>Forgets the held buttons the last resume read.</summary>
+        private static void ForgetSeededButtons()
+        {
+            Array.Clear(_seededButtons, 0, _seededButtons.Length);
+            _seededMouse = IntPtr.Zero;
+        }
+
+        /// <summary>A record that presses or releases a button ends what the
+        /// resume read of it: the record's state stands from then on.</summary>
+        private static void EndSeeds(ushort buttonFlags)
+        {
+            if ((buttonFlags & (RI_MOUSE_LEFT_BUTTON_DOWN | RI_MOUSE_LEFT_BUTTON_UP)) != 0) _seededButtons[0] = false;
+            if ((buttonFlags & (RI_MOUSE_MIDDLE_BUTTON_DOWN | RI_MOUSE_MIDDLE_BUTTON_UP)) != 0) _seededButtons[1] = false;
+            if ((buttonFlags & (RI_MOUSE_RIGHT_BUTTON_DOWN | RI_MOUSE_RIGHT_BUTTON_UP)) != 0) _seededButtons[2] = false;
+            if ((buttonFlags & (RI_MOUSE_BUTTON_4_DOWN | RI_MOUSE_BUTTON_4_UP)) != 0) _seededButtons[3] = false;
+            if ((buttonFlags & (RI_MOUSE_BUTTON_5_DOWN | RI_MOUSE_BUTTON_5_UP)) != 0) _seededButtons[4] = false;
+        }
+
+        /// <summary>Registers one usage alone with Windows, or takes it away,
+        /// as SDL's raw input thread turns its mouse on and off
+        /// (SDL_windowsrawinput.c, UpdateRawInputDeviceFlags). 0 when Windows
+        /// took it, else the error.</summary>
+        private static int RegisterUsage(ushort usagePage, ushort usage, uint flags, IntPtr window)
+        {
+            if (OffLimitsForTest) return RefusedInTestHost;
+            var devices = new[]
+            {
+                new RAWINPUTDEVICE
+                {
+                    usUsagePage = usagePage,
+                    usUsage = usage,
+                    dwFlags = flags,
+                    hwndTarget = window,
+                },
+            };
+            return RegisterRawInputDevices(devices, 1, (uint)Marshal.SizeOf<RAWINPUTDEVICE>()) ? 0 : Marshal.GetLastWin32Error();
+        }
+
+        /// <summary>Lets go of every mouse's buttons and the merged mouse's,
+        /// the held buttons a resume read among them.</summary>
+        private static void ReleaseMouseButtons()
+        {
+            foreach (var state in _mouseStatesValues)
+                Array.Clear(state.Buttons, 0, state.Buttons.Length);
+            Array.Clear(_aggregateMouseState.Buttons, 0, _aggregateMouseState.Buttons.Length);
+            ForgetSeededButtons();
+        }
+
         public static void Start()
         {
             if (_running) return;
@@ -508,6 +740,11 @@ namespace PadForge.Engine
 
             bool pumpExited = _thread?.Join(TimeSpan.FromSeconds(2)) ?? true;
             _thread = null;
+
+            // The next Start registers the mice and listens to them.
+            _mouseListening = true;
+            _mouseRegistered = false;
+            ForgetSeededButtons();
 
             _keyboardStates.Clear();
             _keyboardStatesValues = Array.Empty<bool[]>();
@@ -1347,11 +1584,21 @@ namespace PadForge.Engine
                             dest[i] = true;
                     }
                 }
+                // The buttons held when the mice were listened to again,
+                // which no record has pressed or released since.
+                for (int i = 0; i < n; i++)
+                    if (_seededButtons[i]) dest[i] = true;
                 return;
             }
 
             if (_mouseStates.TryGetValue(hDevice, out MouseDeviceState state))
                 Array.Copy(state.Buttons, dest, n);
+            else if (hDevice == _seededMouse && hDevice != IntPtr.Zero)
+                Array.Clear(dest, 0, n);
+            // The one mouse listed at the resume holds what was held then.
+            if (hDevice == _seededMouse && hDevice != IntPtr.Zero)
+                for (int i = 0; i < n; i++)
+                    if (_seededButtons[i]) dest[i] = true;
         }
 
         // ─────────────────────────────────────────────
@@ -1470,6 +1717,12 @@ namespace PadForge.Engine
                     return;
                 }
 
+                // The mice were registered with the rest. A pause asked for
+                // before the window existed posted nothing, so it is applied
+                // here, and a later one arrives as WM_APP_MOUSE_LISTEN.
+                _mouseRegistered = true;
+                ApplyMouseListening(_hwnd);
+
                 // The game controllers present now, read here on the pump so
                 // the polling thread that opens one never lists a device
                 // (RelativeHidAxes.LeftOutRelative). The ones that arrive
@@ -1506,6 +1759,11 @@ namespace PadForge.Engine
             if (msg == WM_INPUT_DEVICE_CHANGE)
             {
                 OnDeviceChange((long)wParam, lParam);
+                return IntPtr.Zero;
+            }
+            if (msg == WM_APP_MOUSE_LISTEN)
+            {
+                ApplyMouseListening(hWnd);
                 return IntPtr.Zero;
             }
             return DefWindowProcW(hWnd, msg, wParam, lParam);
@@ -1623,6 +1881,10 @@ namespace PadForge.Engine
         internal static void ApplyMouseRecord(IntPtr hDevice, ushort usFlags, ushort buttonFlags,
             ushort buttonData, int lastX, int lastY, uint extraInformation)
         {
+            // Any record that presses or releases a button ends what the
+            // resume read of it, PadForge's own output included.
+            if (buttonFlags != 0) EndSeeds(buttonFlags);
+
             // PadForge's own mouse output (InputHookManager.OutputTag) is no
             // input: the merged mouse must not read it back. Nor is a report of
             // its own virtual HID mouse, which carries no tag.

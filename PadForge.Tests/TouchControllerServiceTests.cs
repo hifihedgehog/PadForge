@@ -286,12 +286,12 @@ namespace PadForge.Tests
                 Assert.Equal(new[] { "update" }, host.Calls);
                 // Another display: shown again there, everything let go.
                 service.Device.SetButton(0, true);
-                Assert.True(service.Device.PeekState().Buttons[0]);
+                Assert.True(service.Device.PublishedForTest.Buttons[0]);
                 d.TouchControllerDisplay = "";
                 service.Flush();
                 Assert.Equal("show", host.Calls[^1]);
                 Assert.Equal(1920, host.Last.Display.Width);
-                Assert.False(service.Device.PeekState().Buttons[0]);
+                Assert.False(service.Device.PublishedForTest.Buttons[0]);
                 service.Dispose();
                 engine.ReleaseTouchControllerDevices();
             });
@@ -316,11 +316,11 @@ namespace PadForge.Tests
 
                 // Pressed, then off: let go and offline, the row kept.
                 service.Device.SetButton(0, true);
-                Assert.True(service.Device.PeekState().Buttons[0]);
+                Assert.True(service.Device.PublishedForTest.Buttons[0]);
                 vm.Dashboard.EnableTouchController = false;
                 service.Flush();
                 Assert.False(row.IsOnline);
-                Assert.False(service.Device.PeekState().Buttons[0]);
+                Assert.False(service.Device.PublishedForTest.Buttons[0]);
                 Assert.Equal("down", host.Calls[^1]);
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
@@ -353,12 +353,12 @@ namespace PadForge.Tests
                 service.Flush();
                 Assert.Same(service, host.Commands);
                 service.Device.SetButton(0, true);
-                Assert.True(service.Device.PeekState().Buttons[0]);
+                Assert.True(service.Device.PublishedForTest.Buttons[0]);
                 host.Commands.HideToGrip();
                 Assert.True(host.Last.HiddenToGrip);
                 Assert.True(service.Status.HiddenToGrip);
                 Assert.False(service.Status.Showing);
-                Assert.False(service.Device.PeekState().Buttons[0]);
+                Assert.False(service.Device.PublishedForTest.Buttons[0]);
                 host.Commands.ShowFromGrip();
                 Assert.False(host.Last.HiddenToGrip);
                 host.Commands.HoldHidden(host.Last.Version, true);
@@ -376,16 +376,16 @@ namespace PadForge.Tests
 
                 host.Calls.Clear();
                 service.Device.SetButton(1, true);
-                Assert.True(service.Device.PeekState().Buttons[1]);
+                Assert.True(service.Device.PublishedForTest.Buttons[1]);
                 host.Commands.ReportDisplayChanged();
                 service.Flush();
                 Assert.Empty(host.Calls);
-                Assert.True(service.Device.PeekState().Buttons[1]);
+                Assert.True(service.Device.PublishedForTest.Buttons[1]);
                 DisplayBounds.Seam = name => new Int32Rect(0, 0, 1280, 720);
                 host.Commands.ReportDisplayChanged();
                 Assert.Equal(new[] { "show" }, host.Calls);
                 Assert.Equal(1280, host.Last.Display.Width);
-                Assert.False(service.Device.PeekState().Buttons[1]);
+                Assert.False(service.Device.PublishedForTest.Buttons[1]);
                 service.Dispose();
                 engine.ReleaseTouchControllerDevices();
             });
@@ -406,9 +406,9 @@ namespace PadForge.Tests
                 service.Flush();
                 host.Calls.Clear();
                 service.Device.SetButton(0, true);
-                Assert.True(service.Device.PeekState().Buttons[0]);
+                Assert.True(service.Device.PublishedForTest.Buttons[0]);
                 SettingsManager.ActiveProfileId = "another";
-                Assert.False(service.Device.PeekState().Buttons[0]);
+                Assert.False(service.Device.PublishedForTest.Buttons[0]);
                 service.Flush();
                 Assert.Equal(new[] { "show" }, host.Calls);
                 // The refresh after it is an ordinary one.
@@ -535,13 +535,13 @@ namespace PadForge.Tests
                 service.Flush();
                 Assert.False(host.Last.HiddenToGrip);
                 service.Device.SetButton(0, true);
-                Assert.True(service.Device.PeekState().Buttons[0]);
+                Assert.True(service.Device.PublishedForTest.Buttons[0]);
                 host.Calls.Clear();
                 service.SetWhileHeld(false);
                 service.Flush();
                 Assert.Equal(new[] { "update" }, host.Calls);
                 Assert.True(host.Last.HiddenToGrip);
-                Assert.False(service.Device.PeekState().Buttons[0]);
+                Assert.False(service.Device.PublishedForTest.Buttons[0]);
 
                 service.ShowFromGrip();
                 service.Device.SetButton(0, true);
@@ -549,7 +549,7 @@ namespace PadForge.Tests
                 service.Flush();
                 Assert.Equal("update", host.Calls[^1]);
                 Assert.Equal(0.5, host.Last.Look.Opacity);
-                Assert.True(service.Device.PeekState().Buttons[0]);
+                Assert.True(service.Device.PublishedForTest.Buttons[0]);
                 // New Sticks and New D-Pads are Arrange's: the windows are
                 // not asked again.
                 int calls = host.Calls.Count;
@@ -800,13 +800,13 @@ namespace PadForge.Tests
                 d.TouchControllerNewDpadWays = 4;
                 service.Flush();
                 service.Device.SetButton(0, true);
-                Assert.True(service.Device.PeekState().Buttons[0]);
+                Assert.True(service.Device.PublishedForTest.Buttons[0]);
 
                 service.ArrangeNewPad(TouchControllerStarter.FullGamepad);
                 Assert.True(service.Status.Arranging);
                 Assert.False(service.Status.Showing);
                 Assert.Equal("down", host.Calls[^1]);
-                Assert.False(service.Device.PeekState().Buttons[0]);
+                Assert.False(service.Device.PublishedForTest.Buttons[0]);
                 Assert.Null(arrange.Request.Pad.Id);
                 Assert.All(arrange.Request.Pad.Controls.Where(w => w.Kind == TouchControllerControlKinds.Stick), w => Assert.Equal("fixed", w.StickMode));
                 Assert.All(arrange.Request.Pad.Controls.Where(w => w.Kind == TouchControllerControlKinds.Dpad), w => Assert.Equal(4, w.DpadWays));
@@ -921,10 +921,10 @@ namespace PadForge.Tests
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
                 service.Device.SetFinger(0, 0.5f, 0.5f, true);
-                Assert.True(service.Device.PeekState().Touchpads[0].FingerDown[0]);
+                Assert.True(service.Device.PublishedForTest.Touchpads[0].FingerDown[0]);
                 service.Dispose();
                 Assert.Equal("down", host.Calls[^1]);
-                Assert.False(service.Device.PeekState().Touchpads[0].FingerDown[0]);
+                Assert.False(service.Device.PublishedForTest.Touchpads[0].FingerDown[0]);
                 Assert.False(Assert.Single(SettingsManager.UserDevices.Items).IsOnline);
                 int calls = host.Calls.Count;
                 vm.Dashboard.TouchControllerOpacity = 0.3;

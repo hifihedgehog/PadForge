@@ -46,10 +46,8 @@ namespace PadForge.Services.TouchController
         internal const int PA_NOACTIVATE = 3;
 
         // ── Pointer flags (Pointer Flags) ──
-        internal const uint POINTER_FLAG_INCONTACT = 0x00000004;
         internal const uint POINTER_FLAG_CONFIDENCE = 0x00004000;
         internal const uint POINTER_FLAG_CANCELED = 0x00008000;
-        internal const uint POINTER_FLAG_UP = 0x00040000;
 
         /// <summary>The tablet flags a window answers with, the ones WPF's
         /// HwndStylusInputProvider answers for an element with press and hold,
@@ -346,6 +344,9 @@ namespace PadForge.Services.TouchController
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         [return: MarshalAs(UnmanagedType.Bool)]
         internal static extern bool SetProp(IntPtr hwnd, string name, IntPtr data);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        internal static extern IntPtr RemoveProp(IntPtr hwnd, string name);
 
         [DllImport("user32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]

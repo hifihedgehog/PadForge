@@ -602,6 +602,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Faịlụ driver</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Ngwugwu driver</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Ngwugwu WinUSB driver nke PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller na driver WinUSB nke Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Asambodo mbinye aka driver nke PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>E ji ya bịanye aka na WinUSB driver ndị ọzọ nke PadForge.</value></data>

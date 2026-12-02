@@ -549,6 +549,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Ifayile yedrayiva</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Ipakethe yedrayiva</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Ipakethe yedrayiva ye-WinUSB ye-PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Isilawuli kwidrayiva ye-WinUSB ye-Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Isatifikethi se-PadForge sokutyikitya iidrayiva</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>I-Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Ezinye iidrayiva ze-WinUSB ze-PadForge zityikitywe ngaso.</value></data>

@@ -1290,6 +1290,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Drivrutinsfil</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Drivrutinspaket</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>WinUSB-drivrutinspaket från PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Handkontroll på WinUSB-drivrutinen i Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Signeringscertifikat för drivrutiner från PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Övriga WinUSB-drivrutiner från PadForge är signerade med det.</value></data>

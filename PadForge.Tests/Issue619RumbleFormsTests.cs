@@ -347,6 +347,67 @@ namespace PadForge.Tests
             Assert.Equal(0, Byte(d, "leftMotor"));
         }
 
+        /// <summary>The pass-through forward takes the 47 effect bytes of
+        /// the state in every form, the carriers 0x32 and 0x36 included,
+        /// for HMaestroVirtualController to hand the physical DualSense.</summary>
+        [Theory]
+        [MemberData(nameof(Profiles))]
+        public void TheForward_TakesTheStatesEffectBytes_FromEveryForm(string profileId)
+        {
+            foreach (var report in new[] { TagFramed(State()), FlagFramed(State()), Carrier32(State()), Carrier36(State()) })
+            {
+                var d = Decode(profileId, report);
+                Assert.NotNull(d);
+                var payload = HMaestroVirtualController.SonyForwardPayload(d.Fields, d.RawBytes, DeclaredSize(profileId), d.CrcValid);
+                Assert.NotNull(payload);
+                Assert.Equal(47, payload.Length);
+                Assert.Equal(State(), payload);
+            }
+        }
+
+        /// <summary>A checksum the decoder compared and found wrong keeps
+        /// the frame from the forward, as it keeps it from the motors.</summary>
+        [Theory]
+        [MemberData(nameof(Profiles))]
+        public void TheForward_SkipsABrokenChecksum(string profileId)
+        {
+            foreach (var report in new[] { TagFramed(State()), Carrier32(State()) })
+            {
+                report[report.Length - 1] ^= 0xFF;
+                var d = Decode(profileId, report);
+                Assert.NotNull(d);
+                Assert.Null(HMaestroVirtualController.SonyForwardPayload(d.Fields, d.RawBytes, DeclaredSize(profileId), d.CrcValid));
+            }
+        }
+
+        /// <summary>A carried state packet with every rumble bit clear,
+        /// validFlag0 bits 0 and 1 and validFlag2 bit 2, is the DualSense's
+        /// release (#434): the motors stop whatever the motor bytes hold.
+        /// The DualShock 4 rule keeps the motors instead.</summary>
+        [Theory]
+        [MemberData(nameof(Profiles))]
+        public void ACarriedStateWithEveryRumbleBitClear_IsTheRelease(string profileId)
+        {
+            var state = State();
+            state[0] = 0x00;
+            foreach (var report in new[] { Carrier32(state), Carrier36(state) })
+            {
+                var d = Decode(profileId, report);
+                Assert.NotNull(d);
+                Assert.Equal(0x00, Byte(d, "validFlag0"));
+                Assert.Equal(0x00, Byte(d, "validFlag2"));
+                Assert.Equal(0x80, Byte(d, "rightMotor"));
+                Assert.Equal(0x40, Byte(d, "leftMotor"));
+                bool frameValid = HMaestroVirtualController.SonyFrameValid(d.RawBytes, DeclaredSize(profileId), d.CrcValid);
+                bool motorsValid = frameValid && HMaestroVirtualController.SonyRumbleClaimed(
+                    d.Fields["validFlag0"], 0x03, d.Fields["validFlag2"]);
+                Assert.True(frameValid);
+                Assert.False(motorsValid);
+                Assert.True(HMaestroVirtualController.SonyRumbleReleased(true, frameValid, motorsValid));
+                Assert.False(HMaestroVirtualController.SonyRumbleReleased(false, frameValid, motorsValid));
+            }
+        }
+
         /// <summary>A carrier with no state packet, haptics alone, raises
         /// nothing, so the gate is never asked and the motors keep what
         /// they had.</summary>

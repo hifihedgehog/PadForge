@@ -37,24 +37,6 @@ namespace PadForge.Common.TouchController
     }
 
     /// <summary>
-    /// The one drawing of a built pad (#599), for the Touch Controller's
-    /// windows, its Arrange surface and the page's pictures of each pad. It
-    /// draws each control in PadForge's colors, from the app's brushes: a
-    /// control rests in steel and lights in ember while it is pressed, a
-    /// touch area is marked in the cold blue. Sizes follow the pad's scale,
-    /// so the pad looks the same at any size. Labels are drawn in the
-    /// interface's face, never in capitals for emphasis, each at the largest
-    /// size that fits its own control, from its usual size down to
-    /// <see cref="LeastWordSize"/> and never smaller, and a label that does
-    /// not fit at that size is cut at its last whole character that fits.
-    ///
-    /// <para>Thread rule: <see cref="Render"/> runs on any STA thread, the
-    /// touch windows' own and the interface's. It makes its WPF objects on
-    /// the calling thread and keeps one drawing visual and a few targets per
-    /// thread; its brushes and pens are frozen and shared. The scene and the
-    /// options are only read. The buffer is the caller's.</para>
-    /// </summary>
-    /// <summary>
     /// The look's tones a pad is drawn in (#599): the accent, its ink and
     /// the second tone, as frozen brushes any thread may draw with. The
     /// interface's thread reads them from the look when it makes a scene
@@ -106,6 +88,24 @@ namespace PadForge.Common.TouchController
         public override int GetHashCode() => HashCode.Combine(_ember, _ink, _cold);
     }
 
+    /// <summary>
+    /// The one drawing of a built pad (#599), for the Touch Controller's
+    /// windows, its Arrange surface and the page's pictures of each pad. It
+    /// draws each control in PadForge's colors, from the app's brushes: a
+    /// control rests in steel and lights in ember while it is pressed, a
+    /// touch area is marked in the cold blue. Sizes follow the pad's scale,
+    /// so the pad looks the same at any size. Labels are drawn in the
+    /// interface's face, never in capitals for emphasis, each at the largest
+    /// size that fits its own control, from its usual size down to
+    /// <see cref="LeastWordSize"/> and never smaller, and a label that does
+    /// not fit at that size is cut at its last whole character that fits.
+    ///
+    /// <para>Thread rule: <see cref="Render"/> runs on any STA thread, the
+    /// touch windows' own and the interface's. It makes its WPF objects on
+    /// the calling thread and keeps one drawing visual and a few targets per
+    /// thread; its brushes and pens are frozen and shared. The scene and the
+    /// options are only read. The buffer is the caller's.</para>
+    /// </summary>
     public static class PadRenderer
     {
         // ── The pad's proportions, in units of the screen's shorter side ──
@@ -210,6 +210,19 @@ namespace PadForge.Common.TouchController
         [ThreadStatic] private static DrawingVisual t_visual;
         [ThreadStatic] private static List<RenderTargetBitmap> t_targets;
         [ThreadStatic] private static bool[] t_inside;
+
+        /// <summary>Lets go of the calling thread's targets and hit marks.
+        /// The touch thread calls it when its pad comes down, and its next
+        /// drawing makes them again.</summary>
+        internal static void ForgetThreadTargets()
+        {
+            t_targets = null;
+            t_inside = null;
+        }
+
+        /// <summary>Test seam: how many targets the calling thread keeps,
+        /// and whether it keeps its hit marks.</summary>
+        internal static (int Targets, bool Marks) ThreadKeepsForTest() => (t_targets?.Count ?? 0, t_inside != null);
 
         /// <summary>
         /// Draws the controls <paramref name="controls"/> of

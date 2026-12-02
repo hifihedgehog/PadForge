@@ -834,6 +834,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>ドライバーファイル</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>ドライバーパッケージ</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge の WinUSB ドライバーパッケージ</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Windows の WinUSB ドライバー上のコントローラー</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>PadForge のドライバー署名証明書</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>PadForge の他の WinUSB ドライバーがこの証明書で署名されています。</value></data>

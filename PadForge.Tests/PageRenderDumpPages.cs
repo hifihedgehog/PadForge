@@ -521,6 +521,7 @@ namespace PadForge.Tests
             }
             public void ArrangePad(string padId) { }
             public void ArrangeNewPad(PadForge.Common.TouchController.TouchControllerStarter starter) { }
+            public void CancelArrange() { }
             public IReadOnlyList<string> MappingLabels(PadForge.Common.TouchController.TouchControllerPad pad) => new string[pad.Controls.Count];
         }
 

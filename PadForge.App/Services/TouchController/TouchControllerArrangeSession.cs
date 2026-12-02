@@ -321,10 +321,7 @@ namespace PadForge.Services.TouchController
             _mouseDragY = double.IsFinite(down) && down > 0 ? down : MouseDragDefault;
         }
 
-        public double MouseDragX => _mouseDragX;
-        public double MouseDragY => _mouseDragY;
-
-        /// <summary>Whether a pointer has travelled past a tap: a finger
+        /// <summary>Whether a pointer has traveled past a tap: a finger
         /// past <see cref="TouchSlop"/> in any way, a mouse out of Windows'
         /// drag rectangle.</summary>
         private bool PastTap(double dx, double dy)
@@ -374,9 +371,6 @@ namespace PadForge.Services.TouchController
         /// elsewhere, a touch was canceled): the drag ends where it is, as at
         /// a lift.</summary>
         public void Lost(int pointer) => Up(pointer);
-
-        /// <summary>Whether a pointer is at work.</summary>
-        public bool PointerDown => _pointer != NoPointer;
 
         /// <summary>The screen changed its size or the way it is held. A drag
         /// in hand is finished first, since its numbers are the old

@@ -7783,9 +7783,20 @@ namespace PadForge.Common.Input
 
         /// <summary>A mouse button event for the output queue, tagged as
         /// PadForge's own output: MOUSEEVENTF flags, and the X button in
-        /// <paramref name="mouseData"/>.</summary>
+        /// <paramref name="mouseData"/>. The Raw Input listener is told the
+        /// button's new state (<see cref="RawInputListener.NoteOwnButton"/>),
+        /// so the buttons it reads held when it listens to the mice again
+        /// leave this one out.</summary>
         internal static void QueueMouseButtonOutput(uint flags, uint mouseData, OutputCause cause)
         {
+            if ((flags & (MOUSEEVENTF_LEFTDOWN | MOUSEEVENTF_LEFTUP)) != 0)
+                RawInputListener.NoteOwnButton(0, (flags & MOUSEEVENTF_LEFTDOWN) != 0);
+            if ((flags & (MOUSEEVENTF_MIDDLEDOWN | MOUSEEVENTF_MIDDLEUP)) != 0)
+                RawInputListener.NoteOwnButton(1, (flags & MOUSEEVENTF_MIDDLEDOWN) != 0);
+            if ((flags & (MOUSEEVENTF_RIGHTDOWN | MOUSEEVENTF_RIGHTUP)) != 0)
+                RawInputListener.NoteOwnButton(2, (flags & MOUSEEVENTF_RIGHTDOWN) != 0);
+            if ((flags & (MOUSEEVENTF_XDOWN | MOUSEEVENTF_XUP)) != 0 && (mouseData == 1 || mouseData == 2))
+                RawInputListener.NoteOwnButton((int)mouseData + 2, (flags & MOUSEEVENTF_XDOWN) != 0);
             var e = MouseOutput(0, 0, mouseData, flags);
             QueueInputs(new ReadOnlySpan<INPUT>(in e), cause);
         }

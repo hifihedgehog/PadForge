@@ -70,8 +70,8 @@ namespace PadForge.Engine
     /// (<see cref="SetSurface"/>), so the picker offers only what the pad
     /// can send.
     ///
-    /// <para>The touch windows' own thread writes the state through the
-    /// setters and <see cref="Edit{T}"/>, copy-on-write, as a device that
+    /// <para>The touch windows' own thread writes the state through
+    /// <see cref="Edit{T}"/>, copy-on-write, as a device that
     /// writes its own state keeps it (<see cref="TouchControllerStateCell"/>,
     /// the way of <see cref="ProgramDevice"/>): each change
     /// clones the state under a lock, edits it and publishes it, and the
@@ -196,34 +196,6 @@ namespace PadForge.Engine
 
         // ── The state API, called on the touch windows' thread ──
 
-        /// <summary>A button pressed or let go.</summary>
-        public void SetButton(int code, bool down) => Edit((code, down), static (e, a) => e.SetButton(a.code, a.down));
-
-        /// <summary>An axis, 0 to 65535: a trigger's pull from 0, a stick's
-        /// axis with its middle at <see cref="AxisMiddle"/>.</summary>
-        public void SetAxis(int code, int value) => Edit((code, value), static (e, a) => e.SetAxis(a.code, a.value));
-
-        /// <summary>A stick's two axes, <paramref name="firstAxis"/> and the
-        /// next, in one change, so they never land on two passes.</summary>
-        public void SetStick(int firstAxis, int x, int y)
-            => Edit((firstAxis, x, y), static (e, a) => { e.SetAxis(a.firstAxis, a.x); e.SetAxis(a.firstAxis + 1, a.y); });
-
-        /// <summary>The D-pad's hat, in hundredths of a degree from up,
-        /// clockwise, or -1 at rest.</summary>
-        public void SetHat(int centidegrees) => Edit(centidegrees, static (e, v) => e.SetHat(v));
-
-        /// <summary>A finger of the touch area, 0 to
-        /// <see cref="MaxFingers"/> - 1: its place as shares of the area,
-        /// 0 to 1, and whether it is down. A finger that lands gets a new
-        /// contact id, so PadForge's gestures tell a finger that stays from a
-        /// new touch in the same slot.</summary>
-        public void SetFinger(int finger, float x, float y, bool down, float pressure = 1f)
-            => Edit((finger, x, y, down, pressure), static (e, a) => e.SetFinger(a.finger, a.x, a.y, a.down, a.pressure));
-
-        /// <summary>The touch area's click, on button 16 and the touchpad's
-        /// click, where every touchpad device carries it.</summary>
-        public void SetTouchpadClick(bool down) => Edit(down, static (e, v) => e.SetTouchpadClick(v));
-
         /// <summary>Everything let go at once: buttons up, axes at rest, the
         /// hat centered, fingers lifted and the click up. Called on hide,
         /// engine stop, a lost capture, a display change and PadForge
@@ -258,7 +230,7 @@ namespace PadForge.Engine
         /// Several controls as one change, published in one swap: one pointer
         /// message's every touch. <paramref name="edit"/> runs under the
         /// device's lock with an editor that is valid only inside it, and
-        /// must not call the device's own setters. A static lambda with its
+        /// must not call Edit or ReleaseAll again. A static lambda with its
         /// values in <paramref name="arg"/> keeps the call free of
         /// allocations beyond the one clone a change makes.
         /// </summary>
@@ -346,9 +318,9 @@ namespace PadForge.Engine
         /// with no lock: the poll thread's read.</summary>
         public CustomInputState GetCurrentState(bool forceRaw = false) => _cell.ReadPooled();
 
-        /// <summary>The state last published, for a reader off the poll
-        /// thread that only reads it. Never changed after it is published.</summary>
-        public CustomInputState PeekState() => _cell.Published;
+        /// <summary>Test seam: the state last published. Never changed after
+        /// it is published.</summary>
+        internal CustomInputState PublishedForTest => _cell.Published;
 
         public DeviceObjectItem[] GetDeviceObjects() => Surface.Controls.Objects();
 
@@ -362,7 +334,7 @@ namespace PadForge.Engine
 
     /// <summary>
     /// The editor <see cref="TouchControllerDevice.Edit{T}"/> hands its
-    /// callback: the same setters as the device's, applied to one copy of
+    /// callback: a setter for each kind of control, applied to one copy of
     /// the state that is published once when the callback returns, and only
     /// when something changed. Valid only inside that callback.
     /// </summary>

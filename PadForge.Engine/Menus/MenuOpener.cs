@@ -1,7 +1,7 @@
 namespace PadForge.Engine.Menus
 {
-    /// <summary>Opens With's press state for one menu context (#603): the
-    /// fields the Keyboard menu keeps for its own Opens With
+    /// <summary>Opens With's press state for one menu on one slot (#603):
+    /// the fields the Keyboard menu keeps for its own Opens With
     /// (InputManager.OnScreenKeyboard's OskMenuRecord).</summary>
     public sealed class MenuOpenerState
     {

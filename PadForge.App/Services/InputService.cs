@@ -3639,7 +3639,7 @@ namespace PadForge.Services
                 UpdateDeviceOverlays(_mainVm.Dashboard.EnableDeviceDisconnectedOverlay, _mainVm.Dashboard.EnableDeviceConnectedOverlay,
                     _mainVm.Dashboard.EnableUnmappedDeviceOverlay ? _mainVm.Dashboard.UnmappedDeviceOverlayKinds : 0);
 
-                UiThreadMeter.Lap(ref lap, "devicenotes");
+                UiThreadMeter.Lap(ref lap, "deviceoverlays");
 
                 // ── Drive the v3 shift-layer flyout. Polls the engine's
                 //    engagement state for the currently-selected pad and

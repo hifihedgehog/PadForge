@@ -1290,6 +1290,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>ไฟล์ไดรเวอร์</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>แพ็กเกจไดรเวอร์</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>แพ็กเกจไดรเวอร์ WinUSB ของ PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>คอนโทรลเลอร์บนไดรเวอร์ WinUSB ของ Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>ใบรับรองการลงนามไดรเวอร์ของ PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>ไดรเวอร์ WinUSB อื่นของ PadForge ลงนามด้วยใบรับรองนี้</value></data>

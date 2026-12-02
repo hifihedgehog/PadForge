@@ -1991,8 +1991,9 @@
                             <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="OverlayOutputIndex" SettingLabel="{Binding Extras_Overlays_Output, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_OverlayOutputIndex_62304"/>
                         </controls:SettingRow>
                         <TextBlock Text="{Binding Extras_Overlays_OutputNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
-                        <!-- Asked when the page shows and when the choice changes,
-                             never on a timer. -->
+                        <!-- Asked when the page shows, when PadForge's window is
+                             activated and when the choice changes, never on a
+                             timer. -->
                         <TextBlock Text="{Binding Extras_Overlays_RivaTunerNotRunning, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"
                                    common:LiveText.Polite="True" AutomationProperties.AutomationId="Overlays_RivaTunerNotRunning"
                                    Visibility="{Binding RivaTunerMissing, Converter={StaticResource BoolToVisibilityConverter}}"/>

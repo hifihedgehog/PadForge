@@ -798,6 +798,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Archivo di driver</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Pakete di driver</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Pakete di driver WinUSB di PadForge</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Kontrol riba e driver WinUSB di Windows</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Sertifikado di firma di driver di PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>E otro drivernan WinUSB di PadForge ta firmá kuné.</value></data>

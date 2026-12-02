@@ -357,8 +357,6 @@ namespace PadForge.Tests
                     var s = window.Session;
                     var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(window);
                     Assert.Equal((uint)Math.Round(dpi.PixelsPerInchX), asked);
-                    Assert.Equal(9.0, s.MouseDragX);
-                    Assert.Equal(7.0, s.MouseDragY);
                     int i = s.Pad.Controls.FindIndex(w => w.Kind == TouchControllerControlKinds.Button);
                     var from = s.RectOf(i);
                     var at = MiddleOf(from);
@@ -483,6 +481,33 @@ namespace PadForge.Tests
                 Assert.True(window.PressKey(Key.Delete, size: false));
                 Assert.Equal(n - 1, s.Count);
                 Assert.False(window.PressKey(Key.A, size: false));
+            });
+        }
+
+        [Fact]
+        public void TheAddMenusKeys_StayTheMenus_AfterAnAdd()
+        {
+            Run((_, window, _, _) =>
+            {
+                var s = window.Session;
+                var first = window.AddMenu.Items.OfType<MenuItem>().First();
+                var entry = first.Items.OfType<MenuItem>().First();
+                int n = s.Count;
+                entry.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                Assert.Equal(n, s.Picked);
+                var from = s.RectOf(n);
+                foreach (object source in new object[] { window.AddMenu, first, entry })
+                {
+                    Assert.False(window.KeyFrom(source, Key.Down, size: false));
+                    Assert.False(window.KeyFrom(source, Key.PageDown, size: false));
+                    Assert.False(window.KeyFrom(source, Key.Delete, size: false));
+                }
+                Assert.Equal(n + 1, s.Count);
+                Assert.Equal(n, s.Picked);
+                Assert.Equal(from, s.RectOf(n));
+                // The surface's own keys still move the picked control.
+                Assert.True(window.KeyFrom(window.Surface, Key.Down, size: false));
+                Assert.True(s.RectOf(n).Y > from.Y);
             });
         }
 

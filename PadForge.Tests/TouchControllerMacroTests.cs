@@ -213,6 +213,37 @@ namespace PadForge.Tests
             Assert.Equal(new[] { "Arcade", "Zed" }, step.TouchControllerPadChoices);
         }
 
+        /// <summary>The Pad box reads the pads' names again as its list opens:
+        /// a pad made or renamed after the row was made is offered, and the
+        /// name typed stays.</summary>
+        [Fact]
+        public void ThePadBox_OffersAPadMadeAfterTheRow_WhenItOpens()
+        {
+            TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.Racing, "Zed"));
+            TouchControllerRendererTests.OnSta(() =>
+            {
+                var step = Step(MacroActionType.ShowTouchControllerPad);
+                step.TouchControllerPadStep = TouchControllerPadStep.Named;
+                step.TouchControllerPadName = "Zed";
+                var box = new System.Windows.Controls.ComboBox { IsEditable = true, DataContext = step };
+                box.SetBinding(System.Windows.Controls.ItemsControl.ItemsSourceProperty, new System.Windows.Data.Binding(nameof(MacroAction.TouchControllerPadChoices)));
+                box.SetBinding(System.Windows.Controls.ComboBox.TextProperty, new System.Windows.Data.Binding(nameof(MacroAction.TouchControllerPadName))
+                    { UpdateSourceTrigger = System.Windows.Data.UpdateSourceTrigger.LostFocus });
+                Assert.Equal(new[] { "Zed" }, box.Items.Cast<string>());
+                Assert.Equal("Zed", box.Text);
+
+                // A pad made, and the one named renamed, after the row.
+                TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, "Arcade"));
+                var zed = TouchControllerPads.Ordered().Single(p => p.Name == "Zed");
+                zed.Name = "Couch";
+                TouchControllerPads.Save(zed);
+                PadForge.Views.PadPage.RereadChoices(box);
+                Assert.Equal(new[] { "Arcade", "Couch" }, box.Items.Cast<string>());
+                Assert.Equal("Zed", box.Text);
+                Assert.Equal("Zed", step.TouchControllerPadName);
+            });
+        }
+
         /// <summary>The step's choice and name survive a save and a load, and
         /// only a Show step writes them to the file.</summary>
         [Fact]
@@ -264,7 +295,7 @@ namespace PadForge.Tests
             string part = page.Substring(start, page.IndexOf("</DataTemplate>", start, StringComparison.Ordinal) - start);
             Assert.Contains("SelectedIndex=\"{Binding TouchControllerPadStepIndex}\"", part);
             Assert.Contains("Text=\"{Binding TouchControllerPadName, UpdateSourceTrigger=LostFocus}\"", part);
-            Assert.Contains("ItemsSource=\"{Binding TouchControllerPadChoices}\"", part);
+            Assert.Contains("ItemsSource=\"{Binding TouchControllerPadChoices}\" DropDownOpened=\"TouchControllerPadName_DropDownOpened\"", part);
             Assert.Contains("Visibility=\"{Binding ShowsTouchControllerPadName, Converter={StaticResource BoolToVisibilityConverter}}\"", part);
             Assert.Contains("CommandParameter=\"TouchControllerPadStep\"", part);
             int named = part.IndexOf("MacroAction_ShowTouchControllerPad_Named", StringComparison.Ordinal);

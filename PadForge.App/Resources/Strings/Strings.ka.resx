@@ -1189,6 +1189,7 @@
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>დრაივერის ფაილი</value></data>
   <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>დრაივერის პაკეტი</value></data>
   <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>PadForge-ის WinUSB დრაივერის პაკეტი</value></data>
+  <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>კონტროლერი Windows-ის WinUSB დრაივერზე</value></data>
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>PadForge-ის დრაივერის ხელმოწერის სერტიფიკატი</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>PadForge-ის სხვა WinUSB დრაივერები მისით არის ხელმოწერილი.</value></data>

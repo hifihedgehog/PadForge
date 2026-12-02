@@ -930,6 +930,23 @@ namespace PadForge.Tests
             Assert.False(Pass(stick).IsButtonPressed(Gamepad.A));
         }
 
+        /// <summary>The Touch Controller's stick pushed up (its Y axis at 0,
+        /// TouchControllerOverlayTests.AStickPushedUp_ReadsBelowItsMiddleOnItsYAxis)
+        /// reads up on the slot's Left Stick Y row: the virtual Y is
+        /// positive.</summary>
+        [Fact]
+        public void ATouchControllerStickPushedUp_ReadsUpOnTheLeftStickYRow()
+        {
+            var device = new TouchControllerDevice();
+            device.SetSurface(PadForge.Common.TouchController.TouchControllerPadSurface.Of(TouchPlayTests.Gamepad("fixed")));
+            var ud = Row(device);
+            AddRow("LeftThumbAxisY", Named(ud, "Axis 1"));
+            ud.InputState.Axis[1] = 0;
+            Assert.True(Pass(ud).ThumbLY > 32000);
+            ud.InputState.Axis[1] = 65535;
+            Assert.True(Pass(ud).ThumbLY < -32000);
+        }
+
         [Fact]
         public void ARemoteGamepadCopy_ReadsItsSticksWhileItsListLags()
         {

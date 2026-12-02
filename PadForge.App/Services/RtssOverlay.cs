@@ -40,9 +40,11 @@ namespace PadForge.Services
     /// RivaTuner the same way through RTSSSharedMemoryNET.
     ///
     /// <para>Each write opens the mapping, writes and lets it go, as both do,
-    /// so nothing stays open while no overlay shows and nothing polls. A
-    /// write that finds no RivaTuner, or a header that is not RivaTuner's,
-    /// does nothing.</para>
+    /// so nothing stays open while no overlay shows. A write that finds no
+    /// RivaTuner, or a header that is not RivaTuner's, does nothing. Nothing
+    /// polls, except that while a shift layer set to stay shows through
+    /// RivaTuner, its entry is read once a second and the line written again
+    /// when the entry does not hold it (ShiftLayerFlyout.KeepAlive).</para>
     /// </summary>
     internal sealed unsafe class RtssOverlay
     {
@@ -143,6 +145,34 @@ namespace PadForge.Services
                 byte[] text = Encode(Format(lines, header.Version));
                 return WriteEntry(p, header, text, WaitMs);
             });
+        }
+
+        /// <summary>Reads whether PadForge's entry holds these lines now and
+        /// writes them when it does not, in one open of the mapping. A
+        /// RivaTuner that started again since the last write has an empty
+        /// array, and its entry is claimed again. False as for
+        /// <see cref="Show"/>.</summary>
+        internal bool Ensure(IReadOnlyList<RtssLine> lines)
+            => Use((p, header) =>
+            {
+                byte[] text = Encode(Format(lines, header.Version));
+                return HeldBy(p, header, text) || WriteEntry(p, header, text, WaitMs);
+            });
+
+        /// <summary>Whether the entry PadForge owns holds the text as
+        /// <see cref="WriteString"/> leaves it.</summary>
+        private static bool HeldBy(byte* p, Header header, byte[] text)
+        {
+            var (at, bytes) = TextField(header.Version, header.EntrySize);
+            int n = Math.Min(text.Length, bytes - 1);
+            for (int i = 1; i < header.Count; i++)
+            {
+                byte* entry = p + header.Array + (long)i * header.EntrySize;
+                if (!OwnedBy(entry, Owner)) continue;
+                return new ReadOnlySpan<byte>(entry + at, n).SequenceEqual(new ReadOnlySpan<byte>(text, 0, n))
+                    && entry[at + n] == 0;
+            }
+            return false;
         }
 
         /// <summary>Empties every entry PadForge owns, as ReleaseOSD and
@@ -410,6 +440,20 @@ namespace PadForge.Services
             if (Nullable.Equals(_layer, line) && (line == null || _holds)) return;
             _layer = line;
             Push();
+        }
+
+        /// <summary>Reads RivaTuner's entry and writes the lines again
+        /// when it does not hold them, as after RivaTuner starts again or
+        /// after a write that found no RivaTuner. Does nothing with no
+        /// line.</summary>
+        internal void Recheck()
+        {
+            var lines = new List<RtssLine>(2);
+            if (_flyout is RtssLine flyout) lines.Add(flyout);
+            if (_layer is RtssLine layer) lines.Add(layer);
+            if (lines.Count == 0) return;
+            _tried = true;
+            _holds = _writer.Ensure(lines);
         }
 
         /// <summary>Both lines gone and the entry cleared: the engine

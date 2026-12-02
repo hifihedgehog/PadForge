@@ -119,5 +119,29 @@ namespace PadForge.Tests
             };
             Assert.Contains("100", rk.DisplayText);
         }
+
+        /// <summary>The action list names a key as the key picker does. It
+        /// wrote the stored combination, so a Space key read "Keys {Space}
+        /// for 50 ms" (seen in the 6.1.0 screenshots), and a key with no
+        /// stored combination read the enum's name.</summary>
+        [Fact]
+        public void DisplayText_NamesKeysAsThePickerDoes()
+        {
+            var s = PadForge.Resources.Strings.Strings.Instance;
+            var space = new MacroAction { Type = MacroActionType.KeyPress, KeyString = "{Space}", DurationMs = 50 };
+            Assert.Equal(string.Format(s.MacroAction_KeyPress_Format, s.Key_Space, 50), space.DisplayText);
+
+            var combo = new MacroAction { Type = MacroActionType.KeyPress, KeyString = "{Control}{Alt}{Delete}", DurationMs = 50 };
+            Assert.Equal(string.Format(s.MacroAction_KeyPress_Format, s.Key_Control + "+" + s.Key_Alt + "+" + s.Key_Delete, 50), combo.DisplayText);
+            Assert.DoesNotContain("{", combo.DisplayText);
+
+            var legacy = new MacroAction { Type = MacroActionType.KeyPress, KeyCode = 0x20, DurationMs = 50 };
+            Assert.Equal(string.Format(s.MacroAction_KeyPress_Format, s.Key_Space, 50), legacy.DisplayText);
+
+            // A token that names no key keeps its words, and a string with no
+            // token stands as written.
+            Assert.Equal("Bogus+A", MacroAction.KeyStringDisplay("{Bogus}{A}"));
+            Assert.Equal("plain", MacroAction.KeyStringDisplay("plain"));
+        }
     }
 }

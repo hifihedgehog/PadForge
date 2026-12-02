@@ -1959,6 +1959,44 @@ function Close-StrayDialogs {
     return [Win32]::IsWindowEnabled([IntPtr]$script:hwnd)
 }
 
+# No frame shows a focus ring around a whole pane. WPF draws an element's
+# focus ring when it takes the keyboard focus while the keyboard was the last
+# input (KeyboardNavigation.ShowFocusVisual), and only a mouse button or the
+# wheel makes the mouse the last input again (MouseDevice). This run sends
+# keys (an Escape that closes a picker or a dialog, a type-ahead) and then
+# works through patterns, so the keyboard stays the last input. When the
+# element that holds the focus leaves the page, a list row the picture view
+# hides or a section switched away, WPF hands the focus to its nearest
+# ancestor that takes it (KeyboardDevice.ReevaluateFocusCallback): a
+# ScrollViewer, or the TabControl that holds the sections, which drew its
+# ring around the whole content pane on 14 frames of the 6.1.0 run. The
+# window takes the focus instead. It can, as the root of its source and a
+# focus scope (Keyboard.IsFocusable), and it has no adorner layer above it,
+# so it draws no ring (AdornerLayer.GetAdornerLayer). False when a pane
+# still holds the focus after that, and Cap refuses the frame.
+function Clear-PaneFocusRing {
+    if (-not $script:uiaWin) { return $true }
+    $paneTypes = @([System.Windows.Automation.ControlType]::Pane, [System.Windows.Automation.ControlType]::Tab)
+    for ($try = 0; $try -lt 2; $try++) {
+        $focused = $null
+        try { $focused = [System.Windows.Automation.AutomationElement]::FocusedElement } catch { return $true }
+        if (-not $focused) { return $true }
+        $inApp = $false
+        try { $inApp = $focused.Current.ProcessId -eq $script:uiaWin.Current.ProcessId } catch { }
+        if (-not $inApp) { return $true }
+        $type = $null
+        try { $type = $focused.Current.ControlType } catch { return $true }
+        if ($paneTypes -notcontains $type) { return $true }
+        if ($try -gt 0) { return $false }
+        $what = ""
+        try { $what = "{0} '{1}'" -f $focused.Current.ClassName, $focused.Current.AutomationId } catch { }
+        Write-Host "  .. a pane held the keyboard focus ($what), so the window takes it" -ForegroundColor DarkGray
+        try { $script:uiaWin.SetFocus() } catch { return $false }
+        [void][UiSettle]::Wait([IntPtr]$script:hwnd, 300, 20, 48, 0.35)
+    }
+    return $false
+}
+
 # -SavePath writes the frame there instead of into the docs folder, for a
 # recipe that checks its subject once more after the frame and moves the
 # file into the docs folder only when that check holds.
@@ -1998,8 +2036,27 @@ function Cap {
         Refuse-Shots @($Name) "a dialog stayed open over the main window"
         return
     }
-    [Win32]::ForceFG($script:hwnd)
+    # The window the frame is of comes to the front: the dialog while one
+    # disables the main window, as Park-Pointer finds it. Brought to the front
+    # under its own dialog, the main window can take the keyboard back, and
+    # WPF then gives the focus back to the button that opened the dialog,
+    # whose ring shows when the run's last input was a key. workshop-search,
+    # workshop-configs and profile-polling-override showed that ring behind
+    # their dialogs in the 6.1.0 run.
+    $front = [IntPtr]$script:hwnd
+    if ($front -ne [IntPtr]::Zero -and -not [Win32]::IsWindowEnabled($front)) {
+        $frontDlg = [UiSettle]::ActiveDialog($front)
+        if ($frontDlg -ne [IntPtr]::Zero) { $front = $frontDlg }
+    }
+    [Win32]::ForceFG($front)
     Start-Sleep -Milliseconds 300
+    # A shot that allows a modal is of a popup when the main window is still
+    # enabled, and a popup closes when the focus leaves it, so the focus is
+    # left where it is for those.
+    if (-not $AllowModal -and $front -eq [IntPtr]$script:hwnd -and -not (Clear-PaneFocusRing)) {
+        Refuse-Shots @($Name) "a pane kept the keyboard focus, and its ring would be in the frame"
+        return
+    }
     $r = New-Object Win32+RECT
     [Win32]::GetWindowRect($script:hwnd, [ref]$r) | Out-Null
     Park-Pointer -Settle
@@ -2800,8 +2857,44 @@ function Open-PickedRow {
     $let = if ($pp) { Find-UIA -Parent $pp -Aid "Pad_PickedLetGo" } else { $null }
     if (-not $let) { Write-Host "  !! ${Label}: the picture shows no bar for the picked control" -ForegroundColor Red; return $false }
     if (-not (Scroll-PadGroupToTop -ColumnAid "ButtonsScroll" -GroupAid "PickedNameText" -Margin 16 -Label $Label)) { return $false }
+    Fit-PickedBarToFoot
     Wait-ModelStill
     return $true
+}
+
+# The picked control's lines end where the first card under them, SOCD,
+# starts. With the bar's name at the view's top, a short row left SOCD and
+# Keep Controller Awake in the frame and the picture cut higher than the
+# lines needed (mapping-sensitivity, mapping-rapid-trigger, pad-stick-trim
+# and mapping-motion-rows of the 6.1.0 run). When the card stands in the
+# view, the view goes back up until the card's top is at the view's foot, so
+# the frame keeps all of the lines and as much of the picture as they leave
+# room for. The picture keeps the height the viewport leaves after a plain
+# bar (PadPage.SyncButtonsLayout), so a row with two sources and their
+# options still cuts its top.
+function Fit-PickedBarToFoot {
+    $pp = Find-UIA -Aid "PadPageView"
+    $pane = if ($pp) { Find-UIA -Parent $pp -Aid "ButtonsScroll" } else { $null }
+    $card = if ($pane) { Find-UIA -Parent $pane -Aid "SocdFoldCard" } else { $null }
+    if (-not $pane -or -not $card) { return }
+    try {
+        $sp = $pane.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern)
+        if (-not $sp.Current.VerticallyScrollable) { return }
+        $pr = Get-Rect $pane
+        $cr = Get-Rect $card
+        if ($null -eq $pr -or $null -eq $cr) { return }
+        $view = $sp.Current.VerticalViewSize
+        if ($view -le 0 -or $view -ge 100) { return }
+        $range = ($pr.Height * 100.0 / $view) - $pr.Height
+        $foot = $pr.Y + $pr.Height - 8
+        if ($cr.Y -ge $foot) { return }
+        $cur = [math]::Max(0.0, $sp.Current.VerticalScrollPercent) / 100.0 * $range
+        $want = ($cur - ($foot - $cr.Y)) / $range * 100.0
+        $sp.SetScrollPercent([System.Windows.Automation.ScrollPattern]::NoScroll, [math]::Max(0.0, [math]::Min(100.0, $want)))
+        Start-Sleep -Milliseconds 300
+    } catch {
+        Write-Host "  .. the view did not come back to the bar's foot ($($_.Exception.Message))" -ForegroundColor DarkGray
+    }
 }
 
 # A control picked through its list row stays picked for its slot, and its
@@ -3318,14 +3411,14 @@ function Wait-SavedAssignments {
 # Gamepad family) scrolled into view. The X row is picked through the list
 # and shown under the picture with its options open (Open-PickedRow). The
 # swap-on device's sub-source is an added source of the row, and its picker
-# is a ComboBox named "Source" in the options. The bar's own pickers carry
-# the same name, so the one wanted is the first on the page that is not
-# under PickedBlocks. A click opens it and gives it the focus, and typing
+# is a ComboBox named "Source" on that source's line. Every line's picker
+# carries the same name, so the one wanted is found on the device's own line
+# under AddedSources. A click opens it and gives it the focus, and typing
 # the source's first letters moves its list to the gated source (WPF's
 # ComboBox jumps to the first item whose text starts with what was typed).
 # Assumes the device is on the slot beside the row's primary source.
 function Capture-SourcePicker {
-    param([string]$DeviceNamePart, [string]$TypeAhead, [string]$ShotName)
+    param([string]$DeviceNamePart, [string]$TypeAhead, [string]$ShotName, [string]$ShowItem)
     Select-MappedDevice $DeviceNamePart | Out-Null
     Start-Sleep -Milliseconds 800
     if (-not (Open-PickedRow -Output "X" -Label $ShotName)) {
@@ -3341,10 +3434,41 @@ function Capture-SourcePicker {
             [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
             [System.Windows.Automation.ControlType]::ComboBox))))
     $picker = $null
+    # The bar shows the row's lines (PickedLines): the first source's, then
+    # the added sources' under AddedSources (MappingRowPanel). The picker is
+    # the one on the swapped-on device's line, the Source picker nearest the
+    # line's device name. The first Source picker outside PickedBlocks was
+    # the DualSense's own once the bar drew every line, and wii-balance-sources
+    # of the 6.1.0 run opened it.
+    try {
+        foreach ($added in $pp.FindAll($TD, (New-Object System.Windows.Automation.PropertyCondition(
+                [System.Windows.Automation.AutomationElement]::AutomationIdProperty, "AddedSources")))) {
+            if ($null -eq (Get-Rect $added)) { continue }
+            $lineCombos = @($added.FindAll($TD, $srcCond))
+            if ($lineCombos.Count -eq 0) { continue }
+            $nameEl = $null
+            foreach ($t in $added.FindAll($TD, (New-Object System.Windows.Automation.PropertyCondition(
+                    [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+                    [System.Windows.Automation.ControlType]::Text)))) {
+                if ("$($t.Current.Name)" -like "*$DeviceNamePart*") { $nameEl = $t; break }
+            }
+            $nr = if ($nameEl) { Get-Rect $nameEl } else { $null }
+            if ($null -eq $nr) { $picker = $lineCombos[0]; break }
+            $best = [double]::MaxValue
+            foreach ($c in $lineCombos) {
+                $cr = Get-Rect $c
+                if ($null -eq $cr) { continue }
+                $gap = [math]::Abs(($cr.Y + $cr.Height / 2) - ($nr.Y + $nr.Height / 2))
+                if ($gap -lt $best) { $best = $gap; $picker = $c }
+            }
+            if ($picker) { break }
+        }
+    } catch { }
     try {
         $own = @()
         if ($blocks) { $own = @($blocks.FindAll($TD, $srcCond)) }
         foreach ($c in $pp.FindAll($TD, $srcCond)) {
+            if ($picker) { break }
             $inBar = $false
             foreach ($o in $own) { if ([System.Windows.Automation.Automation]::Compare($c, $o)) { $inBar = $true; break } }
             if (-not $inBar) { $picker = $c; break }
@@ -3367,6 +3491,27 @@ function Capture-SourcePicker {
         Click-El $picker -Label "added source picker ($DeviceNamePart)" -Delay 900 | Out-Null
     }
     [System.Windows.Forms.SendKeys]::SendWait($TypeAhead); Start-Sleep -Milliseconds 800  # type-ahead to the gated source
+    # The type-ahead brings the family's first source to the list's foot, so
+    # the rest of the family stood below it (wii-balance-sources and
+    # joycon2-mouse-sources of the 6.1.0 run). The family's last source is
+    # brought into view through its own pattern, which moves no focus, and
+    # the family stands whole at the foot of the list. A combo scrolls an
+    # item into view only while it is open, and picks nothing
+    # (ComboBoxAutomationPeer.ScrollItemIntoView), so a list that closed
+    # leaves the row's source as it was.
+    if ($ShowItem) {
+        try {
+            $icp = $picker.GetCurrentPattern([System.Windows.Automation.ItemContainerPattern]::Pattern)
+            $lastRow = $icp.FindItemByProperty($null, [System.Windows.Automation.AutomationElement]::NameProperty, $ShowItem)
+            if ($lastRow) {
+                try { $lastRow.GetCurrentPattern([System.Windows.Automation.VirtualizedItemPattern]::Pattern).Realize() } catch { }
+                $lastRow.GetCurrentPattern([System.Windows.Automation.ScrollItemPattern]::Pattern).ScrollIntoView()
+                Start-Sleep -Milliseconds 400
+            } else {
+                Write-Host "  .. the list holds no '$ShowItem'" -ForegroundColor DarkGray
+            }
+        } catch { Write-Host "  .. '$ShowItem' did not come into view ($($_.Exception.Message))" -ForegroundColor DarkGray }
+    }
     Write-Host "  picker: X row's options + '$DeviceNamePart' added source open, typed '$TypeAhead'" -ForegroundColor Green
     # -AllowModal: the open dropdown IS the subject of this shot. A WPF combo
     # popup is a separate top-level window of the app's own process, dialog
@@ -3385,9 +3530,9 @@ function Capture-SourcePicker {
 # focused pass runs the ones named after writing the DualSense onto slot 1
 # itself, since -Only skips that staging and returns before the tail.
 $script:SourcePickerTargets = @(
-    @{ Dev = "Balance Board";    Type = "Balance";      Shot = "wii-balance-sources" },
+    @{ Dev = "Balance Board";    Type = "Balance";      Shot = "wii-balance-sources";   Show = "Balance Lean Y" },
     @{ Dev = "Joy-Con (R)";      Type = "IR Bright";    Shot = "joycon-ir-source" },
-    @{ Dev = "Switch 2 Joy-Con"; Type = "Mouse Motion"; Shot = "joycon2-mouse-sources" },
+    @{ Dev = "Switch 2 Joy-Con"; Type = "Mouse Motion"; Shot = "joycon2-mouse-sources"; Show = "Mouse Motion Y" },
     # Abstract Gamepad descriptor branch (#9): any CapType-Gamepad device's
     # source combo carries the "Gamepad ..." family, and type-ahead scrolls
     # the open popup to it. The DS3 dummy is the swap-on device here.
@@ -3405,7 +3550,8 @@ function Capture-SourcePickerSet {
         if (-not (Assert-Staged $wpOk "assigning $($wp.Dev) to slot 1")) { continue }
         Start-Sleep -Milliseconds 800
         if (Open-SlotPage -Type 0 -Label "Xbox slot (picker $($wp.Dev))") {
-            Capture-SourcePicker -DeviceNamePart $wp.Dev -TypeAhead $wp.Type -ShotName $wp.Shot
+            $show = if ($wp.ContainsKey("Show")) { [string]$wp.Show } else { "" }
+            Capture-SourcePicker -DeviceNamePart $wp.Dev -TypeAhead $wp.Type -ShotName $wp.Shot -ShowItem $show
         } else {
             Refuse-Shots @($wp.Shot) "the Xbox slot's page did not open"
         }
@@ -4069,6 +4215,27 @@ try {
             if ($null -ne $vn -and $null -ne $pn -and $null -ne $nn -and
                 (Test-DeviceIdentityExists $vn.InnerText $pn.InnerText $nn.InnerText $g)) {
                 foreach ($old in $left) { [void]$devicesNode.RemoveChild($old) }
+                # The real row stands in the frames the synthetic row was
+                # made for, and a synthetic row that carries a serial is made
+                # for a frame that shows it: the Details card of
+                # devices-dossier showed the owner's DualShock 3 address in
+                # the 6.1.0 run. In this run's copy the real row takes the
+                # synthetic row's documentation address. The owner's file
+                # keeps its own, restored in STEP 4.
+                $docSerial = $node.SelectSingleNode("SerialNumber")
+                if ($null -ne $docSerial -and $docSerial.InnerText.Trim()) {
+                    foreach ($realRow in $devicesNode.SelectNodes("Device")) {
+                        $rg = $realRow.SelectSingleNode("InstanceGuid")
+                        $rv = $realRow.SelectSingleNode("VendorId"); $rp = $realRow.SelectSingleNode("ProdId")
+                        $rn = $realRow.SelectSingleNode("ProductName"); $rs = $realRow.SelectSingleNode("SerialNumber")
+                        if ($null -eq $rg -or $null -eq $rv -or $null -eq $rp -or $null -eq $rn -or $null -eq $rs) { continue }
+                        if ($rg.InnerText -eq $g) { continue }
+                        if ($rv.InnerText -ne $vn.InnerText -or $rp.InnerText -ne $pn.InnerText -or $rn.InnerText -ne $nn.InnerText) { continue }
+                        if (-not $rs.InnerText.Trim()) { continue }
+                        $rs.InnerText = $docSerial.InnerText
+                        Write-Host ("  (real '{0}' shows the documentation serial in this run's copy)" -f $nn.InnerText)
+                    }
+                }
                 if ($left.Count -gt 0) {
                     Write-Host ("  (real '{0}' already enumerated, the synthetic row an earlier run left is removed)" -f $nn.InnerText)
                 } else {
@@ -4645,6 +4812,29 @@ if ($appSettings) {
     $twNode.InnerText = "true"
     Write-Host "  Set EnableTwitchChat=true"
 
+    # Two named NFC tags (#150), so the NFC reader's Test Inputs card lists
+    # named tags above its Any NFC Tag row (nfc-live-preview), as the docs
+    # show it. The shape is AppSettingsData.NfcTags: a Tag per tag, its Uid,
+    # Name and Button as attributes, buttons from 1, since 0 is Any NFC Tag
+    # (NfcTagRegistry). The UIDs are made up, seven bytes as an NTAG's are,
+    # and the list replaces whatever the file held, so no tag of the owner's
+    # reaches a frame. The owner's tags ride the backup and are restored in
+    # STEP 4.
+    $nfcList = $appSettings.SelectSingleNode("NfcTags")
+    if (-not $nfcList) {
+        $nfcList = $xml.CreateElement("NfcTags")
+        $appSettings.AppendChild($nfcList) | Out-Null
+    }
+    $nfcList.RemoveAll()
+    foreach ($nt in @(@("04A1B2C3D4E580", "Living Room Card", "1"), @("04C5D6E7F80180", "Desk Figure", "2"))) {
+        $tagEl = $xml.CreateElement("Tag")
+        $tagEl.SetAttribute("Uid", $nt[0])
+        $tagEl.SetAttribute("Name", $nt[1])
+        $tagEl.SetAttribute("Button", $nt[2])
+        $nfcList.AppendChild($tagEl) | Out-Null
+    }
+    Write-Host "  Set two named NFC tags"
+
     # One custom telemetry format (#531), so the Custom Formats window opens
     # on a format with its fields rather than an empty list. The shape is
     # AppSettingsData.GameTelemetryFormats: a Format per format, a Field per
@@ -5200,9 +5390,13 @@ function Set-TestInputsMore {
 # devices-power and devices-move at the panel's top, where the Settings
 # card's rows and the readout lay under the frame. The panel goes back to
 # its top after the frame.
+# The MIDI keyboard's two frames start at its Test Inputs card too: at the
+# panel's top the CC Outputs bars lay under the frame in the 6.1.0 run.
 $script:DevicePanelAnchors = @{
     "devices-power" = "Settings"
     "devices-move"  = "Test Inputs"
+    "midi-input"    = "Test Inputs"
+    "midi-input-mode-devices-page" = "Test Inputs"
 }
 function Set-DevicePanelScroll {
     param([string]$Anchor)
@@ -7701,7 +7895,10 @@ function Capture-AddController {
 # Home's first page (#574), which shows while no controller exists: the
 # staged settings with every slot taken out, and back after. The rail check
 # is told to expect no slot for the frame. The card names the capture
-# machine's first unused pad, as the board names its DualSense.
+# machine's first connected game controller that no controller uses
+# (InputService.EvaluateFirstRunDevice), as the board names its DualSense,
+# and reads "No controller connected" on a machine with none plugged in:
+# the staged rows are offline, so the run cannot put a pad there.
 function Capture-HomeFirstRun {
     if (-not (Want "home-first-run")) { return }
     Write-Host "  Home's first page"
@@ -7817,6 +8014,10 @@ function Capture-PairDialog {
         Refuse-Shots @($wanted | ForEach-Object { $_.Shot }) "Pair button not found"
         return
     }
+    # The picked device's panel stands behind the dialog, at its top, so its
+    # name is not cut at the panel's edge: a recipe before this one can leave
+    # it scrolled (dji-pair and ds3-pair of the 6.1.0 run).
+    Set-DevicePanelScroll | Out-Null
     Click-El $pairBtn -Label "Pair" -Delay 2200 | Out-Null
     $pairDlg = Get-ForegroundDialogHwnd
     if ($pairDlg -eq [IntPtr]::Zero) { $pairDlg = Find-DialogHwndByEnum }
@@ -8742,6 +8943,15 @@ function Capture-DevicesPickAndHidden {
             }
             Start-Sleep -Milliseconds 600
             $picked = ($added -eq 2) -and [bool](Find-UIA -Name "3 devices selected")
+            # Ctrl made the keyboard the last input, so the row that took the
+            # focus with the pick drew its focus ring (the G29's, in the
+            # 6.1.0 run). The window takes the focus, which draws none
+            # (Clear-PaneFocusRing), and the pick stays: a list keeps its
+            # selection when the focus leaves it.
+            if ($picked) {
+                try { $script:uiaWin.SetFocus() } catch { }
+                [void][UiSettle]::Wait([IntPtr]$script:hwnd, 300, 20, 48, 0.35)
+            }
         }
         if ($picked) { Cap "devices-picked" }
         else { Refuse-Shots @("devices-picked") "the panel never read 3 devices selected for the DualSense, the Xbox GIP pad and the G29" }
@@ -8848,11 +9058,16 @@ function Capture-MapKeyLights {
     Click-El $btn -Label "Map Key Lights" -Delay 1200 | Out-Null
     $dlg = Find-PadForgeWindow -Title "Map Key Lights"
     if ($dlg -eq [IntPtr]::Zero) { Refuse-Shots @("map-key-lights") "the Map Key Lights window did not open"; Close-AnyModal | Out-Null; return }
+    # The panel behind the window went down to the button. It goes back to
+    # its top through its scroll pattern, which answers while the window is
+    # up, so the keyboard's name heads the panel in the frame.
+    Set-DevicePanelScroll | Out-Null
     Start-Sleep -Milliseconds 900
     Cap "map-key-lights" -AllowModal
     Close-DialogHwnd $dlg
     Close-AnyModal | Out-Null
     Assert-MainWindowBack "the Map Key Lights window" | Out-Null
+    Set-DevicePanelScroll | Out-Null
 }
 
 # The Keyboard and Hotbar menu styles, the second and third menus
@@ -8988,6 +9203,49 @@ function Select-PadComboItem {
     $combo = if ($pp) { Find-UIA -Parent $pp -Name $ComboName -CT ([System.Windows.Automation.ControlType]::ComboBox) } else { $null }
     if (-not $combo) { Write-Host "  !! no picker named '$ComboName' on the page" -ForegroundColor Red; return $false }
     return ((Select-ComboItem $combo $ItemName) -eq $true)
+}
+
+# A frame of what a picker's other choice shows on the controller page: the
+# Adaptive Triggers card with an effect and its graph, the Lighting card with
+# the audio-band colors, the Guide Button LED with its brightness. A new
+# slot's pickers stand on the choice that shows the least (Off, Player
+# Number, Device Default). The choice is picked (Select-ComboItem), the frame
+# taken, and the picker's own choice put back, so no later frame shows it.
+# The picker is found by its AutomationId, or as the first picker under the
+# element -Within names.
+function Cap-WithChoice {
+    param([string]$Shot, [string]$Aid, [string]$Within, [string]$Choice)
+    if (-not (Want $Shot)) { return }
+    $pp = Find-UIA -Aid "PadPageView"
+    $combo = $null
+    if ($pp -and $Aid) { $combo = Find-UIA -Parent $pp -Aid $Aid }
+    elseif ($pp -and $Within) {
+        $holder = Find-UIA -Parent $pp -Aid $Within
+        if ($holder) {
+            try {
+                $combo = $holder.FindFirst($TD, (New-Object System.Windows.Automation.PropertyCondition(
+                    [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+                    [System.Windows.Automation.ControlType]::ComboBox)))
+            } catch { }
+        }
+    }
+    if (-not $combo) { Refuse-Shots @($Shot) "the page has no picker $Aid$Within"; return }
+    $before = $null
+    try {
+        $sel = $combo.GetCurrentPattern([System.Windows.Automation.SelectionPattern]::Pattern).Current.GetSelection()
+        if ((Get-Count $sel) -gt 0) { $before = $sel[0].Current.Name }
+    } catch { }
+    if (-not (Select-ComboItem $combo $Choice)) {
+        Refuse-Shots @($Shot) "its picker did not take '$Choice'"
+        if ($before) { [void](Select-ComboItem $combo $before) }
+        return
+    }
+    Start-Sleep -Milliseconds 500
+    Cap $Shot
+    if ($before -and -not (Select-ComboItem $combo $before)) {
+        $script:StateFailures += "the picker of $Shot did not go back to '$before'"
+        Write-Host "  !! the picker of $Shot did not go back to '$before'" -ForegroundColor Red
+    }
 }
 
 # A picker of the open macro step, expanded so its choices show: the one of
@@ -9373,7 +9631,11 @@ if ($Only.Count -gt 0) {
         @{ Shot = "pad-touchpad-momentum"; Tab = "Touchpad"; Anchor = $true },
         # The Gyro Tilt line, framed from its card (the anchor table), as the
         # full run takes it on the same slot.
-        @{ Shot = "pad-gyro-tilt"; Tab = "Gyro"; Anchor = $true }
+        @{ Shot = "pad-gyro-tilt"; Tab = "Gyro"; Anchor = $true },
+        # A picker on its other choice and back (Cap-WithChoice), as the full
+        # run takes them.
+        @{ Shot = "pad-adaptive-triggers"; Tab = "Adaptive Triggers"; Aid = "AT_LeftTriggerMode"; Choice = "Weapon" },
+        @{ Shot = "pad-lighting"; Tab = "Lighting"; Aid = "LightingModeBox"; Choice = "Audio Bands: Three Colors, Hard Transitions" }
     )
     $psWanted = @($psTabTargets | Where-Object { Want $_.Shot })
     if ($psWanted.Count -gt 0) {
@@ -9410,7 +9672,8 @@ if ($Only.Count -gt 0) {
                         continue
                     }
                     Start-Sleep -Milliseconds 500
-                    Cap $t.Shot
+                    if ($t.ContainsKey("Choice")) { Cap-WithChoice -Shot $t.Shot -Aid $t.Aid -Choice $t.Choice }
+                    else { Cap $t.Shot }
                 } else {
                     Refuse-Shots @($t.Shot) "the DualSense's groups were not on the page, or the $($t.Tab) group did not open"
                 }
@@ -9590,15 +9853,25 @@ if ($Only.Count -gt 0) {
     # first tab with the default device selected, then the Guide LED card with
     # the Xbox pad selected, and Bass Shakers right after it, the pad still
     # selected. Without -StageAll the Xbox pad is written onto the slot here.
+    # The Sticks, Force Feedback, Impulse Triggers and Wheel frames joined it
+    # in the 6.1.0 prep, which had to retake them.
     $xboxTourShots = @("pad-controller-3d", "pad-config-tabs", "pad-mapping-annotations", "3d-model-annotation-overlay",
+                       "pad-sticks", "pad-sticks-boundary-calibration",
                        "pad-triggers", "pad-triggers-sensitivity-dropdown", "pad-trigger-instrument",
-                       "pad-trigger-routing", "pad-lighting-guide-led", "pad-bass-shakers")
+                       "pad-forcefeedback", "pad-motor-activity",
+                       "pad-trigger-routing", "pad-lighting-guide-led", "pad-bass-shakers", "pad-impulse-triggers", "pad-wheel")
     $xboxTourWanted = @($xboxTourShots | Where-Object { Want $_ })
     if ($xboxTourWanted.Count -gt 0) {
         Write-Host "[focused] Xbox slot tour: $($xboxTourWanted -join ', ')"
-        $needXboxPad = (Want "pad-lighting-guide-led") -or (Want "pad-bass-shakers")
+        $needXboxPad = (Want "pad-lighting-guide-led") -or (Want "pad-bass-shakers") -or (Want "pad-impulse-triggers")
         if ($needXboxPad -and -not $script:Staged) {
             Ensure-DeviceAssigned -DeviceNamePart "Xbox Series X GIP" -PadIndex 0 -SlotType 0 `
+                -XmlPath $PadForgeXml -ExePath $PadForgeExe | Out-Null
+            Start-Sleep -Milliseconds 2000
+            $script:uiaWin = [System.Windows.Automation.AutomationElement]::FromHandle([IntPtr]$script:hwnd)
+        }
+        if ((Want "pad-wheel") -and -not $script:Staged) {
+            Ensure-DeviceAssigned -DeviceNamePart "Logitech G29" -PadIndex 0 -SlotType 0 `
                 -XmlPath $PadForgeXml -ExePath $PadForgeExe | Out-Null
             Start-Sleep -Milliseconds 2000
             $script:uiaWin = [System.Windows.Automation.AutomationElement]::FromHandle([IntPtr]$script:hwnd)
@@ -9620,6 +9893,16 @@ if ($Only.Count -gt 0) {
                     -Shots @("pad-mapping-annotations", "3d-model-annotation-overlay") `
                     -FallbackPoint { param($p, $s) @([int]($p.Right - 113 * $s), [int]($p.Top + 22 * $s)) }
             }
+            # The stick cards and their Range part, as the full run takes
+            # them after the mapping rows.
+            if (Want "pad-sticks") {
+                if (Tab "Sticks") { Start-Sleep -Milliseconds 500; Cap "pad-sticks" }
+                else { Refuse-Shots @("pad-sticks") "the Sticks part did not open" }
+            }
+            if (Want "pad-sticks-boundary-calibration") {
+                if ((Tab "Sticks") -and (Show-PadAnchor "pad-sticks-boundary-calibration")) { Start-Sleep -Milliseconds 400; Cap "pad-sticks-boundary-calibration" }
+                else { Refuse-Shots @("pad-sticks-boundary-calibration") "the Range part did not come into view" }
+            }
             # The trigger cards, their Sensitivity picker open, and their RAW
             # and OUT bars, as the full run takes them after the sticks.
             if (Want "pad-triggers") {
@@ -9635,6 +9918,16 @@ if ($Only.Count -gt 0) {
                 if ((Tab "Triggers") -and (Show-PadAnchor "pad-trigger-instrument")) { Start-Sleep -Milliseconds 400; Cap "pad-trigger-instrument" }
                 else { Refuse-Shots @("pad-trigger-instrument") "the trigger's RAW bar did not come into view" }
             }
+            # The Force Feedback group and its Motor Activity well, before the
+            # Xbox pad is picked, as the full run takes them.
+            if (Want "pad-forcefeedback") {
+                if (Tab "Force Feedback") { Cap "pad-forcefeedback" }
+                else { Refuse-Shots @("pad-forcefeedback") "the Force Feedback group did not open" }
+            }
+            if (Want "pad-motor-activity") {
+                if ((Tab "Force Feedback") -and (Show-PadAnchor "pad-motor-activity")) { Start-Sleep -Milliseconds 400; Cap "pad-motor-activity" }
+                else { Refuse-Shots @("pad-motor-activity") "the motor activity panel did not come into view" }
+            }
             # The Audio Rumble card with Trigger Routing under it, before
             # the Xbox pad is picked, as the full run takes it.
             if (Want "pad-trigger-routing") {
@@ -9644,14 +9937,26 @@ if ($Only.Count -gt 0) {
             if ($needXboxPad) {
                 if (Select-MappedDevice "Xbox Series X GIP") {
                     if (Want "pad-lighting-guide-led") {
-                        if ((Tab "Lighting") -and (Show-PadAnchor "pad-lighting-guide-led")) { Start-Sleep -Milliseconds 700; Cap "pad-lighting-guide-led" }
+                        if ((Tab "Lighting") -and (Show-PadAnchor "pad-lighting-guide-led")) {
+                            Start-Sleep -Milliseconds 700
+                            Cap-WithChoice -Shot "pad-lighting-guide-led" -Within "GuideLedCard" -Choice "Fixed Brightness"
+                        }
                         else { Refuse-Shots @("pad-lighting-guide-led") "the Xbox pad's Guide Button LED card did not come into view" }
                     }
                     if (Want "pad-bass-shakers") {
                         if (Tab "Bass Shakers") { Start-Sleep -Milliseconds 800; Cap "pad-bass-shakers" }
                         else { Refuse-Shots @("pad-bass-shakers") "the Bass Shakers group did not open" }
                     }
-                } else { Refuse-Shots @("pad-lighting-guide-led", "pad-bass-shakers") "the Xbox pad is not in the Driven by line" }
+                    if (Want "pad-impulse-triggers") {
+                        if (Tab "Impulse Triggers") { Start-Sleep -Milliseconds 700; Cap "pad-impulse-triggers" }
+                        else { Refuse-Shots @("pad-impulse-triggers") "the Impulse Triggers group did not open" }
+                    }
+                } else { Refuse-Shots @("pad-lighting-guide-led", "pad-bass-shakers", "pad-impulse-triggers") "the Xbox pad is not in the Driven by line" }
+            }
+            # The G29's Wheel group, as the full run takes it.
+            if (Want "pad-wheel") {
+                if ((Select-MappedDevice "Logitech G29") -and (Tab "Wheel")) { Start-Sleep -Milliseconds 700; Cap "pad-wheel" }
+                else { Refuse-Shots @("pad-wheel") "the G29's Wheel group did not open" }
             }
         } else { Refuse-Shots $xboxTourWanted "the Xbox slot did not open" }
     }
@@ -10074,10 +10379,10 @@ if (Open-SlotPage -Type 0 -Label "Xbox slot") {
     if (Tab "Force Feedback") { Cap "pad-forcefeedback" }
     else { Refuse-Shots @("pad-forcefeedback") "the Force Feedback group did not open" }
 
-    # 13-0. Live motor activity (Force-Feedback.md): the stacked RAW/OUT bars
-    # for the left and right motors, between Test Rumble and the Audio Rumble
-    # and Trigger Routing cards. Bars read zero without a game sending
-    # rumble. The panel structure and per-motor readouts still show.
+    # 13-0. Live motor activity (Force-Feedback.md): one track for each
+    # motor, on which the Raw and Output bars are drawn, beside Test Rumble.
+    # Both read zero without a game sending rumble, so the frame shows the
+    # empty tracks and their percents.
     Write-Host "  Force Feedback: motor activity panel"
     if (Show-PadAnchor "pad-motor-activity") { Start-Sleep -Milliseconds 400; Cap "pad-motor-activity" }
     else { Refuse-Shots @("pad-motor-activity") "the motor activity panel did not come into view" }
@@ -10121,7 +10426,11 @@ if (Open-SlotPage -Type 0 -Label "Xbox slot") {
     Write-Host "[$(Next)/$total] Guide Button LED"
     if (Select-MappedDevice "Xbox Series X GIP") {
         # One canonical name: the wiki references pad-lighting-guide-led.
-        if ((Tab "Lighting") -and (Show-PadAnchor "pad-lighting-guide-led")) { Start-Sleep -Milliseconds 700; Cap "pad-lighting-guide-led" }
+        # Fixed Brightness shows the brightness slider under the Mode row.
+        if ((Tab "Lighting") -and (Show-PadAnchor "pad-lighting-guide-led")) {
+            Start-Sleep -Milliseconds 700
+            Cap-WithChoice -Shot "pad-lighting-guide-led" -Within "GuideLedCard" -Choice "Fixed Brightness"
+        }
         else { Refuse-Shots @("pad-lighting-guide-led") "the Xbox pad's Guide Button LED card did not come into view" }
     } else { Refuse-Shots @("pad-lighting-guide-led") "the Xbox pad is not in the Driven by line" }
 
@@ -10300,18 +10609,22 @@ if ($padPage) {
         Refuse-Shots @("2d-touchpad-finger-dots") "the 2D view did not open"
     }
 
+    # The Left Trigger on the Weapon effect, so its graph and its rows show
+    # (features/adaptive-triggers.md), and back to Off after.
     Write-Host "[$(Next)/$total] Adaptive Triggers"
     if (Tab "Adaptive Triggers") {
         Start-Sleep -Milliseconds 700
-        Cap "pad-adaptive-triggers"
+        Cap-WithChoice -Shot "pad-adaptive-triggers" -Aid "AT_LeftTriggerMode" -Choice "Weapon"
     } else {
         Refuse-Shots @("pad-adaptive-triggers") "the Adaptive Triggers group is not on the page"
     }
 
+    # The lightbar on an audio-band mode, so the three band colors show
+    # (features/lighting.md), and back to Player Number after.
     Write-Host "[$(Next)/$total] Lighting"
     if (Tab "Lighting") {
         Start-Sleep -Milliseconds 700
-        Cap "pad-lighting"
+        Cap-WithChoice -Shot "pad-lighting" -Aid "LightingModeBox" -Choice "Audio Bands: Three Colors, Hard Transitions"
     } else {
         Refuse-Shots @("pad-lighting") "the Lighting group is not on the page"
     }
@@ -10841,10 +11154,12 @@ Close-DeviceFolds
 Write-Host "[3b] MIDI input device"
 Nav "Devices"; Start-Sleep -Milliseconds 600
 if (Select-DeviceByName36 "MIDI Keyboard") {
-    Cap "midi-input"
+    # Framed from the Test Inputs card ($script:DevicePanelAnchors), as the
+    # focused pass takes them.
+    Cap-Device "midi-input"
     # Same Devices-page MIDI live preview under the 2D-Overlay-System.md name
     # (MIDI Input Mode), which references a distinct image file.
-    Cap "midi-input-mode-devices-page"
+    Cap-Device "midi-input-mode-devices-page"
 } else {
     Refuse-Shots @("midi-input", "midi-input-mode-devices-page") "no MIDI Keyboard row"
 }

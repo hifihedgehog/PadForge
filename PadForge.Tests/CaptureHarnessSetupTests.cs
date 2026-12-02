@@ -208,9 +208,13 @@ namespace PadForge.Tests
         /// it was. Two rows under one synthetic GUID become the one fresh
         /// row, since duplicate InstanceGuids degrade the Devices list at
         /// run time. Where the real device has joined the list since, the
-        /// older run's stand-in is removed and the real row is left alone,
-        /// so the device is not listed twice. A synthetic whose real device
-        /// is in the list is still not added.
+        /// older run's stand-in is removed, so the device is not listed
+        /// twice. A synthetic whose real device is in the list is still not
+        /// added. The real row then stands in the frames the synthetic was
+        /// made for, so it takes the synthetic's documentation serial where
+        /// the synthetic carries one: the 6.1.0 run photographed a real
+        /// DualShock 3's address in the Details card. A real row whose
+        /// synthetic carries none keeps its own.
         /// </summary>
         [Fact]
         public void ARowAnEarlierRunLeftIsRebuiltOnceOrGivesWayToTheRealDevice()
@@ -258,8 +262,11 @@ namespace PadForge.Tests
             Assert.DoesNotContain(data.Devices, d => d.InstanceGuid == new Guid(Ds3Guid));
             var ds3 = Assert.Single(data.Devices, d => d.ProductName == "DualShock 3");
             Assert.Equal(RealDs3Guid, ds3.InstanceGuid);
-            Assert.Equal(RealDs3Serial, ds3.SerialNumber);
+            Assert.Equal("00005e005302", ds3.SerialNumber);
+            Assert.NotEqual(RealDs3Serial, ds3.SerialNumber);
             Assert.Contains(host, l => l.Contains("'DualShock 3'") && l.Contains("synthetic skipped"));
+            Assert.Contains(host, l => l.Contains("'DualShock 3'") && l.Contains("documentation serial"));
+            Assert.DoesNotContain(host, l => l.Contains(moveName) && l.Contains("documentation serial"));
 
             Assert.Equal(data.Devices.Length, data.Devices.Select(d => d.InstanceGuid).Distinct().Count());
             Assert.True(run.Result.GetProperty("Clean").GetBoolean());
@@ -2795,9 +2802,9 @@ elseif ($Mode -eq 'focus') {
     $strings = { param($node) @($node.FindAll({ param($a) $a -is [StringConstantExpressionAst] }, $true) | ForEach-Object { $_.Value }) }
     $result.FocusedStrings = @(& $strings $focused | Sort-Object -Unique)
     $result.FunctionStrings = @($ast.FindAll({ param($a) $a -is [FunctionDefinitionAst] }, $true) | ForEach-Object { & $strings $_ } | Sort-Object -Unique)
-    # The shots a run takes only past the focused pass: Cap calls behind
-    # it that no function holds.
-    $later = @($ast.FindAll({ param($a) $a -is [CommandAst] -and $a.GetCommandName() -eq 'Cap' -and $a.CommandElements.Count -gt 1 -and $a.CommandElements[1] -is [StringConstantExpressionAst] }, $true) |
+    # The shots a run takes only past the focused pass: Cap and Cap-Device
+    # calls behind it that no function holds.
+    $later = @($ast.FindAll({ param($a) $a -is [CommandAst] -and $a.GetCommandName() -in @('Cap', 'Cap-Device') -and $a.CommandElements.Count -gt 1 -and $a.CommandElements[1] -is [StringConstantExpressionAst] }, $true) |
         Where-Object {
             $p = $_.Parent
             while ($null -ne $p -and -not ($p -is [FunctionDefinitionAst])) { $p = $p.Parent }

@@ -7334,7 +7334,16 @@ function Cap-Web {
         Stop-CaptureEdge
         return $false
     }
-    [Win32]::SetWindowPos($ehwnd, [IntPtr]::Zero, 200, 200, $Width, $Height, 0x0040) | Out-Null  # SWP_SHOWWINDOW
+    # DWM draws a see-through border round the window and rounds its
+    # corners, so whatever sits behind the window shows in its outer pixels:
+    # the 6.1.0 run's web frames carried specks of the desktop down their
+    # edges. The window is made $edgeInset px larger on each side and the
+    # frame taken $edgeInset px inside its visible frame, so the frame keeps
+    # its size and holds Edge's own pixels alone. A corner's radius is 8 px
+    # at 100 percent and 16 at 200, and 6 px in clears both the border and
+    # a 16 px arc.
+    $edgeInset = 6
+    [Win32]::SetWindowPos($ehwnd, [IntPtr]::Zero, 200, 200, ($Width + 2 * $edgeInset), ($Height + 2 * $edgeInset), 0x0040) | Out-Null  # SWP_SHOWWINDOW
     [Win32]::ForceFG($ehwnd)
     # The pointer on the middle of the window's own title bar, off the page,
     # so no control of the page shows its hover state. The stillness wait
@@ -7374,6 +7383,7 @@ function Cap-Web {
     if ([Win32]::DwmGetWindowAttribute($ehwnd, 9, [ref]$er, $erSize) -ne 0) {
         [Win32]::GetWindowRect($ehwnd, [ref]$er) | Out-Null
     }
+    $er.Left += $edgeInset; $er.Top += $edgeInset; $er.Right -= $edgeInset; $er.Bottom -= $edgeInset
     $ew = $er.Right - $er.Left; $eh = $er.Bottom - $er.Top
     if ($ew -le 100 -or $eh -le 100) {
         Refuse-Shots @($Name) "the Edge window is ${ew}x${eh}"

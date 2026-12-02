@@ -249,4 +249,108 @@ namespace PadForge.Tests
             }, TimeSpan.FromMinutes(2), "The starters scroll bar test timed out.");
         }
     }
+
+    /// <summary>
+    /// A Workshop game's head names the game and its count of configs. In
+    /// one text the count was cut first, "42…" beside a long name (seen in
+    /// the 6.1.0 screenshots). The name trims and the count stays whole, on
+    /// the name's baseline.
+    /// </summary>
+    [Collection("WpfApplicationSingleton")]
+    public class WorkshopGameHeadTests
+    {
+        private static IEnumerable<T> Under<T>(DependencyObject root) where T : DependencyObject
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = VisualTreeHelper.GetChild(root, i);
+                if (child is T match) yield return match;
+                foreach (var below in Under<T>(child)) yield return below;
+            }
+        }
+
+        private static double WholeWidth(TextBlock text)
+        {
+            var copy = new TextBlock { FontFamily = text.FontFamily, FontSize = text.FontSize, FontWeight = text.FontWeight };
+            foreach (var inline in text.Inlines.ToList())
+                if (inline is System.Windows.Documents.Run run)
+                    copy.Inlines.Add(new System.Windows.Documents.Run(run.Text) { FontSize = run.FontSize, FontWeight = run.FontWeight });
+            if (copy.Inlines.Count == 0) copy.Text = text.Text;
+            copy.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            return copy.DesiredSize.Width;
+        }
+
+        [Fact]
+        public void ALongNameTrims_AndTheCountStaysWholeOnItsBaseline()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var panel = new CommunityConfigsPanel();
+                var window = new Window
+                {
+                    Content = panel, Width = 1100, Height = 700, ShowActivated = false, ShowInTaskbar = false,
+                    Left = -10000, Top = -10000, WindowStyle = WindowStyle.None,
+                };
+                try
+                {
+                    ((UIElement)panel.FindName("ConfigsColumn")).Visibility = Visibility.Visible;
+                    ((UIElement)panel.FindName("ColdPanel")).Visibility = Visibility.Collapsed;
+                    object gameName = panel.FindName("GameNameText");
+                    object gameCount = panel.FindName("GameCountText");
+                    void Put(object part, string words)
+                    {
+                        if (part is TextBlock block) block.Text = words;
+                        else ((System.Windows.Documents.Run)part).Text = words;
+                    }
+                    Put(gameName, "SONIC X SHADOW GENERATIONS DIGITAL DELUXE EDITION");
+                    Put(gameCount, "42 configs");
+                    window.Show();
+                    window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                    window.UpdateLayout();
+
+                    // The text that shows the count, whatever holds it.
+                    var countText = Under<TextBlock>(panel).Single(t => ReferenceEquals(t, gameCount)
+                        || t.Inlines.Any(i => ReferenceEquals(i, gameCount)));
+                    Assert.True(countText.IsVisible, "control: the game's head is not shown");
+                    double whole = WholeWidth(countText);
+                    // Layout rounding takes up to half a unit off a width.
+                    Assert.True(countText.ActualWidth >= whole - 0.5,
+                        $"the text with the count is {countText.ActualWidth:0.0} of its {whole:0.0}: the count is cut");
+
+                    // The name gave way: it trims.
+                    if (gameName is TextBlock nameText)
+                    {
+                        Assert.True(nameText.ActualWidth < WholeWidth(nameText), "control: the name is not long enough to trim");
+
+                        // One baseline: the lowest ink of the name's capitals
+                        // and of the count's digits stand on one row.
+                        var head = (FrameworkElement)VisualTreeHelper.GetParent(nameText);
+                        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(head.ActualWidth), (int)Math.Ceiling(head.ActualHeight), 96, 96, PixelFormats.Pbgra32);
+                        bitmap.Render(head);
+                        int stride = bitmap.PixelWidth * 4;
+                        var pixels = new byte[stride * bitmap.PixelHeight];
+                        bitmap.CopyPixels(pixels, stride, 0);
+                        int LowestInk(Rect r)
+                        {
+                            int lowest = -1;
+                            for (int y = 0; y < bitmap.PixelHeight; y++)
+                                for (int x = (int)r.Left; x < Math.Min(bitmap.PixelWidth, (int)r.Right); x++)
+                                    if (pixels[y * stride + x * 4 + 3] > 128) { lowest = y; break; }
+                            return lowest;
+                        }
+                        var nameBox = nameText.TransformToAncestor(head).TransformBounds(new Rect(nameText.RenderSize));
+                        var countBox = countText.TransformToAncestor(head).TransformBounds(new Rect(countText.RenderSize));
+                        double digits = new FormattedText("42", CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
+                            new Typeface(countText.FontFamily, countText.FontStyle, countText.FontWeight, countText.FontStretch),
+                            countText.FontSize, Brushes.Black, 1.0).Width;
+                        int nameFoot = LowestInk(new Rect(nameBox.Left, 0, Math.Min(60, nameBox.Width), 1));
+                        int countFoot = LowestInk(new Rect(countBox.Left + countText.Padding.Left, 0, digits, 1));
+                        Assert.True(nameFoot > 0 && countFoot > 0, $"control: no ink ({nameFoot}, {countFoot})");
+                        Assert.InRange(countFoot - nameFoot, -1, 1);
+                    }
+                }
+                finally { window.Close(); }
+            }, TimeSpan.FromMinutes(2), "The Workshop head test timed out.");
+        }
+    }
 }

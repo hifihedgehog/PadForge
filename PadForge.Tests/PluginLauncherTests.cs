@@ -410,6 +410,65 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>STARTF_FORCEOFFFEEDBACK (STARTUPINFO, processthreadsapi.h).</summary>
+        private const int ForceOffFeedback = 0x80;
+
+        /// <summary>The flags the helper says it was started with, once its
+        /// report is in.</summary>
+        private static int StartFlagsOf(string report)
+        {
+            var clock = Stopwatch.StartNew();
+            while (!File.Exists(report) && clock.ElapsedMilliseconds < 20000) Thread.Sleep(50);
+            Assert.True(File.Exists(report), "the helper wrote no report");
+            string line = File.ReadAllLines(report).Single(l => l.StartsWith("startflags=", StringComparison.Ordinal));
+            return int.Parse(line.Substring("startflags=".Length), System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>A hidden helper PadForge starts on a user's action starts
+        /// with Windows' launch feedback off, so the pointer does not show
+        /// the busy cursor while it starts: the DSX stand-in showed it for
+        /// about 4.5 s when Game Mods' switch turned it on (tutorial 17 on
+        /// 6.1). The DSX stand-in's start (ShellLaunch.StartOwnHelper, here
+        /// past its test fence) and a plugin's start both pass
+        /// STARTF_FORCEOFFFEEDBACK.</summary>
+        [Fact]
+        public void AHiddenHelper_StartsWithLaunchFeedbackOff()
+        {
+            Assert.True(File.Exists(ProbeExe), "the helper was not built beside the tests: " + ProbeExe);
+            string dir = Path.Combine(Path.GetTempPath(), "PadForge.Tests.StartFlags." + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(dir);
+            IPluginProcess plugin = null;
+            try
+            {
+                string own = Path.Combine(dir, "own.txt");
+                using (var helper = ShellLaunch.StartWithoutFeedback(new ProcessStartInfo(ProbeExe, "startup " + PluginFile.Quote(own))
+                       {
+                           UseShellExecute = false,
+                           CreateNoWindow = true,
+                           WorkingDirectory = Path.GetDirectoryName(ProbeExe),
+                       }))
+                {
+                    Assert.NotNull(helper);
+                    Assert.Equal(ForceOffFeedback, StartFlagsOf(own) & ForceOffFeedback);
+                    Assert.True(helper.WaitForExit(10000), "the helper did not end");
+                }
+
+                string fromPlugin = Path.Combine(dir, "plugin.txt");
+                var launch = new PluginLauncher().Start(
+                    new PluginCommand(ProbeExe, PluginFile.Quote(ProbeExe) + " startup " + PluginFile.Quote(fromPlugin), Path.GetDirectoryName(ProbeExe)),
+                    new Dictionary<string, string>());
+                Assert.True(launch.Process != null, "not started: " + launch.Refusal + " " + launch.Error);
+                plugin = launch.Process;
+                Assert.Equal(ForceOffFeedback, StartFlagsOf(fromPlugin) & ForceOffFeedback);
+            }
+            finally
+            {
+                plugin?.Stop();
+                plugin?.Dispose();
+                try { Directory.Delete(dir, true); } catch (IOException) { }
+            }
+        }
+
         /// <summary>PadForge's own process keeps the variables it started
         /// with: Main, the protected start and the start with rights narrow
         /// none of them. A Run Program target, a plugin, the install copy and

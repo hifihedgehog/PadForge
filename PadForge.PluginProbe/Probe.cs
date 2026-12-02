@@ -20,6 +20,8 @@ namespace PadForge.PluginProbe
     /// <c>linger &lt;ms&gt;</c> leaves a child that holds its output open
     /// for that long and ends at once (<see cref="Linger"/>), and
     /// <c>sleep &lt;ms&gt;</c> is that child.
+    /// <c>startup &lt;file&gt;</c> writes the flags it was started with
+    /// (<see cref="Startup"/>).
     /// <c>ask &lt;pipe&gt; &lt;line&gt;</c> sends one line to a pipe of a
     /// test's own name, as a second start without rights asks the running
     /// copy over its signal pipe, and writes whether the kit's check takes
@@ -40,6 +42,7 @@ namespace PadForge.PluginProbe
                 return 0;
             }
             if (args.Length > 2 && args[0] == "ask") return Ask(args[1], args[2]);
+            if (args.Length > 1 && args[0] == "startup") return Startup(args[1]);
             if (args.Length > 1 && args[0] == "owner")
             {
                 // The kit's check of who serves a pipe: for the pipe's own
@@ -70,6 +73,33 @@ namespace PadForge.PluginProbe
             Thread.Sleep(60000);
             return 0;
         }
+
+        /// <summary>Writes <c>startflags=&lt;n&gt;</c>, the dwFlags of the
+        /// STARTUPINFO it was started with, to <paramref name="report"/>, and
+        /// ends two seconds later, so a test reads how PadForge starts a
+        /// helper while the helper still runs.</summary>
+        private static int Startup(string report)
+        {
+            var startup = new STARTUPINFO { cb = Marshal.SizeOf<STARTUPINFO>() };
+            GetStartupInfoW(ref startup);
+            File.WriteAllText(report + ".part", "startflags=" + startup.dwFlags + "\n");
+            File.Move(report + ".part", report, overwrite: true);
+            Thread.Sleep(2000);
+            return 0;
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct STARTUPINFO
+        {
+            public int cb;
+            public IntPtr lpReserved, lpDesktop, lpTitle;
+            public int dwX, dwY, dwXSize, dwYSize, dwXCountChars, dwYCountChars, dwFillAttribute, dwFlags;
+            public short wShowWindow, cbReserved2;
+            public IntPtr lpReserved2, hStdInput, hStdOutput, hStdError;
+        }
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+        private static extern void GetStartupInfoW(ref STARTUPINFO startup);
 
         /// <summary>
         /// PadForge's side of its web helper's pipe, as far as the helper

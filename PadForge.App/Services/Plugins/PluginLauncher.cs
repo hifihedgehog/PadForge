@@ -135,7 +135,10 @@ namespace PadForge.Services.Plugins
             IntPtr environment = Marshal.StringToHGlobalUni(UserVariables.Block(OwnVariables(), variables));
             try
             {
-                var startup = new STARTUPINFO { cb = Marshal.SizeOf<STARTUPINFO>() };
+                // Launch feedback off (STARTF_FORCEOFFFEEDBACK): a plugin starts
+                // with no window, and Windows' busy cursor would run its
+                // whole timeout while it starts.
+                var startup = new STARTUPINFO { cb = Marshal.SizeOf<STARTUPINFO>(), dwFlags = ShellLaunch.StartfForceOffFeedback };
                 var line = new StringBuilder(command.CommandLine);
                 uint flags = CreateUnicodeEnvironment | CreateNoWindow | CreateSuspended;
                 if (!CreateProcessW(command.Program, line, IntPtr.Zero, IntPtr.Zero, false, flags, environment,

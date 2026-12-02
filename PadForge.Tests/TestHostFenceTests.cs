@@ -481,7 +481,7 @@ namespace PadForge.Tests
             new object[] { Shell, "internal static Process Start(ProcessStartInfo psi)", "OffLimitsForTest ? StartSeam?.Invoke(psi) : Process.Start(psi);" },
             new object[] { Shell, "internal static Process Start(string fileName, string arguments)", "OffLimitsForTest ? StartSeam?.Invoke(new ProcessStartInfo(fileName, arguments)) : Process.Start(fileName, arguments);" },
             new object[] { Shell, "internal static bool TryStart(ProcessStartInfo psi, out string why)", "if (OffLimitsForTest)" },
-            new object[] { Shell, "internal static Process StartOwnHelper(ProcessStartInfo psi)", "OffLimitsForTest ? null : Process.Start(psi);" },
+            new object[] { Shell, "internal static Process StartOwnHelper(ProcessStartInfo psi)", "OffLimitsForTest ? null : StartWithoutFeedback(psi);" },
             new object[] { Shell, "internal static void SetClipboardText(string text)", "if (OffLimitsForTest) return;" },
 
             // The radio and what is paired to it.
@@ -779,9 +779,11 @@ namespace PadForge.Tests
         /// and the exe's own restart with rights here, and the driver
         /// installer's and the updater's under MachineOffLimitsTests and
         /// UpdateServiceOffLimitsTests. The installers' tools, netsh and the
-        /// give-back task start with Process.Start, as ShellLaunch's four
-        /// starts do, and so do schtasks for Start at Login and the
-        /// updater.</summary>
+        /// give-back task start with Process.Start, as ShellLaunch's three
+        /// shell starts do, and so do schtasks for Start at Login and the
+        /// updater. PadForge's own hidden helper (the DSX stand-in) starts
+        /// through CreateProcess with launch feedback off, in the member that
+        /// refuses any program outside the test host's folder first.</summary>
         [Fact]
         public void EveryProcessStart_IsOnTheList()
         {
@@ -791,7 +793,7 @@ namespace PadForge.Tests
             // And the web door's tunnel program (#600 item 11), started by the
             // helper, in the member that asks its fence first.
             // tunnel-client (#600 DESIGN-2 N4) the same way, in StartVendor.
-            Assert.Equal(Map((Shell, 4), (Startup, 1), (Services + "UpdateService.cs", 1), (StartWithRightsFile, 1), (UserInstallFile, 1), (WebTunnelsFile, 2),
+            Assert.Equal(Map((Shell, 3), (Startup, 1), (Services + "UpdateService.cs", 1), (StartWithRightsFile, 1), (UserInstallFile, 1), (WebTunnelsFile, 2),
                 ("PadForge.App/Common/DriverInstaller.cs", 1), ("PadForge.App/Common/HidHideArm64Installer.cs", 1),
                 (GiveBack, 2), (Ds3Driver, 1), (Services + "WebControllerServer.cs", 1), (WebTls, 1)), FenceSource.Census(@"\bProcess\.Start\("));
             Assert.Contains("Process.Start(info)",
@@ -813,8 +815,10 @@ namespace PadForge.Tests
 
             // A plugin starts through CreateProcess (#597), in the member
             // that asks its fence first: the import and its one call.
-            Assert.Equal(Map((PluginLauncherFile, 2)),
+            Assert.Equal(Map((PluginLauncherFile, 2), (Shell, 2)),
                 FenceSource.Census(@"\bCreateProcess(W|A|AsUser\w*|WithToken\w*|WithLogon\w*)?\("));
+            Assert.StartsWith("if (OffLimitsForTest && !Path.GetFullPath(psi.FileName",
+                FenceSource.FirstStatement(OffLimitsSource.Read(Shell), "internal static Process StartWithoutFeedback(ProcessStartInfo psi)"), StringComparison.Ordinal);
             Assert.Contains("CreateProcessW(command.Program, line,",
                 FenceSource.Body(OffLimitsSource.Read(PluginLauncherFile), "public PluginLaunch Start(PluginCommand command, IReadOnlyDictionary<string, string> variables)"), StringComparison.Ordinal);
         }
@@ -1129,7 +1133,7 @@ namespace PadForge.Tests
             FenceSource.AsksFirst(Shell, "internal static Process Start(ProcessStartInfo psi)", "OffLimitsForTest ? StartSeam?.Invoke(psi) : Process.Start(psi);");
             FenceSource.AsksFirst(Shell, "internal static Process Start(string fileName, string arguments)", "OffLimitsForTest ? StartSeam?.Invoke(new ProcessStartInfo(fileName, arguments)) : Process.Start(fileName, arguments);");
             FenceSource.AsksFirst(Shell, "internal static bool TryStart(ProcessStartInfo psi, out string why)", "if (OffLimitsForTest)");
-            FenceSource.AsksFirst(Shell, "internal static Process StartOwnHelper(ProcessStartInfo psi)", "OffLimitsForTest ? null : Process.Start(psi);");
+            FenceSource.AsksFirst(Shell, "internal static Process StartOwnHelper(ProcessStartInfo psi)", "OffLimitsForTest ? null : StartWithoutFeedback(psi);");
             const string nothing = "padforge-no-such-program-4f2a9c.exe";
             Assert.Null(ShellLaunch.Start(new ProcessStartInfo(nothing) { UseShellExecute = false }));
             Assert.Null(ShellLaunch.Start(nothing, "--none"));

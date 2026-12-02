@@ -2528,12 +2528,25 @@ namespace PadForge.Views
         internal void CycleSection(bool backward)
         {
             StepSection(backward);
-            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() =>
+            TakeSectionFocus();
+        }
+
+        /// <summary>Puts the focus on the shown section's first control once
+        /// it is laid out, unless it is in the section already: after
+        /// Ctrl+Tab, after a key on a control in one section opened another,
+        /// and after Search or the Overlays page opened a section.</summary>
+        internal void TakeSectionFocus()
+            => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() =>
             {
                 if (SectionTabs.SelectedContent is UIElement content && content.IsVisible && !content.IsKeyboardFocusWithin)
                     content.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
             }));
-        }
+
+        /// <summary>Whether the keyboard focus is on a control of a section.
+        /// Only the keyboard's own focus counts, which lives in the active
+        /// window: an assistant's show opens sections in a window it must
+        /// never activate, and a focus moved there would.</summary>
+        private bool FocusIsInSection() => SectionTabs.IsKeyboardFocusWithin;
 
         private void StepSection(bool backward)
         {
@@ -2555,14 +2568,20 @@ namespace PadForge.Views
         /// focus (<see cref="TakeFocus"/>), and one opened with the mouse
         /// is left as it was.</summary>
         internal static bool KeyboardWasLast()
-            => System.Windows.Input.InputManager.Current.MostRecentInputDevice is KeyboardDevice;
+            => KeyboardWasLastForTest?.Invoke()
+               ?? System.Windows.Input.InputManager.Current.MostRecentInputDevice is KeyboardDevice;
+
+        /// <summary>Stands in for the last input device in tests, which
+        /// press no real key. Null outside tests.</summary>
+        internal static Func<bool> KeyboardWasLastForTest;
 
         /// <summary>Puts the focus on the page's first control once the page
-        /// shows, unless it is in the page already. The window opens this
-        /// page from Home's first-run tiles, Add a Controller and a Home
-        /// card, and each of those left the focus on a control that the
-        /// page change hid, so the focus fell to the window and the next Tab
-        /// started over at the sidebar.</summary>
+        /// shows, unless it is in the page already. Home's first-run tiles,
+        /// Add a Controller, a Home card, the Profiles page's controller
+        /// picture and Search's controller result open this page, and each
+        /// left the focus on a control that the page change hid, so the
+        /// focus fell to the window and the next Tab started over at the
+        /// sidebar.</summary>
         internal void TakeFocus()
             => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() =>
             {
@@ -4433,6 +4452,11 @@ namespace PadForge.Views
                 // Another section came on the page. The Screen Color status
                 // runs while the Lights section is the one shown.
                 SyncScreenColorStatus();
+                // A key on a control of the old section opened this one, as
+                // a sound row's Open Macro does. That control leaves the page
+                // with its section, so the focus goes into the new one.
+                if (KeyboardWasLast() && FocusIsInSection())
+                    TakeSectionFocus();
                 // The Audio and Bass
                 // Shakers groups read their device lists when they come on,
                 // as each did when its tab was selected. The view model

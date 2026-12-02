@@ -200,6 +200,67 @@ namespace PadForge.Tests
             });
         }
 
+        private static bool Inside(object focused, object root)
+            => focused is System.Windows.Media.Visual v && root is System.Windows.Media.Visual r && (ReferenceEquals(v, r) || v.IsDescendantOf(r));
+
+        private static string Named(object focused)
+            => focused == null ? "nothing" : focused.GetType().Name + " " + ((focused as FrameworkElement)?.Name ?? "");
+
+        /// <summary>A controller, a section and a macro opened from Search
+        /// with the keyboard put the focus on the page they open, inside the
+        /// section they open (tutorial 26). Search closes first and takes
+        /// the result line that had the focus with it, so the focus fell to
+        /// the window.</summary>
+        [Fact]
+        public void AResultOpenedFromTheKeyboard_PutsTheFocusOnThePageItOpens()
+        {
+            WithControllers(XboxPad, (main, page, service, lines) =>
+            {
+                var xbox = main.Pads[XboxPad];
+                var macro = new MacroItem { Name = "Focus" };
+                xbox.Macros.Add(macro);
+                var window = Window.GetWindow(page);
+                var tabs = (System.Windows.Controls.TabControl)page.FindName("SectionTabs");
+                var navigator = new SearchNavigator(service, p => p == SearchPage.Pad ? page : null, main, tag =>
+                {
+                    if (tag.StartsWith("Pad", StringComparison.Ordinal)) page.DataContext = main.Pads[int.Parse(tag.Substring(3)) - 1];
+                }, slot => page.DataContext = main.Pads[slot], () => { });
+                var section = Search(service, PadForge.Resources.Strings.Strings.Instance.Pad_Section_Sticks, lines).Results
+                    .FirstOrDefault(r => r.Entry is { Kind: SearchKind.Section });
+                Assert.NotNull(section);
+
+                PadPage.KeyboardWasLastForTest = () => true;
+                try
+                {
+                    void Open(SearchResult result)
+                    {
+                        System.Windows.Input.FocusManager.SetFocusedElement(window, null);
+                        System.Windows.Input.Keyboard.ClearFocus();
+                        navigator.Open(result);
+                        Pump(page.Dispatcher, 500);
+                    }
+
+                    Open(new SearchResult { Target = SearchTarget.Controller, Payload = XboxPad });
+                    var at = System.Windows.Input.FocusManager.GetFocusedElement(window);
+                    Assert.True(Inside(at, page), "a controller result: the focus is on " + Named(at));
+
+                    Open(section);
+                    at = System.Windows.Input.FocusManager.GetFocusedElement(window);
+                    Assert.Equal(PadViewModel.SticksSection, xbox.SelectedSection);
+                    Assert.True(Inside(at, tabs.SelectedContent), "a section result: the focus is on " + Named(at));
+
+                    Open(new SearchResult { Target = SearchTarget.Macro, Payload = (XboxPad, macro) });
+                    at = System.Windows.Input.FocusManager.GetFocusedElement(window);
+                    Assert.Equal(PadViewModel.MacrosSection, xbox.SelectedSection);
+                    Assert.True(Inside(at, tabs.SelectedContent), "a macro result: the focus is on " + Named(at));
+                }
+                finally
+                {
+                    PadPage.KeyboardWasLastForTest = null;
+                }
+            }, inWindow: true);
+        }
+
         /// <summary>Reading the other controllers leaves the page as it was:
         /// bound to its controller, on the part it showed, its picture
         /// showing and bound to that controller all along, and the picture

@@ -2525,7 +2525,11 @@ namespace PadForge
 
             // A controller's picture on the active profile's card opens
             // that controller's page, as its Home card does.
-            ProfilesPageView.ControllerOpenRequested += (s, slotIndex) => NavigateToSlot(slotIndex);
+            ProfilesPageView.ControllerOpenRequested += (s, slotIndex) =>
+            {
+                NavigateToSlot(slotIndex);
+                if (PadPage.KeyboardWasLast()) PadPageView.TakeFocus();
+            };
 
             // Window events.
             Loaded += OnLoaded;
@@ -6046,6 +6050,9 @@ namespace PadForge
             if (first.PadIndex >= 0 && first.PadIndex < _viewModel.Pads.Count)
                 _viewModel.Pads[first.PadIndex].SelectedConfigTab = PadViewModel.MenusTabIndex;
             NavigateToSlot(first.PadIndex);
+            // The link leaves the page with the Overlays page. From the
+            // keyboard the focus goes into the section it opened.
+            if (PadPage.KeyboardWasLast()) PadPageView.TakeSectionFocus();
         }
 
         // While Add a Controller is open no sidebar entry is drawn as the

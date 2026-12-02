@@ -30,6 +30,10 @@ namespace PadForge.Views
         {
             _settings = settings ?? throw new ArgumentNullException(nameof(settings));
             InitializeComponent();
+            // A file dropped from Explorer while PadForge runs with rights
+            // the shell lacks (ShellDrop). The target's visibility event
+            // keeps it.
+            _ = new ShellDrop(FileDropZone, DropFiles);
 
             StarterList.ItemsSource = StarterProfileCatalog.All;
             if (StarterList.Items.Count > 0) StarterList.SelectedIndex = 0;
@@ -316,7 +320,13 @@ namespace PadForge.Views
         private void FileDropZone_Drop(object sender, DragEventArgs e)
         {
             e.Handled = true;
-            if (e.Data.GetData(DataFormats.FileDrop) is not string[] files) return;
+            if (e.Data.GetData(DataFormats.FileDrop) is string[] files) DropFiles(files);
+        }
+
+        /// <summary>The files of a drop on the drop zone, from WPF's drop or
+        /// the shell's.</summary>
+        private void DropFiles(string[] files)
+        {
             bool landed = false;
             foreach (string file in files.Where(ProfilesPage.IsImportableFile))
             {

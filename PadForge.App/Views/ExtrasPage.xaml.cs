@@ -52,7 +52,10 @@ namespace PadForge.Views
             CommandBindings.Add(new CommandBinding(BackCommand,
                 (_, e) => { ShowCatalog(); e.Handled = true; },
                 (_, e) => { e.CanExecute = CurrentExtra != null; e.Handled = true; }));
-            IsVisibleChanged += (_, _) => { FollowDisplays(); FollowShellDrop(); FollowTouchController(); FollowOverlays(); };
+            // A file dropped from Explorer on the Plugins page while PadForge
+            // runs with rights the shell lacks (#600 item 18, ShellDrop).
+            _pluginDrop = new ShellDrop(this, DropPluginFiles, () => CurrentExtra == "Plugins");
+            IsVisibleChanged += (_, _) => { FollowDisplays(); FollowTouchController(); FollowOverlays(); };
             DataContextChanged += (_, _) => FollowTouchController();
             Loaded += (_, _) => FollowWindow(Window.GetWindow(this));
             Unloaded += (_, _) => FollowWindow(null);
@@ -103,7 +106,7 @@ namespace PadForge.Views
             CurrentExtra = key;
             PageScroll.ScrollToTop();
             FollowDisplays();
-            FollowShellDrop();
+            _pluginDrop.Follow();
             FollowTouchController();
             FollowOverlays();
             RefreshAutomationPage();
@@ -464,8 +467,21 @@ namespace PadForge.Views
         /// a Plugin….</summary>
         private void PluginsPage_Drop(object sender, DragEventArgs e)
         {
-            string path = DroppedPluginFile(e.Data);
             e.Handled = true;
+            if (e.Data?.GetDataPresent(DataFormats.FileDrop) == true && e.Data.GetData(DataFormats.FileDrop) is string[] files)
+                DropPluginFiles(files);
+        }
+
+        /// <summary>Takes the shell's drop on the Plugins page in a copy with
+        /// rights the shell lacks (ShellDrop).</summary>
+        private readonly ShellDrop _pluginDrop;
+
+        /// <summary>The files of a drop on the Plugins page, from WPF's drop
+        /// or the shell's: one file goes through the same confirmation as
+        /// Add a Plugin…, a folder or several files do nothing.</summary>
+        private void DropPluginFiles(string[] files)
+        {
+            string path = files is { Length: 1 } && System.IO.File.Exists(files[0]) ? files[0] : null;
             if (path == null || _describingPlugin) return;
             if (DataContext is not ViewModels.DashboardViewModel vm || vm.PluginActions is null) return;
             AddPluginFile(path);

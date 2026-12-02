@@ -6576,7 +6576,7 @@ namespace PadForge.ViewModels
         {
             get
             {
-                var keyDisplay = !string.IsNullOrEmpty(_keyString) ? _keyString : ResolveKeyName(_keyCode);
+                var keyDisplay = !string.IsNullOrEmpty(_keyString) ? KeyStringDisplay(_keyString) : ResolveKeyName(_keyCode);
                 string btnText = _buttonStyle == MacroButtonStyle.Numbered
                     ? MacroButtonNames.FormatCustomButtons(_customButtonWords, _extendedProfileId)
                     : MacroButtonNames.FormatButtons(_buttonFlags, _buttonStyle, _extendedProfileId);
@@ -6970,14 +6970,31 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>
-        /// Resolves a virtual key code to a human-readable name using the VirtualKey enum.
+        /// Resolves a virtual key code to the name the key picker gives it.
         /// Falls back to hex notation if the code is not a known enum member.
         /// </summary>
         private static string ResolveKeyName(int keyCode)
         {
             if (Enum.IsDefined(typeof(VirtualKey), keyCode))
-                return ((VirtualKey)keyCode).ToString();
+                return VirtualKeyDisplayName((VirtualKey)keyCode);
             return $"0x{keyCode:X2}";
+        }
+
+        /// <summary>A key combination as the action list reads it: each key
+        /// of "{Control}{C}" by its picker name, joined with "+". A token
+        /// that names no key keeps its own words, and a string with no token
+        /// stands as written. The list showed the stored form, so a Space
+        /// key read "Keys {Space} for 50 ms".</summary>
+        internal static string KeyStringDisplay(string keyString)
+        {
+            var names = new List<string>();
+            foreach (Match m in Regex.Matches(keyString, @"\{(\w+)\}"))
+            {
+                string token = m.Groups[1].Value;
+                names.Add(Enum.TryParse<VirtualKey>(token, true, out var vk) && Enum.IsDefined(typeof(VirtualKey), vk)
+                    ? VirtualKeyDisplayName(vk) : token);
+            }
+            return names.Count > 0 ? string.Join("+", names) : keyString;
         }
 
         /// <summary>Returns the localized display name for a mouse button.</summary>

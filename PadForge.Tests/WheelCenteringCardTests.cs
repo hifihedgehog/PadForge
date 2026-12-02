@@ -834,7 +834,7 @@ public class WheelCenteringCardTests
                 "Pad_Centering_Grip", "Pad_Centering_FixedSpeed", "Pad_Centering_WheelTorque" },
             more.Descendants().Where(e => e.Name.LocalName == "SettingRow").Select(LabelOf));
         // The hint names those rows in that order.
-        Assert.Equal("On-center feel, power assist, damping, friction, grip, fixed speed, wheel torque", Strings.Instance.Pad_More_Centering);
+        Assert.Equal("On-Center Feel, Power Assist, Damping, Friction, Grip, Fixed Speed, Wheel Torque", Strings.Instance.Pad_More_Centering);
         var grip = more.Descendants().Single(e => e.Name.LocalName == "ComboBox");
         Assert.Equal(new[] { "Pad_Centering_FromGame", "Pad_Centering_Grip_Dry", "Pad_Centering_Grip_Wet", "Pad_Centering_Grip_Snow", "Pad_Centering_Grip_Ice" },
             grip.Elements().Select(i => Key((string)i.Attribute("Content"))));
@@ -1019,7 +1019,7 @@ public class WheelCenteringCardTests
         var generic = Loaded(VehicleSetting(), Generic);
         Assert.False(generic.CenteringFrictionShown);
         Assert.Equal(s.Pad_More_Centering_NoFriction, generic.CenteringMoreHint);
-        Assert.Equal("On-center feel, power assist, damping, grip, fixed speed, wheel torque", s.Pad_More_Centering_NoFriction);
+        Assert.Equal("On-Center Feel, Power Assist, Damping, Grip, Fixed Speed, Wheel Torque", s.Pad_More_Centering_NoFriction);
 
         var changed = new List<string>();
         generic.PropertyChanged += (_, e) => changed.Add(e.PropertyName);

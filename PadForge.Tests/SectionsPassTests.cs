@@ -113,11 +113,13 @@ namespace PadForge.Tests
                     body.Arrange(new Rect(0, 0, width, body.DesiredSize.Height));
                 }
 
+                // By default the settings take a row's reach, 660, and the
+                // live view the 318 left of a card 1000 wide.
                 Lay(1000);
                 Assert.True(body.IsSideBySide);
                 Assert.Equal(100, body.DesiredSize.Height);
-                Assert.Equal(new Rect(0, 0, 560, 100), LayoutInformation.GetLayoutSlot(rows));
-                Assert.Equal(new Rect(582, 0, 418, 60), LayoutInformation.GetLayoutSlot(view));
+                Assert.Equal(new Rect(0, 0, 660, 100), LayoutInformation.GetLayoutSlot(rows));
+                Assert.Equal(new Rect(682, 0, 318, 60), LayoutInformation.GetLayoutSlot(view));
 
                 Lay(700);
                 Assert.False(body.IsSideBySide);
@@ -127,15 +129,15 @@ namespace PadForge.Tests
 
                 // A live view that would get less than the least it names
                 // stands under the settings, and beside them once it gets it.
-                body.LiveLeastWidth = 419;
+                body.LiveLeastWidth = 319;
                 Lay(1000);
                 Assert.False(body.IsSideBySide);
                 Assert.Equal(new Rect(0, 0, 1000, 100), LayoutInformation.GetLayoutSlot(rows));
                 Assert.Equal(new Rect(0, 110, 1000, 60), LayoutInformation.GetLayoutSlot(view));
-                body.LiveLeastWidth = 418;
+                body.LiveLeastWidth = 318;
                 Lay(1000);
                 Assert.True(body.IsSideBySide);
-                Assert.Equal(new Rect(582, 0, 418, 60), LayoutInformation.GetLayoutSlot(view));
+                Assert.Equal(new Rect(682, 0, 318, 60), LayoutInformation.GetLayoutSlot(view));
                 body.LiveLeastWidth = 0;
 
                 // A live view that does not show leaves the settings the

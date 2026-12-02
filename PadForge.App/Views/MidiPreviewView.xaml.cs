@@ -480,6 +480,14 @@ namespace PadForge.Views
         //  Piano keyboard
         // ─────────────────────────────────────────────
 
+        /// <summary>Where a black key stands, kept on the keyboard: a range
+        /// that ends on a black key drew that key half past the last white
+        /// key's edge (A#4 past A4), and one that starts on a black key drew
+        /// it half before the first. <paramref name="right"/> is the last
+        /// white key's right edge.</summary>
+        internal static double BlackKeyLeft(double placed, double startX, double right)
+            => Math.Max(startX, Math.Min(placed, right - BlackKeyWidth));
+
         private void BuildPianoKeys(int[] noteNumbers, double startX, double y, bool inputMode = false)
         {
             // First pass: identify which notes are white and black
@@ -533,6 +541,7 @@ namespace PadForge.Views
                     else
                         continue; // Can't place this black key
                 }
+                bx = BlackKeyLeft(bx, startX, wx);
 
                 var key = CreatePianoKey(idx, note, bx, y, BlackKeyWidth, BlackKeyHeight,
                     BlackKeyBrush, BlackKeyPressedBrush, true, inputMode);

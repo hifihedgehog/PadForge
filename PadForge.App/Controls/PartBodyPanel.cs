@@ -21,6 +21,13 @@ namespace PadForge.Controls
     /// would leave it less stands it under them, where it has the whole
     /// width. A stick's view is one, a radar with its readings beside
     /// it, and its settings' column grows with the language.</para>
+    ///
+    /// <para>Beside the live view the settings take a row's reach
+    /// (<see cref="SettingRow.DefaultReach"/>), so their resets stand in the
+    /// column of the card's More rows' resets. A live view takes 318 at
+    /// the least, what it had beside settings of 560 in a card 900 wide.
+    /// The settings took 560, and the Gyro card's first resets stood 100
+    /// left of its More rows' (seen in the 6.1.0 screenshots).</para>
     /// </summary>
     public sealed class PartBodyPanel : Panel
     {
@@ -30,7 +37,7 @@ namespace PadForge.Controls
 
         public static readonly DependencyProperty SettingsWidthProperty = DependencyProperty.Register(
             nameof(SettingsWidth), typeof(double), typeof(PartBodyPanel),
-            new FrameworkPropertyMetadata(560.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
+            new FrameworkPropertyMetadata(SettingRow.DefaultReach, FrameworkPropertyMetadataOptions.AffectsMeasure));
 
         public static readonly DependencyProperty GapProperty = DependencyProperty.Register(
             nameof(Gap), typeof(double), typeof(PartBodyPanel),
@@ -42,7 +49,7 @@ namespace PadForge.Controls
 
         public static readonly DependencyProperty LiveLeastWidthProperty = DependencyProperty.Register(
             nameof(LiveLeastWidth), typeof(double), typeof(PartBodyPanel),
-            new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
+            new FrameworkPropertyMetadata(318.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
 
         /// <summary>The least width the live view takes beside the
         /// settings. A body that would leave it less stacks the two.</summary>

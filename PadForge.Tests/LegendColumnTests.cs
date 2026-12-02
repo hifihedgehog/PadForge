@@ -146,5 +146,41 @@ namespace PadForge.Tests
             Assert.Equal(8, least[0], 6);
             Assert.Equal(172, least[10], 6);
         }
+
+        /// <summary>No two leaders of a column cross. The Xbox picture's
+        /// right column, measured in the 6.1.0 screenshot pad-mapping-annotations
+        /// (pixels at 150 percent, so a unit is 1.5): X, Start, Share and A
+        /// from the top, in their controls' order. Share's control is beside
+        /// the Xbox button and A's far to the right, 11 units lower, so
+        /// Share's leader ran under A's control and crossed A's leader just
+        /// right of it. A takes the place over Share's and nothing crosses.</summary>
+        [Fact]
+        public void NoTwoLeadersOfAColumnCross()
+        {
+            static System.Windows.Point At(double x, double y) => new System.Windows.Point(x / 1.5, y / 1.5);
+            var anchors = new[] { At(1750, 948), At(1584, 950), At(1478, 1004), At(1840, 1020) };
+            var ends = new[] { 2462 / 1.5, 2437 / 1.5, 2428 / 1.5, 2462 / 1.5 };
+            var tops = new[] { 980.0, 1020, 1059, 1098 }.Select(mid => mid / 1.5 - Chip / 2).ToArray();
+            System.Windows.Point End(int chip, int place) => new System.Windows.Point(ends[chip], tops[place] + Chip / 2);
+
+            // As drawn: Share's leader and A's cross.
+            Assert.True(LegendColumn.Cross(anchors[2], End(2, 2), anchors[3], End(3, 3)));
+
+            var order = LegendColumn.Order(anchors, ends, tops);
+            Assert.Equal(new[] { 0, 1, 3, 2 }, order);
+            for (int i = 0; i < order.Length; i++)
+                for (int j = i + 1; j < order.Length; j++)
+                    Assert.False(LegendColumn.Cross(anchors[order[i]], End(order[i], i), anchors[order[j]], End(order[j], j)), $"places {i} and {j} cross");
+
+            // A column whose leaders do not cross keeps its order, and leaders
+            // that only meet at a shared end do not count as crossing.
+            Assert.Equal(new[] { 0, 1, 2 }, LegendColumn.Order(new[] { At(100, 100), At(100, 200), At(100, 300) }, new[] { 400.0, 400, 400 }, new[] { 50.0, 120, 190 }));
+            Assert.False(LegendColumn.Cross(At(0, 0), At(30, 30), At(30, 30), At(60, 0)));
+            Assert.Empty(LegendColumn.Order(Array.Empty<System.Windows.Point>(), Array.Empty<double>(), Array.Empty<double>()));
+
+            // Both pictures place their chips in that order.
+            foreach (string view in new[] { "ControllerModelView.Annotations.cs", "ControllerModel2DView.Annotations.cs" })
+                Assert.Contains("int[] order = LegendColumn.Order(anchors, ends, y);", ExtrasPageTests.RepoText("PadForge.App", "Views", view));
+        }
     }
 }

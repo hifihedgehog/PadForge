@@ -1294,14 +1294,17 @@
                                            VerticalAlignment="Center" Margin="0,0,8,0"/>
                         <!-- The name takes what the marks leave and wraps there, and
                              the marks stand right after it: the grid is only as wide
-                             as the two need. -->
+                             as the two need. Its lines are 17 apart, so two fit in its
+                             34: the face's own spacing at 13 is over 17, and the second
+                             line was cut, the name trimmed on one line beside a mark
+                             (seen in the 6.1.0 screenshots). -->
                         <Grid HorizontalAlignment="Left" VerticalAlignment="Center">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center">
-                                <TextBlock x:Name="DeviceName" Text="{Binding LineDeviceLabel}" FontSize="13" FontWeight="SemiBold" LineHeight="17"
+                                <TextBlock x:Name="DeviceName" Text="{Binding LineDeviceLabel}" FontSize="13" FontWeight="SemiBold" LineHeight="17" LineStackingStrategy="BlockLineHeight"
                                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                                            TextWrapping="Wrap" MaxHeight="34" TextTrimming="CharacterEllipsis"/>
                                 <TextBlock x:Name="AwayNote" Text="{Binding Home_Device_NotConnected, Source={x:Static strings:Strings.Instance}}" FontSize="12"
@@ -4655,12 +4658,14 @@
                                     <ComboBox ItemsSource="{Binding AvailableSlotSocdModes}"
                                               SelectedValue="{Binding SocdMode, Mode=TwoWay}"
                                               SelectedValuePath="Value"
-                                              MinWidth="170" VerticalAlignment="Center" Padding="4,2"
+                                              MinWidth="170" VerticalAlignment="Center"
                                               ToolTip="{Binding Pad_Socd_Mode_Tooltip, Source={x:Static strings:Strings.Instance}}">
+                                        <!-- The name is the closed box's value, in the face and size
+                                             of every picker's value. The open list adds what it does. -->
                                         <ComboBox.ItemTemplate>
                                             <DataTemplate>
-                                                <StackPanel Orientation="Vertical" Margin="0,2,0,2">
-                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="12"/>
+                                                <StackPanel Orientation="Vertical">
+                                                    <TextBlock Text="{Binding Name}"/>
                                                     <TextBlock Text="{Binding Description}"
                                                                FontSize="12"
                                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
@@ -4679,9 +4684,13 @@
                                      slots, raw index boxes on Extended slots.
                                      Never a raw text box for a pickable target. -->
                                 <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                                    <TextBlock Text="{Binding Pad_Socd_Pairs_Label, Source={x:Static strings:Strings.Instance}}"
-                                               Width="140" VerticalAlignment="Top" Margin="0,4,0,0"
-                                               ToolTip="{Binding Pad_Socd_Pairs_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                                    <!-- The label stands at the middle of the first pair's pickers,
+                                         in a band as tall as a picker (34). -->
+                                    <Grid Width="140" Height="34" VerticalAlignment="Top">
+                                        <TextBlock Text="{Binding Pad_Socd_Pairs_Label, Source={x:Static strings:Strings.Instance}}"
+                                                   VerticalAlignment="Center"
+                                                   ToolTip="{Binding Pad_Socd_Pairs_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                                    </Grid>
                                     <StackPanel Orientation="Vertical">
                                         <ItemsControl ItemsSource="{Binding SocdPairItems}">
                                             <ItemsControl.ItemsPanel>
@@ -4707,14 +4716,14 @@
                                                             <ComboBox ItemsSource="{Binding ButtonOptions}"
                                                                       SelectedValue="{Binding TargetA, Mode=TwoWay}"
                                                                       SelectedValuePath="Value" DisplayMemberPath="Display"
-                                                                      MinWidth="72" VerticalAlignment="Center" Padding="4,2"
+                                                                      MinWidth="72" VerticalAlignment="Center"
                                                                       ToolTip="{Binding Pad_Socd_ButtonA_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                             <TextBlock Text="/" VerticalAlignment="Center" Margin="3,0"
                                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                             <ComboBox ItemsSource="{Binding ButtonOptions}"
                                                                       SelectedValue="{Binding TargetB, Mode=TwoWay}"
                                                                       SelectedValuePath="Value" DisplayMemberPath="Display"
-                                                                      MinWidth="72" VerticalAlignment="Center" Padding="4,2"
+                                                                      MinWidth="72" VerticalAlignment="Center"
                                                                       ToolTip="{Binding Pad_Socd_ButtonB_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                         </StackPanel>
                                                         <!-- Extended variant: two raw index boxes (0-127) -->
@@ -5007,6 +5016,13 @@
                             <Setter Property="ToolTip" Value="{Binding Pad_RawAxisValue, Source={x:Static strings:Strings.Instance}}"/>
                         </Style>
                         <Style x:Key="DzPercent" TargetType="TextBlock" BasedOn="{StaticResource FieldUnit}"/>
+                        <!-- The room of a raw value, left empty in a row that has none, so
+                             the row's percent box stands in the column of the percent boxes
+                             over and under it. -->
+                        <Style x:Key="DzDigitRoom" TargetType="FrameworkElement">
+                            <Setter Property="Width" Value="58"/>
+                            <Setter Property="Margin" Value="6,0,0,0"/>
+                        </Style>
                         <!-- A group's label under a More row: small and quiet. -->
                         <Style x:Key="CardSubsectionTitle" TargetType="TextBlock">
                             <Setter Property="FontSize" Value="12"/>
@@ -5544,6 +5560,7 @@
                                                 <TextBox Text="{Binding Linear, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                                <Border Style="{StaticResource DzDigitRoom}"/>
                                                 <ui:Button Command="{Binding ResetLinearCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetLinear, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
                                             <!-- Stick trackball (#291): mouse stick ONLY (the scroll
@@ -5587,6 +5604,10 @@
                                                         ToolTip="{Binding Pad_StickMomentumGlide_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                 <TextBox Text="{Binding MomentumGlide, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.00}}"
                                                          Style="{StaticResource DzValueEdit}"/>
+                                                <!-- No unit and no raw value: their room is kept, so the
+                                                     box stands in the percent boxes' column. -->
+                                                <TextBlock Text="%" Style="{StaticResource DzPercent}" Visibility="Hidden"/>
+                                                <Border Style="{StaticResource DzDigitRoom}"/>
                                                 <ui:Button Command="{Binding ResetMomentumGlideCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetTouchpadMouseMomentumDecay, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
                                                 </StackPanel>
@@ -6109,14 +6130,17 @@
                                 </controls:FoldCard.HeaderAction>
                                 <StackPanel>
                                     <StackPanel>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
+                                        <!-- The sliders share one value column of 110, which holds Flick
+                                             Time's number and its seconds, so every slider ends at one line
+                                             and every value stands at the column's right. -->
+                                        <controls:SettingRow Grow="True" ValueWidth="110" MinHeight="44">
                                             <TextBlock Text="{Binding Settings_FlickCountsPer360, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickCountsPer360_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding FlickCountsPer360, Mode=TwoWay}" Minimum="100" Maximum="100000" Style="{StaticResource DzSlider}"/>
                                             <TextBox Text="{Binding FlickCountsPer360, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
                                             <reset:SettingResetButton Command="{Binding ResetFlickCountsPer360Command}" SettingLabel="{Binding Settings_FlickCountsPer360, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
+                                        <controls:SettingRow Grow="True" ValueWidth="110" MinHeight="44">
                                             <TextBlock Text="{Binding Settings_FlickTime, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickTime_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <!-- The value the model accepts. A lower ceiling here
@@ -6128,7 +6152,7 @@
                                             <TextBlock Text="{Binding Common_Seconds, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzPercent}"/>
                                             <reset:SettingResetButton Command="{Binding ResetFlickTimeCommand}" SettingLabel="{Binding Settings_FlickTime, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
+                                        <controls:SettingRow Grow="True" ValueWidth="110" MinHeight="44">
                                             <TextBlock Text="{Binding Settings_FlickThreshold, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickThreshold_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding FlickThreshold, Mode=TwoWay}" Minimum="0.1" Maximum="1" Style="{StaticResource DzSlider}"/>
@@ -6148,14 +6172,14 @@
                                             </ComboBox>
                                             <reset:SettingResetButton Command="{Binding ResetFlickSnapModeCommand}" SettingLabel="{Binding Settings_FlickSnapMode, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
+                                        <controls:SettingRow Grow="True" ValueWidth="110" MinHeight="44">
                                             <TextBlock Text="{Binding Settings_FlickSnapStrength, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickSnapStrength_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding FlickSnapStrength, Mode=TwoWay}" Minimum="0" Maximum="1" Style="{StaticResource DzSlider}"/>
                                             <TextBox Text="{Binding FlickSnapStrength, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
                                             <reset:SettingResetButton Command="{Binding ResetFlickSnapStrengthCommand}" SettingLabel="{Binding Settings_FlickSnapStrength, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
+                                        <controls:SettingRow Grow="True" ValueWidth="110" MinHeight="44">
                                             <TextBlock Text="{Binding Settings_FlickForwardDeadzone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickForwardDeadzone_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding FlickForwardDeadzone, Mode=TwoWay}" Minimum="0" Maximum="180" Style="{StaticResource DzSlider}"/>
@@ -6163,14 +6187,14 @@
                                             <TextBlock Text="&#176;" Style="{StaticResource DzPercent}"/>
                                             <reset:SettingResetButton Command="{Binding ResetFlickForwardDeadzoneCommand}" SettingLabel="{Binding Settings_FlickForwardDeadzone, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
+                                        <controls:SettingRow Grow="True" ValueWidth="110" MinHeight="44">
                                             <TextBlock Text="{Binding Settings_FlickSmoothing, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickSmoothing_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding FlickSmoothing, Mode=TwoWay}" Minimum="-1" Maximum="0.5" Style="{StaticResource DzSlider}"/>
                                             <TextBox Text="{Binding FlickSmoothing, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
                                             <reset:SettingResetButton Command="{Binding ResetFlickSmoothingCommand}" SettingLabel="{Binding Settings_FlickSmoothing, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
-                                        <controls:SettingRow Grow="True" MinHeight="44">
+                                        <controls:SettingRow Grow="True" ValueWidth="110" MinHeight="44">
                                             <TextBlock Text="{Binding Settings_FlickRotationOffset, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickRotationOffset_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding FlickRotationOffset, Mode=TwoWay}" Minimum="-180" Maximum="180" Style="{StaticResource DzSlider}"/>
@@ -7153,7 +7177,8 @@
                                                    Style="{StaticResource CardSubsectionTitle}"/>
                                         <controls:SettingRow MinHeight="44">
                                             <TextBlock Text="{Binding Pad_TriggerRouting_Source, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <ComboBox SelectedValue="{Binding LeftTriggerRouteSource, Mode=TwoWay}" SelectedValuePath="Tag" MinWidth="220">
+                                            <ComboBox SelectedValue="{Binding LeftTriggerRouteSource, Mode=TwoWay}" SelectedValuePath="Tag" MinWidth="260"
+                                                      common:ComboBoxWidthBehavior.SizeToItems="True" common:ComboBoxWidthBehavior.WidthGroup="TriggerRoutingCombos">
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_Source_None, Source={x:Static strings:Strings.Instance}}" Tag="None"/>
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_Source_MainLeft, Source={x:Static strings:Strings.Instance}}" Tag="MainLeft"/>
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_Source_MainRight, Source={x:Static strings:Strings.Instance}}" Tag="MainRight"/>
@@ -7165,7 +7190,8 @@
                                         </controls:SettingRow>
                                         <controls:SettingRow MinHeight="44">
                                             <TextBlock Text="{Binding Pad_TriggerRouting_Mode, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <ComboBox SelectedValue="{Binding LeftTriggerRouteMode, Mode=TwoWay}" SelectedValuePath="Tag" MinWidth="220">
+                                            <ComboBox SelectedValue="{Binding LeftTriggerRouteMode, Mode=TwoWay}" SelectedValuePath="Tag" MinWidth="260"
+                                                      common:ComboBoxWidthBehavior.SizeToItems="True" common:ComboBoxWidthBehavior.WidthGroup="TriggerRoutingCombos">
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_Mode_Off, Source={x:Static strings:Strings.Instance}}" Tag="Off"/>
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_Mode_Duplicate, Source={x:Static strings:Strings.Instance}}" Tag="Duplicate"/>
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_Mode_Redirect, Source={x:Static strings:Strings.Instance}}" Tag="Redirect"/>
@@ -7188,7 +7214,7 @@
                                             <Grid VerticalAlignment="Center">
                                                 <ComboBox ItemsSource="{Binding SlotAvailableInputsView}"
                                                           SelectedItem="{Binding LeftTriggerRouteActivatorSelectedInput, Mode=TwoWay}"
-                                                          DisplayMemberPath="DisplayName" MinWidth="220" Padding="4,2"
+                                                          DisplayMemberPath="DisplayName" MinWidth="260" Padding="4,2"
                                                           IsSynchronizedWithCurrentItem="False">
                                                     <ComboBox.GroupStyle>
                                                         <GroupStyle HeaderTemplate="{StaticResource InputGroupHead}"/>
@@ -7221,7 +7247,8 @@
                                                    Visibility="{Binding LeftTriggerRouteActivatorSelectedInput, Converter={StaticResource NullToCollapsedConverter}}"/>
                                         <controls:SettingRow MinHeight="44">
                                             <TextBlock Text="{Binding Pad_TriggerRouting_ActivatorMode, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <ComboBox SelectedValue="{Binding LeftTriggerRouteActivatorMode, Mode=TwoWay}" SelectedValuePath="Tag" MinWidth="220">
+                                            <ComboBox SelectedValue="{Binding LeftTriggerRouteActivatorMode, Mode=TwoWay}" SelectedValuePath="Tag" MinWidth="260"
+                                                      common:ComboBoxWidthBehavior.SizeToItems="True" common:ComboBoxWidthBehavior.WidthGroup="TriggerRoutingCombos">
                                                 <ComboBoxItem Content="{Binding Settings_GyroAimEngageMode_Hold, Source={x:Static strings:Strings.Instance}}" Tag="Hold"/>
                                                 <ComboBoxItem Content="{Binding Settings_GyroAimEngageMode_Toggle, Source={x:Static strings:Strings.Instance}}" Tag="Toggle"/>
                                                 <ComboBoxItem Content="{Binding Settings_GyroAimEngageMode_ReleaseToEngage, Source={x:Static strings:Strings.Instance}}" Tag="ReleaseToEngage"/>
@@ -7241,7 +7268,8 @@
                                                    Style="{StaticResource CardSubsectionTitle}" Margin="0,12,0,6"/>
                                         <controls:SettingRow MinHeight="44">
                                             <TextBlock Text="{Binding Pad_TriggerRouting_Source, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <ComboBox SelectedValue="{Binding RightTriggerRouteSource, Mode=TwoWay}" SelectedValuePath="Tag" MinWidth="220">
+                                            <ComboBox SelectedValue="{Binding RightTriggerRouteSource, Mode=TwoWay}" SelectedValuePath="Tag" MinWidth="260"
+                                                      common:ComboBoxWidthBehavior.SizeToItems="True" common:ComboBoxWidthBehavior.WidthGroup="TriggerRoutingCombos">
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_Source_None, Source={x:Static strings:Strings.Instance}}" Tag="None"/>
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_Source_MainLeft, Source={x:Static strings:Strings.Instance}}" Tag="MainLeft"/>
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_Source_MainRight, Source={x:Static strings:Strings.Instance}}" Tag="MainRight"/>
@@ -7253,7 +7281,8 @@
                                         </controls:SettingRow>
                                         <controls:SettingRow MinHeight="44">
                                             <TextBlock Text="{Binding Pad_TriggerRouting_Mode, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <ComboBox SelectedValue="{Binding RightTriggerRouteMode, Mode=TwoWay}" SelectedValuePath="Tag" MinWidth="220">
+                                            <ComboBox SelectedValue="{Binding RightTriggerRouteMode, Mode=TwoWay}" SelectedValuePath="Tag" MinWidth="260"
+                                                      common:ComboBoxWidthBehavior.SizeToItems="True" common:ComboBoxWidthBehavior.WidthGroup="TriggerRoutingCombos">
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_Mode_Off, Source={x:Static strings:Strings.Instance}}" Tag="Off"/>
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_Mode_Duplicate, Source={x:Static strings:Strings.Instance}}" Tag="Duplicate"/>
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_Mode_Redirect, Source={x:Static strings:Strings.Instance}}" Tag="Redirect"/>
@@ -7276,7 +7305,7 @@
                                             <Grid VerticalAlignment="Center">
                                                 <ComboBox ItemsSource="{Binding SlotAvailableInputsView}"
                                                           SelectedItem="{Binding RightTriggerRouteActivatorSelectedInput, Mode=TwoWay}"
-                                                          DisplayMemberPath="DisplayName" MinWidth="220" Padding="4,2"
+                                                          DisplayMemberPath="DisplayName" MinWidth="260" Padding="4,2"
                                                           IsSynchronizedWithCurrentItem="False">
                                                     <ComboBox.GroupStyle>
                                                         <GroupStyle HeaderTemplate="{StaticResource InputGroupHead}"/>
@@ -7309,7 +7338,8 @@
                                                    Visibility="{Binding RightTriggerRouteActivatorSelectedInput, Converter={StaticResource NullToCollapsedConverter}}"/>
                                         <controls:SettingRow MinHeight="44">
                                             <TextBlock Text="{Binding Pad_TriggerRouting_ActivatorMode, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                            <ComboBox SelectedValue="{Binding RightTriggerRouteActivatorMode, Mode=TwoWay}" SelectedValuePath="Tag" MinWidth="220">
+                                            <ComboBox SelectedValue="{Binding RightTriggerRouteActivatorMode, Mode=TwoWay}" SelectedValuePath="Tag" MinWidth="260"
+                                                      common:ComboBoxWidthBehavior.SizeToItems="True" common:ComboBoxWidthBehavior.WidthGroup="TriggerRoutingCombos">
                                                 <ComboBoxItem Content="{Binding Settings_GyroAimEngageMode_Hold, Source={x:Static strings:Strings.Instance}}" Tag="Hold"/>
                                                 <ComboBoxItem Content="{Binding Settings_GyroAimEngageMode_Toggle, Source={x:Static strings:Strings.Instance}}" Tag="Toggle"/>
                                                 <ComboBoxItem Content="{Binding Settings_GyroAimEngageMode_ReleaseToEngage, Source={x:Static strings:Strings.Instance}}" Tag="ReleaseToEngage"/>
@@ -9198,6 +9228,20 @@
                                                      focus and the list lets Tab through, so Tab lands on
                                                      each check box, which draws the focus ring, and
                                                      Space ticks it. -->
+                                                <!-- The list scrolls in the library's dynamic scroll view, whose
+                                                     bar the app draws with its track at rest (App.xaml), as an open
+                                                     picker's list does. The list's own scroll view faded its track
+                                                     out and left only the thumb, a few pixels tall over 117
+                                                     buttons, a dot beside the first one (seen in the 6.1.0
+                                                     screenshots). The bar stands over the list's right edge, so
+                                                     the buttons keep 16 clear of it. -->
+                                                <ListBox.Template>
+                                                    <ControlTemplate TargetType="ListBox">
+                                                        <ui:DynamicScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                            <ItemsPresenter Margin="0,0,16,0"/>
+                                                        </ui:DynamicScrollViewer>
+                                                    </ControlTemplate>
+                                                </ListBox.Template>
                                                 <ListBox.ItemContainerStyle>
                                                     <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
                                                         <Setter Property="Focusable" Value="False"/>
@@ -12144,7 +12188,13 @@
                                              Widths, measured (tools/combomeasure): the
                                              widest option is the Spanish last one at
                                              525.33px, so 534 leaves about 9px of slack, as
-                                             the Base Color card's pickers have. The label
+                                             the Base Color card's pickers have. That is the
+                                             cap until the page is shown. The page then caps
+                                             the picker at its widest option in the language
+                                             (PadPage.SizeLightingHold), since a row asks for
+                                             its picker's cap: with 534 in English its reset
+                                             stood about 90 right of the card's other resets
+                                             (seen in the 6.1.0 screenshots). The label
                                              takes the section's label column (DzLabel, 170
                                              wide), so the picker starts where every row's
                                              control starts.
@@ -13192,17 +13242,17 @@
                                                             </DockPanel>
                                                             <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Grid.Column="2" Margin="0,0,6,0">
                                                                 <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Command="{Binding ResetSettingCommand}" CommandParameter="FrequencyHz" SettingLabel="{Binding Pad_AT_Frequency, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_EqBandVm_FrequencyHz_11948"/>
-                                                                <TextBox TabIndex="0"
+                                                                <TextBox TabIndex="0" VerticalAlignment="Center" VerticalContentAlignment="Center"
                                                                          Text="{Binding FrequencyHz, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat=0.##}"/>
                                                             </DockPanel>
                                                             <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Grid.Column="3" Margin="0,0,6,0">
                                                                 <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Command="{Binding ResetSettingCommand}" CommandParameter="GainDb" SettingLabel="{Binding Pad_Audio_EqCol_Gain, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_EqBandVm_GainDb_11950"/>
-                                                                <TextBox TabIndex="0"
+                                                                <TextBox TabIndex="0" VerticalAlignment="Center" VerticalContentAlignment="Center"
                                                                          Text="{Binding GainDb, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat=0.##}"/>
                                                             </DockPanel>
                                                             <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Grid.Column="4" Margin="0,0,6,0">
                                                                 <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Command="{Binding ResetSettingCommand}" CommandParameter="Q" SettingLabel="{Binding Pad_Audio_EqCol_Q, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_EqBandVm_Q_11952"/>
-                                                                <TextBox TabIndex="0"
+                                                                <TextBox TabIndex="0" VerticalAlignment="Center" VerticalContentAlignment="Center"
                                                                          Text="{Binding Q, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat=0.###}"/>
                                                             </DockPanel>
                                                             <ui:Button AutomationProperties.Name="{Binding Pad_Audio_EqRemove, Source={x:Static strings:Strings.Instance}}" Grid.Column="5" HorizontalAlignment="Left" Padding="6,2"
@@ -16441,7 +16491,7 @@
                                         </ToolTip>
                                     </TextBlock.ToolTip>
                                 </TextBlock>
-                                    <ComboBox VerticalAlignment="Center" MinWidth="200" ItemsSource="{Binding KindOptions}"
+                                    <ComboBox VerticalAlignment="Center" MinWidth="260" ItemsSource="{Binding KindOptions}"
                                               common:ComboBoxWidthBehavior.SizeToItems="True"
                                               common:ComboBoxWidthBehavior.WidthGroup="MenuSettingCombos"
                                               ToolTip="{Binding Menu_Style_Tip, Source={x:Static strings:Strings.Instance}}"
@@ -16452,7 +16502,7 @@
                             <!-- Keyboard (#566): how the keys are laid out and picked. -->
                             <controls:FlexLinePanel Style="{DynamicResource RowOptionLine}" Visibility="{Binding IsKeyboard, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding Menu_KeyboardLayout, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding Menu_KeyboardLayout_Tip, Source={x:Static strings:Strings.Instance}}"/>
-                                    <ComboBox VerticalAlignment="Center" MinWidth="200" ItemsSource="{Binding KeyboardLayoutOptions}"
+                                    <ComboBox VerticalAlignment="Center" MinWidth="260" ItemsSource="{Binding KeyboardLayoutOptions}"
                                               common:ComboBoxWidthBehavior.SizeToItems="True"
                                               common:ComboBoxWidthBehavior.WidthGroup="MenuSettingCombos"
                                               ToolTip="{Binding Menu_KeyboardLayout_Tip, Source={x:Static strings:Strings.Instance}}"
@@ -16521,7 +16571,7 @@
                                  as On Release. -->
                             <controls:FlexLinePanel Style="{DynamicResource RowOptionLine}" Visibility="{Binding ShowsOpensOnRow, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding Menu_Keyboard_OpenPress, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding OpenPressTip}"/>
-                                    <ComboBox VerticalAlignment="Center" MinWidth="200" ItemsSource="{Binding OpenPressOptions}"
+                                    <ComboBox VerticalAlignment="Center" MinWidth="260" ItemsSource="{Binding OpenPressOptions}"
                                               common:ComboBoxWidthBehavior.SizeToItems="True"
                                               common:ComboBoxWidthBehavior.WidthGroup="MenuSettingCombos"
                                               ToolTip="{Binding OpenPressTip}"
@@ -16573,7 +16623,7 @@
                                         </ToolTip>
                                     </TextBlock.ToolTip>
                                 </TextBlock>
-                                    <ComboBox MinHeight="36" VerticalAlignment="Center" MinWidth="200" ItemsSource="{Binding HostOptions}"
+                                    <ComboBox MinHeight="36" VerticalAlignment="Center" MinWidth="260" ItemsSource="{Binding HostOptions}"
                                               common:ComboBoxWidthBehavior.SizeToItems="True"
                                               common:ComboBoxWidthBehavior.WidthGroup="MenuSettingCombos"
                                               ToolTip="{Binding HostInputTip}"
@@ -16787,7 +16837,7 @@
                                  the whole pad (#566). -->
                             <controls:FlexLinePanel Style="{DynamicResource RowOptionLine}" Visibility="{Binding ShowsHostHalfRow, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding Menu_HostHalf, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding Menu_HostHalf_Tip, Source={x:Static strings:Strings.Instance}}"/>
-                                    <ComboBox VerticalAlignment="Center" MinWidth="200" ItemsSource="{Binding HostHalfOptions}"
+                                    <ComboBox VerticalAlignment="Center" MinWidth="260" ItemsSource="{Binding HostHalfOptions}"
                                               common:ComboBoxWidthBehavior.SizeToItems="True"
                                               common:ComboBoxWidthBehavior.WidthGroup="MenuSettingCombos"
                                               ToolTip="{Binding Menu_HostHalf_Tip, Source={x:Static strings:Strings.Instance}}"
@@ -17124,7 +17174,7 @@
                                          never replaced, so the width behavior's ItemsSource
                                          watch would never fire. The version counter tells
                                          it when labels changed under a stable identity. -->
-                                    <ComboBox VerticalAlignment="Center" MinWidth="200" ItemsSource="{Binding LayerChoices}"
+                                    <ComboBox VerticalAlignment="Center" MinWidth="260" ItemsSource="{Binding LayerChoices}"
                                               common:ComboBoxWidthBehavior.SizeToItems="True"
                                               common:ComboBoxWidthBehavior.WidthGroup="MenuSettingCombos"
                                               common:ComboBoxWidthBehavior.ItemsVersion="{Binding LayerChoicesVersion}"
@@ -17188,7 +17238,7 @@
                             <!-- Fire mode -->
                             <controls:FlexLinePanel Style="{DynamicResource RowOptionLine}" Visibility="{Binding IsCellMenu, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding Menu_FireMode, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding Menu_FireMode_Tip, Source={x:Static strings:Strings.Instance}}"/>
-                                    <ComboBox VerticalAlignment="Center" MinWidth="200" ItemsSource="{Binding FireOptions}"
+                                    <ComboBox VerticalAlignment="Center" MinWidth="260" ItemsSource="{Binding FireOptions}"
                                               common:ComboBoxWidthBehavior.SizeToItems="True"
                                               common:ComboBoxWidthBehavior.WidthGroup="MenuSettingCombos"
                                               ToolTip="{Binding Menu_FireMode_Tip, Source={x:Static strings:Strings.Instance}}"

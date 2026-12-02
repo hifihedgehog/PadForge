@@ -799,8 +799,9 @@ namespace PadForge.Views
 
         /// <summary>Places a column's chips, each beside its control where
         /// it can stand, clear of the chips around it and of the buttons in
-        /// the picture's corner (<see cref="LegendColumn.Tops"/>), and
-        /// draws each chip's leader to its control.</summary>
+        /// the picture's corner (<see cref="LegendColumn.Tops"/>), in an
+        /// order where no two leaders cross (<see cref="LegendColumn.Order"/>),
+        /// and draws each chip's leader to its control.</summary>
         private void LayoutAnnotationColumn(List<AnnotationChip> chips, bool leftSide, double w, double h)
         {
             if (chips.Count == 0)
@@ -808,38 +809,41 @@ namespace PadForge.Views
 
             chips.Sort((a, b) => a.Projected.Y.CompareTo(b.Projected.Y));
 
-            var anchors = new double[chips.Count];
-            for (int i = 0; i < anchors.Length; i++)
-                anchors[i] = chips[i].Projected.Y;
-            double[] y = LegendColumn.Tops(anchors, h, CornerBottom());
-
+            var heights = new double[chips.Count];
+            var anchors = new Point[chips.Count];
+            var ends = new double[chips.Count];
             var measureBounds = new Size(double.PositiveInfinity, double.PositiveInfinity);
             for (int i = 0; i < chips.Count; i++)
             {
                 var chip = chips[i];
-                Canvas.SetTop(chip.Border, y[i]);
-
-                double nearEdgeX;
+                heights[i] = chip.Projected.Y;
+                anchors[i] = chip.Projected;
                 chip.Border.Measure(measureBounds);
                 double chipWidth = chip.Border.DesiredSize.Width;
+                ends[i] = leftSide ? AnnotationEdgeMargin + chipWidth : w - AnnotationEdgeMargin - chipWidth;
+            }
+            double[] y = LegendColumn.Tops(heights, h, CornerBottom());
+            int[] order = LegendColumn.Order(anchors, ends, y);
+
+            for (int place = 0; place < chips.Count; place++)
+            {
+                var chip = chips[order[place]];
+                Canvas.SetTop(chip.Border, y[place]);
                 if (leftSide)
                 {
                     chip.Border.ClearValue(Canvas.RightProperty);
                     Canvas.SetLeft(chip.Border, AnnotationEdgeMargin);
-                    nearEdgeX = AnnotationEdgeMargin + chipWidth;
                 }
                 else
                 {
                     chip.Border.ClearValue(Canvas.LeftProperty);
                     Canvas.SetRight(chip.Border, AnnotationEdgeMargin);
-                    nearEdgeX = w - AnnotationEdgeMargin - chipWidth;
                 }
 
-                double midY = y[i] + AnnotationChipHeight / 2;
                 chip.Leader.X1 = chip.Projected.X;
                 chip.Leader.Y1 = chip.Projected.Y;
-                chip.Leader.X2 = nearEdgeX;
-                chip.Leader.Y2 = midY;
+                chip.Leader.X2 = ends[order[place]];
+                chip.Leader.Y2 = y[place] + AnnotationChipHeight / 2;
             }
         }
 

@@ -205,5 +205,48 @@ namespace PadForge.Tests
                 }
             }, TimeSpan.FromMinutes(2), "the MIDI language test timed out");
         }
+
+        /// <summary>The four arrow keys draw one triangle turned four ways.
+        /// Left and Right were the half-height pointers (U+25C4, U+25BA), 20
+        /// by 10 pixels beside Up's 22 by 19 (seen in the 6.1.0 screenshots).
+        /// Measured as drawn in the body face: a left or right triangle is an
+        /// up triangle turned, within a fifth.</summary>
+        [Fact]
+        public void TheArrowKeysDrawOneTriangleTurnedFourWays()
+        {
+            string family = (string)System.Xml.Linq.XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "App.xaml")).Descendants()
+                .Single(e => e.Name.LocalName == "FontFamily" && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "BodyFontFamily"));
+            var face = new Typeface(new FontFamily(family), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
+            Rect Ink(string glyph) => new FormattedText(glyph, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, face, 100, Brushes.Black, 1.0)
+                .BuildGeometry(new Point()).Bounds;
+
+            Assert.Equal(("▲", "▼"), (KBMPreviewView.ShortLegend(0x26), KBMPreviewView.ShortLegend(0x28)));
+            var up = Ink(KBMPreviewView.ShortLegend(0x26));
+            foreach (int vk in new[] { 0x25, 0x27 })
+            {
+                var side = Ink(KBMPreviewView.ShortLegend(vk));
+                Assert.True(Math.Abs(side.Width - up.Height) < up.Height / 5, $"key {vk:X2} is {side.Width} wide, Up {up.Height} tall");
+                Assert.True(Math.Abs(side.Height - up.Width) < up.Width / 5, $"key {vk:X2} is {side.Height} tall, Up {up.Width} wide");
+            }
+
+            // The Devices page's keyboard writes the same four.
+            var keys = KeyboardKeyItem.BuildLayout();
+            foreach (int vk in new[] { 0x25, 0x26, 0x27, 0x28 })
+                Assert.Equal(KBMPreviewView.ShortLegend(vk), keys.Single(k => k.VKeyIndex == vk).Label);
+        }
+
+        /// <summary>A black key stands on the keyboard. A range that ends on
+        /// a black key drew it half past the last white key (A#4 past A4,
+        /// seen in the 6.1.0 screenshots), and one that starts on a black key
+        /// drew it half before the first.</summary>
+        [Fact]
+        public void ABlackKeyStandsOnTheKeyboard()
+        {
+            // Whites 28 wide from 12, the last ending at 152. A black key is 18.
+            Assert.Equal(134, MidiPreviewView.BlackKeyLeft(152 - 9, 12, 152));
+            Assert.Equal(12, MidiPreviewView.BlackKeyLeft(12 - 9, 12, 152));
+            Assert.Equal(31, MidiPreviewView.BlackKeyLeft(31, 12, 152));
+            Assert.Contains("bx = BlackKeyLeft(bx, startX, wx);", ExtrasPageTests.RepoText("PadForge.App", "Views", "MidiPreviewView.xaml.cs"));
+        }
     }
 }

@@ -268,6 +268,44 @@ namespace PadForge.Views
                 captions.Add(text.WidthIncludingTrailingWhitespace);
             }
             SticksSectionScroll.Resources["StickLiveLeast"] = StickLiveLeast(captions);
+            SizeLightingHold();
+        }
+
+        /// <summary>A closed picker's box around its words: its inset, its
+        /// arrow and its edges (ComboBoxWidthBehavior's measure), and 8 of
+        /// slack, as the Base Color card's pickers keep.</summary>
+        internal const double PickerChrome = 52, PickerSlack = 8;
+
+        /// <summary>The Lighting Hold picker's cap for options of these
+        /// widths: the widest, its box and the slack.</summary>
+        internal static double LightingHoldCap(IEnumerable<double> optionWidths)
+        {
+            double widest = 0;
+            foreach (double width in optionWidths) widest = Math.Max(widest, width);
+            return Math.Ceiling(widest) + PickerChrome + PickerSlack;
+        }
+
+        /// <summary>Caps the Lighting Hold picker at its widest option in the
+        /// language. A row asks for its picker's cap, and the markup's 534,
+        /// which holds the Spanish last option, put the row's reset about 90
+        /// right of the card's other resets in English (seen in the 6.1.0
+        /// screenshots). The picker still gives way in a narrow card. It
+        /// runs with SizeFirstRows, when the page is shown and when the
+        /// language changes.</summary>
+        private void SizeLightingHold()
+        {
+            var s = Strings.Instance;
+            var picker = PeripheralClaimLevelPicker;
+            var typeface = new Typeface(picker.FontFamily, picker.FontStyle, picker.FontWeight, picker.FontStretch);
+            double dip = VisualTreeHelper.GetDpi(this).PixelsPerDip;
+            var widths = new List<double>();
+            foreach (string option in new[] { s.Pad_Lighting_ClaimLevel_Colors, s.Pad_Lighting_ClaimLevel_Power, s.Pad_Lighting_ClaimLevel_HostMode })
+            {
+                if (string.IsNullOrEmpty(option)) continue;
+                widths.Add(new FormattedText(option, CultureInfo.CurrentUICulture, FlowDirection, typeface, picker.FontSize, Brushes.Black, dip)
+                    .WidthIncludingTrailingWhitespace);
+            }
+            if (widths.Count > 0) picker.MaxWidth = LightingHoldCap(widths);
         }
 
         // ─────────────────────────────────────────────

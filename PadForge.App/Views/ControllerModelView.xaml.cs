@@ -150,8 +150,13 @@ namespace PadForge.Views
             Loaded += (s, e) => _frames.Wanted = true;
             Unloaded += (s, e) => _frames.Wanted = false;
             // The glow is a material made from the accent, so a look put on
-            // while the model shows makes it again in the new accent (#591).
-            PadForge.Common.Themes.ThemeTokens.Follow(this, () => _currentModel?.RetintAccentHighlights());
+            // while the model shows makes it again in the new accent (#591),
+            // the touchpad click's with the rest.
+            PadForge.Common.Themes.ThemeTokens.Follow(this, () =>
+            {
+                _currentModel?.RetintAccentHighlights();
+                RetintTouchpadHighlight();
+            });
 
             // Order matters: scale first so it applies in the model's local
             // frame, then yaw/pitch rotate the scaled model around its
@@ -441,12 +446,7 @@ namespace PadForge.Views
 
             if (_currentModel?.Touchpad == null) return;
 
-            var accent = ResolveAccentColor();
-            // Fully opaque: the HC-era 0xC0 alpha let the interior geometry
-            // (motors, shell backs) show through the pressed pad on the
-            // hado meshes. Solid accent matches every other pressed button.
-            _touchpadHighlightMaterial = new DiffuseMaterial(
-                new SolidColorBrush(Color.FromArgb(0xFF, accent.R, accent.G, accent.B)));
+            _touchpadHighlightMaterial = MakeTouchpadHighlight();
 
             (_touchpadFinger0Visual, _touchpadFinger0Transform) = CreateFingerSphere(
                 Color.FromArgb(0xE6, 0xFF, 0x66, 0x00));   // orange — matches the 2D dot
@@ -455,6 +455,31 @@ namespace PadForge.Views
 
             ModelVisual3D.Children.Add(_touchpadFinger0Visual);
             ModelVisual3D.Children.Add(_touchpadFinger1Visual);
+        }
+
+        private static DiffuseMaterial MakeTouchpadHighlight()
+        {
+            var accent = ResolveAccentColor();
+            // Fully opaque: the HC-era 0xC0 alpha let the interior geometry
+            // (motors, shell backs) show through the pressed pad on the
+            // hado meshes. Solid accent matches every other pressed button.
+            return new DiffuseMaterial(
+                new SolidColorBrush(Color.FromArgb(0xFF, accent.R, accent.G, accent.B)));
+        }
+
+        /// <summary>Makes the touchpad click's highlight again in the accent
+        /// in force, and puts it on the touchpad while the click is held.</summary>
+        private void RetintTouchpadHighlight()
+        {
+            if (_touchpadHighlightMaterial == null) return;
+            _touchpadHighlightMaterial = MakeTouchpadHighlight();
+            if (_touchpadCurrentlyHighlighted
+                && _currentModel?.Touchpad?.Children.Count > 0
+                && _currentModel.Touchpad.Children[0] is GeometryModel3D geo)
+            {
+                geo.Material = _touchpadHighlightMaterial;
+                geo.BackMaterial = _touchpadHighlightMaterial;
+            }
         }
 
         private static (ModelVisual3D visual, TranslateTransform3D transform) CreateFingerSphere(Color color)

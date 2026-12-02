@@ -331,6 +331,45 @@ namespace PadForge.Tests
                 }
             }, Limit, "the schematic test timed out");
         }
+        /// <summary>A held touchpad click on a DualSense model takes the new
+        /// accent with every other highlight when a look is put on.</summary>
+        [Fact]
+        public void AHeldTouchpadClickFollowsALookChange()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                try
+                {
+                    ThemeManager.Apply(2, null);
+                    var view = new ControllerModelView();
+                    var model = ControllerModelBase.Create("DualSense", null, false);
+                    const BindingFlags Own = BindingFlags.Instance | BindingFlags.NonPublic;
+                    typeof(ControllerModelView).GetField("_currentModel", Own).SetValue(view, model);
+                    typeof(ControllerModelView).GetMethod("BuildTouchpadFingerVisuals", Own).Invoke(view, null);
+                    Load(view, 400, 300);
+
+                    // The click held, as UpdateTouchpadPreview3D lights it.
+                    var pad = (GeometryModel3D)model.Touchpad.Children[0];
+                    var held = (Material)typeof(ControllerModelView).GetField("_touchpadHighlightMaterial", Own).GetValue(view);
+                    pad.Material = held;
+                    pad.BackMaterial = held;
+                    typeof(ControllerModelView).GetField("_touchpadCurrentlyHighlighted", Own).SetValue(view, true);
+                    Color Lit() => ((SolidColorBrush)((DiffuseMaterial)pad.Material).Brush).Color;
+                    Assert.Equal(EmberTheme.Accent, Lit());
+
+                    ToNightRun();
+                    Color accent = (Color)app.FindResource("SystemAccentColorPrimary");
+                    Assert.NotEqual(EmberTheme.Accent, accent);
+                    Assert.Equal(accent, Lit());
+                    Assert.Same(pad.Material, pad.BackMaterial);
+                }
+                finally
+                {
+                    BackToStock();
+                }
+            }, Limit, "the touchpad click test timed out");
+        }
+
         [Fact]
         public void TheModelsGlowFollowsALookChange()
         {

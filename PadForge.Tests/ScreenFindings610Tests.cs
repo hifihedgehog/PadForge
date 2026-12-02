@@ -63,10 +63,30 @@ namespace PadForge.Tests
             Assert.Empty(sentence);
         }
 
+        /// <summary>A switch on a source's line is named in Title Case, as
+        /// Sticky, Flip Output and Start Where Steering Began are. The
+        /// relative axis switch read "This axis moves relatively" (seen in
+        /// the 6.1.0 screenshots).</summary>
+        [Fact]
+        public void EverySwitchOnASourcesLineIsNamedInTitleCase()
+        {
+            var english = English();
+            var page = XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "Views", "PadPage.xaml"));
+            var labels = page.Descendants().Where(e => e.Name.LocalName == "StackPanel" && (string)e.Attribute("Style") == "{StaticResource LineGroup}"
+                    && e.Elements().Any(c => c.Name.LocalName == "CheckBox" && (string)c.Attribute("Style") == "{StaticResource SwitchCheckBox}"))
+                .Select(g => g.Elements().FirstOrDefault(c => c.Name.LocalName == "TextBlock" && (string)c.Attribute("Style") == "{StaticResource LineLabel}"))
+                .Where(t => t != null)
+                .Select(t => Regex.Match((string)t.Attribute("Text") ?? "", @"^\{Binding (\w+),").Groups[1].Value)
+                .Where(k => k.Length > 0).Distinct().ToList();
+            Assert.True(labels.Count >= 5, labels.Count + " switch labels");
+            Assert.Empty(labels.Where(k => LowerWords(english[k]).Any()).Select(k => k + " = " + english[k]));
+        }
+
         [Theory]
         [InlineData("Mapping_AnyDevice")]
         [InlineData("Menu_ClickDefault")]
         [InlineData("Menu_NotRecorded")]
+        [InlineData("Macro_None")]
         public void APickersEmptyLineOpensLikeATitle(string key)
         {
             string value = English()[key];
@@ -247,6 +267,39 @@ namespace PadForge.Tests
                 }
                 finally { dialog.Close(); }
             }, TimeSpan.FromMinutes(2), "The starters scroll bar test timed out.");
+        }
+
+        [Fact]
+        public void TheWorkshopConfigsScrollBarStandsBesideThePickedConfig()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var panel = new CommunityConfigsPanel();
+                var window = new Window
+                {
+                    Content = panel, Width = 1100, Height = 520, ShowActivated = false, ShowInTaskbar = false,
+                    Left = -10000, Top = -10000, WindowStyle = WindowStyle.None,
+                };
+                try
+                {
+                    ((UIElement)panel.FindName("ConfigsColumn")).Visibility = Visibility.Visible;
+                    ((UIElement)panel.FindName("ColdPanel")).Visibility = Visibility.Collapsed;
+                    for (int i = 0; i < 20; i++)
+                        panel.Configs.Add(new WorkshopConfigItem
+                        {
+                            FileId = (ulong)(i + 1), Title = "Config " + i.ToString(CultureInfo.InvariantCulture),
+                            Tags = new List<WorkshopTagChipItem>(),
+                        });
+                    window.Show();
+                    Settle(window);
+                    var list = (ListBox)panel.FindName("ConfigList");
+                    list.SelectedIndex = 0;
+                    Settle(window);
+                    var (rowRight, barLeft) = Edges(list);
+                    Assert.True(rowRight <= barLeft + 0.01, $"the picked config ends at {rowRight:0.0}, under the scroll bar from {barLeft:0.0}");
+                }
+                finally { window.Close(); }
+            }, TimeSpan.FromMinutes(2), "The Workshop configs scroll bar test timed out.");
         }
     }
 

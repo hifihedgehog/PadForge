@@ -2696,7 +2696,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Macro_RecordTrigger" xml:space="preserve"><value>Record Trigger</value></data>
   <data name="Macro_NotSet" xml:space="preserve"><value>Not set. Click Record.</value></data>
   <data name="Macro_Btn_Format" xml:space="preserve"><value>Btn {0}</value></data>
-  <data name="Macro_None" xml:space="preserve"><value>(none)</value></data>
+  <data name="Macro_None" xml:space="preserve"><value>(None)</value></data>
   <data name="Macro_DeviceAxis_Format" xml:space="preserve"><value>Device Axis {0}</value></data>
   <data name="Macro_UnknownAction" xml:space="preserve"><value>Unknown action</value></data>
   <data name="Macro_POV_Format" xml:space="preserve"><value>POV {0} {1}</value></data>

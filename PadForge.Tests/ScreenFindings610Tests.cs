@@ -67,6 +67,7 @@ namespace PadForge.Tests
         [InlineData("Mapping_AnyDevice")]
         [InlineData("Menu_ClickDefault")]
         [InlineData("Menu_NotRecorded")]
+        [InlineData("Macro_None")]
         public void APickersEmptyLineOpensLikeATitle(string key)
         {
             string value = English()[key];

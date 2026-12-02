@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>ඉතිරි වේ: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>කියවිය නොහැකි විය: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>ඉවත් කර නැත: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ඉවත් කෙරිණි</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>රඳවා ගැනිණි</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ඉවත් කෙරේ</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>රැඳේ</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>කියවිය නොහැකි විය</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>ඉවත් නොකෙරිණි</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>උපාංගය</value></data>
@@ -1824,7 +1824,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>වම් ට්‍රිගරය යළි සකසන්න</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>දකුණු ට්‍රිගරය යළි සකසන්න</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ශ්‍රව්‍ය බාස් ට්‍රිගර කම්පනය</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>පද්ධති ශ්‍රව්‍යයේ බාස් මගින් ට්‍රිගර කම්පනය</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ශ්‍රව්‍යයේ බාස් මගින් ට්‍රිගර කම්පනය</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>පද්ධති ශ්‍රව්‍යයේ බාස් මඟින් ට්‍රිගර මෝටර ධාවනය කරන්න. ක්‍රීඩාව මඟින් පාලනය වන ට්‍රිගර බලය සක්‍රියව ඇති අතරතුර එය මෙය අභිබවා යයි.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ශ්‍රව්‍යයෙන් ට්‍රිගර මෝටර ධාවනය කරන්න</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>සංවේදීතාව</value></data>
@@ -6535,7 +6535,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>විවෘත කරන්නේ</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>මෙම ස්ලොට් එකට පවරා ඇති උපාංගයක ඕනෑම ආදානයක්, ටච්පෑඩ් ඉංගිතයක් හෝ මෙනු කොටුවක් ද ඇතුළුව, හෝ එකට ඔබාගෙන සිටින ආදාන දෙකක්. යතුරුපුවරු පාලනයක් ද එය භාවිත නොකරන්නේ නම්, එම ආදානයම යතුරුපුවරුව වසයි. හිස් නම් කිසිදු ආදානයක් එය විවෘත නොකරයි.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>විවෘත කරන ආදානය යළි සකසන්න</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>පාඨ පෙට්ටියක් තේරූ විට විවෘත කරන්න</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>පාඨ පෙට්ටි සඳහා විවෘත කරන්න</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows යෙදුම් සහ බ්‍රවුසරවල, බොත්තමක් නොමැතිව. ක්‍රීඩා තමන්ගේම පාඨ පෙට්ටි අඳින නිසා, ක්‍රීඩාවක් තුළ එය විවෘත වන්නේ ඉහත ආදානයෙන්, හෝ “ස්ථරය මෙනුව විවෘතව තබයි” සක්‍රිය විට එහි ස්ථරයෙනි.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-පෑඩ්</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>මුහුණත බොත්තම්</value></data>

@@ -698,8 +698,8 @@ Ang kopya sa miaging bersyon anaa niini nga folder: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Magpabilin: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Dili mabasa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Wala matangtang: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Natangtang</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Gitipigan</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Tangtangon</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Magpabilin</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Wala mabasa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Wala matangtang</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Device</value></data>
@@ -1263,7 +1263,7 @@ Ang kopya sa miaging bersyon anaa niini nga folder: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>I-reset ang wala nga trigger</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>I-reset ang tuo nga trigger</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Trigger rumble gikan sa bass sa audio</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble gikan sa bass sa audio sa sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble gikan sa bass sa audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Padaganon ang mga motor sa trigger gikan sa bass sa audio sa sistema. Ang pwersa sa trigger gikan sa dula mopuli samtang aktibo kini.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Padaganon ang mga motor sa trigger gikan sa audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensitivity</value></data>
@@ -6096,7 +6096,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Moabli gamit ang</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bisan unsang input sa device nga na-assign niini nga slot, apil ang gesture sa touchpad o cell sa menu, o duha nga dungan gikuptan. Ang samang input mosira sa keyboard, gawas kon gigamit usab kini sa usa ka control sa keyboard. Kon walay sulod, walay input nga moabli niini.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset ang Moabli gamit ang</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Moabli kon mapili ang text box</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ablihi para sa mga text box</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Sa mga app sa Windows ug sa mga browser, walay button. Ang mga dula nagdrowing sa ilang kaugalingong text box, busa sa dula moabli kini gamit ang input sa ibabaw, o gamit ang layer niini kon naka-on ang “Ang layer magpabiling abli sa menu”.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Mga face button</value></data>

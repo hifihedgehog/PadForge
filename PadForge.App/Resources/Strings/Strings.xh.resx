@@ -506,8 +506,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Iyahlala: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Akukwazekanga ukuyifunda: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ayisuswanga: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Isusiwe</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Igciniwe</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Iza kususwa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Iyahlala</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Ayifundwanga</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ayisuswanga</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Isixhobo</value></data>
@@ -3765,7 +3765,7 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Ithumela ukungcangcazela kweemoto eziphambili kwii-trigger</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Hambisa iimoto eziphambili zokungcangcazela kwijelo le-trigger, i-trigger enye ngexesha. Isebenza nokungcangcazela kwe-XInput ne-force feedback. Isiqalisi singayilawula ukuze i-trigger ingcangcazele kuphela ngelixa ubambe iqhosha.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Seta kwakhona ukuhanjiswa kwe-trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ukungcangcazela kwe-trigger okuvela kwi-bass yesandi senkqubo</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ukungcangcazela kwe-trigger okuvela kwi-bass yesandi</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Qhuba iimoto ze-trigger nge-bass yesandi senkqubo. Amandla e-trigger aqhutywa ngumdlalo athatha indawo ngelixa esebenza.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Qhuba iimoto ze-trigger ngesandi</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Ii-deadzone zokuthambeka, Ukuma kwesilawuli</value></data>
@@ -5270,4 +5270,5 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Amandla okubetha okuncinci ngakunye. Ku-100% i-Steam Controller 2026 ibetha ngamandla njengoko isenza ngokwayo. Kwi-DualSense okanye kwi-DualShock 4, ukubetha kwabelana ngee-motor nokungcangcazela komdlalo, kwaye kudlala okona kunamandla kwezi zimbini.</value></data>
   <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Isixhobo sokudlala esifumana iithowuni zokungcangcazela. Okungagqibekanga kwenkqubo kulandela isixhobo sokudlala esingagqibekanga se-Windows. Ukuba isixhobo esikhethiweyo siyanyamalala, isandi sihlala sicimile de sibuye.</value></data>
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ii-tick ze-haptic zokuswayipha, amandla e-tick ne-click ze-touchpad kunye nokuba yeyiphi iphedi edlalwa kuyo umyalelo ngamnye we-haptic, iibit zamaqhosha e-report 0x42, umyalelo wokucima, kunye ne-relay ye-dongle, kufundwe kwi-libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ne-SteamlessController (MIT). Uxwebhu kuphela, akukho khowudi ye-GPL okanye ye-AGPL ithunyelwayo.</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Vula kwiibhokisi zokubhala</value></data>
 </root>

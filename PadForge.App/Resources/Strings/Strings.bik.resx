@@ -240,8 +240,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Nagdadanay: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Dai nabasa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Dai nahali: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Hinali</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Itinago</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Hahalion</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Nagdadanay</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Dai nabasa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Dai nahali</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Device</value></data>
@@ -3804,7 +3804,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Ipinapadara an rumble kan mga pangenot na motor sa mga trigger</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Ipaagi an mga pangenot na rumble motor sa channel kan trigger, sarong trigger kada beses. Naghihiro sa XInput rumble asin force feedback. Puedeng pugulan ini kan activator tanganing mag-buzz sana an trigger mientras kapot mo an sarong button.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>I-reset an routing kan trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble kan trigger gikan sa bass kan audio kan sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble hale sa bass kan audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Paandaron an mga motor kan trigger gamit an bass kan audio kan sistema. An trigger force na hale sa game an nasusunod mientras aktibo ini.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Paandaron an mga motor kan trigger hale sa audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Mga deadzone kan pagkiling, Oryentasyon kan controller</value></data>
@@ -5830,4 +5830,5 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>Nagtatao nin sarong click kun pinipindot pasaod an pad na ini asin saro kun binubuhian. Naka-off sa default.</value></data>
   <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Kusog kan click</value></data>
   <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Kusog kan kada click. Sa 100%, an click kan Steam Controller 2026 kasingkusog kan sadiri niyang click. Sa DualSense o DualShock 4, kahiras kan click an rumble kan laro sa mga motor, asin an mas makusog sa duwa an mararamdaman.</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bukasan para sa mga kahon nin teksto</value></data>
 </root>

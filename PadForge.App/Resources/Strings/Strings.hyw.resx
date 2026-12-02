@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Կը մնայ: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Կարելի չեղաւ կարդալ: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Չհեռացուեցաւ: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Հեռացուած</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Պահուած</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Պիտի հեռացուի</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Կը մնայ</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Չկարդացուեցաւ</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Չհեռացուեցաւ</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Սարք</value></data>
@@ -1823,7 +1823,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Վերակայել ձախ ձգանը</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Վերակայել աջ ձգանը</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Ձայնի պասով ձգանի թրթռում</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ձգանի թրթռում համակարգի ձայնին պասէն</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ձայնի պասով ձգանի թրթռում</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ձգանի մոթորները վարել համակարգի ձայնի պասով։ Խաղէն եկող ձգանի ուժը գործօն եղած ատեն կը գերակայէ։</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Ձգանի մոթորները վարել ձայնով</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Զգայնութիւն</value></data>
@@ -6515,7 +6515,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Կը բացուի</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Այս խցիկին յատկացուած սարքի մը որեւէ մուտք, ներառեալ հպման վահանակի շարժում մը կամ ցանկի բջիջ մը, կամ միասին սեղմած պահուած երկու մուտք։ Նոյն մուտքը կը փակէ ստեղնաշարը, եթէ ստեղնաշարի կառավարում մըն ալ զայն չի գործածեր։ Պարապ ըլլալը կը նշանակէ, որ ոչ մէկ մուտք կը բանայ զայն։</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Վերակայել բացող մուտքը</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Բանալ, երբ գրութեան դաշտ ընտրուի</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Բանալ գրութեան դաշտերու համար</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-ի յաւելուածներուն եւ զննարկիչներուն մէջ՝ առանց կոճակի։ Խաղերը իրենց գրութեան դաշտերը իրենք կը գծեն, ուստի խաղի մը մէջ ան կը բացուի վերի մուտքով, կամ իր շերտով, երբ «Շերտը ցանկը բաց կը պահէ»-ն միացած է։</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Խաչաձեւ կոճակ</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Դիմային կոճակներ</value></data>

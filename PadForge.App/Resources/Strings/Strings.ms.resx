@@ -1146,8 +1146,8 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Kekal: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Tidak dapat dibaca: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Tidak dialih keluar: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Dialih keluar</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Dikekalkan</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Akan Dialih Keluar</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kekal</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Tidak Dibaca</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Tidak Dialih Keluar</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Peranti</value></data>
@@ -1825,7 +1825,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Tetap Semula Pencetus Kiri</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Tetap Semula Pencetus Kanan</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Getaran Pencetus Bass Audio</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Getaran pencetus daripada bass dalam audio sistem</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Getaran pencetus daripada bass audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Pacu motor pencetus daripada bass audio sistem. Daya pencetus yang dipacu permainan mengatasinya semasa ia aktif.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Pacu Motor Pencetus daripada Audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Kepekaan</value></data>
@@ -6573,7 +6573,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Dibuka Dengan</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Mana-mana input pada peranti yang ditetapkan kepada slot ini, termasuk gerak isyarat pad sentuh atau sel menu, atau dua input ditahan bersama. Input yang sama menutup papan kekunci, kecuali kawalan papan kekunci turut menggunakannya. Kosong bermakna tiada input yang membukanya.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Tetap Semula Dibuka Dengan</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Buka Apabila Kotak Teks Dipilih</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Buka untuk Kotak Teks</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Dalam aplikasi dan pelayar Windows, tanpa butang. Permainan melukis kotak teksnya sendiri, jadi dalam permainan ia dibuka dengan input di atas, atau dengan lapisannya apabila Lapisan Mengekalkan Menu Terbuka dihidupkan.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Butang Muka</value></data>

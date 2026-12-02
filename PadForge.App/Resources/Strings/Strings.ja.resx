@@ -791,8 +791,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>残る項目: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>読み取れませんでした: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>削除されませんでした: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>削除済み</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>保持</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>削除予定</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>残る</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>未読み取り</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>削除できず</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>デバイス</value></data>
@@ -2946,7 +2946,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>左トリガーをリセット</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>右トリガーをリセット</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>オーディオ低音トリガー振動</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>システムオーディオの低音によるトリガー振動</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>オーディオの低音によるトリガー振動</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>システム音声の低音でトリガーモーターを駆動します。ゲームが発するトリガー力が動作中はそちらが優先されます。</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>オーディオでトリガーモーターを駆動する</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>感度</value></data>
@@ -6642,7 +6642,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>開く操作</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>このスロットに割り当てたデバイスの任意の入力(タッチパッドのジェスチャーやメニューセルを含む)、または2つの同時押しです。同じ入力でキーボードを閉じます。ただし、その入力をキーボードの操作にも使っている場合は閉じません。空の場合、キーボードを開く入力はありません。</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>開く操作をリセット</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>テキストボックス選択時に開く</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>テキストボックスで開く</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows アプリとブラウザーで、ボタンなしで開きます。ゲームは独自のテキストボックスを描画するため、ゲームでは上の入力で開くか、レイヤーがメニューを開いたままにするがオンの場合はそのレイヤーで開きます。</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>十字キー</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>フェイスボタン</value></data>

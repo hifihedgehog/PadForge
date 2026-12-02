@@ -1247,8 +1247,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>మిగులుతుంది: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>చదవలేకపోయింది: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>తొలగించబడలేదు: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>తొలగించబడింది</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ఉంచబడింది</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>తొలగించబడుతుంది</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ఉంటుంది</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>చదవలేదు</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>తొలగించలేదు</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>పరికరం</value></data>
@@ -1954,7 +1954,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>ఎడమ ట్రిగ్గర్ను రీసెట్ చేయి</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>కుడి ట్రిగ్గర్ను రీసెట్ చేయి</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ఆడియో బాస్ ట్రిగ్గర్ రంబుల్</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>సిస్టమ్ ఆడియోలోని బాస్ నుండి ట్రిగ్గర్ రంబుల్</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ఆడియో బాస్ నుండి ట్రిగ్గర్ రంబుల్</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>సిస్టమ్ ఆడియో బాస్తో ట్రిగ్గర్ మోటార్లను నడపండి. ఇది చురుకుగా ఉన్నప్పుడు గేమ్ నడిపే ట్రిగ్గర్ బలం దీన్ని అధిగమిస్తుంది.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ఆడియో నుండి ట్రిగ్గర్ మోటార్లను నడపండి</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>సున్నితత్వం</value></data>
@@ -6687,7 +6687,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ఈ స్లాట్‌కు కేటాయించిన పరికరంలోని ఏదైనా ఇన్పుట్, టచ్ ప్యాడ్ సంజ్ఞ లేదా మెనూ సెల్ కూడా సహా, లేదా రెండు కలిపి పట్టుకున్నవి. కీబోర్డ్ నియంత్రణ కూడా అదే ఇన్పుట్ వాడితే తప్ప, అదే ఇన్పుట్ కీబోర్డ్‌ను మూసివేస్తుంది. ఖాళీగా ఉంటే ఏ ఇన్పుట్ దీన్ని తెరవదు.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>దీనితో తెరుచుకోవడాన్ని రీసెట్ చేయి</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>టెక్స్ట్ బాక్స్ ఎంచుకున్నప్పుడు తెరువు</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>టెక్స్ట్ బాక్సుల కోసం తెరువు</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows యాప్‌లలో మరియు బ్రౌజర్‌లలో, బటన్ లేకుండా. గేమ్‌లు తమ సొంత టెక్స్ట్ బాక్స్‌లను గీస్తాయి, కాబట్టి గేమ్‌లో ఇది పైన ఉన్న ఇన్పుట్‌తో తెరుచుకుంటుంది, లేదా లేయర్ మెనును తెరిచి ఉంచుతుంది ఆన్‌లో ఉంటే దాని లేయర్‌తో.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-ప్యాడ్</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ఫేస్ బటన్లు</value></data>

@@ -181,6 +181,66 @@ namespace PadForge.Tests
             return Regex.IsMatch(text, @"(?<![A-Za-z0-9])" + Regex.Escape(name) + plural + @"(?![A-Za-z0-9])");
         }
 
+        /// <summary>Each file holds its own language. The 6.0.0 rebuild left
+        /// 97 of the Dutch file's About credits in Russian and 78 of the
+        /// Afrikaans file's in Estonian, and two releases shipped them. A
+        /// language not written in Cyrillic holds no Cyrillic letter its
+        /// English lacks, and no two languages share three sentences that are
+        /// not the English and hold 25 letters of words beside the names,
+        /// placeholders and file names, but for the pairs close enough to
+        /// word a sentence alike. Two names joined by the word for "and" is
+        /// no such sentence.</summary>
+        [Fact]
+        public void EveryFileHoldsItsOwnLanguage()
+        {
+            var cyrillic = new HashSet<string>(StringComparer.Ordinal) { "be", "bg", "kk", "mk", "mn", "ru", "sr", "uk" };
+            var close = new HashSet<string>(StringComparer.Ordinal)
+            {
+                "pt-BR|pt-PT", "zh-HK|zh-Hant", "da|no", "id|ms", "ceb|hil", "bik|ceb", "bik|hil", "hil|war",
+                "nso|tn", "st|tn", "xh|zu", "bg|mk", "mk|ru",
+            };
+            var letter = new Regex(@"\p{IsCyrillic}");
+            var files = LanguageCatalog.All.Where(l => l != LanguageCatalog.English)
+                .ToDictionary(l => l.Tag, l => Values("Strings." + l.Tag + ".resx"), StringComparer.Ordinal);
+            var problems = new List<string>();
+            foreach (var (tag, values) in files)
+            {
+                if (cyrillic.Contains(tag)) continue;
+                foreach (var (key, text) in values)
+                    if (letter.IsMatch(text) && !(English.Value.TryGetValue(key, out string source) && letter.IsMatch(source)))
+                        problems.Add(tag + ": " + key + " is in Cyrillic");
+            }
+            var tags = files.Keys.OrderBy(t => t, StringComparer.Ordinal).ToList();
+            for (int i = 0; i < tags.Count; i++)
+                for (int j = i + 1; j < tags.Count; j++)
+                {
+                    if (close.Contains(tags[i] + "|" + tags[j])) continue;
+                    var other = files[tags[j]];
+                    int shared = files[tags[i]].Count(p => WordLetters(p.Value) >= 25 && other.TryGetValue(p.Key, out string same) && same == p.Value
+                                                          && !(English.Value.TryGetValue(p.Key, out string source) && source == p.Value));
+                    if (shared >= 3) problems.Add(tags[i] + " and " + tags[j] + " share " + shared + " sentences that are not the English");
+                }
+            // Positive control: the scan read every file.
+            Assert.True(files.Count >= 100, "only " + files.Count + " language files read");
+            Assert.True(problems.Count == 0, problems.Count + " problem(s):\n" + string.Join("\n", problems.Take(40)));
+        }
+
+        /// <summary>The letters of a string's own words: not in a
+        /// placeholder, a file name or a pattern, a word with a digit, or a
+        /// word that starts with a capital, which in these strings is a
+        /// name.</summary>
+        private static int WordLetters(string text)
+        {
+            string bare = Placeholder.Replace(text, " ");
+            int letters = 0;
+            foreach (string word in Regex.Split(bare, @"[\s|,;:()]+"))
+            {
+                if (word.Length == 0 || char.IsUpper(word[0]) || word.Any(char.IsDigit) || word.Contains('.') || word.Contains('*')) continue;
+                letters += word.Count(char.IsLetter);
+            }
+            return letters;
+        }
+
         private static Dictionary<string, string> Values(string file)
         {
             var doc = XDocument.Load(Path.Combine(RepoRoot(), "PadForge.App", "Resources", "Strings", file));

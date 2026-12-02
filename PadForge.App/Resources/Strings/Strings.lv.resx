@@ -1247,8 +1247,8 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Paliek: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Nevarēja nolasīt: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Nav noņemts: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Noņemts</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Paturēts</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Tiks noņemts</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Paliks</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Nav nolasīts</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Nav noņemts</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Ierīce</value></data>
@@ -1954,7 +1954,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Atiestatīt kreiso mēlīti</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Atiestatīt labo mēlīti</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Mēlīšu vibrācija no audio basiem</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Mēlīšu vibrācija no sistēmas audio basiem</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Mēlīšu vibrācija no audio basiem</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Darbina mēlīšu motorus no sistēmas audio basiem. Spēles radīts mēlīšu spēks to aizstāj, kamēr ir aktīvs.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Darbināt mēlīšu motorus no audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Jutība</value></data>
@@ -6687,7 +6687,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Atver ar</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Jebkura ievade ierīcē, kas piešķirta šim slotam, ieskaitot skārienpaliktņa žestu vai izvēlnes šūnu, vai divas kopā turētas ievades. Tā pati ievade tastatūru arī aizver, ja vien to neizmanto kāda tastatūras vadīkla. Ja lauks ir tukšs, tastatūru neatver neviena ievade.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Atiestatīt „Atver ar”</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Atvērt, kad atlasīts teksta lodziņš</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Atvērt teksta lodziņiem</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows lietotnēs un pārlūkos, bez pogas. Spēles zīmē savus teksta lodziņus, tāpēc spēlē tastatūra atveras ar iepriekš norādīto ievadi vai ar savu slāni, ja ir ieslēgts „Slānis notur izvēlni atvērtu”.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Darbības pogas</value></data>

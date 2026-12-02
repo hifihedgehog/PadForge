@@ -1950,7 +1950,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Settings_AudioRumbleDesc" xml:space="preserve"><value>Fakangāueʻi ʻa e rumble ʻo e controller ʻaki ʻa e bass ʻo e leʻo ʻo e sisitemi.</value></data>
   <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>Fakangāueʻi ʻa e rumble mei he leʻo</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Fekauʻi ʻa e tetetete ʻo e ongo motor lalahi ki he ongo trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Tetetete trigger mei he bass ʻi he ongo ʻo e sisitemi</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Tetetete trigger mei he bass ʻo e ongo</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone fakatafaʻaki, Fakahangatonu ʻo e Controller</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick (Stick toʻomataʻu)</value></data>
   <data name="Mapping_FlickStickLeft" xml:space="preserve"><value>Flick Stick (Stick toʻohema)</value></data>
@@ -2204,8 +2204,8 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>ʻOku toe: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻo lau: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>ʻIkai toʻo: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kuo toʻo</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kuo tauhi</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ʻE toʻo</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ʻE nofo pē</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>ʻIkai lau</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>ʻIkai toʻo</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Naunau</value></data>
@@ -3174,4 +3174,5 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Ko e meʻangāue fakaongo ʻoku ne maʻu ʻa e ngaahi leʻo ngalulu. ʻOku muimui ʻa e Angamaheni ʻo e sisitemi ki he meʻangāue fakaongo angamaheni ʻa Windows. Kapau ʻe mole ʻa e meʻangāue kuo fili, ʻe kei tāmateʻi pē ʻa e ongo kae ʻoua kuo foki mai.</value></data>
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ngaahi tick haptic ʻo e swipe, ko e mālohi ʻo e tick mo e click ʻo e touchpad mo e pad ʻoku lele ai ʻa e fekau haptic taki taha, ngaahi bit button ʻo e lipooti 0x42, ko e fekau ke tāmateʻi, mo e relay ʻo e dongle, naʻe lau mei he libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), mo SteamlessController (MIT). Ko e fakamatala pē, ʻoku ʻikai ha kouti GPL pe AGPL ʻe kau mai.</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fakaava ki he ngaahi puha tohi</value></data>
 </root>

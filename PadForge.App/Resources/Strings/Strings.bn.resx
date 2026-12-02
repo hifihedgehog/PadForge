@@ -1247,8 +1247,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>থেকে যায়: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>পড়া যায়নি: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>সরানো হয়নি: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>সরানো হয়েছে</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>রাখা হয়েছে</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>সরানো হবে</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>থাকবে</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>পড়া যায়নি</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>সরানো যায়নি</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>ডিভাইস</value></data>
@@ -1954,7 +1954,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>বাম ট্রিগার রিসেট করুন</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>ডান ট্রিগার রিসেট করুন</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>অডিও বেস ট্রিগার রাম্বল</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>সিস্টেম অডিওর বেস থেকে ট্রিগার রাম্বল</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>অডিওর বেস থেকে ট্রিগার রাম্বল</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>সিস্টেম অডিওর বেস দিয়ে ট্রিগার মোটর চালান। গেমের ট্রিগার ফোর্স সক্রিয় থাকা অবস্থায় এটিকে ওভাররাইড করে।</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>অডিও দিয়ে ট্রিগার মোটর চালান</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>সংবেদনশীলতা</value></data>
@@ -6687,7 +6687,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>যা দিয়ে খোলে</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>এই স্লটে নির্ধারিত ডিভাইসের যেকোনো ইনপুট, টাচপ্যাড জেসচার বা মেনু সেলসহ, অথবা একসাথে ধরা দুটি ইনপুট। একই ইনপুট কীবোর্ড বন্ধও করে, তবে কীবোর্ডের কোনো কন্ট্রোল সেটি ব্যবহার করলে নয়। খালি থাকলে কোনো ইনপুট এটি খোলে না।</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>“যা দিয়ে খোলে” রিসেট করুন</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>টেক্সট বক্স নির্বাচিত হলে খুলুন</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>টেক্সট বক্সে খুলুন</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows অ্যাপ ও ব্রাউজারে, কোনো বোতাম ছাড়াই। গেম নিজের টেক্সট বক্স আঁকে, তাই গেমে এটি উপরের ইনপুটে খোলে, অথবা “লেয়ার মেনু খোলা রাখে” চালু থাকলে তার লেয়ারে খোলে।</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ডি-প্যাড</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ফেস বোতাম</value></data>

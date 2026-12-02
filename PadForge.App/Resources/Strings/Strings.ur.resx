@@ -1247,8 +1247,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>رہتا ہے: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>پڑھا نہیں جا سکا: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>ہٹایا نہیں گیا: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ہٹا دیا گیا</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>برقرار</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ہٹا دیا جائے گا</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>برقرار رہے گا</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>پڑھا نہیں گیا</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>ہٹایا نہیں گیا</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>ڈیوائس</value></data>
@@ -1954,7 +1954,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>بایاں ٹرگر ری سیٹ کریں</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>دایاں ٹرگر ری سیٹ کریں</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>آڈیو بیس ٹرگر رمبل</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>سسٹم آڈیو کے بیس سے ٹرگر رمبل</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>آڈیو بیس سے ٹرگر رمبل</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ٹرگر موٹروں کو سسٹم آڈیو کے بیس سے چلائیں۔ گیم کی ٹرگر فورس، جب تک وہ فعال ہو، اس پر حاوی رہتی ہے۔</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ٹرگر موٹروں کو آڈیو سے چلائیں</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>حساسیت</value></data>
@@ -6687,7 +6687,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>اس سے کھلتا ہے</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>اس سلاٹ کو دیے گئے کسی بھی آلے کا کوئی بھی ان پٹ، ٹچ پیڈ کا اشارہ یا مینو کا خانہ بھی شامل، یا دو ان پٹ ایک ساتھ دبائے ہوئے۔ وہی ان پٹ کی بورڈ کو بند بھی کرتا ہے، جب تک کوئی کی بورڈ کنٹرول بھی اسے استعمال نہ کرے۔ خالی کا مطلب ہے کوئی ان پٹ اسے نہیں کھولتا۔</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>"اس سے کھلتا ہے" ری سیٹ کریں</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ٹیکسٹ باکس منتخب ہونے پر کھولیں</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ٹیکسٹ باکس کے لیے کھولیں</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ایپس اور براؤزرز میں، بغیر کسی بٹن کے۔ گیمز اپنے ٹیکسٹ باکس خود بناتی ہیں، اس لیے گیم میں یہ اوپر والے ان پٹ سے کھلتا ہے، یا اس کی لیئر سے جب "لیئر مینو کو کھلا رکھتی ہے" آن ہو۔</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ڈی پیڈ</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>فیس بٹن</value></data>

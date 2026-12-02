@@ -319,8 +319,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Kisigala: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Tekisobose kusomebwa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Tekiggyiddwawo: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kiggyiddwawo</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kikuumiddwa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kijja kuggyibwawo</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kisigala</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Tekisomeddwa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Tekiggyiddwawo</value></data>
   <data name="Settings_BthPS3" xml:space="preserve"><value>Bluetooth eya BthPS3</value></data>
@@ -1690,7 +1690,7 @@
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Esindika okukankana kwa mmota enkulu ku triggers</value></data>
   <data name="Pad_TriggerRouting_LeftTrigger" xml:space="preserve"><value>Trigger ya kkono</value></data>
   <data name="Pad_TriggerRouting_RightTrigger" xml:space="preserve"><value>Trigger ya ddyo</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Okukankana kwa triggers okuva ku bass mu ddoboozi lya kompyuta</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Okukankana kwa triggers okuva ku bass y'eddoboozi</value></data>
   <data name="Pad_AudioTriggerRumble_LeftTrigger" xml:space="preserve"><value>Trigger ya kkono</value></data>
   <data name="Pad_AudioTriggerRumble_RightTrigger" xml:space="preserve"><value>Trigger ya ddyo</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzones z'okwekiika, Obulagirizi bwa controller</value></data>
@@ -2946,4 +2946,5 @@ Oyagala PadForge ziggyeemu kati? Kino kyetaaga olukusa lwa administrator era kiy
   <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="About_CPythonDesc" xml:space="preserve"><value>Engeri plugin oba script ya Python gy'etandikibwamu fayiro yaayo bw'etayogera ku pulogulaamu yonna, nga eyita mu py launcher. Yasomebwa ng'ebiwandiiko byokka, tewali koodi eweerezebwa.</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ggulawo olw'ebifo by'okuwandiikamu</value></data>
 </root>

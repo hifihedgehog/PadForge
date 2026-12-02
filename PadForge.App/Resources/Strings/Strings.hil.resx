@@ -508,8 +508,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Nagapabilin: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Indi mabasa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Wala makuha: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Nakuha</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Gintipig</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kuhaon</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Nagapabilin</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Wala Nabasa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Wala Nakuha</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Device</value></data>
@@ -4539,7 +4539,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Ginapadala ang rumble sang main motor sa mga trigger</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Ipadala ang rumble sang main motor sa channel sang trigger, isa ka trigger kada higayon. Nagagana sa XInput rumble kag force feedback. Ang activator mahimo magkontrol sini agud magauyog lang ang trigger samtang ginakaptan mo ang button.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>I-reset ang routing sang trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble sang trigger halin sa bass sang audio sang sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble sang trigger halin sa bass sang audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ipagana ang mga trigger motor halin sa bass sang audio sang sistema. Ang kusog sang trigger halin sa game nagauna samtang aktibo ini.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Ipagana ang mga trigger motor halin sa audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Mga deadzone sang pagkiling, Orientasyon sang controller</value></data>
@@ -6401,4 +6401,5 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ang I-toggle ang touch controller, Ipakita ang pad sang touch controller kag Touch controller (samtang ginauyatan) mga step sa [Mga macro kag menu] sang controller.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Ang pad nagapakita sa ibabaw sang mga game nga windowed kag borderless. Ang game sa exclusive full screen nagatago sini, gani padalagana ini nga windowed ukon borderless.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Awtomasyon</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Buksi para sa mga kahon sang teksto</value></data>
 </root>

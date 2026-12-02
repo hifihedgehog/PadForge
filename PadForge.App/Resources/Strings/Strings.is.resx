@@ -1247,8 +1247,8 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Helst áfram: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ekki tókst að lesa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ekki fjarlægt: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Fjarlægt</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Haldið</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Verður fjarlægt</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Helst</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Ekki lesið</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ekki fjarlægt</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Tæki</value></data>
@@ -1954,7 +1954,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Endurstilla vinstri gikk</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Endurstilla hægri gikk</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Gikkjatitringur frá bassa í hljóði</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Gikkjatitringur frá bassa í kerfishljóði</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Gikkjatitringur frá hljóðbassa</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Knýja gikkmótorana með bassa úr kerfishljóði. Gikkkraftur frá leik gengur fyrir á meðan hann er virkur.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Knýja gikkmótora með hljóði</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Næmi</value></data>
@@ -6687,7 +6687,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Opnast með</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Hvaða inntak sem er á tæki sem er úthlutað á þessa rauf, þar með talin snertiflatarhreyfing eða valmyndarreitur, eða tvö inntök haldin saman. Sama inntak lokar lyklaborðinu, nema stýring lyklaborðsins noti það líka. Tómt þýðir að ekkert inntak opnar það.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Endurstilla „Opnast með“</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Opna þegar textareitur er valinn</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Opna fyrir textareiti</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Í Windows-forritum og vöfrum, án hnapps. Leikir teikna sína eigin textareiti, svo í leik opnast það með inntakinu hér að ofan, eða með laginu sínu þegar kveikt er á „Lagið heldur valmyndinni opinni“.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Stefnuhnappar</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Aðalhnappar</value></data>

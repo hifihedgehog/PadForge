@@ -791,8 +791,8 @@ Eine Kopie der vorherigen Version liegt in diesem Ordner: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Bleibt: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Konnte nicht gelesen werden: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Nicht entfernt: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Entfernt</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Behalten</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Wird entfernt</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Bleibt</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Nicht gelesen</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Nicht entfernt</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Gerät</value></data>
@@ -2946,7 +2946,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Linken Trigger zurücksetzen</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Rechten Trigger zurücksetzen</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Audio-Bass-Trigger-Vibration</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger-Vibration aus den Bässen des Systemaudios</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger-Vibration aus Audiobässen</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Steuert die Trigger-Motoren über die Bässe des Systemaudios. Spielgesteuerte Trigger-Kraft hat während ihrer Aktivität Vorrang.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Trigger-Motoren über Audio steuern</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Empfindlichkeit</value></data>
@@ -6642,7 +6642,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Öffnet mit</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Jede Eingabe eines Geräts, das diesem Slot zugewiesen ist, auch eine Touchpad-Geste oder eine Menüzelle, oder zwei gleichzeitig gehaltene. Dieselbe Eingabe schließt die Tastatur, es sei denn, ein Tastatursteuerelement verwendet sie ebenfalls. Leer bedeutet, dass keine Eingabe sie öffnet.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Öffnet mit zurücksetzen</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Öffnen, wenn ein Textfeld ausgewählt ist</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Für Textfelder öffnen</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows-Apps und Browsern, ohne Taste. Spiele zeichnen ihre eigenen Textfelder, daher öffnet sie sich im Spiel mit der Eingabe oben oder mit ihrer Ebene, wenn „Ebene hält das Menü offen“ eingeschaltet ist.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Steuerkreuz</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Aktionstasten</value></data>

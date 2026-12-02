@@ -320,8 +320,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Tumau: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ua le mafai ona faitau: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ua le aveʻesea: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ua aveʻese</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Ua teu</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>O le a aveʻese</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>E tumau</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Le faitauina</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Le aveʻesea</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Masini</value></data>
@@ -2722,7 +2722,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Pad_AudioRumble_FoldHint" xml:space="preserve"><value>Gatete mai le bass i le leo o le komepiuta</value></data>
   <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>Faʻaola le rumble mai le leo</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>E auina atu le gatete o afi autū i trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Gatete o trigger mai le bass i le leo o le komepiuta</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Gatete o trigger mai le bass o le leo</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone o le faʻasipa, Faʻasaga o le controller</value></data>
   <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Aim Engage Button, Engage Mode, Gyro On, Toe faʻatotonu, Easy Aim Threshold</value></data>
   <data name="Pad_Grip_FoldHint" xml:space="preserve"><value>Le auala e ʻuʻu ai le controller</value></data>
@@ -4227,4 +4227,5 @@ E te manaʻo e aveʻese e PadForge i latou nei? E manaʻomia ai le faʻatagaga a
   <data name="About_CPythonDesc" xml:space="preserve"><value>Le auala e amata ai se plugin poʻo se script Python e ala i le py launcher, pe a le taʻua e lona faila se polokalame. Na faitau na o se tusi faʻamatalaga, e leai se code e aofia ai.</value></data>
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>O le gaioiga a Vader 3 ma Vader 3 Pro i le fork SDL, mai le vader-3-pro-gyro a fishchev (e leai se laisene ua faʻasalalauina) ma faʻamatalaga a openflydigi (MIT). Na o faʻamatalaga, e leai se code e aofia ai.</value></data>
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tick haptic o le swipe, le malosi o le tick ma le click o le touchpad ma le pad e taina ai poloaiga haptic taʻitasi, bits o faʻamau o le lipoti 0x42, le poloaiga e tape ai, ma le relay o le dongle, na faitau mai libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ma SteamlessController (MIT). Na o faʻamatalaga, e leai se code GPL poʻo AGPL e aofia ai.</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Tatala mo pusa tusitusi</value></data>
 </root>

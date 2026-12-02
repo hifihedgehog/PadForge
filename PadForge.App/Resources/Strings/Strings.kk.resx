@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Қалады: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Оқу мүмкін болмады: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Жойылмады: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Жойылды</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Сақталды</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Жойылады</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Қалады</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Оқылмады</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Жойылмады</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Құрылғы</value></data>
@@ -1825,7 +1825,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Сол триггерді қалпына келтіру</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Оң триггерді қалпына келтіру</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Аудио басс бойынша триггер дірілі</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Жүйелік дыбыстың бассынан триггер дірілі</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Дыбыс бассынан триггер дірілі</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Триггер моторларын жүйелік дыбыстың басс жиіліктерімен басқару. Ойын басқаратын триггер күші белсенді кезде басымдыққа ие болады.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Триггер моторларын дыбыспен басқару</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Сезімталдық</value></data>
@@ -6555,7 +6555,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ашатын кіріс</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Осы ұяшыққа тағайындалған құрылғыдағы кез келген кіріс, соның ішінде сенсорлық тақта қимылы немесе мәзір торкөзі, не бірге ұсталған екі кіріс. Пернетақта басқару элементі де пайдаланбаса, сол кіріс пернетақтаны жабады. Бос болса, оны ешбір кіріс ашпайды.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>«Ашатын кіріс» параметрін қалпына келтіру</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Мәтін өрісі таңдалғанда ашу</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Мәтін өрістері үшін ашу</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows қолданбалары мен браузерлерде, түймесіз. Ойындар өз мәтін өрістерін өзі салады, сондықтан ойында ол жоғарыдағы кіріспен немесе «Қабат мәзірді ашық ұстайды» қосулы болса, өз қабатымен ашылады.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Бағыт тақтасы</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Алдыңғы түймелер</value></data>

@@ -313,8 +313,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Opyta: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ndaikatúi ojelee: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ndojeipe'ái: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ojeipe'áma</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Opyta</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ojeipe'áta</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Opytáta</value></data>
   <data name="Settings_BthPS3" xml:space="preserve"><value>BthPS3 Bluetooth</value></data>
   <data name="Settings_BthPS3Line" xml:space="preserve"><value>Ombojoaju mando PlayStation 3 Bluetooth rupive.</value></data>
   <data name="BthPS3Uninstall_Title" xml:space="preserve"><value>Eipe'a BthPS3</value></data>
@@ -2169,7 +2169,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Pad_Steering_Lock_LightbarColor" xml:space="preserve"><value>Lightbar sa'y</value></data>
   <data name="Pad_AudioRumble_FoldHint" xml:space="preserve"><value>Vibración sistema audio bajo rehegua</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Omondo motor guasu vibración gatillokuérape</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Gatillo vibración sistema audio bajo rehegua</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Gatillo vibración audio bajo rehegua</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Zona muerta ñembojere, Control orientación</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick (Palanca akatúa)</value></data>
   <data name="Mapping_FlickStickLeft" xml:space="preserve"><value>Flick Stick (Palanca asu)</value></data>
@@ -3461,4 +3461,5 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Mbojuruja moñe'ẽrã ryrúpe</value></data>
 </root>

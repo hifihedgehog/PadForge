@@ -791,8 +791,8 @@ Une copie de la version précédente se trouve dans ce dossier : {1}</value></da
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Reste : {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Lecture impossible : {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Non supprimé : {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Supprimé</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Conservé</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Sera supprimé</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Reste</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Non lu</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Non supprimé</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Périphérique</value></data>
@@ -2946,7 +2946,7 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Réinitialiser la gâchette gauche</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Réinitialiser la gâchette droite</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibration de gâchette par basses audio</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibration des gâchettes issue des basses de l'audio système</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibration des gâchettes selon les basses audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Pilote les moteurs de gâchette à partir des basses du son système. La force de gâchette émise par un jeu prend le dessus tant qu'elle est active.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Piloter les moteurs de gâchette depuis l'audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilité</value></data>
@@ -6642,7 +6642,7 @@ Voulez-vous que PadForge les désinstalle maintenant ? Cette opération nécessi
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>S'ouvre avec</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>N'importe quelle entrée d'un appareil assigné à cet emplacement, y compris un geste du pavé tactile ou une case de menu, ou deux maintenues ensemble. La même entrée ferme le clavier, sauf si une commande du clavier l'utilise aussi. Vide : aucune entrée ne l'ouvre.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Réinitialiser S'ouvre avec</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ouvrir quand une zone de texte est sélectionnée</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ouvrir pour les zones de texte</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Dans les applications Windows et les navigateurs, sans bouton. Les jeux dessinent leurs propres zones de texte : dans un jeu, il s'ouvre donc avec l'entrée ci-dessus, ou avec son calque quand Le calque maintient le menu ouvert est activé.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Croix dir.</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Boutons d'action</value></data>

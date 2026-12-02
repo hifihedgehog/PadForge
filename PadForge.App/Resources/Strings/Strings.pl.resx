@@ -1247,8 +1247,8 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Pozostaje: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Nie udało się odczytać: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Nie usunięto: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Usunięto</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Zachowano</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Zostanie usunięte</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Zostaje</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Nie odczytano</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Nie usunięto</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Urządzenie</value></data>
@@ -1954,7 +1954,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Resetuj lewy spust</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Resetuj prawy spust</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Wibracje spustów z basów dźwięku</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Wibracje spustów z basów dźwięku systemowego</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Wibracje spustów z basów dźwięku</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Steruje silnikami spustów na podstawie basów dźwięku systemowego. Siła spustów sterowana przez grę ma pierwszeństwo, gdy jest aktywna.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Steruj silnikami spustów na podstawie dźwięku</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Czułość</value></data>
@@ -6687,7 +6687,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Otwierane przez</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Dowolne wejście na urządzeniu przypisanym do tego slotu, w tym gest panelu dotykowego lub komórka menu, albo dwa przytrzymane razem. To samo wejście zamyka klawiaturę, chyba że używa go też jakiś element sterowania klawiaturą. Puste pole oznacza, że żadne wejście jej nie otwiera.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Resetuj „Otwierane przez”</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Otwórz po zaznaczeniu pola tekstowego</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Otwórz dla pól tekstowych</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>W aplikacjach Windows i przeglądarkach, bez przycisku. Gry rysują własne pola tekstowe, więc w grze klawiatura otwiera się wejściem powyżej albo swoją warstwą, gdy włączono „Warstwa utrzymuje menu otwarte”.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Krzyżak</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Przyciski czołowe</value></data>

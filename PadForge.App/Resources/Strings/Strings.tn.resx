@@ -306,8 +306,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>E sala: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ga e a kgona go balwa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ga e a tlosiwa: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>E tlositswe</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>E bolokilwe</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>E tla tlosiwa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>E tla sala</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Ga e a balwa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ga e a tlosiwa</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Sedirisiwa</value></data>
@@ -3092,7 +3092,7 @@ A o batla gore PadForge e di tlose jaanong? Se se tlhoka tetla ya admin mme se k
   <data name="Settings_AudioRumbleDesc" xml:space="preserve"><value>Dirisa modumo wa bass wa system go tsamaisa rumble ya controller.</value></data>
   <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>Bulela rumble ya modumo</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>E romela thothomelo ya dimotoro tse dikgolo kwa ditrigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Thothomelo ya trigger go tswa mo bass ya modumo wa sistimi</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Thothomelo ya trigger go tswa mo bass ya modumo</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Kgweetsa dimotoro tsa trigger ka bass ya modumo wa sistimi. Maatla a trigger a a tswang mo motshamekong a a gaisa fa a dira.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Kgweetsa dimotoro tsa trigger ka modumo</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone tsa go sekama, Ntlha ya controller</value></data>
@@ -4559,4 +4559,5 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Fa motshameko o laola slot e jaaka DualSense ya virtual, mod ya motshameko e romela di-effect tsa trigger, kgotsa macro e tshameka Effect ya adaptive trigger, di-effect tsa adaptive trigger tsa mofuta wa go roroma di tshamekwa mo di-motor tsa impulse trigger tsa controller e. Di-effect tsa mofuta wa kganetso ga di na go roroma go go lekanang mme di a tlhokomologiwa.</value></data>
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ga e kgone go bala sekirini mo PC e jaanong mme e tswelela go leka. Save a Snapshot mo Dithulaganyo e kwala lebaka.</value></data>
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bulela mabokose a mokwalo</value></data>
 </root>

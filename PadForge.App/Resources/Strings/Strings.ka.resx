@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>რჩება: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>ვერ წაიკითხა: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>ვერ წაიშალა: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>წაშლილია</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>დარჩა</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>წაიშლება</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>დარჩება</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>წაუკითხავია</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>ვერ წაიშალა</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>მოწყობილობა</value></data>
@@ -1825,7 +1825,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>მარცხენა ტრიგერის საწყისზე დაბრუნება</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>მარჯვენა ტრიგერის საწყისზე დაბრუნება</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ტრიგერის ვიბრაცია აუდიოს ბასით</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ტრიგერის ვიბრაცია სისტემური ხმის ბასიდან</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ტრიგერის ვიბრაცია ხმის ბასიდან</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ტრიგერის ძრავებს სისტემური აუდიოს ბასით მართავს. თამაშის მიერ მართული ტრიგერის ძალა აქტიურობისას ამას გადაფარავს.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ტრიგერის ძრავების მართვა აუდიოთი</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>მგრძნობელობა</value></data>
@@ -6547,7 +6547,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>იხსნება</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ნებისმიერი შეყვანა ამ სლოტზე მიბმულ მოწყობილობაზე, ტაჩპედის ჟესტისა და მენიუს უჯრის ჩათვლით, ან ორი ერთად დაჭერილი. იგივე შეყვანა კლავიატურას ხურავს, თუ მას კლავიატურის რომელიმე მართვის ელემენტიც არ იყენებს. ცარიელი ნიშნავს, რომ მას არცერთი შეყვანა არ ხსნის.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>გახსნის მეთოდის საწყისზე დაბრუნება</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>გახსნა ტექსტური ველის არჩევისას</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>გახსნა ტექსტური ველებისთვის</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-ის აპებსა და ბრაუზერებში, ღილაკის გარეშე. თამაშები საკუთარ ტექსტურ ველებს თავად ხატავენ, ამიტომ თამაშში ის იხსნება ზემოთ მითითებული შეყვანით ან თავისი შრით, როცა „შრე ტოვებს მენიუს ღიად“ ჩართულია.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>კლავიატურის მართვა</value></data>

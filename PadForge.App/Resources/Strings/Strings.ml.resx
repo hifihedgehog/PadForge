@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>നിലനിൽക്കുന്നു: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>വായിക്കാനായില്ല: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>നീക്കം ചെയ്തില്ല: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>നീക്കം ചെയ്തു</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>നിലനിർത്തി</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>നീക്കം ചെയ്യും</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>നിലനിൽക്കും</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>വായിച്ചില്ല</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>നീക്കം ചെയ്തില്ല</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>ഉപകരണം</value></data>
@@ -1823,7 +1823,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>ഇടത് ട്രിഗർ പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>വലത് ട്രിഗർ പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ഓഡിയോ ബാസ് ട്രിഗർ റംബിൾ</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>സിസ്റ്റം ഓഡിയോയിലെ ബാസിൽ നിന്നുള്ള ട്രിഗർ റംബിൾ</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ഓഡിയോ ബാസിൽ നിന്നുള്ള ട്രിഗർ റംബിൾ</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>സിസ്റ്റം ഓഡിയോയുടെ ബാസിൽ നിന്ന് ട്രിഗർ മോട്ടോറുകളെ പ്രവർത്തിപ്പിക്കുക. ഗെയിം നിയന്ത്രിത ട്രിഗർ ഫോഴ്സ് സജീവമായിരിക്കുമ്പോൾ അതിന് മുൻഗണന ലഭിക്കും.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ഓഡിയോയിൽ നിന്ന് ട്രിഗർ മോട്ടോറുകൾ പ്രവർത്തിപ്പിക്കുക</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>സെൻസിറ്റിവിറ്റി</value></data>
@@ -6556,7 +6556,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>തുറക്കുന്നത്</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ഈ സ്ലോട്ടിന് നൽകിയ ഉപകരണത്തിലെ ഏതെങ്കിലും ഇൻപുട്ട്, ടച്ച്പാഡ് ജെസ്ചറോ മെനു സെല്ലോ ഉൾപ്പെടെ, അല്ലെങ്കിൽ ഒരുമിച്ച് പിടിച്ച രണ്ടെണ്ണം. ഒരു കീബോർഡ് നിയന്ത്രണവും അത് ഉപയോഗിക്കുന്നില്ലെങ്കിൽ അതേ ഇൻപുട്ട് കീബോർഡ് അടയ്ക്കുന്നു. ശൂന്യമെങ്കിൽ ഒരു ഇൻപുട്ടും അത് തുറക്കില്ല.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>തുറക്കുന്നത് പുനഃസജ്ജമാക്കുക</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ടെക്സ്റ്റ് ബോക്സ് തിരഞ്ഞെടുക്കുമ്പോൾ തുറക്കുക</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ടെക്സ്റ്റ് ബോക്സുകൾക്ക് തുറക്കുക</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ആപ്പുകളിലും ബ്രൗസറുകളിലും, ബട്ടൺ ഇല്ലാതെ. ഗെയിമുകൾ സ്വന്തം ടെക്സ്റ്റ് ബോക്സുകൾ വരയ്ക്കുന്നതിനാൽ ഗെയിമിൽ ഇത് മുകളിലെ ഇൻപുട്ട് കൊണ്ട് തുറക്കുന്നു, അല്ലെങ്കിൽ ലെയർ മെനു തുറന്നുവയ്ക്കുന്നു ഓണാണെങ്കിൽ അതിന്റെ ലെയർ കൊണ്ട്.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ഡി-പാഡ്</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ഫേസ് ബട്ടണുകൾ</value></data>

@@ -791,8 +791,8 @@ Een kopie van de vorige versie staat in deze map: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Blijft staan: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Kon niet worden gelezen: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Niet verwijderd: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Verwijderd</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Behouden</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Wordt verwijderd</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Blijft</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Niet gelezen</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Niet verwijderd</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Apparaat</value></data>
@@ -986,21 +986,21 @@ Een kopie van de vorige versie staat in deze map: {1}</value></data>
   <data name="About_ShowFewerCredits" xml:space="preserve"><value>Minder credits tonen</value></data>
   <data name="About_NoCreditMatch_Format" xml:space="preserve"><value>Geen credit komt overeen met “{0}”.</value></data>
   <data name="About_DotNet" xml:space="preserve"><value>.NET 10</value></data>
-  <data name="About_DotNetDesc" xml:space="preserve"><value>Среда выполнения и платформа WPF.</value></data>
+  <data name="About_DotNetDesc" xml:space="preserve"><value>Runtime en WPF-framework.</value></data>
   <data name="About_SDL3" xml:space="preserve"><value>SDL3</value></data>
-  <data name="About_SDL3Desc" xml:space="preserve"><value>Ввод с контроллеров и их перечисление.</value></data>
+  <data name="About_SDL3Desc" xml:space="preserve"><value>Controllerinvoer en apparaatdetectie.</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Apparaatspecifieke toetsenbord- en muisinvoer</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
   <data name="About_RetroArchDesc" xml:space="preserve"><value>Een aangepast webpad behoudt de afstand van elk bedieningsblok tot de dichtstbijzijnde rand van een breder scherm, zoals de overlays van RetroArch hun twee helften verplaatsen, en de aanraakregels van de Touch Controller volgen de overlay ervan. Alleen gelezen als documentatie, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
-  <data name="About_MidiServicesDesc" xml:space="preserve"><value>Выход на виртуальные устройства MIDI (Windows MIDI Services).</value></data>
+  <data name="About_MidiServicesDesc" xml:space="preserve"><value>Uitvoer naar een virtueel MIDI-apparaat (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
-  <data name="About_HelixToolkitDesc" xml:space="preserve"><value>3D-визуализация контроллеров.</value></data>
+  <data name="About_HelixToolkitDesc" xml:space="preserve"><value>3D-visualisatie van controllers.</value></data>
   <data name="About_ModernWpf" xml:space="preserve"><value>WPF UI</value></data>
-  <data name="About_ModernWpfDesc" xml:space="preserve"><value>Дизайн-система Fluent 2 для WPF. В Wpf.Ui.dll входят VirtualizingWrapPanel, шрифты fluentui-system-icons и код из WPF и microsoft-ui-xaml.</value></data>
+  <data name="About_ModernWpfDesc" xml:space="preserve"><value>Fluent 2-ontwerpsysteem voor WPF. Wpf.Ui.dll bevat VirtualizingWrapPanel, de lettertypen van fluentui-system-icons en code uit WPF en microsoft-ui-xaml.</value></data>
   <data name="About_MvvmToolkit" xml:space="preserve"><value>MVVM Toolkit</value></data>
-  <data name="About_MvvmToolkitDesc" xml:space="preserve"><value>CommunityToolkit.Mvvm для привязки данных.</value></data>
+  <data name="About_MvvmToolkitDesc" xml:space="preserve"><value>CommunityToolkit.Mvvm voor gegevensbinding.</value></data>
   <data name="About_License" xml:space="preserve"><value>Licentie</value></data>
   <data name="About_LicenseText" xml:space="preserve"><value>Deze software is gelicentieerd onder CC BY-NC-SA 4.0 (Creative Commons Naamsvermelding-NietCommercieel-GelijkDelen 4.0 Internationaal). Gamepad-Asset-Pack door AL2009man (MIT) levert de 2D-controllerassets. GestureSign door TransposonY (GPL-2.0) diende alleen als documentatie voor de AngularMarginRecognizer, en er zit geen code van in PadForge. Handheld Companion (CC BY-NC-SA 4.0) levert de 3D-modellen van de Xbox 360 en Steam Deck die PadForge aanpast. HelixToolkit, HidHide, HIDMaestro, Windows MIDI Services en WPF UI zijn gelicentieerd onder de MIT License. OpenXInput bevat alleen een handelsmerkdisclaimer van het upstream project en wordt onder dezelfde voorwaarden ongewijzigd opnieuw gedistribueerd. $Q Recognizer door Magrofuoco, Vatavu, Anthony en Wobbrock (BSD 3-Clause) is de referentie voor de ShapeRecognizer van het touchpad, een nieuwe afleiding in C#. SDL3 is gelicentieerd onder de zlib License. x360ce (LGPL-3.0-or-later) is de oorspronkelijke codebasis waarvan PadForge een fork is. Zergatul.Obs.InputOverlay door Igor Budzhak (MIT) levert de muisillustratie.</value></data>
   <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
@@ -2531,23 +2531,23 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Settings_HmInactivityTimeoutTooltip" xml:space="preserve"><value>Seconden voordat een virtuele controller wordt verwijderd wanneer alle gekoppelde apparaten offline zijn. 0 schakelt dit uit. Overgebleven controllers van hetzelfde type schuiven omhoog om het gat op te vullen en worden opnieuw gebonden aan lagere slots.</value></data>
   <data name="Settings_SecondsZeroNever" xml:space="preserve"><value>seconden (0 = nooit)</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
-  <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Движок виртуальных HID-контроллеров в пользовательском режиме (заменяет ViGEmBus и vJoy).</value></data>
+  <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Virtuele HID-controllerengine in gebruikersmodus (vervangt ViGEmBus en vJoy).</value></data>
   <data name="About_HidHide" xml:space="preserve"><value>HidHide</value></data>
-  <data name="About_HidHideDesc" xml:space="preserve"><value>Драйвер ядра, скрывающий физические устройства от игр.</value></data>
+  <data name="About_HidHideDesc" xml:space="preserve"><value>Kernelstuurprogramma om fysieke apparaten voor games te verbergen.</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
-  <data name="About_OpenXInputDesc" xml:space="preserve"><value>Полностью совместимая замена XInput. Убирает собственные виртуальные контроллеры PadForge из того, что видит сам PadForge.</value></data>
+  <data name="About_OpenXInputDesc" xml:space="preserve"><value>Directe vervanging van XInput. Filtert de eigen virtuele controllers van PadForge uit het eigen zicht.</value></data>
   <data name="About_ZackslyIcons" xml:space="preserve"><value>Zacksly-iconenpakket</value></data>
-  <data name="About_ZackslyIconsDesc" xml:space="preserve"><value>Значки стиков и триггеров сделаны на основе набора «Xbox Series Button Icons and Controls» от Zacksly.</value></data>
+  <data name="About_ZackslyIconsDesc" xml:space="preserve"><value>Stick- en triggerpictogrammen afgeleid van “Xbox Series Button Icons and Controls” van Zacksly.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
-  <data name="About_Bs2bDesc" xml:space="preserve"><value>Кроссфид по схеме Bauer (из стерео в бинауральный звук) для вывода на наушники.</value></data>
+  <data name="About_Bs2bDesc" xml:space="preserve"><value>Bauer-crossfeed van stereofonisch naar binauraal voor uitvoer naar een koptelefoon.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Кодировщик Opus на чистом C#, который обеспечивает звук динамика DualSense по Bluetooth. Автор: Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Pure C#-Opus-encoder die de speakeraudio van DualSense over Bluetooth aanstuurt. Door Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Referenties voor dradenkruis en vergrootglas</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Het Kruis en de stip ervan uit CSGOCrosshair van Skarbo (geen licentie gepubliceerd), de stijlen Cirkel, afbeelding en omlijnd uit Crosshair-Overlay (MIT), en de Lens en de zoom op volledig scherm van het vergrootglas uit Windows-classic-samples van Microsoft (MIT). Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
-  <data name="About_SAxenseDesc" xml:space="preserve"><value>Исследование звука DualSense по Bluetooth от egormanga: пакетный транспорт, по которому идет звуковой поток динамика контроллера. apps.sdore.me/SAxense.</value></data>
+  <data name="About_SAxenseDesc" xml:space="preserve"><value>Onderzoek van egormanga naar Bluetooth-audio van DualSense: het pakkettransport waarop de speakerstream van de controller meelift. apps.sdore.me/SAxense.</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
-  <data name="About_DsBtHapticsDesc" xml:space="preserve"><value>Рецепт вывода на динамик по Bluetooth от awalol: разбиение Opus на кадры и структура пакетов. Спасибо также TechAntohere за находки и тестирование.</value></data>
+  <data name="About_DsBtHapticsDesc" xml:space="preserve"><value>Recept van awalol voor de Bluetooth-speaker: Opus-framing en pakketindeling. Met dank aan TechAntohere voor gedeelde bevindingen en tests.</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
   <data name="About_DualSenseYDesc" xml:space="preserve"><value>Referentie-implementatie voor USB-controller-audiopassthrough. Door WujekFoliarz.</value></data>
   <data name="Pad_AdaptiveTriggers_Header" xml:space="preserve"><value>Adaptieve triggers</value></data>
@@ -2966,7 +2966,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Linkertrigger resetten</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Rechtertrigger resetten</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Trigger-trillen op audiobas</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Triggertrilling op basis van de bas in systeemaudio</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Triggertrilling op basis van audiobas</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Stuurt de triggermotoren aan vanuit de bas van het systeemgeluid. Door games gestuurde triggerkracht heeft tijdens de uitvoering voorrang.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Triggermotoren aansturen vanuit audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Gevoeligheid</value></data>
@@ -3428,15 +3428,15 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_Audio_Mirror_Tooltip" xml:space="preserve"><value>Speelt alles wat de standaarduitvoer afspeelt parallel af op de ingebouwde speaker van deze controller. Werkt via USB en Bluetooth.</value></data>
   <data name="Pad_Audio_NoSpeakerRoute" xml:space="preserve"><value>PadForge heeft via deze verbinding geen pad naar een speaker op het geselecteerde apparaat. Macrogeluiden van deze pad spelen op de standaarduitvoer.</value></data>
   <data name="About_QDollar" xml:space="preserve"><value>$Q Recognizer</value></data>
-  <data name="About_QDollarDesc" xml:space="preserve"><value>Сопоставление фигур на тачпаде с шаблонами (круг / квадрат / треугольник / Z / галочка и собственные записанные жесты). Повторная реализация на C# эталонного кода JavaScript авторов Magrofuoco, Vatavu, Anthony и Wobbrock.</value></data>
+  <data name="About_QDollarDesc" xml:space="preserve"><value>Matcher voor vormsjablonen op het touchpad (Cirkel / Vierkant / Driehoek / Z / Vinkje en zelf opgenomen gebaren). C#-herleiding van de JavaScript-referentie van Magrofuoco, Vatavu, Anthony en Wobbrock.</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
-  <data name="About_QmkDesc" xml:space="preserve"><value>Позиции клавиш и клавиши базового слоя клавиатур, которые рисует предпросмотр «Клавиатура + мышь», созданы по данным раскладок QMK и форка QMK от Keychron.</value></data>
+  <data name="About_QmkDesc" xml:space="preserve"><value>Toetsposities en basislaagtoetsen van de toetsenborden die het voorbeeld Keyboard + Mouse tekent, gegenereerd uit de indelingsgegevens van QMK en de QMK-fork van Keychron.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
-  <data name="About_GestureSignDesc" xml:space="preserve"><value>Оценка по угловому отступу, которая работает вместе с сопоставлением облака точек на фигурах, нарисованных одним пальцем. Идея оценки из PointPatternAnalyzer в GestureSign реализована в собственном коде на C#. Использована только как документация.</value></data>
+  <data name="About_GestureSignDesc" xml:space="preserve"><value>Aanpak met hoekmarges voor de score, die naast de puntenwolk-matcher draait bij vormen met één vinger. Implementeert het scoreidee van PointPatternAnalyzer uit GestureSign in originele C#. Alleen documentatie.</value></data>
   <data name="About_DsTester" xml:space="preserve"><value>dualsense-tester</value></data>
-  <data name="About_DsTesterDesc" xml:space="preserve"><value>Браузерный набор тестов DualSense от Xuezhou Dai (daidr): образец для кадрирования feature-отчетов Sony с CRC и тестовых команд прошивки, которые PadForge пересылает с виртуальных геймпадов на физические.</value></data>
+  <data name="About_DsTesterDesc" xml:space="preserve"><value>Browsertestsuite voor DualSense van Xuezhou Dai (daidr): referentie voor de CRC-framing van Sony-featurereports en de firmwaretestopdrachten die PadForge van virtuele naar fysieke pads doorstuurt.</value></data>
   <data name="About_Ds4Audio" xml:space="preserve"><value>DS4AudioStreamer</value></data>
-  <data name="About_Ds4AudioDesc" xml:space="preserve"><value>Образец звука DualShock 4 по Bluetooth от nefarius: кадрирование отчетов для потока динамика DS4 в PadForge. Кодировщик SBC написан на C# с нуля по спецификации Bluetooth A2DP. Использована документация протокола из ds4mac от khallmark.</value></data>
+  <data name="About_Ds4AudioDesc" xml:space="preserve"><value>Referentie van nefarius voor Bluetooth-audio van DualShock 4: reportframing voor de DS4-speakerstream van PadForge. De SBC-encoder is een originele C#-implementatie volgens de Bluetooth A2DP-specificatie. Met protocoldocumentatie uit ds4mac van khallmark.</value></data>
   <data name="Profiles_Export" xml:space="preserve"><value>Exporteren…</value></data>
   <data name="Profiles_Import" xml:space="preserve"><value>Importeren…</value></data>
   <data name="Status_ProfileExported_Format" xml:space="preserve"><value>Profiel "{0}" geëxporteerd.</value></data>
@@ -3653,11 +3653,11 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="PickSound_Use" xml:space="preserve"><value>Geluid gebruiken</value></data>
   <data name="PickSound_Play_Format" xml:space="preserve"><value>{0} afspelen</value></data>
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
-  <data name="About_NAudioDesc" xml:space="preserve"><value>Захват WASAPI в режиме loopback для дублирования звука на контроллер и вибрации триггеров от басов. NAudio.Midi, который PadForge не поставляет, также послужил образцом для объявлений WinMM и последовательностей работы с портами в устаревшем API MIDI, для правила, по которому Note On с velocity 0 считается Note Off, и для контроллеров включения-выключения, таких как сустейн. Автор: Mark Heath.</value></data>
+  <data name="About_NAudioDesc" xml:space="preserve"><value>WASAPI-loopbackopname voor de audiospiegel van de controller en de basgestuurde triggertrilling. NAudio.Midi, dat PadForge niet meelevert, is ook de referentie voor de WinMM-declaraties en poortvolgorden van de oude MIDI-API, voor de regel dat een Note On met velocity 0 een Note Off is, en voor de aan/uit-controllers zoals sustain. Door Mark Heath.</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
-  <data name="About_VoskDesc" xml:space="preserve"><value>Офлайн-распознаватель речи, который слышит фразы голосовых макросов. Автор: Alpha Cephei. Модель встроена в PadForge.</value></data>
+  <data name="About_VoskDesc" xml:space="preserve"><value>Offline spraakherkenner die de zinnen van spraakmacro's hoort. Door Alpha Cephei. Het model wordt meegeleverd in PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Криптография для сопряжения и транспорта Удаленной связи (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Cryptografie voor het koppelen en transport van Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
   <data name="Status_RecordKindUp_Format" xml:space="preserve"><value>Opname "{0}": druk op de invoer voor de richting Omhoog…</value></data>
   <data name="Status_RecordKindDown_Format" xml:space="preserve"><value>Opname "{0}": druk nu op de invoer voor de richting Omlaag…</value></data>
   <data name="Common_Duplicate" xml:space="preserve"><value>Dupliceren</value></data>
@@ -4034,27 +4034,27 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="DevObj_ConsumerBrowserBookmarks" xml:space="preserve"><value>Bladwijzers</value></data>
   <data name="DevObj_ConsumerDynamic_Format" xml:space="preserve"><value>Multimedia {0}</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
-  <data name="About_BthPS3Desc" xml:space="preserve"><value>Входящие в комплект драйверы профиля Bluetooth и фильтра PSM от nefarius, которые позволяют DualShock 3 подключаться через общий радиомодуль. Устанавливаются прямо из приложения при сопряжении.</value></data>
+  <data name="About_BthPS3Desc" xml:space="preserve"><value>Meegeleverde Bluetooth-profiel- en PSM-filterstuurprogramma's van nefarius waarmee een DualShock 3 verbinding maakt via de gedeelde radio. Bij het koppelen in de app geïnstalleerd.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
-  <data name="About_DsHidMiniDesc" xml:space="preserve"><value>Образец протокола DualShock 3 от Benjamin Höglinger-Stelzer: feature-отчеты sixpair, шаблон выходного отчета Bluetooth, порядок включения, таблица заряда батареи. Реализация в PadForge написана на C# с нуля. Контроллер «DualShock 3 (SIXAXIS): Full» в HIDMaestro использует дескриптор отчетов режима SXS из DsHidMini.</value></data>
+  <data name="About_DsHidMiniDesc" xml:space="preserve"><value>Referentie voor het DualShock 3-protocol van Benjamin Höglinger-Stelzer: sixpair-featurereports, sjabloon voor Bluetooth-outputreports, inschakelvolgorde, accuoverzicht. De implementatie van PadForge is originele C#. HIDMaestro's DualShock 3 (SIXAXIS): Full controller gebruikt de reportdescriptor van DsHidMini in SXS-modus.</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
-  <data name="About_NefariusDevMgmtDesc" xml:space="preserve"><value>Установка в хранилище драйверов, регистрация фильтра класса Bluetooth и переподключение портов USB для встроенной настройки BthPS3 и для освобождения скрытого контроллера USB, от nefarius.</value></data>
+  <data name="About_NefariusDevMgmtDesc" xml:space="preserve"><value>Installatie in de driverstore, registratie van Bluetooth-klassefilters en het opnieuw schakelen van USB-poorten voor de BthPS3-installatie in de app en voor het vrijgeven van een verborgen USB-controller, door nefarius.</value></data>
   <data name="About_Libusb" xml:space="preserve"><value>libusb</value></data>
-  <data name="About_LibusbDesc" xml:space="preserve"><value>Доступ к USB для проводного драйвера Switch 2 Pro и контроллеров, которые PadForge привязывает к WinUSB, поставляется как libusb-1.0.dll.</value></data>
+  <data name="About_LibusbDesc" xml:space="preserve"><value>USB-toegang voor het bedrade Switch 2 Pro-stuurprogramma en de controllers die PadForge aan WinUSB bindt, meegeleverd als libusb-1.0.dll.</value></data>
   <data name="About_Nipplejs" xml:space="preserve"><value>nipplejs</value></data>
-  <data name="About_NipplejsDesc" xml:space="preserve"><value>Сенсорный джойстик в веб-контроллере для телефона, от Yoann Moinet.</value></data>
+  <data name="About_NipplejsDesc" xml:space="preserve"><value>Aanraakjoystick in de Web Controller op de telefoon, door Yoann Moinet.</value></data>
   <data name="About_GameControllerDb" xml:space="preserve"><value>SDL_GameControllerDB</value></data>
-  <data name="About_GameControllerDbDesc" xml:space="preserve"><value>База данных раскладок геймпадов от сообщества, которую дополняют раскладки, входящие в PadForge.</value></data>
+  <data name="About_GameControllerDbDesc" xml:space="preserve"><value>Gemeenschapsdatabase met gamepadtoewijzingen die de meegeleverde toewijzingen van PadForge uitbreiden.</value></data>
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
-  <data name="About_XbledctlDesc" xml:space="preserve"><value>Исследование LED-индикатора кнопки Guide на Xbox: структура пакетов XboxGIP и последовательность обнаружения, от Leclowndu93150.</value></data>
+  <data name="About_XbledctlDesc" xml:space="preserve"><value>Onderzoek naar de led van de Xbox Guide-knop: de pakketindeling en ontdekkingsvolgorde van XboxGIP, door Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
   <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Stuurwiskunde op basis van draaihoek en kanteling, door JibbSmart en Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
-  <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Преобразование гироскопа в пространство игрока и мировое пространство, от JibbSmart.</value></data>
+  <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Gyro-omzetting naar spelerruimte en wereldruimte, door JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>
-  <data name="About_SteamControllerSingerDesc" xml:space="preserve"><value>Структура тактильных отчетов Steam Controller (2015) и расчет периода нот, от Pila и Roboron3042.</value></data>
+  <data name="About_SteamControllerSingerDesc" xml:space="preserve"><value>Haptische reportindeling van de Steam Controller (2015) en berekening van de notenperiode, door Pila en Roboron3042.</value></data>
   <data name="About_SteamHapticsSinger" xml:space="preserve"><value>SteamHapticsSinger</value></data>
-  <data name="About_SteamHapticsSingerDesc" xml:space="preserve"><value>Структура тактильных LFO-тонов Steam Controller 2026 и Steam Deck, от Pila, Crazy и AAGaming.</value></data>
+  <data name="About_SteamHapticsSingerDesc" xml:space="preserve"><value>Haptische LFO-toonindeling van de Steam Controller 2026 en de Steam Deck, door Pila, Crazy en AAGaming.</value></data>
   <data name="About_ApexSenseBridge" xml:space="preserve"><value>ApexSenseBridge</value></data>
   <data name="About_ApexSenseBridgeDesc" xml:space="preserve"><value>Vertaling van Flydigi Apex-triggereffecten en het tempo van de schrijfopdrachten, de triggerweergave, de haptische stream en het verlichtingsblok van de Apex 6 Pro en de verlichtingsopdrachten van de Apex 5, door ReynArts.</value></data>
   <data name="About_OpenFlydigi" xml:space="preserve"><value>openflydigi</value></data>
@@ -4064,15 +4064,15 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="About_FlydigiApex4Linux" xml:space="preserve"><value>flydigi-apex4-linux</value></data>
   <data name="About_FlydigiApex4LinuxDesc" xml:space="preserve"><value>Krachttriggeropdrachten van de Flydigi Apex 4 en het op de controller gemeten tempo, door Jackwmtr.</value></data>
   <data name="About_Hitboxer" xml:space="preserve"><value>hitboxer</value></data>
-  <data name="About_HitboxerDesc" xml:space="preserve"><value>Семантика очистки SOCD для режимов Snap Tap, от valignatev.</value></data>
+  <data name="About_HitboxerDesc" xml:space="preserve"><value>SOCD-opschoningssemantiek voor de Snap Tap-modi, door valignatev.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
-  <data name="About_DolphinDesc" xml:space="preserve"><value>Документация по процедуре сопряжения Wii, ADPCM динамика, положениям Wii Remote боком и вертикально, модели ограничителя стика и формату ее хранения, а также по соглашению об осях гироскопа. Использована только как документация, код под GPL не поставляется.</value></data>
+  <data name="About_DolphinDesc" xml:space="preserve"><value>Documentatie over de Wii-koppelingsprocedure, de speaker-ADPCM, de liggende en rechtopstaande oriëntatie van de Wii Remote, het stickgatemodel met het opslagformaat ervan en de gyro-asconventie. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
-  <data name="About_Ds4WindowsDesc" xml:space="preserve"><value>Документация по поведению DualShock: отключение при бездействии, границы тачпада, расшифровка заряда батареи, IOCTL отключения Bluetooth, биты режима вибрации DualSense, кривая дрожания гироскопа, масштаб режима «стик как мышь» и начальное значение CRC выходных отчетов Bluetooth. Таблица клавиш его виртуальной клавиатуры послужила ориентиром для таблицы PadForge. Использована только как документация, код под GPL не поставляется.</value></data>
+  <data name="About_Ds4WindowsDesc" xml:space="preserve"><value>Documentatie over het gedrag van DualShock: ontkoppelen bij inactiviteit, touchpadgrenzen, accudecodering, de Bluetooth-ontkoppel-IOCTL, de rumblemodusbits van DualSense, de gyrojittercurve, de schaal van stick-als-muis en de CRC-seed van Bluetooth-outputreports. De toetstabel van het virtuele toetsenbord diende als leidraad voor die van PadForge. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_XoneXow" xml:space="preserve"><value>xone / xow</value></data>
-  <data name="About_XoneXowDesc" xml:space="preserve"><value>Документация по командам LED-индикаторов GIP, которая подтверждает данные xbledctl. Только документация.</value></data>
+  <data name="About_XoneXowDesc" xml:space="preserve"><value>Documentatie van GIP-ledopdrachten die xbledctl bevestigt. Alleen documentatie.</value></data>
   <data name="About_WiimoteLib" xml:space="preserve"><value>WiimoteLib</value></data>
-  <data name="About_WiimoteLibDesc" xml:space="preserve"><value>Документация по поведению ИК-камеры Wii и Balance Board, от Brian Peek.</value></data>
+  <data name="About_WiimoteLibDesc" xml:space="preserve"><value>Documentatie over het gedrag van de Wii-IR-camera en het Balance Board, door Brian Peek.</value></data>
   <data name="About_JoyconSinger" xml:space="preserve"><value>joycon-singer</value></data>
   <data name="About_JoyconSingerDesc" xml:space="preserve"><value>Documentatie van het wire-formaat van de Joy-Con HD-rumble, door Sergey004. Alleen gelezen voor protocolfeiten.</value></data>
   <data name="Dashboard_Slot" xml:space="preserve"><value>Slot</value></data>
@@ -4503,7 +4503,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_ToggleAnnotations" xml:space="preserve"><value>Toewijzingsannotaties</value></data>
   <data name="WiiPair_FamilyDs3" xml:space="preserve"><value>Sony DualShock 3</value></data>
   <data name="About_OpenVR" xml:space="preserve"><value>OpenVR API</value></data>
-  <data name="About_OpenVRDesc" xml:space="preserve"><value>Клиентский API OpenVR от Valve: VR-шлемы и контроллеры движения как источники ввода. Собственная среда выполнения загружается из вашей установки SteamVR.</value></data>
+  <data name="About_OpenVRDesc" xml:space="preserve"><value>OpenVR-client-API van Valve: VR-headsets en bewegingscontrollers als invoerbronnen. De native runtime wordt geladen uit je eigen SteamVR-installatie.</value></data>
   <data name="Vr_Status_Running" xml:space="preserve"><value>Actief</value></data>
   <data name="Vr_Status_DriverConnected" xml:space="preserve"><value>Actief, stuurprogramma verbonden</value></data>
   <data name="Vr_Status_ControllersLive" xml:space="preserve"><value>Actief, controllers live</value></data>
@@ -4912,9 +4912,9 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="About_SteamKit2" xml:space="preserve"><value>SteamKit2</value></data>
   <data name="About_SteamKit2Desc" xml:space="preserve"><value>Steam-netwerkclient die Steam Workshop-controllerconfiguraties ophaalt via een anonieme sessie, door Ryan Stecker en het SteamRE Team. LGPL-2.1-or-later (license.txt), LGPL-2.1-only (NuGet).</value></data>
   <data name="About_ProtobufNet" xml:space="preserve"><value>protobuf-net</value></data>
-  <data name="About_ProtobufNetDesc" xml:space="preserve"><value>Сериализатор Protocol Buffers, который SteamKit2 использует для сетевого протокола Steam, от Marc Gravell.</value></data>
+  <data name="About_ProtobufNetDesc" xml:space="preserve"><value>Protocol Buffers-serializer die SteamKit2 gebruikt voor het Steam-wireprotocol, door Marc Gravell.</value></data>
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
-  <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Распаковка Zstandard, которую SteamKit2 использует для фрагментов хранилищ Steam. Порт библиотеки zstd на C# от Oleg Stepanischev.</value></data>
+  <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Zstandard-decompressie die SteamKit2 gebruikt voor Steam-depotchunks, een C#-port van de zstd-bibliotheek door Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>De Model Context Protocol-server en -client achter de assistentverbinding en PadForge.exe --mcp, van Model Context Protocol a Series of LF Projects, LLC. Bijdragen van voor de overstap naar Apache 2.0 en de code van mcpdotnet waaruit het is voortgekomen vallen onder MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
@@ -5309,20 +5309,12 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
-  <data name="About_LibinputDesc" xml:space="preserve">
-    <value>Кривая ускорения указателя трекпада для выхода «тачпад в мышь». Порт на C# профиля ускорения тачпада из libinput.</value>
-  </data>
-  <data name="About_HandheldCompanionDesc" xml:space="preserve">
-    <value>3D-модели контроллеров (Xbox 360, Steam Deck), а также код моделей и анимации 3D-вида, от CasperH2O, Lesueur Benjamin, trippyone. Также послужил образцом для разбора отчетов и тактильной отдачи Steam Deck, отчета выключения Steam Controller (2015), списка отслеживаемых демонов портативных ПК, интервалов проверки обновлений и переподключения порта концентратора с паузой 500 мс, которое заново подключает скрытый контроллер USB, чтобы программы, открывшие его раньше, его потеряли.</value>
-  </data>
-  <data name="About_GamepadAssetPackDesc" xml:space="preserve">
-    <value>2D-схемы контроллеров (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), от AL2009man.</value>
-  </data>
+  <data name="About_LibinputDesc" xml:space="preserve"><value>Versnellingscurve van de trackpadaanwijzer voor uitvoer van touchpad naar muis. C#-port van het touchpad-versnellingsprofiel van libinput.</value></data>
+  <data name="About_HandheldCompanionDesc" xml:space="preserve"><value>3D-controllermodellen (Xbox 360, Steam Deck) en de model- en animatiecode van de 3D-weergave, door CasperH2O, Lesueur Benjamin, trippyone. Ook de referentie voor de decodering van Steam Deck-reports en haptiek, het uitschakelreport van de Steam Controller (2015), de volglijst voor de handheld-daemon, de timing van de updatecontrole en de poortcyclus van de hub, 500 ms uit elkaar, die een verborgen USB-controller opnieuw verbindt zodat programma's die hem eerder openden hem kwijtraken.</value></data>
+  <data name="About_GamepadAssetPackDesc" xml:space="preserve"><value>2D-schema's van controllers (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), door AL2009man.</value></data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
-  <data name="About_ForgePlayDesc" xml:space="preserve"><value>Грамматика команд и правила очередности для строки «Чат Twitch», перенесенные на C#, и отделка WLG для веб-контроллера, от Yuriy (KLAVIATURKIN).</value></data>
-  <data name="About_Ds4MacDesc" xml:space="preserve">
-    <value>Документация по звуковому протоколу DualShock 4: параметры SBC и структуры пакетов, от khallmark. Только документация.</value>
-  </data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>De commandogrammatica en beurtregels van de Twitch Chat-rij, overgezet naar C#, en de WLG-afwerking van de webcontroller, door Yuriy (KLAVIATURKIN).</value></data>
+  <data name="About_Ds4MacDesc" xml:space="preserve"><value>Documentatie van het audioprotocol van DualShock 4: SBC-parameters en pakketindelingen, door khallmark. Alleen documentatie.</value></data>
   <data name="Starter_Desktop_Name" xml:space="preserve"><value>Bureaublad</value></data>
   <data name="Starter_Desktop_Description" xml:space="preserve"><value>Bedien Windows vanaf de bank. Cursor, scrollen en klikken op de triggers.</value></data>
   <data name="Starter_Wasd_Name" xml:space="preserve"><value>WASD en muis</value></data>
@@ -5437,13 +5429,13 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Pad_ResetOutputPath" xml:space="preserve"><value>Uitvoerpad resetten</value></data>
   <data name="Pad_Audio_OutputPath_FollowJack" xml:space="preserve"><value>Koptelefoonaansluiting volgen</value></data>
   <data name="About_DuaLib" xml:space="preserve"><value>duaLib</value></data>
-  <data name="About_DuaLibDesc" xml:space="preserve"><value>Карта байтов выходного отчета DualSense и семантика Sony scePad от WujekFoliarz, на которых основаны модули записи эффектов и звука в PadForge.</value></data>
+  <data name="About_DuaLibDesc" xml:space="preserve"><value>Bytekaart van DualSense-outputreports en Sony scePad-semantiek door WujekFoliarz, de basis voor de effect- en audiowriters van PadForge.</value></data>
   <data name="About_Ds5Bridge" xml:space="preserve"><value>DS5_Bridge</value></data>
-  <data name="About_Ds5BridgeDesc" xml:space="preserve"><value>Схема маршрутизации звука по определению разъема от SundayMoments, образец для режима «Следовать за разъемом наушников». Использована как документация.</value></data>
+  <data name="About_Ds5BridgeDesc" xml:space="preserve"><value>Patroon voor audiorouting met jackdetectie door SundayMoments, de referentie achter Follow Headphone Jack. Als documentatie gelezen.</value></data>
   <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
-  <data name="About_QrCodeGenDesc" xml:space="preserve"><value>Кодировщик QR в байтовом режиме для адресов веб-контроллера, перенесенный с эталонной реализации Nayuki.</value></data>
+  <data name="About_QrCodeGenDesc" xml:space="preserve"><value>QR-encoder in bytemodus voor de adressen van de Web Controller, overgezet uit de referentie-implementatie van Nayuki.</value></data>
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
-  <data name="About_MouseArtDesc" xml:space="preserve"><value>Изображение мыши в визуализации «Клавиатура + мышь», от Igor Budzhak.</value></data>
+  <data name="About_MouseArtDesc" xml:space="preserve"><value>Muisillustratie in de visualisatie Keyboard + Mouse, door Igor Budzhak.</value></data>
   <data name="DeviceType_HeadsetMotion" xml:space="preserve"><value>Headset-tracker</value></data>
   <data name="Macro_PressureScaledRate" xml:space="preserve"><value>Drukafhankelijke snelheid</value></data>
   <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>De herhaalsnelheid volgt hoe hard de gekozen analoge bron wordt ingedrukt. Licht indrukken herhaalt met het langzame interval, volledig indrukken met het interval hierboven, met een vloeiende overgang daartussen.</value></data>
@@ -5529,13 +5521,11 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
-  <data name="About_InterhapticsDesc" xml:space="preserve"><value>Тактильный движок и провайдер Razer, которые обеспечивают вибрацию строки Razer Sensa. HAR.dll и Interhaptics.RazerProvider.dll входят в PadForge в неизмененном виде из общедоступного Core SDK. Автор: Wyvrn.</value></data>
+  <data name="About_InterhapticsDesc" xml:space="preserve"><value>Haptische engine en Razer-provider achter de trilling van de Razer Sensa-rij. HAR.dll en Interhaptics.RazerProvider.dll worden ongewijzigd uit de openbare Core SDK in PadForge meegeleverd. Door Wyvrn.</value></data>
   <data name="About_ValveCad" xml:space="preserve">
     <value>Valve Steam Controller CAD</value>
   </data>
-  <data name="About_ValveCadDesc" xml:space="preserve">
-    <value>3D-модели Steam Controller (2015) и Steam Controller (2026), построенные по опубликованным Valve файлам STEP. Авторские права принадлежат Valve Corporation. PadForge не связан с Valve и не одобрен ею.</value>
-  </data>
+  <data name="About_ValveCadDesc" xml:space="preserve"><value>De 3D-modellen van de Steam Controller (2015) en Steam Controller (2026), gemeshed uit de gepubliceerde STEP-bestanden van Valve. Copyright Valve Corporation. PadForge is niet gelieerd aan of goedgekeurd door Valve.</value></data>
   <data name="About_MingwRuntime" xml:space="preserve">
     <value>MinGW-w64 runtime</value>
   </data>
@@ -5551,7 +5541,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="About_Colore" xml:space="preserve">
     <value>Colore</value>
   </data>
-  <data name="About_ColoreDesc" xml:space="preserve"><value>Подтверждение формата кадров Razer Chroma REST API для подсветки Razer, от Adam Hellberg и Brandon Scott. Только документация, код не поставляется.</value></data>
+  <data name="About_ColoreDesc" xml:space="preserve"><value>Bevestiging van de framing van de Razer Chroma REST-API voor Razer-verlichting, door Adam Hellberg en Brandon Scott. Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_LogitechLedRefs" xml:space="preserve">
     <value>Logitech LED SDK references</value>
   </data>
@@ -5559,21 +5549,15 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="About_Opentrack" xml:space="preserve">
     <value>opentrack</value>
   </data>
-  <data name="About_OpentrackDesc" xml:space="preserve">
-    <value>Формат датаграмм трекера по UDP и раскладка общей памяти FreeTrack 2.0 для отслеживания головы. Только документация, код не поставляется.</value>
-  </data>
+  <data name="About_OpentrackDesc" xml:space="preserve"><value>UDP-trackerdatagram en FreeTrack 2.0-indeling van gedeeld geheugen voor headtracking. Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_LegionToolkit" xml:space="preserve">
     <value>Lenovo Legion Toolkit</value>
   </data>
-  <data name="About_LegionToolkitDesc" xml:space="preserve">
-    <value>Класс служебных событий Lenovo WMI, на который подписывается распознавание скрытых кнопок портативных ПК, и схема IPC-сервера с повышенными правами, на которой основано внешнее управление профилями. Использована только как документация, код под GPL не поставляется.</value>
-  </data>
+  <data name="About_LegionToolkitDesc" xml:space="preserve"><value>De Lenovo WMI-hulpprogrammagebeurtenisklasse waarop de leerfunctie voor verborgen handheldknoppen zich abonneert, en het patroon van de verhoogde IPC-server achter externe profielbediening. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_InputPlumber" xml:space="preserve">
     <value>InputPlumber</value>
   </data>
-  <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Идентификационные строки портативных ПК и заметки об отчетах производителей, сверенные для распознавания скрытых кнопок. Использована только как документация, код под GPL не поставляется.</value>
-  </data>
+  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Identiteitsstrings van handheld-pc's en notities over vendorreports, gecontroleerd voor de leerfunctie voor verborgen knoppen. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook and WiimoteHook</value>
   </data>
@@ -5587,7 +5571,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="About_PortMidiRtMidiDesc" xml:space="preserve"><value>De WinMM-aanroepvolgordes achter de verouderde MIDI-API: een poort openen, ernaar versturen en hem sluiten. Gelezen uit PortMidi (MIT, door Ross Bencina, Phil Burk en Roger B. Dannenberg) en RtMidi (MIT-achtige RtMidi-licentie, door Gary P. Scavone). Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_LogitechGKeyRefs" xml:space="preserve"><value>Referenties voor de Logitech G-key SDK</value></data>
-  <data name="About_LogitechGKeyRefsDesc" xml:space="preserve"><value>Раскладка слова события, на которой основан ввод G-клавиш, взята из LogitechGkeyLib.h в составе SDK. Порядок поиска библиотеки и завершение работы сделаны по GKey.cpp из Mumble. PadForge загружает ту копию библиотеки, которая есть на компьютере, и не поставляет код Logitech.</value></data>
+  <data name="About_LogitechGKeyRefsDesc" xml:space="preserve"><value>De indeling van het gebeurteniswoord achter G-key-invoer komt uit LogitechGkeyLib.h in de SDK. De zoekvolgorde van de bibliotheek en het afsluiten volgen GKey.cpp van Mumble. PadForge laadt de kopie van de bibliotheek die op de machine staat en levert geen Logitech-code mee.</value></data>
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup en AnalogSense</value></data>
   <data name="About_AnalogKeyboardRefsDesc" xml:space="preserve"><value>De invoer van analoge toetsenborden port de toetsenbordroutes, toetstabellen en modelcatalogi van HallJoy naar C# (AGPL-3.0, PashOK7) en volgt Soup en de AnalogSense JavaScript SDK (MIT, Calamity, Inc.), gecontroleerd tegen de Wooting Analog SDK (MPL-2.0). Andere toetsenborden volgen AnalogKeys (MIT, Nisayera), KeyAxis (MIT, RigZeeel), HallEffectAnalogMapper (MIT, Ricards Mironovs), libhmk en hmkconf (GPL-3.0-or-later, peppapighs) en de Soup-forks van DenkiSuki, LeiterConsulting en paysdelest (MIT). Rapportformaten en toetstabellen komen ook uit de configuratoren Synapse Web van Razer en NuPhyIO van NuPhy, OpenRazer (GPL-2.0-or-later), razer-analog-keyboard van Abbytech, TinyUSB (MIT) en de opnamenotities van Sainan.</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box-referenties</value></data>
@@ -5759,69 +5743,69 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="About_Kaldi" xml:space="preserve"><value>Kaldi, OpenFst, OpenBLAS and CLAPACK</value></data>
   <data name="About_KaldiDesc" xml:space="preserve"><value>De spraakdecoder, de transducerbibliotheek en de lineaire algebra in libvosk.dll. Kaldi en OpenFst: Apache-2.0. OpenBLAS en CLAPACK: BSD 3-Clause, met eigen kennisgevingen voor GotoBLAS2 in OpenBLAS en voor de f2c-runtime.</value></data>
   <data name="About_AntiMicroX" xml:space="preserve"><value>AntiMicroX</value></data>
-  <data name="About_AntiMicroXDesc" xml:space="preserve"><value>Раскладки стартовых профилей для стратегий и рабочего стола, а также поведение турбо, которого избегает турбо по силе нажатия. Использована только как документация, код под GPL не поставляется.</value></data>
+  <data name="About_AntiMicroXDesc" xml:space="preserve"><value>Indelingen van starterprofielen voor strategie en desktop, en het turbogedrag dat de drukgeschaalde turbo vermijdt. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_AudioEndPointLibrary" xml:space="preserve"><value>AudioEndPointLibrary</value></data>
-  <data name="About_AudioEndPointLibraryDesc" xml:space="preserve"><value>Образец от Antoine Aflalo с раскладкой недокументированного интерфейса Windows IPolicyConfig, с помощью которого PadForge снова включает аудиоустройство контроллера. Только документация, код не поставляется.</value></data>
+  <data name="About_AudioEndPointLibraryDesc" xml:space="preserve"><value>Referentie van Antoine Aflalo voor de indeling van de ongedocumenteerde IPolicyConfig-interface van Windows, die PadForge gebruikt om het audio-eindpunt van een controller weer in te schakelen. Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_AurebeshFont" xml:space="preserve"><value>Aurebesh-lettertype</value></data>
   <data name="About_AurebeshFontDesc" xml:space="preserve"><value>Het lettertype van SilvinoR, dat ongewijzigd in PadForge wordt meegeleverd en de interface tekent wanneer de taal Galactic Basic is.</value></data>
   <data name="About_AutoEq" xml:space="preserve"><value>AutoEq</value></data>
-  <data name="About_AutoEqDesc" xml:space="preserve"><value>Формат профилей параметрического эквалайзера, которые импортирует «Параметрический эквалайзер» на странице контроллера, от Jaakko Pasanen. Только документация, код не поставляется.</value></data>
+  <data name="About_AutoEqDesc" xml:space="preserve"><value>Het profielformaat voor parametrische EQ dat de Parametric EQ van een controller importeert, door Jaakko Pasanen. Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_AutoHotkey" xml:space="preserve"><value>AutoHotkey</value></data>
-  <data name="About_AutoHotkeyDesc" xml:space="preserve"><value>Приемы работы с SendInput, на которых основаны макросы «Блок текста» и перехватчик клавиатурных аккордов: набор Unicode, ограничения пакетов, маскирующая клавиша для Win и пометка внедренного ввода. Использована только как документация, код под GPL не поставляется.</value></data>
+  <data name="About_AutoHotkeyDesc" xml:space="preserve"><value>SendInput-technieken achter Text Block-macro's en de hook voor toetsenbordakkoorden: Unicode-typen, batchlimieten, de maskeertoets voor de Win-toets en gelabelde geïnjecteerde invoer. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_CemuhookProtocol" xml:space="preserve"><value>cemuhook-protocol</value></data>
-  <data name="About_CemuhookProtocolDesc" xml:space="preserve"><value>Образец протокола DSU, на котором основан сервер движения, от v1993.</value></data>
+  <data name="About_CemuhookProtocolDesc" xml:space="preserve"><value>DSU-protocolreferentie achter de bewegingsserver, door v1993.</value></data>
   <data name="About_Ds4Drv" xml:space="preserve"><value>ds4drv</value></data>
-  <data name="About_Ds4DrvDesc" xml:space="preserve"><value>Кадрирование выходных отчетов DualShock 4 по Bluetooth, от Christopher Rosell.</value></data>
+  <data name="About_Ds4DrvDesc" xml:space="preserve"><value>Framing van Bluetooth-outputreports van DualShock 4, door Christopher Rosell.</value></data>
   <data name="About_Ds4MapperTest" xml:space="preserve"><value>DS4MapperTest</value></data>
-  <data name="About_Ds4MapperTestDesc" xml:space="preserve"><value>Диапазоны заряда батареи DualShock 4, тайминги и ступени интенсивности тактильных импульсов тачпада, а также поведение броска на тачпаде. Использована только как документация, код под GPL не поставляется.</value></data>
+  <data name="About_Ds4MapperTestDesc" xml:space="preserve"><value>Accubereiken van DualShock 4, timing en intensiteitsstappen van touchpad-haptiekpulsen en het flinggedrag van het touchpad. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_Ds4WindowsHbashton" xml:space="preserve"><value>DS4Windows (fork van hbashton)</value></data>
-  <data name="About_Ds4WindowsHbashtonDesc" xml:space="preserve"><value>Диапазоны громкости звука DualSense, знаковые 8-битные тактильные отсчеты и раскладка объединенного транспорта Bluetooth. Использована только как документация, код под GPL не поставляется.</value></data>
+  <data name="About_Ds4WindowsHbashtonDesc" xml:space="preserve"><value>Volumebereiken van DualSense-audio, haptische 8-bits samples met teken en de gecombineerde Bluetooth-transportindeling. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_Ds5Dongle" xml:space="preserve"><value>DS5Dongle</value></data>
-  <data name="About_Ds5DongleDesc" xml:space="preserve"><value>Значение по умолчанию и нижняя граница длины аудиобуфера Bluetooth для DualSense, от awalol.</value></data>
+  <data name="About_Ds5DongleDesc" xml:space="preserve"><value>Standaardwaarde en ondergrens van de lengte van de Bluetooth-audiobuffer van DualSense, door awalol.</value></data>
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Waarden van de GameCube-voorinstelling voor adaptieve triggers, door Mxater. Alleen gelezen voor feiten.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
   <data name="About_EdenDesc" xml:space="preserve"><value>Assen van DSU-beweging, gecontroleerd tegen de UDP-decoder ervan, de grootte van de bedieningselementen van een aangepast webpad, gemeten ten opzichte van de kortste zijde van het scherm zoals de Android-overlay ervan dat meet, en de Arrange-editor van de Touch Controller, die één bedieningselement tegelijk verplaatst en een aanraking vanaf 20 pixels als slepen telt, zoals de overlay-editor van Eden. Alleen gelezen als documentatie, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
-  <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Пресеты Elite Dangerous по умолчанию, на которых основан стартовый профиль «Космосим», от Richard Buckle.</value></data>
+  <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Standaardvoorinstellingen van Elite Dangerous achter het starterprofiel Space Sim, door Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
-  <data name="About_FFmpegDesc" xml:space="preserve"><value>Порядок полубайтов ADPCM для динамика Wii Remote и декодер SBC, которым проверялся кодировщик DualShock 4. Использована только как документация, код под LGPL не поставляется.</value></data>
+  <data name="About_FFmpegDesc" xml:space="preserve"><value>De nibblevolgorde van de ADPCM van de Wii Remote-speaker en de SBC-decoder waarmee de DualShock 4-encoder is gecontroleerd. Alleen als documentatie gelezen, er wordt geen LGPL-code meegeleverd.</value></data>
   <data name="About_Fusion" xml:space="preserve"><value>Fusion</value></data>
-  <data name="About_FusionDesc" xml:space="preserve"><value>Курс компаса с компенсацией наклона для привязки рыскания к компасу, перенесенный на C#, от x-io Technologies.</value></data>
+  <data name="About_FusionDesc" xml:space="preserve"><value>Kantelgecompenseerde kompaskoers voor kompasgiering, overgezet naar C#, door x-io Technologies.</value></data>
   <data name="About_GamepadBatteryMonitor" xml:space="preserve"><value>Gamepad Battery Monitor</value></data>
-  <data name="About_GamepadBatteryMonitorDesc" xml:space="preserve"><value>Правило уведомления о низком заряде и схема вибрации для опознания устройства, от Lukas Frühstück.</value></data>
+  <data name="About_GamepadBatteryMonitorDesc" xml:space="preserve"><value>Regel voor meldingen bij een lage accu en het trilpatroon van Identify, door Lukas Frühstück.</value></data>
   <data name="About_Hado" xml:space="preserve"><value>hado</value></data>
-  <data name="About_HadoDesc" xml:space="preserve"><value>3D-модели DualShock 4, DualSense, DualSense Edge, Xbox Series и Switch 2 Pro Controller, купленные на CGTrader.</value></data>
+  <data name="About_HadoDesc" xml:space="preserve"><value>3D-modellen van de DualShock 4, DualSense, DualSense Edge, Xbox Series en Switch 2 Pro Controller, gekocht op CGTrader.</value></data>
   <data name="About_3doverstock" xml:space="preserve"><value>3doverstock</value></data>
-  <data name="About_3doverstockDesc" xml:space="preserve"><value>3D-модель DualShock 3, купленная на CGTrader и разделенная на сетки отдельных деталей.</value></data>
+  <data name="About_3doverstockDesc" xml:space="preserve"><value>3D-model van de DualShock 3, gekocht op CGTrader en opgesplitst in meshes per onderdeel.</value></data>
   <data name="About_Hidapi" xml:space="preserve"><value>HIDAPI</value></data>
-  <data name="About_HidapiDesc" xml:space="preserve"><value>Слой HID, скомпилированный в поставляемую SDL3.dll, от Alan Ott, Signal 11 Software.</value></data>
+  <data name="About_HidapiDesc" xml:space="preserve"><value>De HID-laag die in de meegeleverde SDL3.dll is gecompileerd, door Alan Ott, Signal 11 Software.</value></data>
   <data name="About_IconSources" xml:space="preserve"><value>Bronnen van de pictogrammen</value></data>
   <data name="About_IconSourcesDesc" xml:space="preserve"><value>Het vlamsymbool uit Material Design Icons (Pictogrammers, Apache-2.0), de joystick voor Uitgebreid uit Jam Icons (Michael Amprimo, MIT), en de Xbox- en PlayStation-pictogrammen van SVG Repo, onder de licentie op de pagina van elk pictogram.</value></data>
   <data name="About_IrohFlexInput" xml:space="preserve"><value>iroh / FlexInput</value></data>
   <data name="About_IrohFlexInputDesc" xml:space="preserve"><value>Het relayprotocol achter de uitwijkroute van Remote Link, gesproken met de gratis openbare relays van n0.computer zoals FlexInput dat doet. iroh: MIT OR Apache-2.0. FlexInput: MIT. Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_Jc2Mouse" xml:space="preserve"><value>jc2mouse / joycon2cpp / joycon2mouse</value></data>
-  <data name="About_Jc2MouseDesc" xml:space="preserve"><value>Счетчики оптической мыши Joy-Con 2 и приращения с переполнением, на которых основаны «Движение мыши X» и «Движение мыши Y», от coffincolors, Frano и moutella. Только документация, код не поставляется.</value></data>
+  <data name="About_Jc2MouseDesc" xml:space="preserve"><value>Tellers van de optische muis van de Joy-Con 2 en deltas met wraparound achter Mouse Motion X en Y, door coffincolors, Frano en moutella. Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_LinuxKernel" xml:space="preserve"><value>Linux-kernelstuurprogramma's</value></data>
-  <data name="About_LinuxKernelDesc" xml:space="preserve"><value>Факты о протоколах DualShock 3, Move, DualSense, Steam Deck и силовой обратной связи PID, а также раскладка блока ACPI WMI. PadForge читает дескрипторы клавиатур и мышей по правилам hid-core. Использована только как документация, код под GPL не поставляется.</value></data>
+  <data name="About_LinuxKernelDesc" xml:space="preserve"><value>Protocolfeiten over force feedback van DualShock 3, Move, DualSense, Steam Deck en PID, en de indeling van het ACPI WMI-blok. PadForge leest toetsenbord- en muisdescriptors volgens de regels van hid-core. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_GameInput" xml:space="preserve"><value>Microsoft GameInput</value></data>
-  <data name="About_GameInputDesc" xml:space="preserve"><value>Ввод с контроллеров в Windows, включая лепестки Xbox Elite. Загрузчик SDK скомпонован с SDL.</value></data>
+  <data name="About_GameInputDesc" xml:space="preserve"><value>Windows-controllerinvoer, inclusief Xbox Elite-paddles. De SDK-loader is in SDL gelinkt.</value></data>
   <data name="About_VcRuntime" xml:space="preserve"><value>Microsoft Visual C++ Runtime</value></data>
-  <data name="About_VcRuntimeDesc" xml:space="preserve"><value>Среда выполнения C++, которая нужна SDL3.dll (msvcp140.dll, vcruntime140.dll и, в сборке x64, vcruntime140_1.dll), поставляется внутри PadForge без изменений.</value></data>
+  <data name="About_VcRuntimeDesc" xml:space="preserve"><value>De C++-runtime die SDL3.dll nodig heeft (msvcp140.dll, vcruntime140.dll en, in de x64-build, vcruntime140_1.dll), ongewijzigd meegeleverd in PadForge.</value></data>
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Notities over HID, HD-rumble en de home-led van de Joy-Con en Pro Controller, door dekuNukem, met switch2_controller_research van ndeadly voor de Switch 2. Alleen gelezen voor protocolfeiten.</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
-  <data name="About_OpenRgbDesc" xml:space="preserve"><value>Правила обнаружения, кадры отчётов, таблицы светодиодов и раскладки клавиш для семейств подсветки, которыми PadForge управляет напрямую, перенесённые и сгенерированные из OpenRGB, а также байты световой панели DualSense и DualShock 4.</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>Detectieregels, reportframes, ledtabellen en toetsindelingen voor de verlichtingsfamilies die PadForge direct aanstuurt, overgezet en gegenereerd uit OpenRGB, en de lightbar-bytes van DualSense en DualShock 4.</value></data>
   <data name="About_LightingRefs" xml:space="preserve"><value>Bronnen voor verlichting</value></data>
   <data name="About_LightingRefsDesc" xml:space="preserve"><value>Rapportframes, toetsnamen en programmanamen voor de directe verlichtingsfamilies, gelezen uit: SignalRGB plugins (facts only), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause).</value></data>
   <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
-  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Библиотека Corsair, которая входит в PadForge и подсвечивает устройства Corsair, пока работает iCUE.</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>De bibliotheek van Corsair, die in PadForge wordt meegeleverd en Corsair-apparaten verlicht terwijl iCUE draait.</value></data>
   <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
-  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>Библиотека MSI, которая входит в PadForge и подсвечивает устройства MSI, пока работает Mystic Light.</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>De bibliotheek van MSI, die in PadForge wordt meegeleverd en MSI-apparaten verlicht terwijl Mystic Light draait.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
-  <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>Схема команды обновления с повышенными правами, на которой основан вспомогательный модуль встроенного обновления. Использована только как документация, код под LGPL не поставляется.</value></data>
+  <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>Het patroon met verhoogd update-werkwoord achter de helper van de updater in de app. Alleen als documentatie gelezen, er wordt geen LGPL-code meegeleverd.</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
-  <data name="About_PcscSharpDesc" xml:space="preserve"><value>Сигнатуры WinSCard и последовательность вызовов для наблюдения за считывателем, на которых основан ввод меток NFC, от Daniel Mueller.</value></data>
+  <data name="About_PcscSharpDesc" xml:space="preserve"><value>WinSCard-signaturen en de aanroepvolgorde voor lezerbewaking achter NFC-tag-invoer, door Daniel Mueller.</value></data>
   <data name="About_Psmoveapi" xml:space="preserve"><value>psmoveapi</value></data>
   <data name="About_PsmoveapiDesc" xml:space="preserve"><value>Rapportindelingen, sensorkalibratie en de EXT-accessoirehandshake van de PlayStation Move, door Thomas Perl, gecontroleerd tegen de moveonpc-wiki. De implementatie van PadForge is originele C#. BSD 2-Clause.</value></data>
   <data name="About_TelemetryRefs" xml:space="preserve"><value>Referenties voor racetelemetrie</value></data>
@@ -5829,23 +5813,23 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="About_Ds3Research" xml:space="preserve"><value>ScpToolkit / sixad / transbt</value></data>
   <data name="About_Ds3ResearchDesc" xml:space="preserve"><value>Documentatie van de Bluetooth-koppeling en rapporten van de DualShock 3. GPL-2.0 en GPL-3.0, alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_SipSorcery" xml:space="preserve"><value>SIPSorcery</value></data>
-  <data name="About_SipSorceryDesc" xml:space="preserve"><value>Раскладка сообщений STUN и разбор XOR-MAPPED-ADDRESS, на которых основан обход NAT в Удаленной связи. Код включен из исходников на C#, автор Aaron Clauson. Ее лицензия добавляет ограничение на использование в разделе 2.</value></data>
+  <data name="About_SipSorceryDesc" xml:space="preserve"><value>De STUN-berichtindeling en de decodering van XOR-MAPPED-ADDRESS achter de NAT-traversal van Remote Link, overgenomen uit de C#-broncode, door Aaron Clauson. De licentie voegt in sectie 2 een gebruiksbeperking toe.</value></data>
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>SpaceMouse-referenties</value></data>
   <data name="About_SpaceMouseRefsDesc" xml:space="preserve"><value>Rapportindeling, apparaattabel en asschaal van 3Dconnexion, gelezen uit hid.spacemouse (MIT), PySpaceMouse (MIT), spacemouse door AndunHH (CC BY-NC-SA 4.0) en spacenavd (GPL-3.0-or-later). Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
-  <data name="About_SpecialKDesc" xml:space="preserve"><value>Разрыв соединения Bluetooth через IOCTL хоста, скрытые порядковые номера XInput для выключения и возможностей, а также значения по умолчанию для вибрации триггеров DualSense. Использована только как документация, код под GPL не поставляется.</value></data>
+  <data name="About_SpecialKDesc" xml:space="preserve"><value>Het verbreken van de Bluetooth-verbinding via een host-IOCTL, de verborgen XInput-ordinals voor uitschakelen en mogelijkheden, en de standaardwaarden voor triggertrilling van DualSense. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referenties voor het Steam Controller-protocol</value></data>
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ticks van de veeghaptiek, de tick- en klikversterking van het touchpad en op welk pad elke haptische opdracht speelt, knopbits van rapport 0x42, de uitschakelopdracht en het doorgeven via de dongle, gelezen uit libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) en SteamlessController (MIT). Alleen documentatie, er wordt geen GPL- of AGPL-code meegeleverd.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>De zes deadzonevormen, door Minimuino. GFDL-1.3-or-later en GPL-3.0-or-later, alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
-  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Поведение ИК-указателя Wii Remote: середина пары точек, поля, смещение сенсорной планки, сглаживание и кривая режима «FPS-мышь», с учетом форков Ryochan7, Suegrini и Trihy. Использована только как документация, код под GPL не поставляется.</value></data>
+  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Gedrag van de IR-aanwijzer van de Wii Remote: middelpunt van het puntenpaar, marges, offset van de sensorbalk, afvlakking en de curve van FPS Mouse, met de forks van Ryochan7, Suegrini en Trihy. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
-  <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>Раскладки эффектов адаптивных триггеров DualSense и упаковка зон, воспроизведенные на C#, от John «Nielk1» Klein.</value></data>
+  <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>Effectindelingen en zonepakking van de adaptieve triggers van DualSense, nagebouwd in C#, door John “Nielk1” Klein.</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
-  <data name="About_ViGEmClientDesc" xml:space="preserve"><value>Раскладка DS4_REPORT_EX, на которой основан входной отчет виртуального DualShock 4, от Benjamin Höglinger-Stelzer.</value></data>
+  <data name="About_ViGEmClientDesc" xml:space="preserve"><value>De DS4_REPORT_EX-indeling achter het virtuele invoerreport van DualShock 4, door Benjamin Höglinger-Stelzer.</value></data>
   <data name="About_ViiperHbashton" xml:space="preserve"><value>VIIPER (fork van hbashton)</value></data>
-  <data name="About_ViiperHbashtonDesc" xml:space="preserve"><value>Диапазон ослабления 48 dB для микрофона виртуального DualSense. Использована только как документация, код под GPL не поставляется.</value></data>
+  <data name="About_ViiperHbashtonDesc" xml:space="preserve"><value>Het dempingbereik van 48 dB van de virtuele DualSense-microfoon. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_WheelRefs" xml:space="preserve"><value>Referenties voor stuurprotocollen</value></data>
   <data name="About_WheelRefsDesc" xml:space="preserve"><value>Native force-feedback- en schakel-ledrapporten voor stuurwielen van Fanatec, Thrustmaster en Logitech, gelezen uit hid-fanatecff (GPL-2.0), hid-tmff2 (GPL-2.0-or-later), new-lg4ff (GPL-2.0-or-later), oversteer (GPL-3.0) en thrustmaster-led-linux (GPL-3.0), en gecontroleerd tegen de SimHub-ledplug-in van prodigal.knight (MIT) en tm-bt-led (MIT). Alleen documentatie, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_SteeringRefs" xml:space="preserve"><value>Referenties voor stuurgevoel</value></data>
@@ -5879,25 +5863,25 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="About_XboxControllerRefs" xml:space="preserve"><value>Xbox-controllerreferenties</value></data>
   <data name="About_XboxControllerRefsDesc" xml:space="preserve"><value>De protocollen achter de stuurprogramma's van de SDL-fork voor de originele Xbox, Steel Battalion, de Xbox 360-chatpad en de Xbox 360-uDraw, en de Xbox 360-ontvangers die PadForge aan het eigen stuurprogramma van Windows koppelt, gelezen uit brandonw.net, Chatpad Super Driver (MIT), Cxbx-Reloaded (GPL-2.0-or-later), euc.jp door ITO Takayuki, JoypadOS (Apache-2.0), libSteelBattalion, libsteelbat, Linux (GPL-2.0-or-later), ogx360 (GPL-3.0-or-later), s-config.com, SBC (MIT), Spivey's Corner, steel-battalion-net (LGPL-3.0), SteelBattalionController (Apache-2.0), SteelBattalionDriver (GPL-3.0), SteelBattalionMapper (GPL-3.0-or-later), tusb_xinput (MIT), uDrawTablet, Xb2XInput (GPL-3.0), xb360ChatpadToKM (GPL-3.0), xbox360wirelesschatpad, xboxdevwiki, xboxdrv (GPL-3.0-or-later) en xemu (LGPL-2.0-or-later). Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_Libwdi" xml:space="preserve"><value>libwdi</value></data>
-  <data name="About_LibwdiDesc" xml:space="preserve"><value>Упаковка по одному INF на устройство и перечисление устройств, на которых основана автоматическая привязка WinUSB, от Pete Batard. Только документация, код не поставляется.</value></data>
+  <data name="About_LibwdiDesc" xml:space="preserve"><value>De verpakking met één INF per apparaat en de apparaatlijst achter de automatische WinUSB-binding, door Pete Batard. Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_Bluepad32" xml:space="preserve"><value>Bluepad32</value></data>
-  <data name="About_Bluepad32Desc" xml:space="preserve"><value>Запрос feature-отчета Bluetooth HID, который PadForge отправляет для опознания аксессуара PS Move, от Ricardo Quesada. Только документация, код не поставляется.</value></data>
+  <data name="About_Bluepad32Desc" xml:space="preserve"><value>Het Bluetooth-HID-featurereportverzoek dat PadForge verstuurt om een PS Move-accessoire te identificeren, door Ricardo Quesada. Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_Monado" xml:space="preserve"><value>Monado</value></data>
-  <data name="About_MonadoDesc" xml:space="preserve"><value>Ключ конфигурации Windows Mixed Reality в форке SDL взят из Monado. Copyright 2021 Jan Schmidt. Поставляется внутри SDL3.dll.</value></data>
+  <data name="About_MonadoDesc" xml:space="preserve"><value>De configuratiesleutel voor Windows Mixed Reality in de SDL-fork komt uit Monado. Copyright 2021 Jan Schmidt. Wordt meegeleverd in SDL3.dll.</value></data>
   <data name="About_OpenHmd" xml:space="preserve"><value>OpenHMD</value></data>
-  <data name="About_OpenHmdDesc" xml:space="preserve"><value>Слияние данных датчиков Rift DK1 в форке SDL является портом реализации из OpenHMD. Copyright 2013 Fredrik Hultin, Jakob Bornecrantz. Поставляется внутри SDL3.dll.</value></data>
+  <data name="About_OpenHmdDesc" xml:space="preserve"><value>De sensorfusie van de Rift DK1 in de SDL-fork is een port van die van OpenHMD. Copyright 2013 Fredrik Hultin, Jakob Bornecrantz. Wordt meegeleverd in SDL3.dll.</value></data>
   <data name="About_WiiBrew" xml:space="preserve"><value>WiiBrew</value></data>
   <data name="About_WiiBrewDesc" xml:space="preserve"><value>Documentatie van het luidsprekerprotocol en de IR-kalibratie van de Wii Remote. Alleen gelezen voor protocolfeiten.</value></data>
   <data name="About_X1nput" xml:space="preserve"><value>X1nput</value></data>
-  <data name="About_X1nputDesc" xml:space="preserve"><value>9-байтовый отчет импульсных триггеров Xbox и путь его записи, от araghon007.</value></data>
+  <data name="About_X1nputDesc" xml:space="preserve"><value>Het 9-byte-report voor de impulstriggers van Xbox en het schrijfpad ervan, door araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
-  <data name="About_ChiakiNgDesc" xml:space="preserve"><value>Формат PCM тактильной отдачи PS5, знаковый 16-битный с частотой 3 kHz, по которому было выбрано знаковое 8-битное кодирование тактильной отдачи по Bluetooth. Использована только как документация, код под AGPL не поставляется.</value></data>
+  <data name="About_ChiakiNgDesc" xml:space="preserve"><value>Het haptische PCM-formaat van PS5, 16 bits met teken bij 3 kHz, dat de codering van de haptiek met 8 bits met teken over Bluetooth heeft bevestigd. Alleen als documentatie gelezen, er wordt geen AGPL-code meegeleverd.</value></data>
   <data name="About_GameModRefs" xml:space="preserve"><value>Referenties voor DSX-gamemods</value></data>
   <data name="About_GameModRefsDesc" xml:space="preserve"><value>De UDP-instructies, antwoorden, poortbestanden en triggereffectbytes achter Gamemods, gelezen uit de officiële DSX v3.1- en DualSenseX v2-modvoorbeelden van Paliverse, DualSenseY en DualSense4Rockstar (geen licentie gepubliceerd), DualSenseY-v2, DSZ en pydualsense (MIT), en de Wujek Dualsense API en de DSX-server in de DS4Windows-fork van hbashton (GPL-3.0). Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>Referenties voor de DualShock 4-headset</value></data>
   <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>De routering van hoofdtelefoon en luidspreker, volumeplafonds, microfoonframing en rapportmodus achter DualShock 4-Bluetooth-audio, gelezen uit DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) en de DS4Windows-fork van hbashton (GPL-3.0), waarbij de synthesevensters van de SBC-decoder zijn gecontroleerd aan de hand van libsbc van Google (Apache-2.0), en de USB-headsets van het tweede model en de adapter van Sony zijn gelezen uit de descriptordumps in ControllersInfo van DJm00n (geen licentie gepubliceerd) en de LsUSB-probes van linux-hardware.org (CC BY 4.0). De luidsprokerroute van een DualShock 4 aan een kabel komt uit de Controllers Wiki (CC BY-SA) en NFSU2-SplitScreen van mihaits (MIT). Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Referenties voor Twitch-chat</value></data>
-  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Чтение чата без входа в аккаунт и правило команд с !, взяты из tmi.js и ComfyJS, а хранение только 20 новейших команд, из шаблона TwitchPlays от DougDoug. Только документация, код не поставляется.</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Chat lezen zonder in te loggen en de !-commandoregel, gelezen uit tmi.js en ComfyJS, en het bewaren van alleen de nieuwste 20 commando's, uit de TwitchPlays-sjabloon van DougDoug. Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Referenties voor toetsenbordschermen</value></data>
   <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>De bibliotheken, frames en toetsen achter toetsenbordschermen, gelezen uit de LCD- en Arx Control-SDK van Logitech en de S.T.R.I.K.E. 7 SDK van Mad Catz, getoetst aan logitech-lcd (MIT of Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff en ArxWidgetManager (geen licentie gepubliceerd), het Linux-stuurprogramma hid-lg-g15 (GPL-2.0-or-later), libg15, G15Interface en lcdproc (GPL-2.0), gnome15 (GPL-3.0) en G19USB (Apache-2.0). PadForge laadt de bibliotheken van Logitech Gaming Software en de Strike7API.dll die je downloadt of kiest, en levert geen code van een van deze projecten mee.</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Referenties voor Klingon en Sindarijns</value></data>
@@ -5905,13 +5889,13 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="About_FalconRefs" xml:space="preserve"><value>Referenties voor Novint Falcon</value></data>
   <data name="About_FalconRefsDesc" xml:space="preserve"><value>De bibliotheekaanroepen, feels en gamekrachten achter ondersteuning voor de Novint Falcon, gelezen uit de SDK-headers, documentatie en voorbeelden van Force Dimension, met de feel Joystick uit FalconJoystick en de feel Richten en trilling uit FalconJoyForce (beide van Cyclops-11B, geen licentie gepubliceerd), getoetst aan CHAI3D (BSD 3-Clause) en libnifalcon (BSD). PadForge laadt de Force Dimension-bibliotheek die je installeert, omdat de licentie geen recht geeft om die te herdistribueren, en levert geen code van een van deze projecten mee.</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
-  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Порядок битов индикаторов игрока, показывающих уровень заряда батареи DualSense, от Ludwig Füchsl. Только документация, код не поставляется.</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>De bitvolgorde van de spelerlampjes achter het accuniveau van een DualSense op zijn spelerlampjes, door Ludwig Füchsl. Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
-  <data name="About_KodiDesc" xml:space="preserve"><value>Элементы управления полноэкранным видео из раскладки джойстика, на которых основан стартовый профиль «Медиапульт». Использована только как документация, код под GPL не поставляется.</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>De bediening van schermvullende video in de joystick-keymap, achter het starterprofiel Media Remote. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_MenuRefs" xml:space="preserve"><value>Referenties voor menu's</value></data>
   <data name="About_MenuRefsDesc" xml:space="preserve"><value>De Wiel-indeling van het Schermtoetsenbord en de eerste drie tekensets, uit daisywheeljs (MIT), en de stickuitslagen die de selectie van een radiaal menu activeren en loslaten, uit sc-controller (GPL-2.0). Er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
-  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>Браузер OBS отменяет страницу, сертификату которой не доверяет, поэтому страница с изображением контроллера для источника браузера OBS отдается по обычному адресу. Использована только как документация, код под GPL не поставляется.</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>De browser van OBS annuleert een pagina waarvan het certificaat niet wordt vertrouwd, dus de pagina met het controllerbeeld voor een OBS-browserbron wordt op het gewone adres aangeboden. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_ProfileImportRefs" xml:space="preserve"><value>Referenties voor profielimport</value></data>
   <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>Het reWASD-profielformaat, gelezen uit de schemadump van shunt van hcn1z1 (MIT), de documentatie van reWASD-Powertools van DatMoshu (MIT) en de help van reWASD, het DS4Windows-profielformaat, gelezen uit de DS4Windows-fork van Schmaldeo (GPL-3.0-or-later), en het DSX-profielformaat, gelezen uit de profielen in DSX-profile-share van winkywong1998, het DualSense-project van RAIZ-Zzz (MIT) en het Mod System van DSX door Paliverse (Apache-2.0). Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_ScreenColorRefs" xml:space="preserve"><value>Referenties voor Schermkleur</value></data>
@@ -6662,7 +6646,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Opent met</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Elke invoer op een apparaat dat aan deze slot is toegewezen, inclusief een touchpadgebaar of een menucel, of twee tegelijk ingehouden. Dezelfde invoer sluit het toetsenbord, tenzij een toetsenbordbesturing hem ook gebruikt. Leeg betekent dat geen invoer het opent.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Opent met herstellen</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Openen bij geselecteerd tekstvak</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Openen voor tekstvakken</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows-apps en browsers, zonder knop. Games tekenen hun eigen tekstvakken, dus in een game opent het met de invoer hierboven, of met de bijbehorende laag als Laag houdt het menu open aanstaat.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Actieknoppen</value></data>

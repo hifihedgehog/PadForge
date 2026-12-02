@@ -1142,8 +1142,8 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Inabaki: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Haikuweza kusomwa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Haikuondolewa: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Imeondolewa</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Imebaki</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Itaondolewa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Itabaki</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Haikusomwa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Haikuondolewa</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Kifaa</value></data>
@@ -1821,7 +1821,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Weka Upya Kichochezi cha Kushoto</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Weka Upya Kichochezi cha Kulia</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Mtetemo wa Kichochezi kwa Besi ya Sauti</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Mtetemo wa kichochezi kutokana na besi ya sauti ya mfumo</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Mtetemo wa kichochezi kutokana na besi ya sauti</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Endesha motor za vichochezi kwa besi ya sauti ya mfumo. Nguvu ya kichochezi inayoendeshwa na mchezo hutangulia ikiwa hai.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Endesha Motor za Vichochezi kwa Sauti</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Unyeti</value></data>
@@ -6542,7 +6542,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Hufunguliwa Kwa</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ingizo lolote kwenye kifaa kilichokabidhiwa nafasi hii, ikiwemo ishara ya touchpad au seli ya menyu, au mawili yanayoshikiliwa pamoja. Ingizo hilo hilo hufunga kibodi, isipokuwa kidhibiti cha kibodi kitumie pia. Tupu humaanisha hakuna ingizo linalofungua.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Weka Upya Hufunguliwa Kwa</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fungua Kisanduku cha Maandishi Kinapochaguliwa</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fungua kwa Visanduku vya Maandishi</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Kwenye programu na vivinjari vya Windows, bila kitufe. Michezo huchora visanduku vyake vya maandishi, kwa hivyo kwenye mchezo hufunguka kwa ingizo lililo juu, au kwa tabaka lake Tabaka Hushikilia Menyu Wazi ikiwa imewashwa.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Vitufe vya Mbele</value></data>

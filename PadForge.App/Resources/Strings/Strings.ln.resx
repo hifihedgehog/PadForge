@@ -497,8 +497,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Etikali: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ekokaki kotangama te: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Elongolami te: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Elongolami</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Ebatelami</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ekolongolama</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Etikali</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Etangami te</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Elongolami te</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Appareil</value></data>
@@ -4582,7 +4582,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Etindi vibration ya ba moteur monene na ba gâchette</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Tinda ba moteur monene ya vibration na canal ya gâchette, gâchette moko na mbala moko. Esalaka na vibration ya XInput mpe na retour de force. Activateur moko ekoki kokanga yango mpo gâchette eningana kaka ntango ozali kosimba bouton moko.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Kozongisa nzela ya vibration ya gâchette</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibration ya gâchette uta na basse ya audio ya système</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibration ya gâchette uta na basse ya audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Tambwisa ba moteur ya gâchette na basse ya audio ya système. Makasi ya gâchette oyo lisano etindaka ezwaka esika na yango ntango ezali kosala.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Kotambwisa ba moteur ya gâchette na audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Ba zone morte ya kogumbama, Orientation ya manette</value></data>
@@ -5718,7 +5718,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Eponaka case ya lobɔkɔ ya mobali, eleki bacase oyo ezali na eloko te.</value></data>
   <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Kozonga na katikati mbala nyonso</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Kozongisa Opens With</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Kofungola ntango esika ya kokoma eponami</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Kofungola mpo na bisika ya kokoma</value></data>
   <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Kozongisa {0} na {1}</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Clavier</value></data>
   <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Clavier ndenge moko na {0}</value></data>

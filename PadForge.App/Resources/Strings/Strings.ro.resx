@@ -1247,8 +1247,8 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Rămâne: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Nu a putut fi citit: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Nu a fost eliminat: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Eliminat</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Păstrat</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Va fi eliminat</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Rămâne</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Necitit</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Neeliminat</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Dispozitiv</value></data>
@@ -1954,7 +1954,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Resetare trăgaci stâng</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Resetare trăgaci drept</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibrații de bas pe trăgace</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrații în trăgace din frecvențele joase ale sunetului sistemului</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrații în trăgace din basul audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Acționează motoarele trăgacelor pe baza frecvențelor joase din sunetul sistemului. Forța pe trăgace comandată de joc are prioritate cât timp este activă.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Acționare motoare trăgace din audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilitate</value></data>
@@ -6687,7 +6687,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Se deschide cu</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Orice intrare de pe un dispozitiv atribuit acestui slot, inclusiv un gest de touchpad sau o celulă de meniu, sau două apăsate împreună. Aceeași intrare închide tastatura, dacă o comandă a tastaturii nu o folosește și ea. Gol înseamnă că nicio intrare nu o deschide.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Resetare „Se deschide cu”</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Se deschide când o casetă de text este selectată</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Se deschide pentru casete de text</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>În aplicațiile Windows și în browsere, fără niciun buton. Jocurile își desenează propriile casete de text, deci într-un joc se deschide cu intrarea de mai sus sau cu stratul ei, când „Stratul menține meniul deschis” este activat.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Butoane frontale</value></data>

@@ -277,8 +277,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Inosara: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Hazvina kuverengeka: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Hazvina kubviswa: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Yabviswa</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Yachengetwa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ichabviswa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Inosara</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Haina kuverengwa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Haina kubviswa</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Mudziyo</value></data>
@@ -2969,7 +2969,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Pad_Steering_Lock_LightbarColor" xml:space="preserve"><value>Ruvara rwelightbar</value></data>
   <data name="Pad_Steering_Reset_PulseMs" xml:space="preserve"><value>Dzorera kureba kwepulse</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Inotumira kudedera kwemota huru kumatrigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Kudedera kwetrigger kunobva kubass yeinzwi resystem</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Kudedera kwetrigger kunobva kubass yeinzwi</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone dzekurereka, Kutarisa kwecontroller</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>Dzorera kutyaira nekufamba</value></data>
   <data name="Settings_FlickSnapMode_Half" xml:space="preserve"><value>Madhigirii 180</value></data>
@@ -4384,4 +4384,5 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="About_CPythonDesc" xml:space="preserve"><value>Kuti plugin kana script ye-Python inotangwa sei kuburikidza ne-py launcher, kana faira rayo risingadomi chirongwa. Yakaverengwa sezvinyorwa chete, hapana kodhi inotumirwa.</value></data>
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Kufamba kwe-Vader 3 ne-Vader 3 Pro mu-fork ye-SDL, kubva ku-vader-3-pro-gyro ya-fishchev (pasina rezinesi rakaburitswa) nezvinyorwa zve-openflydigi (MIT). Zvinyorwa chete, hapana kodhi inotumirwa.</value></data>
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ma-tick e-haptic ekuswipa, simba re-tick ne-click re-touchpad uye pedhi inoridzwa nemurairo wega wega we-haptic, mabhiti emabhatani e-report 0x42, murairo wekudzima, uye relay ye-dongle, zvakaverengwa kubva ku-libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ne-SteamlessController (MIT). Zvinyorwa chete, hapana kodhi ye-GPL kana AGPL inotumirwa.</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Vhura pamabhokisi ezvinyorwa</value></data>
 </root>

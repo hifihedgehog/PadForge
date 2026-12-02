@@ -181,8 +181,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Aka hɔ: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Wɔantumi ankenkan: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Wɔanyi: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Wɔayi</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Wɔakora</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Wɔbɛyi</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Ɛbɛtena hɔ</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Wɔankenkan</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Wɔanyi</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Device</value></data>
@@ -1451,7 +1451,7 @@
   <data name="Settings_AudioRumbleDesc" xml:space="preserve"><value>Fa system nnyegyeɛ no bass kanyan controller no rumble.</value></data>
   <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>Ma rumble a efi nnyegyeɛ mu nyɛ adwuma</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Ɛde motor akɛseɛ no rumble kɔ triggers no so</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble a efi system nnyegyeɛ bass mu</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble a efi nnyegyeɛ bass mu</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Kyeakyea deadzones, Controller gyinabeaɛ</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick (Nifa Stick)</value></data>
   <data name="Mapping_FlickStickLeft" xml:space="preserve"><value>Flick Stick (Benkum Stick)</value></data>
@@ -2540,4 +2540,5 @@ Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye ber
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bue ma nkyerɛwee nnaka</value></data>
 </root>

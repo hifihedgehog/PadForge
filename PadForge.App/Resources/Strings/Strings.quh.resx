@@ -331,8 +331,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Qhipakun: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Mana ñawinchay atikurqanchu: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Mana urqhusqachu: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Urqhusqa</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Waqaychasqa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Urqhukunqa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Qhipakunqa</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Mana ñawinchasqa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Mana urqhusqa</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Dispositivo</value></data>
@@ -3510,7 +3510,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Hatun motorkunapa vibraciónninta gatillokunaman apachin</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Hatun vibración motorkunata gatillo canalman apachiy, sapa kutipi huk gatillolla. XInput vibracionwan force feedbackwan llamk'an. Huk activadorqa chayta hark'anman, chhaynapi gatilloqa huk botonta hap'ichkaqtiykilla khatatan.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Gatillokunaman apachiyta ñawpaqman kutichiy</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Sistema audiopa bajonmanta gatillo vibración</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Audiopa bajonmanta gatillo vibración</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Gatillo motorkunata sistema audiopa bajonwan kuyuchiy. Pukllaypa gatillo kallpan llamk'achkaqtinqa chayta atipan.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Gatillo motorkunata audiowan kuyuchiy</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Kinrayaypa zona muertankuna, controlpa orientacionnin</value></data>
@@ -5112,4 +5112,5 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Huk pukllay kay slotta DualSense virtual hina kamachiptin, huk pukllay mod gatillo efectokunata kachaptin, utaq huk macro Gatillo adaptativo efectota pukllachiptin, vibración hina adaptativo gatillo efectokunaqa kay controlpa impulse trigger motorninkunapi pukllanku. Resistencia hina efectokunaqa mana vibración kaqniyuqchu, manataq kasusqachu.</value></data>
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge-qa kunanqa kay PC-pi pantallata mana ñawinchayta atinchu, watiqmanta watiqmanta kallpachakun. Allinchaykunapi Save a Snapshot imaraykuchus kasqanta waqaychan.</value></data>
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Texto cajakunapaq kichay</value></data>
 </root>

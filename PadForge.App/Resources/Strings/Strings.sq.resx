@@ -1146,8 +1146,8 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Mbetet: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Nuk u lexua: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Nuk u hoq: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Hequr</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Mbajtur</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Do hiqet</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Mbetet</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Nuk u lexua</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Nuk u hoq</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Pajisje</value></data>
@@ -1825,7 +1825,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Rivendos këmbëzën e majtë</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Rivendos këmbëzën e djathtë</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Dridhja e këmbëzave nga basi i audios</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Dridhje e këmbëzave nga basi i audios së sistemit</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Dridhje e këmbëzave nga basi i audios</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Drejton motorët e këmbëzave nga basi i audios së sistemit. Forca e këmbëzës e drejtuar nga loja e mbivendos ndërsa është aktive.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Drejto motorët e këmbëzave nga audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Ndjeshmëria</value></data>
@@ -6533,7 +6533,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Hapet me</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Çdo hyrje në një pajisje të caktuar për këtë slot, përfshirë një gjest të touchpad-it ose një qelizë menyje, ose dy të mbajtura së bashku. E njëjta hyrje e mbyll tastierën, përveç nëse një kontroll i tastierës e përdor edhe atë. Bosh do të thotë se asnjë hyrje nuk e hap.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Rivendos hapjen me</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Hape kur zgjidhet një kuti teksti</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Hape për kutitë e tekstit</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Në aplikacionet dhe shfletuesit e Windows, pa buton. Lojërat vizatojnë kutitë e tyre të tekstit, ndaj në lojë hapet me hyrjen e mësipërme, ose me shtresën e saj kur „Shtresa e mban menynë të hapur“ është aktive.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Butonat kryesorë</value></data>

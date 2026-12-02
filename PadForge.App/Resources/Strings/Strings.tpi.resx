@@ -659,8 +659,8 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>I stap yet: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>No inap ritim: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>I no raus: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>I rausim pinis</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>I stap yet</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Bai rausim</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>I stap</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>I no ritim</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>I no rausim</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Masin</value></data>
@@ -4438,7 +4438,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Salim guria bilong bikpela mota i go long ol triga</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Salim guria bilong bikpela mota i go long triga, wanpela triga long wanpela taim. Em i wok wantaim XInput guria na force feedback. Wanpela activator i ken pasim em, olsem na triga i guria tasol taim yu holim wanpela baten.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Reset salim guria long triga</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Guria bilong triga long bes bilong nois bilong sistem</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Guria bilong triga long bes bilong nois</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Mekim ol mota bilong triga i wok long bes bilong nois bilong sistem. Strong bilong triga gem i salim i winim dispela taim em i wok.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Mekim mota bilong triga i wok long nois</value></data>
   <data name="Pad_GyroResponse_FoldHint" xml:space="preserve"><value>Deadzone, mekim isi, Spid i go antap, Kev bilong aut</value></data>
@@ -5813,7 +5813,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Wan wan hap bilong kibod i gat input bilong stiaim na input bilong taip bilong em yet.</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Wanpela input long wanpela masin i stap long dispela slot, touchpad gesture o menu sel tu, o tupela yu holim wantaim. Wankain input i pasim kibod, sapos kontrol bilong kibod i no yusim em tu. Sapos i nogat samting, nogat input i opim em.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Putim bek Opens With</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Opim taim yu makim boks bilong rait</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Opim long ol boks bilong rait</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Long ol ap bilong Windows na ol brausa, i no nidim baten. Ol gem i wokim ol boks bilong rait bilong ol yet, olsem na long gem em i op long input i stap antap, o long lea bilong en taim Lea i holim menu i op i on.</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Ol baten long pes</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrol bilong kibod</value></data>

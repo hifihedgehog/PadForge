@@ -1247,8 +1247,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Останува: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Не можеше да се прочита: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Не е отстрането: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Отстрането</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Задржано</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ќе се отстрани</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Останува</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Не е прочитано</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Не е отстрането</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Уред</value></data>
@@ -1954,7 +1954,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Ресетирај го левиот тригер</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Ресетирај го десниот тригер</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Вибрации на тригерите од басот на звукот</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Вибрации на тригерите од басот на системскиот звук</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Вибрации на тригерите од аудио басот</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ги управува моторите на тригерите со басот од системскиот звук. Силата на тригерите што ја управува играта има предност додека е активна.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Управувај ги моторите на тригерите со звукот</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Осетливост</value></data>
@@ -6687,7 +6687,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Се отвора со</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Кој било влез на уред доделен на овој слот, вклучувајќи гест на допирна табла или ќелија на меню, или два држени заедно. Истиот влез ја затвора тастатурата, освен ако го користи и некоја контрола на тастатурата. Празно значи дека ниту еден влез не ја отвора.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ресетирај „Се отвора со“</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Отвори кога е избрано текстуално поле</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Отвори за текстуални полиња</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Во апликациите и прелистувачите на Windows, без копче. Игрите цртаат свои текстуални полиња, па во игра се отвора со влезот погоре, или со неговиот слој кога е вклучено „Слојот го држи менито отворено“.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Предни копчиња</value></data>

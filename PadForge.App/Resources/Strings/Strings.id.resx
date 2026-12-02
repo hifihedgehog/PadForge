@@ -1247,8 +1247,8 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Tetap ada: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Tidak dapat dibaca: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Tidak dihapus: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Dihapus</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Dipertahankan</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Akan dihapus</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Tetap</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Tidak terbaca</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Tidak dihapus</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Perangkat</value></data>
@@ -1954,7 +1954,7 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Atur ulang pelatuk kiri</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Atur ulang pelatuk kanan</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Getaran pelatuk dari bass audio</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Getaran pelatuk dari bass audio sistem</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Getaran pelatuk dari bass audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Gerakkan motor pelatuk dari bass audio sistem. Gaya pelatuk yang dikendalikan game mengambil alih selama aktif.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Gerakkan motor pelatuk dari audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensitivitas</value></data>
@@ -6687,7 +6687,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Dibuka dengan</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Input apa pun pada perangkat yang ditetapkan ke slot ini, termasuk gestur panel sentuh atau sel menu, atau dua input yang ditahan bersamaan. Input yang sama menutup keyboard, kecuali kontrol keyboard juga memakainya. Kosong berarti tidak ada input yang membukanya.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Atur ulang Dibuka dengan</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Buka saat kotak teks dipilih</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Buka untuk kotak teks</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Di aplikasi Windows dan browser, tanpa tombol. Game menggambar kotak teksnya sendiri, jadi di dalam game keyboard terbuka dengan input di atas, atau dengan lapisannya saat Lapisan menahan menu tetap terbuka aktif.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Tombol depan</value></data>

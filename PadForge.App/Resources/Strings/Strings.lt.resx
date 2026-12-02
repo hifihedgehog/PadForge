@@ -1142,8 +1142,8 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Lieka: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Nepavyko perskaityti: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Nepašalinta: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Pašalinta</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Paliekama</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Bus pašalinta</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Liks</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Neperskaityta</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Nepašalinta</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Įrenginys</value></data>
@@ -1814,7 +1814,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Nustatyti kairįjį gaiduką iš naujo</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Nustatyti dešinįjį gaiduką iš naujo</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Gaidukų vibracija pagal žemuosius dažnius</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Gaidukų vibracija pagal sistemos garso žemuosius dažnius</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Gaidukų vibracija pagal garso žemuosius dažnius</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Valdykite gaidukų variklius pagal sistemos garso žemuosius dažnius. Kol žaidimo valdoma gaidukų jėga aktyvi, ji turi pirmenybę.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Valdyti gaidukų variklius pagal garsą</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Jautrumas</value></data>
@@ -6536,7 +6536,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Atidaroma su</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bet kuri šiam lizdui priskirto įrenginio įvestis, taip pat jutiklinio skydelio gestas ar meniu langelis, arba dvi kartu laikomos įvestys. Ta pati įvestis klaviatūrą ir uždaro, nebent ją naudoja ir klaviatūros valdiklis. Tuščia reiškia, kad jokia įvestis jos neatidaro.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Nustatyti „Atidaroma su“ iš naujo</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Atidaryti pasirinkus teksto lauką</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Atidaryti teksto laukams</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows programose ir naršyklėse, be mygtuko. Žaidimai patys piešia savo teksto laukus, todėl žaidime ji atsidaro naudojant aukščiau nurodytą įvestį arba savo sluoksniu, kai įjungta „Sluoksnis laiko meniu atidarytą“.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Kryptinis klavišas</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Veiksmo mygtukai</value></data>

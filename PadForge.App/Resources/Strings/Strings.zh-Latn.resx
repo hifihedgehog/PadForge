@@ -1146,8 +1146,8 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Bǎoliú: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Wúfǎ dúqǔ: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Wèi yíchú: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Yǐ yíchú</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Yǐ bǎoliú</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Jiāng yíchú</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Jiāng bǎoliú</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Wèi dúqǔ</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Wèi yíchú</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Shèbèi</value></data>
@@ -1824,7 +1824,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Chóngzhì zuǒ bānjī</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Chóngzhì yòu bānjī</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Yīnpín dīyīn bānjī zhèndòng</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Yòng xìtǒng yīnpín de dīyīn qūdòng bānjī zhèndòng</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Yòng yīnpín dīyīn qūdòng bānjī zhèndòng</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Yòng xìtǒng yīnpín de dīyīn qūdòng bānjī mǎdá. Yóuxì chǎnshēng de bānjī lì zài tā shēngxiào qījiān yōuxiān.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Yòng yīnpín qūdòng bānjī mǎdá</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Língmǐndù</value></data>
@@ -6532,7 +6532,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Dǎkāi fāngshì</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Fēnpèi dào cǐ cáowèi de shèbèi shàng de rènhé shūrù, bāokuò chùkòngbǎn shǒushì huò càidān dānyuángé, huò tóngshí àn zhù de liǎng gè shūrù. Tóng yí shūrù huì guānbì jiànpán, chúfēi mǒu gè jiànpán kòngjiàn yě shǐyòng tā. Liú kòng zé méiyǒu shūrù néng dǎkāi tā.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Chóngzhì dǎkāi fāngshì</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Xuǎnzhōng wénběnkuàng shí dǎkāi</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Wénběnkuàng shí dǎkāi</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Zài Windows yìngyòng hé liúlǎnqì zhōng, wúxū ànniǔ. Yóuxì huì zìxíng huìzhì wénběnkuàng, yīncǐ zài yóuxì zhōng, tā tōngguò shàngfāng de shūrù dǎkāi, huò zài kāiqǐ “Yóu céng bǎochí càidān dǎkāi” shí tōngguò qí céng dǎkāi.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Shízìjiàn</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Miànbǎn ànniǔ</value></data>

@@ -190,6 +190,17 @@ $map = @{
     "wheel-release-test"            = "wheel-release-test"
     "pad-gyro-engage"               = "gyro-engage"
     "mapping-source-shaping"        = "mapping-source-shaping"
+    # v6.1.0 additions
+    "devices-picked"                  = "devices-picked"
+    "devices-hidden"                  = "devices-hidden"
+    "extras-automation-assistants"    = "extras-automation-assistants"
+    "extras-automation-scripts"       = "extras-automation-scripts"
+    "extras-overlays-what-shows"      = "extras-overlays-what-shows"
+    "extras-overlays-duration-output" = "extras-overlays-duration-output"
+    "extras-touch-controller"         = "extras-touch-controller"
+    "touch-controller-arrange"        = "touch-controller-arrange"
+    "settings-record-problem"         = "settings-record-problem"
+    "settings-theme-builder"          = "settings-theme-builder"
     # Captured before 6.0.0 and encoded one file at a time at a release prep,
     # each under its PNG's own name. Mapped so a full conversion refreshes
     # them with the rest.

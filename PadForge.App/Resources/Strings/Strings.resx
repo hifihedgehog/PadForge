@@ -5287,7 +5287,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Plays the game rumble and force feedback this virtual controller receives as low-frequency tones on the selected audio output. Turning it off keeps every setting.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Reset Rumble Routing</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Output Device</value></data>
-  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>The playback device that receives the rumble tones. System default follows the Windows default playback device. If the selected device disappears, audio stays off until it returns.</value></data>
+  <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>The playback device that receives the rumble tones. System Default follows the Windows default playback device. If the selected device disappears, audio stays off until it returns.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Reset Output Device</value></data>
   <data name="Pad_RumbleAudio_Status_Inactive" xml:space="preserve"><value>Audio output is not running.</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Playing to {0}.</value></data>

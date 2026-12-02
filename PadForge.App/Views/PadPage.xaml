@@ -16626,7 +16626,7 @@
                                     </StackPanel>
                                 <ui:Button controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetOpenPressCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Menu_Reset_OpenPress, Source={x:Static strings:Strings.Instance}}"/>
                             </controls:FlexLinePanel>
-                            <!-- Open When a Text Box Is Selected (#566). -->
+                            <!-- Open for Text Boxes (#566). -->
                             <controls:FlexLinePanel Style="{DynamicResource RowOptionLine}" Visibility="{Binding IsKeyboard, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding Menu_OpenOnTextFocus, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding Menu_OpenOnTextFocus_Caption, Source={x:Static strings:Strings.Instance}}"/>
                                 <CheckBox Style="{StaticResource SwitchCheckBox}" Content="{Binding Menu_OpenOnTextFocus, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding Menu_OpenOnTextFocus_Caption, Source={x:Static strings:Strings.Instance}}"

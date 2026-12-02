@@ -273,7 +273,7 @@ namespace PadForge.ViewModels
             && (_paramAxisRelative || MouseTravelLine.IsAxisDevice(PrimarySourceDeviceGuid));
 
         private bool _paramAxisRelative;
-        /// <summary>This axis moves relatively: the axis holds a position
+        /// <summary>Moves Relatively: the axis holds a position
         /// from how far it turned, as Mouse Travel does.</summary>
         public bool ParamAxisRelative
         {

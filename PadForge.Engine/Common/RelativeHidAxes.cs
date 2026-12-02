@@ -8,7 +8,7 @@ namespace PadForge.Engine.Common
 {
     /// <summary>
     /// The relative axes of a game controller, read from its own HID reports
-    /// through Raw Input (#600, "This axis moves relatively"): a trackball's
+    /// through Raw Input (#600, "Moves Relatively"): a trackball's
     /// X and Y, a spinner's Dial or Wheel, any value its report descriptor
     /// marks Relative. Each report's value is a movement, which is added to
     /// a running total per usage.

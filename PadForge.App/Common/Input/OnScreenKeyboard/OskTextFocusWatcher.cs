@@ -6,7 +6,7 @@ namespace PadForge.Common.Input.OnScreenKeyboard
 {
     /// <summary>
     /// Reports whether keyboard focus is in a text box, for a keyboard menu's
-    /// Open When a Text Box Is Selected (#566). UI Automation's focus event,
+    /// Open for Text Boxes (#566). UI Automation's focus event,
     /// subscribed on its own thread and only while a menu asks for it: a
     /// focus watcher costs every app that answers UI Automation a query per
     /// focus change, and Firefox answers through a slow proxy (Mozilla bug

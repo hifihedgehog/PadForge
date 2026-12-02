@@ -455,7 +455,7 @@ Two new mapping sources, Mouse Position X and Mouse Position Y, read where the d
 
 ### Steer with the mouse, the scroll wheel or a trackball.
 
-Mouse Travel holds a wheel where the hand leaves it, from how far the mouse moved. Wheel Travel and Wheel Travel Sideways do the same with the scroll wheel, at a fine-scrolling wheel's full precision, and an axis of a trackball or spinner marked "This axis moves relatively" does it too. Every mouse source can steer Always, While Held and Center, While Held and Stay, or by Toggle, so one mouse can steer and look around. Centering comes back by Spring, From Telemetry (shaped like a car's steering, firmer with speed) or From the Game's Force, and with the mouse's DPI set, travel reads in centimeters. In the Source picker each mouse family says what it does, and Preview shows how it follows your own mouse before anything is mapped. The [Mouse Steering](https://padforge.org/docs/features/mouse-steering/) page lists every setting.
+Mouse Travel holds a wheel where the hand leaves it, from how far the mouse moved. Wheel Travel and Wheel Travel Sideways do the same with the scroll wheel, at a fine-scrolling wheel's full precision, and so does a trackball or spinner axis with Moves Relatively on. Every mouse source can steer Always, While Held and Center, While Held and Stay, or by Toggle, so one mouse can steer and look around. Centering comes back by Spring, From Telemetry (shaped like a car's steering, firmer with speed) or From the Game's Force, and with the mouse's DPI set, travel reads in centimeters. In the Source picker each mouse family says what it does, and Preview shows how it follows your own mouse before anything is mapped. The [Mouse Steering](https://padforge.org/docs/features/mouse-steering/) page lists every setting.
 
 ### Flick the mouse. Fire an action.
 
@@ -489,7 +489,7 @@ A menu can also be a hotbar, Steam Input's: one row of cells that one input, or 
 
 ### Type with the controller.
 
-Set a menu's style to Keyboard and the controller types into any Windows program, in the keyboard layout of the window you type into. Grid moves one highlight, Split gives each thumb its own half of the keyboard, and Wheel is a daisy wheel of eight letter groups. Any input on the slot's devices opens it, and Open When a Text Box Is Selected opens it when a text box takes focus. Word suggestions come from Windows' own text prediction, and the keys can type through a HIDMaestro keyboard that programs take for hardware. While the keyboard is open, the rest of the controller rests. The Desktop starter profile opens one on X, and a Steam config's Show Keyboard imports as one.
+Set a menu's style to Keyboard and the controller types into any Windows program, in the keyboard layout of the window you type into. Grid moves one highlight, Split gives each thumb its own half of the keyboard, and Wheel is a daisy wheel of eight letter groups. Any input on the slot's devices opens it, and Open for Text Boxes opens it when a text box takes focus. Word suggestions come from Windows' own text prediction, and the keys can type through a HIDMaestro keyboard that programs take for hardware. While the keyboard is open, the rest of the controller rests. The Desktop starter profile opens one on X, and a Steam config's Show Keyboard imports as one.
 
 ![A Keyboard menu in the Macros & Menus section](screenshots/menus-keyboard.jpg)
 
@@ -776,7 +776,7 @@ Ctrl+click and Shift+click pick several devices. They drag onto a controller in 
 
 Plug a DualShock 3 in over USB and PadForge binds it with WinUSB on the spot, no manual driver dance. To go wireless, open the Devices page and pair it over Bluetooth. PadForge installs a signed BthPS3 driver on demand, and the radio keeps working for everything else. Sixaxis motion runs through the gyro pipeline, and the ten pressure axes, rumble, the player LED, and battery all report. Remove the pad from the Devices page and PadForge tears the pairing down behind it. It has its own 3D model and 2D art, and since its gyro measures yaw only, Pitch and Roll Simulation fills pitch and roll from the accelerometer. The DualShock 3 (SIXAXIS): Full preset hands its pressure to games the way PCSX2 and RPCS3 read it.
 
-On a PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, Windows refuses the WinUSB package PadForge signs for the pad. PadForge then binds it to Windows' own WinUSB driver, and uninstalling BthPS3 from the Drivers group in Settings undoes that. The vendor USB controllers PadForge's SDL build reads take the same route, except clone Xbox 360 receivers and the Guitar Hero Live dongle, which need Windows' Xbox 360 driver. No DualShock 3 has run this fallback on ARM64 yet.
+On a PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, Windows refuses the WinUSB package PadForge signs for the pad. PadForge then binds it to Windows' own WinUSB driver, and uninstalling BthPS3 from the Drivers group in Settings undoes that. The vendor USB controllers PadForge's SDL build reads take the same route, except clone Xbox 360 receivers and the Guitar Hero Live dongle, which need Windows' Xbox 360 driver.
 
 ![Pair a DualShock 3](screenshots/ds3-pair.jpg)
 
@@ -1238,7 +1238,7 @@ Checks GitHub 20 seconds after launch and every 12 hours. Install and Restart re
 - PadForge runs elevated so it can install and manage the HIDMaestro driver. Non-elevated games still read the virtual controllers normally.
 - HidHide's device hiding is machine-wide, not per-game.
 - A game in exclusive full screen hides the crosshairs, the magnifier's lens and spotlight, and the Touch Controller's pad. Run it windowed or borderless.
-- On a PC that enforces Code Integrity, a DualShock 3 or a vendor USB controller goes on Windows' own WinUSB driver, and no DualShock 3 has run that on ARM64 yet. Clone Xbox 360 receivers, the Guitar Hero Live dongle, and keyboards and mice for Use Only in PadForge have no route there.
+- On a PC that enforces Code Integrity, a DualShock 3 or a vendor USB controller goes on Windows' own WinUSB driver, and no vendor USB controller has run that yet. Clone Xbox 360 receivers, the Guitar Hero Live dongle, and keyboards and mice for Use Only in PadForge have no route there.
 - No wheel has run Vehicle mode centering or the Release Test, and no Flydigi Apex pad and no SInput pad has run against PadForge. Their sections above say what each was checked against.
 - MIDI runs on Windows MIDI Services where it is available: the API built into Windows, or a Windows MIDI Services runtime, which PadForge installs from Settings on Windows 11 24H2 or later. Where neither runs, as on Windows 10, on Windows 11 before 24H2 or in Legacy API mode, PadForge uses the legacy MIDI API, which cannot create a port. Each MIDI slot then sends to an existing port picked on its page, and MIDI input opens only the devices assigned to a slot.
 
@@ -1328,7 +1328,7 @@ PadForge reads only the HID descriptor during capture. It does not record or for
 
 ## Community
 
-The [PadForge Discord](https://discord.gg/qawTZHVhNH) is where users help each other: setup questions, profile sharing, and general chat. Bug reports and feature requests belong on GitHub, in [Discussions](https://github.com/hifihedgehog/PadForge/discussions), where they are tracked and nothing gets lost. If something does not work, on Windows on ARM or anywhere else, tell us right away: [start a Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) and attach the file from **Save Snapshot** on the Diagnostics card in Settings.
+The [PadForge Discord](https://discord.gg/qawTZHVhNH) is where users help each other: setup questions, profile sharing, and general chat. Bug reports and feature requests belong on GitHub, in [Discussions](https://github.com/hifihedgehog/PadForge/discussions), where they are tracked and nothing gets lost. If something does not work, on Windows on ARM or anywhere else, tell us right away: [start a Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) and attach the file from **Save a Snapshot** on the Diagnostics card in Settings.
 
 ---
 

@@ -566,7 +566,7 @@ namespace PadForge.Common
         /// cfgmgr32 answers.</summary>
         internal static Func<string, int?> ProblemSeam;
 
-        /// <summary>The lines Save Snapshot adds after the event history
+        /// <summary>The lines Save a Snapshot adds after the event history
         /// (#541): HidHide's flags and device list with PadForge's entries
         /// counted apart from the rest, every XInput interface Windows
         /// lists, and each present PadForge virtual controller's HID node

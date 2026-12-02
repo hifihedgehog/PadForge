@@ -396,7 +396,7 @@ namespace PadForge.Services
         internal const string WaitsWord = "waiting-for-review";
 
         /// <summary>
-        /// Save Snapshot (#600): a recording with no events of its own, the
+        /// Save a Snapshot (#600): a recording with no events of its own, the
         /// state as it stands now and the diagnostics ring's lines, through
         /// the same scrub, summary and review as a recording. It runs beside a
         /// recording that runs, as the last minute does. With

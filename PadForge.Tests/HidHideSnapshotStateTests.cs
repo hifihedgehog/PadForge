@@ -14,7 +14,7 @@ namespace PadForge.Tests
     /// log could show neither HidHide entries PadForge did not add nor what
     /// Windows listed for each virtual controller. These pin the split of
     /// HidHide's list into PadForge's entries and the rest, the state lines
-    /// Save Snapshot writes, and the sync line that names the rest.
+    /// Save a Snapshot writes, and the sync line that names the rest.
     ///
     /// <para>The fake driver stands in for HidHide's control device through
     /// HidHideController.IoSeam, as in HidHideDiagnosticsTests, so the class

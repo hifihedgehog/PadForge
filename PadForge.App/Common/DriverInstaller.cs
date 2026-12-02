@@ -2438,7 +2438,7 @@ namespace PadForge.Common
                     throw new DriverCheckException(DriverCheckFailure.FalconOnAnotherDriver,
                         "A Falcon is on " + n.Service + ", so its driver stays as it is.", n.Service);
             // The install's lines go to the diagnostics ring, which a
-            // Release build keeps and Save Snapshot reads, a refused forced
+            // Release build keeps and Save a Snapshot reads, a refused forced
             // bind and a restart Windows asked for among them.
             if (!PadForge.Services.VendorUsbDriverInstaller.InstallSignedPackage(inf, FalconHardwareId,
                     m => PadForge.Engine.SdlDiagLog.WriteLine("Falcon driver: " + m)))

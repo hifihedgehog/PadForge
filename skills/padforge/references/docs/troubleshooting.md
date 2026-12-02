@@ -41,8 +41,19 @@ Related pages: [Installation](https://padforge.org/docs/start/installation/), [S
 1. A DualShock 3 pairs over WinUSB. PadForge signs its own WinUSB driver package for the pad with a certificate it makes on the PC, and every x64 PC pairs through that package. An ARM64 Surface Pro with Memory integrity on refused it for its signature, with the certificate trusted.
 2. When Windows refuses the package for its signature, PadForge binds the pad to Windows' own WinUSB driver instead and carries on from there. It does not offer its package again until PadForge restarts. A Navigation controller takes the same path.
 3. If Windows' own WinUSB driver does not take the pad either, the pairing dialog reads "Windows will not install PadForge’s USB driver for the DualShock 3, because its signing certificate is not trusted on this PC." Start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with the file from **Save a Snapshot…** ([Logs and diagnostics](#logs-and-diagnostics)).
-4. No DualShock 3 has been run on ARM64 with this build. The fallback is built from Microsoft's procedure for binding WinUSB to a device with no driver package of its own, and it is untested on that hardware.
+4. On a Surface Pro with Memory integrity on, PadForge 6.1 pairs a DualShock 3 by USB and connects it over Bluetooth through BthPS3. The fallback follows Microsoft's procedure for binding WinUSB to a device with no driver package of its own.
 5. **Uninstall** on the **BthPS3 Bluetooth** row in [Settings](features/settings.md), under **Drivers**, lists each pad left on Windows' driver as "Controller on Windows’ WinUSB driver" and puts it back on its own driver.
+
+---
+
+## DualShock 3 Pairing Stops on a Held Bluetooth Device
+
+**Pairing a DualShock 3, a PlayStation Move or a Navigation controller stops with a message that Windows could not reload its Bluetooth driver.**
+
+1. Pairing restarts the Bluetooth radio, which removes every Bluetooth device under it. A program that keeps one of those devices open stops Windows from loading its Bluetooth enumerator again, and no Bluetooth controller can appear. PadForge restarts Windows' audio services and has Windows find the devices again before it gives up ([DualShock 3](https://padforge.org/docs/devices/dualshock-3/#when-windows-bluetooth-enumerator-is-stuck)).
+2. "Windows could not reload its Bluetooth driver, because a removed Bluetooth device is still held open by: *names*. Quit or restart each one, then try again." Quit or restart each program or service the message names, then click **Pair** again.
+3. "Windows could not reload its Bluetooth driver, because a program still holds a removed Bluetooth device open. Quit programs that play sound or use Bluetooth, then try again." Quit programs that play sound or use Bluetooth, then click **Pair** again.
+4. If pairing keeps stopping, start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with the file from **Save a Snapshot…** ([Logs and diagnostics](#logs-and-diagnostics)).
 
 ---
 
@@ -878,7 +889,8 @@ If PadForge has not crashed there is no `crash.log`, and that is normal.
 | Volume macro wrong direction | Enable Invert Axis |
 | Volume indicator unwanted | Turn off Show Volume Indicator |
 | DualShock 3 not connecting | Pair through PadForge, unplug, press PS over Bluetooth |
-| DualShock 3 package refused on a Code Integrity PC | PadForge falls back to Windows' own WinUSB driver. Untested on ARM64 with this build |
+| DualShock 3 package refused on a Code Integrity PC | PadForge falls back to Windows' own WinUSB driver |
+| DualShock 3 pairing: "Windows could not reload its Bluetooth driver" | Quit or restart the programs it names, or programs that play sound or use Bluetooth, then Pair again |
 | Shift layer stuck or won't engage | Check mode, Delay, Fire on Release, axis threshold, activator online. A Toggle layer releases on a second tap or via Auto-Cancel |
 | Impulse Triggers card missing | Select an Xbox One/Elite/Series pad under Driven by. DualSense uses the Adaptive Triggers card |
 | Custom Expression macro silent | Record every variable, read the status line. Rising-edge means it must cross 0.5 |

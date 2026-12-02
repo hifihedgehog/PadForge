@@ -99,7 +99,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>The ring keeps collecting regardless of the mirror, so
-        /// the Save Snapshot button has content even when logging was off
+        /// the Save a Snapshot button has content even when logging was off
         /// during the glitch.</summary>
         [Fact]
         public void Snapshot_CarriesLines_WithNoMirrorArmed()

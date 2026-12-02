@@ -16,7 +16,7 @@ namespace PadForge.Tests
     /// <summary>
     /// #600 items 34 to 40, the line and the picker: what each mouse source's
     /// line shows (Steer on every mouse source, Mouse Speed's and Mouse
-    /// Position's own settings, "This axis moves relatively"), the travel in
+    /// Position's own settings, "Moves Relatively"), the travel in
     /// centimeters from the mouse's DPI, the Source picker's words and
     /// Preview, and the row's mouse settings as catalog entries.
     /// </summary>

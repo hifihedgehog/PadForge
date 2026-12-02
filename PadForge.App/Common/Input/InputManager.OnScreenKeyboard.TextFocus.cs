@@ -6,7 +6,7 @@ using PadForge.Engine.Menus;
 namespace PadForge.Common.Input
 {
     /// <summary>
-    /// Open When a Text Box Is Selected (#566). The watcher reports on UI
+    /// Open for Text Boxes (#566). The watcher reports on UI
     /// Automation's thread, and the tick reads the report. The watcher
     /// reports each focus change once (focus that stays in one element is not
     /// reported again), so every report of a text box is focus moving into

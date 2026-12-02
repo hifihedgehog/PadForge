@@ -42,7 +42,7 @@ namespace PadForge.ViewModels
     /// cells, so the rows only a radial ring or a touch grid uses hide, as
     /// Center Cell hides for a touch grid, and it steers with its own
     /// controls, so the opener rows hide too. What it adds: Layout, Opens
-    /// With and Open When a Text Box Is Selected rows, the Keyboard block's
+    /// With and Open for Text Boxes rows, the Keyboard block's
     /// rows, and under them Keyboard Controls with a row per control
     /// (steering, keys and pointers alike). Every control writes through
     /// <see cref="KeyboardMenuDefaults.Set"/>, which keeps only what differs

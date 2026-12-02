@@ -17,7 +17,7 @@ namespace PadForge.Engine
     public static class SdlDiagLog
     {
         // 400 held about two minutes of a real session and the owner hit
-        // exactly that: they pressed Save Snapshot right after a UI bug and
+        // exactly that: they pressed Save a Snapshot right after a UI bug and
         // got nothing but microphone and mapping-filter heartbeat, because
         // the event had already rolled out. A snapshot that cannot reach
         // back past the thing you just saw is not a snapshot. 4000 lines is

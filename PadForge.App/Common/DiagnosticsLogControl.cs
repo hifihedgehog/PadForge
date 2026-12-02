@@ -39,7 +39,7 @@ namespace PadForge.Common
         }
 
         /// <summary>
-        /// Save Snapshot (#600): the state as it stands now and the engine's
+        /// Save a Snapshot (#600): the state as it stands now and the engine's
         /// recent events, taken as a problem recording with no events of its
         /// own, so it is scrubbed, summarized and read through the same review
         /// before anything is saved. It waits in the user's own recordings

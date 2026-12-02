@@ -720,7 +720,7 @@ namespace PadForge.Engine.Data
         [XmlAttribute] public bool ParamMousePositionAnchor { get; set; }
         public bool ShouldSerializeParamMousePositionAnchor() => ParamMousePositionAnchor;
 
-        /// <summary>This axis moves relatively (#600): a trackball's or a
+        /// <summary>Moves Relatively (#600): a trackball's or a
         /// spinner's axis on a device that is no mouse, which reports how
         /// far it turned as a running total. Set, the source holds a
         /// position from the change between passes as Mouse Travel does,

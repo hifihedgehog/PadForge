@@ -1362,6 +1362,11 @@ Protocol documentation references (no code from these projects ships)
   calibration block.
   WiimoteLib (https://github.com/BrianPeek/WiimoteLib, MIT): Wii IR
   camera and Balance Board behavior.
+  Wine (https://gitlab.winehq.org/wine/wine, LGPL-2.1-or-later): how
+  DirectInput reads a HID game controller, behind steering with a relative
+  axis and a recording's second reader: the object formats and their
+  matching, each object's report and collection, and the axis and hat
+  scaling.
   X1nput (https://github.com/araghon007/X1nput, MIT): the Xbox
   impulse-trigger 9-byte report and its write path.
   Xbox controller references: the protocols behind the SDL fork's original

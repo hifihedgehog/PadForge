@@ -4593,6 +4593,8 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="About_SignerRefsDesc" xml:space="preserve"><value>Who signed a program that asks Automation for access, or a plugin, checked in the steps of System Informer’s verify.c and PowerShell’s Authenticode.cs. Documentation only, no code ships.</value></data>
   <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch Controller references</value></data>
   <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>The Touch Controller’s D-pad still middle, its fade and its Arrange editor, read from PPSSPP (GPL-2.0-or-later) and GlassPad (MIT). Documentation only, no GPL code ships.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>How DirectInput reads a HID game controller, behind steering with a relative axis and a recording’s second reader. Read as documentation only, no code ships.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Documentation for the Wii pairing ceremony, the speaker ADPCM, the sideways and upright Wii Remote orientation, the stick-gate model and its storage format, and the gyro axis convention. Read as documentation only, no GPL code ships.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>

@@ -1935,6 +1935,8 @@ public class Strings : INotifyPropertyChanged
     public string About_SignerRefsDesc => Get("About_SignerRefsDesc");
     public string About_TouchControllerRefs => Get("About_TouchControllerRefs");
     public string About_TouchControllerRefsDesc => Get("About_TouchControllerRefsDesc");
+    public string About_Wine => Get("About_Wine");
+    public string About_WineDesc => Get("About_WineDesc");
     public string About_Dolphin => Get("About_Dolphin");
     public string About_DolphinDesc => Get("About_DolphinDesc");
     public string About_Ds4Windows => Get("About_Ds4Windows");

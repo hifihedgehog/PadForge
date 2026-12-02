@@ -85,7 +85,7 @@ namespace PadForge.Tests
                 "AntiMicroX", "ApexSenseBridge", "Ds4Windows", "Eden", "InputPlumber", "RetroArch", "SpecialK", "ViiperHbashton",
             }),
             ("About_License_Agpl3", new[] { "ChiakiNg", "Ds5Bridge" }),
-            ("About_License_Lgpl21OrLater", new[] { "FFmpeg", "Libusb" }),
+            ("About_License_Lgpl21OrLater", new[] { "FFmpeg", "Libusb", "Wine" }),
             ("About_License_Lgpl3", new[] { "OpenTabletDriver" }),
             ("About_License_Lgpl3OrLater", new[] { "Libwdi" }),
             ("About_License_CcByNcSa4", new[] { "HandheldCompanion", "ValveCad" }),

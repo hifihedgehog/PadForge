@@ -1687,7 +1687,7 @@
                                                         <Border Width="24" Height="24" CornerRadius="12" Margin="1"
                                                                 Style="{StaticResource RawCellBorder}">
                                                             <Border.ToolTip>
-                                                                <TextBlock>
+                                                                <TextBlock TextWrapping="Wrap">
                                                                     <Run Text="{Binding Pad_Shift_KindButton, Source={x:Static strings:Strings.Instance}, Mode=OneWay}"/><Run Text=" "/><Run Text="{Binding DisplayNumber, Mode=OneWay}"/>
                                                                 </TextBlock>
                                                             </Border.ToolTip>
@@ -2543,7 +2543,7 @@
                                                       Click="HidingToggle_Click"
                                                       ToolTipService.ShowOnDisabled="True">
                                                 <CheckBox.ToolTip>
-                                                    <TextBlock>
+                                                    <TextBlock TextWrapping="Wrap">
                                                         <TextBlock.Style>
                                                             <Style TargetType="TextBlock">
                                                                 <Setter Property="Text" Value="{Binding Devices_HideTooltip, Source={x:Static strings:Strings.Instance}}"/>

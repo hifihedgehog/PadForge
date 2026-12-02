@@ -1588,8 +1588,9 @@
                 <!-- A tooltip that is a string wraps inside the 420 every
                      tooltip keeps to, so a long hint is never one
                      screen-wide line. The template is for strings alone:
-                     a tooltip whose content is an element, or an item with
-                     its own template, shows as it did. -->
+                     a tooltip whose content is an element wraps through its
+                     own TextBlocks, each of which sets TextWrapping, or its
+                     text is cut at the 420 in mid-word (ToolTipWrapTests). -->
                 <Style.Resources>
                     <DataTemplate DataType="{x:Type sys:String}">
                         <TextBlock Text="{Binding}" TextWrapping="Wrap"/>

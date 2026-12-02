@@ -1472,7 +1472,7 @@
                                                 <StackPanel controls:FlexLinePanel.Basis="200" controls:FlexLinePanel.Grow="1" VerticalAlignment="Center">
                                                     <!-- Its machine and its key's fingerprint. -->
                                                     <StackPanel.ToolTip>
-                                                        <TextBlock><Run Text="{Binding HostName, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="{Binding FingerprintDisplay, Mode=OneWay, StringFormat='  ·  {0}'}" Typography.NumeralAlignment="Tabular"/></TextBlock>
+                                                        <TextBlock TextWrapping="Wrap"><Run Text="{Binding HostName, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="{Binding FingerprintDisplay, Mode=OneWay, StringFormat='  ·  {0}'}" Typography.NumeralAlignment="Tabular"/></TextBlock>
                                                     </StackPanel.ToolTip>
                                                     <!-- The name reads as text and is typed over in
                                                          place. An emptied name goes back to the PC's

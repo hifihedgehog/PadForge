@@ -2150,7 +2150,7 @@
                     BorderThickness="1,0,0,0" BorderBrush="{DynamicResource SteelLineSoftBrush}"
                     MouseLeftButtonDown="ListCell_MouseLeftButtonDown" MouseLeftButtonUp="ListCell_MouseLeftButtonUp">
                 <Border.ToolTip>
-                    <TextBlock>
+                    <TextBlock TextWrapping="Wrap">
                         <TextBlock.Text>
                             <MultiBinding Converter="{StaticResource FormatTextConverter}">
                                 <Binding Path="Row.TargetLabel"/>
@@ -2481,8 +2481,8 @@
                          trim, and what a click does. -->
                     <Button.ToolTip>
                         <StackPanel>
-                            <TextBlock Text="{Binding StateWord}" FontWeight="SemiBold"/>
-                            <TextBlock Text="{Binding Home_Card_Power, Source={x:Static strings:Strings.Instance}}"/>
+                            <TextBlock TextWrapping="Wrap" Text="{Binding StateWord}" FontWeight="SemiBold"/>
+                            <TextBlock TextWrapping="Wrap" Text="{Binding Home_Card_Power, Source={x:Static strings:Strings.Instance}}"/>
                         </StackPanel>
                     </Button.ToolTip>
                     <StackPanel Orientation="Horizontal">
@@ -3327,7 +3327,7 @@
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
                                         <Path FlowDirection="LeftToRight" Style="{StaticResource LivenessFlameBase}" Margin="0,0,5,0"/>
-                                        <TextBlock Text="{Binding Pad_Chip_Curve, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource PipelineChipToken}"/>
+                                        <TextBlock TextWrapping="Wrap" Text="{Binding Pad_Chip_Curve, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource PipelineChipToken}"/>
                                     </StackPanel>
                                     <ItemsControl ItemsSource="{Binding PipelineCurveTipRows}"
                                                   ItemTemplate="{StaticResource PipelineTipRowTemplate}"
@@ -3363,7 +3363,7 @@
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
                                         <Path FlowDirection="LeftToRight" Style="{StaticResource LivenessFlameBase}" Margin="0,0,5,0"/>
-                                        <TextBlock Text="{Binding Pad_Gyro, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource PipelineChipToken}"/>
+                                        <TextBlock TextWrapping="Wrap" Text="{Binding Pad_Gyro, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource PipelineChipToken}"/>
                                     </StackPanel>
                                     <ItemsControl ItemsSource="{Binding PipelineGyroTipRows}"
                                                   ItemTemplate="{StaticResource PipelineTipRowTemplate}"
@@ -3397,7 +3397,7 @@
                         <controls:ClickBorder Style="{StaticResource PipelineChip}" Tag="Shift"
                                 Visibility="{Binding PipelineShiftActive, Converter={StaticResource BoolToVisibilityConverter}}" Click="PipelineChip_Click">
                             <Border.ToolTip>
-                                <TextBlock Text="{Binding PipelineShiftSummary}" FontSize="12"/>
+                                <TextBlock TextWrapping="Wrap" Text="{Binding PipelineShiftSummary}" FontSize="12"/>
                             </Border.ToolTip>
                             <StackPanel Orientation="Horizontal">
                                 <Path FlowDirection="LeftToRight" Margin="0,0,5,0">
@@ -3428,7 +3428,7 @@
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
                                         <Path FlowDirection="LeftToRight" Style="{StaticResource LivenessFlameBase}" Margin="0,0,5,0"/>
-                                        <TextBlock Text="{Binding Pad_Chip_Inverted, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource PipelineChipToken}"/>
+                                        <TextBlock TextWrapping="Wrap" Text="{Binding Pad_Chip_Inverted, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource PipelineChipToken}"/>
                                     </StackPanel>
                                     <ItemsControl ItemsSource="{Binding PipelineInvertTipRows}"
                                                   ItemTemplate="{StaticResource PipelineTipRowTemplate}"
@@ -3465,7 +3465,7 @@
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
                                         <Path FlowDirection="LeftToRight" Style="{StaticResource LivenessFlameBase}" Margin="0,0,5,0"/>
-                                        <TextBlock Text="{Binding Pad_Sticks_Section_DeadZone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource PipelineChipToken}"/>
+                                        <TextBlock TextWrapping="Wrap" Text="{Binding Pad_Sticks_Section_DeadZone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource PipelineChipToken}"/>
                                     </StackPanel>
                                     <ItemsControl ItemsSource="{Binding PipelineDeadZoneTipRows}"
                                                   ItemTemplate="{StaticResource PipelineTipRowTemplate}"
@@ -4758,7 +4758,7 @@
                                                             <controls:GlyphText Text="&#xE74D;" FontFamily="Segoe MDL2 Assets"
                                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                             <ui:Button.ToolTip>
-                                                                <TextBlock Text="{Binding Pad_Socd_RemovePair_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                                                                <TextBlock TextWrapping="Wrap" Text="{Binding Pad_Socd_RemovePair_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                             </ui:Button.ToolTip>
                                                         </ui:Button>
                                                     </StackPanel>
@@ -4866,7 +4866,7 @@
                                                             <controls:GlyphText Text="&#xE74D;" FontFamily="Segoe MDL2 Assets"
                                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                             <ui:Button.ToolTip>
-                                                                <TextBlock Text="{Binding Pad_Kbm_Socd_RemovePair_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                                                                <TextBlock TextWrapping="Wrap" Text="{Binding Pad_Kbm_Socd_RemovePair_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                             </ui:Button.ToolTip>
                                                         </ui:Button>
                                                     </StackPanel>
@@ -6558,7 +6558,7 @@
                                             <controls:GlyphText Text="{Binding MouseGestureCustomEngageRecordButtonIcon}" FontFamily="Segoe MDL2 Assets"
                                                        Foreground="{DynamicResource EmberBrush}"/>
                                             <ui:Button.ToolTip>
-                                                <TextBlock Text="{Binding MouseGestureCustomEngageRecordButtonText}"/>
+                                                <TextBlock TextWrapping="Wrap" Text="{Binding MouseGestureCustomEngageRecordButtonText}"/>
                                             </ui:Button.ToolTip>
                                         </ui:Button>
                                         <ui:Button Command="{Binding ResetMouseGestureCustomEngageCommand}" Style="{StaticResource ResetButton}"
@@ -6825,7 +6825,7 @@
                                                            VerticalAlignment="Center" Margin="0,0,12,0"/>
                                                 <Grid Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Background="Transparent">
                                                     <Grid.ToolTip>
-                                                        <TextBlock>
+                                                        <TextBlock TextWrapping="Wrap">
                                                             <Run Text="{Binding Instr_Raw, Source={x:Static strings:Strings.Instance}, Mode=OneWay}"/>
                                                             <Run Text="{Binding RawLeftMotorDisplay, Mode=OneWay, StringFormat=P0}"/>
                                                             <Run Text="  "/>
@@ -6850,7 +6850,7 @@
                                                            VerticalAlignment="Center" Margin="0,0,12,0"/>
                                                 <Grid Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Background="Transparent">
                                                     <Grid.ToolTip>
-                                                        <TextBlock>
+                                                        <TextBlock TextWrapping="Wrap">
                                                             <Run Text="{Binding Instr_Raw, Source={x:Static strings:Strings.Instance}, Mode=OneWay}"/>
                                                             <Run Text="{Binding RawRightMotorDisplay, Mode=OneWay, StringFormat=P0}"/>
                                                             <Run Text="  "/>
@@ -7249,7 +7249,7 @@
                                             <ui:Button Command="{Binding LeftTriggerRouteActivatorRecordCommand}" Style="{StaticResource EmberIconButtonHot}">
                                                 <controls:GlyphText Text="{Binding LeftTriggerRouteActivatorRecordButtonIcon}" FontFamily="Segoe MDL2 Assets"
                                                            Foreground="{DynamicResource EmberBrush}"/>
-                                                <ui:Button.ToolTip><TextBlock Text="{Binding LeftTriggerRouteActivatorRecordButtonText}"/></ui:Button.ToolTip>
+                                                <ui:Button.ToolTip><TextBlock TextWrapping="Wrap" Text="{Binding LeftTriggerRouteActivatorRecordButtonText}"/></ui:Button.ToolTip>
                                             </ui:Button>
                                             <ui:Button Command="{Binding ResetLeftTriggerRouteActivatorCommand}" Style="{StaticResource ResetButton}"
                                                     ToolTip="{Binding Pad_ResetTriggerRouteActivator, Source={x:Static strings:Strings.Instance}}"/>
@@ -7340,7 +7340,7 @@
                                             <ui:Button Command="{Binding RightTriggerRouteActivatorRecordCommand}" Style="{StaticResource EmberIconButtonHot}">
                                                 <controls:GlyphText Text="{Binding RightTriggerRouteActivatorRecordButtonIcon}" FontFamily="Segoe MDL2 Assets"
                                                            Foreground="{DynamicResource EmberBrush}"/>
-                                                <ui:Button.ToolTip><TextBlock Text="{Binding RightTriggerRouteActivatorRecordButtonText}"/></ui:Button.ToolTip>
+                                                <ui:Button.ToolTip><TextBlock TextWrapping="Wrap" Text="{Binding RightTriggerRouteActivatorRecordButtonText}"/></ui:Button.ToolTip>
                                             </ui:Button>
                                             <ui:Button Command="{Binding ResetRightTriggerRouteActivatorCommand}" Style="{StaticResource ResetButton}"
                                                     ToolTip="{Binding Pad_ResetTriggerRouteActivator, Source={x:Static strings:Strings.Instance}}"/>
@@ -9172,7 +9172,7 @@
                                                 <controls:GlyphText Text="{Binding GyroAimEngageRecordButtonIcon}" FontFamily="Segoe MDL2 Assets"
                                                            Foreground="{DynamicResource EmberBrush}"/>
                                                 <ui:Button.ToolTip>
-                                                    <TextBlock Text="{Binding GyroAimEngageRecordButtonText}"/>
+                                                    <TextBlock TextWrapping="Wrap" Text="{Binding GyroAimEngageRecordButtonText}"/>
                                                 </ui:Button.ToolTip>
                                             </ui:Button>
                                             <ui:Button Command="{Binding ResetGyroAimEngageButtonCommand}" Style="{StaticResource ResetButton}"
@@ -12824,7 +12824,7 @@
                                                 <controls:GlyphText Text="{Binding MirrorEngageRecordButtonIcon}" FontFamily="Segoe MDL2 Assets"
                                                            Foreground="{DynamicResource EmberBrush}"/>
                                                 <ui:Button.ToolTip>
-                                                    <TextBlock Text="{Binding MirrorEngageRecordButtonText}"/>
+                                                    <TextBlock TextWrapping="Wrap" Text="{Binding MirrorEngageRecordButtonText}"/>
                                                 </ui:Button.ToolTip>
                                             </ui:Button>
                                             <ui:Button Command="{Binding ResetMirrorEngageInputCommand}" Style="{StaticResource ResetButton}"
@@ -13906,7 +13906,7 @@
                                              AllowDrop="True"
                                              MinHeight="34" Padding="8,4" VerticalContentAlignment="Center">
                                         <TextBox.ToolTip>
-                                            <TextBlock common:BidiText.Text="{Binding Macro_Expression_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                                            <TextBlock TextWrapping="Wrap" common:BidiText.Text="{Binding Macro_Expression_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                         </TextBox.ToolTip>
                                     </TextBox>
                                 </DockPanel>
@@ -14186,7 +14186,7 @@
                                                     <ui:Button Style="{StaticResource RecordButton}" Content="{Binding RecordIcon}" AutomationProperties.Name="{Binding RecordTooltip, TargetNullValue=''}"
                                                                Command="{Binding RecordCommand}" Visibility="{Binding Source, Converter={StaticResource EnumEqualityVisibilityConverter}, ConverterParameter=InputDevice|OutputController}">
                                                         <ui:Button.ToolTip>
-                                                            <TextBlock Text="{Binding RecordTooltip}"/>
+                                                            <TextBlock TextWrapping="Wrap" Text="{Binding RecordTooltip}"/>
                                                         </ui:Button.ToolTip>
                                                     </ui:Button>
                                                     <!-- Clear binding button. Keeps the variable slot but
@@ -14197,7 +14197,7 @@
                                                         <controls:GlyphText Text="&#xE75C;" FontFamily="Segoe MDL2 Assets"
                                                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                         <ui:Button.ToolTip>
-                                                            <TextBlock Text="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}"/>
+                                                            <TextBlock TextWrapping="Wrap" Text="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}"/>
                                                         </ui:Button.ToolTip>
                                                     </ui:Button>
                                                     <!-- Delete variable button. Removes the row from the
@@ -14211,7 +14211,7 @@
                                                         <controls:GlyphText Text="&#xE74D;" FontFamily="Segoe MDL2 Assets"
                                                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                         <ui:Button.ToolTip>
-                                                            <TextBlock Text="{Binding Common_Delete, Source={x:Static strings:Strings.Instance}}"/>
+                                                            <TextBlock TextWrapping="Wrap" Text="{Binding Common_Delete, Source={x:Static strings:Strings.Instance}}"/>
                                                         </ui:Button.ToolTip>
                                                     </ui:Button>
                                                 </StackPanel>
@@ -14635,7 +14635,7 @@
                                             <ui:Button Style="{StaticResource RecordButton}" Content="{Binding SourceRecordIcon}" AutomationProperties.Name="{Binding SourceRecordTooltip, TargetNullValue=''}"
                                                        Command="{Binding RecordSourceCommand}">
                                                 <ui:Button.ToolTip>
-                                                    <TextBlock Text="{Binding SourceRecordTooltip}"/>
+                                                    <TextBlock TextWrapping="Wrap" Text="{Binding SourceRecordTooltip}"/>
                                                 </ui:Button.ToolTip>
                                             </ui:Button>
                                             <ui:Button AutomationProperties.Name="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}" Command="{Binding ClearSourceCommand}"
@@ -14644,7 +14644,7 @@
                                                 <controls:GlyphText Text="&#xE75C;" FontFamily="Segoe MDL2 Assets"
                                                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                 <ui:Button.ToolTip>
-                                                    <TextBlock Text="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}"/>
+                                                    <TextBlock TextWrapping="Wrap" Text="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}"/>
                                                 </ui:Button.ToolTip>
                                             </ui:Button>
                                             <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="SourceDeviceAxisIndex" SettingLabel="{Binding Macro_Axis, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MacroAction_SourceDeviceAxisIndex_2383"/>
@@ -15771,7 +15771,7 @@
                                                 <ui:Button Style="{StaticResource RecordButton}" Content="{Binding SourceRecordIcon}" AutomationProperties.Name="{Binding SourceRecordTooltip, TargetNullValue=''}"
                                                            Command="{Binding RecordSourceCommand}">
                                                     <ui:Button.ToolTip>
-                                                        <TextBlock Text="{Binding SourceRecordTooltip}"/>
+                                                        <TextBlock TextWrapping="Wrap" Text="{Binding SourceRecordTooltip}"/>
                                                     </ui:Button.ToolTip>
                                                 </ui:Button>
                                                 <ui:Button AutomationProperties.Name="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}" Command="{Binding ClearSourceCommand}"
@@ -15780,7 +15780,7 @@
                                                     <controls:GlyphText Text="&#xE75C;" FontFamily="Segoe MDL2 Assets"
                                                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                     <ui:Button.ToolTip>
-                                                        <TextBlock Text="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}"/>
+                                                        <TextBlock TextWrapping="Wrap" Text="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}"/>
                                                     </ui:Button.ToolTip>
                                                 </ui:Button>
                                                 <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="SourceDeviceAxisIndex" SettingLabel="{Binding Macro_Axis, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MacroAction_SourceDeviceAxisIndex_2998"/>
@@ -15876,7 +15876,7 @@
                                                 <ui:Button Style="{StaticResource RecordButton}" Content="{Binding SourceRecordIcon}" AutomationProperties.Name="{Binding SourceRecordTooltip, TargetNullValue=''}"
                                                            Command="{Binding RecordSourceCommand}">
                                                     <ui:Button.ToolTip>
-                                                        <TextBlock Text="{Binding SourceRecordTooltip}"/>
+                                                        <TextBlock TextWrapping="Wrap" Text="{Binding SourceRecordTooltip}"/>
                                                     </ui:Button.ToolTip>
                                                 </ui:Button>
                                                 <ui:Button AutomationProperties.Name="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}" Command="{Binding ClearSourceCommand}"
@@ -15885,7 +15885,7 @@
                                                     <controls:GlyphText Text="&#xE75C;" FontFamily="Segoe MDL2 Assets"
                                                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                     <ui:Button.ToolTip>
-                                                        <TextBlock Text="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}"/>
+                                                        <TextBlock TextWrapping="Wrap" Text="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}"/>
                                                     </ui:Button.ToolTip>
                                                 </ui:Button>
                                                 <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="SourceDeviceAxisIndex" SettingLabel="{Binding Macro_Axis, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MacroAction_SourceDeviceAxisIndex_3099"/>
@@ -15964,7 +15964,7 @@
                                                 <ui:Button Style="{StaticResource RecordButton}" Content="{Binding SourceRecordIcon}" AutomationProperties.Name="{Binding SourceRecordTooltip, TargetNullValue=''}"
                                                            Command="{Binding RecordSourceCommand}">
                                                     <ui:Button.ToolTip>
-                                                        <TextBlock Text="{Binding SourceRecordTooltip}"/>
+                                                        <TextBlock TextWrapping="Wrap" Text="{Binding SourceRecordTooltip}"/>
                                                     </ui:Button.ToolTip>
                                                 </ui:Button>
                                                 <ui:Button AutomationProperties.Name="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}" Command="{Binding ClearSourceCommand}"
@@ -15973,7 +15973,7 @@
                                                     <controls:GlyphText Text="&#xE75C;" FontFamily="Segoe MDL2 Assets"
                                                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                     <ui:Button.ToolTip>
-                                                        <TextBlock Text="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}"/>
+                                                        <TextBlock TextWrapping="Wrap" Text="{Binding Common_Clear, Source={x:Static strings:Strings.Instance}}"/>
                                                     </ui:Button.ToolTip>
                                                 </ui:Button>
                                                 <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="SourceDeviceAxisIndex" SettingLabel="{Binding Macro_Axis, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MacroAction_SourceDeviceAxisIndex_3187"/>

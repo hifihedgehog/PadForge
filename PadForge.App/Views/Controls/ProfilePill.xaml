@@ -34,8 +34,8 @@
         <!-- The tooltip carries the whole name, which the box trims. -->
         <Border.ToolTip>
             <StackPanel Orientation="Horizontal">
-                <TextBlock Text="{Binding Profiles_ActiveProfile, Source={x:Static strings:Strings.Instance}}" Margin="0,0,4,0"/>
-                <TextBlock Text="{Binding ActiveProfileInfo}"/>
+                <TextBlock TextWrapping="Wrap" Text="{Binding Profiles_ActiveProfile, Source={x:Static strings:Strings.Instance}}" Margin="0,0,4,0"/>
+                <TextBlock TextWrapping="Wrap" Text="{Binding ActiveProfileInfo}"/>
             </StackPanel>
         </Border.ToolTip>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">

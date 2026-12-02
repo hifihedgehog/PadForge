@@ -1262,13 +1262,17 @@ Protocol documentation references (no code from these projects ships)
   totalreverse (https://github.com/totalreverse/ttyT1941, GPL-3.0, with a
   wiki that publishes no license) and xbox360bb
   (https://github.com/micolous/xbox360bb, GPL-2.0-or-later).
-  Steam Controller protocol references: swipe-haptic ticks, report 0x42
+  Steam Controller protocol references: swipe-haptic ticks, the touchpad tick
+  and click gains and which pad each haptic command plays on, report 0x42
   button bits, the power-off command and the dongle relay, read from
-  OpenPuck (https://github.com/safijari/OpenPuck, AGPL-3.0), sc2-research
-  (https://github.com/CouchTurtle/sc2-research, MIT), steam_controller_tools
+  libvirtualgamepad (https://github.com/Nonary/libvirtualgamepad, MIT,
+  Copyright (c) 2026 Chase Payne), OpenPuck
+  (https://github.com/safijari/OpenPuck, AGPL-3.0), sc2-research
+  (https://github.com/CouchTurtle/sc2-research, MIT), sc26re
+  (https://github.com/mwdmwd/sc26re, AGPL-3.0-or-later),
+  steam_controller_tools
   (https://github.com/mitchmikusek/steam_controller_tools, GPL-2.0) and
-  SteamlessController (https://github.com/ddeverill/SteamlessController,
-  MIT).
+  SteamlessController (https://github.com/ddeverill/SteamlessController, MIT).
   Steering feel references: the steering torque model behind Centering's
   Vehicle mode, from Avinash Balachandran and J. Christian Gerdes,
   "Designing Steering Feel for Steer-by-Wire Vehicles Using Objective

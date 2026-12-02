@@ -124,7 +124,9 @@
              draws one: 12 over and under and 14 at the sides, corners of 8,
              the band fill inside a soft edge, 8 under it. The pointer brings
              the edge forward, and the picked row takes the picked fill inside
-             an ember edge. -->
+             an ember edge. While the list's scroll bar shows, a row ends
+             where the bar starts: WPF UI lays the bar over the list's right
+             edge, and the first config's card ran under its thumb. -->
         <Style x:Key="PickRow" TargetType="ListBoxItem">
             <Setter Property="Margin" Value="0,0,0,8"/>
             <Setter Property="Padding" Value="14,12"/>
@@ -154,6 +156,11 @@
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ComputedVerticalScrollBarVisibility, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" Value="Visible">
+                    <Setter Property="Margin" Value="0,0,16,8"/>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
         <!-- A row is read by its name: with a template of its own it would be
              read as its type. -->

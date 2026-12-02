@@ -268,6 +268,39 @@ namespace PadForge.Tests
                 finally { dialog.Close(); }
             }, TimeSpan.FromMinutes(2), "The starters scroll bar test timed out.");
         }
+
+        [Fact]
+        public void TheWorkshopConfigsScrollBarStandsBesideThePickedConfig()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var panel = new CommunityConfigsPanel();
+                var window = new Window
+                {
+                    Content = panel, Width = 1100, Height = 520, ShowActivated = false, ShowInTaskbar = false,
+                    Left = -10000, Top = -10000, WindowStyle = WindowStyle.None,
+                };
+                try
+                {
+                    ((UIElement)panel.FindName("ConfigsColumn")).Visibility = Visibility.Visible;
+                    ((UIElement)panel.FindName("ColdPanel")).Visibility = Visibility.Collapsed;
+                    for (int i = 0; i < 20; i++)
+                        panel.Configs.Add(new WorkshopConfigItem
+                        {
+                            FileId = (ulong)(i + 1), Title = "Config " + i.ToString(CultureInfo.InvariantCulture),
+                            Tags = new List<WorkshopTagChipItem>(),
+                        });
+                    window.Show();
+                    Settle(window);
+                    var list = (ListBox)panel.FindName("ConfigList");
+                    list.SelectedIndex = 0;
+                    Settle(window);
+                    var (rowRight, barLeft) = Edges(list);
+                    Assert.True(rowRight <= barLeft + 0.01, $"the picked config ends at {rowRight:0.0}, under the scroll bar from {barLeft:0.0}");
+                }
+                finally { window.Close(); }
+            }, TimeSpan.FromMinutes(2), "The Workshop configs scroll bar test timed out.");
+        }
     }
 
     /// <summary>

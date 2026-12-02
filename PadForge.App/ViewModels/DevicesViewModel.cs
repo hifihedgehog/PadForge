@@ -1796,7 +1796,7 @@ namespace PadForge.ViewModels
 
             // ── Arrow keys ──
             Add(0x26, "\u25B2", nx + 1, y4);                                         // Up
-            Add(0x25, "\u25C4", nx, y5);  Add(0x28, "\u25BC", nx + 1, y5);  Add(0x27, "\u25BA", nx + 2, y5); // Left Down Right
+            Add(0x25, "\u25C0", nx, y5);  Add(0x28, "\u25BC", nx + 1, y5);  Add(0x27, "\u25B6", nx + 2, y5); // Left Down Right
 
             // ── Numpad ──
             double np = 19;

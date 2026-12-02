@@ -1141,8 +1141,8 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Bleift: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Konnt net gelies ginn: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Net ewechgeholl: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ewechgeholl</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Behalen</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Gëtt ewechgeholl</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Bleift</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Net gelies</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Net ewechgeholl</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Apparat</value></data>
@@ -1816,7 +1816,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Lénken Trigger zrécksetzen</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Rietsen Trigger zrécksetzen</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Trigger-Vibratioun vum Audio-Bass</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger-Vibratioun aus dem Bass vum System-Audio</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger-Vibratioun vum Audio-Bass</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Steiert d'Trigger-Motoren iwwer de Bass vum Systemaudio. Trigger-Kraaft, déi e Spill steiert, huet Virrang, soulaang se aktiv ass.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Trigger-Motoren iwwer Audio steieren</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Empfindlechkeet</value></data>
@@ -6534,7 +6534,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Geet op mat</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>All Agab op engem Apparat, deen dësem Slot zougewise ass, och eng Touchpad-Geste oder eng Menüzell, oder zwou, déi zesumme gehale ginn. Déiselwecht Agab mécht d'Tastatur zou, ausser e Steierelement vun der Tastatur benotzt se och. Eidel heescht, datt keng Agab se opmécht.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>„Geet op mat“ zrécksetzen</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bei gewieltem Textfeld opmaachen</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fir Textfelder opmaachen</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>A Windows-Apps a Browseren, ouni Knäppchen. Spiller molen hir eegen Textfelder, dofir geet se an engem Spill mat der Agab uewendriwwer op, oder mat hirer Schicht, wann „Schicht hält de Menü op“ un ass.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Aktiounsknäppercher</value></data>

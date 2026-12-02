@@ -459,8 +459,8 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Magpapabilin: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Diri nabasa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Diri nakuha: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Gintangtang</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Gintipig</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Tatangtangon</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Magpapabilin</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Diri Nabasa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Diri Natangtang</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Device</value></data>
@@ -4326,7 +4326,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Nagpapadara han rumble han mga main nga motor ngadto ha mga trigger</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>I-route an mga main nga rumble motor ngadto ha channel han trigger, usa nga trigger kada higayon. Nagana upod an XInput rumble ngan force feedback. Puydi ini pugngan han activator salit nabibibrate la an trigger samtang ginkakapotan mo an button.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>I-reset an pag-route han trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble han trigger tikang ha bass han audio han sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble han trigger tikang ha bass han audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Padalagan an mga motor han trigger tikang ha bass han audio han sistema. An pwersa han trigger tikang ha dula nauuna samtang aktibo ini.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Padalagan an mga motor han trigger tikang ha audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Mga deadzone han pagkiling, oryentasyon han controller</value></data>
@@ -6022,6 +6022,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Layout</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset an layout</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset an Opens With</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ablihi para ha mga text box</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Mga kontrol han keyboard</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Layout: {0}, mga kontrol: {1}</value></data>

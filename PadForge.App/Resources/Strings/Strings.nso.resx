@@ -290,8 +290,8 @@ Khophi ya phetolelo ya pele e ka foldareng ye: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>E a šala: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ga e a kgona go balwa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ga e a tlošwa: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>E tlošitšwe</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>E bolokilwe</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>E tla tlošwa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>E tla šala</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Ga se ya balwa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ga se ya tlošwa</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Sedirišwa</value></data>
@@ -568,6 +568,7 @@ Khophi ya phetolelo ya pele e ka foldareng ye: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Bušetša trigger ya lanngele</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Bušetša trigger ya lagoja</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Rumble ya trigger ya bass ya modumo</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Thothomelo ya trigger go tšwa go bass ya modumo</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Laola dimotoro tša trigger ka bass ya modumo wa sistemo. Maatla a trigger ao a laolwago ke papadi a tšea sebaka ge a šoma.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Laola dimotoro tša trigger ka modumo</value></data>
   <data name="Pad_AudioTriggerRumble_LeftTrigger" xml:space="preserve"><value>Trigger ya lanngele</value></data>
@@ -3995,4 +3996,5 @@ Na o nyaka gore PadForge e di tloše bjale? Se se hloka ditokelo tša molaodi go
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="About_CPythonDesc" xml:space="preserve"><value>Ka fao plugin goba script ya Python e thongwago ka gona ge faele ya yona e sa bolele lenaneo, ka py launcher. E badilwe bjalo ka ditokumente fela, ga go khoutu yeo e romelwago.</value></data>
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ditšhupetšo tša Flydigi Vader</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bula bakeng sa mabokose a mongwalo</value></data>
 </root>

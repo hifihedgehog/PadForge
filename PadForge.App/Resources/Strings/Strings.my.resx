@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>ကျန်ရှိမည်: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>ဖတ်၍ မရပါ: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>ဖယ်ရှား၍ မရပါ: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ဖယ်ရှားပြီး</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ထားရှိသည်</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ဖယ်ရှားမည်</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ကျန်ရှိမည်</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>မဖတ်နိုင်ပါ</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>မဖယ်ရှားနိုင်ပါ</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>စက်ပစ္စည်း</value></data>
@@ -1825,7 +1825,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>ဘယ် ထရီဂါကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>ညာ ထရီဂါကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>အသံ ဘေ့စ် ထရီဂါ တုန်ခါမှု</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>စနစ်အသံ၏ ဘေ့စ်မှ ထရီဂါ တုန်ခါမှု</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>အသံ ဘေ့စ်မှ ထရီဂါ တုန်ခါမှု</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>စနစ်အသံ၏ ဘေ့စ်ဖြင့် ထရီဂါ မော်တာများကို မောင်းနှင်သည်။ ဂိမ်းမောင်းနှင်သော ထရီဂါအားသည် အသက်ဝင်နေစဉ် ဤအရာကို အစားထိုးသည်။</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>အသံဖြင့် ထရီဂါ မော်တာများကို မောင်းနှင်ရန်</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>အာရုံခံနိုင်စွမ်း</value></data>
@@ -6538,7 +6538,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>ဖွင့်သည့်အရာ</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ဤဆလော့သို့ သတ်မှတ်ထားသော စက်ပစ္စည်းပေါ်ရှိ မည်သည့်အဝင်မဆို၊ တာ့ချ်ပက် လက်ဟန် သို့မဟုတ် မီနူးအကွက် အပါအဝင်၊ သို့မဟုတ် အတူ ဖိထားသော နှစ်ခု။ ကီးဘုတ် ထိန်းချုပ်မှုတစ်ခုကလည်း ၎င်းကို မသုံးလျှင် တူညီသော အဝင်က ကီးဘုတ်ကို ပိတ်သည်။ ဗလာ ဆိုလျှင် မည်သည့်အဝင်ကမျှ ၎င်းကို မဖွင့်ပါ။</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>ဖွင့်ပေးသည့် ထည့်သွင်းမှုကို ပြန်လည်သတ်မှတ်</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>စာသားအကွက် ရွေးထားလျှင် ဖွင့်ရန်</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>စာသားအကွက်များအတွက် ဖွင့်ရန်</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows အက်ပ်များနှင့် ဘရောက်ဇာများတွင် ခလုတ် မလိုပါ။ ဂိမ်းများသည် ၎င်းတို့၏ ကိုယ်ပိုင် စာသားအကွက်များကို ဆွဲသောကြောင့် ဂိမ်းတွင် အထက်ပါ အဝင်ဖြင့် ပွင့်သည်၊ သို့မဟုတ် “အလွှာက မီနူးကို ဖွင့်ထားသည်” ဖွင့်ထားလျှင် ၎င်း၏ အလွှာဖြင့် ပွင့်သည်။</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ဦးတည်ချက် ခလုတ်များ</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>မျက်နှာစာ ခလုတ်များ</value></data>

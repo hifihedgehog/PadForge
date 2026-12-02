@@ -1146,8 +1146,8 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Jääb alles: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Lugemine ebaõnnestus: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ei eemaldatud: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Eemaldatud</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Alles jäetud</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Eemaldatakse</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Jääb</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Lugemata</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Eemaldamata</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Seade</value></data>
@@ -1820,7 +1820,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Lähtesta vasak päästik</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Lähtesta parem päästik</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Helibassi päästikuvibratsioon</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Päästikuvibratsioon süsteemi heli bassist</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Päästikuvibratsioon heli bassist</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Juhib päästikumootoreid süsteemi heli bassi järgi. Mängu juhitud päästikujõud alistab selle, kuni see on aktiivne.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Juhi päästikumootoreid heli järgi</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Tundlikkus</value></data>
@@ -6566,7 +6566,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Avamise sisend</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Mis tahes sisend sellele pesale määratud seadmel, kaasa arvatud puuteplaadi žest või menüülahter, või kaks koos hoitud sisendit. Sama sisend sulgeb klaviatuuri, kui seda ei kasuta ka mõni klaviatuuri juhtelement. Tühi tähendab, et ükski sisend seda ei ava.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Lähtesta avamise sisend</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ava, kui tekstikast on valitud</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ava tekstikastide jaoks</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windowsi rakendustes ja brauserites, ilma nuputa. Mängud joonistavad oma tekstikaste, seega avaneb see mängus ülaltoodud sisendiga või oma kihiga, kui Kiht hoiab menüü avatuna on sees.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Juhtristik</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Põhinupud</value></data>

@@ -283,10 +283,6 @@
   <!-- Mouse Output card -->
 
   <!-- Absolute Pointer card (#9 B-15) -->
-  <data name="Pad_Touchpad_LongPressMaxMotion" xml:space="preserve"><value>Long-Press Max Travel</value></data>
-  <data name="Pad_ResetTouchpadLongPressMaxMotion" xml:space="preserve"><value>Reset Long-Press Max Travel</value></data>
-  <data name="Pad_Touchpad_TwoFingerAngle" xml:space="preserve"><value>Two-Finger Angle</value></data>
-  <data name="Pad_ResetTouchpadTwoFingerSwipeAngularTolerance" xml:space="preserve"><value>Reset Two-Finger Angle</value></data>
   <data name="Pad_Touchpad_Pointer_Subtitle" xml:space="preserve"><value>Tunes the Touchpad Pointer X/Y sources, which warp the cursor to your finger’s position on the pad (map them to mouse X/Y on a Keyboard / Mouse virtual controller). Size 1.00 with centre 0.50 maps the pad to the whole screen. Shrink the size to confine the cursor to part of the screen, and move the centre to place it.</value></data>
   <data name="Pad_Touchpad_PointerRegionCenterX" xml:space="preserve"><value>Region Centre X</value></data>
   <data name="Pad_Touchpad_PointerRegionCenterY" xml:space="preserve"><value>Region Centre Y</value></data>
@@ -613,7 +609,7 @@
   <data name="Pad_Centering_OnCenterFeel_Tooltip" xml:space="preserve"><value>How fast the torque builds with cornering near centre, in N·m per g up to 0.05 g. More feels more planted.</value></data>
   <data name="Pad_Centering_TorqueStiffness_Tooltip" xml:space="preserve"><value>How fast the torque builds as the wheel leaves centre, in N·m per degree.</value></data>
   <data name="Pad_Centering_Linearity_Tooltip" xml:space="preserve"><value>The torque’s slope between 0.10 and 0.15 g against its slope at centre. Lower means the steering goes light sooner.</value></data>
-  <data name="Pad_More_Centering" xml:space="preserve"><value>On-centre feel, power assist, damping, friction, grip, fixed speed, wheel torque</value></data>
+  <data name="Pad_More_Centering" xml:space="preserve"><value>On-Centre Feel, Power Assist, Damping, Friction, Grip, Fixed Speed, Wheel Torque</value></data>
   <data name="Pad_Centering_OnCenter_Tooltip" xml:space="preserve"><value>How strongly the steering holds its centre at low speed. 100% is the car’s own.</value></data>
   <data name="Pad_Centering_Status_Stopped" xml:space="preserve"><value>The force is off because the wheel kept swinging or ran from centre. Run the Release Test.</value></data>
   <data name="ReleaseTest_Fail_NearLock" xml:space="preserve"><value>The wheel came close to the end of its range. Centre it and run the test again.</value></data>
@@ -626,7 +622,7 @@
   <data name="Mapping_SourceCurve_Tooltip" xml:space="preserve"><value>Raises this input’s reading to this power before it drives the output. 0 and 1 leave it straight. Above 1 is slower near the centre.</value></data>
   <data name="Mapping_SourceInnerDeadzone_Tooltip" xml:space="preserve"><value>Below this much of the travel the input reads as centred.</value></data>
   <data name="Pad_Steering_StickDeadZone_Tooltip" xml:space="preserve"><value>Below this deflection the stick reads as centred, so no steering builds up.</value></data>
-  <data name="Pad_More_Centering_NoFriction" xml:space="preserve"><value>On-centre feel, power assist, damping, grip, fixed speed, wheel torque</value></data>
+  <data name="Pad_More_Centering_NoFriction" xml:space="preserve"><value>On-Centre Feel, Power Assist, Damping, Grip, Fixed Speed, Wheel Torque</value></data>
   <data name="Pad_GyroRecenterOnEngage" xml:space="preserve"><value>Re-Centre When Gyro Turns On</value></data>
   <data name="Pad_ResetGyroRecenterOnEngage" xml:space="preserve"><value>Reset Re-Centre When Gyro Turns On</value></data>
   <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Aim Engage Button, Engage Mode, Gyro On, Re-Centre, Easy Aim Threshold</value></data>

@@ -516,8 +516,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Ó wà síbẹ̀: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>A kò lè kà á: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>A kò yọ ọ́ kúrò: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ti yọ kúrò</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Ti dúró</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Yóò yọ kúrò</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Yóò dúró</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Kò ṣeé kà</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Kò yọ kúrò</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Ẹ̀rọ</value></data>
@@ -3890,7 +3890,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Ń fi ìmìtìtì àwọn mọ́tò àkọ́kọ́ ránṣẹ́ sí àwọn tírígà</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Darí àwọn mọ́tò ìmìtìtì pàtàkì sínú ìkànnì tírígà, tírígà kan ní ìgbà kan. Ó ń ṣiṣẹ́ pẹ̀lú ìmìtìtì XInput àti force feedback. Olùmúṣiṣẹ́ kan lè dí i mọ́ kí tírígà máa mì kìkì nígbà tí o bá di bọ́tìnnì kan mú.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Tún ìtọ́sọ́nà tírígà tò</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ìmìtìtì tírígà láti inú baasi ohùn ètò</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ìmìtìtì tírígà láti inú baasi ohùn</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Darí àwọn mọ́tò tírígà láti inú baasi ohùn ètò. Agbára tírígà tí eré ń darí máa borí nígbà tí ó bá ń ṣiṣẹ́.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Darí àwọn mọ́tò tírígà láti inú ohùn</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Àwọn deadzone ìtẹ̀sí, Ìdojúkọ adarí</value></data>
@@ -5325,7 +5325,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Ó ń yan sẹ́ẹ̀lì tó wà ní apá òsì, ó sì ń fo àwọn sẹ́ẹ̀lì tí a kò ṣètò nǹkankan sí.</value></data>
   <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Èyí tó kàn</value></data>
   <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Ó ń yan sẹ́ẹ̀lì tó wà ní apá ọ̀tún, ó sì ń fo àwọn sẹ́ẹ̀lì tí a kò ṣètò nǹkankan sí.</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ṣí nígbà tí a bá yan àpótí ọ̀rọ̀</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ṣí fún àpótí ọ̀rọ̀</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Àwọn bọ́tìnnì iwájú</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Àwọn ìdarí pátákó ìtẹ̀wé</value></data>
   <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Gbogbo ìdarí pátákó ìtẹ̀wé ni a ti gbà sílẹ̀.</value></data>

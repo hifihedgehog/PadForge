@@ -559,8 +559,8 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Ọ na-anọgide: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Enweghị ike ịgụ ya: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>E wepụghị ya: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ewepụrụ</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Edobere</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>A ga-ewepụ ya</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Ọ na-anọgide</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Agụghị ya</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ewepụghị ya</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Ngwaọrụ</value></data>
@@ -3672,7 +3672,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Na-eziga rumble nke motor ndị isi na trigger</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Duzie motor rumble ndị isi gaa na channel trigger, otu trigger n'otu oge. Ọ na-arụ ọrụ na rumble XInput na force feedback. Activator nwere ike ịchịkwa ya ka trigger ahụ na-ama jijiji naanị mgbe ị jidere bọtịn.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Tọgharịa nduzi trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble trigger sitere na bass nke ụda sistemụ</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble trigger site na bass ụda</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Jiri bass ụda sistemụ chụọ motor trigger. Ike trigger egwuregwu na-eme na-ewere ọnọdụ mgbe ọ na-arụ ọrụ.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Jiri ụda chụọ motor trigger</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Oke bass (Hz)</value></data>
@@ -4690,7 +4690,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Tọgharịa nhazi</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ntinye ọ bụla na ngwaọrụ e kenyere slot a, gụnyere mmegharị touchpad ma ọ bụ cell menu, ma ọ bụ abụọ e jidere ọnụ. Otu ntinye ahụ na-emechi keyboard ahụ, ma ọ bụrụ na njikwa keyboard ejighị ya. Efu pụtara na ọ dịghị ntinye na-emepe ya.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Tọgharịa Opens With</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Mepee mgbe a họrọ igbe ederede</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Mepee maka igbe ederede</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>N'ime app Windows na browser, na-enweghị bọtịn. Egwuregwu na-ese igbe ederede nke ha, ya mere n'egwuregwu ọ na-emeghe site na ntinye dị n'elu, ma ọ bụ site na layer ya mgbe Layer na-eme ka menu ahụ mepee gbanyere.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Bọtịn ihu</value></data>

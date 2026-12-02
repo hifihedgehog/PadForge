@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Залишається: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Не вдалося прочитати: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Не видалено: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Вилучено</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Залишено</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Буде вилучено</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Залишиться</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Не прочитано</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Не вилучено</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Пристрій</value></data>
@@ -1820,7 +1820,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Скинути лівий тригер</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Скинути правий тригер</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Вібрація тригерів від басів</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Вібрація тригерів за басами системного звуку</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Вібрація тригерів за басами звуку</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Керує моторами тригерів за басами системного звуку. Сила тригерів, якою керує гра, має пріоритет, поки вона активна.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Керувати моторами тригерів за звуком</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Чутливість</value></data>
@@ -6550,7 +6550,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Відкривається через</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Будь-який вхід на пристрої, призначеному цьому слоту, зокрема жест сенсорної панелі чи комірка меню, або два входи разом. Той самий вхід закриває клавіатуру, якщо його не використовує елемент керування клавіатури. Порожньо означає, що клавіатуру не відкриває жоден вхід.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Скинути «Відкривається через»</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Відкривати, коли вибрано текстове поле</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Відкривати для текстових полів</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>У програмах Windows і браузерах, без кнопки. Ігри малюють власні текстові поля, тож у грі клавіатура відкривається входом вище або шаром, якщо ввімкнено «Шар тримає меню відкритим».</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Хрестовина</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Основні кнопки</value></data>

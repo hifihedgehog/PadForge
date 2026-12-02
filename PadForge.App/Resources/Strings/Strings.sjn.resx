@@ -1247,8 +1247,8 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Bâr: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ú hennannen: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ú haedannen: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Haedannen</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Hebannen</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Haedatha</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Rêth</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Ú hennannen</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ú haedannen</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Carf</value></data>
@@ -1954,7 +1954,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Redhio tas chair</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Redhio tas fuir</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Pothad tasath o lhôn tovn</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Pothad tasath o lhôn tovn i garf nediad</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Pothad tasath o lhôn tovn</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Maetho carf pothad tasath o lhôn tovn i garf nediad. Balt tasath o i delias ortha ir cui.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Maetho carf pothad tasath o lhôn</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Felf</value></data>
@@ -6760,7 +6760,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Edra gu</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Pân minnad bo garf annannen na i rein hen, hant plad aphas egor sath narth sui, egor tâd mangannen godref. I minnad ain hol pan ledil, ir ú maethad pan ledil maetha hon sui. Lost: ú minnad edra hon.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Redhio Edra gu</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Edro ir colch teithad cilen</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Edro an colch teithad</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Mi guru Windows a curu raew, pen sarn. Telias teitha i cholch teithad dîn, sí mi telias edra gu i minnad or, egor gu i dalan dîn ir I talan manga i narth edra cui.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Canad raith</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Sairn nîf</value></data>

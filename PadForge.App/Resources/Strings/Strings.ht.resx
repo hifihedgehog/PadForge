@@ -882,8 +882,8 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Rete: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Pa t ka li l: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Pa t retire: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Retire</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kenbe</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Pral retire</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Rete</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Pa li</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Pa retire</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Aparèy</value></data>
@@ -1525,7 +1525,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Reyinisyalize gachèt gòch</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Reyinisyalize gachèt dwat</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibrasyon gachèt ak bas odyo</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrasyon gachèt ak bas odyo sistèm nan</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrasyon gachèt ak bas odyo</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Kontwole motè gachèt yo ak bas odyo sistèm nan. Fòs gachèt jwèt la voye pran plas li pandan l aktif.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Kontwole motè gachèt yo ak odyo</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sansiblite</value></data>
@@ -6475,7 +6475,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Louvri ak</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Nenpòt antre sou yon aparèy ki atribiye ak plas sa a, ansanm ak yon jès touchpad oswa yon kaz meni, oswa de antre ou kenbe ansanm. Menm antre a fèmen klavye a, sof si yon kontwòl klavye itilize l tou. Vid vle di okenn antre pa louvri l.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Reyinisyalize Louvri ak</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Louvri lè yon bwat tèks chwazi</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Louvri pou bwat tèks</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Nan aplikasyon Windows ak navigatè yo, san bouton. Jwèt yo desine pwòp bwat tèks pa yo, kidonk nan yon jwèt li louvri ak antre ki anwo a, oswa ak kouch li lè « Kouch la kenbe meni an louvri » aktive.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Kwa direksyonèl</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Bouton prensipal yo</value></data>

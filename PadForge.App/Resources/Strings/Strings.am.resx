@@ -1145,8 +1145,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>ይቀራል፦ {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>ሊነበብ አልቻለም፦ {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>አልተወገደም፦ {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ተወግዷል</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ቀርቷል</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ይወገዳል</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ይቀራል</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>አልተነበበም</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>አልተወገደም</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>መሣሪያ</value></data>
@@ -1824,7 +1824,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>ግራ ትሪገርን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>ቀኝ ትሪገርን ዳግም አስጀምር</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>የድምጽ ባስ ትሪገር ንዝረት</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ከስርዓቱ ድምጽ ባስ የሚመጣ የትሪገር ንዝረት</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ከድምጽ ባስ የትሪገር ንዝረት</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>የትሪገር ሞተሮችን በስርዓቱ ድምጽ ባስ አንቀሳቅስ። በጨዋታ የሚነዳ የትሪገር ኃይል ንቁ ሆኖ ሳለ ይሽረዋል።</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>የትሪገር ሞተሮችን በድምጽ አንቀሳቅስ</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>ትብነት</value></data>
@@ -6522,7 +6522,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>የሚከፈተው በ</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ በተመደበ መሣሪያ ላይ ያለ ማንኛውም ግብዓት፣ የመዳሰሻ ሰሌዳ ምልክት ወይም የምናሌ ሕዋስ ጨምሮ፣ ወይም አንድ ላይ የተያዙ ሁለት ግብዓቶች። የቁልፍ ሰሌዳ መቆጣጠሪያ ካልተጠቀመበት በስተቀር ያው ግብዓት የቁልፍ ሰሌዳውን ይዘጋል። ባዶ ከሆነ ምንም ግብዓት አይከፍተውም።</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>የመክፈቻ ግብዓትን ዳግም አስጀምር</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>የጽሑፍ ሳጥን ሲመረጥ ክፈት</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ለጽሑፍ ሳጥኖች ክፈት</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>በWindows መተግበሪያዎችና በአሳሾች ውስጥ፣ ያለ አዝራር። ጨዋታዎች የራሳቸውን የጽሑፍ ሳጥኖች ይስላሉ፣ ስለዚህ በጨዋታ ውስጥ ከላይ ባለው ግብዓት ይከፈታል፣ ወይም «ንብርብሩ ምናሌውን ክፍት ያቆያል» ሲበራ በንብርብሩ ይከፈታል።</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ዲ-ፓድ</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>የፊት አዝራሮች</value></data>

@@ -1846,4 +1846,8 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Epwe atoowu</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Epwe nóm</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble seni ewe audio bass</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Suuki fán iten ekkewe text box</value></data>
 </root>

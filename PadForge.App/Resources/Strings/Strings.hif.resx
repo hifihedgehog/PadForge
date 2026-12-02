@@ -303,8 +303,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Rahi: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Padha nahi gaya: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Hata nahi gaya: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Hata diya</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Rakha gaya</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Hatae jaai</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Rahi</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Padha nahi gaya</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Hata nahi gaya</value></data>
   <data name="Settings_BthPS3" xml:space="preserve"><value>BthPS3 Bluetooth</value></data>
@@ -860,7 +860,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Left trigger reset karo</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Right trigger reset karo</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Audio bass trigger rumble</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>System audio ke bass se trigger rumble</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Audio bass se trigger rumble</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>System audio ke bass se trigger motor chalao. Game ke trigger force active rahe samay iske upar chale hai.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Audio se trigger motor chalao</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensitivity</value></data>
@@ -5814,7 +5814,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Layout reset karo</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ii slot pe assign karaa koi device pe koi bhi input, touchpad gesture ya menu cell bhi, ya do input ek saath dabaa ke. Wahi input keyboard ke band kare hai, jab tak koi keyboard control bhi usko use nai kare. Khaali ke matlab koi input isse nai khole hai.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Opens With reset karo</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Text box chune pe kholo</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Text box ke liye kholo</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ke app aur browser me, bina button ke. Game apan text box khud banaawe hai, to game me ii upar wala input se khule hai, ya apan layer se jab Layer menu ke khula rakhe hai on hai.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Face button</value></data>

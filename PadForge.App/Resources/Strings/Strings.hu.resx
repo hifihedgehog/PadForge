@@ -1247,8 +1247,8 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Megmarad: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Nem olvasható be: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Nem lett eltávolítva: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Eltávolítva</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Megtartva</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>El lesz távolítva</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Marad</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Nem olvasható be</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Nincs eltávolítva</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Eszköz</value></data>
@@ -1954,7 +1954,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Bal ravasz visszaállítása</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Jobb ravasz visszaállítása</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Ravaszrezgés a hang basszusából</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ravaszrezgés a rendszerhang basszusából</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ravaszrezgés a hang basszusából</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>A ravaszmotorok hajtása a rendszerhang basszusából. A játék által vezérelt ravaszerő felülbírálja, amíg aktív.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Ravaszmotorok hajtása hangból</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Érzékenység</value></data>
@@ -6687,7 +6687,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Megnyitás ezzel</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bármely, a tárolóhoz rendelt eszköz bármely bemenete, beleértve az érintőpad-gesztust és a menücellát, vagy kettő egyszerre lenyomva. Ugyanez a bemenet zárja be a billentyűzetet, kivéve ha az egyik billentyűzetvezérlő is ezt használja. Ha üres, semmilyen bemenet nem nyitja meg.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>A „Megnyitás ezzel” visszaállítása</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Megnyitás szövegmező kijelölésekor</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Megnyitás szövegmezőknél</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-alkalmazásokban és böngészőkben, gomb nélkül. A játékok saját szövegmezőket rajzolnak, ezért játékban a fenti bemenettel nyílik meg, vagy a rétegével, ha a „A réteg nyitva tartja a menüt” be van kapcsolva.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Főgombok</value></data>

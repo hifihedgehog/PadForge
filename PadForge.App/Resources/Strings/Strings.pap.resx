@@ -755,8 +755,8 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Ta keda: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>No por a lesa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>No a wòrdu kitá: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kitá</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Wardá</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Lo wòrdu kitá</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Ta keda</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>No lesá</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>No kitá</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Aparato</value></data>
@@ -4995,7 +4995,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Ta manda vibrashon di e motornan prinsipal na e triggernan</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Manda vibrashon di e motornan prinsipal na e kanal di trigger, un trigger a la bes. Ta funshoná ku vibrashon di XInput i force feedback. Un aktivadó por limitá e pa e trigger vibra solamente miéntras bo ta tene un botòn.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Reset ruta di trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrashon di trigger for di e bas den audio di sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrashon di trigger for di bas di audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Manehá e motornan di trigger ku e bass di audio di sistema. Forsa di trigger guiá pa e wega tin preferensia miéntras e ta aktivo.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Manehá motornan di trigger ku audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Zona morto di inklinashon, Orientashon di kontrol</value></data>
@@ -5661,7 +5661,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ta habri ku</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kualke input riba un aparato asigná na e slot aki, inkluyendo un gesto di touchpad òf un selda di menu, òf dos tené huntu. E mesun input ta sera e teklado, ku eksepshon si un kontrol di teklado ta us'é tambe. Bashí ta nifiká ku ningun input ta habri e teklado.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Reset Ta habri ku</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Habri ora un kaha di teksto ta skohí</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Habri pa kaha di teksto</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Den aplikashonnan di Windows i den webbrowser, sin botòn. Wega ta pinta nan mes kaha di teksto, pesei den un wega e ta habri ku e input ariba, òf ku su kapa ora Kapa ta tene e menu habrí ta aktivá.</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrolnan di teklado</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Distribushon {0}, kontrolnan: {1}</value></data>

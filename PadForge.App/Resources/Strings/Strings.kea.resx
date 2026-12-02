@@ -769,8 +769,8 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Ta fika: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ka da pa lé: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ka tradu: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Tiradu</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Mantidu</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ta ser tiradu</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Ta fika</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Ka lidu</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ka tiradu</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Dispozitivu</value></data>
@@ -4899,7 +4899,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Ta manda vibrason di motoris prinsipal pa gatilhus</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Enkaminha motoris prinsipal di vibrason pa kanal di gatilhu, un gatilhu di kada bês. Ta funsiona ku vibrason XInput i force feedback. Un ativador pode kontrola-l pa gatilhu vibra só enkuantu bu sigura un boton.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Ripoi enkaminhamentu di gatilhu</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrason di gatilhu di baxu di áudiu di sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrason di gatilhu ku baxu di áudiu</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Kontrola motoris di gatilhu ku baxu di áudiu di sistema. Forsa di gatilhu di jogu ta toma lugar enkuantu e sta ativu.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Kontrola motoris di gatilhu ku áudiu</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Zona morta di inklinason, Orientason di komandu</value></data>
@@ -5626,7 +5626,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Ripoi disposison</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kualker entrada na un aparelhu atribuídu a es slot, inkluindu un jestu di touchpad o un sélula di menu, o dós siguradu djuntu. Mesmu entrada ta fitxa tekladu, a menus ki un kontrolu di tekladu ta uza-l tanbe. Bazio ta signifika ki nenhun entrada ta abri-l.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ripoi Opens With</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abri ora ki un kaxa di testu e selecionadu</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abri pa kaxas di testu</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Na aplikason di Windows i navegador, sen botãu. Jogu ta dezenha ses propi kaxa di testu, entãu na un jogu e ta abri ku entrada di riba, o ku se kamada ora ki Kamada ta manti menu abertu sta ligadu.</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Botãu frontal</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrolu di tekladu</value></data>

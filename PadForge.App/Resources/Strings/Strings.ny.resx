@@ -327,8 +327,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Chatsala: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Sichinawerengedwe: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Sichinachotsedwe: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Yachotsedwa</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Yasungidwa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Idzachotsedwa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Idzatsala</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Sizinawerengedwe</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Sizinachotsedwe</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Chipangizo</value></data>
@@ -3495,7 +3495,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Imatumiza kunjenjemera kwa mota zazikulu ku ma trigger</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Tumizani mota zazikulu za kunjenjemera ku trigger, trigger imodzi pa nthawi. Imagwira ntchito ndi kunjenjemera kwa XInput ndi force feedback. Activator ikhoza kuiletsa kuti trigger injenjemere pokhapokha mukugwira batani.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Bwezeretsani kutumiza kwa trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Kunjenjemera kwa trigger kochokera ku bass ya mawu a kompyuta</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Kunjenjemera kwa trigger kochokera ku bass ya mawu</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Yendetsani mota za trigger ndi bass ya mawu a kompyuta. Mphamvu ya trigger yochokera ku masewera imaposa izi ikugwira ntchito.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Yendetsani mota za trigger ndi mawu</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Malire a bass (Hz)</value></data>
@@ -4731,7 +4731,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Bwezeretsani mawonekedwe</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Imatseguka ndi</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Bwezeretsani Opens With</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Tsegulani pamene bokosi la malemba lasankhidwa</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Tsegulani pa mabokosi a malemba</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Zowongolera za kiyibodi</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Mawonekedwe: {0}, zowongolera: {1}</value></data>
   <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Zowongolera zonse za kiyibodi zalembedwa.</value></data>

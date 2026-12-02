@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>राहते: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>वाचता आले नाही: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>काढले नाही: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>काढले</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ठेवले</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>काढले जाईल</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>राहील</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>वाचले नाही</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>काढले नाही</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>डिव्हाइस</value></data>
@@ -1822,7 +1822,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>डावा ट्रिगर रीसेट करा</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>उजवा ट्रिगर रीसेट करा</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ऑडिओ बास ट्रिगर कंपन</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>सिस्टम ऑडिओच्या बासवरून ट्रिगर कंपन</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ऑडिओ बासवरून ट्रिगर कंपन</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>सिस्टीम ऑडिओच्या बासवरून ट्रिगर मोटर चालवा. गेमने चालवलेला ट्रिगर फोर्स तो सक्रिय असताना प्राधान्य घेतो.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ऑडिओवरून ट्रिगर मोटर चालवा</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>संवेदनशीलता</value></data>
@@ -6561,7 +6561,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>यासह उघडतो</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>या स्लॉटला नेमलेल्या डिव्हाइसवरील कोणतेही इनपुट, टचपॅड जेश्चर किंवा मेनू सेलसह, किंवा दोन एकत्र दाबून ठेवलेली. तेच इनपुट कीबोर्ड बंद करते, कीबोर्डचे एखादे नियंत्रकही ते वापरत नसेल तर. रिकामे असल्यास कोणतेही इनपुट तो उघडत नाही.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>'यासह उघडतो' रीसेट करा</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>मजकूर बॉक्स निवडल्यावर उघडा</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>मजकूर बॉक्ससाठी उघडा</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows अॅप्स आणि ब्राउझरमध्ये, बटणाशिवाय. गेम स्वतःचे मजकूर बॉक्स काढतात, म्हणून गेममध्ये तो वरील इनपुटने उघडतो, किंवा लेयर मेनू उघडा ठेवतो चालू असल्यास त्याच्या लेयरने.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>डी-पॅड</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>फेस बटणे</value></data>

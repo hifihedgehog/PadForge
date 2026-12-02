@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Bly: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Kon nie gelees word nie: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Nie verwyder nie: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Verwyder</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Behou</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Sal verwyder word</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Bly</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Nie gelees nie</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Nie verwyder nie</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Toestel</value></data>
@@ -1824,7 +1824,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Stel linkersneller terug</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Stel regtersneller terug</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Oudiobas-snellervibrasie</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Snellervibrasie vanaf die bas in stelseloudio</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Snellervibrasie vanaf oudiobas</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Dryf die snellermotors aan vanaf die bas van stelseloudio. Snellerkrag wat deur 'n speletjie aangedryf word, geld bó dit terwyl dit aktief is.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Dryf snellermotors aan vanaf oudio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensitiwiteit</value></data>
@@ -6413,7 +6413,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Maak oop met</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Enige invoer op ’n toestel wat aan hierdie gleuf toegewys is, ’n raakplaatgebaar of ’n kieslyssel ingesluit, of twee wat saam vasgehou word. Dieselfde invoer sluit die sleutelbord, tensy ’n sleutelbordkontrole dit ook gebruik. Leeg beteken geen invoer maak dit oop nie.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Stel Maak oop met terug</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Maak oop wanneer ’n teksblokkie gekies is</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Maak oop vir teksblokkies</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows-programme en blaaiers, sonder knoppie. Speletjies teken hul eie teksblokkies, so in ’n speletjie maak dit oop met die invoer hierbo, of met sy laag wanneer Laag hou die kieslys oop aan is.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Rigtingblok</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Voorknoppies</value></data>

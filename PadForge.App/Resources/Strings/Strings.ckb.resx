@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>دەمێنێتەوە: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>نەتوانرا بخوێندرێتەوە: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>لانەبرا: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>لابرا</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>هێڵرایەوە</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>لادەبرێت</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>دەمێنێتەوە</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>نەخوێندرایەوە</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>لانەبرا</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>ئامێر</value></data>
@@ -1822,7 +1822,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>گەڕاندنەوەی تریگەری چەپ</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>گەڕاندنەوەی تریگەری ڕاست</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>لەرزینی تریگەر بە بەیسی دەنگ</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>لەرزینی تریگەر لە بەیسی دەنگی سیستەمەوە</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>لەرزینی تریگەر لە بەیسی دەنگەوە</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>مۆتۆرەکانی تریگەر بە بەیسی دەنگی سیستەم بجووڵێنە. هێزی تریگەر کە یارییەکە دەینێرێت لە کاتی چالاکبوونیدا جێگەی دەگرێتەوە.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>جووڵاندنی مۆتۆرەکانی تریگەر بە دەنگ</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>هەستیاری</value></data>
@@ -6536,7 +6536,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>دەکرێتەوە بە</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>هەر تێخراوێک لەسەر ئامێرێکی دراو بەم شوێنە، لەوانەش جووڵەیەکی تاچپاد یان خانەیەکی مێنیو، یان دوو تێخراو کە پێکەوە ڕاگیرابن. هەمان تێخراو تەختەکلیلەکە دادەخات، مەگەر کۆنترۆڵێکی تەختەکلیل ئەویش بەکار بهێنێت. بەتاڵ واتە هیچ تێخراوێک نایکاتەوە.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>گەڕاندنەوەی «دەکرێتەوە بە»</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>کردنەوە کاتێک سندوقێکی دەق هەڵدەبژێردرێت</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>کردنەوە بۆ سندوقی دەق</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>لە بەرنامەکانی Windows و وێبگەڕەکاندا، بێ دوگمە. یارییەکان سندوقی دەقی خۆیان دەکێشن، بۆیە لە یارییەکدا بە تێخراوەکەی سەرەوە دەکرێتەوە، یان بە چینەکەی کاتێک «چین مێنیوەکە کراوە ڕادەگرێت» چالاکە.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>پادی ئاراستە</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>دوگمە سەرەکییەکان</value></data>

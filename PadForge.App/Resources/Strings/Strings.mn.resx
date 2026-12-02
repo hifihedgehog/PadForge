@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Үлдэнэ: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Уншиж чадсангүй: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Устгагдаагүй: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Устгасан</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Үлдээсэн</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Устгагдана</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Үлдэнэ</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Уншиж чадсангүй</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Устгаж чадсангүй</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Төхөөрөмж</value></data>
@@ -1825,7 +1825,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Зүүн гохыг дахин тохируулах</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Баруун гохыг дахин тохируулах</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Аудионы бассаас гохны чичиргээ</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Системийн аудионы бассаас гохны чичиргээ</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Аудионы бассаас гохны чичиргээ</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Гохны моторуудыг системийн аудионы бассаар ажиллуулна. Тоглоомын гохны хүч идэвхтэй үедээ давамгайлна.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Гохны моторуудыг аудиогоор ажиллуулах</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Мэдрэмж</value></data>
@@ -6552,7 +6552,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Нээх оролт</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Энэ слотод оноосон төхөөрөмж дээрх дурын оролт (мэдрэгч самбарын дохио зангаа, цэсний нүдийг оруулаад), эсвэл зэрэг барьсан хоёр оролт. Гарын аль нэг удирдлага мөн үүнийг ашигладаггүй л бол ижил оролт гарыг хаана. Хоосон бол ямар ч оролт гарыг нээхгүй.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Нээх оролтыг дахин тохируулах</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Текст талбар сонгогдоход нээх</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Текст талбарт нээх</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows програмууд болон хөтчүүдэд товч дарахгүйгээр нээгдэнэ. Тоглоомууд текст талбараа өөрсдөө зурдаг тул тоглоомд дээрх оролтоор, эсвэл «Давхарга цэсийг нээлттэй барина» асаалттай үед давхаргаараа нээгдэнэ.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Чиглэлийн товч</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Үндсэн товчнууд</value></data>

@@ -1247,8 +1247,8 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Bliver: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Kunne ikke læses: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ikke fjernet: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Fjernet</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Beholdt</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Fjernes</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Bliver</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Ikke læst</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ikke fjernet</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Enhed</value></data>
@@ -1954,7 +1954,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Nulstil venstre trigger</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Nulstil højre trigger</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Triggervibration fra lydens bas</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Triggervibration fra bassen i systemlyden</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Triggervibration fra lydbassen</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Styr triggermotorerne med bassen fra systemlyden. Triggerkraft styret af et spil tilsidesætter det, mens den er aktiv.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Styr triggermotorer med lyd</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Følsomhed</value></data>
@@ -6687,7 +6687,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Åbnes med</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ethvert input på en enhed, der er tildelt denne slot, en touchpad-bevægelse eller en menucelle medregnet, eller to input holdt nede sammen. Det samme input lukker tastaturet, medmindre en tastaturkontrol også bruger det. Tom betyder, at intet input åbner det.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Nulstil Åbnes med</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Åbn, når et tekstfelt er markeret</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Åbn ved tekstfelter</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>I Windows-apps og browsere, uden knap. Spil tegner deres egne tekstfelter, så i et spil åbnes det med inputtet ovenfor eller med dets lag, når Laget holder menuen åben er slået til.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Frontknapper</value></data>

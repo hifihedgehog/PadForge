@@ -1247,8 +1247,8 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Finns kvar: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Kunde inte läsas: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Inte borttaget: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Borttagen</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kvar</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Tas bort</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Blir kvar</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Inte läst</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Inte borttagen</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Enhet</value></data>
@@ -1954,7 +1954,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Återställ vänster avtryckare</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Återställ höger avtryckare</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Avtryckarvibration från ljudbas</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Avtryckarvibration från basen i systemljudet</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Avtryckarvibration från ljudbasen</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Driv avtryckarmotorerna med basen i systemljudet. Avtryckarkraft som styrs av ett spel tar över medan den är aktiv.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Driv avtryckarmotorerna med ljud</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Känslighet</value></data>
@@ -6687,7 +6687,7 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Öppnas med</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Valfri inmatning på en enhet som är tilldelad den här platsen, inklusive en gest på styrplattan eller en menycell, eller två som hålls ned samtidigt. Samma inmatning stänger tangentbordet, om inte en tangentbordskontroll också använder den. Tomt betyder att ingen inmatning öppnar det.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Återställ Öppnas med</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Öppna när en textruta är markerad</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Öppna för textrutor</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>I Windows-appar och webbläsare, utan knapp. Spel ritar sina egna textrutor, så i ett spel öppnas det med inmatningen ovan, eller med sitt lager när Lagret håller menyn öppen är på.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Styrkors</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Frontknappar</value></data>

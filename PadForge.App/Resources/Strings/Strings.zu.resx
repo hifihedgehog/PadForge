@@ -780,8 +780,8 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Kuyasala: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Akukwazanga ukufundwa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Akususwanga: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kususiwe</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kugciniwe</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kuzosuswa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kuyahlala</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Akufundwanga</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Akususwanga</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Idivayisi</value></data>
@@ -5060,7 +5060,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Pad_Steering_Lock_ATResistance" xml:space="preserve"><value>Ukumelana kwethrigha eduze kokukhiya</value></data>
   <data name="Pad_Steering_Lock_PulseMs" xml:space="preserve"><value>Ubude bokushaya</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Ithumela ukudlidliza kwezimoto ezinkulu kumathrigha</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ukudlidliza kwamathrigha okuvela kumaza aphansi omsindo wesistimu</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ukudlidliza kwamathrigha okuvela kumaza aphansi omsindo</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Izindawo ezifile zokuncika, Ukubhekiswa kwesilawuli</value></data>
   <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Izilungiselelo zokufaka kokuthi Ukuncika kokunyakaza: tshekisa isilawuli njengesondo. Mepha “Ukuncika kokunyakaza” ku-eksisi yenduku ngaphansi kokumepha.</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>Setha kabusha ukushayela ngokunyakaza</value></data>
@@ -6330,7 +6330,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Setha kabusha isakhiwo</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Noma yikuphi okokufaka kudivayisi eyabelwe lesi sikhala, kuhlanganise nokunyakaza kwephedi yokuthinta noma iseli lemenyu, noma okubili okubanjwe ndawonye. Okokufaka okufanayo kuvala ikhibhodi, ngaphandle uma ulawulo lwekhibhodi nalo lukusebenzisa. Okungenalutho kusho ukuthi akukho okokufaka okuyivulayo.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Setha kabusha i-Opens With</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Vula uma ibhokisi lombhalo likhethiwe</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Vula emabhokisini ombhalo</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ezinhlelweni ze-Windows naseziphequluli, ngaphandle kwenkinobho. Imidlalo idweba amabhokisi ayo ombhalo, ngakho emdlalweni ivuleka ngokokufaka okungenhla, noma ngongqimba lwayo uma okuthi Ungqimba lugcina imenyu ivuliwe kuvuliwe.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>I-D-Pad</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Ulawulo lwekhibhodi</value></data>

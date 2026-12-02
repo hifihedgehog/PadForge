@@ -660,8 +660,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>I stap yet: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>I no save ridim: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>I no aot: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>I aot</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>I stap</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Bambae oli tekemaot</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>I stap yet</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>I No Rid</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>I No Aot</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Divaes</value></data>
@@ -4657,7 +4657,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>I sanem seksek blong ol bigfala mota i go long ol triga</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Sendem ol mein mota blong seksek i go long janel blong triga, wan triga long wan taem. I wok wetem XInput seksek mo force feedback. Wan activator i save kontrolem blong triga i seksek nomo taem yu holem wan baton.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Putum bak rod blong triga</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Seksek blong triga we i kam long bes blong saon blong sistem</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Seksek blong triga long bas blong saon</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Kontrolem ol mota blong triga wetem bas blong saon blong sistem. Fos blong triga we gem i mekem i win taem i on.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Kontrolem mota blong triga wetem saon</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Ol dedzon blong lin, Daereksen blong kontrola</value></data>
@@ -5704,7 +5704,7 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Putum bak leaot</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Openem wetem</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Eni input long wan divaes blong slot ia, wetem wan jesja blong tajpad o wan sel blong menu, o tu we yu holem tugeta. Sem input i klosem kiboad, sapos wan kontrol blong kiboad i no yusum hem tu. Sapos i emti, i no gat input i openem.</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Openem taem yu jusum wan boks blong raet</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Openem blong ol boks blong raet</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Long ol aplikesen blong Windows mo ol braosa, i no nidim baton. Ol gem oli droem ol boks blong raet blong olgeta, ale long wan gem i open wetem input antap, o wetem layer blong hem taem Layer i kipim menu i open i on.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Ol baton long fes</value></data>

@@ -1247,8 +1247,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>இருக்கும்: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>படிக்க முடியவில்லை: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>நீக்கப்படவில்லை: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>நீக்கப்பட்டது</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>வைக்கப்பட்டது</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>நீக்கப்படும்</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>இருக்கும்</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>படிக்கப்படவில்லை</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>நீக்கப்படவில்லை</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>சாதனம்</value></data>
@@ -1954,7 +1954,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>இடது டிரிகரை மீட்டமை</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>வலது டிரிகரை மீட்டமை</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ஆடியோ பாஸ் டிரிகர் அதிர்வு</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>கணினி ஆடியோவின் பாஸிலிருந்து டிரிகர் அதிர்வு</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ஆடியோ பாஸிலிருந்து டிரிகர் அதிர்வு</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>கணினி ஆடியோவின் பாஸைக் கொண்டு டிரிகர் மோட்டார்களை இயக்கும். கேம் இயக்கும் டிரிகர் ஃபோர்ஸ், அது செயலில் இருக்கும்போது இதை மேலெழுதும்.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ஆடியோவைக் கொண்டு டிரிகர் மோட்டார்களை இயக்கு</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>உணர்திறன்</value></data>
@@ -6687,7 +6687,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>திறக்கும் உள்ளீடு</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>இந்த ஸ்லாட்டுக்கு ஒதுக்கிய சாதனத்தின் ஏதேனும் ஓர் உள்ளீடு, டச்பேட் சைகை அல்லது மெனு கலம் உட்பட, அல்லது ஒன்றாகப் பிடித்த இரண்டு. விசைப்பலகையின் ஒரு கட்டுப்பாடும் அதையே பயன்படுத்தாவிட்டால், அதே உள்ளீடு விசைப்பலகையை மூடும். காலியாக இருந்தால் எந்த உள்ளீடும் அதைத் திறக்காது.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>திறக்கும் உள்ளீட்டை மீட்டமை</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>உரைப் பெட்டி தேர்ந்தெடுக்கப்படும்போது திற</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>உரைப் பெட்டிகளுக்குத் திற</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows பயன்பாடுகளிலும் உலாவிகளிலும், பொத்தான் இல்லாமல். விளையாட்டுகள் தங்கள் உரைப் பெட்டிகளைத் தாமே வரைவதால், விளையாட்டில் இது மேலுள்ள உள்ளீட்டால் திறக்கும்; அடுக்கு மெனுவைத் திறந்தே வைத்திருக்கும் இயக்கத்தில் இருந்தால் அதன் அடுக்கால் திறக்கும்.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>டி-பேட்</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>முகப் பொத்தான்கள்</value></data>

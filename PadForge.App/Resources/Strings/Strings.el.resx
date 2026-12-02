@@ -1247,8 +1247,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Παραμένει: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Δεν ήταν δυνατή η ανάγνωση: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Δεν αφαιρέθηκε: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Αφαιρέθηκε</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Διατηρήθηκε</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Θα αφαιρεθεί</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Παραμένει</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Δεν διαβάστηκε</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Δεν αφαιρέθηκε</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Συσκευή</value></data>
@@ -1954,7 +1954,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Επαναφορά αριστερής σκανδάλης</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Επαναφορά δεξιάς σκανδάλης</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Δόνηση σκανδαλών από τα μπάσα του ήχου</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Δόνηση σκανδαλών από τα μπάσα του ήχου του συστήματος</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Δόνηση σκανδαλών από τα μπάσα του ήχου</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Οδηγεί τους κινητήρες των σκανδαλών από τα μπάσα του ήχου του συστήματος. Η δύναμη σκανδάλης που προκαλεί το παιχνίδι υπερισχύει όσο είναι ενεργή.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Οδήγηση κινητήρων σκανδαλών από τον ήχο</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Ευαισθησία</value></data>
@@ -6687,7 +6687,7 @@
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ανοίγει με</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Οποιαδήποτε είσοδος σε συσκευή που έχει ανατεθεί σε αυτήν τη θέση, συμπεριλαμβανομένων μιας χειρονομίας επιφάνειας αφής ή ενός κελιού μενού, ή δύο μαζί. Η ίδια είσοδος κλείνει το πληκτρολόγιο, εκτός αν τη χρησιμοποιεί και κάποιο χειριστήριο του πληκτρολογίου. Αν μείνει κενό, καμία είσοδος δεν το ανοίγει.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Επαναφορά του «Ανοίγει με»</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Άνοιγμα όταν επιλέγεται πλαίσιο κειμένου</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Άνοιγμα για πλαίσια κειμένου</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Σε εφαρμογές και προγράμματα περιήγησης των Windows, χωρίς κουμπί. Τα παιχνίδια σχεδιάζουν δικά τους πλαίσια κειμένου, οπότε σε παιχνίδι ανοίγει με την παραπάνω είσοδο ή με το επίπεδό του, όταν είναι ενεργό το «Το επίπεδο κρατά το μενού ανοιχτό».</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Κουμπιά προσώπου</value></data>

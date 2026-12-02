@@ -791,8 +791,8 @@ Hay una copia de la versión anterior en esta carpeta: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Se conserva: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>No se pudo leer: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>No se quitó: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Quitado</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Conservado</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Se quitará</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Se conserva</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>No leído</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>No quitado</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Dispositivo</value></data>
@@ -2946,7 +2946,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Restablecer gatillo izquierdo</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Restablecer gatillo derecho</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibración de gatillo por graves de audio</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibración de gatillo a partir de los graves del audio del sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibración de gatillo con los graves del audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Acciona los motores de gatillo desde los graves del audio del sistema. La fuerza de gatillo generada por un juego prevalece mientras está activa.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Accionar motores de gatillo desde el audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilidad</value></data>
@@ -6642,7 +6642,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Se abre con</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Cualquier entrada de un dispositivo asignado a este slot, incluidos un gesto del touchpad o una celda de menú, o dos mantenidas a la vez. La misma entrada cierra el teclado, salvo que un control del teclado también la use. Vacío significa que ninguna entrada lo abre.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Restablecer Se abre con</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abrir al seleccionar un cuadro de texto</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abrir en cuadros de texto</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>En aplicaciones de Windows y navegadores, sin pulsar ningún botón. Los juegos dibujan sus propios cuadros de texto, así que en un juego se abre con la entrada de arriba, o con su capa cuando La capa mantiene el menú abierto está activado.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Cruceta</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Botones frontales</value></data>

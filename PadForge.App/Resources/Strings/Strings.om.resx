@@ -400,8 +400,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Hafa: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Dubbifamuu hin dandeenye: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Hin haqamne: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Haqameera</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Hafeera</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ni haqama</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Ni hafa</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Hin dubbifamne</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Hin haqamne</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Meeshaa</value></data>
@@ -3154,7 +3154,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Home_FirstRun_Kbm_Line" xml:space="preserve"><value>Taphoota kiiboordii fi maawusii paadiin taphadhu.</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Akeekkachiisa yeroo konkolaachisuun daangaa guutuu ga'u</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Raafama mootora ijoo gara tiriigaraatti erga</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Raafama tiriigarii sagalee gadi aanaa sirnaa irraa</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Raafama tiriigarii sagalee gadi aanaa irraa</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deedzoonii jallachuu, Kallattii kontirolaa</value></data>
   <data name="Pad_GyroResponse_FoldHint" xml:space="preserve"><value>Deedzoonii, lallaafsuu, Ariitii, Kurfii bahiinsaa</value></data>
   <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Aim Engage Button, Engage Mode, Gyro On, Gidduutti deebisi, Easy Aim Threshold</value></data>
@@ -4439,7 +4439,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Qindoomina deebisi</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Galtee kamiyyuu meeshaa iddoo kanaaf ramadame irratti, mallattoo taachpaadii ykn seelii baafataa dabalatee, ykn lama walfaana qabaman. Galteen sun kiiboordii ni cufa, yoo to'annoon kiiboordii tokko isa fayyadamaa jiraate malee. Duwwaan jechuun galteen tokkollee hin banu jechuu dha.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Opens With deebisi</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Yeroo saanduqni barruu filatamu bani</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Saanduqoota barruuf bani</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Appiliikeeshinii Windows fi biraawuzaroota keessatti, qabduu malee. Taphoonni saanduqa barruu mataa isaanii kaasu, kanaaf tapha keessatti galtee armaan oliitiin, ykn yeroo Sadarkaan baafata banaa tursiisa banaa ta'e sadarkaa isaatiin banama.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>To'annoowwan kiiboordii</value></data>

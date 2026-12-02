@@ -1146,8 +1146,8 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Jibqa': {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ma setax jinqara: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ma tneħħiex: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Imneħħi</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Miżmum</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Se jitneħħa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Jibqa'</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Mhux moqri</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Mhux imneħħi</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Apparat</value></data>
@@ -1825,7 +1825,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Irrisettja t-trigger tax-xellug</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Irrisettja t-trigger tal-lemin</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Rumble tat-triggers mill-bass tal-awdjo</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble tat-triggers mill-bass tal-awdjo tas-sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble tat-triggers mill-bass tal-awdjo</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ħaddem il-muturi tat-triggers mill-bass tal-awdjo tas-sistema. Il-forza tat-triggers li tibgħat il-logħba għandha l-prijorità waqt li tkun attiva.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Ħaddem il-muturi tat-triggers mill-awdjo</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensittività</value></data>
@@ -6512,7 +6512,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Jinfetaħ b'</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kwalunkwe input fuq apparat assenjat lil dan is-slot, inkluż ġest tat-touchpad jew ċellola tal-menu, jew tnejn miżmuma flimkien. L-istess input jagħlaq it-tastiera, sakemm kontroll tat-tastiera ma jużahx ukoll. Vojt ifisser li ebda input ma jiftaħha.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Irrisettja l-input tal-ftuħ</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Iftaħ meta kaxxa tat-test tkun magħżula</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Iftaħ għal kaxxi tat-test</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Fl-applikazzjonijiet u fil-brawżers ta' Windows, mingħajr buttuna. Il-logħob jifasslu l-kaxxi tat-test tagħhom stess, għalhekk f'logħba tinfetaħ bl-input ta' hawn fuq, jew bis-saff tagħha meta Is-saff iżomm il-menu miftuħ ikun mixgħul.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Buttuni tal-wiċċ</value></data>

@@ -1247,8 +1247,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>ratlh: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>laDlaHlu'be': {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>teqlu'be': {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>teqlu'pu'</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>pollu'pu'</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>teqlu'</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ratlh</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>laDlu'be'</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>teqlu'be'</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>jan</value></data>
@@ -1954,7 +1954,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>poS chu'wI' yImotlhmoH</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>nIH chu'wI' yImotlhmoH</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>wab pun chu'wI' jelmoHghach</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>De'wI' wab punvo' chu'wI' jelmoHghach</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>wab punvo' chu'wI' jelmoHghach</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>De'wI' wab punvo' chu'wI' nguSDI'mey yIwalmoH. Quj ngeHbogh chu'wI' Surma' QaptaHvIS, 'oH neH Qap.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>wabvo' chu'wI' nguSDI'mey yIwalmoH</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>jemlaHghach</value></data>
@@ -6760,7 +6760,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>poSmoHwI'</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Daqvam nobbogh janDaq Hoch 'elmoHghach, 'echlet Hab Sawlay HIDjolev HanDI' joq je, pagh cha' 'elmoHghach 'uylu'taHbogh nItebHa'. 'elmoHghach rap nItlh 'echlet SoQmoH, nItlh 'echlet SeH 'oH lo' je 'e' Qo'lu'chugh. chIm 'oHDI', pagh 'elmoHghach 'oH poSmoH.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>poSmoHwI' yImotlhmoH</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ghItlhmeH Daq wIvlu'DI' yIpoSmoH</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ghItlhmeH DaqvaD yIpoSmoH</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows nIqHommeyDaj SIr'o' legh nIqHommeyDaj je, leQ poQbe'. ghItlhmeH Daqmey Daj luchenmoH Qujmey, vaj QujDaq Dung 'elmoHghach poSmoH, pagh patlh poSmoH patlh HIDjolev poSmoH ratlh chu'lu'pu'DI'.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>lurgh 'echlet</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>qab leQmey</value></data>

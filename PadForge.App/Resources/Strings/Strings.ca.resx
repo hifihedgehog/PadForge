@@ -1142,8 +1142,8 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Es queda: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>No s'ha pogut llegir: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>No eliminat: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Eliminat</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Conservat</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>S'eliminarà</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Es manté</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>No llegit</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>No eliminat</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Dispositiu</value></data>
@@ -1821,7 +1821,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Restableix el gallet esquerre</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Restableix el gallet dret</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibració dels gallets amb els greus de l'àudio</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibració dels gallets amb els greus de l'àudio del sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibració dels gallets amb els greus de l'àudio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Acciona els motors dels gallets amb els greus de l'àudio del sistema. La força dels gallets que genera el joc té prioritat mentre està activa.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Acciona els motors dels gallets amb l'àudio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilitat</value></data>
@@ -6575,7 +6575,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>S'obre amb</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Qualsevol entrada d'un dispositiu assignat a aquesta ranura, inclosos un gest del panell tàctil o una cel·la de menú, o dues mantingudes alhora. La mateixa entrada tanca el teclat, tret que un control del teclat també la faci servir. Buit vol dir que cap entrada l'obre.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Restableix S'obre amb</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Obre quan se selecciona un quadre de text</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Obre per als quadres de text</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>A les aplicacions i als navegadors de Windows, sense cap botó. Els jocs dibuixen els seus propis quadres de text, així que en un joc s'obre amb l'entrada de dalt o amb la seva capa quan La capa manté el menú obert està activat.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Creueta</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Botons frontals</value></data>

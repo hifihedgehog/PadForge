@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>يبقى: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>تعذرت القراءة: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>لم تتم الإزالة: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>تمت الإزالة</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>تم إبقاؤه</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ستتم إزالته</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>يبقى</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>لم تتم قراءته</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>لم تتم إزالته</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>جهاز</value></data>
@@ -1825,7 +1825,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>إعادة ضبط الزناد الأيسر</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>إعادة ضبط الزناد الأيمن</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>اهتزاز الأزندة بجهير الصوت</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>اهتزاز الأزندة من جهير صوت النظام</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>اهتزاز الأزندة من جهير الصوت</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>تشغيل محركات الأزندة بجهير صوت النظام. قوة الزناد التي تشغّلها اللعبة تتجاوزه ما دامت نشطة.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>تشغيل محركات الأزندة من الصوت</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>الحساسية</value></data>
@@ -6561,7 +6561,7 @@
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>الفتح بواسطة</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>أي مدخل على جهاز معين لهذه الخانة، بما في ذلك إيماءة لوحة اللمس أو خلية قائمة، أو مدخلان مضغوطان معا. المدخل نفسه يغلق لوحة المفاتيح، ما لم يستخدمه أحد عناصر تحكمها. الفارغ يعني أنه لا مدخل يفتحها.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>إعادة ضبط «الفتح بواسطة»</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>الفتح عند تحديد مربع نص</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>الفتح لمربعات النص</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>في تطبيقات Windows والمتصفحات، دون زر. الألعاب ترسم مربعات النص بنفسها، لذا تفتح في اللعبة بالمدخل أعلاه، أو بطبقتها عند تفعيل «الطبقة تبقي القائمة مفتوحة».</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>الأسهم الاتجاهية</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>أزرار الوجه</value></data>

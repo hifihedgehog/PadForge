@@ -1247,8 +1247,8 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Còn lại: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Không đọc được: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Chưa gỡ: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Đã gỡ</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Đã giữ</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Sẽ gỡ</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Giữ lại</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Chưa đọc được</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Chưa gỡ được</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Thiết bị</value></data>
@@ -1954,7 +1954,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Đặt lại cò trái</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Đặt lại cò phải</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Rung cò theo âm trầm</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rung cò theo âm trầm của âm thanh hệ thống</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rung cò theo âm trầm của âm thanh</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Điều khiển mô-tơ cò theo âm trầm của âm thanh hệ thống. Lực cò do trò chơi điều khiển sẽ ghi đè khi đang hoạt động.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Điều khiển mô-tơ cò theo âm thanh</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Độ nhạy</value></data>
@@ -6687,7 +6687,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Mở bằng</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bất kỳ đầu vào nào trên thiết bị được gán cho slot này, kể cả cử chỉ bàn cảm ứng hoặc ô menu, hoặc hai đầu vào giữ cùng lúc. Chính đầu vào đó cũng đóng bàn phím, trừ khi một điều khiển của bàn phím cũng dùng nó. Để trống nghĩa là không có đầu vào nào mở bàn phím.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Đặt lại Mở bằng</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Mở khi chọn hộp văn bản</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Mở cho hộp văn bản</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Trong ứng dụng Windows và trình duyệt, không cần nút nào. Game tự vẽ hộp văn bản, nên trong game bàn phím mở bằng đầu vào ở trên, hoặc bằng lớp của nó khi Lớp giữ menu mở được bật.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Nút mặt</value></data>

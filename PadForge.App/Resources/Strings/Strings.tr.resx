@@ -1247,8 +1247,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Kalır: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Okunamadı: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Kaldırılamadı: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kaldırıldı</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Korundu</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kaldırılacak</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kalacak</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Okunamadı</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Kaldırılamadı</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Aygıt</value></data>
@@ -1954,7 +1954,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Sol tetiği sıfırla</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Sağ tetiği sıfırla</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Ses basından tetik titreşimi</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Sistem sesinin basından tetik titreşimi</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ses basından tetik titreşimi</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Tetik motorlarını sistem sesinin baslarıyla sürer. Oyunun yönettiği tetik kuvveti, etkin olduğu sürece bunu geçersiz kılar.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Tetik motorlarını sesle sür</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Hassasiyet</value></data>
@@ -6687,7 +6687,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Açan giriş</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bu yuvaya atanmış bir cihazdaki herhangi bir giriş (dokunmatik yüzey hareketi veya menü hücresi dahil) ya da birlikte basılı tutulan iki giriş. Aynı giriş klavyeyi kapatır, ancak bir klavye denetimi de onu kullanıyorsa kapatmaz. Boş olması, hiçbir girişin klavyeyi açmadığı anlamına gelir.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Açan girişi sıfırla</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Metin kutusu seçilince aç</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Metin kutularında aç</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows uygulamalarında ve tarayıcılarda, düğmeye basmadan açılır. Oyunlar metin kutularını kendileri çizdiği için oyunda klavye yukarıdaki girişle açılır, Katman menüyü açık tutar açıksa katmanıyla açılır.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Yön tuşları</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Yüz düğmeleri</value></data>

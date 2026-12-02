@@ -621,8 +621,8 @@ Kopi ya verisiyo ibanza iri muri ubu bubiko: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Bisigaraho: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ntibyashobotse gusomwa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ntibyakuweho: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Byakuweho</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Byagumyeho</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Bizakurwaho</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Bizagumaho</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Ntibyasomwe</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ntibyakuweho</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Igikoresho</value></data>
@@ -3181,7 +3181,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Search_Key_Down" xml:space="preserve"><value>Hasi</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Ikimenyetso iyo kuyobora bigeze ku iherezo</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Yohereza kunyeganyega kwa moteri nkuru kuri trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Bass y'amajwi ya sisitemu itera trigger kunyeganyega</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Bass y'amajwi itera trigger kunyeganyega</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone zo guhengama, icyerekezo cya controller</value></data>
   <data name="Pad_GyroResponse_FoldHint" xml:space="preserve"><value>Deadzone, koroshya, kwihutisha, umurongo uhetamye w'isohoka</value></data>
   <data name="Settings_MotionGrip" xml:space="preserve"><value>Uko ifashwe</value></data>
@@ -4481,4 +4481,5 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ikoresha HIDMaestro kandi ntigikeneye driver za kera: {0}.
 
 Urashaka ko PadForge izikuramo ubu? Ibi bisaba uburenganzira bw'umuyobozi kandi bishobora gutwara akanya gato.</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fungura ku masanduku y'inyandiko</value></data>
 </root>

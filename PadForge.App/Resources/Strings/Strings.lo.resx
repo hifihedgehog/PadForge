@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>ຍັງຄົງຢູ່: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>ອ່ານບໍ່ໄດ້: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>ບໍ່ໄດ້ລຶບ: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ລຶບແລ້ວ</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ເກັບໄວ້</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ຈະຖືກລຶບ</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ຍັງຄົງຢູ່</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>ອ່ານບໍ່ໄດ້</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>ລຶບບໍ່ໄດ້</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>ອຸປະກອນ</value></data>
@@ -1824,7 +1824,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>ຄືນຄ່າທຣິກເກີຊ້າຍ</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>ຄືນຄ່າທຣິກເກີຂວາ</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ການສັ່ນທຣິກເກີຕາມສຽງເບສ</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ການສັ່ນທຣິກເກີຈາກສຽງເບສຂອງລະບົບ</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ການສັ່ນທຣິກເກີຕາມສຽງເບສ</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ຂັບມໍເຕີທຣິກເກີດ້ວຍສຽງເບສຂອງລະບົບ. ແຮງທຣິກເກີທີ່ເກມສັ່ງຈະມີຜົນກ່ອນໃນຂະນະທີ່ມັນເຮັດວຽກ.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ຂັບມໍເຕີທຣິກເກີດ້ວຍສຽງ</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>ຄວາມອ່ອນໄຫວ</value></data>
@@ -6520,7 +6520,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>ເປີດດ້ວຍ</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ອິນພຸດໃດກໍໄດ້ໃນອຸປະກອນທີ່ກຳນົດໃຫ້ຊ່ອງນີ້ ລວມທັງທ່າທາງທັດແພດ ຫຼື ເຊວເມນູ, ຫຼື ສອງອັນທີ່ກົດຄ້າງພ້ອມກັນ. ອິນພຸດດຽວກັນຈະປິດແປ້ນພິມ ເວັ້ນແຕ່ມີປຸ່ມຄວບຄຸມແປ້ນພິມໃຊ້ມັນຢູ່ນຳ. ຖ້າວ່າງ ໝາຍຄວາມວ່າບໍ່ມີອິນພຸດໃດເປີດມັນ.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>ຄືນຄ່າ “ເປີດດ້ວຍ”</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ເປີດເມື່ອເລືອກກ່ອງຂໍ້ຄວາມ</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ເປີດສຳລັບກ່ອງຂໍ້ຄວາມ</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>ໃນແອັບ Windows ແລະ ບຣາວເຊີ ໂດຍບໍ່ຕ້ອງກົດປຸ່ມ. ເກມແຕ້ມກ່ອງຂໍ້ຄວາມຂອງຕົວເອງ, ສະນັ້ນໃນເກມ ມັນຈະເປີດດ້ວຍອິນພຸດຂ້າງເທິງ ຫຼື ດ້ວຍຊັ້ນຂອງມັນເມື່ອເປີດ “ຊັ້ນເປີດເມນູຄ້າງໄວ້”.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ປຸ່ມທິດທາງ</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ປຸ່ມດ້ານໜ້າ</value></data>

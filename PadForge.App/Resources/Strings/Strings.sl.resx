@@ -1247,8 +1247,8 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Ostane: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Branje ni uspelo: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ni odstranjeno: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Odstranjeno</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Ohranjeno</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Bo odstranjeno</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Ostane</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Ni prebrano</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ni odstranjeno</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Naprava</value></data>
@@ -1954,7 +1954,7 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Ponastavi levi sprožilec</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Ponastavi desni sprožilec</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibriranje sprožilcev po basih</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibriranje sprožilcev z basi sistemskega zvoka</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibriranje sprožilcev z basi zvoka</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Motorje sprožilcev poganjajte z basi sistemskega zvoka. Sila sprožilcev, ki jo upravlja igra, ima prednost, dokler je dejavna.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Poganjaj motorje sprožilcev z zvokom</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Občutljivost</value></data>
@@ -6687,7 +6687,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Odpre se z</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kateri koli vnos na napravi, dodeljeni tej reži, vključno s kretnjo na sledilni ploščici ali celico menija, ali dva hkrati držana. Isti vnos tipkovnico tudi zapre, razen če ga uporablja tudi kakšen kontrolnik tipkovnice. Prazno pomeni, da je ne odpre noben vnos.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ponastavi „Odpre se z“</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Odpri, ko je izbrano besedilno polje</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Odpri za besedilna polja</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>V aplikacijah Windows in brskalnikih, brez gumba. Igre rišejo lastna besedilna polja, zato se v igri odpre z zgornjim vnosom ali z njegovo plastjo, ko je vklopljeno „Plast drži meni odprt“.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Smerni križ</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Akcijski gumbi</value></data>

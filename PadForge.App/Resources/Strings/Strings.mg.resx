@@ -405,8 +405,8 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Mijanona: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Tsy voavaky: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Tsy voaala: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Nesorina</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Notazonina</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Hesorina</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Mijanona</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Tsy voavaky</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Tsy nesorina</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Fitaovana</value></data>
@@ -4309,7 +4309,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Mandefa ny vibration an'ny motera lehibe any amin'ny gâchette</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Alefaso ao amin'ny lalan'ny gâchette ny motera vibration lehibe, gâchette iray isaky ny fotoana. Miasa amin'ny vibration XInput sy ny force feedback. Afaka mifehy azy ny activateur mba tsy hangovitra ny gâchette raha tsy mitazona bokotra ianao.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Averina ny fandefasana amin'ny gâchette</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibration amin'ny gâchette avy amin'ny bass ao amin'ny feon'ny rafitra</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibration gâchette avy amin'ny bass an'ny feo</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ampandehano amin'ny bass an'ny feon'ny rafitra ny motera gâchette. Ny herin'ny gâchette alefan'ny lalao no manjaka rehefa mandeha izy.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Ampandehano amin'ny feo ny motera gâchette</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone amin'ny fitongilanana, fironan'ny contrôleur</value></data>
@@ -5506,7 +5506,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Averina ny layout</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Fampidirana rehetra amin'ny fitaovana nomena an'ity slot ity, anisan'izany ny geste amin'ny touchpad na sela menu, na roa tazomina miaraka. Io fampidirana io ihany no manidy ny fitendry, raha tsy misy bokotra amin'ny fitendry mampiasa azy koa. Raha foana dia tsy misy fampidirana manokatra azy.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Averina ny Opens With</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Sokafy rehefa voafidy ny boaty soratra</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Sokafy ho an'ny boaty soratra</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ao amin'ny rindrambaiko Windows sy ny navigateur, tsy mila bokotra. Ny lalao dia mamorona ny boaty soratra azy manokana, koa ao anaty lalao dia misokatra amin'ny fampidirana etsy ambony izy, na amin'ny layer-ny rehefa miasa ny Mitazona ny menu ho misokatra ny layer.</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Fitantanana ny fitendry</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Layout {0}, fitantanana {1}</value></data>

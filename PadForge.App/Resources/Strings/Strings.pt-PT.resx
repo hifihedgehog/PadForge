@@ -1146,8 +1146,8 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Mantém-se: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Não foi possível ler: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Não removido: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Removido</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Mantido</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Será removido</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Fica</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Não lido</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Não removido</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Dispositivo</value></data>
@@ -1825,7 +1825,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Repor gatilho esquerdo</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Repor gatilho direito</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibração dos gatilhos pelos graves do áudio</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibração dos gatilhos a partir dos graves do áudio do sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibração dos gatilhos a partir dos graves do áudio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Aciona os motores dos gatilhos a partir dos graves do áudio do sistema. A força nos gatilhos gerada pelo jogo sobrepõe-se enquanto estiver ativa.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Acionar os motores dos gatilhos a partir do áudio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilidade</value></data>
@@ -6547,7 +6547,7 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Abre com</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Qualquer entrada de um dispositivo atribuído a este slot, incluindo um gesto do painel tátil ou uma célula de menu, ou duas premidas em conjunto. A mesma entrada fecha o teclado, a menos que um controlo do teclado também a use. Vazio significa que nenhuma entrada o abre.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Repor Abre com</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abrir quando uma caixa de texto é selecionada</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abrir para caixas de texto</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Em aplicações e navegadores do Windows, sem botão. Os jogos desenham as suas próprias caixas de texto, por isso, num jogo abre com a entrada acima ou com a respetiva camada, quando A camada mantém o menu aberto está ativado.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Botões direcionais</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Botões frontais</value></data>

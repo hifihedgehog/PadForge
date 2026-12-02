@@ -1247,8 +1247,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>保留：{0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>無法讀取：{0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>未移除：{0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>已移除</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>已保留</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>將移除</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>保留</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>未讀取</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>未移除</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>裝置</value></data>
@@ -1954,7 +1954,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>重設左扳機</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>重設右扳機</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>音訊低音扳機震動</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>以系統音訊的低音產生扳機震動</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>以音訊低音產生扳機震動</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>以系統音訊的低音驅動扳機馬達。由遊戲驅動的扳機力在作用期間會優先。</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>以音訊驅動扳機馬達</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>靈敏度</value></data>
@@ -6687,7 +6687,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>開啟方式</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>指派給此插槽的任何裝置上的任何輸入（包括觸控板手勢或選單格子），或同時按住的兩個輸入。同一個輸入亦會關閉鍵盤，除非有鍵盤控制項同樣使用它。留空表示沒有輸入可以開啟。</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>重設開啟方式</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>選取文字方塊時開啟</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>為文字方塊開啟</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>在 Windows 應用程式和瀏覽器中，無需按鈕。遊戲會自行繪製文字方塊，所以在遊戲中會以上面的輸入開啟，或在開啟「由層保持選單開啟」時以其層開啟。</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>十字鍵</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>正面按鈕</value></data>

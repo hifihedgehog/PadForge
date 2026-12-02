@@ -438,8 +438,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>E sala: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ha e a kgona ho balwa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ha e a tloswa: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>E tlositswe</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>E bolokilwe</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>E tla tloswa</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>E tla sala</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Ha e a balwa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ha e a tloswa</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Sesebediswa</value></data>
@@ -3625,7 +3625,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Seta botjha ho romela rumble ho trigger</value></data>
   <data name="Pad_TriggerRouting_LeftTrigger" xml:space="preserve"><value>Trigger ya letshehadi</value></data>
   <data name="Pad_TriggerRouting_RightTrigger" xml:space="preserve"><value>Trigger ya letona</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ho thothomela ha trigger ho tswa ho bass ya modumo wa sistimi</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ho thothomela ha trigger ho tswa ho bass ya modumo</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Tsamaisa di-motor tsa trigger ka bass ya modumo wa sistimi. Matla a trigger a tsamaiswang ke papadi a nka sebaka ha a ntse a sebetsa.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Tsamaisa di-motor tsa trigger ka modumo</value></data>
   <data name="Pad_AudioTriggerRumble_LeftTrigger" xml:space="preserve"><value>Trigger ya letshehadi</value></data>
@@ -4708,7 +4708,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Reset moralo</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>E bulwa ka</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kenyo efe kapa efe sesebedisweng se abetsweng slot ena, ho akarelletsa gesture ya touchpad kapa sele ya menyu, kapa tse pedi tse tshwerweng mmoho. Kenyo yona eo e kwala keyboard, ntle le ha taolo ya keyboard le yona e e sebedisa. Ha e se na letho, ha ho kenyo e e bulang.</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bula ha lebokose la mongolo le kgethilwe</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bula bakeng sa mabokose a mongolo</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Dikonopo tse ka pele</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Ditaolo tsa keyboard</value></data>

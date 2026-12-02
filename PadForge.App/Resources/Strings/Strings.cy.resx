@@ -1146,8 +1146,8 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Yn aros: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ni ellid ei ddarllen: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Heb ei dynnu: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Wedi'i Dynnu</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Wedi'i Gadw</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Bydd yn cael ei Dynnu</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Yn Aros</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Heb ei Ddarllen</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Heb ei Dynnu</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Dyfais</value></data>
@@ -1823,7 +1823,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Ailosod y Sbardun Chwith</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Ailosod y Sbardun De</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Dirgryniad Sbardun o Fas Sain</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Dirgryniad sbardun o'r bas yn sain y system</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Dirgryniad sbardun o fas sain</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Gyrru'r moduron sbardun o fas sain y system. Mae grym sbardun a yrrir gan gêm yn ei drechu tra bo'n weithredol.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Gyrru Moduron Sbardun o'r Sain</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensitifrwydd</value></data>
@@ -6565,7 +6565,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Yn agor gyda</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Unrhyw fewnbwn ar ddyfais a neilltuwyd i'r slot hwn, gan gynnwys ystum pad cyffwrdd neu gell dewislen, neu ddau wedi'u dal gyda'i gilydd. Mae'r un mewnbwn yn cau'r bysellfwrdd, oni bai bod rheolydd bysellfwrdd yn ei ddefnyddio hefyd. Mae gwag yn golygu nad oes unrhyw fewnbwn yn ei agor.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ailosod Yn agor gyda</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Agor Pan Fydd Blwch Testun Wedi'i Ddewis</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Agor ar gyfer Blychau Testun</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Mewn apiau Windows a phorwyr, heb fotwm. Mae gemau yn tynnu eu blychau testun eu hunain, felly mewn gêm mae'n agor gyda'r mewnbwn uchod, neu gyda'i haen pan fydd Mae'r Haen yn Cadw'r Ddewislen ar Agor wedi'i droi ymlaen.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Botymau blaen</value></data>

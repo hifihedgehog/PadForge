@@ -791,8 +791,8 @@ Een kopie van de vorige versie staat in deze map: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Blijft staan: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Kon niet worden gelezen: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Niet verwijderd: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Verwijderd</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Behouden</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Wordt verwijderd</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Blijft</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Niet gelezen</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Niet verwijderd</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Apparaat</value></data>
@@ -2966,7 +2966,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Linkertrigger resetten</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Rechtertrigger resetten</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Trigger-trillen op audiobas</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Triggertrilling op basis van de bas in systeemaudio</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Triggertrilling op basis van audiobas</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Stuurt de triggermotoren aan vanuit de bas van het systeemgeluid. Door games gestuurde triggerkracht heeft tijdens de uitvoering voorrang.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Triggermotoren aansturen vanuit audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Gevoeligheid</value></data>
@@ -6662,7 +6662,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Opent met</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Elke invoer op een apparaat dat aan deze slot is toegewezen, inclusief een touchpadgebaar of een menucel, of twee tegelijk ingehouden. Dezelfde invoer sluit het toetsenbord, tenzij een toetsenbordbesturing hem ook gebruikt. Leeg betekent dat geen invoer het opent.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Opent met herstellen</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Openen bij geselecteerd tekstvak</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Openen voor tekstvakken</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows-apps en browsers, zonder knop. Games tekenen hun eigen tekstvakken, dus in een game opent het met de invoer hierboven, of met de bijbehorende laag als Laag houdt het menu open aanstaat.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Actieknoppen</value></data>

@@ -594,8 +594,8 @@ Kei tēnei kōpaki tētahi tārua o te putanga o mua: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Ka noho tonu: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Kāore i taea te pānui: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Kāore i tangohia: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kua tangohia</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kua puritia</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ka tangohia</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Ka noho tonu</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Kāore i pānuitia</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Kāore i tangohia</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Pūrere</value></data>
@@ -3741,7 +3741,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="ReleaseTest_Fail_NotInUse" xml:space="preserve"><value>Kāore tēnei wīra e whakamahia ana. Tautapahia ki tētahi controller, tīmatahia te pūkaha, kātahi ka whakahaere i te whakamātautau.</value></data>
   <data name="ReleaseTest_RunAgain" xml:space="preserve"><value>Whakahaere anō</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Ka tuku i te wiri o ngā mōta matua ki ngā trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>He wiri trigger mai i te bass o te oro pūnaha</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>He wiri trigger mai i te bass o te oro</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Ngā deadzone tītaha, te takotoranga o te controller</value></data>
   <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Ngā tautuhinga mō te tāuru Tītaha nekehanga: tītahatia te controller ānō he wheel. Mahereia “Tītaha nekehanga” ki tētahi tuaka stick i raro i Ngā mahere.</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>Tautuhi anō i te urungi nekehanga</value></data>
@@ -4597,7 +4597,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Panuku</value></data>
   <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Ka tīpako i te pūtau ki te taha matau, me te peke i ngā pūtau kāore he mea i tautuhia.</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Huaki mā</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Huaki ina tīpakohia he pouaka kuputuhi</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Huaki mō ngā pouaka kuputuhi</value></data>
   <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Pēhia te tāuru mō {0} ({1} o {2})</value></data>
   <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Tautuhi anō i {0} ki {1}</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Papapātuhi</value></data>

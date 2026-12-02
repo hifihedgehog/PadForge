@@ -1146,8 +1146,8 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Mananatili: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Hindi nabasa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Hindi naalis: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Naalis</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Pinanatili</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Aalisin</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Mananatili</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Hindi Nabasa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Hindi Naalis</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Device</value></data>
@@ -1825,7 +1825,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>I-reset ang Kaliwang Trigger</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>I-reset ang Kanang Trigger</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Audio Bass Trigger Rumble</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble mula sa bass ng audio ng system</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble mula sa bass ng audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Patakbuhin ang mga trigger motor mula sa bass ng audio ng system. Nangingibabaw ang puwersa ng trigger na galing sa laro habang aktibo ito.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Patakbuhin ang Trigger Motor mula sa Audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensitivity</value></data>
@@ -6384,7 +6384,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Binubuksan Gamit ang</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Anumang input sa device na nakatalaga sa slot na ito, kasama ang touchpad gesture o menu cell, o dalawang sabay na hawak. Ang parehong input ang nagsasara sa keyboard, maliban kung ginagamit din ito ng isang kontrol ng keyboard. Kapag walang laman, walang input na magbubukas dito.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset ang Binubuksan Gamit ang</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Buksan Kapag Napili ang Text Box</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Buksan para sa Text Box</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Sa mga Windows app at browser, nang walang button. Gumuguhit ng sariling text box ang mga laro, kaya sa laro ay nagbubukas ito gamit ang input sa itaas, o gamit ang layer nito kapag naka-on ang Pinananatiling Bukas ng Layer ang Menu.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Mga Face Button</value></data>

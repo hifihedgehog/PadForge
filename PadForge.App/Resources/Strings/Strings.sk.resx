@@ -1247,8 +1247,8 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Zostáva: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Nepodarilo sa prečítať: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Neodstránené: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Odstránené</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Ponechané</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Bude odstránené</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Zostane</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Neprečítané</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Neodstránené</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Zariadenie</value></data>
@@ -1954,7 +1954,7 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Resetovať ľavú spúšť</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Resetovať pravú spúšť</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibrácie spúští podľa basov zvuku</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrácie spúští podľa basov systémového zvuku</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrácie spúští podľa basov zvuku</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Poháňa motory spúští basmi zo systémového zvuku. Sila spúští riadená hrou má počas svojho pôsobenia prednosť.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Poháňať motory spúští zvukom</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Citlivosť</value></data>
@@ -6687,7 +6687,7 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Otvára sa pomocou</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ľubovoľný vstup na zariadení priradenom k tomuto slotu, vrátane gesta touchpadu alebo bunky ponuky, alebo dva vstupy podržané spolu. Ten istý vstup klávesnicu aj zatvorí, pokiaľ ho nepoužíva aj niektoré ovládanie klávesnice. Prázdne pole znamená, že ju neotvorí žiadny vstup.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Resetovať spôsob otvárania</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Otvoriť pri výbere textového poľa</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Otvoriť pre textové polia</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>V aplikáciách Windows a v prehliadačoch, bez tlačidla. Hry kreslia vlastné textové polia, preto sa v hre otvára vstupom uvedeným vyššie alebo svojou vrstvou, ak je zapnuté Vrstva drží ponuku otvorenú.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Tlačidlá na prednej strane</value></data>

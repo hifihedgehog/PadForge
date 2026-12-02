@@ -459,8 +459,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Mabati: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Saan a mabasa: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Saan a naikkat: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Naikkat</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Naidulin</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Maikkatto</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Mabati</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Saan a nabasa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Saan a naikkat</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Device</value></data>
@@ -4043,7 +4043,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Ipatulodna ti rumble dagiti kangrunaan a motor kadagiti trigger</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Iturong dagiti kangrunaan a rumble motor iti channel ti trigger, maysa a trigger iti maysa nga oras. Agandar iti XInput rumble ken force feedback. Mabalin a lapdan daytoy ti activator tapno agbuzz laeng ti trigger bayat nga ig-iggamam ti butones.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>I-reset ti routing ti trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble ti trigger manipud iti bass ti audio ti sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble ti trigger manipud iti bass ti audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Patarayen dagiti motor ti trigger manipud iti bass ti audio ti sistema. Umuna ti pigsa ti trigger nga ipatulod ti ay-ayam bayat nga aktibo daytoy.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Patarayen dagiti motor ti trigger manipud iti audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone ti panagkiling, oryentasion ti controller</value></data>
@@ -5175,6 +5175,7 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>I-reset ti kontrol</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset ti layout</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset ti Opens With</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Lukatan para kadagiti kahon ti teksto</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrol ti keyboard</value></data>
   <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Nairekord amin a kontrol ti keyboard.</value></data>
   <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>I-reset dagiti kontrol ti keyboard</value></data>

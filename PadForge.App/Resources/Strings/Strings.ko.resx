@@ -791,8 +791,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>남음: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>읽을 수 없음: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>제거되지 않음: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>제거됨</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>유지됨</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>제거 예정</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>유지</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>읽지 못함</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>제거 안 됨</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>장치</value></data>
@@ -2946,7 +2946,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>왼쪽 트리거 재설정</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>오른쪽 트리거 재설정</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>오디오 베이스 트리거 진동</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>시스템 오디오의 저음으로 트리거 진동</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>오디오 저음으로 트리거 진동</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>시스템 오디오의 저음으로 트리거 모터를 구동합니다. 게임이 보내는 트리거 힘이 활성화된 동안에는 우선합니다.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>오디오로 트리거 모터 구동</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>감도</value></data>
@@ -6642,7 +6642,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>여는 입력</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>이 슬롯에 할당된 장치의 입력 하나(터치패드 제스처나 메뉴 셀 포함) 또는 동시에 누른 입력 두 개입니다. 키보드 컨트롤이 같은 입력을 쓰지 않는 한 같은 입력으로 키보드를 닫습니다. 비워 두면 키보드를 여는 입력이 없습니다.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>여는 입력 초기화</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>텍스트 상자를 선택하면 열기</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>텍스트 상자에서 열기</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows 앱과 브라우저에서는 버튼 없이 열립니다. 게임은 텍스트 상자를 직접 그리므로 게임에서는 위의 입력으로 열리며, 레이어가 메뉴를 열어 둠이 켜져 있으면 해당 레이어로 열립니다.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>페이스 버튼</value></data>

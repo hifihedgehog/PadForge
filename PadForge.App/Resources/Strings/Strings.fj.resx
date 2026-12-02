@@ -225,8 +225,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>E vo: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>E sega ni rawa ni wiliki: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>E sega ni kau tani: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Sa kau tani</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Vo</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Na kau tani</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>E vo</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Sega ni wiliki</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Sega ni kau tani</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Device</value></data>
@@ -3283,4 +3283,6 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="About_CPythonDesc" xml:space="preserve"><value>Na sala e tekivu kina e dua na plugin se script ni Python ni sega ni vakatokai e dua na porokaramu ena nona file, ena py launcher. E wiliki ga me ivakamacala, e sega ni dua na code e vakauta.</value></data>
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ivurevure ni Flydigi Vader</value></data>
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Na motion ni Vader 3 kei na Vader 3 Pro ena fork ni SDL, mai na vader-3-pro-gyro i fishchev (e sega ni tabaki e dua na laiseni) kei na ivolavola i openflydigi (MIT). Ivakamacala ga, e sega ni dua na code e vakauta.</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Yavavala ni trigger mai na bass ni rorogo</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Dolava ena kato ni volavola</value></data>
 </root>

@@ -1146,8 +1146,8 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Geratzen da: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Ezin izan da irakurri: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ez da kendu: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kendu da</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Mantendu da</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kenduko da</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Mantenduko da</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Ez da irakurri</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ez da kendu</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Gailua</value></data>
@@ -1825,7 +1825,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Berrezarri ezkerreko katua</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Berrezarri eskuineko katua</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Katuen bibrazioa audioaren baxuekin</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Katuen bibrazioa sistemaren audioko baxuekin</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Katuen bibrazioa audioaren baxuekin</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Eragin katuen motorrak sistemaren audioko baxuekin. Jokoak eragindako katu-indarrak lehentasuna du aktibo dagoen bitartean.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Eragin katuen motorrak audioarekin</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sentikortasuna</value></data>
@@ -6546,7 +6546,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Honekin irekitzen da</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Zirrikitu honi esleitutako gailu bateko edozein sarrera, ukipen-panelaren keinu bat edo menuko gelaxka bat barne, edo bi batera sakatuta. Sarrera horrek berak teklatua ixten du, teklatuko kontrol batek ere erabiltzen ez badu. Hutsik badago, ez dago teklatua irekitzen duen sarrerarik.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Berrezarri «Honekin irekitzen da»</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ireki testu-koadro bat hautatzean</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ireki testu-koadroetarako</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows aplikazioetan eta nabigatzaileetan, botoirik gabe. Jokoek beren testu-koadroak marrazten dituzte, beraz jokoan goiko sarrerarekin irekitzen da, edo bere geruzarekin «Geruzak menua irekita mantentzen du» aktibatuta dagoenean.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Teklatuko kontrolak</value></data>

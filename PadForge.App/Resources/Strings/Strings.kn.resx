@@ -1142,8 +1142,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>ಉಳಿಯುತ್ತದೆ: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>ಓದಲಾಗಲಿಲ್ಲ: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>ತೆಗೆದುಹಾಕಿಲ್ಲ: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ತೆಗೆದುಹಾಕಲಾಗಿದೆ</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ಉಳಿಸಲಾಗಿದೆ</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>ಉಳಿಯುತ್ತದೆ</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>ಓದಿಲ್ಲ</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>ತೆಗೆದುಹಾಕಿಲ್ಲ</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>ಸಾಧನ</value></data>
@@ -1818,7 +1818,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>ಎಡ ಟ್ರಿಗರ್ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>ಬಲ ಟ್ರಿಗರ್ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ಆಡಿಯೊ ಬಾಸ್ ಟ್ರಿಗರ್ ಕಂಪನ</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ಸಿಸ್ಟಂ ಆಡಿಯೊದ ಬಾಸ್‌ನಿಂದ ಟ್ರಿಗರ್ ಕಂಪನ</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ಆಡಿಯೊ ಬಾಸ್‌ನಿಂದ ಟ್ರಿಗರ್ ಕಂಪನ</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ಸಿಸ್ಟಮ್ ಆಡಿಯೊ ಬಾಸ್‌ನಿಂದ ಟ್ರಿಗರ್ ಮೋಟಾರ್‌ಗಳನ್ನು ನಡೆಸಿ. ಇದು ಸಕ್ರಿಯವಾಗಿರುವಾಗ ಆಟ ಚಾಲಿತ ಟ್ರಿಗರ್ ಬಲ ಇದನ್ನು ಮೀರಿಸುತ್ತದೆ.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ಆಡಿಯೊದಿಂದ ಟ್ರಿಗರ್ ಮೋಟಾರ್‌ಗಳನ್ನು ನಡೆಸಿ</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>ಸಂವೇದನಾಶೀಲತೆ</value></data>
@@ -6550,7 +6550,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಸಾಧನದ ಯಾವುದೇ ಇನ್‌ಪುಟ್, ಟಚ್‌ಪ್ಯಾಡ್ ಗೆಸ್ಚರ್ ಅಥವಾ ಮೆನು ಕೋಶವೂ ಸೇರಿ, ಅಥವಾ ಒಟ್ಟಿಗೆ ಹಿಡಿದ ಎರಡು. ಕೀಬೋರ್ಡ್‌ನ ಯಾವುದೇ ನಿಯಂತ್ರಣ ಅದನ್ನೂ ಬಳಸದಿದ್ದರೆ, ಅದೇ ಇನ್‌ಪುಟ್ ಕೀಬೋರ್ಡ್ ಅನ್ನು ಮುಚ್ಚುತ್ತದೆ. ಖಾಲಿ ಎಂದರೆ ಯಾವ ಇನ್‌ಪುಟ್ ಕೂಡ ಅದನ್ನು ತೆರೆಯುವುದಿಲ್ಲ.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>ತೆರೆಯುವ ವಿಧಾನವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ಪಠ್ಯ ಪೆಟ್ಟಿಗೆ ಆಯ್ಕೆಯಾದಾಗ ತೆರೆಯಿರಿ</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ಪಠ್ಯ ಪೆಟ್ಟಿಗೆಗಳಿಗೆ ತೆರೆಯಿರಿ</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಬ್ರೌಸರ್‌ಗಳಲ್ಲಿ, ಬಟನ್ ಇಲ್ಲದೆ. ಆಟಗಳು ತಮ್ಮದೇ ಪಠ್ಯ ಪೆಟ್ಟಿಗೆಗಳನ್ನು ಬರೆಯುತ್ತವೆ, ಹಾಗಾಗಿ ಆಟದಲ್ಲಿ ಅದು ಮೇಲಿನ ಇನ್‌ಪುಟ್‌ನಿಂದ ತೆರೆಯುತ್ತದೆ, ಅಥವಾ ಲೇಯರ್ ಮೆನುವನ್ನು ತೆರೆದಿಡುತ್ತದೆ ಆನ್ ಇದ್ದರೆ ಅದರ ಲೇಯರ್‌ನಿಂದ.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ಡಿ-ಪ್ಯಾಡ್</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ಮುಖ ಬಟನ್‌ಗಳು</value></data>

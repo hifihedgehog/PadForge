@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>રહે છે: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>વાંચી શકાયું નથી: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>દૂર કર્યું નથી: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>દૂર કર્યું</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>રાખ્યું</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>દૂર થશે</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>રહેશે</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>વાંચ્યું નથી</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>દૂર કર્યું નથી</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>ઉપકરણ</value></data>
@@ -1822,7 +1822,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>ડાબું ટ્રિગર રીસેટ કરો</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>જમણું ટ્રિગર રીસેટ કરો</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ઑડિયો બાસ ટ્રિગર રમ્બલ</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>સિસ્ટમ ઑડિયોના બાસથી ટ્રિગર રમ્બલ</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ઑડિયો બાસથી ટ્રિગર રમ્બલ</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>સિસ્ટમ ઑડિયોના બાસથી ટ્રિગર મોટર ચલાવો. રમત દ્વારા ચાલતો ટ્રિગર ફોર્સ તે ચાલુ હોય ત્યારે તેને ઓવરરાઇડ કરે છે.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ઑડિયોથી ટ્રિગર મોટર ચલાવો</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>સંવેદનશીલતા</value></data>
@@ -6568,7 +6568,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>આનાથી ખુલે છે</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>આ સ્લોટને સોંપેલા ઉપકરણ પરનું કોઈપણ ઇનપુટ, ટચપેડ હાવભાવ કે મેનૂ સેલ સહિત, અથવા બે સાથે પકડેલા. એ જ ઇનપુટ કીબોર્ડને બંધ કરે છે, સિવાય કે કીબોર્ડનું કોઈ નિયંત્રણ પણ તેને વાપરતું હોય. ખાલી હોય તો કોઈ ઇનપુટ તેને ખોલતું નથી.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>આનાથી ખુલે છે રીસેટ કરો</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ટેક્સ્ટ બૉક્સ પસંદ થાય ત્યારે ખોલો</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ટેક્સ્ટ બૉક્સ માટે ખોલો</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ઍપ્સ અને બ્રાઉઝરમાં, કોઈ બટન વિના. ગેમ પોતાના ટેક્સ્ટ બૉક્સ દોરે છે, તેથી ગેમમાં તે ઉપરના ઇનપુટથી ખુલે છે, અથવા લેયર મેનૂ ખુલ્લું રાખે છે ચાલુ હોય ત્યારે તેના લેયરથી.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ડી પેડ</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ફેસ બટન</value></data>

@@ -362,8 +362,8 @@ Aia kekahi kope o ka mana mua ma kēia waihona: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Koe: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>ʻAʻole i hiki ke heluhelu: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>ʻAʻole i holoi ʻia: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Wehe ʻia</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Mālama ʻia</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>E wehe ʻia ana</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Koe</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>ʻAʻole i heluhelu ʻia</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>ʻAʻole i wehe ʻia</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Hāmeʻa</value></data>
@@ -2044,7 +2044,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Pad_AudioRumble_FoldHint" xml:space="preserve"><value>Haʻalulu mai ka bass o ke kani ʻōnaehana</value></data>
   <data name="Settings_AudioRumble_Sensitivity" xml:space="preserve"><value>ʻEleu</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Hoʻouna i ka haʻalulu o nā mīkini nui i nā trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Haʻalulu trigger mai ka bass o ke kani ʻōnaehana</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Haʻalulu trigger mai ka bass o ke leo</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone hiō, Kūlana o ka mea hoʻokele</value></data>
   <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Pihi hoʻāla kuhi, ʻAno hoʻāla, Gyro On, Hoʻokikowaena hou, Paepae kuhi maʻalahi</value></data>
   <data name="Pad_Gyro_Space_Local" xml:space="preserve"><value>Local</value></data>
@@ -3331,4 +3331,5 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Wehe no nā pahu kikokikona</value></data>
 </root>

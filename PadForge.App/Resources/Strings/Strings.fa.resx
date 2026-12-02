@@ -1247,8 +1247,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>باقی می‌ماند: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>خوانده نشد: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>حذف نشد: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>حذف شد</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>نگه داشته شد</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>حذف خواهد شد</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>باقی می‌ماند</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>خوانده نشد</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>حذف نشد</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>دستگاه</value></data>
@@ -1954,7 +1954,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>بازنشانی ماشه چپ</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>بازنشانی ماشه راست</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>لرزش ماشه با بیس صدا</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>لرزش ماشه از بیس صدای سیستم</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>لرزش ماشه از بیس صدا</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>موتورهای ماشه را با بیس صدای سیستم به کار می‌اندازد. نیروی ماشه‌ای که بازی می‌فرستد تا وقتی فعال است جای آن را می‌گیرد.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>به کار انداختن موتورهای ماشه با صدا</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>حساسیت</value></data>
@@ -6687,7 +6687,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>باز شدن با</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>هر ورودی روی دستگاهی که به این اسلات اختصاص دارد، از جمله ژست تاچ‌پد یا خانه منو، یا دو ورودی که با هم نگه داشته شوند. همان ورودی صفحه‌کلید را می‌بندد، مگر اینکه یکی از کنترل‌های صفحه‌کلید هم از آن استفاده کند. خالی یعنی هیچ ورودی آن را باز نمی‌کند.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>بازنشانی «باز شدن با»</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>باز شدن هنگام انتخاب کادر متن</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>باز شدن برای کادرهای متن</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>در برنامه‌ها و مرورگرهای Windows، بدون نیاز به دکمه. بازی‌ها کادر متن خودشان را می‌کشند، پس در بازی صفحه‌کلید با ورودی بالا باز می‌شود، یا با لایه‌اش وقتی «لایه منو را باز نگه می‌دارد» روشن باشد.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>دکمه‌های جهتی</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>دکمه‌های اصلی</value></data>

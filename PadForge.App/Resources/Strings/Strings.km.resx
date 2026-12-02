@@ -1146,8 +1146,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>នៅដដែល៖ {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>មិនអាចអានបាន៖ {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>មិនបានលុប៖ {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>បានដកចេញ</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>បានរក្សាទុក</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>នឹងដកចេញ</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>នៅដដែល</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>មិនបានអាន</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>មិនបានដកចេញ</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>ឧបករណ៍</value></data>
@@ -1825,7 +1825,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>កំណត់ទ្រីហ្គឺឆ្វេងឡើងវិញ</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>កំណត់ទ្រីហ្គឺស្ដាំឡើងវិញ</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ការញ័រទ្រីហ្គឺតាមសំឡេងបាស</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ការញ័រទ្រីហ្គឺពីសំឡេងបាសនៃសំឡេងប្រព័ន្ធ</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ការញ័រទ្រីហ្គឺតាមសំឡេងបាស</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>បញ្ជាម៉ូទ័រទ្រីហ្គឺពីសំឡេងបាសរបស់ប្រព័ន្ធ។ កម្លាំងទ្រីហ្គឺដែលហ្គេមបញ្ជា មានអាទិភាពខណៈវាសកម្ម។</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>បញ្ជាម៉ូទ័រទ្រីហ្គឺពីសំឡេង</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>ភាពរសើប</value></data>
@@ -6552,7 +6552,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>បើកដោយ</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ការបញ្ចូលណាមួយនៅលើឧបករណ៍ដែលបានកំណត់ឱ្យរន្ធនេះ រួមទាំងកាយវិការផ្ទាំងប៉ះ ឬក្រឡាម៉ឺនុយ ឬការបញ្ចូលពីរដែលសង្កត់ជាមួយគ្នា។ ការបញ្ចូលដដែលបិទក្ដារចុច លើកលែងតែការបញ្ជាក្ដារចុចណាមួយក៏ប្រើវាដែរ។ ទុកទទេមានន័យថាគ្មានការបញ្ចូលណាបើកវាទេ។</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>កំណត់ «បើកដោយ» ឡើងវិញ</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>បើកពេលជ្រើសប្រអប់អត្ថបទ</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>បើកសម្រាប់ប្រអប់អត្ថបទ</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>នៅក្នុងកម្មវិធី Windows និងកម្មវិធីរុករក ដោយមិនចាំបាច់ចុចប៊ូតុង។ ហ្គេមគូរប្រអប់អត្ថបទផ្ទាល់ខ្លួន ដូច្នេះក្នុងហ្គេម វាបើកដោយការបញ្ចូលខាងលើ ឬដោយស្រទាប់របស់វា ពេល «ស្រទាប់រក្សាម៉ឺនុយឱ្យបើក» បើក។</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ប៊ូតុងទិស</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ប៊ូតុងមុខ</value></data>

@@ -1247,8 +1247,8 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Jää: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Lukeminen ei onnistunut: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ei poistettu: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Poistettu</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Säilytetty</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Poistetaan</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Säilyy</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Ei luettu</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ei poistettu</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Laite</value></data>
@@ -1954,7 +1954,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Palauta vasen liipaisin</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Palauta oikea liipaisin</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Liipaisintärinä äänen bassosta</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Liipaisintärinä järjestelmän äänen bassosta</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Liipaisintärinä äänen bassosta</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ohjaa liipaisinmoottoreita järjestelmän äänen bassotaajuuksilla. Pelin ohjaama liipaisinvoima ohittaa tämän niin kauan kuin se on aktiivinen.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Ohjaa liipaisinmoottoreita äänellä</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Herkkyys</value></data>
@@ -6687,7 +6687,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Avaava syöte</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Mikä tahansa syöte tähän paikkaan määritetyllä laitteella, kosketuslevyn ele tai valikon solu mukaan lukien, tai kaksi yhdessä pidettyä. Sama syöte sulkee näppäimistön, ellei jokin näppäimistön ohjaus käytä sitä myös. Tyhjä tarkoittaa, ettei mikään syöte avaa sitä.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Palauta avaava syöte</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Avaa, kun tekstikenttä on valittuna</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Avaa tekstikentille</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-sovelluksissa ja selaimissa ilman painiketta. Pelit piirtävät omat tekstikenttänsä, joten pelissä näppäimistö avautuu yllä olevalla syötteellä tai sen kerroksella, kun Kerros pitää valikon auki on käytössä.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Ristiohjain</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Etupainikkeet</value></data>

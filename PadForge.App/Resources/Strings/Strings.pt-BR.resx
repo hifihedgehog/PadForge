@@ -791,8 +791,8 @@ Há uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Permanece: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Não foi possível ler: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Não removido: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Removido</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Mantido</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Será Removido</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Fica</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Não Lido</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Não Removido</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Dispositivo</value></data>
@@ -2946,7 +2946,7 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Restaurar Gatilho Esquerdo</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Restaurar Gatilho Direito</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibração de Gatilho por Graves de Áudio</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibração dos gatilhos a partir dos graves do áudio do sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibração dos gatilhos pelos graves do áudio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Aciona os motores de gatilho a partir dos graves do áudio do sistema. A força de gatilho gerada por um jogo prevalece enquanto está ativa.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Acionar Motores de Gatilho a Partir do Áudio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilidade</value></data>
@@ -6636,7 +6636,7 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Abre com</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Qualquer entrada de um dispositivo atribuído a este slot, incluindo um gesto de touchpad ou uma célula de menu, ou duas seguradas juntas. A mesma entrada fecha o teclado, a menos que um controle do teclado também a use. Vazio significa que nenhuma entrada o abre.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Redefinir Abre com</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abrir ao Selecionar uma Caixa de Texto</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abrir em Caixas de Texto</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Em apps e navegadores do Windows, sem botão. Jogos desenham suas próprias caixas de texto, então em um jogo ele abre com a entrada acima, ou com sua camada quando A Camada Mantém o Menu Aberto está ativado.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Botões Frontais</value></data>

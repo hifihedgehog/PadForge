@@ -1247,8 +1247,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>ยังอยู่: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>อ่านไม่ได้: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>ลบไม่ได้: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>ลบแล้ว</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>คงไว้</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>จะถูกลบ</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>คงอยู่</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>ยังไม่ได้อ่าน</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>ลบไม่ได้</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>อุปกรณ์</value></data>
@@ -1954,7 +1954,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>รีเซ็ตทริกเกอร์ซ้าย</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>รีเซ็ตทริกเกอร์ขวา</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>การสั่นทริกเกอร์ตามเสียงเบส</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>การสั่นทริกเกอร์ตามเสียงเบสของระบบ</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>สั่นทริกเกอร์ตามเสียงเบส</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ขับมอเตอร์ทริกเกอร์ด้วยเสียงเบสจากเสียงของระบบ แรงทริกเกอร์ที่เกมสั่งจะมีผลแทนขณะที่ทำงานอยู่</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ขับมอเตอร์ทริกเกอร์ด้วยเสียง</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>ความไว</value></data>
@@ -6687,7 +6687,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>เปิดด้วย</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>อินพุตใดก็ได้บนอุปกรณ์ที่กำหนดให้สล็อตนี้ รวมถึงท่าทางบนทัชแพดหรือเซลล์เมนู หรือสองอินพุตที่กดค้างพร้อมกัน อินพุตเดียวกันนี้ปิดคีย์บอร์ดด้วย เว้นแต่ตัวควบคุมของคีย์บอร์ดใช้อินพุตนั้นอยู่ ถ้าเว้นว่างไว้ จะไม่มีอินพุตใดเปิดคีย์บอร์ด</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>รีเซ็ต “เปิดด้วย”</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>เปิดเมื่อเลือกช่องข้อความ</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>เปิดสำหรับช่องข้อความ</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>ในแอปและเบราว์เซอร์บน Windows โดยไม่ต้องกดปุ่ม เกมวาดช่องข้อความเอง ดังนั้นในเกมคีย์บอร์ดจะเปิดด้วยอินพุตด้านบน หรือเปิดด้วยเลเยอร์ของมันเมื่อเปิดใช้ เลเยอร์เปิดเมนูค้างไว้</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ปุ่มทิศทาง</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ปุ่มด้านหน้า</value></data>

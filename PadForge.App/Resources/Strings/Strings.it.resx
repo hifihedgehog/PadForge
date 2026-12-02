@@ -791,8 +791,8 @@ Una copia della versione precedente si trova in questa cartella: {1}</value></da
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Resta: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Impossibile leggere: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Non rimosso: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Rimosso</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Mantenuto</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Sarà rimosso</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Resta</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Non letto</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Non rimosso</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Dispositivo</value></data>
@@ -2966,7 +2966,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Reimposta grilletto sinistro</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Reimposta grilletto destro</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibrazione grilletti da bassi audio</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrazione dei grilletti dai bassi dell'audio di sistema</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrazione dei grilletti dai bassi audio</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Pilota i motori dei grilletti dai bassi dell'audio di sistema. La forza di grilletto generata da un gioco ha la priorità mentre è attiva.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Pilota i motori dei grilletti dall'audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilità</value></data>
@@ -6664,7 +6664,7 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Si apre con</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Qualsiasi input di un dispositivo assegnato a questo slot, compresi un gesto del touchpad o una cella del menu, oppure due tenuti premuti insieme. Lo stesso input chiude la tastiera, a meno che lo usi anche un controllo della tastiera. Vuoto significa che nessun input la apre.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Reimposta Si apre con</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Apri quando è selezionata una casella di testo</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Apri per le caselle di testo</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Nelle app di Windows e nei browser, senza alcun pulsante. I giochi disegnano le proprie caselle di testo, quindi in un gioco si apre con l'input indicato sopra, oppure con il suo livello quando «Il livello tiene aperto il menu» è attivo.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Pulsanti frontali</value></data>

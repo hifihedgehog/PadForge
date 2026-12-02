@@ -1247,8 +1247,8 @@
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Остава: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Не можа да бъде прочетено: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Не е премахнато: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Премахнато</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Запазено</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ще бъде премахнато</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Остава</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Не е прочетено</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Не е премахнато</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Устройство</value></data>
@@ -1954,7 +1954,7 @@
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Нулиране на левия спусък</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Нулиране на десния спусък</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Вибрация на спусъците от басите в звука</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Вибрация на спусъците според басите в системния звук</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Вибрация на спусъците от басите на звука</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Управлява моторите на спусъците според басите в системния звук. Силата на спусъците, управлявана от играта, има предимство, докато е активна.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Управление на моторите на спусъците от звука</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Чувствителност</value></data>
@@ -6687,7 +6687,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Отваря се с</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Всеки вход на устройство, зададено на този слот, включително жест на тъчпад или клетка на меню, или два входа, задържани заедно. Същият вход затваря клавиатурата, освен ако контрол на клавиатурата го ползва също. Празно означава, че никой вход не я отваря.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Нулиране на „Отваря се с“</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Отваряне при избрано текстово поле</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Отваряне при текстови полета</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>В приложения на Windows и в браузъри, без бутон. Игрите рисуват свои текстови полета, затова в игра клавиатурата се отваря с входа по-горе или със своя слой, когато „Слоят държи менюто отворено“ е включено.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Кръстачка</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Лицеви бутони</value></data>

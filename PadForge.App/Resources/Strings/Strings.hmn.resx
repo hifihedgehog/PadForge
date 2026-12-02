@@ -383,8 +383,8 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Tseem nyob: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Nyeem tsis tau: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Tsis tau tshem tawm: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Tshem tawm lawm</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Khaws cia</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Yuav raug tshem</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Tseem nyob</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Nyeem tsis tau</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Tshem tsis tau</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Khoom siv</value></data>
@@ -3754,7 +3754,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Xa kev co ntawm cov motor loj mus rau cov trigger</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Xa cov motor co loj mus rau channel trigger, ib lub trigger ib zaug. Siv tau nrog XInput kev co thiab force feedback. Ib lub activator thaiv tau nws kom lub trigger tsuas co thaum koj tuav ib lub khawm.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Rov teeb tsa dua kev xa trigger</value></data>
-  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Kev co trigger los ntawm suab bass ntawm lub computer</value></data>
+  <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Kev co trigger los ntawm suab bass</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Tswj cov motor trigger los ntawm suab bass ntawm lub computer. Lub zog trigger los ntawm game siv ua ntej thaum nws ua haujlwm.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Tswj cov motor trigger los ntawm suab</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone thaum qaij, Kev taw ntawm lub controller</value></data>
@@ -4973,7 +4973,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Rov pib dua qauv</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Txhua yam input ntawm ib lub cuab yeej uas muab rau slot no, suav nrog ib qho touchpad gesture los sis ib lub menu cell, los sis ob qho tuav ua ke. Tib qho input ntawd kaw keyboard, tshwj tsis yog ib qho tswj keyboard siv nws thiab. Khoob txhais tau tias tsis muaj input qhib nws.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Rov pib dua Opens With</value></data>
-  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Qhib thaum xaiv lub thawv ntawv</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Qhib rau cov thawv ntawv</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kev tswj keyboard</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Qauv {0}, kev tswj: {1}</value></data>
   <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Nias qhov input rau {0} ({1} ntawm {2})</value></data>

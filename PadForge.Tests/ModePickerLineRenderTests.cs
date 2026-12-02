@@ -158,6 +158,10 @@ namespace PadForge.Tests
                     // Left Stick X picked in the list, then shown in the picture.
                     vm.SelectedConfigTab = 2;
                     Settle();
+                    // The capture opens Right Stick X in the list first
+                    // (mapping-source-shaping), never under the picture.
+                    vm.PickedTarget = "RightThumbAxisX";
+                    Settle();
                     vm.PickedTarget = "LeftThumbAxisX";
                     Settle();
                     vm.SelectedConfigTab = 0;
@@ -242,6 +246,81 @@ namespace PadForge.Tests
                     window.Close();
                 }
             }, TimeSpan.FromMinutes(3), "The held mode test timed out.");
+        }
+
+
+
+        /// <summary>The bar's Mode picker moved from Left Stick X's row to
+        /// Right Trigger's takes Right Trigger's mode, Rapid Trigger, while it
+        /// still holds Left Stick X's list, which has no Rapid Trigger, and
+        /// then takes Right Trigger's list. It shows Rapid Trigger. A selector
+        /// given a value its list lacks shows nothing and does not look again
+        /// when the list holds it, which left the picker blank with the row's
+        /// Distance line under it after the capture opened Left Stick X and
+        /// then Right Trigger (6.1.0 runs of 04:10, 06:59 and 07:31). The
+        /// mode arriving before the list is set here on the page's own picker
+        /// by binding it to Right Trigger's mode holder, the value first.</summary>
+        [Fact]
+        public void APickerGivenItsModeBeforeItsListShowsTheMode()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var vm = new PadViewModel(0) { OutputType = PadForge.Engine.VirtualControllerType.Xbox };
+                var row = vm.Mappings.First(m => m.TargetSettingName == "RightTrigger");
+                Load(row);
+                var stick = vm.Mappings.First(m => m.TargetSettingName == "LeftThumbAxisX");
+                stick.BeginLoadRow();
+                try
+                {
+                    stick.LoadFirstSource(new MappingSource { Kind = "Direct", Descriptor = "Axis 0", DeviceGuid = DualSense, DeadZone = 50 }, _ => "DualSense");
+                    stick.ExtraSources.Clear();
+                    stick.CombineMode = "MaxAbs";
+                    stick.ExtraSources.Add(MappingSourceItem.FromDomain(new MappingSource { Kind = "Direct", Descriptor = "Axis 0", DeviceGuid = Gip, DeadZone = 50 }));
+                }
+                finally { stick.EndLoadRow(); }
+                var page = new PadPage { DataContext = vm };
+                var window = new Window
+                {
+                    Width = 1720, Height = 1040, ShowActivated = false, ShowInTaskbar = false,
+                    Left = -10000, Top = -10000, Content = page,
+                };
+                void Settle()
+                {
+                    window.UpdateLayout();
+                    PageRenderDump.Settle(dispatcher);
+                    window.UpdateLayout();
+                }
+                try
+                {
+                    window.Show();
+                    Settle();
+                    vm.PickedTarget = "LeftThumbAxisX";
+                    Settle();
+                    var picker = Descendants<ComboBox>((FrameworkElement)page.FindName("PickedLines"))
+                        .First(c => BindingOperations.GetBinding(c, ItemsControl.ItemsSourceProperty)?.Path?.Path == nameof(MappingSourceItem.ModeChoices));
+                    string Shown() => (picker.SelectedItem as MappingSourceItem.KindChoice)?.Value;
+                    Assert.Equal("Direct", Shown());
+                    Assert.DoesNotContain(stick.ModeHolder.ModeChoices, k => k.Value == "RapidTrigger");
+
+                    var holder = row.ModeHolder;
+                    BindingOperations.SetBinding(picker, System.Windows.Controls.Primitives.Selector.SelectedValueProperty,
+                        new Binding(nameof(MappingSourceItem.Kind)) { Source = holder, Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged });
+                    Settle();
+                    // Left Stick X's list has no Rapid Trigger: nothing shows,
+                    // and the row keeps its mode.
+                    Assert.Null(Shown());
+                    Assert.Equal("RapidTrigger", holder.Kind);
+
+                    BindingOperations.SetBinding(picker, ItemsControl.ItemsSourceProperty,
+                        new Binding(nameof(MappingSourceItem.ModeChoices)) { Source = holder });
+                    Settle();
+                    Assert.Equal(("RapidTrigger", "RapidTrigger"), (holder.Kind, Shown()));
+                }
+                finally
+                {
+                    window.Close();
+                }
+            }, TimeSpan.FromMinutes(3), "The mode-before-list test timed out.");
         }
     }
 }

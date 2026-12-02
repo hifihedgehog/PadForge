@@ -1330,9 +1330,13 @@
                     <DockPanel controls:SourceLinePanel.Part="Mode" DataContext="{Binding ModeHolder}" VerticalAlignment="Center" Margin="0,0,12,0"
                                KeyboardNavigation.TabNavigation="Local">
                         <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Margin="6,0,0,0" Command="{Binding ResetSettingCommand}" CommandParameter="Kind" SettingLabel="{Binding Pad_Row_Mode, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MappingSourceItem_Kind_4282"/>
+                        <!-- The mode stays shown when it arrives before a list that
+                             holds it, as on a move from one row to another
+                             (SelectedValueFollow). -->
                         <ComboBox TabIndex="0" AutomationProperties.Name="{Binding Pad_Row_Mode, Source={x:Static strings:Strings.Instance}}"
                                   ItemsSource="{Binding ModeChoices}"
                                   SelectedValue="{Binding Kind, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                  common:SelectedValueFollow.FollowsSource="True"
                                   SelectedValuePath="Value" DisplayMemberPath="Name"
                                   Style="{StaticResource LinePicker}"
                                   ToolTip="{Binding Pad_Mapping_Kind_Tooltip, Source={x:Static strings:Strings.Instance}}"/>

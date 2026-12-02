@@ -1261,9 +1261,9 @@ A few features wait on their vendors, because an ARM64 program can load ARM64 li
 | VR headset and controllers through SteamVR | Not available. PadForge loads SteamVR's win64 library |
 | Logitech LIGHTSYNC, OpenXR headset input | Only if the vendor's software installs an ARM64 engine or runtime |
 
-Until 6.0 the ARM64 build's virtual controllers did not work with HIDMaestro. HIDMaestro 2.3.0 runs every one of its profiles on Windows 11 on ARM64, and PadForge 6.0 was tested on a Surface Pro with a Snapdragon X2 Plus: a DualSense over Bluetooth drove an Xbox virtual controller, hidden from games through HidHide. The DualShock 3 Bluetooth driver, Vosk voice recognition and Xbox Elite paddles have not run on an ARM64 PC.
+Until 6.0 the ARM64 build's virtual controllers did not work with HIDMaestro. HIDMaestro 2.3.0 runs every one of its profiles on Windows 11 on ARM64, and PadForge 6.0 was tested on a Surface Pro with a Snapdragon X2 Plus: a DualSense over Bluetooth drove an Xbox virtual controller, hidden from games through HidHide. On a Surface Pro with Memory integrity on, PadForge 6.1 pairs a DualShock 3 by USB and connects it over Bluetooth through BthPS3. Vosk voice recognition and Xbox Elite paddles have not run on an ARM64 PC.
 
-Where Windows enforces Code Integrity, as on a Surface with Memory integrity on, it refuses the WinUSB packages PadForge signs for a DualShock 3 on USB and for the vendor USB controllers its SDL build reads. PadForge then binds them to Windows' own WinUSB driver. No DualShock 3 has run this on ARM64 yet. If anything does not work on your ARM64 PC, tell us right away ([Community](#community)).
+Where Windows enforces Code Integrity, as on a Surface with Memory integrity on, it refuses the WinUSB packages PadForge signs for a DualShock 3 on USB and for the vendor USB controllers its SDL build reads. PadForge then binds them to Windows' own WinUSB driver. If anything does not work on your ARM64 PC, tell us right away ([Community](#community)).
 
 ### Drivers
 

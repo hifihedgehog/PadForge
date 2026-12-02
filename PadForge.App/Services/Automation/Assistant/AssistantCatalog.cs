@@ -2951,7 +2951,7 @@ namespace PadForge.Services.Automation
                 item = grid.ItemContainerGenerator.ContainerFromItem(group) as GroupItem;
             }
             var band = item == null ? null : SearchLocator.VisualDescendants(item).OfType<Expander>().FirstOrDefault();
-            return band?.Template?.FindName("Band", band) as FrameworkElement ?? band;
+            return band?.Template?.FindName("HeaderSite", band) as FrameworkElement ?? band;
         }
 
         /// <summary>A walk's step back to the Extras page's tiles while an

@@ -3934,8 +3934,15 @@
                                                               Expanded="ListGroup_Toggled" Collapsed="ListGroup_Toggled">
                                                         <Expander.Template>
                                                             <ControlTemplate TargetType="Expander">
+                                                                <!-- The band is the Expander's HeaderSite, the part
+                                                                     WPF's group peer finds its toggle by
+                                                                     (Expander.ExpanderToggleButton), so the band's
+                                                                     focus speaks as its group, open or folded. Under
+                                                                     another name it took the Tab stop before the
+                                                                     group's first row and a screen reader heard
+                                                                     nothing. -->
                                                                 <StackPanel>
-                                                                    <ToggleButton x:Name="Band" Cursor="Hand" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                                                    <ToggleButton x:Name="HeaderSite" Cursor="Hand" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                                                                                   IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                                                                                   AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
                                                                                   Content="{TemplateBinding Header}">

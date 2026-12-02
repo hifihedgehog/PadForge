@@ -320,9 +320,11 @@ namespace PadForge.ViewModels
         /// list via x:Static, which WPF evaluates exactly once, so a live
         /// language change left the Kind dropdown in the old language even
         /// though the getter itself is culture-aware. Rapid Trigger (#482)
-        /// is listed only where it can act (<see cref="IsRapidTriggerOffered"/>).</summary>
+        /// is listed only where it can act (<see cref="IsRapidTriggerOffered"/>),
+        /// or while the source holds it, until the gate moves it on, so the
+        /// picker never loses the mode it shows.</summary>
         public System.Collections.Generic.IReadOnlyList<KindChoice> KindChoices =>
-            IsRapidTriggerOffered ? KindOptions : KindOptionsWithoutRapidTrigger(KindOptions);
+            IsRapidTriggerOffered || IsRapidTriggerKind ? KindOptions : KindOptionsWithoutRapidTrigger(KindOptions);
 
         private static System.Collections.Generic.IReadOnlyList<KindChoice> _withoutRapidSource;
         private static KindChoice[] _withoutRapidCache;

@@ -183,5 +183,65 @@ namespace PadForge.Tests
                 }
             }, TimeSpan.FromMinutes(3), "The picture bar Mode picker test timed out.");
         }
+
+        /// <summary>The page's Mode picker on the Right Trigger row in Rapid
+        /// Trigger keeps showing it when the row's mode list is raised while
+        /// the gate reads false, the moment before EnforcePrimaryKindGate
+        /// moves a mode that cannot act. The list left Rapid Trigger out
+        /// then, and the picker, losing its value from the list, wrote Direct
+        /// into the row. The moment is made here by giving the row an input
+        /// with no press depth without raising it, then raising the list.</summary>
+        [Fact]
+        public void AListRaisedWhileTheGateReadsFalseKeepsTheHeldMode()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var vm = new PadViewModel(0) { OutputType = PadForge.Engine.VirtualControllerType.Xbox };
+                var row = vm.Mappings.First(m => m.TargetSettingName == "RightTrigger");
+                Load(row);
+                var page = new PadPage { DataContext = vm };
+                var window = new Window
+                {
+                    Width = 1720, Height = 1040, ShowActivated = false, ShowInTaskbar = false,
+                    Left = -10000, Top = -10000, Content = page,
+                };
+                void Settle()
+                {
+                    window.UpdateLayout();
+                    PageRenderDump.Settle(dispatcher);
+                    window.UpdateLayout();
+                }
+                try
+                {
+                    window.Show();
+                    Settle();
+                    vm.PickedTarget = "RightTrigger";
+                    Settle();
+                    var picker = Descendants<ComboBox>((FrameworkElement)page.FindName("PickedLines"))
+                        .First(c => BindingOperations.GetBinding(c, ItemsControl.ItemsSourceProperty)?.Path?.Path == nameof(MappingSourceItem.ModeChoices));
+                    string Shown() => (picker.SelectedItem as MappingSourceItem.KindChoice)?.Value;
+                    Assert.Equal("RapidTrigger", Shown());
+
+                    var input = typeof(MappingItem).GetField("_sourceDescriptor", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                    input.SetValue(row, "Button 7");
+                    Assert.False(row.IsRapidTriggerOffered);
+                    row.ModeHolder.RaiseModeChoices();
+                    Settle();
+                    Assert.Equal("RapidTrigger", row.ModeHolder.Kind);
+                    Assert.Equal("RapidTrigger", Shown());
+
+                    // The input back, the list raised again: the picker still
+                    // shows the row's mode.
+                    input.SetValue(row, "Axis 5");
+                    row.ModeHolder.RaiseModeChoices();
+                    Settle();
+                    Assert.Equal(("RapidTrigger", "RapidTrigger"), (row.ModeHolder.Kind, Shown()));
+                }
+                finally
+                {
+                    window.Close();
+                }
+            }, TimeSpan.FromMinutes(3), "The held mode test timed out.");
+        }
     }
 }

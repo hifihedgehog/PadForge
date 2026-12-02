@@ -362,15 +362,22 @@ namespace PadForge.ViewModels
         /// every mode is offered: the row's input and its other sources land
         /// after or before its mode in any order, and a picker given a mode
         /// its list lacks drops it and stays blank once the list holds it.
-        /// The gate judges the finished row (<see cref="EndLoadRow"/>).</summary>
+        /// The gate judges the finished row (<see cref="EndLoadRow"/>).
+        /// The mode the first source holds is always in the list: a list
+        /// raised while the gate reads false and before
+        /// <see cref="EnforcePrimaryKindGate"/> has moved the mode on left the
+        /// picker without it, and the page's picker then wrote Direct into a
+        /// row that held Rapid Trigger. The gate, not the list, moves a mode
+        /// that cannot act.</summary>
         public System.Collections.Generic.IReadOnlyList<MappingSourceItem.KindChoice> PrimaryKindOptions
         {
             get
             {
                 var all = MappingSourceItem.KindOptions;
                 if (_suppressPrimaryKindGate) return all;
-                bool keepInvertOnHold = HasContributingExtraSource;
-                bool keepRapidTrigger = IsRapidTriggerOffered;
+                string held = PrimaryKindSource?.Kind;
+                bool keepInvertOnHold = HasContributingExtraSource || held == "InvertOnHold";
+                bool keepRapidTrigger = IsRapidTriggerOffered || held == "RapidTrigger";
                 if (keepInvertOnHold && keepRapidTrigger) return all;
                 var filtered = new System.Collections.Generic.List<MappingSourceItem.KindChoice>(all.Count);
                 foreach (var k in all)

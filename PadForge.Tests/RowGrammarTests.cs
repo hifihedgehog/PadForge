@@ -244,6 +244,24 @@ namespace PadForge.Tests
             Assert.Equal("56", width.Value);
         }
 
+        /// <summary>A slider row ends in a value box, its unit set apart, as
+        /// every slider row of the page does, never in a bare readout. The
+        /// IR Pointer card's FPS Speed, Vertical Offset and Smoothing ended in
+        /// text such as "0%" (seen in the 6.1.0 screenshots), though each sets
+        /// a number a person can type.</summary>
+        [Fact]
+        public void ASliderRowEndsInAValueBox()
+        {
+            var readouts = Page().Descendants().Where(e => e.Name.LocalName == "SettingRow" && HoldsSlider(e))
+                .Where(r => r.Elements().Any(c => c.Name.LocalName == "TextBlock" && (string)c.Attribute("Style") == "{StaticResource DzValueText}"))
+                .Select(LabelOf).ToList();
+            Assert.Empty(readouts);
+            foreach (string value in new[] { "PointerFpsSpeed", "IrSensorBarCompPercent", "IrSmoothingPercent" })
+                Assert.Single(Page().Descendants(), e => e.Name.LocalName == "TextBox"
+                    && (string)e.Attribute("Text") == "{Binding " + value + ", Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                    && (string)e.Attribute("Style") == "{StaticResource DzValueEdit}");
+        }
+
         private static XElement Named(XDocument page, string name)
             => page.Descendants().Single(e => (string)e.Attribute(X + "Name") == name);
 

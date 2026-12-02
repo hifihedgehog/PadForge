@@ -134,9 +134,11 @@ namespace PadForge.Common.Input
                 // has no route for since it refused PadForge's package, is
                 // left alone and owes no retry: each try would drop the
                 // device again, or offer the refused package again.
-                if (VendorUsbDriverInstaller.Plan(node) is { } plan
-                    && !VendorUsbDriverInstaller.AutoBindLeaves(node, plan, refused))
-                    wanted.Add((node, plan));
+                if (VendorUsbDriverInstaller.Plan(node) is { } plan)
+                {
+                    if (!VendorUsbDriverInstaller.AutoBindLeaves(node, plan, refused))
+                        wanted.Add((node, plan));
+                }
             }
 
             // Said when it changes, so sweeps that run every interval, after

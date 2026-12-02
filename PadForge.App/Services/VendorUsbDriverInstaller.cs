@@ -471,41 +471,36 @@ namespace PadForge.Services
                     // The value PadForge wrote goes, and the node is
                     // uninstalled and re-enumerated onto its own driver.
                     Ds3DriverInstaller.RestoreInboxBinding(instanceId, log);
-                    return WaitOffWinUsb(instanceId, "PadForge's binding to winusb.inf was undone", ct, log);
                 }
-                RemovePackage(inf, path);
-                if (!present)
+                else
                 {
-                    log($"{instanceId} is not plugged in, and {inf} was removed.");
-                    return true;
+                    RemovePackage(inf, path);
+                    if (!present)
+                    {
+                        log($"{instanceId} is not plugged in, and {inf} was removed.");
+                        return true;
+                    }
                 }
 
-                return WaitOffWinUsb(instanceId, $"{inf} was removed", ct, log);
+                string done = inbox ? "PadForge's binding to winusb.inf was undone" : $"{inf} was removed";
+                for (int i = 0; i < 20 && !ct.IsCancellationRequested; i++)
+                {
+                    string service = ServiceOf(instanceId);
+                    if (service != null && !service.Equals("WINUSB", StringComparison.OrdinalIgnoreCase))
+                    {
+                        log($"{instanceId} is back on {(service.Length == 0 ? "no driver" : service)}.");
+                        return true;
+                    }
+                    Thread.Sleep(250);
+                }
+                log($"{instanceId}: {done}, and the node still reports {ServiceOf(instanceId) ?? "(unknown)"}.");
+                return false;
             }
             catch (Exception ex)
             {
                 log($"{instanceId}: restoring the Windows driver failed: {ex.Message}");
                 return false;
             }
-        }
-
-        /// <summary>Waits for a node Restore let go of to leave WinUSB.
-        /// <paramref name="done"/> says what Restore did, for the log when
-        /// the node stays.</summary>
-        private static bool WaitOffWinUsb(string instanceId, string done, CancellationToken ct, Action<string> log)
-        {
-            for (int i = 0; i < 20 && !ct.IsCancellationRequested; i++)
-            {
-                string service = ServiceOf(instanceId);
-                if (service != null && !service.Equals("WINUSB", StringComparison.OrdinalIgnoreCase))
-                {
-                    log($"{instanceId} is back on {(service.Length == 0 ? "no driver" : service)}.");
-                    return true;
-                }
-                Thread.Sleep(250);
-            }
-            log($"{instanceId}: {done}, and the node still reports {ServiceOf(instanceId) ?? "(unknown)"}.");
-            return false;
         }
 
         /// <summary>The node's DeviceInterfaceGUIDs, from Device Parameters,

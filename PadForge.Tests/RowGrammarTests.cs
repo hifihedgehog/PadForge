@@ -185,6 +185,65 @@ namespace PadForge.Tests
             Assert.All(panel.Elements().Where(c => c.Name.LocalName == "CheckBox"), c => Assert.Null(c.Attribute("Padding")));
         }
 
+        /// <summary>A switch row's switch and reset take no margin of their
+        /// own: the row stands them at its end, the reset its gap after the
+        /// switch, so the switches of a card stand in one column. Stack
+        /// Flings' switch kept a margin of 4 and stood 6 pixels left of the
+        /// Touchpad card's others, and RPM Shift LEDs' reset one of 8, its
+        /// switch 12 pixels left of Set Rotation Range's (seen in the 6.1.0
+        /// screenshots).</summary>
+        [Fact]
+        public void ASwitchRowsSwitchAndResetTakeNoMarginOfTheirOwn()
+        {
+            var rows = Page().Descendants().Where(e => e.Name.LocalName == "SettingRow" && IsEndsRow(e)).ToList();
+            Assert.True(rows.Count > 30, rows.Count + " switch rows");
+            var offenders = rows.SelectMany(r => r.Elements()
+                    .Where(e => e.Name.LocalName is "CheckBox" or "Button" or "SettingResetButton" && e.Attribute("Margin") != null)
+                    .Select(e => LabelOf(r) + " " + e.Name.LocalName))
+                .ToList();
+            Assert.Empty(offenders);
+        }
+
+        /// <summary>A level meter in a card of slider rows is a row like them:
+        /// it stands where their sliders stand and is as long, giving way as
+        /// they do. The Audio Rumble meters were 320 wide in a panel of their
+        /// own and ended between the sliders' end and the value boxes' (seen
+        /// in the 6.1.0 screenshots).</summary>
+        [Fact]
+        public void ALevelMeterEndsWithTheSlidersOverIt()
+        {
+            var page = Page();
+            string sliderMost = (string)page.Root!.Elements().Single(e => e.Name.LocalName.EndsWith(".Resources", System.StringComparison.Ordinal))
+                .Elements().Single(e => (string)e.Attribute(X + "Key") == "DzSlider")
+                .Elements().Single(s => (string)s.Attribute("Property") == "MaxWidth").Attribute("Value");
+            var meters = page.Descendants().Where(e => e.Name.LocalName == "ProgressBar"
+                && ((string)e.Attribute("Value") ?? "").Contains("LevelMeter", System.StringComparison.Ordinal)).ToList();
+            Assert.Equal(2, meters.Count);
+            Assert.All(meters, m =>
+            {
+                Assert.Equal("SettingRow", m.Parent!.Name.LocalName);
+                Assert.Null(m.Attribute("Width"));
+                Assert.Equal(sliderMost, (string)m.Attribute("MaxWidth"));
+                Assert.Equal("True", m.Attributes().Single(a => a.Name.LocalName == "SettingRow.Fills").Value);
+            });
+        }
+
+        /// <summary>The value boxes of the in-box gestures' rows take one
+        /// width, so their right edges and units stand in one column. Each
+        /// was as wide as its number, and Two-Finger Angle's 25.00 stood 5
+        /// pixels past the boxes above it (seen in the 6.1.0 screenshots).</summary>
+        [Fact]
+        public void TheGestureValueBoxesTakeOneWidth()
+        {
+            var page = Page();
+            var boxes = Named(page, "InBoxGesturesFoldCard").Descendants()
+                .Where(e => e.Name.LocalName == "TextBox" && (string)e.Attribute("Style") == "{StaticResource DzValueEdit}").ToList();
+            Assert.True(boxes.Count >= 10, boxes.Count + " boxes");
+            Assert.All(boxes, b => Assert.Equal("{StaticResource GestureValueWidth}", (string)b.Attribute("MinWidth")));
+            var width = page.Descendants().Single(e => (string)e.Attribute(X + "Key") == "GestureValueWidth");
+            Assert.Equal("56", width.Value);
+        }
+
         private static XElement Named(XDocument page, string name)
             => page.Descendants().Single(e => (string)e.Attribute(X + "Name") == name);
 
@@ -207,11 +266,14 @@ namespace PadForge.Tests
         /// Pairs at the middle of its first pair. The Mode picker's value was
         /// a semibold 12, its words and the pairs' sat 4 from the box's edge,
         /// and Key Pairs stood 4 above its pickers' middle (seen in the 6.1.0
-        /// screenshots).</summary>
-        [Fact]
-        public void TheSocdCardsPickersAreThePagesPickers()
+        /// screenshots). A Keyboard + Mouse slot has a twin of the card, whose
+        /// frame showed the old look after the gamepad card was fixed.</summary>
+        [Theory]
+        [InlineData("SocdFoldCard", "Pad_Socd_Pairs_Label")]
+        [InlineData("KbmSocdFoldCard", "Pad_Kbm_Socd_Pairs_Label")]
+        public void TheSocdCardsPickersAreThePagesPickers(string cardName, string pairsLabel)
         {
-            var card = Named(Page(), "SocdFoldCard");
+            var card = Named(Page(), cardName);
             var pickers = card.Descendants().Where(e => e.Name.LocalName == "ComboBox").ToList();
             Assert.Equal(3, pickers.Count);
             Assert.All(pickers, p => Assert.Null(p.Attribute("Padding")));
@@ -220,7 +282,7 @@ namespace PadForge.Tests
             Assert.Null(name.Attribute("FontSize"));
             Assert.Null(name.Attribute("FontWeight"));
 
-            var label = card.Descendants().Single(e => (string)e.Attribute("Text") == "{Binding Pad_Socd_Pairs_Label, Source={x:Static strings:Strings.Instance}}");
+            var label = card.Descendants().Single(e => (string)e.Attribute("Text") == "{Binding " + pairsLabel + ", Source={x:Static strings:Strings.Instance}}");
             Assert.Equal("Center", (string)label.Attribute("VerticalAlignment"));
             Assert.Null(label.Attribute("Margin"));
             var band = label.Parent!;

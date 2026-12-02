@@ -235,18 +235,46 @@ namespace PadForge.Tests
                 Assert.Equal(KBMPreviewView.ShortLegend(vk), keys.Single(k => k.VKeyIndex == vk).Label);
         }
 
-        /// <summary>A black key stands on the keyboard. A range that ends on
-        /// a black key drew it half past the last white key (A#4 past A4,
-        /// seen in the 6.1.0 screenshots), and one that starts on a black key
-        /// drew it half before the first.</summary>
+        /// <summary>Every black key of the MIDI picture stands between its
+        /// two white keys. The default run, C4 to A#4, ends on a black key,
+        /// which was drawn half past A4's edge, and then kept on the keyboard
+        /// by pushing it against G#4 (seen in the 6.1.0 screenshots). A run
+        /// that ends or starts on a black key draws the white key beside it,
+        /// faint, which is no note of the run.</summary>
         [Fact]
-        public void ABlackKeyStandsOnTheKeyboard()
+        public void EveryBlackKeyStandsBetweenItsTwoWhiteKeys()
         {
-            // Whites 28 wide from 12, the last ending at 152. A black key is 18.
-            Assert.Equal(134, MidiPreviewView.BlackKeyLeft(152 - 9, 12, 152));
-            Assert.Equal(12, MidiPreviewView.BlackKeyLeft(12 - 9, 12, 152));
-            Assert.Equal(31, MidiPreviewView.BlackKeyLeft(31, 12, 152));
-            Assert.Contains("bx = BlackKeyLeft(bx, startX, wx);", ExtrasPageTests.RepoText("PadForge.App", "Views", "MidiPreviewView.xaml.cs"));
+            Assert.Equal(new[] { (60, true), (62, true), (64, true), (65, true), (67, true), (69, true), (71, false) },
+                MidiPreviewView.WhiteKeys(Enumerable.Range(60, 11).ToArray()));
+            Assert.Equal(new[] { (60, false), (62, true), (64, true) }, MidiPreviewView.WhiteKeys(new[] { 61, 62, 63, 64 }));
+            Assert.Equal(new[] { (60, true), (62, true) }, MidiPreviewView.WhiteKeys(new[] { 60, 61, 62 }));
+
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                foreach (var (start, count) in new[] { (60, 11), (61, 4), (60, 12), (66, 1) })
+                {
+                    var vm = new PadViewModel(0) { OutputType = VirtualControllerType.Midi };
+                    vm.MidiConfig.CcCount = 0;
+                    vm.MidiConfig.StartNote = start;
+                    vm.MidiConfig.NoteCount = count;
+                    var view = new MidiPreviewView();
+                    view.Bind(vm);
+                    var canvas = (Canvas)view.FindName("MidiCanvas");
+                    Lay(view, 1200, 600);
+                    var keys = canvas.Children.OfType<System.Windows.Shapes.Rectangle>().ToList();
+                    var whites = keys.Where(k => k.Width == 28).Select(k => Canvas.GetLeft(k)).ToList();
+                    var blacks = keys.Where(k => k.Width == 18).Select(k => Canvas.GetLeft(k) + 9).ToList();
+                    Assert.NotEmpty(whites);
+                    Assert.All(blacks, middle =>
+                    {
+                        Assert.Contains(whites, left => Math.Abs(left + 28 - middle) < 0.01);
+                        Assert.Contains(whites, left => Math.Abs(left - middle) < 0.01);
+                    });
+                    // The picture is as wide as its white keys.
+                    Assert.True(whites.Max() + 28 <= canvas.Width + 0.01, $"{start}+{count}: the keys run past the picture");
+                    view.Unbind();
+                }
+            }, TimeSpan.FromMinutes(2), "the MIDI keys test timed out");
         }
     }
 }

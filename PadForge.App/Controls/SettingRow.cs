@@ -35,9 +35,12 @@ namespace PadForge.Controls
     ///
     /// <para>What follows the child that gives way is the row's value: a
     /// number, and its unit when it has one. With <see cref="ValueWidth"/>
-    /// set, a value narrower than that width sits at the right of it, so
-    /// the numbers of a card's rows end in one column and their sliders at
-    /// one line, whatever each number's length.</para>
+    /// set, the value stands at the start of a column that wide, right
+    /// after the slider, so the sliders of a card end at one line and
+    /// their value boxes start at one, a box with a unit and one without
+    /// alike, as the rows of a card with fixed sliders stand. A value at
+    /// the column's right put a box with no unit after it further right
+    /// than the boxes over it (seen in the 6.1.0 screenshots).</para>
     ///
     /// <para>With <see cref="EndsProperty"/> set, on the row or on anything
     /// that holds it, the row is the Settings board's: its first child, the
@@ -189,8 +192,8 @@ namespace PadForge.Controls
             return grow ? room : Math.Min(wanted, room);
         }
 
-        /// <summary>The room left empty between the child that gives way
-        /// and the value after it: what the value lacks of the row's value
+        /// <summary>The room left empty after the value, which follows the
+        /// child that gives way: what the value lacks of the row's value
         /// width. A row with nothing after that child leaves none, so a
         /// slider with no number runs to the reset.</summary>
         internal static double ValuePad(double valueWidth, double value)
@@ -456,8 +459,6 @@ namespace PadForge.Controls
                 double w = child == flex ? flexWidth : child.DesiredSize.Width;
                 child.Arrange(new Rect(left, 0, w, finalSize.Height));
                 left += w;
-                // The value stands at the right of its column.
-                if (child == flex) left += pad;
             }
             return finalSize;
         }

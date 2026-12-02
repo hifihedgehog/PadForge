@@ -154,7 +154,7 @@ namespace PadForge.Tests
         private static LoadedRow LoadRow()
         {
             string page = RepoText("PadForge.App", "Views", "PadPage.xaml");
-            const string open = "<controls:SettingRow Grow=\"True\" ValueWidth=\"66\" MinHeight=\"44\" x:Name=\"PeripheralClaimLevelRow\"";
+            const string open = "<controls:SettingRow Grow=\"True\" ValueWidth=\"80\" MinHeight=\"44\" x:Name=\"PeripheralClaimLevelRow\"";
             const string close = "</controls:SettingRow>";
             int start = page.IndexOf(open, StringComparison.Ordinal);
             Assert.True(start > 0, "the Lighting Hold row is gone from the page");

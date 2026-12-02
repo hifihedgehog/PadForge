@@ -40,20 +40,37 @@ namespace PadForge.Tests
             Assert.True(AudioMuteService.EndpointNamesKept);
         }
 
+        /// <summary>The adapters are live: one that gains or loses an
+        /// address between two reads changes the list, as ZeroTier's virtual
+        /// port did when it came up during the 6.1.0 prep's full run
+        /// (2026-12-02), and Windows' report of it can arrive after the list
+        /// was kept. So a list an earlier test kept is dropped first, and
+        /// the whole pair of reads runs again, up to three times. A keeper
+        /// that does not keep, drop or read again fails every one.</summary>
         [Fact]
         public void TheAdaptersAddresses_AreKeptUntilWindowsReportsAChange_Live()
         {
-            var first = RecorderHost.Addresses.Current();
-            var again = RecorderHost.Addresses.Current();
-            Assert.True(RecorderHost.Addresses.Kept);
-            Assert.Same(first, again);
+            string failed = null;
+            for (int attempt = 1; attempt <= 3; attempt++)
+            {
+                RecorderHost.Addresses.Changed();
+                var first = RecorderHost.Addresses.Current();
+                var again = RecorderHost.Addresses.Current();
+                bool kept = RecorderHost.Addresses.Kept && ReferenceEquals(first, again);
 
-            RecorderHost.Addresses.Changed();
-            Assert.False(RecorderHost.Addresses.Kept);
-            var read = RecorderHost.Addresses.Current();
-            Assert.NotSame(first, read);
-            Assert.Equal(first, read);
-            Assert.True(RecorderHost.Addresses.Kept);
+                RecorderHost.Addresses.Changed();
+                bool dropped = !RecorderHost.Addresses.Kept;
+                var read = RecorderHost.Addresses.Current();
+                bool readAgain = !ReferenceEquals(first, read) && RecorderHost.Addresses.Kept;
+
+                failed = !kept ? "the second read did not return the kept list"
+                    : !dropped ? "a report of a change did not drop the kept list"
+                    : !readAgain ? "the read after a report did not read again and keep"
+                    : !first.SequenceEqual(read) ? "the two reads differed"
+                    : null;
+                if (failed == null) return;
+            }
+            Assert.Fail("In each of three tries " + failed + ".");
         }
 
         [Fact]

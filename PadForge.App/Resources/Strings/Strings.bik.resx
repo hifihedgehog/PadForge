@@ -472,6 +472,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>May copyright</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Mga termino sa paggamit kan Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Nagkapirang lisensya</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>User-mode na virtual HID controller engine (sinasalidan an ViGEmBus asin vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -2981,7 +2982,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Mga reperensya sa Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>An Bliss-Box API sa likod kan Basahon an mga Bliss-Box adapter, binasa hale sa API Tool kan Bliss-Box LLC (BSD-style, libre an pag-redistribute) asin DeviceBuddy (available an source, Bliss-Box LLC), na igwang mga pangaran kan button hale sa mga Bliss-Box file sa retroarch-joypad-autoconfig fork ni SteveFox1620, mga checksum kan Controller Pak na pinag-check sa libdragon (Unlicense), asin an simbag kan PlayStation pad hale sa psx-spx asin sa psxpad-spi driver kan Linux (GPL-2.0-or-later). An mga pangaran kan controller asin mga nota sa suporta hale man sa listahan nin compatibility kan Bliss-Box LLC, asin an gawi kan mga adapter pinag-check sa firmware ninda. Dokumentasyon sana, mayong code na kaiba.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transport ni Vadym Hrynchyshyn para sa mga HIDMaestro controller na USB device: an gabos na virtual na controller sa Windows on ARM, asin sa x64 an mga composite na controller, an Steam Controller (2026), an Xbox One S: Full profile asin an mga porma kan Joy-Con Charging Grip. Dara kan HIDMaestro an sadiring host controller driver kaini asin ini-install ini sa enot na beses na nagibo an saro sa mga controller na ini.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transport ni Vadym Hrynchyshyn para sa mga HIDMaestro controller na USB device: an gabos na virtual na controller sa Windows on ARM, asin sa x64 an mga composite na controller, an Steam Controller (2026), an Xbox One S: Full profile asin an mga porma kan Joy-Con Charging Grip. Dara kan HIDMaestro an sadiring host controller driver kaini asin an root hub filter driver, pinapadalagan an filter sa root hub sana kan sadiring host controller kaini, asin ini-install an duwa sa enot na beses na nagibo an saro sa mga controller na ini.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Pilion kun aling kabanga kan slot na ini an buhay. An pagpatay sa sarong kabanga nagtatago kan mga row kaini asin nagpupundo sa pagpadara kaini, asin nagtatada kan mga mapping kaini kaya an pagbukas giraray nagbabalik kaninda.</value></data>
   <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + Mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
@@ -3139,7 +3140,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Mga value kan preset kan adaptive trigger para sa GameCube, ni Mxater. Binasa para sa mga datos sana.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Mga sign kan DSU motion axis, kinumpara sa UDP decoder kaini, asin an mga sukol kan kontrol kan custom web pad, na sinukol sa mas halipot na gilid kan screen arog kan pagsukol kan Android overlay kaini. Basahon bilang dokumentasyon sana, mayong GPL code an kaiba.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Mga sign kan DSU motion axis, kinumpara sa UDP decoder kaini, an mga sukol kan kontrol kan custom web pad, na sinukol sa mas halipot na gilid kan screen arog kan pagsukol kan Android overlay kaini, asin an editor na Ayuson kan Touch Controller, na nagpapahiro nin sarong kontrol sa kada beses asin binibilang an dutdot bilang drag poon sa 20 pixel, arog kan overlay editor kan Eden. Basahon bilang dokumentasyon sana, mayong GPL code an kaiba.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Mga default preset kan Elite Dangerous sa likod kan starter profile na Space Sim, ni Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -3193,7 +3194,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>An pagputol kan Bluetooth link paagi sa host IOCTL, an nakatagong XInput ordinal para sa power-off asin capabilities, asin mga default kan trigger vibration kan DualSense. Basahon bilang dokumentasyon sana, mayong GPL code an kaiba.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Mga reperensya sa protocol kan Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Mga tick kan swipe haptic, mga bit kan buton sa report 0x42, an command sa pag-power off, asin an dongle relay, binasa hale sa OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0), asin SteamlessController (MIT). Dokumentasyon sana, mayong GPL o AGPL code an kaiba.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Mga tick kan swipe haptic, an kakusogan kan tick asin click kan touchpad asin kun sain na pad nagtutunog an lambang haptic command, mga bit kan buton sa report 0x42, an command sa pag-power off, asin an dongle relay, binasa hale sa libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), asin SteamlessController (MIT). Dokumentasyon sana, mayong GPL o AGPL code an kaiba.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>An anom na korte kan deadzone, ni Minimuino. GFDL-1.3-or-later asin GPL-3.0-or-later, binasa bilang dokumentasyon sana, mayong GPL code an kaiba.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -4496,7 +4497,7 @@ Dai naisurat kan PadForge an mga detalye sa crash.log sa lado kan PadForge.exe. 
   <data name="Mapping_MousePositionX" xml:space="preserve"><value>Posisyon kan mouse X</value></data>
   <data name="Mapping_MousePositionY" xml:space="preserve"><value>Posisyon kan mouse Y</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>An custom web pad nagtatagal kan distansya kan lambang grupo kan mga kontrol hale sa mas harani na gilid kan mas halapad na screen, siring kan paghiwalay kan mga overlay kan RetroArch sa saindang duwang kabanga. Binasa sana bilang dokumentasyon, mayong GPL code na kaiba.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>An custom web pad nagtatagal kan distansya kan lambang grupo kan mga kontrol hale sa mas harani na gilid kan mas halapad na screen, siring kan paghiwalay kan mga overlay kan RetroArch sa saindang duwang kabanga, asin an mga patakaran sa pagdutdot kan Touch Controller nagsusunod sa overlay kaini. Binasa sana bilang dokumentasyon, mayong GPL code na kaiba.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>I-save an sarong kopya…</value></data>
   <data name="Settings_ThemeSaveCopyTip" xml:space="preserve"><value>Isurat an napiling theme sa sarong file na puede mong liwaton o i-share.</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Liwaton an theme</value></data>
@@ -5043,9 +5044,21 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Mapping_WheelTravelSideways_Description" xml:space="preserve"><value>Mga notch kan pagilid na scroll wheel na ginagamit bilang posisyon, na bilog an presisyon sa scroll wheel na pino an pag-scroll.</value></data>
   <data name="Mapping_MouseScroll_Description" xml:space="preserve"><value>Sarong tulod sa kada notch, dangan tulos na nagbabalik sa dati.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>An server asin client kan Model Context Protocol sa likod kan koneksyon kan assistant asin PadForge.exe --mcp, gibo kan Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>An server asin client kan Model Context Protocol sa likod kan koneksyon kan assistant asin PadForge.exe --mcp, gibo kan Model Context Protocol a Series of LF Projects, LLC. An mga kontribusyon na ginibo bago ini nagbalyo sa Apache 2.0, asin an code kan mcpdotnet na pinaghalean kaini, yaon sa irarom kan MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions asin DependencyInjection.Abstractions, na pinagtugdokan kan MCP C# SDK, gibo kan Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Mga reperensya sa RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>An mga overlay na ipinapahiling paagi sa RivaTuner Statistics Server, isinurat sa layout kan RTSSSharedMemory.h kan RivaTuner SDK (mayong lisensya na ipinublikar) arog kan pagsurat kaini kan CapFrameX (MIT) asin RTSSSharedMemoryNET (LGPL-3.0), asin arog kan paggamit kaini kan Handheld Companion asin steam-deck-tools (CC BY-NC-SA 4.0). Dokumentasyon sana, mayong code na kaiba.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Mga reperensya sa nagpirma kan programa</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Kun siisay an nagpirma sa programa na naghahagad nin access sa Awtomasyon, o sa plugin, sinisiyasat sunod sa mga hakbang kan verify.c kan System Informer asin Authenticode.cs kan PowerShell. Dokumentasyon sana, mayong code na kaiba.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Mga reperensya sa Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>An tuninong na tahaw kan D-pad kan Touch Controller, an pagluya kaini, asin an editor na Ayuson kaini, binasa hale sa PPSSPP (GPL-2.0-or-later) asin GlassPad (MIT). Dokumentasyon sana, mayong GPL code na kaiba.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Kun paano binabasa kan DirectInput an HID na game controller, sa likod kan pag-steer gamit an relative na axis asin kan ikaduwang parabasa kan recording. Binasa bilang dokumentasyon sana, mayong code na kaiba.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Kun paano pinapapoon an Python na plugin o script kun mayong programa na sinasabi an file kaini, paagi sa py launcher. Binasa bilang dokumentasyon sana, mayong code na kaiba.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Mga reperensya sa Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>An motion kan Vader 3 asin Vader 3 Pro sa fork kan SDL, hale sa vader-3-pro-gyro ni fishchev (mayong lisensya na ipinublikar) asin sa mga nota kan openflydigi (MIT). Dokumentasyon sana, mayong code na kaiba.</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay nin naputol na device</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay nin nakonektar na device</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay nin device na dai naka-map</value></data>

@@ -992,7 +992,7 @@
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>장치별 키보드 및 마우스 입력</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>사용자 지정 웹 패드는 화면이 더 넓어지면 각 컨트롤 그룹과 가까운 쪽 가장자리 사이의 거리를 유지합니다. RetroArch의 오버레이가 좌우 두 절반을 벌리는 방식과 같습니다. 문서로만 참고했으며 GPL 코드는 포함하지 않습니다.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>사용자 지정 웹 패드는 화면이 더 넓어지면 각 컨트롤 그룹과 가까운 쪽 가장자리 사이의 거리를 유지합니다. RetroArch의 오버레이가 좌우 두 절반을 벌리는 방식과 같으며, Touch Controller의 터치 규칙도 해당 오버레이를 따릅니다. 문서로만 참고했으며 GPL 코드는 포함하지 않습니다.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>가상 MIDI 장치 출력 (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1038,6 +1038,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>저작권 보호</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonian 이용 약관</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>여러 라이선스</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
 
   <!-- ═══ Device Types ═══ -->
   <data name="DeviceType_Gamepad" xml:space="preserve"><value>게임패드</value></data>
@@ -4895,9 +4896,21 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>SteamKit2가 Steam 디포 청크에 사용하는 Zstandard 압축 해제. Oleg Stepanischev가 zstd 라이브러리를 C#으로 이식한 것.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>어시스턴트 연결과 PadForge.exe --mcp 뒤에서 작동하는 Model Context Protocol 서버와 클라이언트이며, Model Context Protocol a Series of LF Projects, LLC에서 제공합니다.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>어시스턴트 연결과 PadForge.exe --mcp 뒤에서 작동하는 Model Context Protocol 서버와 클라이언트이며, Model Context Protocol a Series of LF Projects, LLC에서 제공합니다. Apache 2.0으로 옮기기 전에 이루어진 기여와 바탕이 된 mcpdotnet 코드는 MIT 라이선스를 따릅니다.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK의 기반이 되는 Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions이며, Microsoft에서 제공합니다.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner 참조</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server로 표시되는 오버레이는 RivaTuner SDK의 RTSSSharedMemory.h(라이선스 미공개) 레이아웃으로 기록하며, CapFrameX(MIT)와 RTSSSharedMemoryNET(LGPL-3.0)이 기록하는 방식과 Handheld Companion 및 steam-deck-tools(CC BY-NC-SA 4.0)가 구동하는 방식을 따릅니다. 문서만 참고했으며 코드는 포함하지 않습니다.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>프로그램 서명자 참조</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Automation에 접근을 요청하는 프로그램이나 플러그인의 서명자를 System Informer의 verify.c와 PowerShell의 Authenticode.cs의 단계에 따라 확인했습니다. 문서만 참고했으며 코드는 포함하지 않습니다.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch Controller 참조</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Touch Controller의 방향 패드 정지 중앙, 페이드, Arrange 편집기를 PPSSPP(GPL-2.0-or-later)와 GlassPad(MIT)에서 읽었습니다. 문서로만 참고했으며 GPL 코드는 포함하지 않습니다.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>DirectInput이 HID 게임 컨트롤러를 읽는 방식으로, 상대 축을 이용한 조향과 녹화의 두 번째 리더의 바탕이 됩니다. 문서로만 참고했으며 코드는 포함하지 않습니다.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>파일에 프로그램이 지정되지 않은 Python 플러그인이나 스크립트를 py 런처로 시작하는 방식. 문서로만 참고했으며 코드는 포함하지 않습니다.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader 참조</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL 포크의 Vader 3 및 Vader 3 Pro 모션은 fishchev의 vader-3-pro-gyro(라이선스 미공개)와 openflydigi의 노트(MIT)에서 읽었습니다. 문서만 참고했으며 코드는 포함하지 않습니다.</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(모든 장치)</value></data>
   <data name="Mapping_TouchpadFingerXLeft_Format" xml:space="preserve"><value>터치패드 {0} 손가락 {1} X (왼쪽 절반)</value></data>
   <data name="Mapping_TouchpadFingerXRight_Format" xml:space="preserve"><value>터치패드 {0} 손가락 {1} X (오른쪽 절반)</value></data>
@@ -5560,7 +5573,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box 참조</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>‘Bliss-Box 어댑터 읽기’의 Bliss-Box API는 Bliss-Box LLC의 API Tool(BSD 계열, 무상 재배포)과 DeviceBuddy(소스 공개, Bliss-Box LLC)에서 읽었으며, 버튼 이름은 SteveFox1620의 retroarch-joypad-autoconfig 포크에 있는 Bliss-Box 파일에서, 컨트롤러 팩 체크섬은 libdragon(Unlicense)과 대조했고, PlayStation 컨트롤러 응답은 psx-spx와 Linux psxpad-spi 드라이버(GPL-2.0-or-later)에서 가져왔습니다. 컨트롤러 이름 일부와 지원 관련 참고 사항은 Bliss-Box LLC의 호환성 목록에서 가져왔으며, 어댑터 동작은 해당 펌웨어로 확인했습니다. 문서만 참고했으며 코드는 포함하지 않습니다.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB 장치인 HIDMaestro 컨트롤러를 위한 USB 전송 계층입니다 (Vadym Hrynchyshyn 제작). 대상은 ARM용 Windows의 모든 가상 컨트롤러, 그리고 x64에서는 복합 컨트롤러, Steam Controller (2026), Xbox One S: Full 프로필, Joy-Con Charging Grip 형태입니다. HIDMaestro가 호스트 컨트롤러 드라이버를 포함하고 있으며 이 컨트롤러 중 하나를 처음 만들 때 설치합니다.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB 장치인 HIDMaestro 컨트롤러를 위한 USB 전송 계층입니다 (Vadym Hrynchyshyn 제작). 대상은 Windows on ARM의 모든 가상 컨트롤러, 그리고 x64에서는 복합 컨트롤러, Steam Controller (2026), Xbox One S: Full 프로필, Joy-Con Charging Grip 형태입니다. HIDMaestro가 호스트 컨트롤러 드라이버와 루트 허브 필터 드라이버를 포함하고, 필터는 자체 호스트 컨트롤러의 루트 허브에서만 실행하며, 이 컨트롤러 중 하나를 처음 만들 때 둘 다 설치합니다.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>이 슬롯에서 사용할 면을 선택합니다. 끈 쪽은 행이 숨겨지고 전송도 멈추지만 매핑은 그대로 남아 다시 켜면 복원됩니다.</value>
   </data>
@@ -5748,7 +5761,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>어댑티브 트리거용 GameCube 프리셋 값. Mxater 제작. 사실 확인용으로만 참조.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>DSU 모션 축의 부호. 해당 프로젝트의 UDP 디코더로 확인. 사용자 지정 웹 패드의 컨트롤 크기. Android 오버레이가 화면의 짧은 쪽을 기준으로 재는 방식대로 측정. 문서로만 참고했으며 GPL 코드는 포함하지 않습니다.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>DSU 모션 축의 부호. 해당 프로젝트의 UDP 디코더로 확인. 사용자 지정 웹 패드의 컨트롤 크기. Android 오버레이가 화면의 짧은 쪽을 기준으로 재는 방식대로 측정. Touch Controller의 Arrange 편집기. 컨트롤을 한 번에 하나씩 옮기고 20픽셀부터 터치를 드래그로 세는 방식은 Eden의 오버레이 편집기와 같음. 문서로만 참고했으며 GPL 코드는 포함하지 않습니다.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>우주 시뮬레이션 시작 프로필의 바탕이 된 Elite Dangerous 기본 프리셋. Richard Buckle 제작.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5802,7 +5815,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>호스트 IOCTL을 통한 Bluetooth 연결 해제, XInput의 숨겨진 전원 끄기 및 기능 서수, DualSense 트리거 진동 기본값. 문서로만 참고했으며 GPL 코드는 포함하지 않습니다.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller 프로토콜 참조</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>스와이프 햅틱 틱, 리포트 0x42 버튼 비트, 전원 끄기 명령, 동글 릴레이로, OpenPuck(AGPL-3.0), sc2-research(MIT), steam_controller_tools(GPL-2.0), SteamlessController(MIT)에서 읽었습니다. 문서로만 참고했으며 GPL 및 AGPL 코드는 포함하지 않습니다.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>스와이프 햅틱 틱, 터치패드 틱과 클릭 게인, 각 햅틱 명령이 재생되는 패드, 리포트 0x42 버튼 비트, 전원 끄기 명령, 동글 릴레이로, libvirtualgamepad(MIT), OpenPuck(AGPL-3.0), sc2-research(MIT), sc26re(AGPL-3.0-or-later), steam_controller_tools(GPL-2.0), SteamlessController(MIT)에서 읽었습니다. 문서로만 참고했으며 GPL 및 AGPL 코드는 포함하지 않습니다.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>여섯 가지 데드존 형태. Minimuino 제작. GFDL-1.3-or-later 및 GPL-3.0-or-later, 문서로만 참고했으며 GPL 코드는 포함하지 않습니다.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

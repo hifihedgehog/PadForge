@@ -2932,7 +2932,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup le AnalogSense</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Ditshupiso tsa Bliss-Box</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Phetiso ya USB ka Vadym Hrynchyshyn bakeng sa di-controller tsa HIDMaestro tseo e leng disebediswa tsa USB: controller e nngwe le e nngwe ya virtual ho Windows on ARM, mme ho x64 di-controller tse kopaneng, Steam Controller (2026), profaele ya Xbox One S: Full le mefuta ya Joy-Con Charging Grip. HIDMaestro e na le driver ya yona ya host controller mme e e kenya lekgetlo la pele ha e nngwe ya di-controller tsena e etswa.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Phetiso ya USB ka Vadym Hrynchyshyn bakeng sa di-controller tsa HIDMaestro tseo e leng disebediswa tsa USB: controller e nngwe le e nngwe ya virtual ho Windows on ARM, mme ho x64 di-controller tse kopaneng, Steam Controller (2026), profaele ya Xbox One S: Full le mefuta ya Joy-Con Charging Grip. HIDMaestro e na le driver ya yona ya host controller le driver ya filter ya root hub, e sebedisa filter ho root hub ya host controller ya yona feela, mme e di kenya ka bobedi lekgetlo la pele ha e nngwe ya di-controller tsena e etswa.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Kgetha hore na ke dihalofo dife tsa slot ena tse sebetsang. Ho tima halofo ho pata mela ya yona le ho e thibela ho romela, mme ho boloka dimmapping tsa yona hore ho e bulela hape ho di kgutlise.</value></data>
   <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + Mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
@@ -3083,7 +3083,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Boleng ba di-preset tsa adaptive trigger tsa GameCube, ka Mxater. E badilwe bakeng sa dintlha feela.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Matshwao a axis ya motsamao ya DSU, a hlahlobilweng kgahlanong le decoder ya yona ya UDP, le boholo ba ditaolo tsa web pad e iketselitsweng, bo lekantsweng kgahlanong le lehlakore le lekgutshwane la skrine jwalo ka ha overlay ya yona ya Android e di lekanya. E badilwe e le ditokomane feela, ha ho khoutu ya GPL e romelwang.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Matshwao a axis ya motsamao ya DSU, a hlahlobilweng kgahlanong le decoder ya yona ya UDP, boholo ba ditaolo tsa web pad e iketselitsweng, bo lekantsweng kgahlanong le lehlakore le lekgutshwane la skrine jwalo ka ha overlay ya yona ya Android e di lekanya, le sehlophisi sa Hlophisa sa Touch Controller, se tsamaisang taolo e le nngwe ka nako mme se nka ho ama e le ho hula ho tloha ho di-pixel tse 20, jwalo ka ha sehlophisi sa overlay sa Eden se etsa. E badilwe e le ditokomane feela, ha ho khoutu ya GPL e romelwang.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Di-preset tsa kamehla tsa Elite Dangerous ka mora starter profile ya Space Sim, ka Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -3135,7 +3135,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Ho kgaola kgokahano ya Bluetooth ka IOCTL ya host, di-ordinal tse patilweng tsa XInput tsa ho tima le tsa bokgoni, le boleng ba kamehla ba ho thothomela ha trigger ya DualSense. E badilwe e le ditokomane feela, ha ho khoutu ya GPL e romelwang.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Ditshupiso tsa protocol ya Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Di-tick tsa haptic tsa swipe, di-bit tsa dikonopo tsa report 0x42, taelo ya ho tima, le relay ya dongle, tse badilweng ho tswa ho OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) le SteamlessController (MIT). Ditokomane feela, ha ho khoutu ya GPL kapa AGPL e romelwang.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Di-tick tsa haptic tsa swipe, matla a tick le click a touchpad le hore na taelo e nngwe le e nngwe ya haptic e bapalwa ho pad efe, di-bit tsa dikonopo tsa report 0x42, taelo ya ho tima, le relay ya dongle, tse badilweng ho tswa ho libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) le SteamlessController (MIT). Ditokomane feela, ha ho khoutu ya GPL kapa AGPL e romelwang.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Dibopeho tse tsheletseng tsa deadzone, ka Minimuino. GFDL-1.3-or-later le GPL-3.0-or-later, tse badilweng e le ditokomane feela, ha ho khoutu ya GPL e romelwang.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -4228,7 +4228,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Mapping_MouseTravelCounts_Tooltip" xml:space="preserve"><value>Mouse kapa lebidi le tsamaya hole hakae ho tloha bohareng ho isa pheletsong, ka dipalo tseo e di tlalehang. Nomoro e phahameng e kganna ka nepo e kgolo mme e hloka motsamao o moholo wa letsoho.</value></data>
   <data name="Mapping_MouseTravelCounts_Tooltip_Dpi" xml:space="preserve"><value>Ha DPI ya mouse e behilwe phaneleng ya sesebediswa sa yona, motsamao o boela o bontshwa ka disentimitara.</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Web pad e iketselitsweng e boloka sehlopha ka seng bohole ba sona ho tswa moeling o haufi wa skrine se sephara, jwalo ka ha di-overlay tsa RetroArch di arohanya dihalofo tsa tsona tse pedi. E badilwe e le ditokomane feela, ha ho khoutu ya GPL e romelwang.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Web pad e iketselitsweng e boloka sehlopha ka seng bohole ba sona ho tswa moeling o haufi wa skrine se sephara, jwalo ka ha di-overlay tsa RetroArch di arohanya dihalofo tsa tsona tse pedi, mme melao ya ho ama ya Touch Controller e latela overlay ya yona. E badilwe e le ditokomane feela, ha ho khoutu ya GPL e romelwang.</value></data>
   <data name="About_AurebeshFont" xml:space="preserve"><value>Fonte ya Aurebesh</value></data>
   <data name="About_AurebeshFontDesc" xml:space="preserve"><value>Fonte ya SilvinoR, e tlang ka hara PadForge e sa fetolwa mme e taka sebopeho sa lenaneo ha puo ya sona e le Galactic Basic.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Boloka kopi…</value></data>
@@ -4487,9 +4487,21 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Mapping_MousePosition_Description" xml:space="preserve"><value>Moo pointer e leng teng skrineng sa yona, ho tloha bohareng ba sona kapa moo e neng e le teng ha ho kganna ho qala.</value></data>
   <data name="Mapping_MouseTravel_Description" xml:space="preserve"><value>Mouse e tsamaile hole hakae, e tshwerwe moo letsoho le e tlohelang teng, jwalo ka lebidi.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva le moreki wa Model Context Protocol ka mora kgokahano ya mothusi le PadForge.exe --mcp, ka Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva le moreki wa Model Context Protocol ka mora kgokahano ya mothusi le PadForge.exe --mcp, ka Model Context Protocol a Series of LF Projects, LLC. Dikabelo tse entsweng pele e fallela ho Apache 2.0, le khoutu ya mcpdotnet eo e holileng ho yona, di tlasa MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions le DependencyInjection.Abstractions, tseo MCP C# SDK e ahilweng hodima tsona, ka Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ditshupiso tsa RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Di-overlay tse bontshwang ka RivaTuner Statistics Server, tse ngotsweng ka moralo wa RTSSSharedMemory.h ya RivaTuner SDK (ha ho laesense e phatlaladitsweng) jwalo ka ha CapFrameX (MIT) le RTSSSharedMemoryNET (LGPL-3.0) di o ngola, le jwalo ka ha Handheld Companion le steam-deck-tools (CC BY-NC-SA 4.0) di o sebedisa. Ditokomane feela, ha ho khoutu e romelwang.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Ditshupiso tsa ho saena mananeo</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Hore na ke mang ya saenneng lenaneo le kopang Automation phihlello, kapa plagini, ho hlahlobjwa ho latela mehato ya verify.c ya System Informer le Authenticode.cs ya PowerShell. Ditokomane feela, ha ho khoutu e romelwang.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Ditshupiso tsa Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Bohare bo sa sebetseng ba D-pad ya Touch Controller, ho fela ha yona butle, le sehlophisi sa yona sa Hlophisa, tse badilweng ho tswa ho PPSSPP (GPL-2.0-or-later) le GlassPad (MIT). Ditokomane feela, ha ho khoutu ya GPL e romelwang.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Kamoo DirectInput e balang controller ya dipapadi ya HID ka teng, ka mora ho kganna ka axis e tlalehang motsamao ho ena le sebaka, le ka mora mmadi wa bobedi wa ho rekota. E badilwe e le ditokomane feela, ha ho khoutu e romelwang.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Kamoo plagini kapa skripte ya Python e qalwang ka teng ka py launcher, ha faele ya yona e sa bolele lenaneo. E badilwe e le ditokomane feela, ha ho khoutu e romelwang.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ditshupiso tsa Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Motsamao wa Vader 3 le Vader 3 Pro ho fork ya SDL, ho tswa ho vader-3-pro-gyro ya fishchev (ha ho laesense e phatlaladitsweng) le dintlha tsa openflydigi (MIT). Ditokomane feela, ha ho khoutu e romelwang.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>E a sebetsa.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>E a sebetsa, ka letsoho.</value></data>
   <data name="Plugins_TC_WhatMoves_Both" xml:space="preserve"><value>Di-stick le di-trigger</value></data>
@@ -5255,4 +5267,5 @@ Kopi ya version e fetileng e foldareng ena: {1}</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge e sebedisa HIDMaestro mme ha e sa hloka di-driver tsa kgale: {0}.
 
 Na o batla hore PadForge e di tlose hona jwale? Sena se hloka tumello ya motsamaisi mme se ka nka nakwana.</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
 </root>

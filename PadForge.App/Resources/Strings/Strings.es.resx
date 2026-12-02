@@ -992,7 +992,7 @@ Hay una copia de la versión anterior en esta carpeta: {1}</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Entrada de teclado y ratón por dispositivo</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Un gamepad web personalizado conserva la distancia de cada grupo al borde más cercano de una pantalla más ancha, como los overlays de RetroArch separan sus dos mitades. Leído solo como documentación, no se distribuye código GPL.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Un gamepad web personalizado conserva la distancia de cada grupo al borde más cercano de una pantalla más ancha, como los overlays de RetroArch separan sus dos mitades, y las reglas táctiles del Touch Controller siguen su overlay. Leído solo como documentación, no se distribuye código GPL.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Salida de dispositivo MIDI virtual (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1038,6 +1038,7 @@ Hay una copia de la versión anterior en esta carpeta: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Con derechos de autor</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Términos de uso de Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Varias licencias</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
 
   <!-- ═══ Device Types ═══ -->
   <data name="DeviceType_Gamepad" xml:space="preserve"><value>Gamepad</value></data>
@@ -4895,9 +4896,21 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Descompresión Zstandard que SteamKit2 usa para los fragmentos de depot de Steam, una adaptación a C# de la biblioteca zstd por Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>El servidor y cliente de Model Context Protocol detrás de la conexión de asistentes y de PadForge.exe --mcp, de Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>El servidor y cliente de Model Context Protocol detrás de la conexión de asistentes y de PadForge.exe --mcp, de Model Context Protocol a Series of LF Projects, LLC. Las contribuciones anteriores a su paso a Apache 2.0 y el código de mcpdotnet del que surgió están bajo MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions y DependencyInjection.Abstractions, sobre los que se construye el MCP C# SDK, de Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referencias de RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Los overlays mostrados mediante RivaTuner Statistics Server, escritos con la disposición del RTSSSharedMemory.h del RivaTuner SDK (sin licencia publicada) tal como la escriben CapFrameX (MIT) y RTSSSharedMemoryNET (LGPL-3.0), y tal como la manejan Handheld Companion y steam-deck-tools (CC BY-NC-SA 4.0). Solo documentación, no se incluye código.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Referencias del firmante de programas</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Quién firmó un programa que pide acceso a Automation, o un complemento, comprobado con los pasos de verify.c de System Informer y de Authenticode.cs de PowerShell. Solo documentación, no se incluye código.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Referencias del Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>El centro quieto de la cruceta del Touch Controller, su desvanecimiento y su editor Arrange, leídos de PPSSPP (GPL-2.0-or-later) y GlassPad (MIT). Leído solo como documentación, no se distribuye código GPL.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Cómo DirectInput lee un mando HID, en lo que se basan la dirección con un eje relativo y el segundo lector de una grabación. Leído solo como documentación, no se distribuye código.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Cómo se inicia un complemento o script de Python cuando su archivo no indica ningún programa, mediante el lanzador py. Leído solo como documentación, no se distribuye código.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Referencias del Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>El movimiento del Vader 3 y del Vader 3 Pro en la bifurcación de SDL, a partir de vader-3-pro-gyro de fishchev (sin licencia publicada) y las notas de openflydigi (MIT). Solo documentación, no se incluye código.</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Cualquier dispositivo)</value></data>
   <data name="Mapping_TouchpadFingerXLeft_Format" xml:space="preserve"><value>Touchpad {0} dedo {1} X (mitad izquierda)</value></data>
   <data name="Mapping_TouchpadFingerXRight_Format" xml:space="preserve"><value>Touchpad {0} dedo {1} X (mitad derecha)</value></data>
@@ -5560,7 +5573,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Referencias de Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>La API de Bliss-Box detrás de Leer adaptadores Bliss-Box, leída del API Tool de Bliss-Box LLC (tipo BSD, redistribución gratuita) y de DeviceBuddy (código disponible, Bliss-Box LLC), con los nombres de los botones de los archivos de Bliss-Box del fork de retroarch-joypad-autoconfig de SteveFox1620, las sumas de comprobación del Controller Pak cotejadas con libdragon (Unlicense) y la respuesta del mando de PlayStation de psx-spx y del controlador psxpad-spi de Linux (GPL-2.0-or-later). Los nombres de los mandos y las notas de soporte también proceden de la lista de compatibilidad de Bliss-Box LLC, y el comportamiento de los adaptadores se comprobó con su firmware. Solo documentación, no se incluye código.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transporte USB de Vadym Hrynchyshyn para los controles de HIDMaestro que son dispositivos USB: todos los controles virtuales en Windows en ARM y, en x64, los controles compuestos, el Steam Controller (2026), el perfil Xbox One S: Full y las formas del Joy-Con Charging Grip. HIDMaestro incluye su controlador de host y lo instala la primera vez que se crea uno de estos controles.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transporte USB de Vadym Hrynchyshyn para los controles de HIDMaestro que son dispositivos USB: todos los controles virtuales en Windows on ARM y, en x64, los controles compuestos, el Steam Controller (2026), el perfil Xbox One S: Full y las formas del Joy-Con Charging Grip. HIDMaestro incluye su controlador de host y un controlador de filtro del concentrador raíz, ejecuta el filtro solo en el concentrador raíz de su propio controlador de host e instala ambos la primera vez que se crea uno de estos controles.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Elige qué mitades de esta ranura están activas. Al desactivar una mitad se ocultan sus filas y deja de enviar, pero conserva sus asignaciones para que vuelvan al reactivarla.</value>
   </data>
@@ -5748,7 +5761,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Valores del preajuste GameCube para los gatillos adaptativos, de Mxater. Leído solo para obtener datos.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Signos de los ejes de movimiento DSU, comprobados con su decodificador UDP, y los tamaños de los controles de un gamepad web personalizado, medidos respecto al lado más corto de la pantalla como los mide su overlay para Android. Leído solo como documentación, no se distribuye código GPL.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Signos de los ejes de movimiento DSU, comprobados con su decodificador UDP, los tamaños de los controles de un gamepad web personalizado, medidos respecto al lado más corto de la pantalla como los mide su overlay para Android, y el editor Arrange del Touch Controller, que mueve un control cada vez y cuenta un toque como arrastre a partir de 20 píxeles, como hace el editor de overlays de Eden. Leído solo como documentación, no se distribuye código GPL.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Preajustes predeterminados de Elite Dangerous detrás del perfil inicial Simulación espacial, de Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5802,7 +5815,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>La desconexión Bluetooth mediante IOCTL del host, los ordinales ocultos de XInput para apagado y capacidades, y los valores predeterminados de vibración de gatillos del DualSense. Leído solo como documentación, no se distribuye código GPL.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referencias del protocolo del Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Pulsos de la háptica de deslizamiento, bits de botones del informe 0x42, el comando de apagado y el relé del dongle, leídos de OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) y SteamlessController (MIT). Solo documentación, no se distribuye código GPL ni AGPL.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Pulsos de la háptica de deslizamiento, las ganancias del pulso y del clic del panel táctil y en qué panel suena cada comando háptico, bits de botones del informe 0x42, el comando de apagado y el relé del dongle, leídos de libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) y SteamlessController (MIT). Solo documentación, no se distribuye código GPL ni AGPL.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Las seis formas de zona muerta, de Minimuino. GFDL-1.3-or-later y GPL-3.0-or-later, leído solo como documentación, no se distribuye código GPL.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

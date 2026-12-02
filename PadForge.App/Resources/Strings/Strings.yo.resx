@@ -713,6 +713,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Ẹ̀tọ́ àdàkọ wà</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Àwọn òfin ìlò Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Ọ̀pọ̀ ìwé ìyọ̀nda</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
   <data name="About_HidHide" xml:space="preserve"><value>HidHide</value></data>
@@ -3237,6 +3238,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup àti AnalogSense</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí Bliss-Box</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Ìrìnnà USB láti ọwọ́ Vadym Hrynchyshyn fún àwọn ẹ̀rọ ìdarí HIDMaestro tí ó jẹ́ ẹ̀rọ USB: gbogbo ẹ̀rọ ìdarí àfarawé lórí Windows on ARM, àti lórí x64 àwọn ẹ̀rọ ìdarí àkópọ̀, Steam Controller (2026), profaili Xbox One S: Full àti àwọn oríṣi Joy-Con Charging Grip. HIDMaestro gbé awakọ̀ host controller rẹ̀ àti awakọ̀ àsẹ́ root hub, ó ń ṣiṣẹ́ àsẹ́ náà lórí root hub ti host controller tirẹ̀ nìkan, ó sì ń fi méjèèjì sórí ẹ̀rọ ní ìgbà àkọ́kọ́ tí a bá ṣẹ̀dá ọ̀kan nínú àwọn ẹ̀rọ ìdarí wọ̀nyí.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Yan àwọn ìdajì àyè yìí tí ń ṣiṣẹ́. Pípa ìdajì kan ń fi àwọn ìlà rẹ̀ pamọ́, ó sì ń dá a dúró láti ránṣẹ́, ó sì ń pa àwọn ìsopọ̀ rẹ̀ mọ́ kí títan án padà lè dá wọn padà.</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Máòsì nìkan</value>
@@ -3387,6 +3389,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Àwọn iye ètò adaptive trigger GameCube, láti ọwọ́ Mxater. A kà á fún òtítọ́ nìkan.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Àwọn àmì ákísì ìṣípòpadà DSU, tí a ṣàyẹ̀wò pẹ̀lú olùtúmọ̀ UDP rẹ̀, ìwọ̀n àwọn ìdarí pádì wẹ́ẹ̀bù àdáni, tí a wọ̀n ní ìfiwéra pẹ̀lú ẹ̀gbẹ́ kúkúrú ìbòjú bí overlay Android rẹ̀ ṣe ń wọ̀n wọ́n, àti olóòtú Arrange ti Ẹ̀rọ ìdarí ìfọwọ́kàn, tí ó ń sún ìdarí kan ṣoṣo ní àkókò kan, tí ó sì ń ka ìfọwọ́kàn sí fífà láti píksẹ́lì 20, bí olóòtú overlay ti Eden ṣe ń ṣe. A kà á gẹ́gẹ́ bí ìwé àlàyé nìkan, kò sí kóòdù GPL kankan tí a fi sínú rẹ̀.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Àwọn ètò àìyípadà Elite Dangerous lẹ́yìn profaili ìbẹ̀rẹ̀ Space Sim, láti ọwọ́ Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -3427,6 +3430,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí SpaceMouse</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí ìlànà Steam Controller</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Àwọn tick haptic swipe, agbára tick àti click touchpad àti pádì tí àṣẹ haptic kọ̀ọ̀kan ń dún lé lórí, àwọn bit bọ́tìnnì report 0x42, àṣẹ ìpanápá, àti relay dongle, tí a kà láti libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), àti SteamlessController (MIT). Ìwé àlàyé nìkan, kò sí kóòdù GPL tàbí AGPL kankan tí a fi sínú rẹ̀.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Àwọn ìrísí deadzone mẹ́fà, láti ọwọ́ Minimuino. GFDL-1.3-or-later àti GPL-3.0-or-later, a kà á gẹ́gẹ́ bí ìwé àlàyé nìkan, kò sí kóòdù GPL kankan nínú rẹ̀.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -4375,7 +4379,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="About_FlydigiApex4Linux" xml:space="preserve"><value>flydigi-apex4-linux</value></data>
   <data name="Common_Apply" xml:space="preserve"><value>Lò ó</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pádì wẹ́ẹ̀bù àdáni máa ń pa ìjìnnà ẹgbẹ́ àwọn ìdarí kọ̀ọ̀kan mọ́ sí etí tí ó súnmọ́ ọ jù lọ lórí ìbòjú tí ó fẹ̀ jù, bí àwọn overlay RetroArch ṣe ń sún ìdajì wọn méjèèjì. A kà á gẹ́gẹ́ bí ìwé àlàyé nìkan, kò sí kóòdù GPL kankan tí a fi sínú rẹ̀.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pádì wẹ́ẹ̀bù àdáni máa ń pa ìjìnnà ẹgbẹ́ àwọn ìdarí kọ̀ọ̀kan mọ́ sí etí tí ó súnmọ́ ọ jù lọ lórí ìbòjú tí ó fẹ̀ jù, bí àwọn overlay RetroArch ṣe ń sún ìdajì wọn méjèèjì, àwọn òfin ìfọwọ́kàn Ẹ̀rọ ìdarí ìfọwọ́kàn sì ń tẹ̀lé overlay RetroArch. A kà á gẹ́gẹ́ bí ìwé àlàyé nìkan, kò sí kóòdù GPL kankan tí a fi sínú rẹ̀.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Fi ẹ̀dà kan pamọ́…</value></data>
   <data name="Settings_ThemeSaveCopyTip" xml:space="preserve"><value>Kọ àwòṣe tí a yàn sínú fáìlì tí o lè yí padà tàbí pín.</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Ṣàtúnṣe àwòṣe</value></data>
@@ -4681,9 +4685,21 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Devices_MouseDpi" xml:space="preserve"><value>DPI máòsì</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>Iye tí máòsì yìí ń ròyìn fún ínṣì kọ̀ọ̀kan tí ó bá rìn, bí sọ́fítíwía olùṣe rẹ̀ ṣe ṣètò rẹ̀.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Sáfà àti oníbàárà Model Context Protocol tí ó wà lẹ́yìn ìsopọ̀ olùrànlọ́wọ́ àti PadForge.exe --mcp, láti ọwọ́ Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Sáfà àti oníbàárà Model Context Protocol tí ó wà lẹ́yìn ìsopọ̀ olùrànlọ́wọ́ àti PadForge.exe --mcp, láti ọwọ́ Model Context Protocol a Series of LF Projects, LLC. Àwọn ìdásí tí a ṣe kí ó tó kó lọ sí Apache 2.0, àti kóòdù mcpdotnet tí ó ti inú rẹ̀ dàgbà, wà lábẹ́ MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions àti DependencyInjection.Abstractions, tí a kọ́ MCP C# SDK lé lórí, láti ọwọ́ Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Àwọn overlay tí a ń fihàn nípasẹ̀ RivaTuner Statistics Server, tí a kọ ní ìlànà ìtò RTSSSharedMemory.h ti RivaTuner SDK (kò sí ìwé ìyọ̀nda tí a tẹ̀ jáde) bí CapFrameX (MIT) àti RTSSSharedMemoryNET (LGPL-3.0) ṣe ń kọ ọ́, àti bí Handheld Companion àti steam-deck-tools (CC BY-NC-SA 4.0) ṣe ń lò ó. Ìwé àlàyé nìkan, kò sí kóòdù tí a fi sínú rẹ̀.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí olùbuwọ́lù ètò</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Ẹni tí ó buwọ́ lu ètò tí ó ń béèrè ààyè lọ́wọ́ Ìṣiṣẹ́ aládàáṣe, tàbí ohun ìfikún kan, ni a ń ṣàyẹ̀wò ní ìbámu pẹ̀lú àwọn ìgbésẹ̀ verify.c ti System Informer àti Authenticode.cs ti PowerShell. Ìwé àlàyé nìkan, kò sí kóòdù tí a fi sínú rẹ̀.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí Ẹ̀rọ ìdarí ìfọwọ́kàn</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Àárín D-pad Ẹ̀rọ ìdarí ìfọwọ́kàn tí kò tẹ ìhà kankan, bí ó ṣe ń parẹ́ díẹ̀díẹ̀, àti olóòtú Arrange rẹ̀, tí a kà láti PPSSPP (GPL-2.0-or-later) àti GlassPad (MIT). Ìwé àlàyé nìkan, kò sí kóòdù GPL kankan tí a fi sínú rẹ̀.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Bí DirectInput ṣe ń ka ẹ̀rọ ìdarí eré HID, èyí tí ó wà lẹ́yìn ìdarí pẹ̀lú ákísì tí ń rìn ní ìfiwéra àti olùkà kejì ti gbígbà sílẹ̀. A kà á gẹ́gẹ́ bí ìwé àlàyé nìkan, kò sí kóòdù kankan tí a fi sínú rẹ̀.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Bí a ṣe ń bẹ̀rẹ̀ ohun ìfikún tàbí ìwé àṣẹ Python nípasẹ̀ py launcher nígbà tí fáìlì rẹ̀ kò dárúkọ ètò kankan. A kà á gẹ́gẹ́ bí ìwé àlàyé nìkan, kò sí kóòdù kankan tí a fi sínú rẹ̀.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Ìṣípòpadà Vader 3 àti Vader 3 Pro nínú fork SDL, láti inú vader-3-pro-gyro ti fishchev (kò sí ìwé ìyọ̀nda tí a tẹ̀ jáde) àti àwọn àkọsílẹ̀ openflydigi (MIT). Ìwé àlàyé nìkan, kò sí kóòdù tí a fi sínú rẹ̀.</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Ìṣàfilọ́lẹ̀</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Bóyá àwọn ẹ̀rọ ìdarí àfarawé ṣẹ̀ṣẹ̀ tàn tàbí kú, láti ọ̀nà àbùjá tàbí macro kan.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>{0} ni ó fi kún un.</value></data>

@@ -1784,7 +1784,7 @@
   <data name="Mapping_MouseSpeedX" xml:space="preserve"><value>Mouse ntɛmpɛ X</value></data>
   <data name="Mapping_MouseSpeedY" xml:space="preserve"><value>Mouse ntɛmpɛ Y</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Web pad a wo ankasa ayɛ no ma kuw biara kura ne kwan ntam ne screen ano a ɛbɛn no wɔ screen a ɛtrɛw sen no so, sɛnea RetroArch overlays no twe wɔn fã abien no. Yɛkenkan no sɛ nkyerɛkyerɛmu nko ara, GPL code biara nni mu.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Web pad a wo ankasa ayɛ no ma kuw biara kura ne kwan ntam ne screen ano a ɛbɛn no wɔ screen a ɛtrɛw sen no so, sɛnea RetroArch overlays no twe wɔn fã abien no, na Touch Controller no touch mmara di RetroArch overlay no akyi. Yɛkenkan no sɛ nkyerɛkyerɛmu nko ara, GPL code biara nni mu.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Kora sɛso bi…</value></data>
   <data name="Settings_ThemeSaveCopyTip" xml:space="preserve"><value>Kyerɛw ahosu nhyehyɛe a wopawee no gu fael bi a wubetumi asesa anaa wode akyɛ afoforo mu.</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Sesa ahosu nhyehyɛe</value></data>
@@ -2100,7 +2100,7 @@
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>Daa</value></data>
   <data name="Mapping_MouseTravelSteerInput_Tooltip" xml:space="preserve"><value>Button a ɛma mouse no kanyan steering no, wɔ device biara a ɛwɔ slot yi mu so. Sɛ wompaw biara a, mouse no kanyan steering no daa.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol server ne client a ɛwɔ assistant nkitahodi ne PadForge.exe --mcp akyi, a Model Context Protocol a Series of LF Projects, LLC na wɔyɛe.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol server ne client a ɛwɔ assistant nkitahodi ne PadForge.exe --mcp akyi, a Model Context Protocol a Series of LF Projects, LLC na wɔyɛe. Mmoa a wɔde mae ansa na ɛrekɔ Apache 2.0 so, ne mcpdotnet code a efi mu bae no, wɔ MIT ase.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ne DependencyInjection.Abstractions, a wɔde MCP C# SDK no si so, a Microsoft na ɔyɛe.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Ɛreyɛ adwuma.</value></data>
@@ -2537,4 +2537,7 @@
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge de HIDMaestro di dwuma na enhia driver dedaw no bio: {0}.
 
 Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye bere kakra.</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
 </root>

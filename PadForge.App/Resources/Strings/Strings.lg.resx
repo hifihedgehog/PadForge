@@ -2074,7 +2074,7 @@
   <data name="About_FlydigiApex4Linux" xml:space="preserve"><value>flydigi-apex4-linux</value></data>
   <data name="Common_Apply" xml:space="preserve"><value>Kozesa</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pad ey'oku mukutu gy'otegese ekuuma buli kibinja ky'ebisumuluzo ku bbanga lye limu okuva ku mabbali agakiri okumpi ku ssirini engazi, nga RetroArch bw'eseetula ebitundu byayo ebibiri eby'ebifuga ebiri ku ssirini. Yasomebwa ng'ebiwandiiko byokka, tewali koodi ya GPL eweerezebwa.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pad ey'oku mukutu gy'otegese ekuuma buli kibinja ky'ebisumuluzo ku bbanga lye limu okuva ku mabbali agakiri okumpi ku ssirini engazi, nga RetroArch bw'eseetula ebitundu byayo ebibiri eby'ebifuga ebiri ku ssirini, era amateeka g'okukoma ku Touch Controller gagoberera ebifuga byayo ebiri ku ssirini. Yasomebwa ng'ebiwandiiko byokka, tewali koodi ya GPL eweerezebwa.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Tereka kkopi…</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Longoosa endabika</value></data>
   <data name="Settings_ThemeRemoveTip" xml:space="preserve"><value>Ggyawo ku lukalala. Fayiro esigala w’eri.</value></data>
@@ -2433,7 +2433,7 @@
   <data name="Mapping_MouseTravelCounts_Unit" xml:space="preserve"><value>emitendera</value></data>
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>Bulijjo</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva ne kasitoma wa Model Context Protocol ebiri emabega w'okuyunga omuyambi ne PadForge.exe --mcp, okuva eri Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva ne kasitoma wa Model Context Protocol ebiri emabega w'okuyunga omuyambi ne PadForge.exe --mcp, okuva eri Model Context Protocol a Series of LF Projects, LLC. Ebyayambibwako nga tennaba kukyusibwa kudda ku Apache 2.0, ne koodi ya mcpdotnet gye yava, biri wansi wa MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ne DependencyInjection.Abstractions, MCP C# SDK kw'ezimbiddwa, okuva eri Microsoft.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Ssaako Akabonero mu Kukwata</value></data>
@@ -2942,4 +2942,8 @@
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ekozesa HIDMaestro era tekyetaaga driver enkadde: {0}.
 
 Oyagala PadForge ziggyeemu kati? Kino kyetaaga olukusa lwa administrator era kiyinza okutwala akaseera.</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Engeri plugin oba script ya Python gy'etandikibwamu fayiro yaayo bw'etayogera ku pulogulaamu yonna, nga eyita mu py launcher. Yasomebwa ng'ebiwandiiko byokka, tewali koodi eweerezebwa.</value></data>
 </root>

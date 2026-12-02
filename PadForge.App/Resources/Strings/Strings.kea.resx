@@ -920,6 +920,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Ku direitus di autor</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Termus di uzu di Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Váriu lisensa</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Motor di komandu HID virtual na modu di uzuáriu (ta sustitui ViGEmBus i vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4176,7 +4177,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Referénsias di Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>API di Bliss-Box pa trás di Lê adaptadoris Bliss-Box, lidu di API Tool di Bliss-Box LLC (stilu BSD, redistribuison grátis) i DeviceBuddy (kódigu disponível, Bliss-Box LLC), ku nómis di botãu di fixerus Bliss-Box na fork retroarch-joypad-autoconfig di SteveFox1620, checksums di Controller Pak konferidu ku libdragon (Unlicense), i resposta di komandu PlayStation di psx-spx i driver psxpad-spi di Linux (GPL-2.0-or-later). Nómis di komandu i notas di suporti tanbe ta ben di lista di kompatibilidadi di Bliss-Box LLC, i kumportamentu di adaptadoris foi konferidu ku se firmware. Só dokumentason, nenhun kódigu ka ta bai djuntu.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transporti USB pa Vadym Hrynchyshyn pa komandus HIDMaestro ki é dispozitivus USB: tudu komandu virtual na Windows on ARM, i na x64 komandus kompostu, Steam Controller (2026), perfil Xbox One S: Full i formas Joy-Con Charging Grip. HIDMaestro ta leba se driver di kontrolador host i ta instala-l purmeru bes ki un di es komandus kriadu.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transporti USB pa Vadym Hrynchyshyn pa komandus HIDMaestro ki é dispozitivus USB: tudu komandu virtual na Windows on ARM, i na x64 komandus kompostu, Steam Controller (2026), perfil Xbox One S: Full i formas Joy-Con Charging Grip. HIDMaestro ta leba se driver di kontrolador host i se driver di filtru di root hub, ta poi filtru ta kori só na root hub di se próprio kontrolador host, i ta instala es dos purmeru bes ki un di es komandus kriadu.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Skodje kal metadi di es slot ki sta ativu. Disliga un metadi ta skondi se linhas i ta para-l di manda, i ta manti se mapeamentus pa liga-l otu bes ta restaura-s.</value></data>
   <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve">
     <value>Tekladu + Mouse</value>
@@ -4344,7 +4345,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Valoris di preset di gatilhu adaptativu di GameCube, pa Mxater. Lidu só pa fatus.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Sinais di eixu di muvimentu DSU, konferidu ku se dekodifikador UDP, i tamanhus di kontrolu di un komandu web personalizadu, medidu ku ladu más kurtu di ekrã suma se overlay di Android ta medi-s. Lidu só suma dokumentason, nenhun kódigu GPL ka ta bai djuntu.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Sinais di eixu di muvimentu DSU, konferidu ku se dekodifikador UDP, i tamanhus di kontrolu di un komandu web personalizadu, medidu ku ladu más kurtu di ekrã suma se overlay di Android ta medi-s, i editor Arrange di Touch Controller, ki ta muda un kontrolu di kada bes i ta konta un toki suma arrastu a partir di 20 píxel, suma editor di overlay di Eden ta faze. Lidu só suma dokumentason, nenhun kódigu GPL ka ta bai djuntu.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Presets padrãu di Elite Dangerous pa trás di perfil di partida Simulador spasial, pa Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -4398,7 +4399,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Kéda di ligason Bluetooth pa IOCTL di host, ordinais skondidu di disliga i di kapasidadis di XInput, i valoris padrãu di vibrason di gatilhu di DualSense. Lidu só suma dokumentason, nenhun kódigu GPL ka ta bai djuntu.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referénsias di protokolu di Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tiks háptiku di swipe, bits di botãu di relatóriu 0x42, kumandu di disliga i relay di dongle, lidu di OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) i SteamlessController (MIT). Só dokumentason, nenhun kódigu GPL o AGPL ka ta bai djuntu.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tiks háptiku di swipe, ganhus di tik i di klik di touchpad i na kal pad kada kumandu háptiku ta toka, bits di botãu di relatóriu 0x42, kumandu di disliga i relay di dongle, lidu di libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) i SteamlessController (MIT). Só dokumentason, nenhun kódigu GPL o AGPL ka ta bai djuntu.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Seis forma di zona morta, pa Minimuino. GFDL-1.3-or-later i GPL-3.0-or-later, lidu só suma dokumentason, nenhun kódigu GPL ka ta bai djuntu.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -5238,7 +5239,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="About_ArcadeIoRefs" xml:space="preserve"><value>Referénsias di I/O di arcade</value></data>
   <data name="About_ArcadeIoRefsDesc" xml:space="preserve"><value>Protokolus pa trás di drivers di fork di SDL pa plakas di I/O di arcade di Namco i Konami i plakas JVS, lidu di arcade-docs (WTFPL), bemanitools (Unlicense), Dolphin (GPL-2.0-or-later), ITAIKO-firmware (MIT), JoypadOS (Apache-2.0), jvsio (BSD-3-Clause), MAME (BSD-3-Clause), OpenITG (lisensa StepMania), p4io-mdxfdrv (GPL-3.0), RPCS3 (GPL-2.0) i TaikoZucchini (MIT). Só dokumentason, nenhun kódigu ka ta bai djuntu.</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Un komandu web personalizadu ta guarda distánsia di kada grupu di kontrolus pa borda di ekran más pertu na un ekran más largu, sima overlays di RetroArch ta muda ses dós metadi. Lidu só sima dokumentason, nenhun kódigu GPL ka ta bai djuntu.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Un komandu web personalizadu ta guarda distánsia di kada grupu di kontrolus pa borda di ekran más pertu na un ekran más largu, sima overlays di RetroArch ta muda ses dós metadi, i régras di toki di Touch Controller ta sigi se overlay. Lidu só sima dokumentason, nenhun kódigu GPL ka ta bai djuntu.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Referénsias di mira i di lupa</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Krus i si pontu di CSGOCrosshair di Skarbo (sen lisensa publikadu), Sírkulu, stilus di imajen i di kontornu di Crosshair-Overlay (MIT), i Lenti i zoom di ekran interu di lupa di Windows-classic-samples di Microsoft (MIT). Só dokumentason, nenhun kódigu ka ta bai djuntu.</value></data>
   <data name="About_SInputRefs" xml:space="preserve"><value>Referénsias di SInput</value></data>
@@ -5527,9 +5528,21 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>Ponteru IR X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>Ponteru IR Y</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Servidor i klienti di Model Context Protocol ki sta pa trás di konekson ku asistenti i di PadForge.exe --mcp, di Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Servidor i klienti di Model Context Protocol ki sta pa trás di konekson ku asistenti i di PadForge.exe --mcp, di Model Context Protocol a Series of LF Projects, LLC. Kontribuisons fetu antis di se mudansa pa Apache 2.0, i kódigu di mcpdotnet di undi el nase, sta sob MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions i DependencyInjection.Abstractions, ki MCP C# SDK ta konstruídu riba es, di Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referénsias di RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Overlays mostradu pa RivaTuner Statistics Server, skrebedu na formatu di RTSSSharedMemory.h di RivaTuner SDK (sen lisensa publikadu) sima CapFrameX (MIT) i RTSSSharedMemoryNET (LGPL-3.0) ta skrebe-l, i sima Handheld Companion i steam-deck-tools (CC BY-NC-SA 4.0) ta manda-l. Só dokumentason, nenhun kódigu ka ta bai djuntu.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Referénsias di asinanti di programa</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Kenha ki asina un programa ki ta pidi Automation asesu, o un plugin, konferidu na pasus di verify.c di System Informer i di Authenticode.cs di PowerShell. Só dokumentason, nenhun kódigu ka ta bai djuntu.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Referénsias di Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Meiu paradu di D-pad di Touch Controller, se dizaparesimentu i se editor Arrange, lidu di PPSSPP (GPL-2.0-or-later) i GlassPad (MIT). Só dokumentason, nenhun kódigu GPL ka ta bai djuntu.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Modi ki DirectInput ta lé un komandu di jogu HID, pa trás di diresãu ku un eixu relativu i di sugundu leitor di un gravason. Lidu só suma dokumentason, nenhun kódigu ka ta bai djuntu.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Modi ki un plugin o un script di Python ta kumesa óra ki se fixeru ka ta nomia nenhun programa, atravês di py launcher. Lidu só suma dokumentason, nenhun kódigu ka ta bai djuntu.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Referénsias di Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Muvimentu di Vader 3 i di Vader 3 Pro na fork di SDL, di vader-3-pro-gyro di fishchev (sen lisensa publikadu) i di notas di openflydigi (MIT). Só dokumentason, nenhun kódigu ka ta bai djuntu.</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Sobreposison di dispozitivu dizkonektadu</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Sobreposison di dispozitivu konektadu</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Sobreposison di dispozitivu ka mapiadu</value></data>

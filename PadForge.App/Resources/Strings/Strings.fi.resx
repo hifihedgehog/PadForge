@@ -1448,7 +1448,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Laitekohtainen näppäimistö- ja hiirisyöte</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Mukautettu web-ohjain säilyttää kunkin ryhmän etäisyyden lähimmästä reunasta leveämmällä näytöllä, kuten RetroArch-ohjelman peitteet siirtävät kaksi puoliskoaan erilleen. Käytetty vain dokumentaationa, GPL-koodia ei toimiteta.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Mukautettu web-ohjain säilyttää kunkin ryhmän etäisyyden lähimmästä reunasta leveämmällä näytöllä, kuten RetroArch-ohjelman peitteet siirtävät kaksi puoliskoaan erilleen, ja Touch Controller -ohjaimen kosketussäännöt seuraavat sen peitettä. Käytetty vain dokumentaationa, GPL-koodia ei toimiteta.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Virtuaalisten MIDI-laitteiden lähtö (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1502,6 +1502,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Tekijänoikeuden suojaama</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonianin käyttöehdot</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Useita lisenssejä</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Käyttäjätilassa toimiva virtuaalisten HID-ohjainten moottori (korvaa ViGEmBus- ja vJoy-ajurit).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4570,9 +4571,21 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Zstandard-purku, jota SteamKit2 käyttää Steamin depot-paloihin. C#-siirros zstd-kirjastosta, tekijä Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol -palvelin ja -asiakas avustajayhteyden ja komennon PadForge.exe --mcp takana, tekijä Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol -palvelin ja -asiakas avustajayhteyden ja komennon PadForge.exe --mcp takana, tekijä Model Context Protocol a Series of LF Projects, LLC. Ennen siirtymistä Apache 2.0 -lisenssiin tehdyt kontribuutiot ja mcpdotnet-koodi, josta se kasvoi, ovat MIT-lisenssin alaisia.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ja DependencyInjection.Abstractions, joihin MCP C# SDK perustuu, tekijä Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner-viitteet</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server -ohjelman kautta näytetyt peitteet, kirjoitettu RivaTuner SDK:n RTSSSharedMemory.h-tiedoston (lisenssiä ei julkaistu) rakenteen mukaan, kuten CapFrameX (MIT) ja RTSSSharedMemoryNET (LGPL-3.0) sen kirjoittavat ja kuten Handheld Companion ja steam-deck-tools (CC BY-NC-SA 4.0) sitä ohjaavat. Vain dokumentaatio, koodia ei toimiteta.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Ohjelman allekirjoittajan viitteet</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Automation-toiminnolta käyttöoikeutta pyytävän ohjelman tai laajennuksen allekirjoittaja, tarkistettu System Informerin verify.c-tiedoston ja PowerShell-ohjelman Authenticode.cs-tiedoston vaiheiden mukaan. Vain dokumentaatio, koodia ei toimiteta.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch Controller -viitteet</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Touch Controller -ohjaimen suuntanäppäimen paikallaan pysyvä keskikohta, sen häivytys ja sen Arrange-muokkain, luettu lähteistä PPSSPP (GPL-2.0-or-later) ja GlassPad (MIT). Käytetty vain dokumentaationa, GPL-koodia ei toimiteta.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Miten DirectInput lukee HID-peliohjaimen, suhteellisella akselilla ohjaamisen ja tallenteen toisen lukijan taustalla. Käytetty vain dokumentaationa, koodia ei toimiteta.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Miten Python-laajennus tai -skripti käynnistetään py-käynnistimen kautta, kun sen tiedosto ei nimeä ohjelmaa. Käytetty vain dokumentaationa, koodia ei toimiteta.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader -viitteet</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL-haarukan Vader 3- ja Vader 3 Pro -ohjainten liike, lähteistä fishchevin vader-3-pro-gyro (lisenssiä ei julkaistu) ja openflydigin muistiinpanot (MIT). Vain dokumentaatio, koodia ei toimiteta.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Dokumentaatio Wii-pariliitoksen menettelystä, kaiuttimen ADPCM-koodauksesta, Wii Remote -ohjaimen vaaka- ja pystyasennoista, sauvan rajausmallista ja sen tallennusmuodosta sekä gyron akselikäytännöstä. Käytetty vain dokumentaationa, GPL-koodia ei toimiteta.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5605,7 +5618,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box-viitteet</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>Lue Bliss-Box-sovittimet -toiminnon taustalla oleva Bliss-Box API, luettu Bliss-Box LLC:n API Tool -työkalusta (BSD-tyyppinen, vapaasti jaettavissa maksutta) ja DeviceBuddy-ohjelmasta (lähdekoodi saatavilla, Bliss-Box LLC), painikkeiden nimet SteveFox1620-käyttäjän retroarch-joypad-autoconfig-haaran Bliss-Box-tiedostoista, Controller Pak -tarkistussummat tarkistettu libdragon-kirjastoa (Unlicense) vasten sekä PlayStation-ohjaimen vastaus lähteistä psx-spx ja Linux-ytimen psxpad-spi-ajuri (GPL-2.0-or-later). Ohjainten nimet ja tukitiedot ovat peräisin myös Bliss-Box LLC:n yhteensopivuusluettelosta, ja sovittimien toiminta on tarkistettu niiden laiteohjelmistoa vasten. Vain dokumentaatio, koodia ei toimiteta.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB-siirto HIDMaestro-ohjaimille, jotka ovat USB-laitteita: kaikki virtuaaliohjaimet Windows on ARM -järjestelmässä sekä x64-järjestelmässä yhdistelmäohjaimet, Steam Controller (2026), Xbox One S: Full -profiili ja Joy-Con Charging Grip -muodot, tekijä Vadym Hrynchyshyn. HIDMaestro sisältää isäntäohjainajurin ja asentaa sen, kun ensimmäinen tällainen ohjain luodaan.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB-siirto HIDMaestro-ohjaimille, jotka ovat USB-laitteita: kaikki virtuaaliohjaimet Windows on ARM -järjestelmässä sekä x64-järjestelmässä yhdistelmäohjaimet, Steam Controller (2026), Xbox One S: Full -profiili ja Joy-Con Charging Grip -muodot, tekijä Vadym Hrynchyshyn. HIDMaestro sisältää isäntäohjainajurin ja juurikeskittimen suodinajurin, ajaa suodinta vain oman isäntäohjaimensa juurikeskittimessä ja asentaa molemmat, kun ensimmäinen tällainen ohjain luodaan.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Valitse, mitkä tämän paikan puoliskot ovat käytössä. Puoliskon poistaminen käytöstä piilottaa sen rivit ja estää sitä lähettämästä, mutta säilyttää sen määritykset, joten uudelleen käyttöön ottaminen palauttaa ne.</value>
   </data>
@@ -5793,7 +5806,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>GameCube-tyylisten mukautuvien liipaisimien esiasetusarvot, tekijä Mxater. Luettu vain tietoja varten.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>DSU-liikeakselien etumerkit, tarkistettu sen UDP-dekooderia vasten, sekä mukautetun web-ohjaimen ohjainten koot, mitattuna näytön lyhyempää sivua vasten kuten sen Android-peite ne mittaa. Käytetty vain dokumentaationa, GPL-koodia ei toimiteta.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>DSU-liikeakselien etumerkit, tarkistettu sen UDP-dekooderia vasten, sekä mukautetun web-ohjaimen ohjainten koot, mitattuna näytön lyhyempää sivua vasten kuten sen Android-peite ne mittaa, sekä Touch Controller -ohjaimen Arrange-muokkain, joka siirtää yhtä ohjainta kerrallaan ja laskee kosketuksen vedoksi 20 pikselin jälkeen, kuten Eden-ohjelman peiteeditori. Käytetty vain dokumentaationa, GPL-koodia ei toimiteta.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Elite Dangerous -pelin oletusesiasetukset Avaruussimulaattori-aloitusprofiilin taustalla, tekijä Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5847,7 +5860,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Bluetooth-yhteyden katkaisu isännän IOCTL-kutsulla, XInput-kirjaston piilotetut virrankatkaisu- ja ominaisuusjärjestysnumerot sekä DualSense-ohjaimen liipaisinvärinän oletukset. Käytetty vain dokumentaationa, GPL-koodia ei toimiteta.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller -protokollan viitteet</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Pyyhkäisyhaptiikan naksahdukset, raportin 0x42 painikebitit, virrankatkaisukomento ja sovittimen välitys, luettu lähteistä OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) ja SteamlessController (MIT). Vain dokumentaatio, GPL- tai AGPL-koodia ei toimiteta.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Pyyhkäisyhaptiikan naksahdukset, kosketuslevyn naksahdus- ja napsautusvahvistukset ja se, millä levyllä kukin haptiikkakomento soi, raportin 0x42 painikebitit, virrankatkaisukomento ja sovittimen välitys, luettu lähteistä libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ja SteamlessController (MIT). Vain dokumentaatio, GPL- tai AGPL-koodia ei toimiteta.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Kuusi kuolleen alueen muotoa, tekijä Minimuino. GFDL-1.3-or-later ja GPL-3.0-or-later, käytetty vain dokumentaationa, GPL-koodia ei toimiteta.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

@@ -2384,7 +2384,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="About_FlydigiApex4Linux" xml:space="preserve"><value>flydigi-apex4-linux</value></data>
   <data name="Common_Apply" xml:space="preserve"><value>Hoʻohana</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Mālama kēlā me kēia hui pihi o kahi pad pūnaewele i hana ʻia e ka mea hoʻohana i kona mamao mai ka lihi kokoke loa o ka pale ākea aʻe, e like me ka neʻe ʻana o nā ʻāpana ʻelua o nā overlay o RetroArch. Heluhelu ʻia ma ke ʻano palapala kuhikuhi wale nō, ʻaʻohe code GPL i hoʻouna ʻia.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Mālama kēlā me kēia hui pihi o kahi pad pūnaewele i hana ʻia e ka mea hoʻohana i kona mamao mai ka lihi kokoke loa o ka pale ākea aʻe, e like me ka neʻe ʻana o nā ʻāpana ʻelua o nā overlay o RetroArch, a hahai nā lula pā o ka Touch Controller i kona overlay. Heluhelu ʻia ma ke ʻano palapala kuhikuhi wale nō, ʻaʻohe code GPL i hoʻouna ʻia.</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Hoʻopuka hāmeʻa MIDI virtual (Windows MIDI Services).</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Mālama i kope…</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Hoʻoponopono i ke kumuhana</value></data>
@@ -2820,7 +2820,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Mapping_MouseMotionY" xml:space="preserve"><value>Neʻe ʻiole Y</value></data>
   <data name="Mapping_IrPointerSensitivity" xml:space="preserve"><value>ʻEleu</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Ka server a me ka client Model Context Protocol ma hope o ka hoʻopili kōkua AI a me PadForge.exe --mcp, na Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Ka server a me ka client Model Context Protocol ma hope o ka hoʻopili kōkua AI a me PadForge.exe --mcp, na Model Context Protocol a Series of LF Projects, LLC. Aia nā hāʻawi i hana ʻia ma mua o kona neʻe ʻana i Apache 2.0, a me ke code mcpdotnet i ulu mai ai ʻo ia, ma lalo o MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions a me DependencyInjection.Abstractions, kahi i kūkulu ʻia ai ka MCP C# SDK, na Microsoft.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>E holo ana.</value></data>
@@ -3328,4 +3328,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Pale uhi o ka hāmeʻa i hoʻopili ʻia</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ka inoa o kekahi hāmeʻa i hoʻonohonoho ʻia a me nā controller virtual āna e hoʻokele ai, ke hoʻopili ʻia ʻo ia.</value></data>
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Ua hōʻole ʻo Windows i ka driver USB o PadForge ma kēia PC, a ʻaʻole hoʻi i lawe ka driver WinUSB ponoʻī o Windows i ka controller.</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
 </root>

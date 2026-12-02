@@ -834,6 +834,7 @@ Kopi ya verisiyo ibanza iri muri ubu bubiko: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Ifite uburenganzira bw'umwanditsi</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Amabwiriza yo gukoresha ya Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Impushya nyinshi</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Moteri ya kontorola za HID za virtual ikora muri user mode (isimbura ViGEmBus na vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -2738,6 +2739,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup na AnalogSense</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Uburyo bwo kohereza bwa USB bwakozwe na Vadym Hrynchyshyn ku kontorola za HIDMaestro ziri ibikoresho bya USB: buri kontorola y'ikoranabuhanga kuri Windows on ARM, no kuri x64 kontorola zikomatanyije, Steam Controller (2026), profili ya Xbox One S: Full n'imiterere ya Joy-Con Charging Grip. HIDMaestro izana driver yayo ya host controller na driver ya filter ya root hub, ikoresha filter kuri root hub ya host controller yayo gusa, kandi izishyiramo zombi bwa mbere imwe muri izo kontorola ikozwe.</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Imbeba gusa</value>
   </data>
@@ -2806,6 +2808,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="About_Ds5Dongle" xml:space="preserve"><value>DS5Dongle</value></data>
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Ibimenyetso by'imirongo y'imigendere ya DSU, byagenzuwe hakoreshejwe decoder yayo ya UDP, ingano z'ibigenzura bya pad yo kuri web yihariye, zipimwe hagendewe ku ruhande rugufi rwa ecran nk'uko overlay yayo ya Android izipima, n'igikoresho cya Tunganya cya Kontorola yo gukoraho, cyimura ikigenzura kimwe icyarimwe kandi kibara gukoraho nko gukurura guhera kuri pixel 20, nk'uko igikoresho cyo guhindura overlay cya Eden kibikora. Byasomwe nk'inyandiko gusa, nta code ya GPL ishyirwamo.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
   <data name="About_Fusion" xml:space="preserve"><value>Fusion</value></data>
@@ -2830,6 +2833,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>Ibyifashishijwe kuri SpaceMouse</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Ibyifashishijwe kuri porotokole ya Steam Controller</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ticks za haptics za swipe, ingufu za tick n'iza click za touchpad n'iyo pad buri tegeko rya haptics rikinirwaho, bits za buto za raporo 0x42, itegeko ryo kuzimya, na relay ya dongle, byasomwe muri libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), na SteamlessController (MIT). Inyandiko gusa, nta code ya GPL cyangwa AGPL ishyirwamo.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
@@ -3713,7 +3717,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Mapping_SourceInnerDeadzone" xml:space="preserve"><value>Deadzone y'imbere</value></data>
   <data name="Mapping_SourceInnerDeadzone_Tooltip" xml:space="preserve"><value>Munsi y'iki gice cy'urugendo, icyinjiza gisomwa nk'aho kiri hagati.</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pad yo kuri web yihariye igumana intera iri hagati ya buri tsinda ry'ibigenzura n'uruhande rwa ecran rurirwegereye kuri ecran yagutse kurushaho, nk'uko overlays za RetroArch zitandukanya ibice byazo byombi. Byasomwe nk'inyandiko gusa, nta code ya GPL ishyirwamo.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pad yo kuri web yihariye igumana intera iri hagati ya buri tsinda ry'ibigenzura n'uruhande rwa ecran rurirwegereye kuri ecran yagutse kurushaho, nk'uko overlays za RetroArch zitandukanya ibice byazo byombi, kandi amategeko yo gukoraho ya Kontorola yo gukoraho akurikiza overlay yayo. Byasomwe nk'inyandiko gusa, nta code ya GPL ishyirwamo.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Ibisohoka bya MIDI by'igikoresho cya virtual (Windows MIDI Services).</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Iyo dosiye si insanganyamatsiko ya PadForge.</value></data>
@@ -4024,9 +4028,21 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Mapping_MouseMotionX" xml:space="preserve"><value>Imigendere y'imbeba X</value></data>
   <data name="Mapping_MouseMotionY" xml:space="preserve"><value>Imigendere y'imbeba Y</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seriveri n'umukiriya ba Model Context Protocol bikoreshwa n'ihuza ry'abafasha na PadForge.exe --mcp, byakozwe na Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seriveri n'umukiriya ba Model Context Protocol bikoreshwa n'ihuza ry'abafasha na PadForge.exe --mcp, byakozwe na Model Context Protocol a Series of LF Projects, LLC. Ibyatanzwe mbere y'uko yimukira kuri Apache 2.0, na code ya mcpdotnet yakomotseho, biri munsi ya MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, MCP C# SDK yubakiyeho, byakozwe na Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ibyifashishijwe kuri RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Overlays zerekanwa binyuze kuri RivaTuner Statistics Server, zanditswe mu buryo bwa RTSSSharedMemory.h ya RivaTuner SDK (nta ruhushya rwatangajwe) nk'uko bwanditswe na CapFrameX (MIT) na RTSSSharedMemoryNET (LGPL-3.0), kandi nk'uko bukoreshwa na Handheld Companion na steam-deck-tools (CC BY-NC-SA 4.0). Inyandiko gusa, nta code ishyirwamo.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Ibyifashishijwe ku basinya porogaramu</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Uwasinye porogaramu isaba Imikorere yikora uburenganzira, cyangwa plugin, agenzurwa hakurikijwe intambwe za verify.c ya System Informer na Authenticode.cs ya PowerShell. Inyandiko gusa, nta code ishyirwamo.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Ibyifashishijwe kuri Kontorola yo gukoraho</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Hagati hatagira icyerekezo ha D-pad ya Kontorola yo gukoraho, kuzimira kwayo buhoro buhoro n'igikoresho cyayo cya Tunganya, byasomwe muri PPSSPP (GPL-2.0-or-later) na GlassPad (MIT). Inyandiko gusa, nta code ya GPL ishyirwamo.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Uko DirectInput isoma kontorola y'imikino ya HID, bishingiye ku kuyobora hakoreshejwe umurongo ugenda mu buryo bugereranije no ku musomyi wa kabiri w'ibyafashwe. Byasomwe nk'inyandiko gusa, nta code ishyirwamo.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Uko plugin cyangwa script ya Python itangizwa binyuze kuri py launcher, iyo dosiye yayo itavuga porogaramu iyo ari yo yose. Byasomwe nk'inyandiko gusa, nta code ishyirwamo.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ibyifashishijwe kuri Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Imigendere ya Vader 3 na Vader 3 Pro muri fork ya SDL, ivuye muri vader-3-pro-gyro ya fishchev (nta ruhushya rwatangajwe) n'inyandiko za openflydigi (MIT). Inyandiko gusa, nta code ishyirwamo.</value></data>
   <data name="Macro_ScriptValue" xml:space="preserve"><value>Agaciro ka script</value></data>
   <data name="Macro_DeviceConnection" xml:space="preserve"><value>Guhuzwa kw'igikoresho</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Niba kontorola z'ikoranabuhanga zimaze gufungurwa cyangwa kuzimwa, biturutse ku nzira ya bugufi cyangwa kuri macro.</value></data>

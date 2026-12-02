@@ -1347,7 +1347,7 @@
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Սարքի առանձին ստեղնաշարի և մկնիկի մուտք</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Հատուկ վեբ պադը պահպանում է յուրաքանչյուր խմբի հեռավորությունը ավելի լայն էկրանի մոտ եզրից, ինչպես RetroArch-ի overlay-ները տեղաշարժում են իրենց երկու կեսերը։ Կարդացվել է միայն որպես փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Հատուկ վեբ պադը պահպանում է յուրաքանչյուր խմբի հեռավորությունը ավելի լայն էկրանի մոտ եզրից, ինչպես RetroArch-ի overlay-ները տեղաշարժում են իրենց երկու կեսերը, և Touch Controller-ի հպման կանոնները հետևում են նրա overlay-ին։ Կարդացվել է միայն որպես փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Վիրտուալ MIDI սարքի ելք (Windows MIDI Services)։</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1401,6 +1401,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Պաշտպանված է հեղինակային իրավունքով</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonian-ի օգտագործման պայմաններ</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Մի քանի լիցենզիա</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Օգտատիրոջ ռեժիմի վիրտուալ HID կառավարիչների մեխանիզմ (փոխարինում է ViGEmBus-ին և vJoy-ին)։</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4414,9 +4415,21 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Zstandard ապասեղմում, որը SteamKit2-ն օգտագործում է Steam depot-ի կտորների համար, zstd գրադարանի C# պորտ, հեղինակ՝ Oleg Stepanischev։</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol սերվերը և հաճախորդը, որոնք կանգնած են օգնականի կապի և PadForge.exe --mcp հետևում, հեղինակ՝ Model Context Protocol a Series of LF Projects, LLC։</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol սերվերը և հաճախորդը, որոնք կանգնած են օգնականի կապի և PadForge.exe --mcp հետևում, հեղինակ՝ Model Context Protocol a Series of LF Projects, LLC։ Apache 2.0-ին անցնելուց առաջ արված ներդրումները և mcpdotnet-ի կոդը, որից այն աճել է, գտնվում են MIT-ի ներքո։</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions և DependencyInjection.Abstractions, որոնց վրա կառուցված է MCP C# SDK-ը, հեղինակ՝ Microsoft։</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner-ի հղումներ</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server-ի միջոցով ցուցադրվող overlay-ները, գրված RivaTuner SDK-ի RTSSSharedMemory.h-ի (լիցենզիա չի հրապարակվել) դասավորությամբ, ինչպես այն գրում են CapFrameX (MIT) և RTSSSharedMemoryNET (LGPL-3.0) նախագծերը, և ինչպես այն կառավարում են Handheld Companion և steam-deck-tools (CC BY-NC-SA 4.0) նախագծերը։ Միայն փաստաթղթավորում, կոդ չի տեղակայվում։</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Ծրագրի ստորագրողի հղումներ</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Ով է ստորագրել Automation-ից մուտք պահանջող ծրագիրը կամ պլագինը, ստուգված System Informer-ի verify.c-ի և PowerShell-ի Authenticode.cs-ի քայլերով։ Միայն փաստաթղթավորում, կոդ չի տեղակայվում։</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch Controller-ի հղումներ</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Touch Controller-ի D-pad-ի անշարժ կենտրոնը, նրա խամրումը և նրա Arrange խմբագրիչը, կարդացված PPSSPP (GPL-2.0-or-later) և GlassPad (MIT) նախագծերից։ Կարդացված միայն որպես փաստաթուղթ, GPL կոդ չի ներառվում։</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Ինչպես է DirectInput-ը կարդում HID խաղային կառավարիչը՝ հարաբերական առանցքով ղեկավարման և ձայնագրության երկրորդ ընթերցողի հետևում։ Կարդացված միայն որպես փաստաթուղթ, կոդ չի ներառվում։</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Ինչպես է Python պլագինը կամ սկրիպտը գործարկվում, երբ նրա ֆայլը ոչ մի ծրագիր չի նշում, py գործարկիչի միջոցով։ Կարդացված միայն որպես փաստաթուղթ, կոդ չի ներառվում։</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader-ի հղումներ</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL ֆորկի Vader 3-ի և Vader 3 Pro-ի շարժումը, fishchev-ի vader-3-pro-gyro-ից (լիցենզիա չի հրապարակվել) և openflydigi-ի նշումներից (MIT)։ Միայն փաստաթղթավորում, կոդ չի տեղակայվում։</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Փաստաթղթեր՝ Wii զուգակցման ծեսի, բարձրախոսի ADPCM-ի, Wii Remote-ի կողքաշրջված և ուղղահայաց դիրքավորման, ձողի դարպասի մոդելի և դրա պահպանման ձևաչափի և գիրոյի առանցքների պայմանականության մասին։ Կարդացված միայն որպես փաստաթուղթ, GPL կոդ չի ներառվում։</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5453,7 +5466,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box-ի հղումներ</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>Bliss-Box API-ն «Կարդալ Bliss-Box ադապտերները» գործառույթի հիմքում, կարդացված Bliss-Box LLC-ի API Tool-ից (BSD-ձևաչափ, անվճար վերաբաշխում) և DeviceBuddy-ից (կոդը հասանելի, Bliss-Box LLC), կոճակների անուններով SteveFox1620-ի retroarch-joypad-autoconfig fork-ի Bliss-Box ֆայլերից, Controller Pak-ի ստուգիչ գումարները՝ ստուգված libdragon-ով (Unlicense), և PlayStation pad-ի պատասխանը psx-spx-ից և Linux-ի psxpad-spi դրայվերից (GPL-2.0-or-later)։ Կառավարիչների անունները և աջակցության նշումները նաև գալիս են Bliss-Box LLC-ի համատեղելիության ցանկից, իսկ ադապտերների վարքը ստուգվել է նրանց որոնվածքի հետ։ Միայն փաստաթղթավորում, կոդ չի տեղակայվում։</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Vadym Hrynchyshyn-ի USB տրանսպորտը այն HIDMaestro կառավարիչների համար, որոնք USB սարքեր են՝ Windows on ARM-ի բոլոր վիրտուալ կառավարիչները, իսկ x64-ում՝ կոմպոզիտ կառավարիչները, Steam Controller (2026)-ը, Xbox One S: Full պրոֆիլը և Joy-Con Charging Grip ձևերը։ HIDMaestro-ն իր մեջ ներառում է իր հոսթ կոնտրոլերի դրայվերը և տեղադրում է այն այդ կառավարիչներից որևէ մեկն առաջին անգամ ստեղծելիս։</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Vadym Hrynchyshyn-ի USB տրանսպորտը այն HIDMaestro կառավարիչների համար, որոնք USB սարքեր են՝ Windows on ARM-ի բոլոր վիրտուալ կառավարիչները, իսկ x64-ում՝ կոմպոզիտ կառավարիչները, Steam Controller (2026)-ը, Xbox One S: Full պրոֆիլը և Joy-Con Charging Grip ձևերը։ HIDMaestro-ն իր մեջ ներառում է իր հոսթ կոնտրոլերի դրայվերը և արմատային հաբի ֆիլտրի դրայվերը, ֆիլտրը գործարկում է միայն իր հոսթ կոնտրոլերի արմատային հաբի վրա և երկուսն էլ տեղադրում է այդ կառավարիչներից որևէ մեկն առաջին անգամ ստեղծելիս։</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Ընտրեք, այս սլոթի որ կեսերն են աշխատում։ Կեսն անջատելը թաքցնում է նրա տողերը և դադարեցնում ուղարկումը, բայց պահում է նրա կապակցումները, որպեսզի նորից միացնելիս դրանք վերականգնվեն։</value>
   </data>
@@ -5641,7 +5654,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>GameCube-ի հարմարվող ձգանի նախադրված արժեքները՝ Mxater։ Կարդացվել է միայն փաստերի համար։</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>DSU շարժման առանցքների նշանները, ստուգված նրա UDP ապակոդավորիչով, և հատուկ վեբ պադի կառավարների չափերը, չափված էկրանի կարճ կողմի նկատմամբ, ինչպես չափում է նրա Android overlay-ը։ Կարդացվել է միայն որպես փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>DSU շարժման առանցքների նշանները, ստուգված նրա UDP ապակոդավորիչով, և հատուկ վեբ պադի կառավարների չափերը, չափված էկրանի կարճ կողմի նկատմամբ, ինչպես չափում է նրա Android overlay-ը, և Touch Controller-ի Arrange խմբագրիչը, որը մեկ անգամում տեղաշարժում է մեկ կառավար և հպումը 20 պիքսելից հաշվում է քաշում, ինչպես Eden-ի overlay խմբագրիչը։ Կարդացվել է միայն որպես փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Elite Dangerous-ի լռելյայն նախադրվածները «Տիեզերական սիմուլյատոր» մեկնարկային պրոֆիլի հիմքում՝ Richard Buckle։</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5695,7 +5708,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Bluetooth կապի խզումը host IOCTL-ով, թաքնված XInput-ի անջատման և հնարավորությունների օրդինալները, և DualSense-ի ձգանի թրթռոցի լռելյայն արժեքները։ Կարդացվել է միայն որպես փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller-ի արձանագրության հղումներ</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Սահեցման հապտիկ թիկերը, ռեպորտ 0x42-ի կոճակի բիթերը, անջատման հրամանը և դոնգլի ռելեն, կարդացված OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) և SteamlessController (MIT) նախագծերից։ Միայն փաստաթղթավորում, GPL կամ AGPL կոդ չի տեղակայվում։</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Սահեցման հապտիկ թիկերը, հպահարթակի թիկի և սեղմման ուժեղացումները և այն, թե որ հարթակի վրա է նվագում յուրաքանչյուր հապտիկ հրաման, ռեպորտ 0x42-ի կոճակի բիթերը, անջատման հրամանը և դոնգլի ռելեն, կարդացված libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) և SteamlessController (MIT) նախագծերից։ Միայն փաստաթղթավորում, GPL կամ AGPL կոդ չի տեղակայվում։</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Ձողերի մեռյալ գոտիներ</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Վեց մեռյալ գոտու ձևերը՝ Minimuino։ GFDL-1.3-or-later և GPL-3.0-or-later, կարդացվել է միայն որպես փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

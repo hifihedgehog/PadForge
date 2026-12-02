@@ -1347,7 +1347,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Mewnbwn bysellfwrdd a llygoden fesul dyfais</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Mae pad gwe wedi'i deilwra yn cadw pellter pob clwstwr o'r ymyl agosaf ar sgrin lletach, fel y mae troshaenau RetroArch yn symud eu dau hanner. Wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod GPL.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Mae pad gwe wedi'i deilwra yn cadw pellter pob clwstwr o'r ymyl agosaf ar sgrin lletach, fel y mae troshaenau RetroArch yn symud eu dau hanner, ac mae rheolau cyffwrdd y Touch Controller yn dilyn ei droshaen. Wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod GPL.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Allbwn dyfais MIDI rithwir (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1401,6 +1401,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>O dan hawlfraint</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Telerau defnyddio Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Sawl trwydded</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Peiriant rheolydd HID rhithwir modd defnyddiwr (yn cymryd lle ViGEmBus a vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4449,9 +4450,21 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Datgywasgu Zstandard y mae SteamKit2 yn ei ddefnyddio ar gyfer talpiau depo Steam, porth C# o lyfrgell zstd gan Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Gweinydd a chleient y Model Context Protocol y tu ôl i'r cysylltiad â chynorthwywyr a PadForge.exe --mcp, gan Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Gweinydd a chleient y Model Context Protocol y tu ôl i'r cysylltiad â chynorthwywyr a PadForge.exe --mcp, gan Model Context Protocol a Series of LF Projects, LLC. Mae cyfraniadau a wnaed cyn iddo symud i Apache 2.0, a'r cod mcpdotnet y tyfodd ohono, o dan MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions a DependencyInjection.Abstractions, y mae'r MCP C# SDK wedi'i adeiladu arnynt, gan Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Cyfeiriadau RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Y troshaenau a ddangosir drwy RivaTuner Statistics Server, wedi'u hysgrifennu yn nhrefniant RTSSSharedMemory.h o RivaTuner SDK (dim trwydded wedi'i chyhoeddi) fel y mae CapFrameX (MIT) a RTSSSharedMemoryNET (LGPL-3.0) yn ei ysgrifennu, ac fel y mae Handheld Companion a steam-deck-tools (CC BY-NC-SA 4.0) yn ei yrru. Dogfennaeth yn unig, ni ddosberthir cod.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Cyfeiriadau llofnodwyr rhaglenni</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Pwy a lofnododd raglen sy'n gofyn i Automation am fynediad, neu ategyn, wedi'i wirio yng ngham verify.c System Informer ac Authenticode.cs PowerShell. Dogfennaeth yn unig, ni ddosberthir cod.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Cyfeiriadau Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Canol llonydd D-pad y Touch Controller, ei bylu a'i olygydd Arrange, a ddarllenwyd o PPSSPP (GPL-2.0-or-later) a GlassPad (MIT). Wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod GPL.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Sut mae DirectInput yn darllen rheolydd gemau HID, sydd y tu ôl i lywio ag echelin berthynol ac ail ddarllenydd recordiad. Wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Sut y caiff ategyn neu sgript Python ei gychwyn pan nad yw ei ffeil yn enwi rhaglen, drwy'r lansiwr py. Wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Cyfeiriadau Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Symudiad Vader 3 a Vader 3 Pro fforc SDL, o vader-3-pro-gyro fishchev (dim trwydded wedi'i chyhoeddi) a nodiadau openflydigi (MIT). Dogfennaeth yn unig, ni ddosberthir cod.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Dogfennaeth ar gyfer seremoni paru Wii, ADPCM yr uchelseinydd, cyfeiriadedd ochrol ac unionsyth y Wii Remote, y model giât ffon a'i fformat storio, a chonfensiwn echelinau'r gyrosgop. Wedi'i ddarllen fel dogfennaeth yn unig, ni chludir cod GPL.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5484,7 +5497,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Cyfeiriadau Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>API Bliss-Box y tu ôl i Ddarllen Addasyddion Bliss-Box, a ddarllenwyd o API Tool Bliss-Box LLC (arddull BSD, ailddosbarthu am ddim) a DeviceBuddy (ffynhonnell ar gael, Bliss-Box LLC), gydag enwau botymau o ffeiliau Bliss-Box yn fforc retroarch-joypad-autoconfig SteveFox1620, siecsymiau Controller Pak wedi'u gwirio yn erbyn libdragon (Unlicense), ac ateb pad PlayStation o psx-spx a gyrrwr psxpad-spi Linux (GPL-2.0-or-later). Daw enwau rheolyddion a nodiadau cymorth hefyd o restr cydnawsedd Bliss-Box LLC, ac fe wiriwyd ymddygiad yr addasyddion yn erbyn eu cadarnwedd. Dogfennaeth yn unig, ni ddosberthir cod.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Cludiant USB gan Vadym Hrynchyshyn ar gyfer y rheolyddion HIDMaestro sy'n ddyfeisiau USB: pob rheolydd rhithwir ar Windows ar ARM, ac ar x64 y rheolyddion cyfansawdd, y Steam Controller (2026), y proffil Xbox One S: Full a'r ffurfiau Joy-Con Charging Grip. Mae HIDMaestro yn cario ei yrrwr rheolydd gwesteiwr ac yn ei osod y tro cyntaf y crëir un o'r rheolyddion hyn.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Cludiant USB gan Vadym Hrynchyshyn ar gyfer y rheolyddion HIDMaestro sy'n ddyfeisiau USB: pob rheolydd rhithwir ar Windows on ARM, ac ar x64 y rheolyddion cyfansawdd, y Steam Controller (2026), y proffil Xbox One S: Full a'r ffurfiau Joy-Con Charging Grip. Mae HIDMaestro yn cario ei yrrwr rheolydd gwesteiwr a'i yrrwr hidlydd canolfan wraidd, yn rhedeg yr hidlydd ar ganolfan wraidd ei reolydd gwesteiwr ei hun yn unig, ac yn gosod y ddau y tro cyntaf y crëir un o'r rheolyddion hyn.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Dewiswch pa haneri o'r slot hwn sy'n fyw. Mae diffodd hanner yn cuddio ei resi ac yn ei atal rhag anfon, ac yn cadw ei fapiadau fel bod ei droi ymlaen eto yn eu hadfer.</value>
   </data>
@@ -5672,7 +5685,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Gwerthoedd rhagosodedig sbardun addasol GameCube, gan Mxater. Darllenwyd am ffeithiau yn unig.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Arwyddion echelin symudiad DSU, wedi'u gwirio yn erbyn ei ddatgodiwr UDP, a meintiau rheolyddion pad gwe wedi'i deilwra, wedi'u mesur yn erbyn ochr fyrraf y sgrin fel y mae ei droshaen Android yn eu mesur. Wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod GPL.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Arwyddion echelin symudiad DSU, wedi'u gwirio yn erbyn ei ddatgodiwr UDP, meintiau rheolyddion pad gwe wedi'i deilwra, wedi'u mesur yn erbyn ochr fyrraf y sgrin fel y mae ei droshaen Android yn eu mesur, a golygydd Arrange y Touch Controller, sy'n symud un rheolydd ar y tro ac yn cyfrif cyffyrddiad fel llusgo o 20 picsel, fel y mae golygydd troshaenau Eden yn ei wneud. Wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod GPL.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Rhagosodiadau diofyn Elite Dangerous y tu ôl i'r proffil cychwynnol Efelychydd Gofod, gan Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5726,7 +5739,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Gollwng cyswllt Bluetooth drwy IOCTL y gwesteiwr, ordinalau diffodd a galluoedd XInput cudd, a rhagosodiadau dirgryniad sbardun DualSense. Wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod GPL.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Cyfeiriadau protocol Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ticiau haptig llusgo, did botymau adroddiad 0x42, y gorchymyn diffodd, a throsglwyddo'r dongl, a ddarllenwyd o OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0), a SteamlessController (MIT). Dogfennaeth yn unig, ni ddosberthir cod GPL nac AGPL.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ticiau haptig llusgo, enillion tic a chlic y pad cyffwrdd a pha bad y mae pob gorchymyn haptig yn chwarae arno, did botymau adroddiad 0x42, y gorchymyn diffodd, a throsglwyddo'r dongl, a ddarllenwyd o libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), a SteamlessController (MIT). Dogfennaeth yn unig, ni ddosberthir cod GPL nac AGPL.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Parthau Marw Ffon Fawd</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Y chwe siâp parth marw, gan Minimuino. GFDL-1.3-or-later a GPL-3.0-or-later, wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod GPL.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

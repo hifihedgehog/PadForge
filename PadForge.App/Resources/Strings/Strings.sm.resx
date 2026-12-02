@@ -498,6 +498,7 @@
   <data name="About_License_NonePublished" xml:space="preserve"><value>E leai se mea ua lomia</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Tuʻutuʻuga o le faʻaaogāina a Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Laisene eseese</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Afi controller HID faʻafoliga i le user mode (e suitulaga i ViGEmBus ma vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -2288,6 +2289,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup ma AnalogSense</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Felauaiga USB na saunia e Vadym Hrynchyshyn mo masini taʻalo HIDMaestro o ni masini USB: masini taʻalo faʻafoliga uma i Windows on ARM, ma i le x64 o masini taʻalo tuʻufaʻatasi, le Steam Controller (2026), le profile Xbox One S: Full ma foliga Joy-Con Charging Grip. E aumai e HIDMaestro lona driver host controller ma le driver faʻamama root hub, e faʻagaoioia le faʻamama na o le root hub o lona lava host controller, ma e faʻapipiʻi uma i le taimi muamua e faia ai se tasi o nei masini taʻalo.</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Na o le mouse</value>
   </data>
@@ -2374,6 +2376,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="About_Ds5Dongle" xml:space="preserve"><value>DS5Dongle</value></data>
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Faʻailoga o axis o le gaioiga DSU, siakiina e faʻatatau i lona decoder UDP, lapoa o mea faʻatonutonu o se web pad e te faʻatulagaina, fuaina e faʻatatau i le itu puupuu o le lau e pei ona fuaina e lona overlay Android, ma le editor Faʻatulaga a le Touch Controller, lea e faʻagaoioia se mea faʻatonutonu e tasi i le taimi ma faitau se paʻi o se toso mai le 20 pixel, e pei ona faia e le editor overlay a Eden. Na faitau na o se tusi faʻamatalaga, e leai se code GPL e aofia ai.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
   <data name="About_Fusion" xml:space="preserve"><value>Fusion</value></data>
@@ -3127,7 +3130,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Mapping_MousePositionX" xml:space="preserve"><value>Tulaga o le mouse X</value></data>
   <data name="Mapping_MousePositionY" xml:space="preserve"><value>Tulaga o le mouse Y</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>E taofi e se web pad e te faʻatulagaina le mamao o vaega taʻitasi mai le pito e latalata i ai i se lau e sili atu ona lautele, e pei ona tuʻueseʻese e overlay a RetroArch o latou afa e lua. Na faitau na o se tusi faʻamatalaga, e leai se code GPL e aofia ai.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>E taofi e se web pad e te faʻatulagaina le mamao o vaega taʻitasi mai le pito e latalata i ai i se lau e sili atu ona lautele, e pei ona tuʻueseʻese e overlay a RetroArch o latou afa e lua, ma o tulafono paʻi a le Touch Controller e mulimuli i lona overlay. Na faitau na o se tusi faʻamatalaga, e leai se code GPL e aofia ai.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>Auaunaga MIDI</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Output masini MIDI faʻafoliga (Windows MIDI Services).</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Faʻasao se kopi…</value></data>
@@ -3528,7 +3531,7 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Mapping_MousePosition_Description" xml:space="preserve"><value>Le mea o loʻo i ai le faʻasino i luga o lona lau, mai lona ogatotonu pe mai le mea sa i ai ina ua amata le foeuli.</value></data>
   <data name="Mapping_MouseTravel_Description" xml:space="preserve"><value>Le mamao ua gaioi ai le mouse, e taofi i le mea e tuʻu ai e le lima, e pei o se foeuli.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Le server ma le client Model Context Protocol i tua o le fesoʻotaʻiga ma fesoasoani ma PadForge.exe --mcp, saunia e Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Le server ma le client Model Context Protocol i tua o le fesoʻotaʻiga ma fesoasoani ma PadForge.exe --mcp, saunia e Model Context Protocol a Series of LF Projects, LLC. O sao na faia aʻo leʻi siitia atu i le Apache 2.0, ma le code mcpdotnet na tupu mai ai, o loʻo i lalo o le MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ma DependencyInjection.Abstractions, lea ua fausia ai le MCP C# SDK, saunia e Microsoft.</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay o le Motusia o se Masini</value></data>
@@ -4215,4 +4218,13 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>E faʻaaogā e PadForge le HIDMaestro ma ua lē toe manaʻomia le driver tuai: {0}.
 
 E te manaʻo e aveʻese e PadForge i latou nei? E manaʻomia ai le faʻatagaga a le pule ma e ono umi teisi.</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>O overlay e faʻaali e ala i le RivaTuner Statistics Server, e tusia i le faʻatulagaga o le RTSSSharedMemory.h a le RivaTuner SDK (e leai se laisene ua faʻasalalauina) e pei ona tusia e CapFrameX (MIT) ma RTSSSharedMemoryNET (LGPL-3.0), ma e pei ona faʻaaogaina e Handheld Companion ma steam-deck-tools (CC BY-NC-SA 4.0). Na o faʻamatalaga, e leai se code e aofia ai.</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>O ai na sainia se polokalame e talosaga i le Automation mo le avanoa, poʻo se plugin, e siaki e tusa ai ma laasaga o le verify.c a System Informer ma le Authenticode.cs a PowerShell. Na o faʻamatalaga, e leai se code e aofia ai.</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>O le ogatotonu filemu o le D-pad a le Touch Controller, lona mou malie, ma lona editor Faʻatulaga, na faitau mai PPSSPP (GPL-2.0-or-later) ma GlassPad (MIT). Na o faʻamatalaga, e leai se code GPL e aofia ai.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Le auala e faitau ai e DirectInput se masini taʻalo HID, i tua o le foeuli i se axis e gaoioi faʻatusatusa ma le faitau lona lua o se puʻe. Na faitau na o se tusi faʻamatalaga, e leai se code e aofia ai.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Le auala e amata ai se plugin poʻo se script Python e ala i le py launcher, pe a le taʻua e lona faila se polokalame. Na faitau na o se tusi faʻamatalaga, e leai se code e aofia ai.</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>O le gaioiga a Vader 3 ma Vader 3 Pro i le fork SDL, mai le vader-3-pro-gyro a fishchev (e leai se laisene ua faʻasalalauina) ma faʻamatalaga a openflydigi (MIT). Na o faʻamatalaga, e leai se code e aofia ai.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tick haptic o le swipe, le malosi o le tick ma le click o le touchpad ma le pad e taina ai poloaiga haptic taʻitasi, bits o faʻamau o le lipoti 0x42, le poloaiga e tape ai, ma le relay o le dongle, na faitau mai libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ma SteamlessController (MIT). Na o faʻamatalaga, e leai se code GPL poʻo AGPL e aofia ai.</value></data>
 </root>

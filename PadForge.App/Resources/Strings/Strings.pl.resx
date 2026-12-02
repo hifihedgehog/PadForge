@@ -1448,7 +1448,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Wejście klawiatury i myszy osobno dla każdego urządzenia</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Własny pad internetowy zachowuje odległość każdej grupy kontrolek od bliższej krawędzi szerszego ekranu, tak jak nakładki RetroArch rozsuwają swoje dwie połowy. Wykorzystane wyłącznie jako dokumentacja, kod na licencji GPL nie jest rozpowszechniany.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Własny pad internetowy zachowuje odległość każdej grupy kontrolek od bliższej krawędzi szerszego ekranu, tak jak nakładki RetroArch rozsuwają swoje dwie połowy, a reguły dotyku Touch Controller podążają za jego nakładką. Wykorzystane wyłącznie jako dokumentacja, kod na licencji GPL nie jest rozpowszechniany.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Wyjście wirtualnego urządzenia MIDI (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1502,6 +1502,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Objęte prawem autorskim</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Warunki użytkowania Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Kilka licencji</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Silnik wirtualnych kontrolerów HID działający w trybie użytkownika (zastępuje ViGEmBus i vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4570,9 +4571,21 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Dekompresja Zstandard, której SteamKit2 używa do fragmentów depotów Steam. To port biblioteki zstd do C#. Autor: Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Serwer i klient Model Context Protocol stojące za połączeniem z asystentem i PadForge.exe --mcp, autorstwa Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Serwer i klient Model Context Protocol stojące za połączeniem z asystentem i PadForge.exe --mcp, autorstwa Model Context Protocol a Series of LF Projects, LLC. Wkłady sprzed przejścia na Apache 2.0 i kod mcpdotnet, z którego wyrósł, są na licencji MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions i DependencyInjection.Abstractions, na których zbudowany jest MCP C# SDK, autorstwa Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Materiały źródłowe RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Nakładki wyświetlane przez RivaTuner Statistics Server, zapisywane w układzie pliku RTSSSharedMemory.h z RivaTuner SDK (brak opublikowanej licencji), tak jak zapisują je CapFrameX (MIT) i RTSSSharedMemoryNET (LGPL-3.0) oraz tak jak obsługują je Handheld Companion i steam-deck-tools (CC BY-NC-SA 4.0). Tylko jako dokumentacja, żaden kod nie jest rozpowszechniany.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Materiały źródłowe sygnatariuszy programów</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Kto podpisał program, który prosi Automation o dostęp, lub wtyczkę, sprawdzane według kroków verify.c z System Informer i Authenticode.cs z PowerShell. Tylko jako dokumentacja, żaden kod nie jest rozpowszechniany.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Materiały źródłowe Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Nieruchomy środek D-pada Touch Controller, jego zanikanie i edytor Arrange, odczytane z PPSSPP (GPL-2.0-or-later) i GlassPad (MIT). Wykorzystane wyłącznie jako dokumentacja, kod na licencji GPL nie jest rozpowszechniany.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Jak DirectInput odczytuje kontroler HID, co leży u podstaw sterowania osią względną i drugiego czytnika nagrania. Wykorzystane wyłącznie jako dokumentacja, kod nie jest rozpowszechniany.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Jak uruchamiana jest wtyczka lub skrypt w Pythonie, gdy jego plik nie wskazuje programu, przez program uruchamiający py. Wykorzystane wyłącznie jako dokumentacja, kod nie jest rozpowszechniany.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Materiały źródłowe Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Ruch Vader 3 i Vader 3 Pro w forku SDL, z vader-3-pro-gyro autorstwa fishchev (brak opublikowanej licencji) i notatek openflydigi (MIT). Tylko jako dokumentacja, żaden kod nie jest rozpowszechniany.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Dokumentacja procedury parowania Wii, kodowania ADPCM głośnika, orientacji Wii Remote bokiem i pionowo, modelu bramki drążka i formatu jego zapisu oraz konwencji osi żyroskopu. Wykorzystane wyłącznie jako dokumentacja, kod na licencji GPL nie jest rozpowszechniany.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5605,7 +5618,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Materiały źródłowe Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>API Bliss-Box, na którym opiera się opcja Odczytuj adaptery Bliss-Box, odczytane z narzędzia API Tool firmy Bliss-Box LLC (licencja w stylu BSD, bezpłatna redystrybucja) i DeviceBuddy (dostępny kod źródłowy, Bliss-Box LLC), z nazwami przycisków z plików Bliss-Box w forku retroarch-joypad-autoconfig autorstwa SteveFox1620, z sumami kontrolnymi Controller Pak sprawdzonymi z libdragon (Unlicense) oraz z odpowiedzią pada PlayStation z psx-spx i sterownika psxpad-spi systemu Linux (GPL-2.0-or-later). Nazwy kontrolerów i uwagi o obsłudze pochodzą też z listy zgodności firmy Bliss-Box LLC, a działanie adapterów sprawdzono z ich oprogramowaniem układowym. Tylko jako dokumentacja, żaden kod nie jest rozpowszechniany.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transport USB (autor: Vadym Hrynchyshyn) dla kontrolerów HIDMaestro, które są urządzeniami USB: każdego wirtualnego kontrolera w systemie Windows na ARM, a na x64 kontrolerów złożonych, Steam Controller (2026), postaci Xbox One S: Full oraz Joy-Con Charging Grip. HIDMaestro zawiera jego sterownik kontrolera hosta i instaluje go przy pierwszym utworzeniu jednego z tych kontrolerów.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transport USB (autor: Vadym Hrynchyshyn) dla kontrolerów HIDMaestro, które są urządzeniami USB: każdego wirtualnego kontrolera w systemie Windows on ARM, a na x64 kontrolerów złożonych, Steam Controller (2026), postaci Xbox One S: Full oraz Joy-Con Charging Grip. HIDMaestro zawiera jego sterownik kontrolera hosta i sterownik filtra koncentratora głównego, uruchamia filtr tylko na koncentratorze głównym własnego kontrolera hosta i instaluje oba przy pierwszym utworzeniu jednego z tych kontrolerów.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Wybierz, które połowy tego slotu są aktywne. Wyłączenie połowy ukrywa jej wiersze i wstrzymuje wysyłanie, ale zachowuje mapowania, więc ponowne włączenie je przywraca.</value>
   </data>
@@ -5793,7 +5806,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Wartości presetu adaptacyjnych spustów GameCube. Autor: Mxater. Wykorzystane wyłącznie jako źródło faktów.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Znaki osi ruchu DSU, sprawdzone z jego dekoderem UDP, oraz rozmiary kontrolek własnego pada internetowego, mierzone względem krótszego boku ekranu tak, jak mierzy je jego nakładka na Androida. Wykorzystane wyłącznie jako dokumentacja, kod na licencji GPL nie jest rozpowszechniany.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Znaki osi ruchu DSU, sprawdzone z jego dekoderem UDP, rozmiary kontrolek własnego pada internetowego, mierzone względem krótszego boku ekranu tak, jak mierzy je jego nakładka na Androida, oraz edytor Arrange Touch Controller, który przesuwa jedną kontrolkę naraz i liczy dotyk jako przeciągnięcie od 20 pikseli, tak jak robi to edytor nakładek Eden. Wykorzystane wyłącznie jako dokumentacja, kod na licencji GPL nie jest rozpowszechniany.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Domyślne presety Elite Dangerous, na których opiera się profil startowy Symulator kosmiczny. Autor: Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5847,7 +5860,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Zrywanie połączenia Bluetooth za pomocą IOCTL hosta, ukryte numery porządkowe XInput dla wyłączania zasilania i odczytu możliwości oraz domyślne ustawienia wibracji spustów DualSense. Wykorzystane wyłącznie jako dokumentacja, kod na licencji GPL nie jest rozpowszechniany.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Materiały źródłowe protokołu Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tyknięcia haptyki przesunięć, bity przycisków raportu 0x42, polecenie wyłączenia zasilania i przekazywanie przez odbiornik, odczytane z OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) i SteamlessController (MIT). Tylko jako dokumentacja, kod na licencji GPL ani AGPL nie jest rozpowszechniany.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tyknięcia haptyki przesunięć, wzmocnienia tyknięcia i kliknięcia panelu dotykowego oraz to, na którym panelu odtwarzane jest każde polecenie haptyczne, bity przycisków raportu 0x42, polecenie wyłączenia zasilania i przekazywanie przez odbiornik, odczytane z libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) i SteamlessController (MIT). Tylko jako dokumentacja, kod na licencji GPL ani AGPL nie jest rozpowszechniany.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Sześć kształtów martwej strefy. Autor: Minimuino. GFDL-1.3-or-later i GPL-3.0-or-later, wykorzystane wyłącznie jako dokumentacja, kod na licencji GPL nie jest rozpowszechniany.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

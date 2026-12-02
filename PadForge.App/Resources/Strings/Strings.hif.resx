@@ -510,6 +510,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Copyright hai</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonian ke use ke terms</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Kai license</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>User mode virtual HID controller engine (ViGEmBus aur vJoy ke jagah).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -3501,7 +3502,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup aur AnalogSense</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box reference</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>HIDMaestro ke uu controller ke khatir Vadym Hrynchyshyn ke USB transport jon USB device hai: Windows on ARM pe har virtual controller, aur x64 pe composite controller, Steam Controller (2026), Xbox One S: Full profile aur Joy-Con Charging Grip form. HIDMaestro iske host controller driver saath rakhe hai aur jab pahile baar inme se ek controller banaawa jaae tab ise install kare hai.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>HIDMaestro ke uu controller ke khatir Vadym Hrynchyshyn ke USB transport jon USB device hai: Windows on ARM pe har virtual controller, aur x64 pe composite controller, Steam Controller (2026), Xbox One S: Full profile aur Joy-Con Charging Grip form. HIDMaestro iske host controller driver aur root hub filter driver saath rakhe hai, filter ke khaali apan host controller ke root hub pe chalaawe hai, aur jab pahile baar inme se ek controller banaawa jaae tab dono ke install kare hai.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Choose karo ii slot ke kon aadha chalu hai. Ek aadha band kare se uske row chhup jaae hai aur uu bhejna band kare hai, lekin uske mapping rahe hai, to phir chalu kare pe uu waapas aawe hai.</value></data>
   <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + Mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve"><value>Khaali mouse</value></data>
@@ -3650,7 +3651,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>GameCube adaptive trigger preset value, Mxater ke. Khaali fact ke khatir padha.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>DSU motion axis sign, iske UDP decoder se check kara, aur ek custom web pad ke control size, screen ke chhota side se naapa jaise iske Android overlay naape hai. Khaali documentation jaisa padha, koi GPL code saath nai aawe hai.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>DSU motion axis sign, iske UDP decoder se check kara, ek custom web pad ke control size, screen ke chhota side se naapa jaise iske Android overlay naape hai, aur Touch controller ke Sajao editor, jon ek time me ek control hilaawe hai aur 20 pixel se touch ke drag gine hai, jaise Eden ke overlay editor kare hai. Khaali documentation jaisa padha, koi GPL code saath nai aawe hai.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Space sim starter profile ke peeche Elite Dangerous ke default preset, Richard Buckle ke.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -3702,7 +3703,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Host IOCTL se Bluetooth link drop, chhupa XInput power off aur capabilities ordinal, aur DualSense trigger vibration default. Khaali documentation jaisa padha, koi GPL code saath nai aawe hai.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller protocol reference</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Swipe haptic tick, report 0x42 button bit, power off command aur dongle relay, OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) aur SteamlessController (MIT) se padha. Khaali documentation, koi GPL ya AGPL code saath nai aawe hai.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Swipe haptic tick, touchpad tick aur click ke gain aur har haptic command kon pad pe bajta hai, report 0x42 button bit, power off command aur dongle relay, libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) aur SteamlessController (MIT) se padha. Khaali documentation, koi GPL ya AGPL code saath nai aawe hai.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Chhe deadzone shape, Minimuino ke. GFDL-1.3-or-later aur GPL-3.0-or-later, khaali documentation jaisa padha, koi GPL code saath nai aawe hai.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -5021,7 +5022,7 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Pad_Pointer_Subtitle" xml:space="preserve"><value>Ii Wii Remote ke uske IR camera se screen pe aim karo. Display ke upar nahi to niche ek sensor bar, nahi to do infrared LED, chahi. Ekdam sahi jagah pe aim kare ke liye Devices page pe ise light gun ke rup me calibrate karo. Calibrate karaa remote Sensor bar ke jagah aur Vertical offset ke ignore kare hai.</value></data>
   <data name="Pad_Pointer_SensorBar" xml:space="preserve"><value>Sensor bar ke jagah</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Ek custom web pad chauda screen pe har cluster ke uske nagich wala kinara se same duri pe rakhta hai, jaise RetroArch ke overlay apan dui aadha ke alag karta hai. Khaali documentation ke rakam padha gaya, koi GPL code saath me nai jaata hai.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Ek custom web pad chauda screen pe har cluster ke uske nagich wala kinara se same duri pe rakhta hai, jaise RetroArch ke overlay apan dui aadha ke alag karta hai, aur Touch controller ke touch rule iske overlay ke peechhe chale hai. Khaali documentation ke rakam padha gaya, koi GPL code saath me nai jaata hai.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Ek copy save karo…</value></data>
   <data name="Settings_ThemeSaveCopyTip" xml:space="preserve"><value>Chuna theme ek file me likho jiske aap badle ya share kare sake.</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Theme edit karo</value></data>
@@ -5542,9 +5543,21 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Mapping_WheelTravelSideways_Description" xml:space="preserve"><value>Bagal wala wheel ke notch ek position ke rakam rakha, fine-scrolling wheel pe pura precision se.</value></data>
   <data name="Mapping_MouseScroll_Description" xml:space="preserve"><value>Har notch ke liye ek dhakka, fir turant aaram pe wapas.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol server aur client jon assistant connection aur PadForge.exe --mcp ke peechhe hai, Model Context Protocol a Series of LF Projects, LLC ke banaawa.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol server aur client jon assistant connection aur PadForge.exe --mcp ke peechhe hai, Model Context Protocol a Series of LF Projects, LLC ke banaawa. Apache 2.0 pe jaae se pahile kara contribution, aur mcpdotnet code jisse ii bada bhais, MIT ke neeche hai.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions aur DependencyInjection.Abstractions, jon pe MCP C# SDK banaa hai, Microsoft ke banaawa.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner reference</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server se dikhaawa overlay, RivaTuner SDK ke RTSSSharedMemory.h (koi license publish nai bhais) ke layout me likha, jaise CapFrameX (MIT) aur RTSSSharedMemoryNET (LGPL-3.0) likhe hai, aur jaise Handheld Companion aur steam-deck-tools (CC BY-NC-SA 4.0) chalaawe hai. Khaali documentation, koi code saath nai aawe hai.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Program signer reference</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Koi program jon Automation se access maange hai, ya koi plugin, ke kaun sign karis, System Informer ke verify.c aur PowerShell ke Authenticode.cs ke step se check kara jaawe hai. Khaali documentation, koi code saath nai aawe hai.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch controller reference</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Touch controller ke D-pad ke shaant beech, iske fade aur iske Sajao editor, PPSSPP (GPL-2.0-or-later) aur GlassPad (MIT) se padha. Khaali documentation, koi GPL code saath nai aawe hai.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>DirectInput ek HID game controller ke kaise padhe hai, jon relative axis se steering aur recording ke dusra reader ke peechhe hai. Khaali documentation ke rup me padha gaya, koi code saath nai aawe hai.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Python plugin ya script kaise start hoe hai jab iske file koi program ke naam nai le hai, py launcher se. Khaali documentation ke rup me padha gaya, koi code saath nai aawe hai.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader reference</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL fork me Vader 3 aur Vader 3 Pro ke motion, fishchev ke vader-3-pro-gyro (koi license publish nai bhais) aur openflydigi ke notes (MIT) se. Khaali documentation, koi code saath nai aawe hai.</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Program</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Virtual controller abhi on bhais ki off, shortcut ya macro se.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>{0} ke add karaa.</value></data>

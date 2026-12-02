@@ -878,6 +878,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="About_License_PublicDomain" xml:space="preserve"><value>Dominio públiko</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Kondishon di uso di Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Vários lisensia</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Motor di kontrol HID virtual den user mode (ta reemplasá ViGEmBus i vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4211,7 +4212,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Referensia di Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>E Bliss-Box API tras di Lesa adaptadó Bliss-Box, lesá for di e API Tool di Bliss-Box LLC (estilo BSD, redistribushon grátis) i DeviceBuddy (kódigo disponibel, Bliss-Box LLC), ku nòmbernan di botòn for di e archivonan di Bliss-Box den e fork retroarch-joypad-autoconfig di SteveFox1620, checksums di Controller Pak kontrolá kontra libdragon (Unlicense), i e kontesta di pad di PlayStation for di psx-spx i e driver psxpad-spi di Linux (GPL-2.0-or-later). Nòmbernan di kontrol i notanan di sosten tambe ta bini for di e lista di kompatibilidat di Bliss-Box LLC, i e komportashon di e adaptadónan a wòrdu kontrolá kontra nan firmware. Solamente dokumentashon, ningun kódigo no ta inkluí.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transporte USB pa Vadym Hrynchyshyn pa e kontrolnan di HIDMaestro ku ta aparato USB: tur kontrol virtual riba Windows on ARM, i riba x64 e kontrolnan kompuesto, e Steam Controller (2026), e perfil Xbox One S: Full i e formanan di Joy-Con Charging Grip. HIDMaestro ta trese su driver di host controller i ta instal'é e promé biaha ku un di e kontrolnan aki wòrdu kreá.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transporte USB pa Vadym Hrynchyshyn pa e kontrolnan di HIDMaestro ku ta aparato USB: tur kontrol virtual riba Windows on ARM, i riba x64 e kontrolnan kompuesto, e Steam Controller (2026), e perfil Xbox One S: Full i e formanan di Joy-Con Charging Grip. HIDMaestro ta trese su driver di host controller i su driver di filter di root hub, ta kore e filter solamente riba e root hub di su mes host controller, i ta instalá tur dos e promé biaha ku un di e kontrolnan aki wòrdu kreá.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Skohe kua mitar di e slot aki ta aktivo. Ora bo apaga un mitar, su filanan ta skonde i e ta stòp di manda, pero su asignashonnan ta keda, p'esei ora bo prend'é atrobe nan ta bolbe.</value></data>
   <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve">
     <value>Teklado + Mouse</value>
@@ -4372,7 +4373,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Balornan di preset di trigger adaptivo di GameCube, pa Mxater. Lesá solamente pa datonan.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Signonan di eje di movementu DSU, kontrolá kontra su dekodifikadó UDP, i tamañonan di kontrol di un pad web personalisá, midí kontra e banda mas kòrtiku di e pantaya manera su overlay di Android ta midi nan. Lesá solamente komo dokumentashon, ningun kódigo GPL no ta inkluí.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Signonan di eje di movementu DSU, kontrolá kontra su dekodifikadó UDP, tamañonan di kontrol di un pad web personalisá, midí kontra e banda mas kòrtiku di e pantaya manera su overlay di Android ta midi nan, i e editor Ordená di Kontrol di toke, ku ta move un kontrol pa biaha i ta konta un toke komo un hala for di 20 pixel, manera e editor di overlay di Eden ta hasi. Lesá solamente komo dokumentashon, ningun kódigo GPL no ta inkluí.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Presetnan standard di Elite Dangerous tras di e perfil di kuminsamentu Simulador di spasio, pa Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -4426,7 +4427,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>E deskonekshon di link Bluetooth via IOCTL di host, e ordinalnan skondí di XInput pa paga i pa kapasidat, i balornan standard di vibrashon di trigger di DualSense. Lesá solamente komo dokumentashon, ningun kódigo GPL no ta inkluí.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referensia di protokòl di Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tiknan háptiko di swipe, bitnan di botòn di raport 0x42, e komando pa paga i e relé di dongle, lesá for di OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) i SteamlessController (MIT). Solamente dokumentashon, ningun kódigo GPL ni AGPL no ta inkluí.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tiknan háptiko di swipe, e forsa di tik i klek di touchpad i riba kua pad kada komando háptiko ta toka, bitnan di botòn di raport 0x42, e komando pa paga i e relé di dongle, lesá for di libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) i SteamlessController (MIT). Solamente dokumentashon, ningun kódigo GPL ni AGPL no ta inkluí.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>E seis forma di zona morto, pa Minimuino. GFDL-1.3-or-later i GPL-3.0-or-later, lesá solamente komo dokumentashon, ningun kódigo GPL no ta inkluí.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -5353,7 +5354,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Pad_Steering_Lock_PaletteEmpty" xml:space="preserve"><value>Agregá kolónan pa pasa den nan, un pa kada límite.</value></data>
   <data name="Pad_Steering_Reset_LightbarHold" xml:space="preserve"><value>Reset tenementu di lightbar</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Un kontrol web personalisá ta warda e distansia di kada grupo di kontrolnan for di e rant mas serka di un pantaya mas hanchu, manera e overlay-nan di RetroArch ta move nan dos mitar. Lesá solamente komo dokumentashon, no ta distribuí niun kódigo GPL.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Un kontrol web personalisá ta warda e distansia di kada grupo di kontrolnan for di e rant mas serka di un pantaya mas hanchu, manera e overlay-nan di RetroArch ta move nan dos mitar, i e reglanan di toke di Kontrol di toke ta sigui su overlay. Lesá solamente komo dokumentashon, no ta distribuí niun kódigo GPL.</value></data>
   <data name="Settings_ThemeNew" xml:space="preserve"><value>Tema nobo…</value></data>
   <data name="Settings_ThemeNewTip" xml:space="preserve"><value>Traha un tema ku bo mes kolónan i un potrèt, di un wega di Steam òf di un archivo.</value></data>
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Añadí tema…</value></data>
@@ -5577,9 +5578,21 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>Puntero IR X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>Puntero IR Y</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>E server i kliente di Model Context Protocol tras di e konekshon ku asistente i PadForge.exe --mcp, dor di Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>E server i kliente di Model Context Protocol tras di e konekshon ku asistente i PadForge.exe --mcp, dor di Model Context Protocol a Series of LF Projects, LLC. E kontribushonnan hasí promé ku su kambio pa Apache 2.0, i e kódigo di mcpdotnet for di kua e a krese, ta bou di MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions i DependencyInjection.Abstractions, riba kua e MCP C# SDK ta konstruí, dor di Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referensia di RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>E overlay-nan mustrá via RivaTuner Statistics Server, skirbí den e struktura di RTSSSharedMemory.h di RivaTuner SDK (sin lisensia publiká) manera CapFrameX (MIT) i RTSSSharedMemoryNET (LGPL-3.0) ta skirbi'é, i manera Handheld Companion i steam-deck-tools (CC BY-NC-SA 4.0) ta manehá'é. Solamente dokumentashon, ningun kódigo no ta inkluí.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Referensia di firmante di programa</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Ken a firma un programa ku ta pidi Outomatisashon akseso, òf un plugin, kontrolá segun e pasonan di verify.c di System Informer i Authenticode.cs di PowerShell. Solamente dokumentashon, ningun kódigo no ta inkluí.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Referensia di Kontrol di toke</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>E sentro ketu di e D-pad di Kontrol di toke, su disparishon poko poko i su editor Ordená, lesá for di PPSSPP (GPL-2.0-or-later) i GlassPad (MIT). Solamente dokumentashon, ningun kódigo GPL no ta inkluí.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Kon DirectInput ta lesa un kontrol di wega HID, tras di stür ku un eje relativo i e di dos lektor di un grabashon. Lesá solamente komo dokumentashon, no ta inkluí ningun kódigo.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Kon un plugin òf script di Python ta kuminsá via e py launcher ora su archivo no ta nombra ningun programa. Lesá solamente komo dokumentashon, no ta inkluí ningun kódigo.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Referensia di Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>E movementu di Vader 3 i Vader 3 Pro den e fork di SDL, for di vader-3-pro-gyro di fishchev (sin lisensia publiká) i e notanan di openflydigi (MIT). Solamente dokumentashon, ningun kódigo no ta inkluí.</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Programa</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Kuminsá òf para di graba</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Marka e grabashon</value></data>

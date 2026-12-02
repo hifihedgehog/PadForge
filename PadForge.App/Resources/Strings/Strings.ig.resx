@@ -4198,7 +4198,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Mapping_MousePositionX" xml:space="preserve"><value>Ọnọdụ mouse X</value></data>
   <data name="Mapping_MousePositionY" xml:space="preserve"><value>Ọnọdụ mouse Y</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pad weebụ ahaziri ahazi na-edobe anya dị n'etiti ìgwè njikwa ọ bụla na nsọtụ ihuenyo sara mbara kacha nso ya, dịka ihe njikwa ihuenyo RetroArch si ewepụ ọkara ya abụọ. A gụrụ ya naanị dịka akwụkwọ nkọwa, ọ dịghị koodu GPL a na-ebunye.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pad weebụ ahaziri ahazi na-edobe anya dị n'etiti ìgwè njikwa ọ bụla na nsọtụ ihuenyo sara mbara kacha nso ya, dịka ihe njikwa ihuenyo RetroArch si ewepụ ọkara ya abụọ, na iwu mmetụ nke Controller mmetụ na-agbaso ihe njikwa ihuenyo ya. A gụrụ ya naanị dịka akwụkwọ nkọwa, ọ dịghị koodu GPL a na-ebunye.</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Mpụta ngwaọrụ MIDI virtual (Windows MIDI Services).</value></data>
   <data name="Settings_ThemeNew" xml:space="preserve"><value>Ọdịdị ọhụrụ…</value></data>
   <data name="Settings_ThemeNewTip" xml:space="preserve"><value>Mepụta ọdịdị site n'agba nke gị na foto, site na egwuregwu Steam ma ọ bụ faịlụ.</value></data>
@@ -4478,9 +4478,10 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Mapping_MouseSpeed_Description" xml:space="preserve"><value>Otú mouse si agba ọsọ. Na-ahapụ mgbe aka kwụsịrị.</value></data>
   <data name="Mapping_MouseScroll_Description" xml:space="preserve"><value>Ịkwanye maka notch ọ bụla, na-alaghachi izu ike ozugbo.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Sava na onye ahịa Model Context Protocol dị n'azụ njikọ assistant na PadForge.exe --mcp, nke Model Context Protocol a Series of LF Projects, LLC mere.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Sava na onye ahịa Model Context Protocol dị n'azụ njikọ assistant na PadForge.exe --mcp, nke Model Context Protocol a Series of LF Projects, LLC mere. Onyinye ndị e mere tupu ọ kwaga Apache 2.0, na koodu mcpdotnet o si na ya too, dị n'okpuru MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, nke e wuru MCP C# SDK na ha, nke Microsoft mere.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ntụaka RivaTuner</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ngwaọrụ kwụsịrị njikọ</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ngwaọrụ jikọrọ</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ngwaọrụ na-enweghị ekenye</value></data>
@@ -5214,4 +5215,11 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge na-eji HIDMaestro, ọ dịghịzi mkpa driver ochie ndị a: {0}.
 
 Ị chọrọ ka PadForge wepụ ha ugbu a? Nke a chọrọ ikike onye nchịkwa, ọ nwekwara ike were obere oge.</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Ntụaka onye bịanyere aka na mmemme</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Ntụaka Controller mmetụ</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Otu esi amalite plugin ma ọ bụ script Python mgbe faịlụ ya akpọghị aha mmemme ọ bụla, site na py launcher. A gụrụ ya dị ka akwụkwọ naanị, enweghị koodu a na-ebu.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ntụaka Flydigi Vader</value></data>
 </root>

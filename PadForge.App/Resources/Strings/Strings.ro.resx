@@ -1448,7 +1448,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Intrare de la tastatură și mouse pentru fiecare dispozitiv</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Un pad web personalizat păstrează distanța fiecărui grup față de marginea mai apropiată a unui ecran mai lat, așa cum acoperirile RetroArch își depărtează cele două jumătăți. Citit doar ca documentație, nu este inclus niciun cod GPL.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Un pad web personalizat păstrează distanța fiecărui grup față de marginea mai apropiată a unui ecran mai lat, așa cum acoperirile RetroArch își depărtează cele două jumătăți, iar regulile de atingere ale Touch Controller urmează suprapunerea sa. Citit doar ca documentație, nu este inclus niciun cod GPL.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Ieșire către dispozitive MIDI virtuale (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1502,6 +1502,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Protejată de drepturi de autor</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Termenii de utilizare Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Mai multe licențe</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Motor de controlere HID virtuale în mod utilizator (înlocuiește ViGEmBus și vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4570,9 +4571,21 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Decompresie Zstandard folosită de SteamKit2 pentru fragmentele depozitelor Steam, un port C# al bibliotecii zstd de Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Serverul și clientul Model Context Protocol din spatele conexiunii cu asistenții și al PadForge.exe --mcp, de Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Serverul și clientul Model Context Protocol din spatele conexiunii cu asistenții și al PadForge.exe --mcp, de Model Context Protocol a Series of LF Projects, LLC. Contribuțiile de dinainte de trecerea la Apache 2.0 și codul mcpdotnet din care a crescut sunt sub MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions și DependencyInjection.Abstractions, pe care este construit MCP C# SDK, de Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referințe pentru RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Suprapunerile afișate prin RivaTuner Statistics Server, scrise în structura din RTSSSharedMemory.h al RivaTuner SDK (fără licență publicată), așa cum le scriu CapFrameX (MIT) și RTSSSharedMemoryNET (LGPL-3.0) și așa cum le folosesc Handheld Companion și steam-deck-tools (CC BY-NC-SA 4.0). Doar documentație, nu este inclus niciun cod.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Referințe pentru semnatarii programelor</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Cine a semnat un program care cere acces la Automation, sau un plugin, verificat după pașii din verify.c de la System Informer și Authenticode.cs de la PowerShell. Doar documentație, nu este inclus niciun cod.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Referințe pentru Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Mijlocul nemișcat al D-pad-ului din Touch Controller, estomparea lui și editorul Arrange, citite din PPSSPP (GPL-2.0-or-later) și GlassPad (MIT). Citit doar ca documentație, nu este inclus niciun cod GPL.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Cum citește DirectInput un controler de joc HID, în spatele direcției cu o axă relativă și al celui de-al doilea cititor al unei înregistrări. Citit doar ca documentație, nu este inclus niciun cod.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Cum este pornit un plugin sau un script Python atunci când fișierul său nu numește niciun program, prin launcherul py. Citit doar ca documentație, nu este inclus niciun cod.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Referințe pentru Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Mișcarea Vader 3 și Vader 3 Pro din fork-ul SDL, din vader-3-pro-gyro de la fishchev (fără licență publicată) și din notele openflydigi (MIT). Doar documentație, nu este inclus niciun cod.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Documentație pentru procedura de asociere Wii, ADPCM-ul difuzorului, orientarea laterală și verticală a Wii Remote, modelul limitatorului de stick și formatul său de stocare, precum și convenția axelor giroscopului. Citit doar ca documentație, nu este inclus niciun cod GPL.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5605,7 +5618,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Referințe Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>API-ul Bliss-Box din spatele opțiunii Citire adaptoare Bliss-Box, citit din Bliss-Box LLC API Tool (BSD-style, redistribution free of charge) și DeviceBuddy (source available, Bliss-Box LLC), cu numele butoanelor din fișierele Bliss-Box din forkul retroarch-joypad-autoconfig al lui SteveFox1620, sumele de control Controller Pak verificate cu libdragon (Unlicense) și răspunsul controlerului PlayStation din psx-spx și din Linux psxpad-spi driver (GPL-2.0-or-later). Numele controlerelor și notele de compatibilitate provin și din lista de compatibilitate a Bliss-Box LLC, iar comportamentul adaptoarelor a fost verificat pe firmware-ul acestora. Doar documentație, nu este inclus niciun cod.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transport USB de Vadym Hrynchyshyn pentru controlerele HIDMaestro care sunt dispozitive USB: fiecare controler virtual pe Windows on ARM, iar pe x64 controlerele compozite, Steam Controller (2026), formele Xbox One S: Full și Joy-Con Charging Grip. HIDMaestro include driverul controlerului gazdă și îl instalează prima dată când se creează unul dintre aceste controlere.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transport USB de Vadym Hrynchyshyn pentru controlerele HIDMaestro care sunt dispozitive USB: fiecare controler virtual pe Windows on ARM, iar pe x64 controlerele compozite, Steam Controller (2026), formele Xbox One S: Full și Joy-Con Charging Grip. HIDMaestro include driverul controlerului gazdă și driverul de filtru al hubului rădăcină, rulează filtrul doar pe hubul rădăcină al propriului controler gazdă și le instalează pe amândouă prima dată când se creează unul dintre aceste controlere.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Alegeți ce jumătăți ale acestui slot sunt active. Dezactivarea unei jumătăți îi ascunde rândurile și o oprește din a trimite, dar îi păstrează mapările, astfel încât reactivarea le restaurează.</value>
   </data>
@@ -5793,7 +5806,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Valorile presetării GameCube pentru trăgacele adaptive, de Mxater. Citit doar pentru informații factuale.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Semnele axelor de mișcare DSU, verificate cu decodorul său UDP, și dimensiunile controalelor unui pad web personalizat, măsurate față de latura mai scurtă a ecranului, așa cum le măsoară suprapunerea sa pentru Android. Citit doar ca documentație, nu este inclus niciun cod GPL.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Semnele axelor de mișcare DSU, verificate cu decodorul său UDP, dimensiunile controalelor unui pad web personalizat, măsurate față de latura mai scurtă a ecranului, așa cum le măsoară suprapunerea sa pentru Android, și editorul Arrange din Touch Controller, care mută un control pe rând și socotește o atingere drept tragere de la 20 de pixeli, ca editorul de suprapuneri din Eden. Citit doar ca documentație, nu este inclus niciun cod GPL.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Presetările implicite din Elite Dangerous din spatele profilului de început Simulator spațial, de Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5847,7 +5860,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Întreruperea legăturii Bluetooth prin IOCTL-ul gazdei, ordinalele ascunse XInput pentru oprire și capabilități și valorile implicite pentru vibrațiile trăgacelor DualSense. Citit doar ca documentație, nu este inclus niciun cod GPL.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referințe pentru protocolul Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Impulsurile haptice la glisare, biții butoanelor din raportul 0x42, comanda de oprire și releul dongle-ului, citite din OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) și SteamlessController (MIT). Doar documentație, nu este inclus niciun cod GPL sau AGPL.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Impulsurile haptice la glisare, câștigurile de impuls și de clic ale touchpadului și pe ce pad se redă fiecare comandă haptică, biții butoanelor din raportul 0x42, comanda de oprire și releul dongle-ului, citite din libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) și SteamlessController (MIT). Doar documentație, nu este inclus niciun cod GPL sau AGPL.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Cele șase forme ale zonei moarte, de Minimuino. GFDL-1.3-or-later și GPL-3.0-or-later, citit doar ca documentație, nu este inclus niciun cod GPL.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

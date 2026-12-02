@@ -1448,7 +1448,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Eszközönkénti billentyűzet- és egérbemenet</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Az egyéni webes kontroller minden vezérlőcsoportja megtartja a távolságát a közelebbi képernyőszéltől egy szélesebb képernyőn, ahogy a RetroArch fedőrétegei mozgatják szét a két felüket. Kizárólag dokumentációként olvasva, a program nem tartalmaz GPL-kódot.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Az egyéni webes kontroller minden vezérlőcsoportja megtartja a távolságát a közelebbi képernyőszéltől egy szélesebb képernyőn, ahogy a RetroArch fedőrétegei mozgatják szét a két felüket, és a Touch Controller érintési szabályai a fedőrétegét követik. Kizárólag dokumentációként olvasva, a program nem tartalmaz GPL-kódot.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Virtuális MIDI-eszköz kimenete (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1502,6 +1502,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Szerzői jogvédett</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonian felhasználási feltételek</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Több licenc</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Felhasználói módban futó virtuális HID-kontrollermotor (a ViGEmBus és a vJoy helyébe lép).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4570,9 +4571,21 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Zstandard-kicsomagolás, amelyet a SteamKit2 a Steam depot adatdarabjaihoz használ. A zstd könyvtár C# portja, készítette: Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>A Model Context Protocol kiszolgálója és kliense az asszisztenskapcsolat és a PadForge.exe --mcp mögött, készítette: Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>A Model Context Protocol kiszolgálója és kliense az asszisztenskapcsolat és a PadForge.exe --mcp mögött, készítette: Model Context Protocol a Series of LF Projects, LLC. Az Apache 2.0-ra váltás előtt készült hozzájárulások és a mcpdotnet kódja, amelyből kinőtt, MIT licenc alatt állnak.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions és DependencyInjection.Abstractions, amelyekre az MCP C# SDK épül, készítette: Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner-referenciák</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>A RivaTuner Statistics Server programon keresztül megjelenített fedőrétegek, a RivaTuner SDK RTSSSharedMemory.h fájljának (nincs közzétett licenc) elrendezésében írva, ahogy a CapFrameX (MIT) és az RTSSSharedMemoryNET (LGPL-3.0) írja, és ahogy a Handheld Companion és a steam-deck-tools (CC BY-NC-SA 4.0) vezérli. Csak dokumentációként, a program nem tartalmaz belőlük kódot.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Programaláíró-referenciák</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Ki írt alá egy programot, amely az Automation funkciótól kér hozzáférést, vagy egy bővítményt, a System Informer verify.c és a PowerShell Authenticode.cs fájljának lépései szerint ellenőrizve. Csak dokumentációként, a program nem tartalmaz belőlük kódot.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch Controller referenciák</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>A Touch Controller iránykeresztjének mozdulatlan közepe, elhalványulása és Arrange szerkesztője, a PPSSPP (GPL-2.0-or-later) és a GlassPad (MIT) projektből olvasva. Kizárólag dokumentációként olvasva, a program nem tartalmaz GPL-kódot.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Hogyan olvas be a DirectInput egy HID játékkontrollert, a relatív tengellyel való kormányzás és a felvétel második olvasója mögött. Kizárólag dokumentációként olvasva, a program nem tartalmaz belőle kódot.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Hogyan indul el egy Python bővítmény vagy szkript, ha a fájlja nem nevez meg programot, a py indítón keresztül. Kizárólag dokumentációként olvasva, a program nem tartalmaz belőle kódot.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader referenciák</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>A Vader 3 és a Vader 3 Pro mozgásérzékelése az SDL elágazásában, a fishchev vader-3-pro-gyro projektjéből (nincs közzétett licenc) és az openflydigi jegyzeteiből (MIT). Csak dokumentációként, a program nem tartalmaz belőlük kódot.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Dokumentáció a Wii párosítási folyamatához, a hangszóró ADPCM-kódolásához, a Wii Remote oldalra fordított és függőleges tájolásához, a karkapu-modellhez és annak tárolási formátumához, valamint a giroszkóptengelyek konvenciójához. Kizárólag dokumentációként olvasva, a program nem tartalmaz GPL-kódot.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5605,7 +5618,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box-referenciák</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>A Bliss-Box adapterek olvasása funkció mögötti Bliss-Box API, a Bliss-Box LLC API Tool (BSD-stílusú, díjmentesen továbbterjeszthető) és DeviceBuddy (elérhető forráskódú, Bliss-Box LLC) programja alapján. A gombnevek SteveFox1620 retroarch-joypad-autoconfig forkjának Bliss-Box fájljaiból származnak, a Controller Pak ellenőrzőösszegei a libdragon (Unlicense) alapján lettek ellenőrizve, a PlayStation kontroller válasza pedig a psx-spx és a Linux psxpad-spi illesztőprogramja (GPL-2.0-or-later) alapján készült. A kontrollernevek és a támogatási megjegyzések emellett a Bliss-Box LLC kompatibilitási listájából származnak, az adapterek viselkedése pedig a firmware-ük alapján lett ellenőrizve. Csak dokumentációként, a program nem tartalmaz belőlük kódot.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB-átvitel Vadym Hrynchyshyn tollából a HIDMaestro azon kontrollereihez, amelyek USB-eszközök: minden virtuális kontrollerhez Windows on ARM rendszeren, x64-en pedig az összetett kontrollerekhez, a Steam Controller (2026) kontrollerhez, az Xbox One S: Full profilhoz és a Joy-Con Charging Grip formákhoz. A HIDMaestro magában hordozza a gazdavezérlő-illesztőprogramját, és az első ilyen kontroller létrehozásakor telepíti.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB-átvitel Vadym Hrynchyshyn tollából a HIDMaestro azon kontrollereihez, amelyek USB-eszközök: minden virtuális kontrollerhez Windows on ARM rendszeren, x64-en pedig az összetett kontrollerekhez, a Steam Controller (2026) kontrollerhez, az Xbox One S: Full profilhoz és a Joy-Con Charging Grip formákhoz. A HIDMaestro magában hordozza a gazdavezérlő-illesztőprogramját és a gyökérelosztó-szűrő illesztőprogramját, a szűrőt csak a saját gazdavezérlőjének gyökérelosztóján futtatja, és az első ilyen kontroller létrehozásakor mindkettőt telepíti.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Válassza ki, a foglalat mely fele legyen aktív. Egy fél kikapcsolása elrejti a sorait és leállítja a küldését, de megtartja a hozzárendeléseit, így visszakapcsoláskor visszaállnak.</value>
   </data>
@@ -5793,7 +5806,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>GameCube adaptívravasz-előbeállítási értékek, készítette: Mxater. Kizárólag tényadatokért olvasva.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>A DSU mozgástengelyeinek előjelei, az UDP-dekóderével ellenőrizve, valamint egy egyéni webes kontroller vezérlőinek méretei, a képernyő rövidebb oldalához mérve, ahogy az Eden Android-fedőrétege méri őket. Kizárólag dokumentációként olvasva, a program nem tartalmaz GPL-kódot.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>A DSU mozgástengelyeinek előjelei, az UDP-dekóderével ellenőrizve, valamint egy egyéni webes kontroller vezérlőinek méretei, a képernyő rövidebb oldalához mérve, ahogy az Eden Android-fedőrétege méri őket, továbbá a Touch Controller Arrange szerkesztője, amely egyszerre egy vezérlőt mozgat, és az érintést 20 képponttól számítja húzásnak, ahogy az Eden fedőréteg-szerkesztője. Kizárólag dokumentációként olvasva, a program nem tartalmaz GPL-kódot.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Az Űrszimulátor kezdőprofil mögötti Elite Dangerous alapértelmezett előbeállítások, készítette: Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5847,7 +5860,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>A Bluetooth-kapcsolat gazdagépoldali IOCTL-lel történő megszakítása, a rejtett XInput kikapcsolási és képességlekérdező ordinálisai, valamint a DualSense ravaszvibrációs alapértékei. Kizárólag dokumentációként olvasva, a program nem tartalmaz GPL-kódot.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller protokollreferenciák</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>A csúsztatási haptika kattanásai, a 0x42-es jelentés gombbitjei, a kikapcsolási parancs és a vevőegység általi továbbítás, a következő forrásokból: OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) és SteamlessController (MIT). Csak dokumentációként, a program nem tartalmaz GPL- vagy AGPL-kódot.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>A csúsztatási haptika kattanásai, az érintőpad kattanásának és kattintásának erőssége, valamint hogy az egyes haptikus parancsok melyik padon szólnak, a 0x42-es jelentés gombbitjei, a kikapcsolási parancs és a vevőegység általi továbbítás, a következő forrásokból: libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) és SteamlessController (MIT). Csak dokumentációként, a program nem tartalmaz GPL- vagy AGPL-kódot.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>A hat holtzónaalak, készítette: Minimuino. GFDL-1.3-or-later és GPL-3.0-or-later, kizárólag dokumentációként olvasva, a program nem tartalmaz GPL-kódot.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

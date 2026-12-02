@@ -1347,7 +1347,7 @@
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>ઉપકરણ-દીઠ કીબોર્ડ અને માઉસ ઇનપુટ</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>કસ્ટમ વેબ પેડ દરેક ક્લસ્ટરનું વધુ પહોળી સ્ક્રીનની નજીકની ધારથી અંતર જાળવે છે, જેમ RetroArch ના ઓવરલે તેમના બે અર્ધભાગ ખસેડે છે. માત્ર દસ્તાવેજીકરણ તરીકે વાંચ્યું, કોઈ GPL કોડ આવતો નથી.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>કસ્ટમ વેબ પેડ દરેક ક્લસ્ટરનું વધુ પહોળી સ્ક્રીનની નજીકની ધારથી અંતર જાળવે છે, જેમ RetroArch ના ઓવરલે તેમના બે અર્ધભાગ ખસેડે છે, અને Touch Controller ના ટચ નિયમો તેના ઓવરલેને અનુસરે છે. માત્ર દસ્તાવેજીકરણ તરીકે વાંચ્યું, કોઈ GPL કોડ આવતો નથી.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>વર્ચ્યુઅલ MIDI ઉપકરણ આઉટપુટ (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1401,6 +1401,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>કૉપિરાઇટ હેઠળ</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonian ઉપયોગની શરતો</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>અનેક લાઇસન્સ</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>યુઝર-મોડ વર્ચ્યુઅલ HID કંટ્રોલર એન્જિન (ViGEmBus અને vJoy ની જગ્યા લે છે).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4444,9 +4445,21 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Steam ડેપો ચંક માટે SteamKit2 જે વાપરે છે તે Zstandard ડીકમ્પ્રેશન, Oleg Stepanischev ની zstd લાઇબ્રેરીનું C# પોર્ટ.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>સહાયક જોડાણ અને PadForge.exe --mcp પાછળનો Model Context Protocol સર્વર અને ક્લાયન્ટ, Model Context Protocol a Series of LF Projects, LLC દ્વારા.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>સહાયક જોડાણ અને PadForge.exe --mcp પાછળનો Model Context Protocol સર્વર અને ક્લાયન્ટ, Model Context Protocol a Series of LF Projects, LLC દ્વારા. Apache 2.0 પર જતા પહેલાં થયેલા યોગદાનો, અને જેમાંથી તે વિકસ્યો તે mcpdotnet કોડ, MIT હેઠળ છે.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions અને DependencyInjection.Abstractions, જેના પર MCP C# SDK બનેલું છે, Microsoft દ્વારા.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner સંદર્ભો</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server દ્વારા બતાવાતા ઓવરલે, RivaTuner SDK ના RTSSSharedMemory.h (લાઇસન્સ પ્રકાશિત નથી) ના લેઆઉટમાં લખેલા, જેમ CapFrameX (MIT) અને RTSSSharedMemoryNET (LGPL-3.0) તેને લખે છે, અને જેમ Handheld Companion અને steam-deck-tools (CC BY-NC-SA 4.0) તેને ચલાવે છે. માત્ર દસ્તાવેજીકરણ, કોઈ કોડ આવતો નથી.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>પ્રોગ્રામ સહી કરનાર સંદર્ભો</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Automation પાસે ઍક્સેસ માગતા પ્રોગ્રામ અથવા પ્લગઇન પર કોણે સહી કરી, તે System Informer ના verify.c અને PowerShell ના Authenticode.cs ના પગલાં મુજબ ચકાસ્યું. માત્ર દસ્તાવેજીકરણ, કોઈ કોડ આવતો નથી.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch Controller સંદર્ભો</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Touch Controller ના D-pad નું સ્થિર મધ્ય, તેનું ફેડ અને તેનું Arrange એડિટર, PPSSPP (GPL-2.0-or-later) અને GlassPad (MIT) માંથી વાંચ્યા. ફક્ત દસ્તાવેજીકરણ તરીકે વાંચ્યું, કોઈ GPL કોડ મોકલાતો નથી.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>DirectInput HID ગેમ કંટ્રોલરને કેવી રીતે વાંચે છે, જે સાપેક્ષ અક્ષ સાથે સ્ટીયરિંગ અને રેકોર્ડિંગના બીજા રીડર પાછળ છે. માત્ર દસ્તાવેજીકરણ તરીકે વાંચ્યું, કોઈ કોડ આવતો નથી.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>જ્યારે Python પ્લગઇન કે સ્ક્રિપ્ટની ફાઇલ કોઈ પ્રોગ્રામનું નામ ન આપે, ત્યારે તે py લૉન્ચર દ્વારા કેવી રીતે શરૂ થાય છે. માત્ર દસ્તાવેજીકરણ તરીકે વાંચ્યું, કોઈ કોડ આવતો નથી.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader સંદર્ભો</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL ફોર્કનું Vader 3 અને Vader 3 Pro મોશન, fishchev ના vader-3-pro-gyro (લાઇસન્સ પ્રકાશિત નથી) અને openflydigi ની નોંધો (MIT) માંથી. માત્ર દસ્તાવેજીકરણ, કોઈ કોડ આવતો નથી.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Wii પેરિંગ પ્રક્રિયા, સ્પીકર ADPCM, આડા અને ઊભા Wii Remote ઓરિએન્ટેશન, સ્ટિક-ગેટ મૉડેલ અને તેના સંગ્રહ ફૉર્મેટ, અને જાયરો અક્ષ સંમેલન માટે દસ્તાવેજીકરણ. ફક્ત દસ્તાવેજીકરણ તરીકે વાંચ્યું, કોઈ GPL કોડ મોકલાતો નથી.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5483,7 +5496,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box સંદર્ભો</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>Bliss-Box એડેપ્ટર વાંચો પાછળનું Bliss-Box API, Bliss-Box LLC ના API Tool (BSD-શૈલી, મફત પુનઃવિતરણ) અને DeviceBuddy (સ્રોત ઉપલબ્ધ, Bliss-Box LLC) માંથી વાંચ્યું, બટન નામો SteveFox1620 ના retroarch-joypad-autoconfig ફોર્કની Bliss-Box ફાઇલોમાંથી, Controller Pak ચેકસમ libdragon (Unlicense) સામે ચકાસેલ, અને PlayStation પેડ જવાબ psx-spx અને Linux ના psxpad-spi ડ્રાઇવર (GPL-2.0-or-later) માંથી. કંટ્રોલરના નામ અને સપોર્ટ નોંધો Bliss-Box LLC ની સુસંગતતા સૂચિમાંથી પણ આવે છે, અને એડેપ્ટરોનું વર્તન તેમના ફર્મવેર સામે ચકાસ્યું હતું. માત્ર દસ્તાવેજીકરણ, કોઈ કોડ આવતો નથી.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>HIDMaestro ના USB ઉપકરણ હોય તેવા કંટ્રોલર માટે Vadym Hrynchyshyn દ્વારા USB ટ્રાન્સપોર્ટ: ARM પરના Windows પરનું દરેક વર્ચ્યુઅલ કંટ્રોલર, અને x64 પર કમ્પોઝિટ કંટ્રોલર, Steam Controller (2026), Xbox One S: Full પ્રોફાઇલ અને Joy-Con Charging Grip સ્વરૂપો. HIDMaestro તેનો હોસ્ટ કંટ્રોલર ડ્રાઇવર સાથે રાખે છે અને આમાંનું કોઈ કંટ્રોલર પહેલી વાર બને ત્યારે તેને ઇન્સ્ટૉલ કરે છે.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>HIDMaestro ના USB ઉપકરણ હોય તેવા કંટ્રોલર માટે Vadym Hrynchyshyn દ્વારા USB ટ્રાન્સપોર્ટ: Windows on ARM પરનું દરેક વર્ચ્યુઅલ કંટ્રોલર, અને x64 પર કમ્પોઝિટ કંટ્રોલર, Steam Controller (2026), Xbox One S: Full પ્રોફાઇલ અને Joy-Con Charging Grip સ્વરૂપો. HIDMaestro તેનો હોસ્ટ કંટ્રોલર ડ્રાઇવર અને રૂટ હબ ફિલ્ટર ડ્રાઇવર સાથે રાખે છે, ફિલ્ટરને માત્ર પોતાના હોસ્ટ કંટ્રોલરના રૂટ હબ પર ચલાવે છે, અને આમાંનું કોઈ કંટ્રોલર પહેલી વાર બને ત્યારે બંનેને ઇન્સ્ટૉલ કરે છે.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>આ સ્લોટના કયા અર્ધ ભાગ ચાલુ છે તે પસંદ કરો. અર્ધ ભાગ બંધ કરવાથી તેની પંક્તિઓ છુપાય છે અને તે મોકલવાનું બંધ કરે છે, અને તેના મેપિંગ રાખે છે જેથી ફરી ચાલુ કરતાં તે પાછા આવે.</value>
   </data>
@@ -5671,7 +5684,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Mxater દ્વારા GameCube એડેપ્ટિવ-ટ્રિગર પ્રીસેટ મૂલ્યો. માત્ર તથ્યો માટે વાંચ્યું.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>તેના UDP ડીકોડર સામે ચકાસેલ DSU મોશન અક્ષ ચિહ્નો, અને કસ્ટમ વેબ પેડના કંટ્રોલના કદ, જે Android ઓવરલેની જેમ સ્ક્રીનની ટૂંકી બાજુ સામે માપેલા છે. માત્ર દસ્તાવેજીકરણ તરીકે વાંચ્યું, કોઈ GPL કોડ આવતો નથી.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>તેના UDP ડીકોડર સામે ચકાસેલ DSU મોશન અક્ષ ચિહ્નો, અને કસ્ટમ વેબ પેડના કંટ્રોલના કદ, જે Android ઓવરલેની જેમ સ્ક્રીનની ટૂંકી બાજુ સામે માપેલા છે, અને Touch Controller નું Arrange એડિટર, જે એક સમયે એક કંટ્રોલર ખસેડે છે અને 20 પિક્સેલથી ટચને ખેંચવું ગણે છે, જેમ Eden નું ઓવરલે એડિટર કરે છે. માત્ર દસ્તાવેજીકરણ તરીકે વાંચ્યું, કોઈ GPL કોડ આવતો નથી.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Richard Buckle દ્વારા સ્પેસ સિમ પ્રારંભિક પ્રોફાઇલ પાછળના Elite Dangerous ડિફોલ્ટ પ્રીસેટ.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5725,7 +5738,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>હોસ્ટ IOCTL દ્વારા Bluetooth લિંક ડ્રૉપ, છુપાયેલ XInput પાવર-ઓફ અને કૅપેબિલિટીઝ ઓર્ડિનલ, અને DualSense ટ્રિગર-વાઇબ્રેશન ડિફોલ્ટ. માત્ર દસ્તાવેજીકરણ તરીકે વાંચ્યું, કોઈ GPL કોડ આવતો નથી.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller પ્રોટોકોલ સંદર્ભો</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>સ્વાઇપ-હૅપ્ટિક ટિક, રિપોર્ટ 0x42 બટન બિટ, પાવર-ઓફ કમાન્ડ અને ડૉન્ગલ રિલે, OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) અને SteamlessController (MIT) માંથી વાંચ્યા. માત્ર દસ્તાવેજીકરણ, કોઈ GPL કે AGPL કોડ આવતો નથી.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>સ્વાઇપ-હૅપ્ટિક ટિક, ટચપેડના ટિક અને ક્લિક ગેઇન અને દરેક હૅપ્ટિક કમાન્ડ કયા પેડ પર વાગે છે તે, રિપોર્ટ 0x42 બટન બિટ, પાવર-ઓફ કમાન્ડ અને ડૉન્ગલ રિલે, libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) અને SteamlessController (MIT) માંથી વાંચ્યા. માત્ર દસ્તાવેજીકરણ, કોઈ GPL કે AGPL કોડ આવતો નથી.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>થમ્બસ્ટિક ડેડઝોન</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Minimuino દ્વારા છ ડેડઝોન આકાર. GFDL-1.3-or-later અને GPL-3.0-or-later, માત્ર દસ્તાવેજીકરણ તરીકે વાંચ્યા, કોઈ GPL કોડ આવતો નથી.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

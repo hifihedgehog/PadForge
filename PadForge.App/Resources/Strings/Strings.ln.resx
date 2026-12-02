@@ -720,6 +720,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Ezali na copyright</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Mibeko ya kosalela ya Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Ba licence ebele</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Moteur ya manette HID virtuelle na mode utilisateur (ezwaka esika ya ViGEmBus mpe vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -3808,6 +3809,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup na AnalogSense</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Ba référence ya Bliss-Box</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transport USB ya Vadym Hrynchyshyn mpo na ba manette ya HIDMaestro oyo ezali ba appareil USB: ba manette virtuelle nyonso na Windows on ARM, mpe na x64 ba manette composite, Steam Controller (2026), profil Xbox One S: Full mpe ba forme ya Joy-Con Charging Grip. HIDMaestro ememaka pilote na yango ya contrôleur hôte mpe pilote filtre ya root hub, etambwisaka filtre yango kaka na root hub ya contrôleur hôte na yango moko, mpe etiaka yango mibale mbala ya liboso oyo moko ya ba manette oyo esalemi.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Pona ba ndambo nini ya esika oyo ezali kosala. Kozimisa ndambo moko elimwisaka ba ligne na yango mpe etelemisaka yango kotinda, mpe ebatelaka ba assignation na yango mpo kofungola yango lisusu ezongisa yango.</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Souris kaka</value>
@@ -3964,7 +3966,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Ba valeur ya preset ya gâchette adaptative ya GameCube, na Mxater. Etangami mpo na ba fait kaka.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Ba signe ya ba axe ya mouvement DSU, etalelami na décodeur UDP na yango, mpe ba bonene ya ba contrôle ya pad ya web personnalisé, emekami na ngambo ya mokuse ya écran ndenge overlay Android na yango emekaka yango. Etangami lokola documentation kaka, code GPL moko te ezali na kati.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Ba signe ya ba axe ya mouvement DSU, etalelami na décodeur UDP na yango, ba bonene ya ba contrôle ya pad ya web personnalisé, emekami na ngambo ya mokuse ya écran ndenge overlay Android na yango emekaka yango, mpe éditeur Arrange ya Touch Controller, oyo etambwisaka contrôle moko na mbala moko mpe etangaka kosimba lokola kobenda banda 20 pixel, ndenge éditeur ya overlay ya Eden esalaka. Etangami lokola documentation kaka, code GPL moko te ezali na kati.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Ba preset par défaut ya Elite Dangerous oyo ezali na profil ya ebandeli Simulation ya espace, na Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -4018,7 +4020,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Kokata lien Bluetooth na IOCTL ya host, ba ordinal oyo ebombami ya XInput mpo na kozimisa mpe mpo na ba capacité, mpe ba valeur par défaut ya vibration ya ba gâchette ya DualSense. Etangami lokola documentation kaka, code GPL moko te ezali na kati.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Ba référence ya protocole ya Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ba tick haptique ya swipe, ba bit ya ba bouton ya rapport 0x42, commande ya kozimisa mpe relais ya dongle, etangami uta na OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) mpe SteamlessController (MIT). Documentation kaka, code GPL to AGPL moko te ezali na kati.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ba tick haptique ya swipe, makasi ya tick mpe ya clic ya touchpad mpe pad nini commande haptique moko moko ebetaka, ba bit ya ba bouton ya rapport 0x42, commande ya kozimisa mpe relais ya dongle, etangami uta na libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) mpe SteamlessController (MIT). Documentation kaka, code GPL to AGPL moko te ezali na kati.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Ba forme motoba ya deadzone, na Minimuino. GFDL-1.3-or-later mpe GPL-3.0-or-later, etangami lokola documentation kaka, code GPL moko te ezali na kati.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -5121,7 +5123,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Pad_GyroTilt_Reset_Deadzone" xml:space="preserve"><value>Kozongisa zone morte ya kotengama</value></data>
   <data name="Pad_GyroTilt_Reset_All" xml:space="preserve"><value>Kozongisa kotengama ya gyro</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Manette web personnalisée ebatelaka distance ya groupe moko moko na bord ya écran oyo ezali pene na yango, na écran ya monene koleka, ndenge ba overlay ya RetroArch etambwisaka ba ndambo na yango mibale. Etangami lokola documentation kaka, code ya GPL moko te ezali na kati.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Manette web personnalisée ebatelaka distance ya groupe moko moko na bord ya écran oyo ezali pene na yango, na écran ya monene koleka, ndenge ba overlay ya RetroArch etambwisaka ba ndambo na yango mibale, mpe mibeko ya kosimba ya Touch Controller elandaka overlay na yango. Etangami lokola documentation kaka, code ya GPL moko te ezali na kati.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Ba référence ya viseur mpe ya loupe</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Croix mpe point na yango euti na CSGOCrosshair ya Skarbo (licence moko te emonisami), ba style Cercle, image mpe contour euti na Crosshair-Overlay (MIT), mpe Lentille mpe zoom ya écran mobimba ya loupe euti na Windows-classic-samples ya Microsoft (MIT). Documentation kaka, code moko te ezali na kati.</value></data>
   <data name="About_SInputRefs" xml:space="preserve"><value>Ba référence ya SInput</value></data>
@@ -5511,9 +5513,21 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>Pointeur IR X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>Pointeur IR Y</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Serveur mpe client ya Model Context Protocol oyo esalaka connexion ya assistant mpe PadForge.exe --mcp, na Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Serveur mpe client ya Model Context Protocol oyo esalaka connexion ya assistant mpe PadForge.exe --mcp, na Model Context Protocol a Series of LF Projects, LLC. Ba contribution oyo esalemaki liboso ete ekende na Apache 2.0, mpe code ya mcpdotnet oyo ebimaki na yango, ezali na se ya MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions mpe DependencyInjection.Abstractions, oyo MCP C# SDK etongami likolo na yango, na Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ba référence ya RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ba overlay oyo emonisamaka na nzela ya RivaTuner Statistics Server, ekomami na disposition ya RTSSSharedMemory.h ya RivaTuner SDK (licence moko te emonisami) ndenge CapFrameX (MIT) mpe RTSSSharedMemoryNET (LGPL-3.0) ekomaka yango, mpe ndenge Handheld Companion mpe steam-deck-tools (CC BY-NC-SA 4.0) etambwisaka yango. Documentation kaka, code moko te ezali na kati.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Ba référence ya basigneur ya ba programme</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Nani asignaki programme oyo esengi accès na Automation, to plugin, etalelami na ba étape ya verify.c ya System Informer mpe ya Authenticode.cs ya PowerShell. Documentation kaka, code moko te ezali na kati.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Ba référence ya Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Katikati ya D-pad ya Touch Controller oyo epusaka direction moko te, ndenge elimwaka mpe éditeur Arrange na yango, etangami uta na PPSSPP (GPL-2.0-or-later) mpe GlassPad (MIT). Documentation kaka, code GPL moko te ezali na kati.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Ndenge DirectInput etangaka manette ya lisano HID, oyo esalisaka direction na axe relatif mpe motangi ya mibale ya enregistrement. Etangami lokola documentation kaka, code moko te ezali na kati.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Ndenge plugin to script ya Python ebandaka soki fichier na yango ezali kopesa kombo ya programme moko te, na nzela ya py launcher. Etangami lokola documentation kaka, code moko te ezali na kati.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ba référence ya Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Mouvement ya Vader 3 mpe ya Vader 3 Pro na fork ya SDL, euti na vader-3-pro-gyro ya fishchev (licence moko te emonisami) mpe na ba note ya openflydigi (MIT). Documentation kaka, code moko te ezali na kati.</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Programme</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Ezali koyebisa soki ba manette virtuelle epeli to ezimi sikoyo, uta na raccourci to na macro.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Ebakisami na {0}.</value></data>

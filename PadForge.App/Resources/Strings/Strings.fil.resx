@@ -1347,7 +1347,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Input ng keyboard at mouse sa bawat device</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pinananatili ng custom web pad ang distansya ng bawat cluster mula sa mas malapit na gilid ng mas malapad na screen, tulad ng paglayo ng dalawang kalahati ng mga overlay ng RetroArch. Binasa bilang dokumentasyon lamang, walang GPL code na kasama.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pinananatili ng custom web pad ang distansya ng bawat cluster mula sa mas malapit na gilid ng mas malapad na screen, tulad ng paglayo ng dalawang kalahati ng mga overlay ng RetroArch, at sumusunod ang mga touch rule ng Touch Controller sa overlay nito. Binasa bilang dokumentasyon lamang, walang GPL code na kasama.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Output ng virtual MIDI device (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1401,6 +1401,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>May copyright</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Mga tuntunin ng paggamit ng Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Ilang lisensya</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Engine ng virtual HID controller sa user mode (pumapalit sa ViGEmBus at vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4272,9 +4273,21 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Zstandard decompression na ginagamit ng SteamKit2 para sa mga Steam depot chunk, isang C# port ng zstd library ni Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Ang Model Context Protocol server at client sa likod ng koneksyon ng assistant at ng PadForge.exe --mcp, mula sa Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Ang Model Context Protocol server at client sa likod ng koneksyon ng assistant at ng PadForge.exe --mcp, mula sa Model Context Protocol a Series of LF Projects, LLC. Ang mga kontribusyong ginawa bago ito lumipat sa Apache 2.0, at ang code ng mcpdotnet na pinagmulan nito, ay nasa ilalim ng MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions at DependencyInjection.Abstractions, na pinagbabatayan ng MCP C# SDK, mula sa Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Mga sanggunian sa RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ang mga overlay na ipinapakita sa pamamagitan ng RivaTuner Statistics Server, isinulat sa layout ng RTSSSharedMemory.h ng RivaTuner SDK (walang nai-publish na lisensya) tulad ng pagsulat dito ng CapFrameX (MIT) at RTSSSharedMemoryNET (LGPL-3.0), at tulad ng pagpapatakbo dito ng Handheld Companion at steam-deck-tools (CC BY-NC-SA 4.0). Dokumentasyon lamang, walang code na kasama.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Mga sanggunian sa lumagda ng program</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Kung sino ang lumagda sa isang program na humihingi ng access sa Automation, o sa isang plugin, sinuri ayon sa mga hakbang ng verify.c ng System Informer at Authenticode.cs ng PowerShell. Dokumentasyon lamang, walang code na kasama.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Mga sanggunian sa Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Ang nakatigil na gitna ng D-pad ng Touch Controller, ang pagpapalabo nito at ang Arrange editor nito, binasa mula sa PPSSPP (GPL-2.0-or-later) at GlassPad (MIT). Binasa bilang dokumentasyon lamang, walang GPL code na kasama.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Kung paano binabasa ng DirectInput ang isang HID game controller, sa likod ng pagmamaneho gamit ang relative axis at ng pangalawang reader ng isang recording. Binasa bilang dokumentasyon lamang, walang code na kasama.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Kung paano sinisimulan ang isang Python plugin o script kapag walang pinangalanang program ang file nito, sa pamamagitan ng py launcher. Binasa bilang dokumentasyon lamang, walang code na kasama.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Mga sanggunian sa Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Ang motion ng Vader 3 at Vader 3 Pro sa SDL fork, mula sa vader-3-pro-gyro ni fishchev (walang nai-publish na lisensya) at sa mga tala ng openflydigi (MIT). Dokumentasyon lamang, walang code na kasama.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Dokumentasyon para sa Wii pairing ceremony, sa speaker na ADPCM, sa pahiga at patayong oryentasyon ng Wii Remote, sa stick-gate model at storage format nito, at sa gyro axis convention. Binasa bilang dokumentasyon lang, walang GPL code na kasama.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5311,7 +5324,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Mga sanggunian sa Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>Ang Bliss-Box API sa likod ng Basahin ang mga Bliss-Box adapter, binasa mula sa API Tool ng Bliss-Box LLC (BSD-style, libreng redistribution) at DeviceBuddy (source available, Bliss-Box LLC), na may mga pangalan ng button mula sa mga Bliss-Box file sa retroarch-joypad-autoconfig fork ni SteveFox1620, mga checksum ng Controller Pak na sinuri laban sa libdragon (Unlicense), at ang PlayStation pad reply mula sa psx-spx at psxpad-spi driver ng Linux (GPL-2.0-or-later). Ang mga pangalan ng controller at tala sa suporta ay galing din sa compatibility list ng Bliss-Box LLC, at sinuri ang kilos ng mga adapter laban sa kanilang firmware. Dokumentasyon lamang, walang code na kasama.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transport ni Vadym Hrynchyshyn para sa mga controller ng HIDMaestro na mga USB device: bawat virtual controller sa Windows on ARM, at sa x64 ang mga composite controller, ang Steam Controller (2026), ang Xbox One S: Full profile at ang mga form ng Joy-Con Charging Grip. Dala ng HIDMaestro ang host controller driver nito at ini-install ito sa unang beses na gumawa ng isa sa mga controller na ito.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transport ni Vadym Hrynchyshyn para sa mga controller ng HIDMaestro na mga USB device: bawat virtual controller sa Windows on ARM, at sa x64 ang mga composite controller, ang Steam Controller (2026), ang Xbox One S: Full profile at ang mga form ng Joy-Con Charging Grip. Dala ng HIDMaestro ang host controller driver at root hub filter driver nito, pinapatakbo ang filter sa root hub lang ng sarili nitong host controller, at ini-install ang pareho sa unang beses na gumawa ng isa sa mga controller na ito.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Piliin kung aling mga kalahati ng slot na ito ang aktibo. Kapag in-off ang isang kalahati, itinatago ang mga row nito at humihinto itong magpadala, at pinananatili ang mga mapping nito para maibalik ang mga ito kapag in-on muli.</value>
   </data>
@@ -5499,7 +5512,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Mga value ng preset ng adaptive-trigger ng GameCube, ni Mxater. Binasa para sa mga katotohanan lamang.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Mga sign ng DSU motion axis, sinuri laban sa UDP decoder nito, at ang mga laki ng control ng custom web pad, sinukat laban sa mas maikling gilid ng screen tulad ng pagsukat ng Android overlay nito. Binasa bilang dokumentasyon lamang, walang GPL code na kasama.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Mga sign ng DSU motion axis, sinuri laban sa UDP decoder nito, at ang mga laki ng control ng custom web pad, sinukat laban sa mas maikling gilid ng screen tulad ng pagsukat ng Android overlay nito, at ang Arrange editor ng Touch Controller, na naglilipat ng isang control sa bawat pagkakataon at itinuturing ang isang touch na drag mula sa 20 pixel, tulad ng overlay editor ng Eden. Binasa bilang dokumentasyon lamang, walang GPL code na kasama.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Mga default preset ng Elite Dangerous sa likod ng Space Sim starter profile, ni Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5553,7 +5566,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Ang Bluetooth link drop sa pamamagitan ng host IOCTL, ang nakatagong XInput power-off at capabilities ordinal, at mga default ng trigger-vibration ng DualSense. Binasa bilang dokumentasyon lamang, walang GPL code na kasama.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Mga sanggunian sa protocol ng Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Swipe-haptic tick, mga button bit ng report 0x42, ang power-off command, at ang dongle relay, binasa mula sa OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0), at SteamlessController (MIT). Dokumentasyon lamang, walang GPL o AGPL code na kasama.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Swipe-haptic tick, ang tick at click gain ng touchpad at kung aling pad pinapatugtog ang bawat haptic command, mga button bit ng report 0x42, ang power-off command, at ang dongle relay, binasa mula sa libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), at SteamlessController (MIT). Dokumentasyon lamang, walang GPL o AGPL code na kasama.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Mga Deadzone ng Thumbstick</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Ang anim na hugis ng deadzone, ni Minimuino. GFDL-1.3-or-later at GPL-3.0-or-later, binasa bilang dokumentasyon lamang, walang GPL code na kasama.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

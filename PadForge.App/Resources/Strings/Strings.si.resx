@@ -1347,7 +1347,7 @@
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>උපාංගයකට අනුව යතුරුපුවරු සහ මූසික ආදානය</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>RetroArch හි උඩැතිරි ඒවායේ භාග දෙක චලනය කරන ආකාරයටම, අභිරුචි වෙබ් පෑඩ් එකක් පුළුල් තිරයක සෑම පාලක කාණ්ඩයකම ළඟම ඇති දාරයේ සිට දුර රඳවා තබයි. ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>RetroArch හි උඩැතිරි ඒවායේ භාග දෙක චලනය කරන ආකාරයටම, අභිරුචි වෙබ් පෑඩ් එකක් පුළුල් තිරයක සෑම පාලක කාණ්ඩයකම ළඟම ඇති දාරයේ සිට දුර රඳවා තබයි, සහ ස්පර්ශ පාලකයේ ස්පර්ශ නීති RetroArch හි උඩැතිරිය අනුගමනය කරයි. ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>අතථ්‍ය MIDI උපාංග ප්‍රතිදානය (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1401,6 +1401,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>ප්‍රකාශන හිමිකම සහිත</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonian භාවිත නියම</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>බලපත්‍ර කිහිපයක්</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>පරිශීලක ප්‍රකාරයේ අතථ්‍ය HID පාලක එන්ජිම (ViGEmBus සහ vJoy ප්‍රතිස්ථාපනය කරයි).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4434,9 +4435,21 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>SteamKit2 Steam depot කුට්ටි සඳහා භාවිත කරන Zstandard විසංකෝචනය. zstd පුස්තකාලයේ C# අනුවාදයකි, Oleg Stepanischev විසිනි.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>සහායක සම්බන්ධතාවය සහ PadForge.exe --mcp පිටුපස ඇති Model Context Protocol සේවාදායකය සහ සේවාලාභියා, Model Context Protocol a Series of LF Projects, LLC විසින්.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>සහායක සම්බන්ධතාවය සහ PadForge.exe --mcp පිටුපස ඇති Model Context Protocol සේවාදායකය සහ සේවාලාභියා, Model Context Protocol a Series of LF Projects, LLC විසින්. Apache 2.0 වෙත මාරු වීමට පෙර කළ දායකත්වයන් සහ එය වර්ධනය වූ mcpdotnet කේතය MIT යටතේ ඇත.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK ගොඩනඟා ඇති Microsoft.Extensions.AI.Abstractions, Logging.Abstractions සහ DependencyInjection.Abstractions, Microsoft විසින්.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner මූලාශ්‍ර</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server හරහා පෙන්වන උඩැතිරි, CapFrameX (MIT) සහ RTSSSharedMemoryNET (LGPL-3.0) ලියන ආකාරයටත්, Handheld Companion සහ steam-deck-tools (CC BY-NC-SA 4.0) භාවිත කරන ආකාරයටත්, RivaTuner SDK හි RTSSSharedMemory.h (බලපත්‍රයක් ප්‍රකාශ කර නැත) පිරිසැලසුමෙන් ලියා ඇත. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>වැඩසටහන් අත්සන්කරු මූලාශ්‍ර</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>ස්වයංක්‍රීයකරණය වෙත ප්‍රවේශය ඉල්ලන වැඩසටහනක හෝ ප්ලගිනයක අත්සන් කළේ කවුරුන්ද යන්න, System Informer හි verify.c සහ PowerShell හි Authenticode.cs හි පියවර අනුව පරීක්ෂා කෙරේ. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>ස්පර්ශ පාලකය සඳහා මූලාශ්‍ර</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>ස්පර්ශ පාලකයේ D-pad හි නිශ්චල මැද, එහි මැකී යාම සහ එහි පෙළගස්වන්න සංස්කාරකය, PPSSPP (GPL-2.0-or-later) සහ GlassPad (MIT) වෙතින් කියවන ලදී. ලේඛන පමණි, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>සාපේක්ෂ අක්ෂයක් සමඟ සුක්කානම් කිරීම සහ පටිගත කිරීමක දෙවන කියවන්නා පිටුපස ඇති, DirectInput විසින් HID ක්‍රීඩා පාලකයක් කියවන ආකාරය. ලේඛන ලෙස පමණක් කියවා ඇත, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Python ප්ලගිනයක හෝ ස්ක්‍රිප්ටයක ගොනුව කිසිදු වැඩසටහනක් නම් නොකරන විට, py launcher හරහා එය ආරම්භ කරන ආකාරය. ලේඛන ලෙස පමණක් කියවා ඇත, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader මූලාශ්‍ර</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL ෆෝක් එකේ Vader 3 සහ Vader 3 Pro චලනය, fishchev හි vader-3-pro-gyro (බලපත්‍රයක් ප්‍රකාශ කර නැත) සහ openflydigi හි සටහන් (MIT) වෙතින්. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Wii යුගල කිරීමේ ක්‍රියාවලිය, ස්පීකර ADPCM, පැත්තට සහ සෘජුව තබන Wii Remote දිශානතිය, ස්ටික්-ගේට් ආකෘතිය සහ එහි ගබඩා ආකෘතිය, සහ ගයිරෝ අක්ෂ සම්මුතිය සඳහා ලේඛන. ලේඛන ලෙස පමණක් කියවා ඇත, GPL කේත කිසිවක් ඇතුළත් නොවේ.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5469,7 +5482,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box මූලාශ්‍ර</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>"Bliss-Box ඇඩැප්ටර කියවන්න" පිටුපස ඇති Bliss-Box API, Bliss-Box LLC හි API Tool (BSD ආකාරයේ, ගාස්තුවකින් තොරව නැවත බෙදාහැරීම) සහ DeviceBuddy (මූලාශ්‍ර කේතය ලබා ගත හැක, Bliss-Box LLC) වෙතින් කියවන ලදී. බොත්තම් නාම SteveFox1620 හි retroarch-joypad-autoconfig ෆෝක් එකේ Bliss-Box ගොනුවලින්ද, Controller Pak චෙක්සම් libdragon (Unlicense) සමඟ පරීක්ෂා කිරීමෙන්ද, PlayStation පාලක පිළිතුර psx-spx සහ Linux හි psxpad-spi ධාවකයෙන් (GPL-2.0-or-later)ද ගන්නා ලදී. පාලක නාම සහ සහාය සටහන්ද Bliss-Box LLC හි ගැළපුම් ලැයිස්තුවෙන් පැමිණෙන අතර, ඇඩැප්ටරවල හැසිරීම ඒවායේ ස්ථිරාංග සමඟ පරීක්ෂා කරන ලදී. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB උපාංග වන HIDMaestro පාලක සඳහා Vadym Hrynchyshyn විසින් USB ප්‍රවාහනය: ARM මත ධාවනය වන Windows හි සෑම අතථ්‍ය පාලකයක්ම, සහ x64 මත සංයුක්ත පාලක, Steam Controller (2026), Xbox One S: Full පැතිකඩ සහ Joy-Con Charging Grip ආකාර. HIDMaestro එහි ධාරක පාලක ධාවකය රැගෙන යන අතර මෙම පාලකවලින් එකක් පළමු වරට නිර්මාණය කරන විට එය ස්ථාපනය කරයි.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB උපාංග වන HIDMaestro පාලක සඳහා Vadym Hrynchyshyn විසින් USB ප්‍රවාහනය: Windows on ARM හි සෑම අතථ්‍ය පාලකයක්ම, සහ x64 මත සංයුක්ත පාලක, Steam Controller (2026), Xbox One S: Full පැතිකඩ සහ Joy-Con Charging Grip ආකාර. HIDMaestro එහි ධාරක පාලක ධාවකය සහ මූල හබ් පෙරහන් ධාවකය රැගෙන යයි, පෙරහන ධාවනය කරන්නේ එහිම ධාරක පාලකයේ මූල හබ් මත පමණි, සහ මෙම පාලකවලින් එකක් පළමු වරට නිර්මාණය කරන විට දෙකම ස්ථාපනය කරයි.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>මෙම ස්ලොට් එකේ ක්‍රියාත්මක වන්නේ කුමන අර්ධදැයි තෝරන්න. අර්ධයක් අක්‍රිය කිරීමෙන් එහි පේළි සැඟවී එය යැවීම නවතී, නමුත් එහි සිතියම්ගත කිරීම් තබා ගන්නා බැවින් නැවත සක්‍රිය කළ විට ඒවා ප්‍රතිසාධනය වේ.</value>
   </data>
@@ -5657,7 +5670,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>GameCube අනුවර්තී ට්‍රිගර පෙරසැකසුම් අගයන්, Mxater විසින්. කරුණු සඳහා පමණක් කියවන ලදී.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>DSU චලන අක්ෂ ලකුණු, එහි UDP විකේතකය සමඟ පරීක්ෂා කරන ලදී, සහ අභිරුචි වෙබ් පෑඩ් එකක පාලන ප්‍රමාණ, එහි Android උඩැතිරිය මනින ආකාරයටම තිරයේ කෙටි පැත්තට සාපේක්ෂව මනින ලදී. ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>DSU චලන අක්ෂ ලකුණු, එහි UDP විකේතකය සමඟ පරීක්ෂා කරන ලදී, අභිරුචි වෙබ් පෑඩ් එකක පාලන ප්‍රමාණ, එහි Android උඩැතිරිය මනින ආකාරයටම තිරයේ කෙටි පැත්තට සාපේක්ෂව මනින ලදී, සහ ස්පර්ශ පාලකයේ පෙළගස්වන්න සංස්කාරකය, එය වරකට එක් පාලනයක් චලනය කරන අතර Eden හි උඩැතිරි සංස්කාරකය කරන ආකාරයටම පික්සල 20 සිට ස්පර්ශයක් ඇදීමක් ලෙස ගණන් ගනී. ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>"අභ්‍යවකාශ සිමියුලේෂන්" ආරම්භක පැතිකඩ පිටුපස ඇති Elite Dangerous පෙරනිමි පෙරසැකසුම්, Richard Buckle විසින්.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5711,7 +5724,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>ධාරක IOCTL මඟින් Bluetooth සබැඳිය විසන්ධි කිරීම, සැඟවුණු XInput බලය අක්‍රිය කිරීමේ සහ හැකියා ඕඩිනල්, සහ DualSense ට්‍රිගර කම්පන පෙරනිමි. ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller ප්‍රොටෝකෝල මූලාශ්‍ර</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ස්වයිප් හැප්ටික් ටික්, වාර්තා 0x42 බොත්තම් බිටු, බලය අක්‍රිය කිරීමේ විධානය, සහ ඩොංගල් රිලේ, OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0), සහ SteamlessController (MIT) වෙතින් කියවන ලදී. ලේඛන පමණි, කිසිදු GPL හෝ AGPL කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ස්වයිප් හැප්ටික් ටික්, ටච්පෑඩ් ටික් සහ ක්ලික් ප්‍රබලතා සහ එක් එක් හැප්ටික් විධානය වාදනය වන්නේ කුමන පෑඩයේද යන්න, වාර්තා 0x42 බොත්තම් බිටු, බලය අක්‍රිය කිරීමේ විධානය, සහ ඩොංගල් රිලේ, libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), සහ SteamlessController (MIT) වෙතින් කියවන ලදී. ලේඛන පමණි, කිසිදු GPL හෝ AGPL කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>ඩෙඩ්සෝන් හැඩ හය, Minimuino විසින්. GFDL-1.3-or-later සහ GPL-3.0-or-later, ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

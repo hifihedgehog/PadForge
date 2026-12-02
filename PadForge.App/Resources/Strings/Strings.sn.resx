@@ -2475,6 +2475,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup, na-AnalogSense</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Kutakura kwe-USB na-Vadym Hrynchyshyn kwemakontiroura e-HIDMaestro ari midziyo ye-USB: kontiroura yenhema yega yega pa-Windows on ARM, uye pa-x64 makontiroura akabatanidzwa, Steam Controller (2026), purofaira ye-Xbox One S: Full nemafomu e-Joy-Con Charging Grip. HIDMaestro inotakura dhiraivha yayo ye-host controller nedhiraivha yefirita ye-root hub, inoshandisa firita pa-root hub ye-host controller yayo chete, uye inoisa dzose nguva yekutanga imwe yemakontiroura aya painogadzirwa.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Sarudza kuti hafu dzipi dzeslot iyi dzinoshanda. Kudzima hafu kunovanza mitsara yayo nekuimisa kutumira, uye kunochengeta mamapping ayo kuti kuibatidza zvakare kuadzorese.</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Mbeva chete</value>
@@ -2615,6 +2616,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="About_Ds5Dongle" xml:space="preserve"><value>DS5Dongle</value></data>
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Zviratidzo zve-axis yekufamba kwe-DSU, zvakaongororwa ne-decoder yayo ye-UDP, masaizi ezvidzoreso zvepedhi yewebhu yakagadzirwa nemushandisi, akayerwa zvichienzaniswa nedivi pfupi rechidzitiro sezvinozviyera overlay yayo ye-Android, uye Ronga editor ye-Touch Controller, inofambisa chidzoreso chimwe panguva uye inoverenga kubata sekukweva kubva pa-pixel 20, sezvinoita overlay editor ye-Eden. Yakaverengwa sezvinyorwa chete, hapana kodhi ye-GPL inotumirwa.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
   <data name="About_Fusion" xml:space="preserve"><value>Fusion</value></data>
@@ -3400,7 +3402,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Mapping_UnknownDevice" xml:space="preserve"><value>Mudziyo usingazivikanwe</value></data>
   <data name="Mapping_TouchpadClick" xml:space="preserve"><value>Kudzvanya touchpad</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pedhi yewebhu yakagadzirwa nemushandisi inochengeta chinhambwe chechikwata chimwe nechimwe kubva kumucheto wechidzitiro uri pedyo nacho pachidzitiro chakafara, sezvinoita ma-overlay e-RetroArch achiparadzanisa hafu dzawo mbiri. Yakaverengwa sezvinyorwa chete, hapana kodhi ye-GPL inotumirwa.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pedhi yewebhu yakagadzirwa nemushandisi inochengeta chinhambwe chechikwata chimwe nechimwe kubva kumucheto wechidzitiro uri pedyo nacho pachidzitiro chakafara, sezvinoita ma-overlay e-RetroArch achiparadzanisa hafu dzawo mbiri, uye mitemo yekubata ye-Touch Controller inotevera overlay yayo. Yakaverengwa sezvinyorwa chete, hapana kodhi ye-GPL inotumirwa.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Chengetedza kopi…</value></data>
   <data name="Settings_ThemeSaveCopyTip" xml:space="preserve"><value>Nyora dingindira rakasarudzwa kufaira raunogona kuchinja kana kugovera.</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Gadzirisa dingindira</value></data>
@@ -3822,7 +3824,7 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>Ma-counts anotaurwa nembeva iyi painch yega yega yainofamba, sezvakagadzwa nesoftware yemugadziri wayo.</value></data>
   <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Kana DPI yagadzwa, Rwendo rwembeva runoratidzawo rwendo rwayo mumasendimita. 0 zvinoreva kuti haina kugadzwa.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Server neclient ye-Model Context Protocol iri seri kwekubatana nemubatsiri uye PadForge.exe --mcp, naModel Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Server neclient ye-Model Context Protocol iri seri kwekubatana nemubatsiri uye PadForge.exe --mcp, naModel Context Protocol a Series of LF Projects, LLC. Mipiro yakaitwa isati yatamira ku-Apache 2.0, nekodhi ye-mcpdotnet yayakakura kubva mairi, zviri pasi pe-MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions neDependencyInjection.Abstractions, izvo MCP C# SDK yakavakirwa pazviri, naMicrosoft.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Yakawedzerwa na{0}.</value></data>
@@ -4372,4 +4374,14 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay yemudziyo usina kumepwa</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kana mutambo uchityaira slot iyi se-DualSense ye-virtual, mod yemutambo ichitumira maefekiti etrigger, kana macro ichiridza Adaptive Trigger Effect, maefekiti e-adaptive trigger erudzi rwekudedera anoridzwa pamamota e-impulse trigger ekontiroura iyi. Maefekiti erudzi rwekudzivisa haana kudedera kwakaenzana nawo uye anofuratirwa.</value></data>
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge haikwanisi kuverenga skrini paPC ino izvozvi uye inoramba ichiedza. Save a Snapshot mu-Marongero inonyora chikonzero.</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ma-overlay anoratidzwa kuburikidza ne-RivaTuner Statistics Server, akanyorwa muchimiro che-RTSSSharedMemory.h ye-RivaTuner SDK (pasina rezinesi rakaburitswa) sezvinozvinyora CapFrameX (MIT) ne-RTSSSharedMemoryNET (LGPL-3.0), uye sezvinozvishandisa Handheld Companion ne-steam-deck-tools (CC BY-NC-SA 4.0). Zvinyorwa chete, hapana kodhi inotumirwa.</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Kuti ndiani akasaina chirongwa chinokumbira mvumo ku-Automation, kana plugin, zvinoongororwa zvichitevera matanho e-verify.c ye-System Informer ne-Authenticode.cs ye-PowerShell. Zvinyorwa chete, hapana kodhi inotumirwa.</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Pakati pakanyarara pe-D-pad ye-Touch Controller, kupera kwayo zvishoma nezvishoma ne-Ronga editor yayo, zvakaverengwa kubva ku-PPSSPP (GPL-2.0-or-later) ne-GlassPad (MIT). Zvinyorwa chete, hapana kodhi ye-GPL inotumirwa.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Kuti DirectInput inoverenga sei kontiroura yemitambo ye-HID, zviri seri kwekutyaira ne-axis inofamba zvine ukama uye muverengi wechipiri wekurekodha. Yakaverengwa sezvinyorwa chete, hapana kodhi inotumirwa.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Kuti plugin kana script ye-Python inotangwa sei kuburikidza ne-py launcher, kana faira rayo risingadomi chirongwa. Yakaverengwa sezvinyorwa chete, hapana kodhi inotumirwa.</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Kufamba kwe-Vader 3 ne-Vader 3 Pro mu-fork ye-SDL, kubva ku-vader-3-pro-gyro ya-fishchev (pasina rezinesi rakaburitswa) nezvinyorwa zve-openflydigi (MIT). Zvinyorwa chete, hapana kodhi inotumirwa.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ma-tick e-haptic ekuswipa, simba re-tick ne-click re-touchpad uye pedhi inoridzwa nemurairo wega wega we-haptic, mabhiti emabhatani e-report 0x42, murairo wekudzima, uye relay ye-dongle, zvakaverengwa kubva ku-libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ne-SteamlessController (MIT). Zvinyorwa chete, hapana kodhi ye-GPL kana AGPL inotumirwa.</value></data>
 </root>

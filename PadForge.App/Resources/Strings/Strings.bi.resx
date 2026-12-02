@@ -883,6 +883,7 @@
   <data name="About_License_NonePublished" xml:space="preserve"><value>I no pablisim</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Ol rul blong yusum blong Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Plante laesens</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Enjin blong virtual HID kontrola long user mode (i tekem ples blong ViGEmBus mo vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -3963,7 +3964,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup, mo AnalogSense</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Ol referens blong Bliss-Box</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transpot we Vadym Hrynchyshyn i mekem blong ol HIDMaestro kontrola we oli USB divaes: evri virtual kontrola long Windows on ARM, mo long x64 ol kontrola we oli joen, Steam Controller (2026), profael Xbox One S: Full mo ol fom blong Joy-Con Charging Grip. HIDMaestro i karem draeva blong host kontrola blong hem mo i instolem fastaem we wan long ol kontrola ia i kamaot.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transpot we Vadym Hrynchyshyn i mekem blong ol HIDMaestro kontrola we oli USB divaes: evri virtual kontrola long Windows on ARM, mo long x64 ol kontrola we oli joen, Steam Controller (2026), profael Xbox One S: Full mo ol fom blong Joy-Con Charging Grip. HIDMaestro i karem draeva blong host kontrola blong hem mo wan filta draeva blong rut hab, i ranem filta long rut hab blong host kontrola blong hem nomo, mo i instolem tufala fastaem we wan long ol kontrola ia i kamaot.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Jusum wanem haf blong slot ia i wok. Taem yu tanem wan haf i of, ol lae blong hem i haed mo hem i no sendem samting, be i kipim ol mapping blong hem, ale taem yu tanem i on bakegen olgeta oli kambak.</value></data>
   <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + Mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
@@ -4122,7 +4123,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Ol valiu blong preset blong adaptiv triga blong GameCube, we Mxater i mekem. PadForge i ridim blong save ol fakta nomo.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Ol saen blong aksis blong DSU moson, we PadForge i sekem wetem UDP dekoda blong hem, mo ol saes blong kontrol blong wan web ped we yu mekem, we PadForge i mesarem folem saed blong skrin we i sot moa olsem ovalei blong Android i mesarem. PadForge i ridim olsem dokumentesen nomo, i no gat GPL kod i stap insaed.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Ol saen blong aksis blong DSU moson, we PadForge i sekem wetem UDP dekoda blong hem, ol saes blong kontrol blong wan web ped we yu mekem, we PadForge i mesarem folem saed blong skrin we i sot moa olsem ovalei blong Android i mesarem, mo edita Stretem blong Taj kontrola, we i muvum wan kontrol nomo long wan taem mo i kaontem wan taj olsem wan drag stat long 20 piksel, olsem edita blong ovalei blong Eden i mekem. PadForge i ridim olsem dokumentesen nomo, i no gat GPL kod i stap insaed.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Ol defol preset blong Elite Dangerous biaen long profael blong stat Gem blong spes, we Richard Buckle i mekem.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -4172,7 +4173,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Fasin blong katem Bluetooth konekson tru long host IOCTL, ol haed XInput ordinol blong pawa of mo kapabiliti, mo ol defol blong vaebresen blong triga blong DualSense. PadForge i ridim olsem dokumentesen nomo, i no gat GPL kod i stap insaed.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Ol referens blong protokol blong Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ol tik blong seksek taem yu swaep, ol bit blong baton long ripot 0x42, komand blong pawa of, mo relay blong dongol, we PadForge i ridim long OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0), mo SteamlessController (MIT). Dokumentesen nomo, i no gat GPL o AGPL kod i stap insaed.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ol tik blong seksek taem yu swaep, paoa blong tik mo klik blong tajped mo wanem ped we evri komand blong seksek i plei long hem, ol bit blong baton long ripot 0x42, komand blong pawa of, mo relay blong dongol, we PadForge i ridim long libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), mo SteamlessController (MIT). Dokumentesen nomo, i no gat GPL o AGPL kod i stap insaed.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Ol dedzon blong stik</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Ol sikis fom blong dedzon, we Minimuino i mekem. GFDL-1.3-or-later mo GPL-3.0-or-later, PadForge i ridim olsem dokumentesen nomo, i no gat GPL kod i stap insaed.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -5244,7 +5245,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="Pad_Steering_Lock_PaletteEmpty" xml:space="preserve"><value>Putum ol kala blong go tru long olgeta, wan long evri lok.</value></data>
   <data name="Pad_Steering_Reset_LightbarHold" xml:space="preserve"><value>Putum bak taem blong laetba i holem</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Wan web ped we yu mekem i holem distens blong evri grup blong ol kontrol long saed blong skrin we i moa klosap long hem, long wan skrin we i moa waed, olsem ol ovalei blong RetroArch oli muvum tu haf blong olgeta. Ridim olsem dokumentesen nomo, i no gat kod blong GPL i stap insaed.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Wan web ped we yu mekem i holem distens blong evri grup blong ol kontrol long saed blong skrin we i moa klosap long hem, long wan skrin we i moa waed, olsem ol ovalei blong RetroArch oli muvum tu haf blong olgeta, mo ol rul blong taj blong Taj kontrola oli folem ovalei blong hem. Ridim olsem dokumentesen nomo, i no gat kod blong GPL i stap insaed.</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Virtual MIDI divaes aotput (Windows MIDI Services).</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Ol referens blong krosea mo magnifaea</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Kros mo dot blong hem i kam long CSGOCrosshair blong Skarbo (i no gat laesens we oli soemaot), ol stael Sakel, pikja mo aotlaen i kam long Crosshair-Overlay (MIT), mo Lens mo zum blong fulskrin blong magnifaea i kam long Windows-classic-samples blong Microsoft (MIT). Dokumentesen nomo, i no gat kod i stap insaed.</value></data>
@@ -5509,9 +5510,21 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Mapping_MousePosition_Description" xml:space="preserve"><value>Wea poenta i stap long monita blong hem, stat long medel blong hem o long ples we i stap taem stia i stat.</value></data>
   <data name="Mapping_MouseTravel_Description" xml:space="preserve"><value>Hamas maos i muv finis, we i stap long ples we han i livim, olsem wan wil.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva mo klaen blong Model Context Protocol we i stap biaen long konek blong asistan mo PadForge.exe --mcp, blong Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva mo klaen blong Model Context Protocol we i stap biaen long konek blong asistan mo PadForge.exe --mcp, blong Model Context Protocol a Series of LF Projects, LLC. Ol wok we oli givim bifo we hem i muv i go long Apache 2.0, mo kod blong mcpdotnet we hem i gro long hem, oli stap andanit long MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions mo DependencyInjection.Abstractions, we MCP C# SDK i bildim antap long olgeta, blong Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ol referens blong RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ol ovalei we oli soemaot tru long RivaTuner Statistics Server, we oli raetem folem leaot blong RTSSSharedMemory.h blong RivaTuner SDK (i no gat laesens we oli soemaot), olsem CapFrameX (MIT) mo RTSSSharedMemoryNET (LGPL-3.0) oli raetem, mo olsem Handheld Companion mo steam-deck-tools (CC BY-NC-SA 4.0) oli yusum. Dokumentesen nomo, i no gat kod i stap insaed.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Ol referens blong saen blong program</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Hu i saenem wan program we i askem Automation blong yusum, o wan plagin, we PadForge i sekem folem ol step blong verify.c blong System Informer mo Authenticode.cs blong PowerShell. Dokumentesen nomo, i no gat kod i stap insaed.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Ol referens blong Taj kontrola</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Medel blong D-pad blong Taj kontrola we i no presem wan saed, fasin blong hem blong fed, mo edita Stretem blong hem, we PadForge i ridim long PPSSPP (GPL-2.0-or-later) mo GlassPad (MIT). Dokumentesen nomo, i no gat GPL kod i stap insaed.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Olsem wanem DirectInput i ridim wan HID kontrola blong gem, we i stap biaen long stiaring wetem wan aksis we i relativ mo seken rida blong wan rekoding. Oli ridim olsem dokumen nomo, i no gat kod i stap insaed.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Olsem wanem wan Python plagin o skript i stat taem fael blong hem i no talem nem blong wan program, tru long py launcher. Oli ridim olsem dokumen nomo, i no gat kod i stap insaed.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ol referens blong Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Moson blong Vader 3 mo Vader 3 Pro long fok blong SDL, we i kam long vader-3-pro-gyro blong fishchev (i no gat laesens we oli soemaot) mo ol not blong openflydigi (MIT). Dokumentesen nomo, i no gat kod i stap insaed.</value></data>
   <data name="Macro_ScriptValue" xml:space="preserve"><value>Value blong Skript</value></data>
   <data name="Macro_DeviceConnection" xml:space="preserve"><value>Konekson blong divaes</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Sapos ol virtual kontrola oli jes on o of, long sotkat o long wan makro.</value></data>

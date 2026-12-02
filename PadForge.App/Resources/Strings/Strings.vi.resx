@@ -1448,7 +1448,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Đầu vào bàn phím và chuột theo từng thiết bị</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Một web pad tùy chỉnh giữ khoảng cách của từng cụm điều khiển so với cạnh gần hơn của màn hình rộng hơn, giống cách các lớp phủ của RetroArch dời hai nửa của chúng. Chỉ được đọc làm tài liệu, không có mã GPL nào được phát hành kèm.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Một web pad tùy chỉnh giữ khoảng cách của từng cụm điều khiển so với cạnh gần hơn của màn hình rộng hơn, giống cách các lớp phủ của RetroArch dời hai nửa của chúng, và các quy tắc cảm ứng của Touch Controller làm theo lớp phủ của nó. Chỉ được đọc làm tài liệu, không có mã GPL nào được phát hành kèm.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Đầu ra thiết bị MIDI ảo (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1502,6 +1502,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Có bản quyền</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Điều khoản sử dụng của Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Nhiều giấy phép</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Bộ máy tay cầm HID ảo ở chế độ người dùng (thay thế ViGEmBus và vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4570,9 +4571,21 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Bộ giải nén Zstandard mà SteamKit2 dùng cho các khối depot của Steam, một bản chuyển sang C# của thư viện zstd do Oleg Stepanischev thực hiện.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Máy chủ và máy khách Model Context Protocol đằng sau kết nối trợ lý và PadForge.exe --mcp, bởi Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Máy chủ và máy khách Model Context Protocol đằng sau kết nối trợ lý và PadForge.exe --mcp, bởi Model Context Protocol a Series of LF Projects, LLC. Các đóng góp được thực hiện trước khi chuyển sang Apache 2.0, và mã mcpdotnet mà nó phát triển từ đó, thuộc giấy phép MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions và DependencyInjection.Abstractions, nền tảng mà MCP C# SDK được xây dựng trên đó, bởi Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Tài liệu tham chiếu RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Các lớp phủ hiển thị qua RivaTuner Statistics Server, được ghi theo bố cục của RTSSSharedMemory.h trong RivaTuner SDK (không công bố giấy phép) giống cách CapFrameX (MIT) và RTSSSharedMemoryNET (LGPL-3.0) ghi, và giống cách Handheld Companion và steam-deck-tools (CC BY-NC-SA 4.0) điều khiển. Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Tài liệu tham chiếu người ký chương trình</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Ai đã ký một chương trình yêu cầu Automation cấp quyền truy cập, hoặc một plugin, được kiểm tra theo các bước trong verify.c của System Informer và Authenticode.cs của PowerShell. Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Tài liệu tham chiếu Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Điểm giữa đứng yên của D-pad trên Touch Controller, hiệu ứng mờ dần và trình chỉnh sửa Arrange của nó, được đọc từ PPSSPP (GPL-2.0-or-later) và GlassPad (MIT). Chỉ được đọc làm tài liệu, không có mã GPL nào được phát hành kèm.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Cách DirectInput đọc một tay cầm chơi game HID, đứng sau việc lái bằng trục tương đối và bộ đọc thứ hai của bản ghi. Chỉ được đọc làm tài liệu, không có mã nào được phát hành kèm.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Cách một plugin hoặc tập lệnh Python được khởi chạy khi tệp của nó không nêu chương trình nào, thông qua trình khởi chạy py. Chỉ được đọc làm tài liệu, không có mã nào được phát hành kèm.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Tài liệu tham chiếu Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Chuyển động của Vader 3 và Vader 3 Pro trong bản fork SDL, từ vader-3-pro-gyro của fishchev (không công bố giấy phép) và ghi chú của openflydigi (MIT). Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Tài liệu về quy trình ghép đôi Wii, ADPCM của loa, hướng nằm ngang và dựng đứng của Wii Remote, mô hình khung giới hạn cần analog và định dạng lưu trữ của nó, cùng quy ước trục con quay hồi chuyển. Chỉ được đọc làm tài liệu, không có mã GPL nào được phát hành kèm.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5605,7 +5618,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Tài liệu tham chiếu Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>API Bliss-Box đứng sau tính năng Đọc bộ chuyển đổi Bliss-Box, được đọc từ API Tool của Bliss-Box LLC (kiểu BSD, phân phối lại miễn phí) và DeviceBuddy (có sẵn mã nguồn, Bliss-Box LLC), cùng tên các nút từ các tệp Bliss-Box trong bản fork retroarch-joypad-autoconfig của SteveFox1620, mã kiểm tra của Controller Pak được đối chiếu với libdragon (Unlicense), và phản hồi của tay cầm PlayStation từ psx-spx và trình điều khiển psxpad-spi của Linux (GPL-2.0-or-later). Tên tay cầm và ghi chú hỗ trợ còn lấy từ danh sách tương thích của Bliss-Box LLC, và hành vi của các bộ chuyển đổi đã được đối chiếu với firmware của chúng. Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Lớp truyền tải USB của Vadym Hrynchyshyn cho các tay cầm HIDMaestro là thiết bị USB: mọi tay cầm ảo trên Windows trên ARM, và trên x64 là các tay cầm tổng hợp, Steam Controller (2026), hồ sơ Xbox One S: Full và các dạng Joy-Con Charging Grip. HIDMaestro mang theo trình điều khiển bộ điều khiển máy chủ của nó và cài đặt vào lần đầu tiên một trong các tay cầm này được tạo.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Lớp truyền tải USB của Vadym Hrynchyshyn cho các tay cầm HIDMaestro là thiết bị USB: mọi tay cầm ảo trên Windows on ARM, và trên x64 là các tay cầm tổng hợp, Steam Controller (2026), hồ sơ Xbox One S: Full và các dạng Joy-Con Charging Grip. HIDMaestro mang theo trình điều khiển bộ điều khiển máy chủ và trình điều khiển bộ lọc root hub của nó, chỉ chạy bộ lọc trên root hub của bộ điều khiển máy chủ riêng, và cài đặt cả hai vào lần đầu tiên một trong các tay cầm này được tạo.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Chọn những nửa nào của khe này đang hoạt động. Tắt một nửa sẽ ẩn các hàng của nó và ngăn nó gửi, đồng thời giữ lại các ánh xạ của nó để khi bật lại thì chúng được khôi phục.</value>
   </data>
@@ -5793,7 +5806,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Các giá trị thiết lập sẵn cò thích ứng kiểu GameCube, của Mxater. Chỉ được đọc để lấy dữ kiện.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Dấu của các trục chuyển động DSU, được đối chiếu với bộ giải mã UDP của nó, và kích thước các nút điều khiển của một web pad tùy chỉnh, được đo theo cạnh ngắn hơn của màn hình như lớp phủ Android của nó đo. Chỉ được đọc làm tài liệu, không có mã GPL nào được phát hành kèm.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Dấu của các trục chuyển động DSU, được đối chiếu với bộ giải mã UDP của nó, kích thước các nút điều khiển của một web pad tùy chỉnh, được đo theo cạnh ngắn hơn của màn hình như lớp phủ Android của nó đo, và trình chỉnh sửa Arrange của Touch Controller, di chuyển từng nút một và tính một lần chạm là kéo khi đã dịch chuyển từ 20 điểm ảnh, giống trình chỉnh sửa lớp phủ của Eden. Chỉ được đọc làm tài liệu, không có mã GPL nào được phát hành kèm.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Các thiết lập sẵn mặc định của Elite Dangerous đứng sau hồ sơ khởi đầu Mô phỏng không gian, của Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5847,7 +5860,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Việc ngắt liên kết Bluetooth bằng IOCTL phía máy chủ, các ordinal ẩn của XInput cho tắt nguồn và khả năng, cùng các giá trị mặc định của rung cò DualSense. Chỉ được đọc làm tài liệu, không có mã GPL nào được phát hành kèm.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Tài liệu tham chiếu về giao thức Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Các nhịp xúc giác khi vuốt, các bit nút của report 0x42, lệnh tắt nguồn và relay của dongle, được đọc từ OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) và SteamlessController (MIT). Chỉ dùng làm tài liệu, không có mã GPL hay AGPL nào được phát hành kèm.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Các nhịp xúc giác khi vuốt, độ khuếch đại nhịp và cú nhấp của bàn cảm ứng cùng việc mỗi lệnh xúc giác phát trên bàn nào, các bit nút của report 0x42, lệnh tắt nguồn và relay của dongle, được đọc từ libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) và SteamlessController (MIT). Chỉ dùng làm tài liệu, không có mã GPL hay AGPL nào được phát hành kèm.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Sáu hình dạng vùng chết, của Minimuino. GFDL-1.3-or-later và GPL-3.0-or-later, chỉ được đọc làm tài liệu, không có mã GPL nào được phát hành kèm.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

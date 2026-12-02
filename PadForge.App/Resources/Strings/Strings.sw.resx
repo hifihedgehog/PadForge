@@ -1343,7 +1343,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Ingizo la kibodi na kipanya kwa kila kifaa</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pedi maalum ya wavuti huweka umbali wa kila kundi kutoka ukingo ulio karibu zaidi wa skrini pana zaidi, kama vile viwekeleo vya RetroArch husogeza nusu zake mbili. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Pedi maalum ya wavuti huweka umbali wa kila kundi kutoka ukingo ulio karibu zaidi wa skrini pana zaidi, kama vile viwekeleo vya RetroArch husogeza nusu zake mbili, na kanuni za mguso za Touch Controller hufuata kiwekeleo chake. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Towe la kifaa pepe cha MIDI (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1397,6 +1397,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Ina hakimiliki</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Masharti ya matumizi ya Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Leseni kadhaa</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Injini ya kidhibiti pepe cha HID ya hali ya mtumiaji (hubadilisha ViGEmBus na vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4445,9 +4446,21 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Upunguzaji wa Zstandard ambao SteamKit2 hutumia kwa vipande vya depo za Steam, toleo la C# la maktaba ya zstd na Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva na mteja wa Model Context Protocol nyuma ya muunganisho wa msaidizi na PadForge.exe --mcp, na Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva na mteja wa Model Context Protocol nyuma ya muunganisho wa msaidizi na PadForge.exe --mcp, na Model Context Protocol a Series of LF Projects, LLC. Michango iliyotolewa kabla ya kuhamia Apache 2.0, na msimbo wa mcpdotnet ulioutoa, iko chini ya MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, ambazo MCP C# SDK imejengwa juu yake, na Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Marejeo ya RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Viwekeleo vinavyoonyeshwa kupitia RivaTuner Statistics Server, vilivyoandikwa katika muundo wa RTSSSharedMemory.h ya RivaTuner SDK (hakuna leseni iliyochapishwa) kama CapFrameX (MIT) na RTSSSharedMemoryNET (LGPL-3.0) wanavyoviandika, na kama Handheld Companion na steam-deck-tools (CC BY-NC-SA 4.0) wanavyoviendesha. Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Marejeo ya watia saini wa programu</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Nani alitia saini programu inayoomba Automation ruhusa ya kufikia, au programu jalizi, kilichokaguliwa katika hatua za verify.c ya System Informer na Authenticode.cs ya PowerShell. Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Marejeo ya Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Kitovu tulivu cha D-pad ya Touch Controller, kufifia kwake na kihariri chake cha Arrange, vilivyosomwa kutoka PPSSPP (GPL-2.0-or-later) na GlassPad (MIT). Nyaraka pekee, hakuna msimbo wa GPL unaojumuishwa.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Jinsi DirectInput inavyosoma kidhibiti cha michezo cha HID, nyuma ya uelekezaji kwa mhimili wa kiasi na msomaji wa pili wa rekodi. Imesomwa kama nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Jinsi programu jalizi au hati ya Python inavyoanzishwa wakati faili yake haitaji programu yoyote, kupitia kizindua cha py. Imesomwa kama nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Marejeo ya Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Mwendo wa Vader 3 na Vader 3 Pro katika fork ya SDL, kutoka vader-3-pro-gyro ya fishchev (hakuna leseni iliyochapishwa) na maelezo ya openflydigi (MIT). Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Nyaraka za sherehe ya kuoanisha Wii, ADPCM ya spika, mwelekeo wa Wii Remote wa pembeni na wima, modeli ya lango la kijiti na umbizo lake la hifadhi, na kanuni ya mhimili wa gyro. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaojumuishwa.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5483,7 +5496,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Marejeo ya Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>API ya Bliss-Box nyuma ya Soma adapta za Bliss-Box, iliyosomwa kutoka API Tool ya Bliss-Box LLC (mtindo wa BSD, usambazaji bila malipo) na DeviceBuddy (msimbo chanzo unapatikana, Bliss-Box LLC), na majina ya vitufe kutoka faili za Bliss-Box kwenye tawi la retroarch-joypad-autoconfig la SteveFox1620, hesabu za ukaguzi za Controller Pak zilizokaguliwa dhidi ya libdragon (Unlicense), na jibu la pedi ya PlayStation kutoka psx-spx na kiendeshi cha psxpad-spi cha Linux (GPL-2.0-or-later). Majina ya vidhibiti na maelezo ya usaidizi pia hutoka kwenye orodha ya uoanifu ya Bliss-Box LLC, na tabia ya adapta ilikaguliwa dhidi ya firmware yake. Nyaraka pekee, hakuna msimbo unaojumuishwa.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Usafirishaji wa USB na Vadym Hrynchyshyn kwa vidhibiti vya HIDMaestro ambavyo ni vifaa vya USB: kila kidhibiti pepe kwenye Windows on ARM, na kwenye x64 vidhibiti vya mchanganyiko, Steam Controller (2026), wasifu wa Xbox One S: Full na maumbo ya Joy-Con Charging Grip. HIDMaestro hubeba kiendeshi chake cha host controller na kukisakinisha mara ya kwanza kimoja cha vidhibiti hivi kinapoundwa.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Usafirishaji wa USB na Vadym Hrynchyshyn kwa vidhibiti vya HIDMaestro ambavyo ni vifaa vya USB: kila kidhibiti pepe kwenye Windows on ARM, na kwenye x64 vidhibiti vya mchanganyiko, Steam Controller (2026), wasifu wa Xbox One S: Full na maumbo ya Joy-Con Charging Grip. HIDMaestro hubeba kiendeshi chake cha host controller na kiendeshi cha kichujio cha root hub, huendesha kichujio kwenye root hub ya host controller yake yenyewe pekee, na husakinisha vyote viwili mara ya kwanza kimoja cha vidhibiti hivi kinapoundwa.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Chagua nusu zipi za nafasi hii zinafanya kazi. Kuzima nusu huficha safu zake na kuizuia kutuma, na huhifadhi ramani zake ili kuiwasha tena kuzirejeshe.</value>
   </data>
@@ -5671,7 +5684,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Thamani za mipangilio ya awali ya kichochezi badilifu cha GameCube, na Mxater. Imesomwa kwa ukweli pekee.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Ishara za mhimili wa mwendo wa DSU, zilizokaguliwa dhidi ya kisimbuaji chake cha UDP, na ukubwa wa vidhibiti vya pedi maalum ya wavuti, uliopimwa dhidi ya upande mfupi wa skrini kama kiwekeleo chake cha Android kinavyoupima. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Ishara za mhimili wa mwendo wa DSU, zilizokaguliwa dhidi ya kisimbuaji chake cha UDP, ukubwa wa vidhibiti vya pedi maalum ya wavuti, uliopimwa dhidi ya upande mfupi wa skrini kama kiwekeleo chake cha Android kinavyoupima, na kihariri cha Arrange cha Touch Controller, kinachosogeza kidhibiti kimoja kwa wakati mmoja na kuhesabu mguso kama kuburuta kuanzia pikseli 20, kama kihariri cha viwekeleo cha Eden kinavyofanya. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Mipangilio ya awali chaguomsingi ya Elite Dangerous nyuma ya wasifu wa kuanzia wa Simulizi ya Anga, na Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5723,7 +5736,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Kukatwa kwa kiungo cha Bluetooth kwa IOCTL ya mwenyeji, ordinali zilizofichwa za XInput za kuzima na uwezo, na chaguomsingi za mtetemo wa kichochezi cha DualSense. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Marejeo ya itifaki ya Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Mibonyezo ya haptic ya kutelezesha, biti za kitufe za ripoti 0x42, amri ya kuzima, na relay ya dongle, vilivyosomwa kutoka OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0), na SteamlessController (MIT). Nyaraka pekee, hakuna msimbo wa GPL wala AGPL unaosafirishwa.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Mibonyezo ya haptic ya kutelezesha, nguvu za mbonyezo na ubofyo wa touchpad na pedi ambayo kila amri ya haptic hucheza juu yake, biti za kitufe za ripoti 0x42, amri ya kuzima, na relay ya dongle, vilivyosomwa kutoka libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), na SteamlessController (MIT). Nyaraka pekee, hakuna msimbo wa GPL wala AGPL unaosafirishwa.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Deadzone za Kijiti</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Maumbo sita ya deadzone, na Minimuino. GFDL-1.3-or-later na GPL-3.0-or-later, imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

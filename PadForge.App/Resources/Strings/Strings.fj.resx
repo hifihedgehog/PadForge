@@ -403,6 +403,7 @@
   <data name="About_License_NonePublished" xml:space="preserve"><value>Sega ni tabaki e dua</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Lawa ni vakayagataki ni Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Laiseni e vica</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
   <data name="About_HidHide" xml:space="preserve"><value>HidHide</value></data>
@@ -2455,7 +2456,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Mapping_MouseSpeedY" xml:space="preserve"><value>Totolo ni mouse Y</value></data>
   <data name="Mapping_MouseScroll" xml:space="preserve"><value>Scroll ni mouse</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Na web pad e buli vakataki iko e maroroya na yawa ni ilawalawa yadua ni ivakatagi mai na bati e voleka cake ni dua na sikirini e rabailevu cake, me vaka na nodra tosoi tani na rua na tikina ni overlay ni RetroArch. E wiliki ga me ivakamacala, e sega ni dua na code ni GPL e vakauta.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Na web pad e buli vakataki iko e maroroya na yawa ni ilawalawa yadua ni ivakatagi mai na bati e voleka cake ni dua na sikirini e rabailevu cake, me vaka na nodra tosoi tani na rua na tikina ni overlay ni RetroArch, ka na lawa ni tara ni Controller ni tara e muria na kena overlay. E wiliki ga me ivakamacala, e sega ni dua na code ni GPL e vakauta.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Maroroya e dua na kopi…</value></data>
   <data name="Settings_ThemeSaveCopyTip" xml:space="preserve"><value>Vola na irairai e digitaki ki na dua na faile o rawa ni veisautaka se wasea.</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Veisautaka na irairai</value></data>
@@ -2553,9 +2554,10 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>Ena veigauna kece</value></data>
   <data name="Mapping_MouseTravelSteer_Toggle" xml:space="preserve"><value>Toggle</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Na server kei na client ni Model Context Protocol e vakayagataki ena ivakasemati ni dauveivuke kei na PadForge.exe --mcp, mai vei Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Na server kei na client ni Model Context Protocol e vakayagataki ena ivakasemati ni dauveivuke kei na PadForge.exe --mcp, mai vei Model Context Protocol a Series of LF Projects, LLC. Na veivukei e caka ni bera ni toki ki na Apache 2.0, kei na code ni mcpdotnet a tubu mai kina, e tu ena ruku ni MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions kei na DependencyInjection.Abstractions, ka tara kina na MCP C# SDK, mai vei Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ivurevure ni RivaTuner</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Sa semati e {0} na iyaya: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>Sa motu na {0} e {1} na gauna ena dua na miniti</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Vakuri mai vei {0}.</value></data>
@@ -3274,4 +3276,11 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ni iyaya e sega ni map</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ni iyaya e sega ni semati</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ni iyaya e semati</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Ivurevure ni sainitaki ni porokaramu</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Ivurevure ni Controller ni tara</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Na sala e tekivu kina e dua na plugin se script ni Python ni sega ni vakatokai e dua na porokaramu ena nona file, ena py launcher. E wiliki ga me ivakamacala, e sega ni dua na code e vakauta.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ivurevure ni Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Na motion ni Vader 3 kei na Vader 3 Pro ena fork ni SDL, mai na vader-3-pro-gyro i fishchev (e sega ni tabaki e dua na laiseni) kei na ivolavola i openflydigi (MIT). Ivakamacala ga, e sega ni dua na code e vakauta.</value></data>
 </root>

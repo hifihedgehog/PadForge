@@ -515,6 +515,7 @@
   <data name="About_License_NonePublished" xml:space="preserve"><value>Palibe zosindikizidwa</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Malamulo ogwiritsira ntchito a Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Ma layisensi angapo</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Injini ya makontrola a HID a pakompyuta yogwira ntchito mu user mode (imalowa m’malo mwa ViGEmBus ndi vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4101,7 +4102,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Pad_Touchpad_MomentumMaxSpeed_Tooltip" xml:space="preserve"><value>Imaletsa liwiro limene kuponya kungayambe nalo, mu m’lifupi mwa pad pa sekondi. 0 imazimitsa malire.</value></data>
   <data name="Pad_ResetTouchpadMomentumMaxSpeed" xml:space="preserve"><value>Bwezeretsani liwiro lalikulu la kuponya</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Web pad yopangidwa nokha imasunga mtunda wa gulu lililonse la mabatani kuchokera ku m'mphepete mwa sikirini wapafupi pa sikirini yotambalala, monga momwe ma overlay a RetroArch amasunthira magawo awo awiri. Zawerengedwa ngati zolemba zokha, palibe khodi ya GPL yomwe imatumizidwa.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Web pad yopangidwa nokha imasunga mtunda wa gulu lililonse la mabatani kuchokera ku m'mphepete mwa sikirini wapafupi pa sikirini yotambalala, monga momwe ma overlay a RetroArch amasunthira magawo awo awiri, ndipo malamulo okhudza a Touch Controller amatsatira overlay yake. Zawerengedwa ngati zolemba zokha, palibe khodi ya GPL yomwe imatumizidwa.</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Zotulutsa za zipangizo za MIDI za pakompyuta (Windows MIDI Services).</value></data>
   <data name="Settings_ThemeNew" xml:space="preserve"><value>Mutu watsopano…</value></data>
   <data name="Settings_ThemeNewTip" xml:space="preserve"><value>Pangani mutu kuchokera ku mitundu yanu ndi chithunzi, kuchokera pamasewera a Steam kapena fayilo.</value></data>
@@ -4575,7 +4576,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>Pointer ya IR X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>Pointer ya IR Y</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva ndi kasitomala wa Model Context Protocol kumbuyo kwa kulumikizana kwa othandizira ndi PadForge.exe --mcp, yolembedwa ndi Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva ndi kasitomala wa Model Context Protocol kumbuyo kwa kulumikizana kwa othandizira ndi PadForge.exe --mcp, yolembedwa ndi Model Context Protocol a Series of LF Projects, LLC. Zopereka zomwe zinapangidwa isanasamukire ku Apache 2.0, ndi khodi ya mcpdotnet yomwe inachokera, zili pansi pa MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ndi DependencyInjection.Abstractions, zomwe MCP C# SDK yamangidwapo, zolembedwa ndi Microsoft.</value></data>
   <data name="Macro_ScriptValue" xml:space="preserve"><value>Mtengo wa sikiripiti</value></data>
@@ -5293,4 +5294,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ya chipangizo chopanda mapu</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ya chipangizo chikachotsedwa</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya chipangizo chikalumikizidwa</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Momwe plugin kapena script ya Python imayambira pamene fayilo yake sitchula pulogalamu iliyonse, kudzera pa py launcher. Zawerengedwa ngati zolemba zokha, palibe khodi yomwe imatumizidwa.</value></data>
 </root>

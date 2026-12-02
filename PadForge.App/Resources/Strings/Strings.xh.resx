@@ -680,6 +680,7 @@
   <data name="About_License_NoTermsNamed" xml:space="preserve"><value>Akukho miqathango ichaziweyo</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Imiqathango yokusetyenziswa ye-Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Iilayisenisi ezininzi</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Injini yesilawuli se-HID esibonakalayo esebenza kwi-user mode (ithatha indawo ye-ViGEmBus ne-vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -3246,6 +3247,7 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   </data>
   <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Uthutho lwe-USB ngu-Vadym Hrynchyshyn lwezilawuli ze-HIDMaestro eziziixhobo ze-USB: sonke isilawuli esibonakalayo kwi-Windows on ARM, kwaye kwi-x64 izilawuli ezidityanisiweyo, i-Steam Controller (2026), iprofayile ye-Xbox One S: Full neefomu ze-Joy-Con Charging Grip. I-HIDMaestro iphethe idrayiva yayo ye-host controller nedrayiva yesihluzi se-root hub, iqhuba isihluzi kuphela kwi-root hub ye-host controller yayo, kwaye izifaka zombini okokuqala xa kudalwa esinye sezi zilawuli.</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Impuku kuphela</value>
   </data>
@@ -3361,6 +3363,7 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="About_Ds5Dongle" xml:space="preserve"><value>DS5Dongle</value></data>
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Iimpawu ze-axis yentshukumo ye-DSU, zijongwe ngokuchasene ne-decoder yayo ye-UDP, ubungakanani bezilawuli zephedi yewebhu eyenziwe ngokwakho, bulinganiswe ngokuchasene necala elifutshane lesikrini njengoko i-overlay yayo ye-Android ibulinganisa, kunye nomhleli we-Lungelelanisa weSilawuli sokuchukumisa, ohambisa isilawuli esinye ngexesha kwaye ubala ukuchukumisa njengokurhuqa ukusuka kwiipixel ezingama-20, njengoko umhleli we-overlay we-Eden esenza. Ifundwe njengoxwebhu kuphela, akukho khowudi ye-GPL ithunyelwayo.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
   <data name="About_Fusion" xml:space="preserve"><value>Fusion</value></data>
@@ -4265,7 +4268,7 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="Mapping_SourceInnerDeadzone" xml:space="preserve"><value>I-deadzone yangaphakathi</value></data>
   <data name="Mapping_SourceInnerDeadzone_Tooltip" xml:space="preserve"><value>Ngaphantsi kobu bungakanani bohambo igalelo lifundwa njengelisembindini.</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Iphedi yewebhu eyenziwe ngokwakho igcina umgama weqela ngalinye ukusuka kumda okufutshane wesikrini esibanzi, njengokuba ii-overlay ze-RetroArch zihambisa iinxalenye zazo ezimbini. Ifundwe njengoxwebhu kuphela, akukho khowudi ye-GPL ithunyelwayo.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Iphedi yewebhu eyenziwe ngokwakho igcina umgama weqela ngalinye ukusuka kumda okufutshane wesikrini esibanzi, njengokuba ii-overlay ze-RetroArch zihambisa iinxalenye zazo ezimbini, kwaye imithetho yokuchukumisa yeSilawuli sokuchukumisa ilandela i-overlay ye-RetroArch. Ifundwe njengoxwebhu kuphela, akukho khowudi ye-GPL ithunyelwayo.</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Isiphumo sesixhobo se-MIDI esibonakalayo (Windows MIDI Services).</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Gcina ikopi…</value></data>
   <data name="Settings_ThemeSaveCopyTip" xml:space="preserve"><value>Bhala umxholo okhethiweyo kwifayile onokuyitshintsha okanye wabelane ngayo.</value></data>
@@ -4549,9 +4552,21 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Mapping_WheelTravelSideways" xml:space="preserve"><value>Uhambo lwevili ecaleni</value></data>
   <data name="Mapping_MouseSpeed_Description" xml:space="preserve"><value>Isantya sempuku. Iyayeka xa isandla sima.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Iseva nomthengi we-Model Context Protocol ngasemva koqhagamshelo lomncedisi kunye ne-PadForge.exe --mcp, ngu-Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Iseva nomthengi we-Model Context Protocol ngasemva koqhagamshelo lomncedisi kunye ne-PadForge.exe --mcp, ngu-Model Context Protocol a Series of LF Projects, LLC. Iminikelo eyenziwe phambi kokuba ifudukele kwi-Apache 2.0, nekhowudi ye-mcpdotnet ekhule kuyo, ingaphantsi kwe-MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions kunye ne-DependencyInjection.Abstractions, ekwakhelwe phezu kwazo i-MCP C# SDK, ngu-Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Iimbekiselo ze-RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ii-overlay eziboniswa nge-RivaTuner Statistics Server, ezibhalwe ngoyilo lwe-RTSSSharedMemory.h ye-RivaTuner SDK (akukho layisenisi ipapashiweyo) njengoko i-CapFrameX (MIT) ne-RTSSSharedMemoryNET (LGPL-3.0) zilubhala, nanjengoko i-Handheld Companion ne-steam-deck-tools (CC BY-NC-SA 4.0) zilusebenzisa. Uxwebhu kuphela, akukho khowudi ithunyelwayo.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Iimbekiselo zabasayini benkqubo</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Ukuba ngubani osayine inkqubo ecela ufikelelo ku-Ukuzenzekela, okanye i-plugin, kujongwa ngokwamanyathelo e-verify.c ye-System Informer ne-Authenticode.cs ye-PowerShell. Uxwebhu kuphela, akukho khowudi ithunyelwayo.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Iimbekiselo zeSilawuli sokuchukumisa</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Umbindi ozolileyo we-D-pad yeSilawuli sokuchukumisa, ukufiphala kwayo kancinci kancinci, nomhleli wayo we-Lungelelanisa, kufundwe kwi-PPSSPP (GPL-2.0-or-later) nakwi-GlassPad (MIT). Uxwebhu kuphela, akukho khowudi ye-GPL ithunyelwayo.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Indlela i-DirectInput efunda ngayo isilawuli somdlalo se-HID, esetyenziselwa ukuqhuba nge-axis ehamba ngokunxulumeneyo kunye nomfundi wesibini werekhodi. Ifundwe njengoxwebhu kuphela, akukho khowudi ithunyelwayo.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Indlela eqaliswa ngayo i-plugin okanye isikripthi se-Python nge-py launcher, xa ifayile yayo ingachazi nkqubo. Ifundwe njengoxwebhu kuphela, akukho khowudi ithunyelwayo.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Iimbekiselo ze-Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Intshukumo ye-Vader 3 ne-Vader 3 Pro kwifork ye-SDL, ivela kwi-vader-3-pro-gyro ka-fishchev (akukho layisenisi ipapashiweyo) nakumanqaku e-openflydigi (MIT). Uxwebhu kuphela, akukho khowudi ithunyelwayo.</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Inkqubo</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Yongezwe ngu-{0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Iisetingi ze-{0}</value></data>
@@ -5254,4 +5269,5 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Seta kwakhona amandla okucofa</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Amandla okubetha okuncinci ngakunye. Ku-100% i-Steam Controller 2026 ibetha ngamandla njengoko isenza ngokwayo. Kwi-DualSense okanye kwi-DualShock 4, ukubetha kwabelana ngee-motor nokungcangcazela komdlalo, kwaye kudlala okona kunamandla kwezi zimbini.</value></data>
   <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Isixhobo sokudlala esifumana iithowuni zokungcangcazela. Okungagqibekanga kwenkqubo kulandela isixhobo sokudlala esingagqibekanga se-Windows. Ukuba isixhobo esikhethiweyo siyanyamalala, isandi sihlala sicimile de sibuye.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ii-tick ze-haptic zokuswayipha, amandla e-tick ne-click ze-touchpad kunye nokuba yeyiphi iphedi edlalwa kuyo umyalelo ngamnye we-haptic, iibit zamaqhosha e-report 0x42, umyalelo wokucima, kunye ne-relay ye-dongle, kufundwe kwi-libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ne-SteamlessController (MIT). Uxwebhu kuphela, akukho khowudi ye-GPL okanye ye-AGPL ithunyelwayo.</value></data>
 </root>

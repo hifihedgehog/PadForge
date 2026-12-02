@@ -558,6 +558,7 @@
   <data name="About_License_VisualStudio" xml:space="preserve"><value>Haalawwan hayyama Visual Studio</value></data>
   <data name="About_License_CorsairSdk" xml:space="preserve"><value>Haalawwan SDK Corsair</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Hayyamoota hedduu</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
   <data name="About_HidHide" xml:space="preserve"><value>HidHide</value></data>
@@ -3486,7 +3487,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="About_FlydigiApex4Linux" xml:space="preserve"><value>flydigi-apex4-linux</value></data>
   <data name="Common_Apply" xml:space="preserve"><value>Hojiirra oolchi</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Paadiin weebii dhuunfaa tokko garee tokkoon tokkoo isaa fageenya qarqara iskiriinii bal’aa isatti dhihaate irraa qabu ni eega, akkuma overlay RetroArch walakkaa isaanii lamaan sochoosan. Sanada qofa ta’ee dubbifame, koodiin GPL tokkollee hin ergamu.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Paadiin weebii dhuunfaa tokko garee tokkoon tokkoo isaa fageenya qarqara iskiriinii bal’aa isatti dhihaate irraa qabu ni eega, akkuma overlay RetroArch walakkaa isaanii lamaan sochoosan, seerri tuqaa Touch Controller immoo overlay isaa hordofa. Sanada qofa ta’ee dubbifame, koodiin GPL tokkollee hin ergamu.</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Bahaa meeshaa MIDI fakkeessaa (Windows MIDI Services).</value></data>
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Teemii dabali…</value></data>
   <data name="Settings_ThemeAddTip" xml:space="preserve"><value>Faayilii teemii tarreessi. PadForge bakka inni jirutti dubbisa, homaa hin garagalchu.</value></data>
@@ -3902,9 +3903,10 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>Lakkoofsa maawusiin kun inchii socho'u hundaaf gabaasu, akkuma sooftiweeriin hojjetaa isaa kaa'e.</value></data>
   <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>DPI yoo kaa'ame, Deemsi maawusii deemsa isaa sentimeetiraanis agarsiisa. 0 jechuun hin kaa'amne.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Sarvarii fi maamilaa Model Context Protocol kan wal qunnamtii gargaaraa fi PadForge.exe --mcp duuba jiran, kan Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Sarvarii fi maamilaa Model Context Protocol kan wal qunnamtii gargaaraa fi PadForge.exe --mcp duuba jiran, kan Model Context Protocol a Series of LF Projects, LLC. Gumaachonni osoo gara Apache 2.0 hin jijjiiramin dura hojjetaman, fi koodiin mcpdotnet inni irraa guddate, MIT jala jiru.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions fi DependencyInjection.Abstractions, kanneen MCP C# SDK irratti ijaarame, kan Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Wabiilee RivaTuner</value></data>
   <data name="Macro_ScriptValue" xml:space="preserve"><value>Gatii iskiriptii</value></data>
   <data name="Macro_DeviceConnection" xml:space="preserve"><value>Walqunnamtii meeshaa</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Kan {0} dabale.</value></data>
@@ -4530,4 +4532,9 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Cimina cuqaasuu deebisi</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Cimina tiikii tokkoon tokkoo. 100% irratti Steam Controller 2026 akkuma mataa isaatiin cimina walfakkaatuun tiikii taphachiisa. DualSense ykn DualShock 4 irratti tiikiin mootorota raafama taphaa waliin qooddata, kan lamaan keessaa caalaa cimaan taphata.</value></data>
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge amma PC kana irratti iskiriinii dubbisuu hin danda'u, yaaluu itti fufa. Save a Snapshot Qindaa'ina keessaa sababa galmeessa.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Wabiilee Touch Controller</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Akkaataa plugin ykn script Python tokko itti jalqabamu yeroo faayiliin isaa sagantaa tokkollee hin moggaasne, py launcher fayyadamuun. Sanada qofa ta’ee dubbifame, koodiin tokkollee hin ergamu.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Wabiilee Flydigi Vader</value></data>
 </root>

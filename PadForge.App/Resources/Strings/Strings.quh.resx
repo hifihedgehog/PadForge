@@ -2946,6 +2946,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="About_LogitechGKeyRefs" xml:space="preserve"><value>Logitech G-key SDK referenciakuna</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box referenciakuna</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Vadym Hrynchyshyn-pa USB transporten, USB dispositivo kaq HIDMaestro controlkunapaq: Windows on ARM-pi sapa virtual control, x64-pitaq compuesto controlkuna, Steam Controller (2026), Xbox One S: Full perfil, Joy-Con Charging Grip formakunapas. HIDMaestro host controller controladorninta, concentrador raíz filtro controladornintapas apan, filtrotaqa kikin host controllerninpa concentrador raíznillanpi purichin, iskayninta instalantaq kay controlkunamanta huk ñawpaq kutipi ruwasqa kaqtin.</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Mouse sapalla</value>
   </data>
@@ -3028,6 +3029,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="About_Ds5Dongle" xml:space="preserve"><value>DS5Dongle</value></data>
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>DSU kuyuy ejepa signonkuna, UDP decodificadorninwan qhawasqa, kikiykichasqa web padpa controlninkunapa sayayninkuna, pantallapa aswan pisi kaq ladonwan tupusqa Android overlaynin tupusqanman hina, Touch Controller-pa Arrange editornin ima, sapa kutipi huk controllatam kuyuchin, huk llamiytataq 20 pixelmanta aysay hina yupan, Eden-pa overlay editornin ruwasqanman hina. Documentación hinallam ñawirisqa, mana ima GPL códigotapas apachinchu.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
   <data name="About_Fusion" xml:space="preserve"><value>Fusion</value></data>
@@ -3054,6 +3056,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>SpaceMouse referenciakuna</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller protocolo referenciakuna</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Swipe háptico tickkuna, touchpadpa tick click ima kallpan, mayqin padpi sapa háptico kamachiy tukakusqan, 0x42 reportepa botón bitkunan, apagana kamachiy, dongle relé ima, libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), SteamlessController (MIT) ima nisqakunamanta ñawirisqa. Documentaciónlla, mana ima GPL utaq AGPL códigotapas apachinchu.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
@@ -3989,7 +3992,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Workshop_EngageMacroName_Format" xml:space="preserve"><value>{0} (qallarichiy)</value></data>
   <data name="Workshop_ManifestIdle" xml:space="preserve"><value>Huk configuracionta akllay, ima chayamusqanta rikunaykipaq.</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Kikiykichasqa web pad sapa qutu kontrolkunataqa aswan hatun pantallapi aswan qayllan patanmanta kaq karullapi waqaychan, RetroArch-pa overlaykunan iskaynin chawpinkunata kuyuchisqanman hina. Documentación hinallam ñawirisqa, mana ima GPL códigotapas apachinchu.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Kikiykichasqa web pad sapa qutu kontrolkunataqa aswan hatun pantallapi aswan qayllan patanmanta kaq karullapi waqaychan, RetroArch-pa overlaykunan iskaynin chawpinkunata kuyuchisqanman hina, Touch Controller-pa llamiy kamachiykunantaq overlayninta qatin. Documentación hinallam ñawirisqa, mana ima GPL códigotapas apachinchu.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Huk kaqninta waqaychay…</value></data>
   <data name="Settings_ThemeSaveCopyTip" xml:space="preserve"><value>Akllasqa temata huk archivoman qillqay, t'ikrayta utaq rakinakuyta atinaykipaq.</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Temata t'ikray</value></data>
@@ -4447,9 +4450,21 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Mapping_MouseTravelSteerInput_Tooltip" xml:space="preserve"><value>Mouseta volante hina kamachichiq botón, kay slotpa mayqin dispositivonpipas. Mana akllasqa kaqtinqa, mouseqa sapa kuti kamachin.</value></data>
   <data name="Mapping_MouseTravelLockAtSpeed_Tooltip" xml:space="preserve"><value>Pukllay telemetría hap'isqa kaqtin, 200 km/h nisqapi lockmanta hayk'a puchun. 100% nisqapi tukuy lock tukuy velocidadpi kan.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol servidor cliente ima, asistente tinkiypa PadForge.exe --mcp nisqapa qhipanpi, Model Context Protocol a Series of LF Projects, LLC ruwasqan.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol servidor cliente ima, asistente tinkiypa PadForge.exe --mcp nisqapa qhipanpi, Model Context Protocol a Series of LF Projects, LLC ruwasqan. Apache 2.0-man manaraq astakuchkaspa ruwasqa yanapakuykuna, mayqinmanta wiñasqan mcpdotnet códigopas, MIT ukhupi kachkanku.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions ima, MCP C# SDK nisqap tiyanan, Microsoft ruwasqan.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner referenciakuna</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server nisqawan rikuchisqa overlaykuna, RivaTuner SDK-pa RTSSSharedMemory.h (mana licencia publicasqachu) layoutninpi qillqasqa, CapFrameX (MIT), RTSSSharedMemoryNET (LGPL-3.0) ima qillqasqankuman hina, Handheld Companion, steam-deck-tools (CC BY-NC-SA 4.0) ima llamk'achisqankuman hina. Documentaciónlla, mana ima códigotapas apachinchu.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Programa firmaq referenciakuna</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Automatización nisqata yaykuyta mañakuq programata, utaq huk pluginta, pi firmasqan, System Informer-pa verify.c, PowerShell-pa Authenticode.cs ima pasonkunapi qhawasqa. Documentaciónlla, mana ima códigotapas apachinchu.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch Controller referenciakuna</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Touch Controller-pa D-padninpa mana kuyuq chawpin, pisi pisimanta chinkaynin, Arrange editornin ima, PPSSPP (GPL-2.0-or-later), GlassPad (MIT) ima nisqakunamanta ñawirisqa. Documentaciónlla, mana ima GPL códigotapas apachinchu.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>DirectInput huk HID pukllay controlta imayna ñawirisqan, relativo ejewan direcciónpa, grabacionpa iskay kaq ñawiriqninpa qhipanpi. Documentación hinallam ñawirisqa, mana ima códigotapas apachinchu.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Huk Python plugin utaq script imayna qallarisqan, archivon mana ima programatapas sutichkaqtin, py launcher nisqawan. Documentación hinallam ñawirisqa, mana ima códigotapas apachinchu.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader referenciakuna</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL forkpa Vader 3, Vader 3 Pro kuyuynin, fishchev-pa vader-3-pro-gyro (mana licencia publicasqachu), openflydigi-pa notankuna (MIT) ima nisqakunamanta. Documentaciónlla, mana ima códigotapas apachinchu.</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Dispositivo t'aqakusqa overlay</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Dispositivo tinkikusqa overlay</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Mana asignasqa dispositivo overlay</value></data>
@@ -5096,4 +5111,5 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Sapa pulsopa kallpan. 100% nisqapi Steam Controller 2026-pa pulsonqa kikin pulson hina kallpayuq. DualSense utaq DualShock 4-pi, pulsoqa motorkunata pukllaypa vibracionninwan rakinakun, iskayninmanta aswan kallpayuqtaq uyarikun.</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Huk pukllay kay slotta DualSense virtual hina kamachiptin, huk pukllay mod gatillo efectokunata kachaptin, utaq huk macro Gatillo adaptativo efectota pukllachiptin, vibración hina adaptativo gatillo efectokunaqa kay controlpa impulse trigger motorninkunapi pukllanku. Resistencia hina efectokunaqa mana vibración kaqniyuqchu, manataq kasusqachu.</value></data>
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge-qa kunanqa kay PC-pi pantallata mana ñawinchayta atinchu, watiqmanta watiqmanta kallpachakun. Allinchaykunapi Save a Snapshot imaraykuchus kasqanta waqaychan.</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
 </root>

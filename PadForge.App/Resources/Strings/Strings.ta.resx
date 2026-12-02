@@ -1448,7 +1448,7 @@
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>ஒவ்வொரு சாதனத்துக்குமான விசைப்பலகை மற்றும் சுட்டி உள்ளீடு</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>தனிப்பயன் வலை பேடில், RetroArch-இன் மேலடுக்குகள் தங்கள் இரு பாதிகளையும் நகர்த்துவது போல, ஒவ்வொரு தொகுப்பும் அகன்ற திரையின் தனக்கு அருகிலுள்ள விளிம்பிலிருந்து தன் தூரத்தைத் தக்கவைக்கும். ஆவணமாக மட்டுமே படிக்கப்பட்டது, GPL குறியீடு எதுவும் சேர்க்கப்படவில்லை.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>தனிப்பயன் வலை பேடில், RetroArch-இன் மேலடுக்குகள் தங்கள் இரு பாதிகளையும் நகர்த்துவது போல, ஒவ்வொரு தொகுப்பும் அகன்ற திரையின் தனக்கு அருகிலுள்ள விளிம்பிலிருந்து தன் தூரத்தைத் தக்கவைக்கும், Touch Controller-இன் தொடு விதிகள் அதன் மேலடுக்கைப் பின்பற்றும். ஆவணமாக மட்டுமே படிக்கப்பட்டது, GPL குறியீடு எதுவும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>மெய்நிகர் MIDI சாதன வெளியீடு (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1502,6 +1502,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>பதிப்புரிமைக்கு உட்பட்டது</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonian பயன்பாட்டு விதிமுறைகள்</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>பல உரிமங்கள்</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>பயனர்-பயன்முறை மெய்நிகர் HID கட்டுப்படுத்தி இன்ஜின் (ViGEmBus மற்றும் vJoy ஆகியவற்றுக்குப் பதிலானது).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4570,9 +4571,21 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Steam டிப்போ துண்டுகளுக்கு SteamKit2 பயன்படுத்தும் Zstandard சுருக்கநீக்கம், Oleg Stepanischev உருவாக்கிய zstd நூலகத்தின் C# போர்ட்.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>உதவியாளர் இணைப்புக்கும் PadForge.exe --mcp க்கும் பின்னால் உள்ள Model Context Protocol சேவையகமும் கிளையண்டும், Model Context Protocol a Series of LF Projects, LLC வழங்கியது.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>உதவியாளர் இணைப்புக்கும் PadForge.exe --mcp க்கும் பின்னால் உள்ள Model Context Protocol சேவையகமும் கிளையண்டும், Model Context Protocol a Series of LF Projects, LLC வழங்கியது. Apache 2.0-க்கு மாறுவதற்கு முன் வழங்கப்பட்ட பங்களிப்புகளும், அது வளர்ந்த mcpdotnet குறியீடும் MIT உரிமத்தின் கீழ் உள்ளன.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK கட்டமைக்கப்பட்டுள்ள Microsoft.Extensions.AI.Abstractions, Logging.Abstractions மற்றும் DependencyInjection.Abstractions, Microsoft வழங்கியது.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner மேற்கோள்கள்</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server வழியாகக் காட்டப்படும் மேலடுக்குகள், RivaTuner SDK-இன் RTSSSharedMemory.h (உரிமம் வெளியிடப்படவில்லை) அமைப்பில் எழுதப்பட்டவை, CapFrameX (MIT) மற்றும் RTSSSharedMemoryNET (LGPL-3.0) அதை எழுதுவது போலவும், Handheld Companion மற்றும் steam-deck-tools (CC BY-NC-SA 4.0) அதை இயக்குவது போலவும். ஆவணமாக மட்டும், எந்தக் குறியீடும் சேர்க்கப்படவில்லை.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>நிரல் கையொப்பமிட்டவர் மேற்கோள்கள்</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Automation-இடம் அணுகல் கேட்கும் நிரலை அல்லது ஒரு செருகுநிரலை யார் கையொப்பமிட்டார் என்பது, System Informer-இன் verify.c மற்றும் PowerShell-இன் Authenticode.cs படிகளில் சரிபார்க்கப்பட்டது. ஆவணமாக மட்டும், எந்தக் குறியீடும் சேர்க்கப்படவில்லை.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch Controller மேற்கோள்கள்</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Touch Controller-இன் D-pad நிலையான நடுப்புள்ளி, அதன் மங்கல், அதன் Arrange திருத்தி, PPSSPP (GPL-2.0-or-later) மற்றும் GlassPad (MIT) திட்டங்களிலிருந்து படிக்கப்பட்டவை. ஆவணமாக மட்டுமே படிக்கப்பட்டது, GPL குறியீடு எதுவும் சேர்க்கப்படவில்லை.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>DirectInput ஒரு HID கேம் கட்டுப்படுத்தியை எவ்வாறு படிக்கிறது என்பது, ஒப்பீட்டு அச்சுடன் வழிநடத்துவதற்கும் ஒரு பதிவின் இரண்டாம் வாசிப்பானுக்கும் பின்னால் உள்ளது. ஆவணமாக மட்டுமே படிக்கப்பட்டது, எந்தக் குறியீடும் சேர்க்கப்படவில்லை.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>ஒரு Python செருகுநிரல் அல்லது ஸ்கிரிப்டின் கோப்பு எந்த நிரலையும் குறிப்பிடாதபோது, py துவக்கி வழியாக அது எவ்வாறு தொடங்கப்படுகிறது என்பது. ஆவணமாக மட்டுமே படிக்கப்பட்டது, எந்தக் குறியீடும் சேர்க்கப்படவில்லை.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader மேற்கோள்கள்</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL ஃபோர்க்கில் Vader 3 மற்றும் Vader 3 Pro இயக்கம், fishchev-இன் vader-3-pro-gyro (உரிமம் வெளியிடப்படவில்லை) மற்றும் openflydigi-இன் குறிப்புகளிலிருந்து (MIT). ஆவணமாக மட்டும், எந்தக் குறியீடும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Wii இணைசேர்ப்பு நடைமுறை, ஸ்பீக்கர் ADPCM, பக்கவாட்டு மற்றும் நிமிர்ந்த Wii Remote திசையமைவு, ஸ்டிக்-கேட் மாடல் மற்றும் அதன் சேமிப்பு வடிவம், கைரோ அச்சு மரபு ஆகியவற்றுக்கான ஆவணம். ஆவணமாக மட்டுமே படிக்கப்பட்டது, GPL குறியீடு எதுவும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5605,7 +5618,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box மேற்கோள்கள்</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>Bliss-Box அடாப்டர்களைப் படி என்பதற்குப் பின்னால் உள்ள Bliss-Box API, Bliss-Box LLC-இன் API Tool (BSD பாணி, கட்டணமின்றி மறுவிநியோகம்) மற்றும் DeviceBuddy (மூலக் குறியீடு கிடைக்கிறது, Bliss-Box LLC) ஆகியவற்றிலிருந்து படிக்கப்பட்டது, பொத்தான் பெயர்கள் SteveFox1620-இன் retroarch-joypad-autoconfig ஃபோர்க்கில் உள்ள Bliss-Box கோப்புகளிலிருந்து, Controller Pak செக்சம்கள் libdragon (Unlicense) உடன் சரிபார்க்கப்பட்டவை, PlayStation பேட் பதில் psx-spx மற்றும் Linux-இன் psxpad-spi இயக்கியிலிருந்து (GPL-2.0-or-later). கட்டுப்படுத்திப் பெயர்களும் ஆதரவுக் குறிப்புகளும் Bliss-Box LLC-இன் இணக்கப் பட்டியலிலிருந்தும் பெறப்பட்டவை, அடாப்டர்களின் நடத்தை அவற்றின் நிலைபொருளுடன் சரிபார்க்கப்பட்டது. ஆவணமாக மட்டும், எந்தக் குறியீடும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>HIDMaestro-இன் கட்டுப்படுத்திகளில் USB சாதனங்களாக இருப்பவற்றுக்கான USB போக்குவரத்து, Vadym Hrynchyshyn உருவாக்கியது: Windows on ARM-இல் உள்ள ஒவ்வொரு மெய்நிகர் கட்டுப்படுத்தியும், x64-இல் கூட்டுக் கட்டுப்படுத்திகள், Steam Controller (2026), Xbox One S: Full சுயவிவரம், Joy-Con Charging Grip வடிவங்கள். HIDMaestro அதன் ஹோஸ்ட் கட்டுப்படுத்தி இயக்கியைத் தானே கொண்டுள்ளது, இந்தக் கட்டுப்படுத்திகளில் ஒன்று முதல் முறை உருவாக்கப்படும்போது அதை நிறுவுகிறது.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>HIDMaestro-இன் கட்டுப்படுத்திகளில் USB சாதனங்களாக இருப்பவற்றுக்கான USB போக்குவரத்து, Vadym Hrynchyshyn உருவாக்கியது: Windows on ARM-இல் உள்ள ஒவ்வொரு மெய்நிகர் கட்டுப்படுத்தியும், x64-இல் கூட்டுக் கட்டுப்படுத்திகள், Steam Controller (2026), Xbox One S: Full சுயவிவரம், Joy-Con Charging Grip வடிவங்கள். HIDMaestro அதன் ஹோஸ்ட் கட்டுப்படுத்தி இயக்கியையும் ரூட் ஹப் வடிகட்டி இயக்கியையும் கொண்டுள்ளது, வடிகட்டியைத் தன் சொந்த ஹோஸ்ட் கட்டுப்படுத்தியின் ரூட் ஹப்பில் மட்டும் இயக்குகிறது, இந்தக் கட்டுப்படுத்திகளில் ஒன்று முதல் முறை உருவாக்கப்படும்போது இரண்டையும் நிறுவுகிறது.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>இந்த ஸ்லாட்டின் எந்தப் பாதிகள் செயலில் இருக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும். ஒரு பாதியை ஆஃப் செய்தால் அதன் வரிசைகள் மறைக்கப்பட்டு அது அனுப்புவது நிறுத்தப்படும், அதன் மேப்பிங்குகள் தக்கவைக்கப்படும், எனவே மீண்டும் ஆன் செய்தால் அவை மீட்டெடுக்கப்படும்.</value>
   </data>
@@ -5793,7 +5806,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>GameCube அடாப்டிவ்-டிரிகர் முன்னமைவு மதிப்புகள், Mxater உருவாக்கியது. தகவல்களுக்காக மட்டுமே படிக்கப்பட்டது.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>DSU அசைவு அச்சுக் குறிகள், அதன் UDP டிகோடருடன் சரிபார்க்கப்பட்டவை, மேலும் தனிப்பயன் வலை பேடின் கட்டுப்பாட்டு அளவுகள், Eden-இன் Android மேலடுக்கு அளப்பது போல திரையின் குறுகிய பக்கத்தைக் கொண்டு அளக்கப்பட்டவை. ஆவணமாக மட்டுமே படிக்கப்பட்டது, GPL குறியீடு எதுவும் சேர்க்கப்படவில்லை.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>DSU அசைவு அச்சுக் குறிகள், அதன் UDP டிகோடருடன் சரிபார்க்கப்பட்டவை, தனிப்பயன் வலை பேடின் கட்டுப்பாட்டு அளவுகள், Eden-இன் Android மேலடுக்கு அளப்பது போல திரையின் குறுகிய பக்கத்தைக் கொண்டு அளக்கப்பட்டவை, மேலும் Touch Controller-இன் Arrange திருத்தி, அது ஒரு நேரத்தில் ஒரு கட்டுப்பாட்டை நகர்த்தி, 20 பிக்சலிலிருந்து தொடுதலை இழுத்தலாகக் கணக்கிடுகிறது, Eden-இன் மேலடுக்குத் திருத்தி செய்வது போல. ஆவணமாக மட்டுமே படிக்கப்பட்டது, GPL குறியீடு எதுவும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>விண்வெளி சிமுலேட்டர் தொடக்கச் சுயவிவரத்துக்குப் பின்னால் உள்ள Elite Dangerous இயல்புநிலை முன்னமைவுகள், Richard Buckle உருவாக்கியது.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5847,7 +5860,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>ஹோஸ்ட் IOCTL மூலமான Bluetooth இணைப்புத் துண்டிப்பு, மறைந்த XInput பவர்-ஆஃப் மற்றும் திறன்கள் ஆர்டினல்கள், DualSense டிரிகர்-அதிர்வு இயல்புநிலைகள். ஆவணமாக மட்டுமே படிக்கப்பட்டது, GPL குறியீடு எதுவும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller நெறிமுறை மேற்கோள்கள்</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ஸ்வைப்-ஹாப்டிக் டிக்குகள், ரிப்போர்ட் 0x42 பொத்தான் பிட்கள், பவர்-ஆஃப் கட்டளை, டாங்கிள் ரிலே, இவற்றிலிருந்து படிக்கப்பட்டவை: OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0), SteamlessController (MIT). ஆவணமாக மட்டும், GPL அல்லது AGPL குறியீடு எதுவும் சேர்க்கப்படவில்லை.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ஸ்வைப்-ஹாப்டிக் டிக்குகள், டச்பேட் டிக் மற்றும் கிளிக் கெயின்கள், ஒவ்வொரு ஹாப்டிக் கட்டளையும் எந்த பேடில் இயங்குகிறது என்பது, ரிப்போர்ட் 0x42 பொத்தான் பிட்கள், பவர்-ஆஃப் கட்டளை, டாங்கிள் ரிலே, இவற்றிலிருந்து படிக்கப்பட்டவை: libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), SteamlessController (MIT). ஆவணமாக மட்டும், GPL அல்லது AGPL குறியீடு எதுவும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>ஆறு டெட்ஜோன் வடிவங்கள், Minimuino உருவாக்கியவை. GFDL-1.3-or-later மற்றும் GPL-3.0-or-later, ஆவணமாக மட்டுமே படிக்கப்பட்டது, GPL குறியீடு எதுவும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

@@ -1448,7 +1448,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Tastatur- og museinput pr. enhed</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>En brugerdefineret webpad bevarer hver klynges afstand til den nærmeste kant på en bredere skærm, ligesom overlays i RetroArch flytter deres to halvdele fra hinanden. Kun læst som dokumentation, ingen GPL-kode følger med.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>En brugerdefineret webpad bevarer hver klynges afstand til den nærmeste kant på en bredere skærm, ligesom overlays i RetroArch flytter deres to halvdele fra hinanden, og Touch Controllers berøringsregler følger dets overlay. Kun læst som dokumentation, ingen GPL-kode følger med.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Output til virtuelle MIDI-enheder (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1502,6 +1502,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Ophavsretligt beskyttet</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonians brugsvilkår</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Flere licenser</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Motor til virtuelle HID-controllere i brugertilstand (erstatter ViGEmBus og vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4570,9 +4571,21 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Zstandard-dekomprimering, som SteamKit2 bruger til Steam-depotblokke, en C#-portering af zstd-biblioteket af Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol-serveren og -klienten bag assistentforbindelsen og PadForge.exe --mcp, af Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol-serveren og -klienten bag assistentforbindelsen og PadForge.exe --mcp, af Model Context Protocol a Series of LF Projects, LLC. Bidrag fra før skiftet til Apache 2.0 og mcpdotnet-koden, som det voksede ud af, er under MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions og DependencyInjection.Abstractions, som MCP C# SDK er bygget på, af Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referencer til RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>De overlays, der vises gennem RivaTuner Statistics Server, skrevet i layoutet fra RivaTuner SDK's RTSSSharedMemory.h (ingen licens offentliggjort), som CapFrameX (MIT) og RTSSSharedMemoryNET (LGPL-3.0) skriver det, og som Handheld Companion og steam-deck-tools (CC BY-NC-SA 4.0) styrer det. Kun dokumentation, ingen kode følger med.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Referencer til programsignatører</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Hvem der har signeret et program, som beder Automation om adgang, eller et plugin, kontrolleret efter trinnene i verify.c fra System Informer og Authenticode.cs fra PowerShell. Kun dokumentation, ingen kode følger med.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Referencer til Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Touch Controllers retningskryds med stille midte, dets udtoning og dets Arrange-editor, læst fra PPSSPP (GPL-2.0-or-later) og GlassPad (MIT). Kun læst som dokumentation, ingen GPL-kode følger med.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Hvordan DirectInput læser en HID-spilcontroller, bag styring med en relativ akse og en optagelses anden læser. Kun læst som dokumentation, ingen kode følger med.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Hvordan et Python-plugin eller -script startes, når dets fil ikke angiver noget program, gennem py-starteren. Kun læst som dokumentation, ingen kode følger med.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Referencer til Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL-forkets bevægelse for Vader 3 og Vader 3 Pro, fra fishchevs vader-3-pro-gyro (ingen licens offentliggjort) og openflydigis noter (MIT). Kun dokumentation, ingen kode følger med.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Dokumentation af Wii-parringsforløbet, højttalerens ADPCM, Wii Remotes sidelæns og oprette retning, stick-gate-modellen og dens lagringsformat samt konventionen for gyroakser. Kun læst som dokumentation, ingen GPL-kode følger med.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5605,7 +5618,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box-referencer</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>Bliss-Box API bag Læs Bliss-Box-adaptere, læst fra API Tool fra Bliss-Box LLC (BSD-lignende, gratis videredistribution) og DeviceBuddy (kildekode tilgængelig, Bliss-Box LLC), med knapnavne fra Bliss-Box-filerne i SteveFox1620's fork af retroarch-joypad-autoconfig, kontrolsummer for Controller Pak kontrolleret mod libdragon (Unlicense) og PlayStation-controllerens svar fra psx-spx og Linux-driveren psxpad-spi (GPL-2.0-or-later). Controllernavne og noter om understøttelse kommer også fra kompatibilitetslisten fra Bliss-Box LLC, og adapternes adfærd er kontrolleret mod deres firmware. Kun dokumentation, ingen kode følger med.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB-transport af Vadym Hrynchyshyn til de HIDMaestro-controllere, der er USB-enheder: alle virtuelle controllere på Windows på ARM, og på x64 de sammensatte controllere, Steam Controller (2026) samt formerne Xbox One S: Full og Joy-Con Charging Grip. HIDMaestro medbringer dens driver til værtscontrolleren og installerer den, første gang en af disse controllere oprettes.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB-transport af Vadym Hrynchyshyn til de HIDMaestro-controllere, der er USB-enheder: alle virtuelle controllere på Windows on ARM, og på x64 de sammensatte controllere, Steam Controller (2026) samt formerne Xbox One S: Full og Joy-Con Charging Grip. HIDMaestro medbringer dens driver til værtscontrolleren og en filterdriver til roothubben, kører kun filteret på roothubben på sin egen værtscontroller og installerer begge, første gang en af disse controllere oprettes.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Vælg, hvilke halvdele af denne plads der er aktive. Når en halvdel slås fra, skjules dens rækker, og den holder op med at sende, men dens tildelinger bevares, så de gendannes, når den slås til igen.</value>
   </data>
@@ -5793,7 +5806,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Forudindstillede værdier for adaptive triggere i GameCube-stil, af Mxater. Kun læst for fakta.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Fortegn for DSU-bevægelsesakser, kontrolleret mod dens UDP-dekoder, og et brugerdefineret webpads kontrolstørrelser, målt mod skærmens korteste side, som dets Android-overlay måler dem. Kun læst som dokumentation, ingen GPL-kode følger med.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Fortegn for DSU-bevægelsesakser, kontrolleret mod dens UDP-dekoder, og et brugerdefineret webpads kontrolstørrelser, målt mod skærmens korteste side, som dets Android-overlay måler dem, samt Touch Controllers Arrange-editor, som flytter én kontrol ad gangen og tæller en berøring som et træk fra 20 pixel, som Edens overlay-editor gør. Kun læst som dokumentation, ingen GPL-kode følger med.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Standardforudindstillingerne i Elite Dangerous bag startprofilen Rumsimulator, af Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5847,7 +5860,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Afbrydelse af Bluetooth-forbindelsen via værts-IOCTL, de skjulte XInput-ordinaler til slukning og funktioner samt standardværdier for triggervibration på DualSense. Kun læst som dokumentation, ingen GPL-kode følger med.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referencer til Steam Controller-protokollen</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Haptiske tik ved strygning, knapbits i report 0x42, slukningskommandoen og donglens relæ, læst fra OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) og SteamlessController (MIT). Kun dokumentation, ingen GPL- eller AGPL-kode følger med.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Haptiske tik ved strygning, touchpadets tik- og klikforstærkning og hvilken pad hver haptisk kommando afspilles på, knapbits i report 0x42, slukningskommandoen og donglens relæ, læst fra libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) og SteamlessController (MIT). Kun dokumentation, ingen GPL- eller AGPL-kode følger med.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>De seks dødzoneformer, af Minimuino. GFDL-1.3-or-later og GPL-3.0-or-later, kun læst som dokumentation, ingen GPL-kode følger med.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

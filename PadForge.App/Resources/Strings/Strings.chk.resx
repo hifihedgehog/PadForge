@@ -1207,7 +1207,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="About_FlydigiApex4Linux" xml:space="preserve"><value>flydigi-apex4-linux</value></data>
   <data name="Common_Apply" xml:space="preserve"><value>Áeá</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Eú custom web pad a isoni ttamen iteiten mwichen button seni ewe kkan mi arap ngeni lón eú screen mi kon lapalap, usun ekkewe overlay an RetroArch ra mwékút ar ruu kinikin. Sia chok álleni usun documentation, esor GPL code a nóm lón.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Eú custom web pad a isoni ttamen iteiten mwichen button seni ewe kkan mi arap ngeni lón eú screen mi kon lapalap, usun ekkewe overlay an RetroArch ra mwékút ar ruu kinikin, me ekkewe touch rule an ewe Touch Controller ra fiti an ewe overlay. Sia chok álleni usun documentation, esor GPL code a nóm lón.</value></data>
   <data name="About_AurebeshFont" xml:space="preserve"><value>Sókkun mak Aurebesh</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Isoni eú kopi…</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Siwili ewe theme</value></data>
@@ -1473,7 +1473,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Mapping_MouseTravelCounts_Unit" xml:space="preserve"><value>count</value></data>
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>Fansoun meinisin</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Ewe Model Context Protocol server me client mi nom tuun ewe riri ngeni chón álillis me PadForge.exe --mcp, ren Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Ewe Model Context Protocol server me client mi nom tuun ewe riri ngeni chón álillis me PadForge.exe --mcp, ren Model Context Protocol a Series of LF Projects, LLC. Ekkewe contribution mi féri me mwen an mwékút ngeni Apache 2.0, me ewe mcpdotnet code a poputá seni, ra nóm fán MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions me DependencyInjection.Abstractions, ekkewe ewe MCP C# SDK a pwo won, ren Microsoft.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>A angang.</value></data>
@@ -1843,4 +1843,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay lupwen device a riri</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Iten eú device mi map me ekkewe virtual controller a nemeni, lupwen a riri.</value></data>
   <data name="BthPS3Uninstall_KindWinUsbBinding" xml:space="preserve"><value>Controller won ewe WinUSB driver an Windows</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
 </root>

@@ -1448,7 +1448,7 @@
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Влез од тастатура и глушец по уред</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Прилагоден веб-пад го задржува растојанието на секоја група контроли од поблискиот раб на поширок екран, како што преклопите на RetroArch ги раздвојуваат своите две половини. Прочитано само како документација, не се испорачува GPL-код.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Прилагоден веб-пад го задржува растојанието на секоја група контроли од поблискиот раб на поширок екран, како што преклопите на RetroArch ги раздвојуваат своите две половини, а допирните правила на Touch Controller го следат неговиот преклоп. Прочитано само како документација, не се испорачува GPL-код.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Излез на виртуелни MIDI-уреди (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1502,6 +1502,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Заштитено со авторски права</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Услови за користење на Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Повеќе лиценци</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Мотор за виртуелни HID-контролери во кориснички режим (ги заменува ViGEmBus и vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4570,9 +4571,21 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Декомпресија Zstandard што SteamKit2 ја користи за деловите од депоата на Steam, C#-порт на библиотеката zstd од Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Серверот и клиентот за Model Context Protocol зад врската со асистентите и PadForge.exe --mcp, од Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Серверот и клиентот за Model Context Protocol зад врската со асистентите и PadForge.exe --mcp, од Model Context Protocol a Series of LF Projects, LLC. Придонесите направени пред преминот кон Apache 2.0 и кодот на mcpdotnet од кој потекнува се под MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions и DependencyInjection.Abstractions, врз кои е изграден MCP C# SDK, од Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Референци за RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Преклопите прикажани преку RivaTuner Statistics Server, запишани според распоредот на RTSSSharedMemory.h од RivaTuner SDK (не е објавена лиценца), како што го пишуваат CapFrameX (MIT) и RTSSSharedMemoryNET (LGPL-3.0) и како го користат Handheld Companion и steam-deck-tools (CC BY-NC-SA 4.0). Само документација, не се испорачува код.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Референци за потписници на програми</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Кој потпишал програма што бара пристап до Automation, или приклучок, проверено според чекорите на verify.c од System Informer и Authenticode.cs од PowerShell. Само документација, не се испорачува код.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Референци за Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Неподвижната средина на D-pad на Touch Controller, неговото бледнеење и неговиот уредувач Arrange, прочитани од PPSSPP (GPL-2.0-or-later) и GlassPad (MIT). Прочитано само како документација, не се испорачува GPL-код.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Како DirectInput чита HID контролер за игри, зад управувањето со релативна оска и вториот читач на снимката. Прочитано само како документација, не се испорачува код.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Како се стартува приклучок или скрипта на Python кога нејзината датотека не именува програма, преку лансерот py. Прочитано само како документација, не се испорачува код.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Референци за Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Движењето на Vader 3 и Vader 3 Pro во форкот на SDL, според vader-3-pro-gyro на fishchev (не е објавена лиценца) и белешките на openflydigi (MIT). Само документација, не се испорачува код.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Документација за постапката на спарување на Wii, ADPCM на звучникот, страничната и исправената ориентација на Wii Remote, моделот на рамката на палката и неговиот формат на зачувување, како и конвенцијата за оските на жироскопот. Прочитано само како документација, не се испорачува GPL-код.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5605,7 +5618,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Референци за Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>API на Bliss-Box зад „Читај Bliss-Box адаптери“, прочитан од API Tool на Bliss-Box LLC (во стилот на BSD, бесплатна редистрибуција) и DeviceBuddy (достапен изворен код, Bliss-Box LLC), со имињата на копчињата од датотеките за Bliss-Box во форкот retroarch-joypad-autoconfig на SteveFox1620, контролните збирови на Controller Pak проверени со libdragon (Unlicense) и одговорот на контролерот PlayStation од psx-spx и двигателот psxpad-spi на Linux (GPL-2.0-or-later). Имињата на контролерите и белешките за поддршка доаѓаат и од списокот за компатибилност на Bliss-Box LLC, а однесувањето на адаптерите е проверено со нивниот фирмвер. Само документација, не се испорачува код.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB-пренос од Vadym Hrynchyshyn за контролерите на HIDMaestro што се USB-уреди: сите виртуелни контролери на Windows на ARM, а на x64 композитните контролери, Steam Controller (2026) и формите на профилот Xbox One S: Full и Joy-Con Charging Grip. HIDMaestro го носи својот двигател за домаќински контролер и го инсталира првиот пат кога ќе се создаде еден од овие контролери.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB-пренос од Vadym Hrynchyshyn за контролерите на HIDMaestro што се USB-уреди: сите виртуелни контролери на Windows on ARM, а на x64 композитните контролери, Steam Controller (2026) и формите на профилот Xbox One S: Full и Joy-Con Charging Grip. HIDMaestro го носи својот двигател за домаќински контролер и двигател за филтер на коренскиот хаб, го извршува филтерот само на коренскиот хаб на својот домаќински контролер и ги инсталира двата првиот пат кога ќе се создаде еден од овие контролери.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Изберете кои половини од овој слот се активни. Исклучувањето на половина ги крие нејзините редови и ја запира да испраќа, но ги задржува нејзините мапирања, па повторното вклучување ги враќа.</value>
   </data>
@@ -5793,7 +5806,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Вредности на готовите поставки за адаптивните тригери за GameCube, од Mxater. Прочитано само за фактите.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Знаците на оските за движење на DSU, проверени со неговиот UDP-декодер, и големините на контролите на прилагоден веб-пад, мерени според пократката страна на екранот како што ги мери неговиот преклоп за Android. Прочитано само како документација, не се испорачува GPL-код.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Знаците на оските за движење на DSU, проверени со неговиот UDP-декодер, големините на контролите на прилагоден веб-пад, мерени според пократката страна на екранот како што ги мери неговиот преклоп за Android, и уредувачот Arrange на Touch Controller, што преместува по една контрола и допирот го брои за влечење од 20 пиксели, како што прави уредувачот на преклопи на Eden. Прочитано само како документација, не се испорачува GPL-код.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Стандардните готови поставки на Elite Dangerous зад почетниот профил „Вселенска симулација“, од Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5847,7 +5860,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Прекинувањето на Bluetooth-врската преку IOCTL од хостот, скриените ординали на XInput за исклучување и можности, и стандардните вредности за вибрацијата на тригерите на DualSense. Прочитано само како документација, не се испорачува GPL-код.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Референци за протоколот на Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Хаптичките чукања при лизгање, битовите за копчињата во извештајот 0x42, командата за исклучување и релето на приемникот, прочитани од OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) и SteamlessController (MIT). Само документација, не се испорачува GPL- или AGPL-код.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Хаптичките чукања при лизгање, појачувањата на чукањето и кликот на допирната површина и на која површина го пушта секоја хаптичка команда, битовите за копчињата во извештајот 0x42, командата за исклучување и релето на приемникот, прочитани од libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) и SteamlessController (MIT). Само документација, не се испорачува GPL- или AGPL-код.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Шесте облици на мртви зони, од Minimuino. GFDL-1.3-or-later и GPL-3.0-or-later, прочитано само како документација, не се испорачува GPL-код.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

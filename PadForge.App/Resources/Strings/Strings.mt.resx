@@ -1347,7 +1347,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Input tat-tastiera u tal-maws għal kull apparat</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Web pad personalizzat iżomm id-distanza ta' kull grupp mill-ixfar eqreb ta' skrin usa', kif l-overlays ta' RetroArch iċaqilqu żewġ nofsijiet tagħhom. Moqri biss bħala dokumentazzjoni, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Web pad personalizzat iżomm id-distanza ta' kull grupp mill-ixfar eqreb ta' skrin usa', kif l-overlays ta' RetroArch iċaqilqu żewġ nofsijiet tagħhom, u r-regoli tal-mess tat-Touch Controller isegwu l-overlay tiegħu. Moqri biss bħala dokumentazzjoni, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Output ta' apparat MIDI virtwali (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1401,6 +1401,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Bid-drittijiet tal-awtur</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Termini ta' użu tal-Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Diversi liċenzji</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Engine ta' kontrolluri HID virtwali f'user mode (jieħu post ViGEmBus u vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4421,9 +4422,21 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Dekompressjoni Zstandard li SteamKit2 juża għall-chunks tad-depot ta' Steam, port f'C# tal-librerija zstd minn Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Is-server u l-klijent tal-Model Context Protocol wara l-konnessjoni tal-assistenti u PadForge.exe --mcp, minn Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Is-server u l-klijent tal-Model Context Protocol wara l-konnessjoni tal-assistenti u PadForge.exe --mcp, minn Model Context Protocol a Series of LF Projects, LLC. Il-kontribuzzjonijiet magħmula qabel ma għadda għal Apache 2.0, u l-kodiċi ta' mcpdotnet li minnu rtabba, huma taħt MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions u DependencyInjection.Abstractions, li fuqhom hu mibni l-MCP C# SDK, minn Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referenzi ta' RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>L-overlays murija permezz ta' RivaTuner Statistics Server, miktuba fl-istruttura ta' RTSSSharedMemory.h tar-RivaTuner SDK (l-ebda liċenzja ppubblikata) kif jiktbuha CapFrameX (MIT) u RTSSSharedMemoryNET (LGPL-3.0), u kif jużawha Handheld Companion u steam-deck-tools (CC BY-NC-SA 4.0). Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Referenzi tas-sinjaturi tal-programmi</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Min iffirma programm li jitlob aċċess għal Automation, jew plugin, ivverifikat skont il-passi ta' verify.c ta' System Informer u Authenticode.cs ta' PowerShell. Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Referenzi tat-Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>In-nofs ferm tad-D-pad tat-Touch Controller, it-tgħib tiegħu u l-editur Arrange tiegħu, moqrija minn PPSSPP (GPL-2.0-or-later) u GlassPad (MIT). Moqrija bħala dokumentazzjoni biss, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Kif DirectInput jaqra kontrollur tal-logħob HID, wara t-tmexxija b'assi relattiv u t-tieni qarrej ta' reġistrazzjoni. Moqrija bħala dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Kif plugin jew skript tal-Python jinbeda meta l-fajl tiegħu ma jsemmi l-ebda programm, permezz tal-launcher py. Moqrija bħala dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Referenzi ta' Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Il-moviment tal-Vader 3 u l-Vader 3 Pro fil-fork ta' SDL, minn vader-3-pro-gyro ta' fishchev (l-ebda liċenzja ppubblikata) u n-noti ta' openflydigi (MIT). Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Dokumentazzjoni għaċ-ċerimonja tal-ippearjar tal-Wii, l-ADPCM tal-ispeaker, l-orjentazzjoni tal-Wii Remote mimdud fuq il-ġenb u wieqaf, il-mudell tal-gate tal-istick u l-format tal-ħażna tiegħu, u l-konvenzjoni tal-assi tal-ġiroskopju. Moqrija bħala dokumentazzjoni biss, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5458,7 +5471,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Referenzi ta' Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>L-API ta' Bliss-Box wara Aqra l-adapters Bliss-Box, moqrija mill-API Tool ta' Bliss-Box LLC (stil BSD, ridistribuzzjoni mingħajr ħlas) u minn DeviceBuddy (sors disponibbli, Bliss-Box LLC), bl-ismijiet tal-buttuni mill-fajls Bliss-Box fil-fork retroarch-joypad-autoconfig ta' SteveFox1620, il-checksums tal-Controller Pak ikkontrollati ma' libdragon (Unlicense), u t-tweġiba tal-kontrollur PlayStation minn psx-spx u mid-driver psxpad-spi ta' Linux (GPL-2.0-or-later). L-ismijiet tal-kontrolluri u n-noti tal-appoġġ ġejjin ukoll mil-lista tal-kompatibbiltà ta' Bliss-Box LLC, u l-imġiba tal-adapters ġiet ikkontrollata mal-firmware tagħhom. Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Trasport USB minn Vadym Hrynchyshyn għall-kontrolluri ta' HIDMaestro li huma apparati USB: kull kontrollur virtwali fuq Windows on ARM, u fuq x64 il-kontrolluri komposti, is-Steam Controller (2026), il-profil Xbox One S: Full u l-forom Joy-Con Charging Grip. HIDMaestro jġorr id-driver tal-host controller tiegħu u jinstallah l-ewwel darba li jinħoloq wieħed minn dawn il-kontrolluri.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Trasport USB minn Vadym Hrynchyshyn għall-kontrolluri ta' HIDMaestro li huma apparati USB: kull kontrollur virtwali fuq Windows on ARM, u fuq x64 il-kontrolluri komposti, is-Steam Controller (2026), il-profil Xbox One S: Full u l-forom Joy-Con Charging Grip. HIDMaestro jġorr id-driver tal-host controller tiegħu u d-driver tal-filtru tar-root hub, iħaddem il-filtru fuq ir-root hub tal-host controller tiegħu biss, u jinstalla t-tnejn l-ewwel darba li jinħoloq wieħed minn dawn il-kontrolluri.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Agħżel liema nofsijiet ta' dan is-slot huma attivi. Meta titfi nofs, ir-ringieli tiegħu jinħbew u ma jibqax jibgħat, iżda l-mappjar tiegħu jinżamm, għalhekk meta terġa' tixgħelu kollox jerġa' lura.</value>
   </data>
@@ -5646,7 +5659,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Il-valuri tal-preset tal-adaptive triggers tal-GameCube, minn Mxater. Moqri biss għall-fatti.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Is-sinjali tal-assi tal-moviment DSU, iċċekkjati mad-decoder UDP tiegħu, u d-daqsijiet tal-kontrolli ta' web pad personalizzat, imkejla mal-ġenb iqsar tal-iskrin kif jikejjilhom l-overlay tiegħu għal Android. Moqri biss bħala dokumentazzjoni, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Is-sinjali tal-assi tal-moviment DSU, iċċekkjati mad-decoder UDP tiegħu, id-daqsijiet tal-kontrolli ta' web pad personalizzat, imkejla mal-ġenb iqsar tal-iskrin kif jikejjilhom l-overlay tiegħu għal Android, u l-editur Arrange tat-Touch Controller, li jċaqlaq kontroll wieħed kull darba u jgħodd mess bħala tkaxkir minn 20 pixel, kif jagħmel l-editur tal-overlay ta' Eden. Moqri biss bħala dokumentazzjoni, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Il-presets default ta' Elite Dangerous wara l-profil tal-bidu Simulazzjoni spazjali, minn Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5698,7 +5711,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Il-qtugħ tal-link Bluetooth permezz ta' IOCTL tal-host, l-ordinali moħbija ta' XInput għat-tifi u għall-kapaċitajiet, u d-defaults tal-vibrazzjoni tat-triggers tad-DualSense. Moqri biss bħala dokumentazzjoni, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referenzi tal-protokoll tal-Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>It-ticks haptics tas-swipe, il-bits tal-buttuni tar-report 0x42, il-kmand tat-tifi u r-relay tad-dongle, moqrija minn OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) u SteamlessController (MIT). Dokumentazzjoni biss, l-ebda kodiċi GPL jew AGPL ma jiġi inkluż.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>It-ticks haptics tas-swipe, il-gains tat-tick u tal-klikk tat-touchpad u fuq liema pad jindaqq kull kmand haptic, il-bits tal-buttuni tar-report 0x42, il-kmand tat-tifi u r-relay tad-dongle, moqrija minn libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) u SteamlessController (MIT). Dokumentazzjoni biss, l-ebda kodiċi GPL jew AGPL ma jiġi inkluż.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Is-sitt forom taż-żona mejta, minn Minimuino. GFDL-1.3-or-later u GPL-3.0-or-later, moqrija biss bħala dokumentazzjoni, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

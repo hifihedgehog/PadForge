@@ -1342,7 +1342,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Tastatur- a Mausagab pro Apparat</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>E personaliséierte Web-Pad hält den Ofstand vun all Grupp zum méi noe Rand vun engem méi breede Bildschierm, sou wéi d'Overlays vu RetroArch hir zwou Hälften verréckelen. Nëmmen als Dokumentatioun gelies, et gëtt kee GPL-Code matgeliwwert.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>E personaliséierte Web-Pad hält den Ofstand vun all Grupp zum méi noe Rand vun engem méi breede Bildschierm, sou wéi d'Overlays vu RetroArch hir zwou Hälften verréckelen, an d'Touch-Reegele vum Touch Controller folgen sengem Overlay. Nëmmen als Dokumentatioun gelies, et gëtt kee GPL-Code matgeliwwert.</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Virtuell MIDI-Apparatausgab (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
   <data name="About_HelixToolkitDesc" xml:space="preserve"><value>3D-Visualiséierung vum Controller.</value></data>
@@ -1393,6 +1393,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Urheberrechtlech geschützt</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Notzungsbedingunge vum Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Méi Lizenzen</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Engine fir virtuell HID-Controller am Benotzermodus (ersetzt ViGEmBus a vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4433,9 +4434,21 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Zstandard-Dekompressioun, déi SteamKit2 fir Steam-Depot-Stécker benotzt, e C#-Port vun der zstd-Bibliothéik vum Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Server a Client vum Model Context Protocol hannert der Assistent-Verbindung an PadForge.exe --mcp, vu Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Server a Client vum Model Context Protocol hannert der Assistent-Verbindung an PadForge.exe --mcp, vu Model Context Protocol a Series of LF Projects, LLC. Bäiträg, déi virum Wiessel op Apache 2.0 gemaach goufen, an de Code vu mcpdotnet, aus deem et entstanen ass, stinn ënner MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions an DependencyInjection.Abstractions, op deenen d'MCP C# SDK opbaut, vu Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referenze fir RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>D'Overlays, déi iwwer RivaTuner Statistics Server gewise ginn, am Layout vun RTSSSharedMemory.h aus dem RivaTuner SDK geschriwwen (keng Lizenz publizéiert), sou wéi CapFrameX (MIT) an RTSSSharedMemoryNET (LGPL-3.0) en schreiwen, a sou wéi Handheld Companion a steam-deck-tools (CC BY-NC-SA 4.0) en undreiwen. Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Referenze fir d'Signataire vu Programmer</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Wien e Programm signéiert huet, deen Automation ëm Zougrëff freet, oder e Plugin, iwwerpréift no de Schrëtt vu verify.c vum System Informer an Authenticode.cs vu PowerShell. Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Referenze fir den Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Déi ruheg Mëtt vum D-Pad vum Touch Controller, säin Ausblenden a säin Arrange-Editor, gelies aus PPSSPP (GPL-2.0-or-later) a GlassPad (MIT). Nëmmen Dokumentatioun, et gëtt kee GPL-Code matgeliwwert.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Wéi DirectInput en HID-Gamecontroller liest, hannert dem Steiere mat enger relativer Achs an dem zweete Lieser vun enger Opnam. Nëmmen als Dokumentatioun gelies, et gëtt kee Code matgeliwwert.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Wéi e Python-Plugin oder -Skript gestart gëtt, wann säi Fichier kee Programm nennt, iwwer de py launcher. Nëmmen als Dokumentatioun gelies, et gëtt kee Code matgeliwwert.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Referenze fir Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>D'Beweegung vum Vader 3 a vum Vader 3 Pro am SDL-Fork, aus vader-3-pro-gyro vum fishchev (keng Lizenz publizéiert) an den Notize vun openflydigi (MIT). Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Dokumentatioun zur Wii-Kopplungszeremonie, zum ADPCM vum Lautsprecher, zur säitlecher an oprechter Orientéierung vun der Wii Remote, zum Stick-Gate-Modell a sengem Späicherformat an zur Konventioun vun de Gyro-Achsen. Nëmmen als Dokumentatioun gelies, kee GPL-Code gëtt matgeliwwert.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5468,7 +5481,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box-Referenzen</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>D'Bliss-Box-API hannert „Bliss-Box-Adaptere liesen“, gelies aus dem API Tool vu Bliss-Box LLC (BSD-ähnlech, Weidergab gratis) an DeviceBuddy (Quellcode zougänglech, Bliss-Box LLC), mat Knäppchennimm aus de Bliss-Box-Fichieren am Fork vu retroarch-joypad-autoconfig vum SteveFox1620, Controller-Pak-Préifsummen, verglach mat libdragon (Unlicense), an der Äntwert vum PlayStation-Controller aus psx-spx an dem Linux-Treiber psxpad-spi (GPL-2.0-or-later). Controllernimm an Notizen zur Ënnerstëtzung kommen och aus der Kompatibilitéitslëscht vu Bliss-Box LLC, an d'Verhale vun den Adaptere gouf mat hirer Firmware iwwerpréift. Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB-Transport vum Vadym Hrynchyshyn fir d'Controller vun HIDMaestro, déi USB-Geräter sinn: all virtuelle Controller op Windows on ARM, an op x64 déi zesummegesat Controller, de Steam Controller (2026), de Profil Xbox One S: Full an d'Forme vum Joy-Con Charging Grip. HIDMaestro bréngt säin Host-Controller-Treiber mat an installéiert en dat éischt Mol, wann ee vun dëse Controller erstallt gëtt.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB-Transport vum Vadym Hrynchyshyn fir d'Controller vun HIDMaestro, déi USB-Geräter sinn: all virtuelle Controller op Windows on ARM, an op x64 déi zesummegesat Controller, de Steam Controller (2026), de Profil Xbox One S: Full an d'Forme vum Joy-Con Charging Grip. HIDMaestro bréngt säin Host-Controller-Treiber a säin Root-Hub-Filtertreiber mat, leeft de Filter nëmmen um Root Hub vu sengem eegenen Host-Controller an installéiert allen zwee dat éischt Mol, wann ee vun dëse Controller erstallt gëtt.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Wielt, wéi eng Hälfte vun dësem Slot aktiv sinn. Wann eng Hälft ausgeschalt gëtt, ginn hir Zeile verstoppt a si schéckt näischt méi, mee hir Zouuerdnunge bleiwen erhalen, sou datt se beim Erëmuschalten zréckkommen.</value>
   </data>
@@ -5655,7 +5668,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Wäerter vun der GameCube-Virastellung fir adaptiv Trigger, vum Mxater. Nëmme fir Fakte gelies.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Virzeeche vun den DSU-Beweegungsachsen, mat sengem UDP-Decoder iwwerpréift, an d'Gréisste vun de Kontrollen vun engem personaliséierte Web-Pad, gemooss un der méi kuerzer Säit vum Bildschierm, sou wéi säin Android-Overlay se moosst. Nëmmen als Dokumentatioun gelies, et gëtt kee GPL-Code matgeliwwert.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Virzeeche vun den DSU-Beweegungsachsen, mat sengem UDP-Decoder iwwerpréift, d'Gréisste vun de Kontrollen vun engem personaliséierte Web-Pad, gemooss un der méi kuerzer Säit vum Bildschierm, sou wéi säin Android-Overlay se moosst, an den Arrange-Editor vum Touch Controller, deen eng Kontroll no där anerer verréckelt an eng Beréierung ab 20 Pixel als Zéien zielt, sou wéi den Overlay-Editor vun Eden et mécht. Nëmmen als Dokumentatioun gelies, et gëtt kee GPL-Code matgeliwwert.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Standard-Virastellunge vun Elite Dangerous hannert dem Startprofil Weltraumsimulatioun, vum Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5709,7 +5722,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>D'Trennen vun der Bluetooth-Verbindung per Host-IOCTL, déi verstoppt XInput-Ordinalen fir Ausschalten a Fäegkeeten, an d'Standardwäerter vun der DualSense-Trigger-Vibratioun. Nëmmen als Dokumentatioun gelies, et gëtt kee GPL-Code matgeliwwert.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referenze fir d'Steam-Controller-Protokoll</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ticks vun der Swipe-Haptik, Knäppchenbits vum Report 0x42, de Befeel fir auszeschalten an d'Dongle-Weiderleedung, gelies aus OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) a SteamlessController (MIT). Nëmmen Dokumentatioun, et gëtt kee GPL- oder AGPL-Code matgeliwwert.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ticks vun der Swipe-Haptik, d'Stäerkt vum Tick a vum Klick um Touchpad a wéi ee Pad all Haptik-Befeel spillt, Knäppchenbits vum Report 0x42, de Befeel fir auszeschalten an d'Dongle-Weiderleedung, gelies aus libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) a SteamlessController (MIT). Nëmmen Dokumentatioun, et gëtt kee GPL- oder AGPL-Code matgeliwwert.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Déi sechs Doudzonformen, vum Minimuino. GFDL-1.3-or-later a GPL-3.0-or-later, nëmmen als Dokumentatioun gelies, et gëtt kee GPL-Code matgeliwwert.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

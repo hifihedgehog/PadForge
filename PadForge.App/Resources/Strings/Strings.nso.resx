@@ -3126,7 +3126,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Mapping_SourceDeadZoneShape_Off" xml:space="preserve"><value>E timile</value></data>
   <data name="Mapping_SourceInnerDeadzone" xml:space="preserve"><value>Deadzone ya ka gare</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Phedi ya wepe yeo e itirilwego e boloka sehlopha se sengwe le se sengwe sa ditaolo kgole yeo e swanago le ntlha ya kgauswi ya sekirini se se phatlalletšego, bjalo ka ge di-overlay tša RetroArch di šuthiša dikarolo tša tšona tše pedi. E badilwe bjalo ka ditokumente fela, ga go khoutu ya GPL yeo e romelwago.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Phedi ya wepe yeo e itirilwego e boloka sehlopha se sengwe le se sengwe sa ditaolo kgole yeo e swanago le ntlha ya kgauswi ya sekirini se se phatlalletšego, bjalo ka ge di-overlay tša RetroArch di šuthiša dikarolo tša tšona tše pedi, gomme melao ya go kgoma ya Touch Controller e latela overlay ya yona. E badilwe bjalo ka ditokumente fela, ga go khoutu ya GPL yeo e romelwago.</value></data>
   <data name="Settings_ThemeNew" xml:space="preserve"><value>Thimi ye mpsha…</value></data>
   <data name="Settings_ThemeNewTip" xml:space="preserve"><value>Aga thimi ka mebala ya gago le seswantšho, go tšwa papading ya Steam goba faeleng.</value></data>
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Oketša thimi…</value></data>
@@ -3469,9 +3469,10 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Mapping_MouseTravelSteer_Toggle" xml:space="preserve"><value>Toggle</value></data>
   <data name="Mapping_MouseTravelLockAtSpeed_Tooltip" xml:space="preserve"><value>Ge Telemetry ya papadi e butšwe, ke bokae bja lock bjo bo šalago ka 200 km/h. Ka 100% lock ka moka e gona ka lebelo le lengwe le le lengwe.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seabi le moreki wa Model Context Protocol ka morago ga kgokagano ya mothuši le PadForge.exe --mcp, ka Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Seabi le moreki wa Model Context Protocol ka morago ga kgokagano ya mothuši le PadForge.exe --mcp, ka Model Context Protocol a Series of LF Projects, LLC. Dikabelo tšeo di dirilwego pele ga ge e fetogela go Apache 2.0, le khoutu ya mcpdotnet yeo e tšwago go yona, di ka fase ga MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions le DependencyInjection.Abstractions, tšeo MCP C# SDK e agilwego godimo ga tšona, ka Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ditšhupetšo tša RivaTuner</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Lenaneo</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Didirišwa tše di kgokagantšwego ({0}): {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} e kgaogane ga {1} ka motsotso o tee</value></data>
@@ -3988,4 +3989,10 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge e šomiša HIDMaestro gomme ga e sa hloka didraebara tša kgale: {0}.
 
 Na o nyaka gore PadForge e di tloše bjale? Se se hloka ditokelo tša molaodi gomme se ka tšea nakwana.</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Ditšhupetšo tša Touch Controller</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Ka fao plugin goba script ya Python e thongwago ka gona ge faele ya yona e sa bolele lenaneo, ka py launcher. E badilwe bjalo ka ditokumente fela, ga go khoutu yeo e romelwago.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ditšhupetšo tša Flydigi Vader</value></data>
 </root>

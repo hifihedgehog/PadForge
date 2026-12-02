@@ -1448,7 +1448,7 @@
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Улаз тастатуре и миша по уређају</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Прилагођени веб пад задржава растојање сваке групе од ближе ивице ширег екрана, као што преклопи у RetroArch-у померају своје две половине. Коришћено само као документација, не испоручује се GPL код.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Прилагођени веб пад задржава растојање сваке групе од ближе ивице ширег екрана, као што преклопи у RetroArch-у померају своје две половине, а правила додира Touch Controller-а прате његов преклоп. Коришћено само као документација, не испоручује се GPL код.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Излаз виртуелног MIDI уређаја (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1502,6 +1502,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Заштићено ауторским правом</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Услови коришћења Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Више лиценци</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Механизам виртуелних HID контролера у корисничком режиму (замењује ViGEmBus и vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4570,9 +4571,21 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Zstandard декомпресија коју SteamKit2 користи за делове Steam депоа, C# порт библиотеке zstd, аутор Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol сервер и клијент иза везе са асистентима и PadForge.exe --mcp, аутор Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol сервер и клијент иза везе са асистентима и PadForge.exe --mcp, аутор Model Context Protocol a Series of LF Projects, LLC. Доприноси дати пре преласка на Apache 2.0 и mcpdotnet код из којег је настао су под MIT лиценцом.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions и DependencyInjection.Abstractions, на којима је изграђен MCP C# SDK, аутор Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Референце за RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Преклопи приказани преко RivaTuner Statistics Server, записани у распореду датотеке RTSSSharedMemory.h из RivaTuner SDK (лиценца није објављена) онако како их записују CapFrameX (MIT) и RTSSSharedMemoryNET (LGPL-3.0) и како њима управљају Handheld Companion и steam-deck-tools (CC BY-NC-SA 4.0). Само документација, не испоручује се код.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Референце за потписнике програма</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Ко је потписао програм који тражи приступ од Automation, или додатак, проверено по корацима из verify.c пројекта System Informer и Authenticode.cs пројекта PowerShell. Само документација, не испоручује се код.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Референце за Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Непокретни центар усмереног крстића Touch Controller-а, његово бледење и његов уређивач Arrange, преузети из PPSSPP (GPL-2.0-or-later) и GlassPad (MIT). Само документација, не испоручује се GPL код.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Како DirectInput чита HID контролер за игре, на чему почивају управљање релативном осом и други читач снимка. Коришћено само као документација, не испоручује се код.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Како се покреће Python додатак или скрипта када њена датотека не наводи ниједан програм, преко py покретача. Коришћено само као документација, не испоручује се код.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Референце за Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Покрети контролера Vader 3 и Vader 3 Pro у SDL форку, из vader-3-pro-gyro аутора fishchev (лиценца није објављена) и белешки openflydigi (MIT). Само документација, не испоручује се код.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Документација за поступак упаривања Wii уређаја, ADPCM звучника, бочну и усправну оријентацију Wii Remote контролера, модел граничника палице и његов формат чувања, као и конвенцију оса жироскопа. Коришћено само као документација, не испоручује се GPL код.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5605,7 +5618,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box референце</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>Bliss-Box API за „Очитавање Bliss-Box адаптера“, преузет из API Tool компаније Bliss-Box LLC (у стилу BSD, бесплатна редистрибуција) и DeviceBuddy (доступан изворни код, Bliss-Box LLC), са називима дугмади из Bliss-Box датотека у огранку retroarch-joypad-autoconfig аутора SteveFox1620, контролним збировима за Controller Pak упоређеним са libdragon (Unlicense) и одговором PlayStation контролера из psx-spx и Linux драјвера psxpad-spi (GPL-2.0-or-later). Називи контролера и белешке о подршци потичу и са листе компатибилности компаније Bliss-Box LLC, а понашање адаптера проверено је према њиховом фирмверу. Само документација, не испоручује се код.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB пренос аутора Vadym Hrynchyshyn за оне HIDMaestro контролере који су USB уређаји: сваки виртуелни контролер на Windows-у на ARM-у, а на x64 композитни контролери, Steam Controller (2026), профил Xbox One S: Full и облици Joy-Con Charging Grip. HIDMaestro садржи његов драјвер хост контролера и инсталира га први пут када се направи један од ових контролера.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB пренос аутора Vadym Hrynchyshyn за оне HIDMaestro контролере који су USB уређаји: сваки виртуелни контролер на Windows on ARM, а на x64 композитни контролери, Steam Controller (2026), профил Xbox One S: Full и облици Joy-Con Charging Grip. HIDMaestro садржи његов драјвер хост контролера и драјвер филтера корена хаба, покреће филтер само на корену хаба сопственог хост контролера и инсталира оба први пут када се направи један од ових контролера.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Изаберите које половине овог слота су активне. Искључивање половине скрива њене редове и зауставља њено слање, али чува њена мапирања, па их поновно укључивање враћа.</value>
   </data>
@@ -5793,7 +5806,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Вредности шаблона адаптивних окидача за GameCube, аутор Mxater. Коришћено само за чињенице.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Знаци оса покрета за DSU, проверени према његовом UDP декодеру, и величине контрола прилагођеног веб пада, мерене у односу на краћу страну екрана као што их мери његов преклоп за Android. Коришћено само као документација, не испоручује се GPL код.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Знаци оса покрета за DSU, проверени према његовом UDP декодеру, величине контрола прилагођеног веб пада, мерене у односу на краћу страну екрана као што их мери његов преклоп за Android, и уређивач Arrange у Touch Controller-у, који помера једну по једну контролу и сматра додир превлачењем од 20 пиксела, као што то ради уређивач преклопа у Eden-у. Коришћено само као документација, не испоручује се GPL код.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Подразумевани шаблони за Elite Dangerous на којима се заснива почетни профил „Свемирски симулатор“, аутор Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5847,7 +5860,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Прекид Bluetooth везе помоћу IOCTL-а домаћина, скривени XInput ординали за искључивање и могућности, као и подразумеване вредности вибрације окидача за DualSense. Коришћено само као документација, не испоручује се GPL код.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Референце за Steam Controller протокол</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Хаптички откуцаји превлачења, битови дугмади у извештају 0x42, команда за искључивање и релеј пријемника, преузети из OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) и SteamlessController (MIT). Само документација, не испоручује се GPL ни AGPL код.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Хаптички откуцаји превлачења, појачања откуцаја и клика тачпеда и то на ком паду се свака хаптичка команда репродукује, битови дугмади у извештају 0x42, команда за искључивање и релеј пријемника, преузети из libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) и SteamlessController (MIT). Само документација, не испоручује се GPL ни AGPL код.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Шест облика мртве зоне, аутор Minimuino. GFDL-1.3-or-later и GPL-3.0-or-later, коришћено само као документација, не испоручује се GPL код.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

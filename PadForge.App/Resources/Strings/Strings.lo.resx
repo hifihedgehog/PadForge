@@ -1347,7 +1347,7 @@
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>ອິນພຸດແປ້ນພິມ ແລະ ເມົ້າແຍກຕາມອຸປະກອນ</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>ໂຄງຮ່າງຕົວຄວບຄຸມເວັບແບບກຳນົດເອງຈະຮັກສາໄລຍະຫ່າງຂອງແຕ່ລະກຸ່ມປຸ່ມຈາກຂອບທີ່ໃກ້ກວ່າຂອງໜ້າຈໍທີ່ກວ້າງກວ່າ ຄືກັບທີ່ໂອເວີເລຂອງ RetroArch ເລື່ອນສອງເຄິ່ງຂອງມັນ ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>ໂຄງຮ່າງຕົວຄວບຄຸມເວັບແບບກຳນົດເອງຈະຮັກສາໄລຍະຫ່າງຂອງແຕ່ລະກຸ່ມປຸ່ມຈາກຂອບທີ່ໃກ້ກວ່າຂອງໜ້າຈໍທີ່ກວ້າງກວ່າ ຄືກັບທີ່ໂອເວີເລຂອງ RetroArch ເລື່ອນສອງເຄິ່ງຂອງມັນ ແລະ ກົດການສຳຜັດຂອງ Touch Controller ປະຕິບັດຕາມໂອເວີເລຂອງມັນ. ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>ເອົາພຸດອຸປະກອນ MIDI ສະເໝືອນ (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1401,6 +1401,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>ມີລິຂະສິດ</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>ເງື່ອນໄຂການນຳໃຊ້ຂອງ Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>ຫຼາຍໃບອະນຸຍາດ</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>ເອັນຈິນຕົວຄວບຄຸມ HID ສະເໝືອນໃນໂໝດຜູ້ໃຊ້ (ແທນທີ່ ViGEmBus ແລະ vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4435,9 +4436,21 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>ການຖອດການບີບອັດ Zstandard ທີ່ SteamKit2 ໃຊ້ສຳລັບກ້ອນຂໍ້ມູນ depot ຂອງ Steam, ເປັນການພອດ C# ຂອງໄລບຣາຣີ zstd ໂດຍ Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>ເຊີບເວີ ແລະ ໄຄລເອັນ Model Context Protocol ທີ່ຢູ່ເບື້ອງຫຼັງການເຊື່ອມຕໍ່ຜູ້ຊ່ວຍ ແລະ PadForge.exe --mcp, ໂດຍ Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>ເຊີບເວີ ແລະ ໄຄລເອັນ Model Context Protocol ທີ່ຢູ່ເບື້ອງຫຼັງການເຊື່ອມຕໍ່ຜູ້ຊ່ວຍ ແລະ PadForge.exe --mcp, ໂດຍ Model Context Protocol a Series of LF Projects, LLC. ການປະກອບສ່ວນທີ່ເຮັດກ່ອນມັນຍ້າຍໄປໃຊ້ Apache 2.0 ແລະ ໂຄດ mcpdotnet ທີ່ມັນພັດທະນາມາຈາກ ຢູ່ພາຍໃຕ້ MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ແລະ DependencyInjection.Abstractions, ເຊິ່ງ MCP C# SDK ສ້າງຂຶ້ນເທິງມັນ, ໂດຍ Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>ແຫຼ່ງອ້າງອີງ RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>ໂອເວີເລທີ່ສະແດງຜ່ານ RivaTuner Statistics Server ຂຽນຕາມໂຄງສ້າງຂອງ RTSSSharedMemory.h ຈາກ RivaTuner SDK (ບໍ່ໄດ້ເຜີຍແຜ່ໃບອະນຸຍາດ) ຄືກັບທີ່ CapFrameX (MIT) ແລະ RTSSSharedMemoryNET (LGPL-3.0) ຂຽນມັນ ແລະ ຄືກັບທີ່ Handheld Companion ແລະ steam-deck-tools (CC BY-NC-SA 4.0) ໃຊ້ມັນ. ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>ແຫຼ່ງອ້າງອີງຜູ້ລົງລາຍເຊັນໂປຣແກຣມ</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>ຜູ້ທີ່ລົງລາຍເຊັນໂປຣແກຣມທີ່ຂໍສິດເຂົ້າເຖິງ Automation ຫຼື ປລັກອິນ ຖືກກວດສອບຕາມຂັ້ນຕອນຂອງ verify.c ຂອງ System Informer ແລະ Authenticode.cs ຂອງ PowerShell. ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>ແຫຼ່ງອ້າງອີງ Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>ຈຸດກາງທີ່ບໍ່ກົດທິດທາງໃດຂອງ D-pad ໃນ Touch Controller, ການຈາງຫາຍຂອງມັນ ແລະ ຕົວແກ້ໄຂ Arrange ຂອງມັນ ອ້າງອີງຈາກ PPSSPP (GPL-2.0-or-later) ແລະ GlassPad (MIT). ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>ວິທີທີ່ DirectInput ອ່ານຕົວຄວບຄຸມເກມ HID ເຊິ່ງຢູ່ເບື້ອງຫຼັງການບັງຄັບທິດທາງດ້ວຍແກນແບບສຳພັດ ແລະ ຕົວອ່ານທີສອງຂອງການບັນທຶກ. ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>ວິທີທີ່ປລັກອິນ ຫຼື ສະຄຣິບ Python ຖືກເລີ່ມຕົ້ນ ເມື່ອໄຟລ໌ຂອງມັນບໍ່ໄດ້ລະບຸໂປຣແກຣມໃດ ຜ່ານ py launcher. ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>ແຫຼ່ງອ້າງອີງ Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>ການເຄື່ອນໄຫວຂອງ Vader 3 ແລະ Vader 3 Pro ໃນ fork ຂອງ SDL ຈາກ vader-3-pro-gyro ຂອງ fishchev (ບໍ່ໄດ້ເຜີຍແຜ່ໃບອະນຸຍາດ) ແລະ ບັນທຶກຂອງ openflydigi (MIT). ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>ເອກະສານສຳລັບຂັ້ນຕອນການຈັບຄູ່ Wii, ADPCM ຂອງລຳໂພງ, ທິດທາງຂອງ Wii Remote ແບບນອນ ແລະ ແບບຕັ້ງ, ແບບຈຳລອງຂອບສະຕິກ ແລະ ຮູບແບບການເກັບຂໍ້ມູນຂອງມັນ, ແລະ ຮູບແບບແກນໄຈໂຣ. ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ແຈກຢາຍມານຳ.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5472,7 +5485,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>ແຫຼ່ງອ້າງອີງ Bliss-Box</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>Bliss-Box API ທີ່ຢູ່ເບື້ອງຫຼັງ “ອ່ານອະແດັບເຕີ Bliss-Box” ອ້າງອີງຈາກ API Tool ຂອງ Bliss-Box LLC (ແບບ BSD, ແຈກຢາຍຕໍ່ໄດ້ໂດຍບໍ່ເສຍຄ່າ) ແລະ DeviceBuddy (ເປີດໃຫ້ເບິ່ງຊອດ, Bliss-Box LLC) ພ້ອມຊື່ປຸ່ມຈາກໄຟລ໌ Bliss-Box ໃນ fork retroarch-joypad-autoconfig ຂອງ SteveFox1620, checksum ຂອງ Controller Pak ທີ່ກວດທຽບກັບ libdragon (Unlicense) ແລະ ການຕອບກັບຂອງແພດ PlayStation ຈາກ psx-spx ແລະ ໄດຣເວີ psxpad-spi ຂອງ Linux (GPL-2.0-or-later) ຊື່ຕົວຄວບຄຸມ ແລະ ບັນທຶກການຮອງຮັບຍັງມາຈາກລາຍການຄວາມເຂົ້າກັນໄດ້ຂອງ Bliss-Box LLC ແລະ ພຶດຕິກຳຂອງອະແດັບເຕີໄດ້ຖືກກວດທຽບກັບເຟີມແວຂອງມັນ ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>ການຮັບສົ່ງ USB ໂດຍ Vadym Hrynchyshyn ສຳລັບຕົວຄວບຄຸມ HIDMaestro ທີ່ເປັນອຸປະກອນ USB: ຕົວຄວບຄຸມສະເໝືອນທຸກຕົວໃນ Windows on ARM ແລະ ໃນ x64 ແມ່ນຕົວຄວບຄຸມແບບຄອມໂພສິດ, Steam Controller (2026), ໂປຣໄຟລ໌ Xbox One S: Full ແລະ ຮູບແບບ Joy-Con Charging Grip ໄດຣເວີຕົວຄວບຄຸມໂຮສຂອງມັນມາພ້ອມ HIDMaestro ແລະ HIDMaestro ຕິດຕັ້ງມັນໃນຄັ້ງທຳອິດທີ່ສ້າງໜຶ່ງໃນຕົວຄວບຄຸມເຫຼົ່ານີ້</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>ການຮັບສົ່ງ USB ໂດຍ Vadym Hrynchyshyn ສຳລັບຕົວຄວບຄຸມ HIDMaestro ທີ່ເປັນອຸປະກອນ USB: ຕົວຄວບຄຸມສະເໝືອນທຸກຕົວໃນ Windows on ARM ແລະ ໃນ x64 ແມ່ນຕົວຄວບຄຸມແບບຄອມໂພສິດ, Steam Controller (2026), ໂປຣໄຟລ໌ Xbox One S: Full ແລະ ຮູບແບບ Joy-Con Charging Grip. HIDMaestro ມາພ້ອມໄດຣເວີຕົວຄວບຄຸມໂຮສ ແລະ ໄດຣເວີຕົວກອງ root hub ຂອງມັນ, ເປີດໃຊ້ຕົວກອງສະເພາະໃນ root hub ຂອງຕົວຄວບຄຸມໂຮສຂອງມັນເອງ ແລະ ຕິດຕັ້ງທັງສອງໃນຄັ້ງທຳອິດທີ່ສ້າງໜຶ່ງໃນຕົວຄວບຄຸມເຫຼົ່ານີ້.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>ເລືອກວ່າເຄິ່ງໃດຂອງຊ່ອງນີ້ເຮັດວຽກ ການປິດເຄິ່ງໜຶ່ງຈະເຊື່ອງແຖວຂອງມັນ ແລະ ຢຸດບໍ່ໃຫ້ມັນສົ່ງ ແຕ່ຍັງເກັບການແມັບໄວ້ ເມື່ອເປີດຄືນຈະກູ້ຄືນມາ</value>
   </data>
@@ -5659,7 +5672,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>ຄ່າພຣີເຊັດທຣິກເກີປັບຕົວໄດ້ແບບ GameCube ໂດຍ Mxater ອ່ານເພື່ອເອົາຂໍ້ເທັດຈິງເທົ່ານັ້ນ</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>ເຄື່ອງໝາຍບວກລົບຂອງແກນການເຄື່ອນໄຫວ DSU ທີ່ກວດທຽບກັບຕົວຖອດລະຫັດ UDP ຂອງມັນ ແລະ ຂະໜາດປຸ່ມຂອງໂຄງຮ່າງຕົວຄວບຄຸມເວັບແບບກຳນົດເອງ ທີ່ວັດທຽບກັບດ້ານສັ້ນຂອງໜ້າຈໍ ຄືກັບທີ່ໂອເວີເລ Android ຂອງມັນວັດ ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>ເຄື່ອງໝາຍບວກລົບຂອງແກນການເຄື່ອນໄຫວ DSU ທີ່ກວດທຽບກັບຕົວຖອດລະຫັດ UDP ຂອງມັນ, ຂະໜາດປຸ່ມຂອງໂຄງຮ່າງຕົວຄວບຄຸມເວັບແບບກຳນົດເອງ ທີ່ວັດທຽບກັບດ້ານສັ້ນຂອງໜ້າຈໍ ຄືກັບທີ່ໂອເວີເລ Android ຂອງມັນວັດ ແລະ ຕົວແກ້ໄຂ Arrange ຂອງ Touch Controller ທີ່ຍ້າຍປຸ່ມເທື່ອລະອັນ ແລະ ນັບການສຳຜັດເປັນການລາກເມື່ອເລື່ອນໄປ 20 ພິກເຊວ ຄືກັບຕົວແກ້ໄຂໂອເວີເລຂອງ Eden. ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>ພຣີເຊັດຄ່າເລີ່ມຕົ້ນຂອງ Elite Dangerous ທີ່ຢູ່ເບື້ອງຫຼັງໂປຣໄຟລ໌ເລີ່ມຕົ້ນ “ຈຳລອງອະວະກາດ” ໂດຍ Richard Buckle</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5711,7 +5724,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>ການຕັດລິງ Bluetooth ດ້ວຍ IOCTL ຂອງໂຮສ, ອໍດິນອລທີ່ເຊື່ອງໄວ້ຂອງ XInput ສຳລັບການປິດເຄື່ອງ ແລະ ຄວາມສາມາດ ແລະ ຄ່າເລີ່ມຕົ້ນການສັ່ນຂອງທຣິກເກີ DualSense ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>ແຫຼ່ງອ້າງອີງໂປຣໂຕຄອນ Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ຈັງຫວະແຮັບຕິກຂອງການປັດ, ບິດປຸ່ມຂອງລາຍງານ 0x42, ຄຳສັ່ງປິດເຄື່ອງ ແລະ ການສົ່ງຕໍ່ຜ່ານດອງເກິລ ອ້າງອີງຈາກ OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) ແລະ SteamlessController (MIT) ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຫຼື AGPL ຖືກລວມມາ</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ຈັງຫວະແຮັບຕິກຂອງການປັດ, ຄວາມແຮງຂອງຈັງຫວະ ແລະ ການຄລິກຂອງທັດແພດ ແລະ ແພດທີ່ແຕ່ລະຄຳສັ່ງແຮັບຕິກຫຼິ້ນ, ບິດປຸ່ມຂອງລາຍງານ 0x42, ຄຳສັ່ງປິດເຄື່ອງ ແລະ ການສົ່ງຕໍ່ຜ່ານດອງເກິລ ອ້າງອີງຈາກ libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ແລະ SteamlessController (MIT). ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຫຼື AGPL ຖືກລວມມາ.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>ຮູບຮ່າງເດດໂຊນທັງຫົກແບບ ໂດຍ Minimuino GFDL-1.3-or-later ແລະ GPL-3.0-or-later, ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

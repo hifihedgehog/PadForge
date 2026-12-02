@@ -1633,6 +1633,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup mo AnalogSense</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Ngaahi maʻuʻanga Bliss-Box</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Fetuku USB ʻe Vadym Hrynchyshyn ki he ngaahi controller HIDMaestro ʻoku nau naunau USB: ko e virtual controller kotoa pē ʻi he Windows on ARM, pea ʻi he x64 ko e ngaahi controller fakatahaʻi, ko e Steam Controller (2026), ko e profile Xbox One S: Full mo e ngaahi fōtunga Joy-Con Charging Grip. ʻOku ʻave ʻe HIDMaestro hono driver host controller mo e driver filter root hub, ʻo ne lele ʻa e filter ʻi he root hub pē ʻo hono host controller, pea ne fokotuʻu ʻa e ongo meʻa ni ʻi he ʻuluaki taimi ʻoku faʻu ai ha taha ʻo e ngaahi controller ni.</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve"><value>Mouse pē</value></data>
   <data name="Pad_Kbm_Surfaces_KeyboardOnly_Name" xml:space="preserve"><value>Keyboard pē</value></data>
   <data name="Pad_Kbm_Device_SameAsKeyboard" xml:space="preserve"><value>Naunau tatau mo e keyboard</value></data>
@@ -1685,6 +1686,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="About_Ds5Dongle" xml:space="preserve"><value>DS5Dongle</value></data>
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Ko e ngaahi fakaʻilonga ʻo e axis ngaue DSU, kuo siviʻi ʻaki hono decoder UDP, ko e lahi ʻo e ngaahi control ʻo ha pad uepi kuo ke fakafōtunga, kuo fua ki he tafaʻaki nounou ange ʻo e sikilini ʻo hangē ko hono fua ia ʻe hono overlay Android, mo e editor Arrange ʻa e Touch Controller, ʻa ia ʻoku ne hiki ha control ʻe taha ʻi he taimi taki taha pea ne lau ha ala ko ha toho mei he pixel ʻe 20, ʻo hangē ko e fai ʻe he editor overlay ʻa Eden. Naʻe lau pē ko ha fakamatala, ʻoku ʻikai ha kouti GPL ʻe kau mai.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
   <data name="About_Fusion" xml:space="preserve"><value>Fusion</value></data>
@@ -2369,7 +2371,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="About_FlydigiSpaceStationMac" xml:space="preserve"><value>flydigi-space-station-mac</value></data>
   <data name="About_FlydigiApex4Linux" xml:space="preserve"><value>flydigi-apex4-linux</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>ʻOku tauhi ʻe ha pad uepi kuo ke fakafōtunga ʻa e mamaʻo ʻo e kulupu taki taha mei he kauʻā ʻoku ofi taha ki ai ʻi ha sikilini ʻoku fālahi ange, ʻo hangē ko e founga ʻoku hiki ai ʻe he ngaahi overlay ʻa e RetroArch honau konga ʻe ua. Naʻe lau pē ko ha fakamatala, ʻoku ʻikai ha kouti GPL ʻe kau mai.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>ʻOku tauhi ʻe ha pad uepi kuo ke fakafōtunga ʻa e mamaʻo ʻo e kulupu taki taha mei he kauʻā ʻoku ofi taha ki ai ʻi ha sikilini ʻoku fālahi ange, ʻo hangē ko e founga ʻoku hiki ai ʻe he ngaahi overlay ʻa e RetroArch honau konga ʻe ua, pea ʻoku muimui ʻa e ngaahi lao ala ʻa e Touch Controller ki hono overlay. Naʻe lau pē ko ha fakamatala, ʻoku ʻikai ha kouti GPL ʻe kau mai.</value></data>
   <data name="Settings_ThemeRemoveTip" xml:space="preserve"><value>Toʻo mei he lisí. ʻOku nofo pē ʻa e faile ʻi hono feituʻu.</value></data>
   <data name="Settings_ThemeMissing" xml:space="preserve"><value>ʻIkai maʻu ʻa e faile</value></data>
   <data name="Settings_ThemeUnreadable" xml:space="preserve"><value>ʻOku ʻikai lava ʻo lau</value></data>
@@ -2579,9 +2581,21 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>Maʻu pē</value></data>
   <data name="Mapping_MouseTravelSteerInput_Tooltip" xml:space="preserve"><value>Ko e button ʻoku ne tuku ʻa e mouse ke fakaʻuli, ʻi ha naunau pē ʻo e slot ni. Kapau ʻoku ʻikai ha meʻa kuo fili, ʻoku fakaʻuli maʻu pē ʻa e mouse.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Ko e sēvā mo e kalaieni Model Context Protocol ʻoku ʻi he fakafehokotaki ki he polokalama tokoni mo e PadForge.exe --mcp, ʻe Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Ko e sēvā mo e kalaieni Model Context Protocol ʻoku ʻi he fakafehokotaki ki he polokalama tokoni mo e PadForge.exe --mcp, ʻe Model Context Protocol a Series of LF Projects, LLC. Ko e ngaahi tokoni naʻe fai kimuʻa pea hiki ia ki he Apache 2.0, mo e kouti mcpdotnet naʻe tupu mei ai, ʻoku ʻi he malumalu ʻo e MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions mo DependencyInjection.Abstractions, ʻa ia kuo langa ai ʻa e MCP C# SDK, ʻe Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ngaahi maʻuʻanga RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ko e ngaahi overlay ʻoku fakahā ʻo fakafou ʻi he RivaTuner Statistics Server, kuo tohi ʻi he fokotuʻutuʻu ʻo e RTSSSharedMemory.h ʻa e RivaTuner SDK (ʻikai ha laiseni kuo pulusi) ʻo hangē ko e tohi ia ʻe CapFrameX (MIT) mo RTSSSharedMemoryNET (LGPL-3.0), pea hangē ko hono fakaʻaongaʻi ia ʻe Handheld Companion mo steam-deck-tools (CC BY-NC-SA 4.0). Ko e fakamatala pē, ʻoku ʻikai ha kouti ʻe kau mai.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Ngaahi maʻuʻanga ki he fakamoʻoni polokalama</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Ko hai naʻa ne fakamoʻoni ha polokalama ʻoku kole ki he Automation ke ngofua ke hū, pe ha polokalama tānaki, ʻoku siviʻi ʻo muimui ki he ngaahi sitepu ʻo e verify.c ʻa System Informer mo e Authenticode.cs ʻa PowerShell. Ko e fakamatala pē, ʻoku ʻikai ha kouti ʻe kau mai.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Ngaahi maʻuʻanga Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Ko e loto ʻo e D-pad ʻa e Touch Controller ʻoku ʻikai ha hala ai, hono mole māmālie, mo hono editor Arrange, naʻe lau mei he PPSSPP (GPL-2.0-or-later) mo GlassPad (MIT). Ko e fakamatala pē, ʻoku ʻikai ha kouti GPL ʻe kau mai.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Ko e founga ʻoku lau ai ʻe DirectInput ha controller vaʻinga HID, ʻi he fakaʻuli ʻaki ha axis ʻoku ne lipooti ʻa e ngaue kae ʻikai ko e feituʻu, mo e meʻa lau hono ua ʻo ha lekooti. Naʻe lau pē ko ha fakamatala, ʻoku ʻikai ha kouti ʻe kau mai.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Ko e founga ʻoku kamata ai ha polokalama tānaki pe script Python ʻo fakafou ʻi he py launcher, ʻi he taimi ʻoku ʻikai fakahingoa ai ʻe hono faile ha polokalama. Naʻe lau pē ko ha fakamatala, ʻoku ʻikai ha kouti ʻe kau mai.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ngaahi maʻuʻanga Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Ko e ngaue ʻa e Vader 3 mo e Vader 3 Pro ʻi he fork SDL, mei he vader-3-pro-gyro ʻa fishchev (ʻikai ha laiseni kuo pulusi) mo e ngaahi nouti ʻa openflydigi (MIT). Ko e fakamatala pē, ʻoku ʻikai ha kouti ʻe kau mai.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>ʻOku lele.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>ʻOku lele, ʻaki ʻa e nima.</value></data>
   <data name="Plugins_TC_WhatMoves_Both" xml:space="preserve"><value>Ngaahi stick mo e trigger</value></data>
@@ -3158,4 +3172,6 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Naʻe taliteʻi ʻe Windows ʻa e driver USB ʻa PadForge ʻi he PC ko ʻeni, pea naʻe ʻikai foki tali ʻe he driver WinUSB ʻa Windows tonu ʻa e controller.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kamata ʻa PadForge ʻi he system tray, pe fakasiʻisiʻi ʻi he taskbar ʻo kapau ʻoku tāmateʻi ʻa e Minimize to System Tray. ʻOku ngāue mo fakafehokotaki ia ʻo hangē ko e angamaheni.</value></data>
   <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Ko e meʻangāue fakaongo ʻoku ne maʻu ʻa e ngaahi leʻo ngalulu. ʻOku muimui ʻa e Angamaheni ʻo e sisitemi ki he meʻangāue fakaongo angamaheni ʻa Windows. Kapau ʻe mole ʻa e meʻangāue kuo fili, ʻe kei tāmateʻi pē ʻa e ongo kae ʻoua kuo foki mai.</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ngaahi tick haptic ʻo e swipe, ko e mālohi ʻo e tick mo e click ʻo e touchpad mo e pad ʻoku lele ai ʻa e fekau haptic taki taha, ngaahi bit button ʻo e lipooti 0x42, ko e fekau ke tāmateʻi, mo e relay ʻo e dongle, naʻe lau mei he libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), mo SteamlessController (MIT). Ko e fakamatala pē, ʻoku ʻikai ha kouti GPL pe AGPL ʻe kau mai.</value></data>
 </root>

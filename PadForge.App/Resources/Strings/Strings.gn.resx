@@ -2596,7 +2596,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Common_ReleaseMacroName_Format" xml:space="preserve"><value>{0} (ñemosãso)</value></data>
   <data name="Workshop_EngageMacroName_Format" xml:space="preserve"><value>{0} (ñepyrũ)</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Peteĩ web pad ojejapo porãva omoĩ peteĩteĩ aty mombyrykue pe tembe'y hi'aguĩvévagui pantalla ipe'ãvévape, RetroArch overlay-kuéra omongu'e háicha ijykere mokõivéva. Oñemoñe'ẽ documentación ramónte, ndaipóri código GPL oñemondóva.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Peteĩ web pad ojejapo porãva omoĩ peteĩteĩ aty mombyrykue pe tembe'y hi'aguĩvévagui pantalla ipe'ãvévape, RetroArch overlay-kuéra omongu'e háicha ijykere mokõivéva, ha Touch Controller ñepoko rekorã osegi pe overlay. Oñemoñe'ẽ documentación ramónte, ndaipóri código GPL oñemondóva.</value></data>
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Embojoapy tema…</value></data>
   <data name="Settings_ThemeAddTip" xml:space="preserve"><value>Emoĩ peteĩ tema marandurenda lístape. PadForge olee oĩháme ha ndokopiái mba'eve.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Eñongatu peteĩ kópia…</value></data>
@@ -2930,7 +2930,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Mapping_MouseTravelSteerInput_Tooltip" xml:space="preserve"><value>Botõ ombohapéva mouse omboguata hag̃ua, oimeraẽ mba'e'oka ko slot rehegua ári. Ndojeiporavóiramo mba'eve, mouse omboguata akóinte.</value></data>
   <data name="Mapping_MouseSpeed_Description" xml:space="preserve"><value>Mba'éichapa pya'e oñemongu'e mouse. Opoi po opyta vove.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol servidor ha cliente oĩva pytyvõhára joaju ha PadForge.exe --mcp rapykuéri, Model Context Protocol a Series of LF Projects, LLC rembiapo.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol servidor ha cliente oĩva pytyvõhára joaju ha PadForge.exe --mcp rapykuéri, Model Context Protocol a Series of LF Projects, LLC rembiapo. Umi pytyvõ ojejapóva oho mboyve Apache 2.0-pe, ha mcpdotnet código heñóiháguive, oĩ MIT guýpe.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ha DependencyInjection.Abstractions, MCP C# SDK oñemopu'ãva hi'ári, Microsoft rembiapo.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Omba'apo.</value></data>
@@ -3458,4 +3458,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay mba'e'oka ojemapea'ỹva</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay mba'e'oka ojeívo</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay mba'e'oka ojoajúvo</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
 </root>

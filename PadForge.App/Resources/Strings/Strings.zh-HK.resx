@@ -1448,7 +1448,7 @@
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>按裝置區分的鍵盤和滑鼠輸入</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>自訂網頁控制器會讓每組控制項與較近的熒幕邊緣保持距離，就如 RetroArch 的覆疊層把左右兩半分開移動一樣。只作文件閱讀，並無隨附任何 GPL 程式碼。</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>自訂網頁控制器會讓每組控制項與較近的熒幕邊緣保持距離，就如 RetroArch 的覆疊層把左右兩半分開移動一樣，而 Touch Controller 的觸控規則則跟隨其覆疊層。只作文件閱讀，並無隨附任何 GPL 程式碼。</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>虛擬 MIDI 裝置輸出(Windows MIDI Services)。</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1502,6 +1502,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>受版權保護</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonian 使用條款</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>多項授權</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>用戶模式虛擬 HID 控制器引擎(取代 ViGEmBus 和 vJoy)。</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4570,9 +4571,21 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>SteamKit2 用於 Steam depot 區塊的 Zstandard 解壓縮，是 Oleg Stepanischev 把 zstd 程式庫移植到 C# 的版本。</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>助理連接和 PadForge.exe --mcp 背後的 Model Context Protocol 伺服器和用戶端，由 Model Context Protocol a Series of LF Projects, LLC 開發。</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>助理連接和 PadForge.exe --mcp 背後的 Model Context Protocol 伺服器和用戶端，由 Model Context Protocol a Series of LF Projects, LLC 開發。在轉用 Apache 2.0 之前作出的貢獻，以及它由此發展而來的 mcpdotnet 程式碼，均屬 MIT 授權。</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions、Logging.Abstractions 和 DependencyInjection.Abstractions，MCP C# SDK 以它們為基礎，由 Microsoft 開發。</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner 參考資料</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>經 RivaTuner Statistics Server 顯示的覆疊層，按 RivaTuner SDK 的 RTSSSharedMemory.h(未公佈授權)的配置寫入，寫法與 CapFrameX(MIT)和 RTSSSharedMemoryNET(LGPL-3.0)相同，並與 Handheld Companion 和 steam-deck-tools(CC BY-NC-SA 4.0)驅動它的方式一致。只作參考文件，並無隨附任何程式碼。</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>程式簽署者參考資料</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>向 Automation 要求存取權的程式或外掛程式由誰簽署，按 System Informer 的 verify.c 和 PowerShell 的 Authenticode.cs 的步驟核對。只作參考文件，並無隨附任何程式碼。</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch Controller 參考資料</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Touch Controller 方向鍵靜止的中心位置、淡出效果和 Arrange 編輯器，參考自 PPSSPP(GPL-2.0-or-later)和 GlassPad(MIT)。只作文件閱讀，並無隨附任何 GPL 程式碼。</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>DirectInput 如何讀取 HID 遊戲控制器，用於以相對軸操控方向，以及錄製內容的第二個讀取器。只作文件閱讀，並無隨附任何程式碼。</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>當 Python 外掛程式或指令碼的檔案沒有指明執行程式時，如何經 py 啟動器啟動它。只作文件閱讀，並無隨附任何程式碼。</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader 參考資料</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL 分支中 Vader 3 和 Vader 3 Pro 的體感功能，參考自 fishchev 的 vader-3-pro-gyro(未公佈授權)和 openflydigi 的筆記(MIT)。只作參考文件，並無隨附任何程式碼。</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>作為以下各項的參考文件：Wii 配對程序、喇叭 ADPCM、Wii 遙控器的橫握和直立方向、搖桿限位模型及其儲存格式，以及陀螺儀軸的慣例。只作文件閱讀，並無隨附任何 GPL 程式碼。</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5605,7 +5618,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box 參考資料</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>「讀取 Bliss-Box 轉接器」所用的 Bliss-Box API，參考自 Bliss-Box LLC 的 API Tool(BSD 式授權，可免費再散佈)和 DeviceBuddy(原始碼公開，Bliss-Box LLC)，按鈕名稱取自 SteveFox1620 的 retroarch-joypad-autoconfig 分支內的 Bliss-Box 檔案，Controller Pak 的校驗碼與 libdragon(Unlicense)核對，PlayStation 控制器的回應則取自 psx-spx 和 Linux 的 psxpad-spi 驅動程式(GPL-2.0-or-later)。控制器名稱和支援說明亦來自 Bliss-Box LLC 的相容性清單，而轉接器的行為已對照其韌體核對。只作參考文件，並無隨附任何程式碼。</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Vadym Hrynchyshyn 編寫的 USB 傳輸層，供 HIDMaestro 中屬於 USB 裝置的控制器使用：ARM 版 Windows 上的所有虛擬控制器，以及 x64 上的複合控制器、Steam Controller (2026)、Xbox One S: Full 設定檔和 Joy-Con Charging Grip 形式。HIDMaestro 內含其主機控制器驅動程式，並在首次建立其中一個控制器時安裝。</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Vadym Hrynchyshyn 編寫的 USB 傳輸層，供 HIDMaestro 中屬於 USB 裝置的控制器使用：Windows on ARM 上的所有虛擬控制器，以及 x64 上的複合控制器、Steam Controller (2026)、Xbox One S: Full 設定檔和 Joy-Con Charging Grip 形式。HIDMaestro 內含其主機控制器驅動程式和根集線器篩選驅動程式，只在自己主機控制器的根集線器上執行篩選器，並在首次建立其中一個控制器時安裝兩者。</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>選擇此插槽的哪一半生效。關閉其中一半會隱藏其列並停止傳送，但會保留其對應，重新開啟後便可還原。</value>
   </data>
@@ -5793,7 +5806,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>GameCube 自適應扳機預設集的數值，由 Mxater 提供。只用於查證事實。</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>DSU 體感軸的正負號，已對照其 UDP 解碼器核對，以及自訂網頁控制器的控制項大小，已按熒幕較短的一邊來量度，就如其 Android 覆疊層的量度方式。只作文件閱讀，並無隨附任何 GPL 程式碼。</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>DSU 體感軸的正負號，已對照其 UDP 解碼器核對，自訂網頁控制器的控制項大小，已按熒幕較短的一邊來量度，就如其 Android 覆疊層的量度方式，以及 Touch Controller 的 Arrange 編輯器，一次只移動一個控制項，並在移動達 20 像素後才把觸控視為拖曳，與 Eden 的覆疊層編輯器相同。只作文件閱讀，並無隨附任何 GPL 程式碼。</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>「太空模擬」入門設定檔所依據的 Elite Dangerous 預設配置，由 Richard Buckle 編寫。</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5847,7 +5860,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>以主機 IOCTL 中斷藍牙連接的方法、隱藏的 XInput 關機和功能查詢序數，以及 DualSense 扳機震動的預設值。只作文件閱讀，並無隨附任何 GPL 程式碼。</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller 協定參考資料</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>滑動觸覺滴答、報告 0x42 的按鈕位元、關機指令和接收器中繼，參考自 OpenPuck(AGPL-3.0)、sc2-research(MIT)、steam_controller_tools(GPL-2.0)和 SteamlessController(MIT)。只作參考文件，並無隨附任何 GPL 或 AGPL 程式碼。</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>滑動觸覺滴答、觸控板滴答和按下的增益，以及每個觸覺指令在哪塊觸控板上播放、報告 0x42 的按鈕位元、關機指令和接收器中繼，參考自 libvirtualgamepad(MIT)、OpenPuck(AGPL-3.0)、sc2-research(MIT)、sc26re(AGPL-3.0-or-later)、steam_controller_tools(GPL-2.0)和 SteamlessController(MIT)。只作參考文件，並無隨附任何 GPL 或 AGPL 程式碼。</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>六種死區形狀，由 Minimuino 編寫。GFDL-1.3-or-later 和 GPL-3.0-or-later，只作文件閱讀，並無隨附任何 GPL 程式碼。</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

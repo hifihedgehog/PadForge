@@ -1347,7 +1347,7 @@
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>ഓരോ ഉപകരണത്തിനുമുള്ള കീബോർഡ്, മൗസ് ഇൻപുട്ട്</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>ഒരു ഇഷ്ടാനുസൃത വെബ് പാഡ്, വീതിയേറിയ സ്ക്രീനിൽ ഓരോ ക്ലസ്റ്ററിന്റെയും അടുത്തുള്ള അരികിൽ നിന്നുള്ള അകലം നിലനിർത്തുന്നു, RetroArch-ന്റെ ഓവർലേകൾ അവയുടെ രണ്ട് പകുതികളെ നീക്കുന്നതുപോലെ. ഡോക്യുമെന്റേഷനായി മാത്രം വായിച്ചത്, GPL കോഡ് ഒന്നും ഉൾപ്പെടുത്തുന്നില്ല.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>ഒരു ഇഷ്ടാനുസൃത വെബ് പാഡ്, വീതിയേറിയ സ്ക്രീനിൽ ഓരോ ക്ലസ്റ്ററിന്റെയും അടുത്തുള്ള അരികിൽ നിന്നുള്ള അകലം നിലനിർത്തുന്നു, RetroArch-ന്റെ ഓവർലേകൾ അവയുടെ രണ്ട് പകുതികളെ നീക്കുന്നതുപോലെ, Touch Controller-ന്റെ ടച്ച് നിയമങ്ങൾ അതിന്റെ ഓവർലേയെ പിന്തുടരുന്നു. ഡോക്യുമെന്റേഷനായി മാത്രം വായിച്ചത്, GPL കോഡ് ഒന്നും ഉൾപ്പെടുത്തുന്നില്ല.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>വെർച്വൽ MIDI ഉപകരണ ഔട്ട്പുട്ട് (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1401,6 +1401,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>പകർപ്പവകാശമുള്ളത്</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonian ഉപയോഗ നിബന്ധനകൾ</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>ഒന്നിലധികം ലൈസൻസുകൾ</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>യൂസർ-മോഡ് വെർച്വൽ HID കൺട്രോളർ എഞ്ചിൻ (ViGEmBus, vJoy എന്നിവയ്ക്ക് പകരം).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4440,9 +4441,21 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Steam ഡെപ്പോ ചങ്കുകൾക്കായി SteamKit2 ഉപയോഗിക്കുന്ന Zstandard ഡീകംപ്രഷൻ, Oleg Stepanischev-ന്റെ zstd ലൈബ്രറിയുടെ C# പോർട്ട്.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>അസിസ്റ്റന്റ് കണക്ഷനും PadForge.exe --mcp-ക്കും പിന്നിലെ Model Context Protocol സെർവറും ക്ലയന്റും, Model Context Protocol a Series of LF Projects, LLC നിർമ്മിച്ചത്.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>അസിസ്റ്റന്റ് കണക്ഷനും PadForge.exe --mcp-ക്കും പിന്നിലെ Model Context Protocol സെർവറും ക്ലയന്റും, Model Context Protocol a Series of LF Projects, LLC നിർമ്മിച്ചത്. Apache 2.0-ലേക്ക് മാറുന്നതിന് മുമ്പ് നൽകിയ സംഭാവനകളും അതിന്റെ അടിസ്ഥാനമായ mcpdotnet കോഡും MIT പ്രകാരമാണ്.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions എന്നിവ, MCP C# SDK ഇവയെ അടിസ്ഥാനമാക്കിയാണ് നിർമ്മിച്ചിരിക്കുന്നത്, Microsoft നിർമ്മിച്ചത്.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner റഫറൻസുകൾ</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server വഴി കാണിക്കുന്ന ഓവർലേകൾ, CapFrameX (MIT), RTSSSharedMemoryNET (LGPL-3.0) എന്നിവ എഴുതുന്നതുപോലെയും Handheld Companion, steam-deck-tools (CC BY-NC-SA 4.0) എന്നിവ ഉപയോഗിക്കുന്നതുപോലെയും RivaTuner SDK-യുടെ RTSSSharedMemory.h (ലൈസൻസ് പ്രസിദ്ധീകരിച്ചിട്ടില്ല) ലേഔട്ടിൽ എഴുതിയത്. ഡോക്യുമെന്റേഷൻ മാത്രം, കോഡ് ഉൾപ്പെടുന്നില്ല.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>പ്രോഗ്രാം ഒപ്പിട്ടവരുടെ റഫറൻസുകൾ</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Automation-ലേക്ക് ആക്സസ് ആവശ്യപ്പെടുന്ന പ്രോഗ്രാമോ പ്ലഗിനോ ആരാണ് ഒപ്പിട്ടത് എന്നത്, System Informer-ന്റെ verify.c, PowerShell-ന്റെ Authenticode.cs എന്നിവയുടെ ഘട്ടങ്ങൾ അനുസരിച്ച് പരിശോധിച്ചത്. ഡോക്യുമെന്റേഷൻ മാത്രം, കോഡ് ഉൾപ്പെടുന്നില്ല.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch Controller റഫറൻസുകൾ</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Touch Controller-ന്റെ D-pad സ്റ്റിൽ മിഡിൽ, അതിന്റെ ഫെയ്ഡ്, അതിന്റെ Arrange എഡിറ്റർ എന്നിവ PPSSPP (GPL-2.0-or-later), GlassPad (MIT) എന്നിവയിൽ നിന്ന് വായിച്ചത്. ഡോക്യുമെന്റേഷൻ ആയി മാത്രം വായിച്ചു, GPL കോഡ് ഒന്നും ഷിപ്പ് ചെയ്യുന്നില്ല.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>DirectInput ഒരു HID ഗെയിം കൺട്രോളർ എങ്ങനെ വായിക്കുന്നു എന്നത്, ആപേക്ഷിക ആക്സിസ് ഉപയോഗിച്ചുള്ള സ്റ്റിയറിങ്ങിനും ഒരു റെക്കോർഡിങ്ങിന്റെ രണ്ടാമത്തെ റീഡറിനും പിന്നിൽ. ഡോക്യുമെന്റേഷൻ ആയി മാത്രം വായിച്ചു, കോഡ് ഒന്നും ഷിപ്പ് ചെയ്യുന്നില്ല.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>ഒരു Python പ്ലഗിന്നോ സ്ക്രിപ്റ്റോ, അതിന്റെ ഫയൽ ഒരു പ്രോഗ്രാമിനെയും പേരെടുത്ത് പറയാത്തപ്പോൾ, py ലോഞ്ചർ വഴി എങ്ങനെ ആരംഭിക്കുന്നു എന്നത്. ഡോക്യുമെന്റേഷൻ ആയി മാത്രം വായിച്ചു, കോഡ് ഒന്നും ഷിപ്പ് ചെയ്യുന്നില്ല.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader റഫറൻസുകൾ</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL ഫോർക്കിലെ Vader 3, Vader 3 Pro മോഷൻ, fishchev-ന്റെ vader-3-pro-gyro (ലൈസൻസ് പ്രസിദ്ധീകരിച്ചിട്ടില്ല), openflydigi-യുടെ കുറിപ്പുകൾ (MIT) എന്നിവയിൽ നിന്ന്. ഡോക്യുമെന്റേഷൻ മാത്രം, കോഡ് ഉൾപ്പെടുന്നില്ല.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Wii ജോടിയാക്കൽ ചടങ്ങ്, സ്പീക്കർ ADPCM, വശത്തേക്കും നിവർന്നും പിടിക്കുന്ന Wii Remote ഓറിയന്റേഷൻ, സ്റ്റിക്ക്-ഗേറ്റ് മോഡലും അതിന്റെ സംഭരണ ഫോർമാറ്റും, ഗൈറോ ആക്സിസ് കൺവെൻഷൻ എന്നിവയുടെ ഡോക്യുമെന്റേഷൻ. ഡോക്യുമെന്റേഷൻ ആയി മാത്രം വായിച്ചു, GPL കോഡ് ഒന്നും ഷിപ്പ് ചെയ്യുന്നില്ല.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5479,7 +5492,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box റഫറൻസുകൾ</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>Bliss-Box അഡാപ്റ്ററുകൾ വായിക്കുക എന്നതിന് പിന്നിലെ Bliss-Box API, Bliss-Box LLC-യുടെ API Tool (BSD-style, redistribution free of charge), DeviceBuddy (source available, Bliss-Box LLC) എന്നിവയിൽ നിന്ന് വായിച്ചത്. ബട്ടൺ പേരുകൾ SteveFox1620-ന്റെ retroarch-joypad-autoconfig ഫോർക്കിലെ Bliss-Box ഫയലുകളിൽ നിന്ന്, Controller Pak ചെക്ക്സമ്മുകൾ libdragon (Unlicense) ഉപയോഗിച്ച് പരിശോധിച്ചത്, PlayStation പാഡ് മറുപടി psx-spx, Linux-ന്റെ psxpad-spi ഡ്രൈവർ (GPL-2.0-or-later) എന്നിവയിൽ നിന്ന്. കൺട്രോളർ പേരുകളും പിന്തുണ കുറിപ്പുകളും Bliss-Box LLC-യുടെ കോംപാറ്റിബിലിറ്റി ലിസ്റ്റിൽ നിന്നും വരുന്നു, അഡാപ്റ്ററുകളുടെ പെരുമാറ്റം അവയുടെ ഫേംവെയറുമായി പരിശോധിച്ചു. ഡോക്യുമെന്റേഷൻ മാത്രം, കോഡ് ഉൾപ്പെടുന്നില്ല.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB ഉപകരണങ്ങളായ HIDMaestro കൺട്രോളറുകൾക്കായി Vadym Hrynchyshyn-ന്റെ USB ട്രാൻസ്പോർട്ട്: Windows on ARM-ലെ എല്ലാ വെർച്വൽ കൺട്രോളറുകളും, x64-ൽ കോമ്പോസിറ്റ് കൺട്രോളറുകൾ, Steam Controller (2026), Xbox One S: Full പ്രൊഫൈൽ, Joy-Con Charging Grip രൂപങ്ങൾ എന്നിവയും. HIDMaestro അതിന്റെ ഹോസ്റ്റ് കൺട്രോളർ ഡ്രൈവർ ഉൾക്കൊള്ളുകയും, ഈ കൺട്രോളറുകളിൽ ഒന്ന് ആദ്യമായി സൃഷ്ടിക്കുമ്പോൾ അത് ഇൻസ്റ്റാൾ ചെയ്യുകയും ചെയ്യുന്നു.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB ഉപകരണങ്ങളായ HIDMaestro കൺട്രോളറുകൾക്കായി Vadym Hrynchyshyn-ന്റെ USB ട്രാൻസ്പോർട്ട്: Windows on ARM-ലെ എല്ലാ വെർച്വൽ കൺട്രോളറുകളും, x64-ൽ കോമ്പോസിറ്റ് കൺട്രോളറുകൾ, Steam Controller (2026), Xbox One S: Full പ്രൊഫൈൽ, Joy-Con Charging Grip രൂപങ്ങൾ എന്നിവയും. HIDMaestro അതിന്റെ ഹോസ്റ്റ് കൺട്രോളർ ഡ്രൈവറും റൂട്ട് ഹബ് ഫിൽട്ടർ ഡ്രൈവറും ഉൾക്കൊള്ളുകയും, ഫിൽട്ടർ സ്വന്തം ഹോസ്റ്റ് കൺട്രോളറിന്റെ റൂട്ട് ഹബ്ബിൽ മാത്രം പ്രവർത്തിപ്പിക്കുകയും, ഈ കൺട്രോളറുകളിൽ ഒന്ന് ആദ്യമായി സൃഷ്ടിക്കുമ്പോൾ രണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുകയും ചെയ്യുന്നു.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>ഈ സ്ലോട്ടിന്റെ ഏത് പകുതികൾ പ്രവർത്തിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക. ഒരു പകുതി ഓഫാക്കിയാൽ അതിന്റെ വരികൾ മറയുകയും അത് അയയ്ക്കുന്നത് നിർത്തുകയും ചെയ്യും, എന്നാൽ അതിന്റെ മാപ്പിംഗുകൾ നിലനിൽക്കും, വീണ്ടും ഓണാക്കുമ്പോൾ അവ തിരികെ വരും.</value>
   </data>
@@ -5667,7 +5680,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Mxater-ന്റെ GameCube അഡാപ്റ്റീവ്-ട്രിഗർ പ്രീസെറ്റ് മൂല്യങ്ങൾ. വസ്തുതകൾക്കായി മാത്രം വായിച്ചത്.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>DSU മോഷൻ ആക്സിസ് ചിഹ്നങ്ങൾ, അതിന്റെ UDP ഡീകോഡറുമായി പരിശോധിച്ചതും, ഒരു ഇഷ്ടാനുസൃത വെബ് പാഡിന്റെ നിയന്ത്രണ വലുപ്പങ്ങൾ, അതിന്റെ Android ഓവർലേ അളക്കുന്നതുപോലെ സ്ക്രീനിന്റെ ചെറിയ വശത്തിനെതിരെ അളന്നതും. ഡോക്യുമെന്റേഷനായി മാത്രം വായിച്ചത്, GPL കോഡ് ഒന്നും ഉൾപ്പെടുത്തുന്നില്ല.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>DSU മോഷൻ ആക്സിസ് ചിഹ്നങ്ങൾ, അതിന്റെ UDP ഡീകോഡറുമായി പരിശോധിച്ചതും, ഒരു ഇഷ്ടാനുസൃത വെബ് പാഡിന്റെ നിയന്ത്രണ വലുപ്പങ്ങൾ, അതിന്റെ Android ഓവർലേ അളക്കുന്നതുപോലെ സ്ക്രീനിന്റെ ചെറിയ വശത്തിനെതിരെ അളന്നതും, Touch Controller-ന്റെ Arrange എഡിറ്റർ, ഒരു സമയം ഒരു നിയന്ത്രണം നീക്കുകയും 20 പിക്സൽ മുതൽ ടച്ചിനെ ഡ്രാഗ് ആയി കണക്കാക്കുകയും ചെയ്യുന്നത്, Eden-ന്റെ ഓവർലേ എഡിറ്റർ ചെയ്യുന്നതുപോലെ. ഡോക്യുമെന്റേഷനായി മാത്രം വായിച്ചത്, GPL കോഡ് ഒന്നും ഉൾപ്പെടുത്തുന്നില്ല.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Richard Buckle-ന്റെ, സ്പേസ് സിം സ്റ്റാർട്ടർ പ്രൊഫൈലിന് പിന്നിലെ Elite Dangerous സ്ഥിരസ്ഥിതി പ്രീസെറ്റുകൾ.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5721,7 +5734,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>ഹോസ്റ്റ് IOCTL വഴിയുള്ള ബ്ലൂടൂത്ത് ലിങ്ക് വിച്ഛേദനം, മറഞ്ഞിരിക്കുന്ന XInput പവർ-ഓഫ്, കഴിവുകളുടെ ഓർഡിനലുകൾ, DualSense ട്രിഗർ-വൈബ്രേഷൻ സ്ഥിരസ്ഥിതികൾ. ഡോക്യുമെന്റേഷനായി മാത്രം വായിച്ചത്, GPL കോഡ് ഒന്നും ഉൾപ്പെടുത്തുന്നില്ല.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller പ്രോട്ടോക്കോൾ റഫറൻസുകൾ</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>സ്വൈപ്പ്-ഹാപ്റ്റിക് ടിക്കുകൾ, റിപ്പോർട്ട് 0x42 ബട്ടൺ ബിറ്റുകൾ, പവർ-ഓഫ് കമാൻഡ്, ഡോംഗിൾ റിലേ എന്നിവ OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0), SteamlessController (MIT) എന്നിവയിൽ നിന്ന് വായിച്ചത്. ഡോക്യുമെന്റേഷൻ മാത്രം, GPL അല്ലെങ്കിൽ AGPL കോഡ് ഒന്നും ഉൾപ്പെടുത്തുന്നില്ല.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>സ്വൈപ്പ്-ഹാപ്റ്റിക് ടിക്കുകൾ, ടച്ച്പാഡ് ടിക്, ക്ലിക്ക് ഗെയിനുകൾ, ഓരോ ഹാപ്റ്റിക് കമാൻഡും ഏത് പാഡിൽ പ്ലേ ചെയ്യുന്നു എന്നത്, റിപ്പോർട്ട് 0x42 ബട്ടൺ ബിറ്റുകൾ, പവർ-ഓഫ് കമാൻഡ്, ഡോംഗിൾ റിലേ എന്നിവ libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), SteamlessController (MIT) എന്നിവയിൽ നിന്ന് വായിച്ചത്. ഡോക്യുമെന്റേഷൻ മാത്രം, GPL അല്ലെങ്കിൽ AGPL കോഡ് ഒന്നും ഉൾപ്പെടുത്തുന്നില്ല.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Minimuino-യുടെ ആറ് ഡെഡ് സോൺ ആകൃതികൾ. GFDL-1.3-or-later, GPL-3.0-or-later, ഡോക്യുമെന്റേഷനായി മാത്രം വായിച്ചത്, GPL കോഡ് ഒന്നും ഉൾപ്പെടുത്തുന്നില്ല.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

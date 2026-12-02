@@ -619,6 +619,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Voaaro ny zon'ny mpamorona</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Fepetra fampiasana Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Fahazoan-dalana maromaro</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Motera contrôleur HID virtoaly mandeha amin'ny user-mode (manolo ny ViGEmBus sy vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4840,7 +4841,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Pad_Touchpad_MomentumStacking_Tooltip" xml:space="preserve"><value>Ny swipe vaovao tsirairay dia manampy ny hery efa mandeha fa tsy manolo azy. Ny tap na fanesorana tsy mihetsika dia mampijanona ny zava-drehetra. Voafetra amin'ny Hafainganana ambony indrindra amin'ny fanipazana ny hafainganana, na fetra anatiny rehefa tsy mandeha ny fetra.</value></data>
   <data name="Pad_ResetTouchpadMomentumStacking" xml:space="preserve"><value>Averina ny Ampitambaro ny fanipazana</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Ny takelaka web namboarina dia mitazona ny elanelan'ny vondrona tsirairay amin'ny sisiny akaiky indrindra amin'ny efijery malalaka kokoa, toy ny fanalavitan'ny overlay an'ny RetroArch ny tapany roa. Novakiana ho antontan-taratasy fotsiny, tsy misy kaody GPL ampidirina.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Ny takelaka web namboarina dia mitazona ny elanelan'ny vondrona tsirairay amin'ny sisiny akaiky indrindra amin'ny efijery malalaka kokoa, toy ny fanalavitan'ny overlay an'ny RetroArch ny tapany roa, ary ny fitsipiky ny fikasihana an'ny Touch Controller dia manaraka ny overlay an'ny RetroArch. Novakiana ho antontan-taratasy fotsiny, tsy misy kaody GPL ampidirina.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Tehirizo dika mitovy…</value></data>
   <data name="Settings_ThemeSaveCopyTip" xml:space="preserve"><value>Soraty ao anaty rakitra azonao ovaina na zaraina ny endrika voafidy.</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Ovay ny endrika</value></data>
@@ -5325,9 +5326,16 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Mapping_RingConSqueeze" xml:space="preserve"><value>Fanerena ny Ring-Con</value></data>
   <data name="Mapping_RingConPull" xml:space="preserve"><value>Fisintonana ny Ring-Con</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Ny mpizara sy mpanjifa Model Context Protocol ao ambadiky ny fifandraisana amin'ny mpanampy sy ny PadForge.exe --mcp, nataon'ny Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Ny mpizara sy mpanjifa Model Context Protocol ao ambadiky ny fifandraisana amin'ny mpanampy sy ny PadForge.exe --mcp, nataon'ny Model Context Protocol a Series of LF Projects, LLC. Ny fandraisana anjara natao talohan'ny nifindrany tamin'ny Apache 2.0, sy ny kaody mcpdotnet niaviany, dia eo ambanin'ny MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ary DependencyInjection.Abstractions, izay iorenan'ny MCP C# SDK, nataon'ny Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Loharano momba ny RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ireo overlay aseho amin'ny alalan'ny RivaTuner Statistics Server, nosoratana araka ny firafitry ny RTSSSharedMemory.h avy amin'ny RivaTuner SDK (tsy misy fahazoan-dalana navoaka) toy ny fanoratan'ny CapFrameX (MIT) sy RTSSSharedMemoryNET (LGPL-3.0) azy, ary toy ny fampiasan'ny Handheld Companion sy steam-deck-tools (CC BY-NC-SA 4.0) azy. Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Loharano momba ny mpanao sonia programa</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Ny nanao sonia ny programa mangataka fidirana amin'ny Automation, na ny plugin, dia hamarinina araka ny dingana ao amin'ny verify.c an'ny System Informer sy ny Authenticode.cs an'ny PowerShell. Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Loharano momba ny Touch Controller</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Ny afovoan'ny D-pad an'ny Touch Controller izay tsy manindry lalana, ny fanjavonany ary ny mpanova Arrange azy, novakiana avy amin'ny PPSSPP (GPL-2.0-or-later) sy GlassPad (MIT). Antontan-taratasy ihany, tsy misy kaody GPL tafiditra.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Programa</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Nampian'ny {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Fikirakirana {0}</value></data>
@@ -6092,4 +6100,8 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay fitaovana tsy misy mapping</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay fitaovana tsy mifandray intsony</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay fitaovana mifandray</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Ny fomba fanombohana ny plugin na script Python rehefa tsy manonona programa ny rakitra misy azy, amin'ny alalan'ny py launcher. Novakiana ho antontan-taratasy fotsiny, tsy misy kaody ampidirina.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Loharano momba ny Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Ny hetsika an'ny Vader 3 sy Vader 3 Pro ao amin'ny fork an'ny SDL, avy amin'ny vader-3-pro-gyro an'i fishchev (tsy misy fahazoan-dalana navoaka) sy ny naoty an'ny openflydigi (MIT). Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
 </root>

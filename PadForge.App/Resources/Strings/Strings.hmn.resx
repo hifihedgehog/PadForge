@@ -574,6 +574,7 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="About_License_NonePublished" xml:space="preserve"><value>Tsis muaj tshaj tawm</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Muaj copyright</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Ntau daim ntawv tso cai</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Lub engine HID controller virtual hauv user mode (hloov ViGEmBus thiab vJoy).</value></data>
   <data name="About_HidHideDesc" xml:space="preserve"><value>Kernel driver rau kev zais cov khoom siv tiag ntawm cov game.</value></data>
   <data name="About_Testimony" xml:space="preserve"><value>Ib qho kev caw</value></data>
@@ -4320,7 +4321,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Pad_StickMomentum_Tooltip" xml:space="preserve"><value>Hom trackball: thawb stick ceev thiab tso, tus cursor tseem txav mus thiab maj mam nres. Txav stick dua yuav nres nws.</value></data>
   <data name="Pad_StickMomentumGlide_Tooltip" xml:space="preserve"><value>Tus cursor txav mus ntxiv deb npaum li cas tom qab thawb ceev. Thaum nyob saum toj kawg ntawm range nws txav mus kom txog thaum koj txav stick dua.</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Ib lub web pad uas koj kos khaws txhua pawg tswj nws qhov deb ntawm ntug uas ze nws dua ntawm lub vijtsam uas dav dua, ib yam li RetroArch cov overlay txav lawv ob sab sib nrug. Tsuas nyeem ua cov ntaub ntawv qhia xwb, tsis muaj GPL code xa nrog.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Ib lub web pad uas koj kos khaws txhua pawg tswj nws qhov deb ntawm ntug uas ze nws dua ntawm lub vijtsam uas dav dua, ib yam li RetroArch cov overlay txav lawv ob sab sib nrug, thiab Controller kov cov cai kov ua raws li nws cov overlay. Tsuas nyeem ua cov ntaub ntawv qhia xwb, tsis muaj GPL code xa nrog.</value></data>
   <data name="About_HelixToolkitDesc" xml:space="preserve"><value>Duab 3D ntawm controller.</value></data>
   <data name="About_MvvmToolkitDesc" xml:space="preserve"><value>CommunityToolkit.Mvvm rau data binding.</value></data>
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Ntxiv theme…</value></data>
@@ -4827,9 +4828,10 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Mapping_MouseMotionX" xml:space="preserve"><value>Kev txav mouse X</value></data>
   <data name="Mapping_MouseMotionY" xml:space="preserve"><value>Kev txav mouse Y</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Lub server thiab client Model Context Protocol uas nyob tom qab kev txuas assistant thiab PadForge.exe --mcp, los ntawm Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Lub server thiab client Model Context Protocol uas nyob tom qab kev txuas assistant thiab PadForge.exe --mcp, los ntawm Model Context Protocol a Series of LF Projects, LLC. Cov kev pab txhawb uas tau ua ua ntej nws hloov mus rau Apache 2.0, thiab cov mcpdotnet code uas nws loj hlob los ntawm, nyob hauv MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions thiab DependencyInjection.Abstractions, uas MCP C# SDK tsim rau saum, los ntawm Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Cov ntaub ntawv siv rau RivaTuner</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay khoom siv tsis txuas</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay khoom siv txuas</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay khoom siv uas tsis tau map</value></data>
@@ -5488,4 +5490,10 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Zais lawm</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tshem cov khoom siv</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} lub khoom siv yuav raug tshem tawm ntawm daim ntawv teev khoom siv thiab lawv cov kev teeb tsa uas khaws cia yuav raug hnov qab.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Cov ntaub ntawv siv rau tus kos npe rau program</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Cov ntaub ntawv siv rau Controller kov</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Yuav pib ib lub Python plugin lossis script li cas thaum nws cov ntaub ntawv tsis hais npe ib qho program, los ntawm py launcher. Tsuas nyeem ua cov ntaub ntawv qhia xwb, tsis muaj code xa nrog.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Cov ntaub ntawv siv rau Flydigi Vader</value></data>
 </root>

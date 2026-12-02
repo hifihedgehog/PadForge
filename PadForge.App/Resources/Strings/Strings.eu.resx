@@ -1347,7 +1347,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Gailu bakoitzeko teklatu- eta sagu-sarrera</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Web-pad pertsonalizatu batek multzo bakoitzaren distantzia mantentzen du pantaila zabalago baten ertzik hurbilenetik, RetroArch-en gainjarpenek bi erdiak mugitzen dituzten bezala. Dokumentazio gisa soilik irakurria, ez da GPL koderik banatzen.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Web-pad pertsonalizatu batek multzo bakoitzaren distantzia mantentzen du pantaila zabalago baten ertzik hurbilenetik, RetroArch-en gainjarpenek bi erdiak mugitzen dituzten bezala, eta Touch Controller-en ukipen-arauek haren gainjarpena jarraitzen dute. Dokumentazio gisa soilik irakurria, ez da GPL koderik banatzen.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>MIDI gailu birtualen irteera (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1401,6 +1401,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Copyrightdun</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonian erabilera-baldintzak</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>Lizentzia batzuk</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Erabiltzaile-moduko HID kontrolagailu birtualen motorra (ViGEmBus eta vJoy ordezten ditu).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4446,9 +4447,21 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>SteamKit2-k Steam-en depot zatietarako erabiltzen duen Zstandard deskonpresioa, zstd liburutegiaren C# egokitzapena. Egilea: Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Laguntzaile-konexioaren eta PadForge.exe --mcp komandoaren atzean dauden Model Context Protocol zerbitzaria eta bezeroa, Model Context Protocol a Series of LF Projects, LLC-k egina.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Laguntzaile-konexioaren eta PadForge.exe --mcp komandoaren atzean dauden Model Context Protocol zerbitzaria eta bezeroa, Model Context Protocol a Series of LF Projects, LLC-k egina. Apache 2.0-ra pasatu aurretik egindako ekarpenak eta sortu zen mcpdotnet kodea MIT lizentziapekoak dira.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions eta DependencyInjection.Abstractions, MCP C# SDK-k oinarri dituenak, Microsoft-ek egina.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner erreferentziak</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server bidez erakusten diren gainjarpenak, RivaTuner SDK-ren RTSSSharedMemory.h fitxategiaren diseinuan idatziak (lizentziarik argitaratu gabe), CapFrameX (MIT) eta RTSSSharedMemoryNET (LGPL-3.0) proiektuek idazten duten bezala, eta Handheld Companion eta steam-deck-tools (CC BY-NC-SA 4.0) proiektuek erabiltzen dutenez. Dokumentazioa soilik, ez da koderik banatzen.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Programa-sinatzaileen erreferentziak</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Nork sinatu duen Automation-i sarbidea eskatzen dion programa bat, edo plugin bat, System Informer-en verify.c eta PowerShell-en Authenticode.cs fitxategien urratsen arabera egiaztatua. Dokumentazioa soilik, ez da koderik banatzen.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch Controller erreferentziak</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Touch Controller-en D-pad-aren erdigune geldia, haren lausotzea eta Arrange editorea, hauetatik irakurriak: PPSSPP (GPL-2.0-or-later) eta GlassPad (MIT). Dokumentazio gisa soilik irakurria, ez da GPL koderik banatzen.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>DirectInput-ek HID joko-kontrolagailu bat nola irakurtzen duen, ardatz erlatibo batekin gidatzearen eta grabazio baten bigarren irakurlearen oinarria. Dokumentazio gisa soilik irakurria, ez da koderik banatzen.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Python plugin edo script bat nola abiarazten den bere fitxategiak programarik izendatzen ez duenean, py abiarazlearen bidez. Dokumentazio gisa soilik irakurria, ez da koderik banatzen.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader erreferentziak</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL-ren adarreko Vader 3 eta Vader 3 Pro gailuen mugimendua, fishchev-en vader-3-pro-gyro (lizentziarik argitaratu gabe) eta openflydigi-ren oharretatik (MIT). Dokumentazioa soilik, ez da koderik banatzen.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Wii parekatze-prozesuaren, bozgorailuaren ADPCM-aren, Wii Remote-aren albotiko eta zutiko orientazioen, palanka-atearen ereduaren eta haren biltegiratze-formatuaren, eta giroskopioaren ardatz-konbentzioaren dokumentazioa. Dokumentazio gisa soilik irakurria. Ez da GPL koderik banatzen.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>
@@ -5485,7 +5498,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box erreferentziak</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>"Bliss-Box egokigailuak irakurri" aukeraren atzean dagoen Bliss-Box API-a, hauetatik irakurria: Bliss-Box LLC-ren API Tool (BSD motakoa, doako birbanaketa) eta DeviceBuddy (iturburua eskuragarri, Bliss-Box LLC). Botoien izenak SteveFox1620-ren retroarch-joypad-autoconfig fork-eko Bliss-Box fitxategietatik datoz, Controller Pak-en kontrol-batuketak libdragon (Unlicense) proiektuarekin egiaztatu dira, eta PlayStation kontrolagailuaren erantzuna psx-spx-etik eta Linux-en psxpad-spi kontrolatzailetik dator (GPL-2.0-or-later). Kontrolagailuen izenak eta euskarri-oharrak Bliss-Box LLC-ren bateragarritasun-zerrendatik ere badatoz, eta egokigailuen portaera haien firmwarearekin egiaztatu zen. Dokumentazioa soilik, ez da koderik banatzen.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Vadym Hrynchyshyn-en USB garraioa HIDMaestro-ren USB gailu diren kontrolagailuentzat: Windows on ARM-eko kontrolagailu birtual guztiak, eta x64-n kontrolagailu konposatuak, Steam Controller (2026), Xbox One S: Full profila eta Joy-Con Charging Grip formak. HIDMaestro-k bere ostalari-kontrolagailuaren kontrolatzailea darama, eta kontrolagailu hauetako bat sortzen den lehen aldian instalatzen du.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Vadym Hrynchyshyn-en USB garraioa HIDMaestro-ren USB gailu diren kontrolagailuentzat: Windows on ARM-eko kontrolagailu birtual guztiak, eta x64-n kontrolagailu konposatuak, Steam Controller (2026), Xbox One S: Full profila eta Joy-Con Charging Grip formak. HIDMaestro-k bere ostalari-kontrolagailuaren kontrolatzailea eta erro-hub iragazkiaren kontrolatzailea daramatza, iragazkia bere ostalari-kontrolagailuaren erro-hubean soilik exekutatzen du, eta kontrolagailu hauetako bat sortzen den lehen aldian biak instalatzen ditu.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Aukeratu zirrikitu honen zein erdi dauden aktibo. Erdi bat desaktibatzeak bere errenkadak ezkutatzen ditu eta bidaltzeari uzten dio, baina bere esleipenak gordetzen ditu, berriro aktibatzean leheneratzeko.</value>
   </data>
@@ -5673,7 +5686,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>GameCube-ren katu moldagarrien aurrezarpen-balioak, egilea: Mxater. Datuengatik soilik irakurria.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>DSU mugimendu-ardatzen zeinuak, bere UDP deskodetzailearekin egiaztatuak, eta web-pad pertsonalizatu baten kontrolen tamainak, pantailaren alde laburrenarekin neurtuak, Eden-en Android-eko gainjarpenak neurtzen dituen bezala. Dokumentazio gisa soilik irakurria, ez da GPL koderik banatzen.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>DSU mugimendu-ardatzen zeinuak, bere UDP deskodetzailearekin egiaztatuak, web-pad pertsonalizatu baten kontrolen tamainak, pantailaren alde laburrenarekin neurtuak, Eden-en Android-eko gainjarpenak neurtzen dituen bezala, eta Touch Controller-en Arrange editorea, zeinak kontrol bat aldi berean mugitzen duen eta ukipen bat arrastatze gisa zenbatzen duen 20 pixeletatik aurrera, Eden-en gainjarpen-editoreak bezala. Dokumentazio gisa soilik irakurria, ez da GPL koderik banatzen.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Espazio-simulazioko hasierako profilaren atzean dauden Elite Dangerous aurrezarpen lehenetsiak, egilea: Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5727,7 +5740,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Bluetooth lotura hostaren IOCTL bidez eteteko modua, XInput-en itzaltzeko eta gaitasunetarako ordinal ezkutuak, eta DualSense-ren katu-bibrazioaren balio lehenetsiak. Dokumentazio gisa soilik irakurria, ez da GPL koderik banatzen.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller protokolo-erreferentziak</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Irristatze-haptikoaren tikak, 0x42 txostenaren botoi-bitak, itzaltzeko komandoa eta dongle-aren erreleboa, hauetatik irakurriak: OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) eta SteamlessController (MIT). Dokumentazioa soilik, ez da GPL ez AGPL koderik banatzen.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Irristatze-haptikoaren tikak, ukipen-panelaren tik eta klik irabaziak eta komando haptiko bakoitza zein panelean jotzen den, 0x42 txostenaren botoi-bitak, itzaltzeko komandoa eta dongle-aren erreleboa, hauetatik irakurriak: libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) eta SteamlessController (MIT). Dokumentazioa soilik, ez da GPL ez AGPL koderik banatzen.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Palanken gune hilak</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Gune hilaren sei formak, egilea: Minimuino. GFDL-1.3-or-later eta GPL-3.0-or-later, dokumentazio gisa soilik irakurriak, ez da GPL koderik banatzen.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

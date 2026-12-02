@@ -992,7 +992,7 @@
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>按设备区分的键盘和鼠标输入</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>自定义网页手柄在更宽的屏幕上，会让每组控件保持与较近屏幕边缘的距离，就像 RetroArch 的叠加层把左右两半分开一样。仅作文档参考，不随附任何 GPL 代码。</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>自定义网页手柄在更宽的屏幕上，会让每组控件保持与较近屏幕边缘的距离，就像 RetroArch 的叠加层把左右两半分开一样，Touch Controller 的触摸规则则沿用其叠加层。仅作文档参考，不随附任何 GPL 代码。</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>虚拟 MIDI 设备输出（Windows MIDI Services）。</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
@@ -1038,6 +1038,7 @@
   <data name="About_License_Copyrighted" xml:space="preserve"><value>受版权保护</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Smithsonian 使用条款</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>多种许可证</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
 
   <!-- ═══ Device Types ═══ -->
   <data name="DeviceType_Gamepad" xml:space="preserve"><value>游戏手柄</value></data>
@@ -4895,9 +4896,21 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>SteamKit2 用于 Steam depot 区块的 Zstandard 解压缩，是 Oleg Stepanischev 对 zstd 库的 C# 移植。</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>助手连接和 PadForge.exe --mcp 背后的 Model Context Protocol 服务器和客户端，作者为 Model Context Protocol a Series of LF Projects, LLC。</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>助手连接和 PadForge.exe --mcp 背后的 Model Context Protocol 服务器和客户端，作者为 Model Context Protocol a Series of LF Projects, LLC。转用 Apache 2.0 之前作出的贡献，以及它由此发展而来的 mcpdotnet 代码，均采用 MIT 许可。</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions、Logging.Abstractions 和 DependencyInjection.Abstractions，MCP C# SDK 基于它们构建，作者为 Microsoft。</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner 参考来源</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>通过 RivaTuner Statistics Server 显示的叠加层，按 RivaTuner SDK 的 RTSSSharedMemory.h (未公布许可) 的布局写入，写法与 CapFrameX (MIT) 和 RTSSSharedMemoryNET (LGPL-3.0) 相同，也与 Handheld Companion 和 steam-deck-tools (CC BY-NC-SA 4.0) 驱动它的方式一致。仅为文档参考，不含任何代码。</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>程序签名者参考来源</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>向 Automation 请求访问权限的程序或插件由谁签名，按 System Informer 的 verify.c 和 PowerShell 的 Authenticode.cs 中的步骤核对。仅为文档参考，不含任何代码。</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Touch Controller 参考来源</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Touch Controller 方向键静止的中心位置、淡出效果和 Arrange 编辑器，取自 PPSSPP (GPL-2.0-or-later) 和 GlassPad (MIT)。仅作文档参考，不随附任何 GPL 代码。</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>DirectInput 如何读取 HID 游戏控制器，用于以相对轴转向，以及录制内容的第二个读取器。仅作文档参考，不随附任何代码。</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>当 Python 插件或脚本的文件未指明运行程序时，如何通过 py 启动器启动它。仅作文档参考，不随附任何代码。</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Flydigi Vader 参考来源</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>SDL 分支中 Vader 3 和 Vader 3 Pro 的体感功能，取自 fishchev 的 vader-3-pro-gyro (未公布许可) 和 openflydigi 的笔记 (MIT)。仅为文档参考，不含任何代码。</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>（任意设备）</value></data>
   <data name="Mapping_TouchpadFingerXLeft_Format" xml:space="preserve"><value>触控板 {0} 手指 {1} X（左半部分）</value></data>
   <data name="Mapping_TouchpadFingerXRight_Format" xml:space="preserve"><value>触控板 {0} 手指 {1} X（右半部分）</value></data>
@@ -5560,7 +5573,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box 参考来源</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>“读取 Bliss-Box 适配器”所用的 Bliss-Box API 取自 Bliss-Box LLC 的 API Tool（BSD 类许可，免费再分发）和 DeviceBuddy（源码可见，Bliss-Box LLC），按键名称取自 SteveFox1620 的 retroarch-joypad-autoconfig 分支中的 Bliss-Box 文件，控制器记忆卡校验和与 libdragon（Unlicense）核对，PlayStation 手柄应答取自 psx-spx 和 Linux 的 psxpad-spi 驱动（GPL-2.0-or-later）。部分控制器名称和支持说明来自 Bliss-Box LLC 的兼容性列表，适配器的行为已根据其固件核对。仅为文档参考，不含任何代码。</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Vadym Hrynchyshyn 开发的 USB 传输层，用于 HIDMaestro 中属于 USB 设备的控制器：ARM 版 Windows 上的每个虚拟控制器，以及 x64 上的复合控制器、Steam Controller (2026)、Xbox One S: Full 配置文件和 Joy-Con Charging Grip 形态。HIDMaestro 自带其主机控制器驱动程序，并在首次创建其中一个控制器时安装。</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Vadym Hrynchyshyn 开发的 USB 传输层，用于 HIDMaestro 中属于 USB 设备的控制器：Windows on ARM 上的每个虚拟控制器，以及 x64 上的复合控制器、Steam Controller (2026)、Xbox One S: Full 配置文件和 Joy-Con Charging Grip 形态。HIDMaestro 自带其主机控制器驱动程序和根集线器过滤驱动程序，只在自己主机控制器的根集线器上运行该过滤器，并在首次创建其中一个控制器时安装这两者。</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>选择此插槽启用哪些部分。关闭的一侧会隐藏其行并停止发送，但映射会保留，重新开启后即可恢复。</value>
   </data>
@@ -5748,7 +5761,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>自适应扳机 GameCube 预设的数值，由 Mxater 提供。仅用于事实参考。</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>DSU 体感轴的正负号，已与其 UDP 解码器核对，以及自定义网页手柄的控件尺寸，按屏幕较短边来衡量，与其 Android 叠加层的衡量方式相同。仅作文档参考，不随附任何 GPL 代码。</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>DSU 体感轴的正负号，已与其 UDP 解码器核对，自定义网页手柄的控件尺寸，按屏幕较短边来衡量，与其 Android 叠加层的衡量方式相同，以及 Touch Controller 的 Arrange 编辑器，一次只移动一个控件，触点移动达 20 像素后才算作拖动，与 Eden 的叠加层编辑器相同。仅作文档参考，不随附任何 GPL 代码。</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>太空模拟入门配置所依据的 Elite Dangerous 默认预设，由 Richard Buckle 提供。</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -5802,7 +5815,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>通过主机 IOCTL 断开蓝牙连接、XInput 隐藏的关机与功能查询序号，以及 DualSense 扳机振动默认值。仅作文档参考，不随附任何 GPL 代码。</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller 协议参考来源</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>滑动触觉反馈节拍、报告 0x42 的按键位、关机命令以及接收器中继，取自 OpenPuck (AGPL-3.0)、sc2-research (MIT)、steam_controller_tools (GPL-2.0) 和 SteamlessController (MIT)。仅作文档参考，不随附任何 GPL 或 AGPL 代码。</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>滑动触觉反馈节拍、触摸板节拍与点击的增益以及每条触觉命令在哪块触摸板上播放、报告 0x42 的按键位、关机命令以及接收器中继，取自 libvirtualgamepad (MIT)、OpenPuck (AGPL-3.0)、sc2-research (MIT)、sc26re (AGPL-3.0-or-later)、steam_controller_tools (GPL-2.0) 和 SteamlessController (MIT)。仅作文档参考，不随附任何 GPL 或 AGPL 代码。</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>六种死区形状，由 Minimuino 提供。GFDL-1.3-or-later 和 GPL-3.0-or-later，仅作文档参考，不随附任何 GPL 代码。</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

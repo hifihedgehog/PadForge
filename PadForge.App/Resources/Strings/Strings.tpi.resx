@@ -3715,7 +3715,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup, na AnalogSense</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Ol pepa bilong Bliss-Box</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
-  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transpot, wok bilong Vadym Hrynchyshyn, bilong ol kontrola bilong HIDMaestro em i USB masin: olgeta virtual kontrola long Windows long ARM, na long x64 ol composite kontrola, Steam Controller (2026), Xbox One S: Full profail na ol fom bilong Joy-Con Charging Grip. HIDMaestro i karim draiva bilong host kontrola bilong en na i putim long namba wan taim wanpela bilong ol dispela kontrola i kamap.</value></data>
+  <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transpot, wok bilong Vadym Hrynchyshyn, bilong ol kontrola bilong HIDMaestro em i USB masin: olgeta virtual kontrola long Windows on ARM, na long x64 ol composite kontrola, Steam Controller (2026), Xbox One S: Full profail na ol fom bilong Joy-Con Charging Grip. HIDMaestro i karim draiva bilong host kontrola bilong en na draiva bilong root hub filta, i ranim filta long root hub bilong host kontrola bilong en yet tasol, na i putim tupela long namba wan taim wanpela bilong ol dispela kontrola i kamap.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Makim wanem hap bilong dispela slot i wok. Taim yu tanim wanpela hap i of, em i haitim ol lain bilong en na i stop long salim, na i holim ol mapin bilong en olsem na taim yu tanim i on gen, ol i kam bek.</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Maus tasol</value>
@@ -3871,7 +3871,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>Ol namba bilong preset bilong adaptive triga bilong GameCube, bilong Mxater. Ritim long kisim ol fakt tasol.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>Ol sain bilong DSU moshen eksis, ol i sekim wantaim UDP dekoda bilong en, na sais bilong ol kontrol bilong web pad yu yet i wokim, ol i mesarim long sait i sotpela bilong skrin olsem Android overlay bilong en i mesarim. Ritim olsem dokumentesen tasol, na i no gat GPL kod i kam wantaim.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>Ol sain bilong DSU moshen eksis, ol i sekim wantaim UDP dekoda bilong en, sais bilong ol kontrol bilong web pad yu yet i wokim, ol i mesarim long sait i sotpela bilong skrin olsem Android overlay bilong en i mesarim, na Arrange edita bilong Kontrola bilong tasim, em i muvim wanpela kontrol long wanpela taim na i kaunim wanpela tasim olsem pulim taim em i muv 20 piksel, olsem overlay edita bilong Eden i mekim. Ritim olsem dokumentesen tasol, na i no gat GPL kod i kam wantaim.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Ol default preset bilong Elite Dangerous bihain long starter profail Space Sim, bilong Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
@@ -3921,7 +3921,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Rausim Bluetooth link long host IOCTL, ol hait ordinal bilong XInput power off na capabilities, na ol default bilong vibresen bilong triga bilong DualSense. Ritim olsem dokumentesen tasol, na i no gat GPL kod i kam wantaim.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Ol referens bilong protokol bilong Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ol tik bilong swipe haptic, ol bit bilong baten long report 0x42, komand bilong pawa of, na rile bilong dongle, ol i ritim long OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0), na SteamlessController (MIT). Dokumentesen tasol, na i no gat GPL o AGPL kod i kam wantaim.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ol tik bilong swipe haptic, strong bilong tik na klik bilong touchpad na wanem pad olgeta haptic komand i pilai long en, ol bit bilong baten long report 0x42, komand bilong pawa of, na rile bilong dongle, ol i ritim long libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), na SteamlessController (MIT). Dokumentesen tasol, na i no gat GPL o AGPL kod i kam wantaim.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Sikspela kain sep bilong deadzone, bilong Minimuino. GFDL-1.3-or-later na GPL-3.0-or-later, ritim olsem dokumentesen tasol, na i no gat GPL kod i kam wantaim.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -4931,7 +4931,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Mapping_MousePositionY" xml:space="preserve"><value>Ples bilong maus Y</value></data>
   <data name="Pad_Audio_NoSpeakerRoute" xml:space="preserve"><value>PadForge i nogat rot i go long spika bilong masin yu makim long dispela konek. Ol nois bilong makro bilong dispela kontrola i pilai long default bilong sistem.</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Wanpela web pad yu yet i wokim i save holim wan wan grup longwe long sait i klostu long en long wanpela skrin i bikpela moa, olsem ol overlay bilong RetroArch i save muvim tupela hap bilong ol. Ol i ritim olsem dokumen tasol, i no gat GPL kod i kam wantaim.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Wanpela web pad yu yet i wokim i save holim wan wan grup longwe long sait i klostu long en long wanpela skrin i bikpela moa, olsem ol overlay bilong RetroArch i save muvim tupela hap bilong ol, na ol lo bilong tasim bilong Kontrola bilong tasim i bihainim overlay bilong en. Ol i ritim olsem dokumen tasol, i no gat GPL kod i kam wantaim.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Autput bilong virtual MIDI masin (Windows MIDI Services).</value></data>
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Skruim stail…</value></data>
@@ -5156,9 +5156,21 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Mapping_MouseTravelSteerInput" xml:space="preserve"><value>Input bilong stia</value></data>
   <data name="Mapping_MouseTravelLockAtSpeed" xml:space="preserve"><value>Las hap long spit</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol seva na klaien i stap bihain long konek bilong asistan na PadForge.exe --mcp, long Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol seva na klaien i stap bihain long konek bilong asistan na PadForge.exe --mcp, long Model Context Protocol a Series of LF Projects, LLC. Ol samting ol i givim paslain long em i go long Apache 2.0, na kod bilong mcpdotnet we em i kamap long en, i stap aninit long MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, we MCP C# SDK i sanap long en, long Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ol referens bilong RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ol overlay i kamap long RivaTuner Statistics Server, ol i raitim long layout bilong RTSSSharedMemory.h bilong RivaTuner SDK (i no gat laisens ol i putim ples klia) olsem CapFrameX (MIT) na RTSSSharedMemoryNET (LGPL-3.0) i raitim, na olsem Handheld Companion na steam-deck-tools (CC BY-NC-SA 4.0) i yusim. Pepa tasol, nogat kod i go insait.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Ol referens bilong husat i sainim program</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Husat i sainim wanpela program i askim Automation long kisim rot, o wanpela plagin, ol i sekim long ol step bilong verify.c bilong System Informer na Authenticode.cs bilong PowerShell. Pepa tasol, nogat kod i go insait.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Ol referens bilong Kontrola bilong tasim</value></data>
+  <data name="About_TouchControllerRefsDesc" xml:space="preserve"><value>Namel bilong D-pad bilong Kontrola bilong tasim we i no presim wanpela sait, pasin bilong en long lus isi isi, na Arrange edita bilong en, ol i ritim long PPSSPP (GPL-2.0-or-later) na GlassPad (MIT). Pepa tasol, nogat GPL kod i go insait.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_WineDesc" xml:space="preserve"><value>Olsem wanem DirectInput i ritim wanpela HID kontrola bilong gem, i stap bihain long stiaring wantaim eksis i salim hamas em i muv na namba tu rida bilong rekodim. PadForge i ritim em olsem save tasol, na i no gat kod i kam insait.</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Olsem wanem wanpela Python plagin o skrip i stat long py launcher taim fail bilong en i no kolim wanpela program. PadForge i ritim em olsem save tasol, na i no gat kod i kam insait.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ol referens bilong Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Muv bilong Vader 3 na Vader 3 Pro long SDL fork, i kam long vader-3-pro-gyro bilong fishchev (i no gat laisens ol i putim ples klia) na ol not bilong openflydigi (MIT). Pepa tasol, nogat kod i go insait.</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay taim masin i no konek moa</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay taim masin i konek</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay bilong masin i no mapim</value></data>
@@ -5879,4 +5891,5 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Reset tanim on haptics bilong klik</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Reset strong bilong klik</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Strong bilong wanwan guria liklik. Long 100% wanpela Steam Controller 2026 i guria liklik strong olsem em yet i save mekim. Long DualSense o DualShock 4, guria liklik i serim ol mota wantaim guria bilong gem, na wanpela i strong moa long tupela i pilai.</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
 </root>

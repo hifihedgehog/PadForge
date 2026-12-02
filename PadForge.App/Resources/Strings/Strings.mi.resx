@@ -751,6 +751,7 @@ Kei tēnei kōpaki tētahi tārua o te putanga o mua: {1}</value></data>
   <data name="About_License_Copyrighted" xml:space="preserve"><value>Manatārua</value></data>
   <data name="About_License_SmithsonianTerms" xml:space="preserve"><value>Ngā ture whakamahi a Smithsonian</value></data>
   <data name="About_License_Several" xml:space="preserve"><value>He maha ngā raihana</value></data>
+  <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_HIDMaestroDesc" xml:space="preserve"><value>Pūkaha controller HID mariko ā-kaiwhakamahi (hei whakakapi i a ViGEmBus me vJoy).</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
@@ -4222,7 +4223,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Pad_Touchpad_MomentumMaxSpeed_Tooltip" xml:space="preserve"><value>Ka whakatepe i te tere e taea ai te whiu, i ngā whānui touchpad ia hēkona. Ka weto te tepe i te 0.</value></data>
   <data name="Pad_ResetTouchpadMomentumMaxSpeed" xml:space="preserve"><value>Tautuhi anō i te tere whiu mōrahi</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>Ka pupuri tētahi papa tukutuku ritenga i te tawhiti o ia kāhui mai i te taha tata ake o tētahi mata whānui ake, pērā i te neke a ngā whakakikorua a RetroArch i ō rātou haurua e rua. I pānuitia hei tuhinga anake, kāore he waehere GPL e tukuna ana.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>Ka pupuri tētahi papa tukutuku ritenga i te tawhiti o ia kāhui mai i te taha tata ake o tētahi mata whānui ake, pērā i te neke a ngā whakakikorua a RetroArch i ō rātou haurua e rua, ā, e whai ana ngā ture pā o Touch Controller i tōna whakakikorua. I pānuitia hei tuhinga anake, kāore he waehere GPL e tukuna ana.</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Putanga pūrere MIDI mariko (Windows MIDI Services).</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Ehara tēnā kōnae i te kaupapa PadForge.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>Kāore e taea e PadForge te pānui i taua kōnae.</value></data>
@@ -4500,9 +4501,14 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Mapping_MouseMotionX" xml:space="preserve"><value>Nekehanga kiore X</value></data>
   <data name="Mapping_MouseMotionY" xml:space="preserve"><value>Nekehanga kiore Y</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>Te tūmau me te kiritaki Model Context Protocol kei muri i te hononga kaiāwhina me PadForge.exe --mcp, nā Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>Te tūmau me te kiritaki Model Context Protocol kei muri i te hononga kaiāwhina me PadForge.exe --mcp, nā Model Context Protocol a Series of LF Projects, LLC. Ko ngā takoha i mahia i mua i tōna nekehanga ki Apache 2.0, me te waehere mcpdotnet i tipu mai ai, kei raro i te MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions me DependencyInjection.Abstractions, ko ngā mea i hangaia ai te MCP C# SDK, nā Microsoft.</value></data>
+  <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ngā tohutoro RivaTuner</value></data>
+  <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ngā whakakikorua e whakaaturia ana mā RivaTuner Statistics Server, i tuhia ki te tahora o RTSSSharedMemory.h o te RivaTuner SDK (kāore he raihana i whakaputaina) pērā i tā CapFrameX (MIT) me RTSSSharedMemoryNET (LGPL-3.0) tuhi, ā, pērā i tā Handheld Companion me steam-deck-tools (CC BY-NC-SA 4.0) whakahaere. He tuhinga anake, kāore he waehere e tukuna ana.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Ngā tohutoro kaiwaitohu hōtaka</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Ko wai i waitohu i tētahi hōtaka e tono uru ana ki Automation, i tētahi mono rānei, ka tirohia i ngā hipanga o verify.c a System Informer me Authenticode.cs a PowerShell. He tuhinga anake, kāore he waehere e tukuna ana.</value></data>
+  <data name="About_TouchControllerRefs" xml:space="preserve"><value>Ngā tohutoro Touch Controller</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Hōtaka</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>I tāpiria e {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Tautuhinga o {0}</value></data>
@@ -5092,4 +5098,9 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Ka whakamahi a PadForge i a HIDMaestro, ā, kua kore e hiahiatia ngā taraiwa tawhito: {0}.
 
 Kei te pīrangi koe kia wetetāutahia e PadForge ēnei ināianei? Me whai mana kaiwhakahaere tēnei, ā, ka roa paku pea.</value></data>
+  <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
+  <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
+  <data name="About_CPythonDesc" xml:space="preserve"><value>Te āhua o te tīmata o tētahi mono, hōtuhi rānei Python ina kāore tōna kōnae e whakaingoa i tētahi hōtaka, mā te py launcher. I pānuitia hei tuhinga anake, kāore he waehere e tukuna ana.</value></data>
+  <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ngā tohutoro Flydigi Vader</value></data>
+  <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Te nekehanga o Vader 3 me Vader 3 Pro i te fork SDL, mai i te vader-3-pro-gyro a fishchev (kāore he raihana i whakaputaina) me ngā tuhipoka a openflydigi (MIT). He tuhinga anake, kāore he waehere e tukuna ana.</value></data>
 </root>

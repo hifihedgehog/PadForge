@@ -2659,14 +2659,7 @@ namespace PadForge.Services
             //    an uninstall (pnputil /delete-driver) removes it.
             try
             {
-                using var pkgs = Registry.LocalMachine.OpenSubKey(
-                    @"SYSTEM\DriverDatabase\DriverPackages");
-                if (pkgs != null)
-                {
-                    foreach (string name in pkgs.GetSubKeyNames())
-                        if (name.StartsWith("dshidmini.inf_", StringComparison.OrdinalIgnoreCase))
-                            return true;
-                }
+                if (HasDriverPackage(DriverPackageFolders(), "dshidmini.inf")) return true;
             }
             catch { /* fall through to the live-device probe */ }
 
@@ -3012,15 +3005,7 @@ namespace PadForge.Services
                 catch { return false; }
             };
             /// <summary>The driver database's package folders.</summary>
-            public Func<string[]> PackageFolders = () =>
-            {
-                try
-                {
-                    using var packages = Registry.LocalMachine.OpenSubKey(DriverPackagesKey);
-                    return packages?.GetSubKeyNames() ?? Array.Empty<string>();
-                }
-                catch { return Array.Empty<string>(); }
-            };
+            public Func<string[]> PackageFolders = DriverPackageFolders;
             /// <summary>How many device changes Windows has reported.</summary>
             public Func<int> DeviceChanges = () => PadForge.Common.Input.DeviceChanges.Count;
 
@@ -3075,9 +3060,42 @@ namespace PadForge.Services
             return false;
         }
 
-        /// <summary>The driver database's key. Its subkeys are the driver
-        /// store's packages, each named for its FileRepository folder.</summary>
-        private const string DriverPackagesKey = @"SYSTEM\DriverDatabase\DriverPackages";
+        /// <summary>The two keys that list the driver store's packages, each
+        /// package a subkey named for its FileRepository folder. Windows keeps
+        /// part of its driver database under SYSTEM and part in the DRIVERS
+        /// hive. On a desktop (2026-12-02) pnputil /enum-drivers listed 115
+        /// third-party packages: 74 under the first key, 69 under the second,
+        /// and the two together were exactly those 115. BthPS3's packages
+        /// were under the second key alone there and on an ARM64 Surface, so
+        /// a read of the first alone took an installed BthPS3 for none, and
+        /// every DualShock 3 pairing installed it again with two extra radio
+        /// restarts.</summary>
+        private static readonly string[] DriverPackagesKeys =
+        {
+            @"SYSTEM\DriverDatabase\DriverPackages",
+            @"DRIVERS\DriverDatabase\DriverPackages",
+        };
+
+        /// <summary>Every package folder the driver database lists, under
+        /// either key. Empty when neither can be read.</summary>
+        internal static string[] DriverPackageFolders() => DriverPackageFolders(path =>
+        {
+            using var key = Registry.LocalMachine.OpenSubKey(path);
+            return key?.GetSubKeyNames();
+        });
+
+        /// <summary>The folders <paramref name="subKeyNames"/> reads under
+        /// each key, once each. A key that cannot be read adds none.</summary>
+        internal static string[] DriverPackageFolders(Func<string, string[]> subKeyNames)
+        {
+            var folders = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string path in DriverPackagesKeys)
+            {
+                try { folders.UnionWith(subKeyNames(path) ?? Array.Empty<string>()); }
+                catch { }
+            }
+            return folders.ToArray();
+        }
 
         /// <summary>Each BthPS3 driver's service and the package that
         /// installs it.</summary>
@@ -3096,70 +3114,71 @@ namespace PadForge.Services
         /// Nefarius.Utilities.DeviceManagement v6.1.0
         /// src/Drivers/DriverStore.cs), so a service alone is no install.
         /// </summary>
-        internal static bool IsAnyBthPs3DriverInstalled(RegistryKey services, RegistryKey driverPackages)
-            => BthPs3Drivers.Any(d => IsServiceInstalled(services, d.Service) && HasDriverPackage(driverPackages, d.Inf));
+        internal static bool IsAnyBthPs3DriverInstalled(RegistryKey services, IEnumerable<string> packageFolders)
+            => BthPs3Drivers.Any(d => IsServiceInstalled(services, d.Service) && HasDriverPackage(packageFolders, d.Inf));
 
         /// <summary>Whether the profile driver is installed: the BthPS3
         /// service with an ImagePath, and bthps3.inf in the driver
         /// database. A pairing over a service left without its package takes
         /// the full install, whose last step advertises the profile service
         /// that BthPS3's removal turned off.</summary>
-        internal static bool IsProfileDriverInstalled(RegistryKey services, RegistryKey driverPackages)
-            => IsServiceInstalled(services, "BthPS3") && HasDriverPackage(driverPackages, "bthps3.inf");
+        internal static bool IsProfileDriverInstalled(RegistryKey services, IEnumerable<string> packageFolders)
+            => IsServiceInstalled(services, "BthPS3") && HasDriverPackage(packageFolders, "bthps3.inf");
 
         private static bool IsProfileDriverInstalled()
         {
             try
             {
                 using var services = Registry.LocalMachine.OpenSubKey(ServicesRoot);
-                using var packages = Registry.LocalMachine.OpenSubKey(DriverPackagesKey);
-                return IsProfileDriverInstalled(services, packages);
+                return IsProfileDriverInstalled(services, DriverPackageFolders());
             }
             catch { return false; }
         }
 
         /// <summary>Whether the driver database holds a package of this INF:
-        /// a subkey named for its FileRepository folder,
-        /// <c>&lt;inf&gt;_&lt;arch&gt;_&lt;hash&gt;</c>. The names alone are
-        /// read, and only after the service read said yes.</summary>
-        internal static bool HasDriverPackage(RegistryKey driverPackages, string infName)
+        /// a folder named <c>&lt;inf&gt;_&lt;arch&gt;_&lt;hash&gt;</c>
+        /// (<see cref="DriverPackageFolders()"/>).</summary>
+        internal static bool HasDriverPackage(IEnumerable<string> packageFolders, string infName)
         {
-            if (driverPackages == null) return false;
+            if (packageFolders == null) return false;
             string prefix = infName + "_";
-            foreach (string folder in driverPackages.GetSubKeyNames())
-                if (folder.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return true;
-            return false;
+            return packageFolders.Any(folder => folder != null && folder.StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
         }
 
-        /// <summary>One package the driver database lists
-        /// (SYSTEM\DriverDatabase\DriverPackages, which
-        /// <see cref="IsDsHidMiniInstalled"/> reads too): the driver store
-        /// folder it sits in, which is its key's name, its published oem
-        /// INF, the INF's own name, its provider and its signer.</summary>
+        /// <summary>One package the driver database lists, under either of
+        /// <see cref="DriverPackagesKeys"/>: the driver store folder it sits
+        /// in, which is its key's name, its published oem INF, the INF's own
+        /// name, its provider and its signer.</summary>
         internal readonly record struct DriverPackage(string Folder, string Published, string InfName, string Provider, string Signer)
         {
             /// <summary>The package's INF in the driver store.</summary>
             internal string RepositoryInf => Path.Combine(Environment.SystemDirectory, "DriverStore", "FileRepository", Folder, InfName);
         }
 
-        /// <summary>Every package in the driver database. Empty when it
-        /// cannot be read.</summary>
+        /// <summary>Every package in the driver database, under either key,
+        /// each once. Empty when neither can be read.</summary>
         internal static List<DriverPackage> ReadDriverPackages()
         {
             var list = new List<DriverPackage>();
-            try
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string path in DriverPackagesKeys)
             {
-                using var pkgs = Registry.LocalMachine.OpenSubKey(@"SYSTEM\DriverDatabase\DriverPackages");
-                if (pkgs == null) return list;
-                foreach (string folder in pkgs.GetSubKeyNames())
+                try
                 {
-                    using var k = pkgs.OpenSubKey(folder);
-                    if (k == null) continue;
-                    list.Add(new DriverPackage(folder, k.GetValue("") as string, k.GetValue("InfName") as string,
-                        k.GetValue("Provider") as string, k.GetValue("SignerName") as string));
+                    using var pkgs = Registry.LocalMachine.OpenSubKey(path);
+                    if (pkgs == null) continue;
+                    foreach (string folder in pkgs.GetSubKeyNames())
+                    {
+                        if (seen.Contains(folder)) continue;
+                        using var k = pkgs.OpenSubKey(folder);
+                        if (k == null) continue;
+                        seen.Add(folder);
+                        list.Add(new DriverPackage(folder, k.GetValue("") as string, k.GetValue("InfName") as string,
+                            k.GetValue("Provider") as string, k.GetValue("SignerName") as string));
+                    }
                 }
+                catch { }
             }
-            catch { }
             return list;
         }
 

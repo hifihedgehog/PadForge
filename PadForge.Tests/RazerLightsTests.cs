@@ -340,6 +340,38 @@ namespace PadForge.Tests
                 Texts(P.PaintLights(row, Lights(0x00A4), Lights(0x00A4).Lights, 0xFF, row.Leds, colors, Fill))[0]);
         }
 
+        /// <summary>The Mouse Dock V2 Pro (00F1), added by OpenRGB 1ab8f473
+        /// and openrazer ff143b11, is painted as the Mouse Dock Pro is: one
+        /// row and the custom frame effect under ID FF, LED 00, here a row of
+        /// eight, the count both references give (RazerDevices.cpp:9455-9482
+        /// at 252dbed4, openrazer accessory.py MATRIX_DIMS at 8523c5e3). It
+        /// is reached on the consumer collection of interface 3
+        /// (RazerControllerDetect.cpp:479, and openrazer's reports to index
+        /// 03), and its answer is waited for as openrazer waits, 31 ms
+        /// (RAZER_NEW_DEVICE_WAIT_US, razeraccessory_driver.c:41-43 and
+        /// razeraccessory_driver.h:41). Its eight lights are its Base, edge
+        /// lighting, and it reaches the Chroma SDK as an accessory.</summary>
+        [Fact]
+        public void TheMouseDockV2Pro_IsPaintedByItsFrame()
+        {
+            var row = Row(0x00F1);
+            Assert.NotNull(row);
+            Assert.Equal((RazerFamily.ExtendedMatrix, 0xFF, 1, 8), (row.Family, (int)row.TransactionId, (int)row.Rows, (int)row.Columns));
+            Assert.Equal(new byte[] { 0x00 }, row.Leds);
+            Assert.Equal(new RazerCollection(3, 0x0C, 0x01), Assert.Single(row.Collections));
+            Assert.Equal(31000, row.ReplyWaitUs);
+            Assert.Equal(RazerProbe.PairedDevices, row.Probe);
+            Assert.Equal(new[]
+            {
+                Text(Expected(0xFF, 0x0F, 0x03, 5 + 24, Cat(new byte[] { 0, 0, 0, 0, 7 }, Enumerable.Repeat(new byte[] { 0x12, 0x34, 0x56 }, 8).SelectMany(c => c)))),
+                Text(Expected(0xFF, 0x0F, 0x02, 0x0C, 0, 0, 8)),
+            }, Texts(P.Paint(row, 0xFF, row.Leds, 0x123456)));
+            Assert.Empty(P.Claim(row, 0xFF));
+            Assert.Equal(new[] { Text(Expected(0xFF, 0x0F, 0x02, 6, 0, 0, 3)) }, Texts(P.SpectrumBack(row, 0xFF)));
+            Assert.Equal(Kinds((8, LightKind.Edge)), Lights(0x00F1).Lights.Select(l => (l.Address, l.Kind)).ToArray());
+            Assert.Contains((ushort)0x00F1, PeripheralProductIds.RazerAccessories);
+        }
+
         // ─────────────────────────────────────────────
         //  The light maps
         // ─────────────────────────────────────────────
@@ -808,7 +840,7 @@ namespace PadForge.Tests
         [Fact]
         public void EveryLightSitsWhereTheProductsFramesReachIt()
         {
-            Assert.Equal(184, RazerLightTable.Rows.Count);
+            Assert.Equal(185, RazerLightTable.Rows.Count);
             foreach (var lights in RazerLightTable.Rows)
             {
                 string id = lights.ProductId.ToString("X4");

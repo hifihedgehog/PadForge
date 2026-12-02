@@ -68,14 +68,16 @@ namespace PadForge.Common.Input.Peripherals
         /// kits, a microphone and the Core enclosures. Every product of
         /// openrazer's accessory, mouse mat, core and headset files that
         /// OpenRGB's RazerController drives with the 90-byte report, and those
-        /// OpenRGB alone drives so (RazerControllerDetect.cpp at c6fc8016). A
-        /// device with no input row gets a row of its own
+        /// OpenRGB alone drives so (RazerControllerDetect.cpp at c6fc8016),
+        /// and the Mouse Dock V2 Pro, 00F1, in both since the 6.1.0 prep
+        /// (openrazer accessory.py at 8523c5e3, RazerControllerDetect.cpp:479
+        /// at 252dbed4). A device with no input row gets a row of its own
         /// (<see cref="PeripheralUnitRow"/>).</summary>
         internal static readonly ushort[] RazerAccessories =
         {
             0x0068, 0x007E, 0x0215, 0x0517, 0x0518, 0x0532, 0x054A, 0x0C00, 0x0C01, 0x0C02,
             0x0C04, 0x0C05, 0x0C06, 0x0C08, 0x0F03, 0x0F07, 0x0F08, 0x0F09, 0x0F0D, 0x0F0E,
-            0x0F13, 0x0F19, 0x0F1A, 0x0F1B, 0x0F1D, 0x0F20, 0x0F21, 0x0F2B, 0x0F52,
+            0x0F13, 0x0F19, 0x0F1A, 0x0F1B, 0x0F1D, 0x0F20, 0x0F21, 0x0F2B, 0x0F52, 0x00F1,
         };
 
         /// <summary>The accessories that are mousepads, the Chroma SDK's

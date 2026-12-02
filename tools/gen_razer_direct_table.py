@@ -1,10 +1,12 @@
 """The Razer direct-lighting product table, from the research table of #494.
 
-WHAT IT READS. razer-direct-table.json, one entry for each of the 235 Razer
-product IDs PadForge lists (PeripheralProductIds.RazerMice and
-RazerKeyboards). The research extraction built it from the openrazer drivers
+WHAT IT READS. razer-direct-table.json, one entry for each Razer product ID
+PadForge lists (PeripheralProductIds.RazerMice, RazerKeyboards and
+RazerAccessories). The research extraction built it from the openrazer drivers
 and from OpenRGB's RazerController, #557 added the Basilisk V4 Pro and the
-Mouse Dock Pro from OpenRGB c6fc8016 (each entry's cites name its revision),
+Mouse Dock Pro from OpenRGB c6fc8016, the 6.1.0 prep added the Mouse Dock V2
+Pro from OpenRGB 252dbed4 and openrazer 8523c5e3 (each entry's cites name its
+revision),
 and it spells every report a product is sent as text: "0F/02 [00 04 01 00 00 01 R G B]". It is kept at
 tools/data/razer-direct-table.json, which is read unless --json names
 another.

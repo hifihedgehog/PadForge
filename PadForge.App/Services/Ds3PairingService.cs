@@ -462,7 +462,7 @@ namespace PadForge.Services
             public bool Success { get; set; }
             /// <summary>One of: no-radio, no-ds3-usb, winusb-bind-failed, sixpair-failed,
             /// sixpair-not-committed, identity-inject-failed, install-failed,
-            /// driver-untrusted, psm-filter-missing, psm-arm-failed, canceled, ok.</summary>
+            /// driver-untrusted, package-refused, psm-filter-missing, psm-arm-failed, canceled, ok.</summary>
             public string Error { get; set; }
         }
 
@@ -503,6 +503,19 @@ namespace PadForge.Services
             }
         }
 
+        /// <summary>The pairing error for a failed WinUSB bind, from the
+        /// installer's <see cref="Ds3DriverInstaller.LastWinUsbFailure"/>,
+        /// or null when the pad was not found on the cable.</summary>
+        internal static string DriverFailure(string why, bool packageRefused)
+        {
+            if (why != "sign-failed" && why != "driver-untrusted") return null;
+            // A refused package sends the pad to Windows' own WinUSB, and the
+            // installer reports that bind's failure as driver-untrusted too.
+            // The certificate is trusted on such a PC: the refusal is its
+            // Code Integrity policy.
+            return why == "driver-untrusted" && packageRefused ? "package-refused" : "driver-untrusted";
+        }
+
         private PairResult RunPairingCore(PairResult r, CancellationToken ct)
         {
             // 1. Read this PC's Bluetooth radio address (the pairing target).
@@ -525,12 +538,12 @@ namespace PadForge.Services
                 // for a missing signing tool or a rejected INF just as
                 // readily, and a wrong cause is what left #283 with nothing
                 // to act on.
-                string why = Ds3DriverInstaller.LastWinUsbFailure;
-                if (why == "sign-failed" || why == "driver-untrusted")
+                string refused = DriverFailure(Ds3DriverInstaller.LastWinUsbFailure, Ds3DriverInstaller.PackageRefused);
+                if (refused != null)
                 {
                     _log("Windows will not install PadForge's USB driver for the DS3. "
                          + "The diagnostics log records which step failed.");
-                    r.Error = "driver-untrusted";
+                    r.Error = refused;
                     return r;
                 }
                 _log("Could not bind the DS3 to WinUSB. Is it connected by USB cable?");
@@ -1458,12 +1471,12 @@ namespace PadForge.Services
                 if (!Ds3DriverInstaller.EnsureWinUsbBound(_log, ct,
                         Ds3DriverInstaller.NavPidToken, "Navigation controller"))
                 {
-                    string why = Ds3DriverInstaller.LastWinUsbFailure;
-                    if (why == "sign-failed" || why == "driver-untrusted")
+                    string refused = DriverFailure(Ds3DriverInstaller.LastWinUsbFailure, Ds3DriverInstaller.PackageRefused);
+                    if (refused != null)
                     {
                         _log("Windows will not install PadForge's USB driver for the Navigation controller. "
                              + "The diagnostics log records which step failed.");
-                        r.Error = "driver-untrusted"; return r;
+                        r.Error = refused; return r;
                     }
                     _log("Could not bind the Navigation controller to WinUSB. Is it connected by USB cable?");
                     // The Move-family code, not the DS3 one: the dialog maps

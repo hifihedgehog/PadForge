@@ -241,5 +241,25 @@ namespace PadForge.Tests
                 new System.Security.Cryptography.X509Certificates.X509Certificate2Collection { none }, DateTime.Now));
             Assert.Equal(IntPtr.Zero, none.Handle);
         }
+
+        /// <summary>A PC that refused the package and then did not take the
+        /// pad on Windows' own WinUSB is told so. On a PC that enforces Code
+        /// Integrity the certificate is trusted and the refusal is the
+        /// policy, so the untrusted-certificate message named the wrong
+        /// cause.</summary>
+        [Theory]
+        [InlineData("driver-untrusted", true, "package-refused")]
+        [InlineData("driver-untrusted", false, "driver-untrusted")]
+        [InlineData("sign-failed", false, "driver-untrusted")]
+        [InlineData(null, false, null)]
+        [InlineData(null, true, null)]
+        public void ABindFailure_NamesWhatWindowsRefused(string why, bool packageRefused, string error)
+        {
+            Assert.Equal(error, Ds3PairingService.DriverFailure(why, packageRefused));
+
+            string dialog = File.ReadAllText(Path.Combine(RepoRoot(),
+                "PadForge.App", "Views", "PairDeviceDialog.xaml.cs"));
+            Assert.Contains("\"package-refused\" => Strings.Instance.Ds3Pair_PackageRefused,", dialog, StringComparison.Ordinal);
+        }
     }
 }

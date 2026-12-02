@@ -180,6 +180,7 @@ namespace PadForge.Views
                     "install-failed" => Strings.Instance.Ds3Pair_InstallFailed,
                     "no-radio" => Strings.Instance.Ds3Pair_NoRadio,
                     "driver-untrusted" => Strings.Instance.Ds3Pair_DriverUntrusted,
+                    "package-refused" => Strings.Instance.Ds3Pair_PackageRefused,
                     _ => Strings.Instance.Ds3Pair_Failed,
                 };
                 SetStatus(msg, error: true);

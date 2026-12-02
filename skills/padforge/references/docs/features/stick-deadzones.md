@@ -387,7 +387,7 @@ Flick stick turns a thumbstick into a compass for mouse-driven camera control. D
 Flick stick outputs mouse movement, so it lives on a Keyboard + Mouse slot. Two steps:
 
 1. In the **Mappings** section, map **Flick Stick (Right Stick)** (or **Flick Stick (Left Stick)**) to Mouse X. The source works on any layer, so a shift layer can carry it. On a touchpad-equipped device, **Flick Stick (Touchpad 1)** works the same way: the finger's position plays the stick's role, and lifting the finger releases. It sits in the source picker's **(Any Device)** group, next to **Left Half** and **Right Half** variants that read one half of a single pad as the whole surface.
-2. Tune the **Flick Stick** card, which appears in the **Sticks & Triggers** section of a Keyboard + Mouse slot.
+2. Tune it on the **Flick Stick** line, under the **Both Sticks** card in the **Sticks & Triggers** section of a Keyboard + Mouse slot.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -406,7 +406,7 @@ Every row has a reset button, and the card header's Reset All restores the whole
 Two practical notes:
 
 - **Layer hosting.** Put the flick stick row on a [shift layer](../guides/shift-layers.md) to switch between flick aim and normal stick aim with one button. Leaving the layer never leaves a half-finished turn running, and re-entering it does not fire a surprise flick unless Allow Flick on Engage is on.
-- **Steam Workshop imports.** A community config with a flick stick group arrives with the row and the card pre-tuned, including the config's Dots per 360°. See [Steam Workshop Config Import](https://padforge.org/docs/guides/steam-workshop-import/).
+- **Steam Workshop imports.** A community config with a flick stick group arrives with the row and the Flick Stick line pre-tuned, including the config's Dots per 360°. See [Steam Workshop Config Import](https://padforge.org/docs/guides/steam-workshop-import/).
 
 ---
 

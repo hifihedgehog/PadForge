@@ -501,7 +501,7 @@ Four more entries read a whole stick rather than one input. They appear in **(An
 
 | Source | What it reads |
 |---|---|
-| **Flick Stick (Right Stick)**, **Flick Stick (Left Stick)** | The stick as a flick-stick camera source. Map one to Mouse X on a Keyboard + Mouse slot and tune it on the **Flick Stick** card in the **Sticks & Triggers** section. See [flick stick](stick-deadzones.md#flick-stick). |
+| **Flick Stick (Right Stick)**, **Flick Stick (Left Stick)** | The stick as a flick-stick camera source. Map one to Mouse X on a Keyboard + Mouse slot and tune it on the **Flick Stick** line under the **Both Sticks** card in the **Sticks & Triggers** section. See [flick stick](stick-deadzones.md#flick-stick). |
 | **Gamepad Left Stick Ring**, **Gamepad Right Stick Ring** | The stick pair's deflection magnitude, clamped to 0–1. On a button target the source's [Axis-to-Button Deadzone](#axis-to-button-deadzone) slider sets the ring radius, 50% by default, and **Invert** selects the inner ring instead of the outer one. |
 
 Under a controller the rings drop the Gamepad prefix and read **Left Stick Ring** and **Right Stick Ring**, since they are that controller's own inputs.

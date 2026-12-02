@@ -553,7 +553,7 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 1. Map **Flick Stick (Right Stick)** to **Mouse X** from the **Source** list in the controller's Keys & Mouse section, on any layer. Flick Stick produces mouse movement, so it needs a Mouse X row to land on.
 2. Point the stick and the camera turns to match. Sweep the rim to fine-turn.
 3. The game's camera must follow the mouse. Flick Stick drives the camera through mouse input, not a stick axis.
-4. Tune it on the **Flick Stick** card, in the **Sticks & Triggers** section of a Keyboard + Mouse controller. "Flick Stick (Left Stick)" and per-touchpad variants are available from the same dropdown.
+4. Tune it on the **Flick Stick** line, under the **Both Sticks** card in the **Sticks & Triggers** section of a Keyboard + Mouse controller. "Flick Stick (Left Stick)" and per-touchpad variants are available from the same dropdown.
 
 ---
 

@@ -14,12 +14,17 @@ namespace PadForge.Common.Input.Peripherals
     ///
     /// <para>The Kitty Black Edition V2 came here from OpenRGB's first Kraken
     /// controller in 9c8911c6, "Fix detector for Razer Kraken Kitty Black
-    /// Edition V2". openrazer still drives 0560 with its Kraken driver, the
-    /// 37-byte report 04 to RAM (razerkraken_driver.h:15 and
-    /// razer_attr_write_matrix_effect_static, razerkraken_driver.c:304-347 at
-    /// 8523c5e3). PadForge follows OpenRGB: <see cref="RazerHidTable"/> is
-    /// read from its detectors, and its commit is the newer one and calls
-    /// the move a fix.</para>
+    /// Edition V2". The references part here. openrazer drives 0560 with
+    /// its Kraken driver, the 37-byte report 04 to RAM (razerkraken_driver.h:15
+    /// and razer_attr_write_matrix_effect_static, razerkraken_driver.c:304-347
+    /// at 8523c5e3), and openrazer-win does the same (protocol/kraken.py:77
+    /// at 6a626b2). SignalRGB's plugin sends the Kraken V3 commands, mode 08
+    /// then the colors after 40 03 00, but as a 9-byte feature report under
+    /// ID 0 and one color (Razer_Kraken_Headset_Controller.js:93-148 and
+    /// 155-186 at signal-plugins 9511979f, requiresReport). PadForge follows
+    /// OpenRGB: <see cref="RazerHidTable"/> is read from its detectors, and
+    /// its commit is the newest and calls the move a fix. No reference names
+    /// the headset's report descriptor.</para>
     ///
     /// <para>The wire. Every report is the 15-byte output report 40: the
     /// command, then 13 arguments (RazerKrakenV3Controller.h:19-39), written

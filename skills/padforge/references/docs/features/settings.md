@@ -467,7 +467,7 @@ The master opt-in, off by default. PadForge sends nothing to Steam until you che
 
 With it on, PadForge connects directly to Steam, and only when you act (a search, opening a config, the update check below, or getting a game's picture for a [theme](https://padforge.org/docs/features/themes/)). The servers are all Steam's own: store.steampowered.com, api.steampowered.com and the connection servers it names, steamcommunity.com, cdn.steamusercontent.com, cdn.cloudflare.steamstatic.com, and avatars.fastly.steamstatic.com. PadForge sends your search text, the ids of the games, configs and creators involved, and its version number. The anonymous Steam logon also sends the OS type, a language, and a machine id built from SHA-1 hashes of the Windows machine GUID, the physical network adapters' MAC addresses and the boot disk serial. No telemetry, no third-party service, no Steam sign-in. [Steam Workshop Config Import](https://padforge.org/docs/guides/steam-workshop-import/) says what each server receives.
 
-The **Browse Community Configs** button on the [Profiles](../guides/profiles.md) page works either way. With the opt-in off, its dialog opens on an explanation panel and offers the enable step there.
+The **Community** tab of **Get Profiles** on the [Profiles](../guides/profiles.md) page works either way. With the opt-in off, the tab opens on an explanation panel and offers the enable step there.
 
 ### Show Legacy Workshop Configs
 

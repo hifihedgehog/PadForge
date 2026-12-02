@@ -208,9 +208,13 @@ namespace PadForge.Tests
         /// it was. Two rows under one synthetic GUID become the one fresh
         /// row, since duplicate InstanceGuids degrade the Devices list at
         /// run time. Where the real device has joined the list since, the
-        /// older run's stand-in is removed and the real row is left alone,
-        /// so the device is not listed twice. A synthetic whose real device
-        /// is in the list is still not added.
+        /// older run's stand-in is removed, so the device is not listed
+        /// twice. A synthetic whose real device is in the list is still not
+        /// added. The real row then stands in the frames the synthetic was
+        /// made for, so it takes the synthetic's documentation serial where
+        /// the synthetic carries one: the 6.1.0 run photographed a real
+        /// DualShock 3's address in the Details card. A real row whose
+        /// synthetic carries none keeps its own.
         /// </summary>
         [Fact]
         public void ARowAnEarlierRunLeftIsRebuiltOnceOrGivesWayToTheRealDevice()
@@ -258,8 +262,11 @@ namespace PadForge.Tests
             Assert.DoesNotContain(data.Devices, d => d.InstanceGuid == new Guid(Ds3Guid));
             var ds3 = Assert.Single(data.Devices, d => d.ProductName == "DualShock 3");
             Assert.Equal(RealDs3Guid, ds3.InstanceGuid);
-            Assert.Equal(RealDs3Serial, ds3.SerialNumber);
+            Assert.Equal("00005e005302", ds3.SerialNumber);
+            Assert.NotEqual(RealDs3Serial, ds3.SerialNumber);
             Assert.Contains(host, l => l.Contains("'DualShock 3'") && l.Contains("synthetic skipped"));
+            Assert.Contains(host, l => l.Contains("'DualShock 3'") && l.Contains("documentation serial"));
+            Assert.DoesNotContain(host, l => l.Contains(moveName) && l.Contains("documentation serial"));
 
             Assert.Equal(data.Devices.Length, data.Devices.Select(d => d.InstanceGuid).Distinct().Count());
             Assert.True(run.Result.GetProperty("Clean").GetBoolean());
@@ -441,6 +448,79 @@ namespace PadForge.Tests
                 Assert.Equal(0, c.GetProperty("StateFailures").GetArrayLength());
                 Assert.DoesNotContain(lines, l => l.Contains("!!", StringComparison.Ordinal));
             }
+        }
+
+        /// <summary>
+        /// A retake is an -Only run, which loads the staged snapshot and
+        /// skips STEP 0, so the reused-file block gives the run's copy what
+        /// STEP 0 gives a fresh one. A real row of a synthetic row's identity
+        /// takes that row's documentation serial, the devices-dossier leak of
+        /// the 6.1.0 run, and a real row whose synthetic carries no serial
+        /// keeps its own. The NFC tags are the two staged ones, in place of
+        /// any the file held. A file that already has both is left as it is:
+        /// no serial and no tag is written, and no line says one was.
+        /// </summary>
+        [Fact]
+        public void AReusedFileGetsTheStandInSerialAndTheNfcTagsStepZeroWrites()
+        {
+            const string realDualSense = "5a1e0000-0000-4000-8000-000000000006";
+            const string dualSenseSerial = "02-00-00-00-00-06";
+            string Row(Guid guid, string name, int vid, int pid, string serial) =>
+                $"<Device><InstanceGuid>{guid}</InstanceGuid><ProductName>{name}</ProductName><VendorId>{vid}</VendorId><ProdId>{pid}</ProdId><SerialNumber>{serial}</SerialNumber><SdlGuid /></Device>";
+            string Devices(string ds3Serial, string dsSerial) =>
+                "<Devices>"
+                + Row(RealDs3Guid, "DualShock 3", 0x054C, 0x0268, ds3Serial)
+                + Row(new Guid(realDualSense), "DualSense Wireless Controller", 0x054C, 0x0CE6, dsSerial)
+                + Row(RealMoveGuid, "PlayStation Move Motion Controller", 0x054C, 0x03D5, MoveSerial)
+                + "</Devices>";
+            const string staged = "<NfcTags><Tag Uid=\"04A1B2C3D4E580\" Name=\"Living Room Card\" Button=\"1\" /><Tag Uid=\"04C5D6E7F80180\" Name=\"Desk Figure\" Button=\"2\" /></NfcTags>";
+            const string owners = "<NfcTags><Tag Uid=\"0411223344556677\" Name=\"Front Door\" Button=\"1\" /></NfcTags>";
+            var files = new Dictionary<string, string>
+            {
+                ["reused-direct-fresh"] = Devices(RealDs3Serial, dualSenseSerial) + "<AppSettings><Language>en</Language></AppSettings>",
+                ["reused-direct-done"] = Devices("00005e005302", "00-00-5e-00-53-01") + $"<AppSettings><Language>en</Language>{staged}</AppSettings>",
+                ["reused-tail-owners"] = Devices(RealDs3Serial, dualSenseSerial) + $"<AppSettings><Language>en</Language>{owners}</AppSettings>",
+            };
+            var run = RunDriver("reused", "plain", dir =>
+            {
+                foreach (var (name, body) in files)
+                    File.WriteAllText(Path.Combine(dir, name + ".xml"), $"<PadForgeSettings>{body}</PadForgeSettings>", new UTF8Encoding(false));
+            });
+            Assert.Empty(run.Strings("ParseErrors"));
+            AssertNothingRefused(run);
+            var cases = run.Result.GetProperty("Cases").EnumerateArray()
+                .ToDictionary(c => c.GetProperty("Name").GetString());
+            // Positive control: every file was run through the block.
+            Assert.Equal(3, cases.Count);
+
+            var stagedTags = new[] { "04A1B2C3D4E580|Living Room Card|1", "04C5D6E7F80180|Desk Figure|2" };
+            var docSerials = new[]
+            {
+                $"{RealDs3Guid}=00005e005302",
+                $"{realDualSense}=00-00-5e-00-53-01",
+                $"{RealMoveGuid}={MoveSerial}",
+            };
+            foreach (string name in new[] { "reused-direct-fresh", "reused-tail-owners" })
+            {
+                var c = cases[name];
+                var lines = c.GetProperty("Lines").EnumerateArray().Select(e => e.GetString()).ToList();
+                Assert.Equal(docSerials, c.GetProperty("Serials").EnumerateArray().Select(e => e.GetString()));
+                Assert.Equal(stagedTags, c.GetProperty("NfcTags").EnumerateArray().Select(e => e.GetString()));
+                Assert.Contains("  (real 'DualShock 3' shows the documentation serial in this run's copy)", lines);
+                Assert.Contains("  (real 'DualSense Wireless Controller' shows the documentation serial in this run's copy)", lines);
+                Assert.DoesNotContain(lines, l => l.Contains("PlayStation Move", StringComparison.Ordinal) && l.Contains("documentation serial", StringComparison.Ordinal));
+                Assert.Contains("  Set two named NFC tags", lines);
+                Assert.False(c.GetProperty("StagingFailed").GetBoolean(), name);
+                // The block writes the file it was handed and no other.
+                Assert.All(c.GetProperty("CopyAsked").EnumerateArray().Select(e => e.GetString()), path => Assert.EndsWith(name + ".xml", path));
+            }
+
+            var done = cases["reused-direct-done"];
+            var doneLines = done.GetProperty("Lines").EnumerateArray().Select(e => e.GetString()).ToList();
+            Assert.Equal(docSerials, done.GetProperty("Serials").EnumerateArray().Select(e => e.GetString()));
+            Assert.Equal(stagedTags, done.GetProperty("NfcTags").EnumerateArray().Select(e => e.GetString()));
+            Assert.DoesNotContain(doneLines, l => l.Contains("documentation serial", StringComparison.Ordinal));
+            Assert.DoesNotContain("  Set two named NFC tags", doneLines);
         }
 
         /// <summary>
@@ -2382,6 +2462,14 @@ function Get-GuidList($tree) {
     return $found[0]
 }
 
+# A top-level assignment the script makes once, so it is set whether or not
+# STEP 0 runs: the synthetic rows that carry a serial and the staged NFC tags.
+function Get-TopAssignment($tree, [string]$name) {
+    $found = @($tree.EndBlock.Statements | Where-Object { $_ -is [AssignmentStatementAst] -and $_.Left.Extent.Text -eq $name -and $_.Operator -eq [TokenKind]::Equals })
+    if ($found.Count -ne 1) { throw "the script sets $name among its top-level statements $($found.Count) times, not once" }
+    return $found[0]
+}
+
 # The block that prepares the settings file a tail or Direct run reuses.
 function Get-ReusedFileBlock($tree) {
     $block = $tree.Find({ param($a) $a -is [IfStatementAst] -and $a.Clauses[0].Item1.Extent.Text -eq '-not $script:doSetup' -and $a.Extent.Text.Contains('Use2DControllerView') }, $true)
@@ -2563,10 +2651,14 @@ function Get-Refused($statements, [string[]]$Allowed) {
     $refused
 }
 
-$injectionNeeds = @('Write-Host', 'New-Object', 'Out-Null')
+$injectionNeeds = @('Write-Host', 'New-Object', 'Out-Null', 'Set-StandInSerial')
 $checkNeeds = @('Write-Host', 'New-Object')
 $listNeeds = @()
-$reusedFileNeeds = @('Write-Host', 'Out-Null', 'Assert-SyntheticRowsClean', 'Read-SettingsXml', 'Save-SettingsXml')
+$reusedFileNeeds = @('Write-Host', 'Out-Null', 'Assert-SyntheticRowsClean', 'Read-SettingsXml', 'Save-SettingsXml', 'Set-StandInSerial', 'Set-StagedNfcTags')
+# The two functions STEP 0 and the reused-file block share for the run's
+# copy: the stand-in serial and the named NFC tags.
+$standInNeeds = @('Write-Host')
+$nfcTagNeeds = @('Write-Host', 'Out-Null', 'ForEach-Object')
 # The guard's loader and saver, which the reused-file block calls. Each may
 # build the objects named here and no other. The saver's call to
 # Save-SettingsCopy reaches a stand-in the driver defines, which copies
@@ -2619,7 +2711,10 @@ if ($Mode -eq 'inject') {
     $statements = Get-InjectionStatements $ast
     $check = Get-FunctionDefinition $ast 'Assert-SyntheticRowsClean'
     $list = Get-GuidList $ast
-    $result.Refused = @(Get-Refused $statements $injectionNeeds) + @(Get-Refused @($check) $checkNeeds) + @(Get-Refused @($list) $listNeeds)
+    $standIn = Get-FunctionDefinition $ast 'Set-StandInSerial'
+    $standInTable = Get-TopAssignment $ast '$script:StandInSerials'
+    $result.Refused = @(Get-Refused $statements $injectionNeeds) + @(Get-Refused @($check) $checkNeeds) + @(Get-Refused @($list) $listNeeds) +
+        @(Get-Refused @($standIn) $standInNeeds) + @(Get-Refused @($standInTable) $listNeeds)
     $result.Ran = $false
     if ($result.Refused.Count -eq 0) {
         $xml = New-Object System.Xml.XmlDocument
@@ -2628,6 +2723,8 @@ if ($Mode -eq 'inject') {
         $script:StateFailures = @()
         $script:StagingFailed = $false
         . ([scriptblock]::Create($list.Extent.Text))
+        . ([scriptblock]::Create($standInTable.Extent.Text))
+        . ([scriptblock]::Create($standIn.Extent.Text))
         $result.Listed = @($script:SyntheticGuids)
         # The injection as it runs when the list names none of its rows.
         if ($Variant -eq 'unlisted') { $script:SyntheticGuids = @() }
@@ -2795,9 +2892,9 @@ elseif ($Mode -eq 'focus') {
     $strings = { param($node) @($node.FindAll({ param($a) $a -is [StringConstantExpressionAst] }, $true) | ForEach-Object { $_.Value }) }
     $result.FocusedStrings = @(& $strings $focused | Sort-Object -Unique)
     $result.FunctionStrings = @($ast.FindAll({ param($a) $a -is [FunctionDefinitionAst] }, $true) | ForEach-Object { & $strings $_ } | Sort-Object -Unique)
-    # The shots a run takes only past the focused pass: Cap calls behind
-    # it that no function holds.
-    $later = @($ast.FindAll({ param($a) $a -is [CommandAst] -and $a.GetCommandName() -eq 'Cap' -and $a.CommandElements.Count -gt 1 -and $a.CommandElements[1] -is [StringConstantExpressionAst] }, $true) |
+    # The shots a run takes only past the focused pass: Cap and Cap-Device
+    # calls behind it that no function holds.
+    $later = @($ast.FindAll({ param($a) $a -is [CommandAst] -and $a.GetCommandName() -in @('Cap', 'Cap-Device') -and $a.CommandElements.Count -gt 1 -and $a.CommandElements[1] -is [StringConstantExpressionAst] }, $true) |
         Where-Object {
             $p = $_.Parent
             while ($null -ne $p -and -not ($p -is [FunctionDefinitionAst])) { $p = $p.Parent }
@@ -2829,8 +2926,14 @@ elseif ($Mode -eq 'reused') {
     $list = Get-GuidList $ast
     $loader = Get-FunctionDefinition $guardAst 'Read-SettingsXml'
     $saver = Get-FunctionDefinition $guardAst 'Save-SettingsXml'
+    $standIn = Get-FunctionDefinition $ast 'Set-StandInSerial'
+    $standInTable = Get-TopAssignment $ast '$script:StandInSerials'
+    $nfcTags = Get-FunctionDefinition $ast 'Set-StagedNfcTags'
+    $nfcTagList = Get-TopAssignment $ast '$script:StagedNfcTags'
     $result.Refused = @(Get-Refused @($tail) $reusedFileNeeds) + @(Get-Refused @($check) $checkNeeds) + @(Get-Refused @($list) $listNeeds) +
-        @(Get-Refused @($loader) $loaderNeeds) + @(Get-Refused @($saver) $saverNeeds)
+        @(Get-Refused @($loader) $loaderNeeds) + @(Get-Refused @($saver) $saverNeeds) +
+        @(Get-Refused @($standIn) $standInNeeds) + @(Get-Refused @($standInTable) $listNeeds) +
+        @(Get-Refused @($nfcTags) $nfcTagNeeds) + @(Get-Refused @($nfcTagList) $listNeeds)
     $cases = @()
     if ($result.Refused.Count -eq 0) {
         . ([scriptblock]::Create($check.Extent.Text))
@@ -2840,6 +2943,10 @@ elseif ($Mode -eq 'reused') {
         function Save-SettingsCopy { param([string]$Path) $script:copyAsked.Add($Path); return 'a copy this test did not take' }
         . ([scriptblock]::Create($loader.Extent.Text))
         . ([scriptblock]::Create($saver.Extent.Text))
+        . ([scriptblock]::Create($standInTable.Extent.Text))
+        . ([scriptblock]::Create($standIn.Extent.Text))
+        . ([scriptblock]::Create($nfcTagList.Extent.Text))
+        . ([scriptblock]::Create($nfcTags.Extent.Text))
         # One file for each case, named reused-direct-* or reused-tail-* for
         # the run that reuses it.
         foreach ($file in @(Get-ChildItem -Path $WorkDir -Filter 'reused-*.xml' | Sort-Object Name)) {
@@ -2859,11 +2966,15 @@ elseif ($Mode -eq 'reused') {
             $after = New-Object System.Xml.XmlDocument
             $after.Load($file.FullName)
             $names = @($after.DocumentElement.SelectNodes('Devices/Device/ProductName') | ForEach-Object { (@($_.InnerText.ToCharArray() | ForEach-Object { '{0:X4}' -f [int]$_ }) -join ' ') })
+            $serials = @($after.DocumentElement.SelectNodes('Devices/Device') | ForEach-Object {
+                $sn = $_.SelectSingleNode('SerialNumber'); $gn = $_.SelectSingleNode('InstanceGuid')
+                "{0}={1}" -f $(if ($gn) { $gn.InnerText } else { '' }), $(if ($sn) { $sn.InnerText } else { '' }) })
+            $tags = @($after.DocumentElement.SelectNodes('AppSettings/NfcTags/Tag') | ForEach-Object { "{0}|{1}|{2}" -f $_.GetAttribute('Uid'), $_.GetAttribute('Name'), $_.GetAttribute('Button') })
             $cases += [ordered]@{
                 Name = $file.BaseName; Direct = [bool]$script:Direct; Lines = @($script:hostLines); ViewUnknown = [bool]$script:ViewUnknown
                 StateFailures = @($script:StateFailures); StagingFailed = [bool]$script:StagingFailed
                 CopyAsked = @($script:copyAsked); ByteOrderMark = ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF)
-                NamesHex = $names
+                NamesHex = $names; Serials = $serials; NfcTags = $tags
             }
         }
     }

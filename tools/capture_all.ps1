@@ -1342,6 +1342,21 @@ function Write-SlotStructures {
         Write-Host "  wrote the Ability Bar hotbar onto slot 0" -ForegroundColor Green
     }
 
+    # Opens With (#603): the Combat Wheel opens with the right shoulder and Y
+    # held together, and the Ability Bar's Show or Hide is View and Menu held
+    # together, so pad-menus and pad-menus-hotbar show a two-input Opens With
+    # row. Set on every pass, since a staged file made before #603 already
+    # holds both menus without them. Button 5 is the right shoulder, 3 is Y,
+    # 6 is View and 7 is Menu (SourceCoercion's gamepad names). Every device
+    # on slot 0 is offline, so neither menu opens during the run.
+    foreach ($open in @(@("Combat Wheel", "Button 5", "Button 3"), @("Ability Bar", "Button 7", "Button 6"))) {
+        $menu = $set.SelectSingleNode("Menu[@Name='$($open[0])']")
+        if (-not $menu) { continue }
+        $menu.SetAttribute("OpenDescriptor", $open[1])
+        $menu.SetAttribute("OpenAndDescriptor", $open[2])
+        Write-Host "  slot 0 $($open[0]): Opens With $($open[1]) and $($open[2])" -ForegroundColor Green
+    }
+
     # Three mapping editors, written as data so each shot opens on a row
     # that already holds its setting. The editors' combos sit in the pad
     # page tab body, which this harness cannot drive (the 4.4.0 Stick Trim
@@ -6169,16 +6184,38 @@ function Show-ExtraAnchors {
 # Dashboard sections were: the 4.4.0 run anchored dashboard-head-tracking on
 # its heading alone and shipped four fifths Remote Link. Each recipe checks
 # Want, so the full run and -Only both come through here.
+#
+# A row with More = $false opens its page with the More row closed: the
+# Overlays page has none, and the Automation cards are framed as the page
+# opens. Settle is a wait in milliseconds before the frame, for a card that
+# reads its state after the page shows: the Assistants card checks this
+# PC's assistant programs, and the Scripts card each language's installed
+# copy, each time the page shows.
+#
+# The 6.1.0 rows: the Overlays page's two cards (#623), What Shows from its
+# title down to Device Kinds under the Unmapped Device Overlay row, and
+# Duration and Output down to the note under Output. The staged file has
+# every overlay off, so the kind boxes read dimmed and no overlay shows over
+# a frame. The Automation page's Assistants and Scripts cards (#600), as
+# this PC's assistant programs and installed libraries leave them: no
+# program is added, connected or installed for the frame.
 function Capture-ExtrasPages {
     $pages = @(
         @{ Shot = "remote-link";             Key = "RemoteLink";   Anchors = @("Paired PCs", "Connect by Address") },
         @{ Shot = "dashboard-head-tracking"; Key = "HeadTracking"; Anchors = @("Set Neutral", "Per-Axis Range. Zero follows the range above.") },
-        @{ Shot = "dsu-port-box";            Key = "MotionServer"; Anchors = @("Enable DSU Motion Server (CemuHook Motion Provider Protocol)", "Motion Server Port") }
+        @{ Shot = "dsu-port-box";            Key = "MotionServer"; Anchors = @("Enable DSU Motion Server (CemuHook Motion Provider Protocol)", "Motion Server Port") },
+        @{ Shot = "extras-overlays-what-shows";      Key = "Overlays";   More = $false; Anchors = @("What Shows", "Device Kinds") },
+        @{ Shot = "extras-overlays-duration-output"; Key = "Overlays";   More = $false; Anchors = @("Duration and Output", "RivaTuner Statistics Server draws the overlays inside a game, exclusive fullscreen included. The Menu Overlay always shows in PadForge$([char]0x2019)s window.") },
+        @{ Shot = "extras-automation-assistants";    Key = "Automation"; More = $false; Settle = 1500; Anchors = @("Assistants", "Add puts PadForge, with its skill, into that assistant. It then works at the level above, and its words show beside what it points at, under its name.") },
+        @{ Shot = "extras-automation-scripts";       Key = "Automation"; More = $false; Settle = 1500; Anchors = @("Scripts", "Install puts PadForge$([char]0x2019)s library where that language finds it. A script that loads it reads devices and drives mappings at the level above.") }
     )
     foreach ($p in $pages) {
         if (-not (Want $p.Shot)) { continue }
         Write-Host "[extras] $($p.Key) page: $($p.Shot)"
-        if ((Open-Extra $p.Key -More) -and (Show-ExtraAnchors -Anchors $p.Anchors)) {
+        $more = -not ($p.ContainsKey("More") -and -not $p.More)
+        $opened = Open-Extra $p.Key -More:$more
+        if ($opened -and $p.ContainsKey("Settle")) { Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds $p.Settle }
+        if ($opened -and (Show-ExtraAnchors -Anchors $p.Anchors)) {
             Cap $p.Shot
         } else {
             Refuse-Shots @($p.Shot) "the $($p.Key) page never framed [$($p.Anchors -join ', ')]"
@@ -6186,8 +6223,8 @@ function Capture-ExtrasPages {
     }
 }
 
-# The Extras catalog (#574): the fourteen tiles in their four groups, from the
-# first tile to the last.
+# The Extras catalog (#574): the fifteen tiles in their four groups, the
+# Touch Controller's (#599) among them, from the first tile to the last.
 function Capture-ExtrasCatalog {
     if (-not (Want "extras-catalog")) { return }
     Write-Host "[6.0.0] Extras: the catalog"
@@ -8452,13 +8489,290 @@ function Capture-AutomationCard {
     else { Refuse-Shots @("extras-automation") "the Automation page never framed [Allow Outside Programs, Level]" }
 }
 
-# The Plugins page of Extras (#600), framed from its switch. Plugins stay off,
-# so no plugin starts during the capture.
+# The Plugins page of Extras (#600), framed from its switch down to the
+# Replay line, with the Built In card's Test Controller line open on its
+# settings, as plugins.md describes the page. The line opens through its
+# expand pattern and closes again after the frame: its state is saved in the
+# staged file's OpenCards. Plugins and the Test Controller stay off, so no
+# plugin starts and no device is added during the capture.
 function Capture-PluginsCard {
     if (-not (Want "extras-plugins")) { return }
     Write-Host "[6.0.0] Extras: Plugins page"
-    if ((Open-Extra "Plugins") -and (Show-ExtraAnchors -Anchors @("Run Plugins"))) { Cap "extras-plugins" }
-    else { Refuse-Shots @("extras-plugins") "the Plugins page never framed [Run Plugins]" }
+    if (-not (Open-Extra "Plugins")) { Refuse-Shots @("extras-plugins") "the Plugins page did not open"; return }
+    $fold = Find-UIA -Aid "Plugins_TestControllerCard"
+    $pattern = $null
+    try {
+        $pattern = $fold.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern)
+        $pattern.Expand()
+        Start-Sleep -Milliseconds 500
+    } catch {
+        Refuse-Shots @("extras-plugins") "the Test Controller line would not open"
+        return
+    }
+    # From the switch when the open line fits under it, else from the Built
+    # In card's title, so the open line is whole either way.
+    if ((Show-ExtraAnchors -Anchors @("Run Plugins", "Replay")) -or (Show-ExtraAnchors -Anchors @("Built In", "Replay"))) { Cap "extras-plugins" }
+    else { Refuse-Shots @("extras-plugins") "the Plugins page never framed [Built In, Replay] with the Test Controller open" }
+    try { $pattern.Collapse() } catch { }
+    Start-Sleep -Milliseconds 300
+}
+
+# The Touch Controller page of Extras (#599) and its Arrange window. The
+# staged file has no pad, so the recipe makes one the way a user does: New
+# Pad's menu, Full Gamepad, which opens Arrange over the display Display
+# names, the primary one when none is set (TouchControllerService.DisplayOf).
+# Arrange is a topmost window of PadForge's that covers that display, a
+# veil over the screen with the pad's controls and the panel of its tools,
+# and a mouse drives it, so no touch screen is needed. It is framed over the
+# main window's work area, which is why its display must be the main
+# window's. Done saves the pad, which becomes the pad shown, and the page is
+# framed from its switch down to the pad's row in the Pads card. The switch
+# stays off, as staged, so no pad shows over a later frame. The pad lives in
+# the staged file, which the run puts back at its end.
+function Capture-TouchControllerShots {
+    $wanted = @(@("touch-controller-arrange", "extras-touch-controller") | Where-Object { Want $_ })
+    if ($wanted.Count -eq 0) { return }
+    Write-Host "[6.1.0] Extras: Touch Controller page and Arrange"
+    if (-not (Open-Extra "TouchController")) { Refuse-Shots $wanted "the Touch Controller page did not open"; return }
+    $newPad = Find-UIA -Aid "TouchController_NewPad"
+    try { $newPad.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+    catch { Refuse-Shots $wanted "New Pad would not open its menu"; return }
+    # The menu is a window of its own outside the main window's tree, as a
+    # profile card's More menu is (Open-ProfileCardMenuItem).
+    $aidCond = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::AutomationIdProperty, "TouchController_NewPad_FullGamepad")
+    $item = $null
+    for ($i = 0; $i -lt 6 -and -not $item; $i++) {
+        foreach ($w in [System.Windows.Automation.AutomationElement]::RootElement.FindAll($TC, [System.Windows.Automation.Condition]::TrueCondition)) {
+            try {
+                if ($w.Current.ProcessId -ne $script:proc.Id) { continue }
+                $item = $w.FindFirst($TD, $aidCond)
+                if ($item) { break }
+            } catch { }
+        }
+        if (-not $item) { Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 300 }
+    }
+    if (-not $item) {
+        Send-EscapeTo $script:hwnd "New Pad's menu" | Out-Null
+        Refuse-Shots $wanted "New Pad's menu has no Full Gamepad"
+        return
+    }
+    try { $item.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+    catch { Click-El $item -Label "Full Gamepad" -Delay 400 | Out-Null }
+    $arrange = Find-PadForgeWindow -Title "Arrange" -Retries 20
+    if ($arrange -eq [IntPtr]::Zero) { Refuse-Shots $wanted "Arrange did not open on a Full Gamepad pad"; return }
+    [void][UiSettle]::WaitStable([IntPtr]$arrange, 3000, 300)
+    $arrangeScreen = [System.Windows.Forms.Screen]::FromHandle([IntPtr]$arrange).DeviceName
+    $mainScreen = [System.Windows.Forms.Screen]::FromHandle([IntPtr]$script:hwnd).DeviceName
+    if ($arrangeScreen -ne $mainScreen) {
+        Refuse-Shots @("touch-controller-arrange") "Arrange opened on $arrangeScreen and the main window is on $mainScreen"
+    } else {
+        Cap "touch-controller-arrange" -AllowModal
+    }
+    # Done saves the pad. A window still up after it is cancelled, then
+    # closed, so it cannot stand over a later frame.
+    $arrangeEl = $null
+    try { $arrangeEl = [System.Windows.Automation.AutomationElement]::FromHandle([IntPtr]$arrange) } catch { }
+    foreach ($aid in @("TouchControllerArrange_Done", "TouchControllerArrange_Cancel")) {
+        if ((Find-PadForgeWindow -Title "Arrange" -Retries 1) -eq [IntPtr]::Zero) { break }
+        $btn = $null
+        try {
+            $btn = $arrangeEl.FindFirst($TD, (New-Object System.Windows.Automation.PropertyCondition(
+                [System.Windows.Automation.AutomationElement]::AutomationIdProperty, $aid)))
+            $btn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        } catch { Write-Host "  !! Arrange's $aid would not press" -ForegroundColor Yellow }
+        Start-Sleep -Milliseconds 800
+    }
+    if ((Find-PadForgeWindow -Title "Arrange" -Retries 2) -ne [IntPtr]::Zero) {
+        Close-DialogHwnd $arrange
+        Start-Sleep -Milliseconds 600
+    }
+    if ((Find-PadForgeWindow -Title "Arrange" -Retries 2) -ne [IntPtr]::Zero) {
+        $script:ViewUnknown = $true
+        $script:StateFailures += "the Touch Controller's Arrange window did not close"
+        Write-Host "  !! Arrange is still open. No more PadForge shots are saved." -ForegroundColor Red
+        return
+    }
+    if (-not (Want "extras-touch-controller")) { return }
+    # The pad's row has an Arrange button, which an empty Pads card lacks.
+    if (Show-ExtraAnchors -Anchors @("Show Touch Controller", "Pad Shown", "Arrange")) { Cap "extras-touch-controller" }
+    else { Refuse-Shots @("extras-touch-controller") "the Touch Controller page never framed [Show Touch Controller, Pad Shown, Arrange] with a pad in Pads" }
+}
+
+# The Theme row's New Theme... button on the Settings page's Appearance card
+# (#591) opens the theme builder, which PadForge wears while it is open. The
+# window is closed by WM_CLOSE, which keeps no theme and puts the look
+# before it back.
+function Capture-ThemeBuilder {
+    if (-not (Want "settings-theme-builder")) { return }
+    Write-Host "[6.1.0] Settings: the theme builder"
+    if (-not (Open-SettingsGroup "General")) { Refuse-Shots @("settings-theme-builder") "the General group did not open"; return }
+    $btn = Find-UIA -Name "New Theme$([char]0x2026)" -CT ([System.Windows.Automation.ControlType]::Button)
+    if (-not $btn) { Refuse-Shots @("settings-theme-builder") "the Theme row has no New Theme button"; return }
+    Click-El $btn -Label "New Theme" -Delay 1200 | Out-Null
+    $dlg = Find-PadForgeWindow -Title "New Theme" -Retries 20
+    if ($dlg -eq [IntPtr]::Zero) { Refuse-Shots @("settings-theme-builder") "the theme builder did not open"; Close-AnyModal | Out-Null; return }
+    [void][UiSettle]::WaitStable([IntPtr]$script:hwnd, 3000, 300)
+    Cap "settings-theme-builder" -AllowModal
+    Close-DialogHwnd $dlg
+    Close-AnyModal | Out-Null
+    if (Assert-MainWindowBack "the theme builder") { [void][UiSettle]::WaitStable([IntPtr]$script:hwnd, 3000, 300) }
+}
+
+# Record a Problem (#600) on the Data group's Diagnostics card, idle, from
+# its label down to Start Recording. Nothing is recorded: a recording
+# writes a file of the session, which no frame needs.
+function Capture-RecordProblemCard {
+    if (-not (Want "settings-record-problem")) { return }
+    Write-Host "[6.1.0] Settings: Record a Problem"
+    if (-not (Open-SettingsGroup "Data")) { Refuse-Shots @("settings-record-problem") "the Data group did not open"; return }
+    if ((Scroll-AnchorToTop -Anchor "Record a Problem" -TopPx 260) -and (Test-InFrame "Start Recording")) { Cap "settings-record-problem" }
+    else { Refuse-Shots @("settings-record-problem") "Record a Problem and its Start Recording button never fit one frame" }
+    ScrollContent -Clicks 90
+}
+
+# Holds a key down or lets it go, as the keyboard does: a Devices list adds
+# a row to the pick only while Ctrl or Shift is down (DevicesPage
+# DeviceList_SelectionChanged reads HeldModifiers.Now).
+if (-not ('CapKeys' -as [type])) {
+    Add-Type @'
+using System;
+using System.Runtime.InteropServices;
+public static class CapKeys {
+    [DllImport("user32.dll")] static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
+    public const byte Control = 0x11;
+    public static void Down(byte vk) { keybd_event(vk, 0, 0, UIntPtr.Zero); }
+    public static void Up(byte vk) { keybd_event(vk, 0, 2, UIntPtr.Zero); }
+}
+'@
+}
+
+# The Devices page's two #611 frames. devices-picked is the panel for
+# several devices: the DualSense, the Xbox GIP pad and the G29, picked with
+# Ctrl held, whose Used By chips read all on the Xbox controller (all three
+# are on it), some on the PlayStation controller (the DualSense alone) and
+# none on the rest, as the staging leaves them. devices-hidden is the Hidden
+# fold open at the list's end: two offline stand-ins are hidden with Hide
+# from List, the fold is opened through its expand pattern, the first is
+# picked so its panel shows Show in List, and both are put back after the
+# frame, so no later Devices frame shows them hidden. The fold's open state
+# is saved in the staged file's OpenCards, so it is closed again.
+$script:HiddenForFrame = @("Nintendo Wii Balance Board", "Nintendo Switch Joy-Con (R)")
+function Capture-DevicesPickAndHidden {
+    $wanted = @(@("devices-picked", "devices-hidden") | Where-Object { Want $_ })
+    if ($wanted.Count -eq 0) { return }
+    Write-Host "[6.1.0] Devices: several picked, and the Hidden fold"
+    if ((Want "devices-picked") -and $Only.Count -gt 0 -and -not $script:Staged) {
+        # The staging's assignments, written: the DualSense on the Xbox and
+        # PlayStation controllers, the Xbox GIP pad and the G29 on the Xbox
+        # one. Xbox is pad 0 and PlayStation pad 1 in creation order.
+        foreach ($a in @(@("DualSense Wireless Controller", 0, 0), @("DualSense Wireless Controller", 1, 1),
+                         @("Xbox Series X GIP", 0, 0), @("Logitech G29", 0, 0))) {
+            Ensure-DeviceAssigned -DeviceNamePart $a[0] -PadIndex $a[1] -SlotType $a[2] `
+                -XmlPath $PadForgeXml -ExePath $PadForgeExe | Out-Null
+        }
+        Start-Sleep -Milliseconds 2000
+        $script:uiaWin = [System.Windows.Automation.AutomationElement]::FromHandle([IntPtr]$script:hwnd)
+    }
+    Nav "Devices"; Start-Sleep -Milliseconds 800
+    if (Want "devices-picked") {
+        $picked = $false
+        $inFront = $false
+        if (Select-DeviceByName36 "DualSense Wireless Controller") {
+            # Ctrl goes to the window in front, so it is held only while
+            # PadForge's is.
+            [Win32]::ForceFG($script:hwnd)
+            $inFront = [Win32]::GetForegroundWindow() -eq [IntPtr]$script:hwnd
+            if (-not $inFront) { Write-Host "  !! PadForge is not in front, so no Ctrl is held for the pick" -ForegroundColor Red }
+        }
+        if ($inFront) {
+            [CapKeys]::Down([CapKeys]::Control)
+            try {
+                Start-Sleep -Milliseconds 200
+                $added = 0
+                foreach ($name in @("Xbox Series X GIP", "Logitech G29")) {
+                    $row = $null
+                    foreach ($it in (Find-AllSafe $script:uiaWin $li36)) {
+                        try { if ("$($it.Current.Name)" -like "*$name*") { $row = $it; break } } catch { }
+                    }
+                    if (-not $row) { Write-Host "  !! no '$name' row to add to the pick" -ForegroundColor Yellow; continue }
+                    try {
+                        $row.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).AddToSelection()
+                        $added++
+                        Start-Sleep -Milliseconds 400
+                    } catch { Write-Host "  !! '$name' would not join the pick: $($_.Exception.Message)" -ForegroundColor Yellow }
+                }
+            } finally {
+                [CapKeys]::Up([CapKeys]::Control)
+            }
+            Start-Sleep -Milliseconds 600
+            $picked = ($added -eq 2) -and [bool](Find-UIA -Name "3 devices selected")
+        }
+        if ($picked) { Cap "devices-picked" }
+        else { Refuse-Shots @("devices-picked") "the panel never read 3 devices selected for the DualSense, the Xbox GIP pad and the G29" }
+        # One device picked again, as every other Devices frame expects. A
+        # plain pick of a row the pick already holds leaves the pick as it
+        # was (DeviceList_SelectionChanged returns on a change that adds no
+        # row), so a row outside it is picked first.
+        Select-DeviceByName36 "Steam Controller" | Out-Null
+        Select-DeviceByName36 "DualSense Wireless Controller" | Out-Null
+        Close-DeviceFolds
+    }
+    if (Want "devices-hidden") {
+        $hidden = @()
+        foreach ($name in $script:HiddenForFrame) {
+            if (-not (Select-DeviceByName36 $name)) { continue }
+            $hide = Find-UIA -Aid "Devices_HideFromList"
+            try {
+                $hide.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+                $hidden += $name
+                Start-Sleep -Milliseconds 600
+            } catch { Write-Host "  !! '$name' would not hide" -ForegroundColor Yellow }
+        }
+        $fold = Find-UIA -Aid "Devices_Fold_Hidden"
+        $foldPattern = $null
+        try {
+            $foldPattern = $fold.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern)
+            $foldPattern.Expand()
+            Start-Sleep -Milliseconds 500
+        } catch { $foldPattern = $null }
+        # The fold's first row picked and brought into the list's view, so
+        # the fold and the panel's Show in List are in the frame.
+        $shown = $false
+        if ($foldPattern -and $hidden.Count -eq $script:HiddenForFrame.Count) {
+            $hiddenList = Find-UIA -Aid "Devices_List_Hidden"
+            $first = $null
+            try { $first = $hiddenList.FindFirst($TD, $li36) } catch { }
+            try {
+                $first.GetCurrentPattern([System.Windows.Automation.ScrollItemPattern]::Pattern).ScrollIntoView()
+                $first.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+                Start-Sleep -Milliseconds 800
+                $shown = (Test-InFrame "Hidden") -and [bool](Find-UIA -Aid "Devices_ShowInList")
+            } catch { }
+        }
+        if ($shown) { Cap "devices-hidden" }
+        else { Refuse-Shots @("devices-hidden") "the Hidden fold never showed $($script:HiddenForFrame -join ' and ') with one picked" }
+        # Both back in the list, and the fold closed. A row is found only
+        # while its fold is open. One left hidden is a state failure: the
+        # tail picks both rows by name (Capture-SourcePickerSet).
+        foreach ($name in $hidden) {
+            if ($foldPattern) { try { $foldPattern.Expand(); Start-Sleep -Milliseconds 300 } catch { } }
+            $back = $false
+            if (Select-DeviceByName36 $name) {
+                $show = Find-UIA -Aid "Devices_ShowInList"
+                try { $show.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke(); $back = $true; Start-Sleep -Milliseconds 600 }
+                catch { }
+            }
+            if (-not $back) {
+                $script:StateFailures += "'$name' stayed hidden from the Devices list after devices-hidden"
+                Write-Host "  !! '$name' stayed hidden from the Devices list" -ForegroundColor Red
+            }
+        }
+        if ($foldPattern) { try { $foldPattern.Collapse() } catch { } }
+        Select-DeviceByName36 "DualSense Wireless Controller" | Out-Null
+        Close-DeviceFolds
+        Set-DeviceListTop
+    }
 }
 
 # Map Key Lights (#557), opened from the first of this PC's lit keyboards
@@ -8831,6 +9145,10 @@ if ($Only.Count -gt 0) {
         Close-DeviceFolds
     }
 
+    # The 6.1.0 panel for several devices and the Hidden fold (#611). Checks
+    # Want, and writes the staging's assignments when the run has none.
+    Capture-DevicesPickAndHidden
+
     # The Remote Link, Head Tracking and Motion Server pages of Extras, whose
     # shots need SEVERAL anchors in one frame (Capture-ExtrasPages). The
     # Lightbar Mirrors shot left with its section (#494): the Razer Chroma,
@@ -8921,6 +9239,9 @@ if ($Only.Count -gt 0) {
         ScrollContent -Clicks 80
     }
     Capture-SettingsSearch
+    # The 6.1.0 theme builder and Record a Problem. Each checks Want.
+    Capture-ThemeBuilder
+    Capture-RecordProblemCard
 
     # The 5.0.0 recipes that need no slot staging. Each one checks Want
     # itself.
@@ -8946,6 +9267,8 @@ if ($Only.Count -gt 0) {
     Capture-MagnifierCard
     Capture-AutomationCard
     Capture-PluginsCard
+    # The 6.1.0 Touch Controller page and its Arrange window. Checks Want.
+    Capture-TouchControllerShots
 
     # Unscrolled whole-page shots.
     $pageTargets = @(
@@ -8992,6 +9315,9 @@ if ($Only.Count -gt 0) {
     # "no focused recipe" for this name.
     $psTabTargets = @(
         @{ Shot = "pad-audio";     Tab = "Audio" },
+        # The Touchpad section from its top, Swipe Haptics and Click
+        # Haptics (#622) among its cards, as the full run takes it.
+        @{ Shot = "pad-touchpad";  Tab = "Touchpad" },
         # Framed from the first card of the DSP chain (the anchor table).
         @{ Shot = "pad-audio-dsp"; Tab = "Audio"; Anchor = $true },
         # The touchpad's Momentum knobs under its mouse output's More row,
@@ -9571,6 +9897,9 @@ Close-DeviceFolds
 Set-DeviceListTop
 Cap "devices-facet-chips"
 Cap "devices"
+# The panel for several devices and the Hidden fold (#611), on the staged
+# assignments, before any slot's shots change them.
+Capture-DevicesPickAndHidden
 
 # ---- 4-12. Xbox slot (slot 0 -- macros/mappings/sticks/triggers/ff here) ----
 # A controller's page opens through its sidebar entry, found by the slot's
@@ -10047,6 +10376,8 @@ if (Open-SettingsGroup "General") { Cap "settings" } else { Refuse-Shots @("sett
 Capture-UpdatesCard
 # 18a-and. The search, on "notify".
 Capture-SettingsSearch
+# 18a-and-a. The theme builder (#591), opened from the Appearance card.
+Capture-ThemeBuilder
 # 18a-bis. The Input Engine card, in the Input group.
 Capture-InputEngineCard
 # 18a-ter. The 5.2.0 Novint Falcon and Keyboard Screens cards.
@@ -10100,6 +10431,8 @@ foreach ($sc in $settingsCards) {
     }
     if ($optionsOpened) { Set-HidHideOptions $false | Out-Null }
 }
+# Record a Problem on the Diagnostics card (#600).
+Capture-RecordProblemCard
 
 # Scroll back up
 ScrollContent -Clicks 90
@@ -10500,6 +10833,8 @@ Capture-CrosshairCard
 Capture-MagnifierCard
 Capture-AutomationCard
 Capture-PluginsCard
+# The 6.1.0 Touch Controller page and its Arrange window (#599).
+Capture-TouchControllerShots
 
 # The Pair dialog, every family it offers (Capture-PairDialog).
 Capture-PairDialog

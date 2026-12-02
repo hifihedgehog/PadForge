@@ -143,7 +143,7 @@ The mapping grid uses Valve's names. Buttons are A, B, X, Y, L1, R1, L3, Steam, 
 |---|---|---|---|
 | Center buttons | View, Menu, Quick Access | Back, Start | View, Menu, Quick Access |
 | Rear buttons | R4, L4, R5, L5 | Left Grip, Right Grip | R4, L4, R5, L5 |
-| D-Pad | POV hat | POV hat, which the pad reports from the left trackpad's four click zones | Four discrete buttons |
+| D-Pad | POV hat | POV hat, from a click of the left trackpad, with diagonals when the thumb sits between two arms of the cross | Four discrete buttons |
 | Right stick | Real stick | The right trackpad, ridden as a stick | Real stick |
 | Touch sensors | Left Stick Touch, Right Stick Touch | None | Left Stick Touch, Right Stick Touch, Left Grip Touch, Right Grip Touch |
 

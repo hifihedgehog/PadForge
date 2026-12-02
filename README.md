@@ -64,7 +64,7 @@ PadForge is for sim racers running wheels in games that only understand Xbox con
 - Click Haptics plays a click when a touchpad is pressed in and again when it is let go, on the Steam Controller from either year, the Steam Deck, SInput pads, the DualSense and the DualShock 4 ([#622](https://github.com/hifihedgehog/PadForge/issues/622)).
 - The polling rate comes in eight levels, from Power saver at 125 Hz to Maximum at 10,000 Hz, with a custom rate from 60 to 10,000 Hz. A settings file with no rate has the PC timed when the engine first starts, and PadForge picks the fastest level up to Responsive, 1,000 Hz, at which its passes take at most 0.5% of the whole processor. Pick again times it again.
 - The engine does less while PadForge's window is hidden. A keyboard, mouse, touchpad or microphone that nothing uses is not read, and the mice are not listened to while none is read. A plain Xbox controller whose devices have not moved keeps its last pass's mapping, which is what the pass would have written. PadForge also asks Windows not to slow it while its window is in the background.
-- On a PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, Windows refuses the driver packages PadForge signs for the DualShock 3 and the vendor USB controllers its SDL build reads. PadForge now binds those to Windows' own WinUSB driver instead, and taking the device back undoes it. No DualShock 3 has run this on ARM64 yet. Clone Xbox 360 receivers, the Guitar Hero Live dongle, and keyboards and mice taken with Use Only in PadForge have no such route.
+- On a PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, Windows refuses the driver packages PadForge signs for the DualShock 3 and the vendor USB controllers its SDL build reads. PadForge now binds those to Windows' own WinUSB driver instead. For a vendor controller, Restore the Windows Driver on its row undoes that, and for a DualShock 3, uninstalling BthPS3 in Settings does. No DualShock 3 has run this on ARM64 yet. Clone Xbox 360 receivers, the Guitar Hero Live dongle, and keyboards and mice taken with Use Only in PadForge have no such route.
 - Fixes. A DualShock 3 paired over Bluetooth connects again after a DualShock 4 or a DualSense has connected, with no restart of PadForge (discussion [#602](https://github.com/hifihedgehog/PadForge/discussions/602)).
 - Bundled: HIDMaestro 2.4.2, and BthPS3 3.2.1.
 
@@ -470,7 +470,7 @@ Press two opposite keys together and SOCD cleaning decides what the Keyboard & M
 
 ### Turn the DualSense pad into a mouse, a stick, or a D-pad.
 
-A Touchpad card in the Motion & Touch section of every slot whose source carries a touchpad surface (DualSense, DualSense Edge, DS4, Steam Controller, Steam Deck, Steam Controller 2026, Web Controller, on-screen Touchpad Overlay, Windows Precision Touchpad). Map a finger to mouse X/Y with per-axis sensitivity and invert, and pick a Response: Simple, or a Trackpad curve that moves the cursor the way a laptop touchpad does. Anchor a virtual analog stick where your finger lands. Drop a wedge-thresholded D-pad on top. The gesture stack covers 4-way and 8-way swipes, taps, longpress, pinch, rotate, two- to five-finger gestures, and shape templates (Square, Triangle, Z, Checkmark, and Circle in either direction). Pressure-sensitive pads expose per-finger pressure as mapping sources, and swipe haptics tick the pad as your finger travels. Every toggle saves per pad per slot.
+A Touchpad card in the Motion & Touch section of every slot whose source carries a touchpad surface (DualSense, DualSense Edge, DS4, Steam Controller, Steam Deck, Steam Controller 2026, Web Controller, on-screen Touchpad Overlay, Windows Precision Touchpad). Map a finger to mouse X/Y with per-axis sensitivity and invert, and pick a Response: Simple, or a Trackpad curve that moves the cursor the way a laptop touchpad does. Anchor a virtual analog stick where your finger lands. Drop a wedge-thresholded D-pad on top. The gesture stack covers 4-way and 8-way swipes, taps, longpress, pinch, rotate, two- to five-finger gestures, and shape templates (Square, Triangle, Z, Checkmark, and Circle in either direction). Pressure-sensitive pads expose per-finger pressure as mapping sources, and swipe haptics tick the pad as your finger travels. Click Haptics plays a click when the pad is pressed in and another when it is let go, on a Steam Controller of either year, a Steam Deck, an SInput pad, a DualSense or a DualShock 4. Every toggle saves per pad per slot.
 
 ![The Touchpad card](screenshots/touchpad.jpg)
 
@@ -482,9 +482,9 @@ Drop a Text Block into a macro's action sequence and it types out plain text, on
 
 ### A menu cell that runs a macro, drawn with your icons.
 
-A slot's radial and grid menus put a page of actions under one button, and a cell can run a macro instead of pressing a button. The icons are yours to supply: an icon package is one zip of PNG, JPG, BMP, or GIF images with a `.pficons` extension, added from the Icon Packages card in the Macros & Menus section. PadForge reads straight from the file and never unpacks it, so keeping a package next to `PadForge.exe` keeps the setup portable. SVG is not read.
+A slot's radial and grid menus put a page of actions under one button, and a cell can run a macro instead of pressing a button. **Opens With** takes any input on the slot's devices, a touchpad gesture or a menu cell included, or two held together. **Opens On** sets the press that opens and closes the menu: as it goes down, as it is let go, while it is held, a long or short press, or one, two or three presses. **Steer With** then moves the highlight, and with Opens With empty it opens the menu too. The icons are yours to supply: an icon package is one zip of PNG, JPG, BMP, or GIF images with a `.pficons` extension, added from the Icon Packages card in the Macros & Menus section. PadForge reads straight from the file and never unpacks it, so keeping a package next to `PadForge.exe` keeps the setup portable. SVG is not read.
 
-A menu can also be a hotbar, Steam Input's: one row of cells that one input shows and hides, two step through and a fourth fires, with Steam's fire modes and its Wrap Around, Hide After Firing and Re-Center Each Time switches.
+A menu can also be a hotbar, Steam Input's: one row of cells that one input, or two held together, shows and hides, two step through and a fourth fires, with Steam's fire modes and its Wrap Around, Hide After Firing and Re-Center Each Time switches.
 
 ### Type with the controller.
 
@@ -655,9 +655,15 @@ No phone handy? Turn on **Touchpad Overlay** from Extras. A transparent on-scree
 
 ### Extras: every optional feature, one tile each.
 
-The web controller is one of twelve extras. The Extras page lists them as tiles in three groups. **More Ways to Play** holds Web Controller, Head Tracking, Game Telemetry and Twitch Chat. **Send It Elsewhere** holds Remote Link, Motion Server and Game Mods. **On Screen** holds Overlays, Touchpad Overlay, Screen Overlay, Crosshair and Magnifier. A tile has the extra's name, one line on what it does, its switch and its state, and a click opens the extra's own page. Each stays out of the way until you turn it on, and the ones that are on show on Home under **Extras in Use**.
+The web controller is one of fifteen extras. The Extras page lists them as tiles in four groups. **More Ways to Play** holds Web Controller, Head Tracking, Game Telemetry and Twitch Chat. **Send It Elsewhere** holds Remote Link, Motion Server and Game Mods. **On Screen** holds Overlays, Touchpad Overlay, Touch Controller, Screen Overlay, Crosshair and Magnifier. **With Other Programs** holds Automation and Plugins. A tile has the extra's name, one line on what it does, its switch and its state, and a click opens the extra's own page. Each stays out of the way until you turn it on, and the ones that are on show on Home under **Extras in Use**.
 
 ![The Extras page](screenshots/extras-catalog.jpg)
+
+### A controller on your touch screen.
+
+The Touch Controller draws a pad you build over the game on a touch screen. A tablet, a handheld or a touch monitor becomes a controller, and the pad is the Touch Controller row on the Devices page, mapped like any controller. **New Pad** starts from Full Gamepad, Racing Pad, Handheld Pad or Touch Area and opens **Arrange** on the screen the pad plays on. Place buttons, sticks, triggers, D-pads and a touch area with a finger or the mouse, round or pill-shaped, on a grid if you like. **Auto-Fit** fits the pad to the screen from the arrangement made for the other way of holding it. Sticks float or stay fixed, a D-pad reads eight ways or four, and **Labels** can follow the mapping, in the glyphs of the controller each control is mapped to.
+
+A thumb that slides from one button onto another presses the second. **Press Sound** and **Press Rumble** answer each press, the rumble on the rumble devices of the same virtual controller, such as a handheld's built-in pad. The pad can fade after a while untouched, and while another device on the same virtual controller sends input. **Hide From Recordings** keeps it on the screen and out of screenshots, recordings and streams. Each profile keeps its own pad, and Toggle Touch Controller, Show Touch Controller Pad and Touch Controller (While Held) are macro steps. The pad shows over windowed and borderless games. A game in exclusive full screen hides it. See [Touch Controller](https://padforge.org/docs/features/touch-controller/).
 
 ### The controller is on the other PC. The game doesn't care.
 
@@ -715,7 +721,9 @@ Record a Problem in Settings keeps everything a developer needs in one zip: sett
 
 ### Polling from 60 to 10,000 Hz.
 
-**Polling Rate** in Settings sets how many times a second the engine reads every device and updates the virtual controllers: any rate from 60 to 10000 Hz, 1000 by default. A higher rate uses more processor time. Windows wakes the engine at most 2000 times a second on a PC whose timer ticks every 0.5 ms, and 1000 times on one whose timer ticks every millisecond, so a higher rate runs several passes at each wake. Above 1000 Hz, what a game reads from a virtual controller whose frames carry a clock has not been measured.
+**Polling Rate** in Settings sets how many times a second the engine reads every device and updates the virtual controllers. Eight levels run from Power saver at 125 Hz through Light, Balanced, Responsive at 1000 Hz, Fast, Faster and Fastest to Maximum at 10000 Hz, and Custom rate takes any rate from 60 to 10000 Hz. A settings file with no rate has the PC timed when the engine first starts: PadForge picks the fastest level up to Responsive at which its passes take at most 0.5% of the whole processor, and tags that level "Picked for this PC". **Pick again** times it again. A profile can carry its own rate from the same list. A higher rate uses more processor time. Windows wakes the engine at most 2000 times a second on a PC whose timer ticks every 0.5 ms, and 1000 times on one whose timer ticks every millisecond, so a higher rate runs several passes at each wake. Above 1000 Hz, what a game reads from a virtual controller whose frames carry a clock has not been measured.
+
+While PadForge's window is hidden, the engine skips work that reaches nothing. A keyboard, mouse, touchpad or microphone that no controller, macro, menu or setting uses is not read, and the mice are not listened to while none is read. A plain Xbox controller whose devices have not moved since its last pass keeps that pass's mapping, which is what running it again would write. Every device is read while the window shows or a program is connected through Automation, and a device Remote Link shares is always read. PadForge also asks Windows not to slow its engine while the window is in the background.
 
 ### The web controller over plain HTTP, and your menus on the phone.
 
@@ -761,9 +769,13 @@ Home shows them all. Each virtual controller has a card with a picture of its co
 
 The Devices page lists every device by kind, Gamepad, Joystick, Wheel, Keyboard, Mouse and Other, with the connected ones first. A device's panel shows its picture, its link and its battery, then **Used By**, **Test Inputs**, a **Settings** card and **Details**.
 
+Ctrl+click and Shift+click pick several devices. They drag onto a controller in the sidebar together, and their panel shows Used By for all of them, **Hide from List**, **Copy Details** and **Remove Devices**. Hide from List moves a device you never use to a Hidden fold at the end of the list, and the device keeps working for its controllers, macros, scripts and recordings. On a controller's page, the X beside a device under **Driven by** takes it off that controller after a question.
+
 ### The PlayStation 3 pad, wired or wireless.
 
 Plug a DualShock 3 in over USB and PadForge binds it with WinUSB on the spot, no manual driver dance. To go wireless, open the Devices page and pair it over Bluetooth. PadForge installs a signed BthPS3 driver on demand, and the radio keeps working for everything else. Sixaxis motion runs through the gyro pipeline, and the ten pressure axes, rumble, the player LED, and battery all report. Remove the pad from the Devices page and PadForge tears the pairing down behind it. It has its own 3D model and 2D art, and since its gyro measures yaw only, Pitch and Roll Simulation fills pitch and roll from the accelerometer. The DualShock 3 (SIXAXIS): Full preset hands its pressure to games the way PCSX2 and RPCS3 read it.
+
+On a PC that enforces Code Integrity, such as an ARM64 Surface with Memory integrity on, Windows refuses the WinUSB package PadForge signs for the pad. PadForge then binds it to Windows' own WinUSB driver, and uninstalling BthPS3 from the Drivers group in Settings undoes that. The vendor USB controllers PadForge's SDL build reads take the same route, except clone Xbox 360 receivers and the Guitar Hero Live dongle, which need Windows' Xbox 360 driver. No DualShock 3 has run this fallback on ARM64 yet.
 
 ![Pair a DualShock 3](screenshots/ds3-pair.jpg)
 
@@ -809,7 +821,7 @@ The Screen Overlay extra shows what a keyboard screen shows, a picture, a timer,
 
 ### A keyboard or mouse for PadForge alone.
 
-Use Only in PadForge on a USB keyboard's or mouse's row moves it to Windows' WinUSB driver, so it stops typing or moving the pointer in every other program, and its keys and buttons reach only your mappings and macros: a second keyboard becomes a macro pad. A laptop's precision touchpad works the same way while PadForge runs, through HidHide. A 15-second Keep prompt gives the device back to Windows unless you keep it, and its row restores the Windows driver at any time. The switch and its restore have run on one keyboard and one mouse, and no key or button read through PadForge has been confirmed yet.
+Use Only in PadForge on a USB keyboard's or mouse's row moves it to Windows' WinUSB driver, so it stops typing or moving the pointer in every other program, and its keys and buttons reach only your mappings and macros: a second keyboard becomes a macro pad. A laptop's precision touchpad works the same way while PadForge runs, through HidHide. A 15-second Keep prompt gives the device back to Windows unless you keep it, and its row restores the Windows driver at any time. On a PC that enforces Code Integrity, where Windows refuses PadForge's package, a keyboard or mouse cannot be taken. The switch and its restore have run on one keyboard and one mouse, and no key or button read through PadForge has been confirmed yet.
 
 ### SInput pads, in and out.
 
@@ -833,7 +845,7 @@ Each device's panel shows how SDL reads it, under what name and ID, and where it
 
 ## PadForge vs other controller mappers
 
-Comparison reflects each tool's shipping release as of July 2026, with the rows added for 4.4.0 re-checked in September 2026 and x360ce's column re-read in November 2026 against the release notes of its v4.18 through v4.30. Verified against each project's own docs and source: x360ce v4.30.63.0 (Nov 2026), XOutput v3.32 (archived and deprecated Dec 2024), reWASD v9.4.0 (May 2026), ds4windowsapp/DS4Windows v3.5 (Feb 2026), and Steamworks Documentation (Action Set Layers / Activators / Mode Shifting / Input Source Modes). ⚠ means the feature exists but is limited or unverified at the level of detail PadForge implements it.
+Comparison reflects each tool's shipping release as of July 2026, with the rows added for 4.4.0 re-checked in September 2026 and x360ce's column re-read in November 2026 against the release notes of its v4.18 through v4.32. Verified against each project's own docs and source: x360ce v4.32.25.0 (Nov 2026), XOutput v3.32 (archived and deprecated Dec 2024), reWASD v9.4.0 (May 2026), ds4windowsapp/DS4Windows v3.5 (Feb 2026), and Steamworks Documentation (Action Set Layers / Activators / Mode Shifting / Input Source Modes). ⚠ means the feature exists but is limited or unverified at the level of detail PadForge implements it.
 
 <details>
 <summary><b>Feature by feature</b></summary>
@@ -843,7 +855,7 @@ Comparison reflects each tool's shipping release as of July 2026, with the rows 
 | Free | ✅ | ✅ | ✅ | $9.99+ | ✅ | ✅ |
 | Source available | ✅ CC BY-NC-SA | ✅ | ✅ archived | ❌ | ✅ | ❌ |
 | Works outside Steam | ✅ | ✅ | ✅ | ✅ | ✅ | only via Add Non-Steam Game |
-| Actively developed | ✅ 2026 | ✅ v4.30 (Nov 2026) | deprecated 2024 | ✅ v9.4 (2026) | ✅ v3.5 (Feb 2026) | ✅ |
+| Actively developed | ✅ 2026 | ✅ v4.32 (Nov 2026) | deprecated 2024 | ✅ v9.4 (2026) | ✅ v3.5 (Feb 2026) | ✅ |
 | Xbox 360 virtual output | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Xbox One / Series virtual output | ✅ | ❌ | ❌ | ✅ Xbox One | ❌ | ❌ |
 | DualShock 4 virtual output | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ |
@@ -872,7 +884,7 @@ Comparison reflects each tool's shipping release as of July 2026, with the rows 
 | Controller speaker audio (DualSense / DualShock 4) | ✅ mirror Windows audio + macro sounds, USB / BT | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Touchpad: joystick / D-pad / mouse + gesture engine | ✅ joystick (anchor-relative), wedge D-pad, per-axis mouse (sensitivity + invert), in-box gestures (4-way / 8-way swipes, taps, longpress, pinch, rotate, two- to five-finger), shape templates (Circle in either direction, Square, Triangle, Z, Checkmark), custom recorded shapes | ❌ | ❌ | ⚠ touchpad-as-mouse / -as-stick + click, no gesture engine | ⚠ touchpad-as-mouse + four-direction Touchpad Swipe bindings | ⚠ joystick / D-pad / mouse / touch menu, no multi-finger or shape recognition |
 | HID PID 1.0 force feedback (wheels) | ✅ | ✅ constant + periodic (DirectInput) | ⚠ basic passthrough only | ❌ | ❌ | ❌ |
-| Native wheel FFB protocol (Logitech / Fanatec / Thrustmaster) | ✅ + rotation range, centering by spring or a car's steering model, RPM LEDs | ⚠ Logitech wheel range and a centering spring with a Car list (v4.21+) | ❌ | ❌ | ❌ | ❌ |
+| Native wheel FFB protocol (Logitech / Fanatec / Thrustmaster) | ✅ + rotation range, centering by spring or a car's steering model, RPM LEDs | ⚠ Logitech wheel range and a centering spring with a Car list (v4.21+), soft lock, telemetry-driven centering and Logitech RPM LEDs (v4.31) | ❌ | ❌ | ❌ | ❌ |
 | DSU / Cemuhook motion server (Cemu, Dolphin, Yuzu, Ryujinx) | ✅ | ❌ | ❌ | ✅ port 26760 | ✅ | ❌ |
 | Phone as controller | ✅ in-browser, no app install, up to 16 phones at once, touchpad layout included | ❌ | ❌ | ⚠ reWASD Mobile app (one phone, no touchpad layout) | ❌ | ❌ |
 | Share a controller with another PC's games over a network | ✅ Remote Link, LAN or internet by code, both directions, feedback returns | ❌ | ❌ | ❌ | ❌ | ❌ |
@@ -1182,7 +1194,7 @@ Flydigi Enhanced Protocol, Read Logitech G-Keys, Read Analog Keyboards and Read 
 
 ### Settings
 ![Settings](screenshots/settings.jpg)
-Five groups and a search box. General: Language (112 languages, switched live with no restart, laid out right to left for Arabic, Persian, Urdu, and Central Kurdish, and drawn in the Aurebesh alphabet for Galactic Basic), Theme (System Default, Light and Dark, ten starter themes, and the theme files you add or build), Start at Login, Minimize to System Tray, and Updates. Input: the Input Engine with its Polling Rate (60 to 10000 Hz), Assignment Prompts and Battery Alerts. Hardware: Hardware Support. Drivers: one list with a status and a button each for HidHide, HIDMaestro, BthPS3 Bluetooth, Windows MIDI Services, and SteamVR, and HidHide Options with the Hide Devices from Games switch for every device. Data & Privacy: Community Configs, the settings file and Diagnostics.
+Five groups and a search box. General: Language (112 languages, switched live with no restart, laid out right to left for Arabic, Persian, Urdu, and Central Kurdish, and drawn in the Aurebesh alphabet for Galactic Basic), Theme (System Default, Light and Dark, ten starter themes, and the theme files you add or build), Start at Login, Minimize to System Tray, and Updates, with Update Now for the controller database. Input: the Input Engine with its Polling Rate (eight levels from 125 to 10000 Hz, or a custom rate from 60), Assignment Prompts and Battery Alerts. Hardware: Hardware Support. Drivers: one list with a status and a button each for HidHide, HIDMaestro, BthPS3 Bluetooth, Windows MIDI Services, and SteamVR, and HidHide Options with the Hide Devices from Games switch for every device. Data & Privacy: Community Configs, the settings file and Diagnostics, with Record a Problem.
 
 ### Settings search
 ![The Settings search box with a result](screenshots/settings-search.jpg)
@@ -1190,7 +1202,7 @@ Type in the search box at the top of Settings and the settings that match show, 
 
 ### Input Engine
 ![The Input Engine card in Settings](screenshots/settings-input-engine.jpg)
-Auto-Start Engine on Launch, Continue Polling When Window Loses Focus, the Polling Rate in Hz and the Inactivity Timeout.
+Auto-Start Engine on Launch, Continue Polling When Window Loses Focus, the Polling Rate's levels with the one picked for this PC and Pick again, and the Inactivity Timeout.
 
 ### Keyboard screens
 ![Keyboard Screens in Settings, under Hardware](screenshots/settings-keyboard-screens.jpg)
@@ -1224,7 +1236,8 @@ Checks GitHub 20 seconds after launch and every 12 hours. Install and Restart re
 
 - PadForge runs elevated so it can install and manage the HIDMaestro driver. Non-elevated games still read the virtual controllers normally.
 - HidHide's device hiding is machine-wide, not per-game.
-- A game in exclusive full screen hides the crosshairs and the magnifier's lens and spotlight. Run it windowed or borderless.
+- A game in exclusive full screen hides the crosshairs, the magnifier's lens and spotlight, and the Touch Controller's pad. Run it windowed or borderless.
+- On a PC that enforces Code Integrity, a DualShock 3 or a vendor USB controller goes on Windows' own WinUSB driver, and no DualShock 3 has run that on ARM64 yet. Clone Xbox 360 receivers, the Guitar Hero Live dongle, and keyboards and mice for Use Only in PadForge have no route there.
 - No wheel has run Vehicle mode centering or the Release Test, and no Flydigi Apex pad and no SInput pad has run against PadForge. Their sections above say what each was checked against.
 - MIDI runs on Windows MIDI Services where it is available: the API built into Windows, or a Windows MIDI Services runtime, which PadForge installs from Settings on Windows 11 24H2 or later. Where neither runs, as on Windows 10, on Windows 11 before 24H2 or in Legacy API mode, PadForge uses the legacy MIDI API, which cannot create a port. Each MIDI slot then sends to an existing port picked on its page, and MIDI input opens only the devices assigned to a slot.
 
@@ -1247,7 +1260,9 @@ A few features wait on their vendors, because an ARM64 program can load ARM64 li
 | VR headset and controllers through SteamVR | Not available. PadForge loads SteamVR's win64 library |
 | Logitech LIGHTSYNC, OpenXR headset input | Only if the vendor's software installs an ARM64 engine or runtime |
 
-Until 6.0 the ARM64 build's virtual controllers did not work with HIDMaestro. HIDMaestro 2.3.0 runs every one of its profiles on Windows 11 on ARM64, and PadForge 6.0 was tested on a Surface Pro with a Snapdragon X2 Plus: a DualSense over Bluetooth drove an Xbox virtual controller, hidden from games through HidHide. The DualShock 3 Bluetooth driver, Vosk voice recognition and Xbox Elite paddles have not run on an ARM64 PC. If anything does not work on your ARM64 PC, tell us right away ([Community](#community)).
+Until 6.0 the ARM64 build's virtual controllers did not work with HIDMaestro. HIDMaestro 2.3.0 runs every one of its profiles on Windows 11 on ARM64, and PadForge 6.0 was tested on a Surface Pro with a Snapdragon X2 Plus: a DualSense over Bluetooth drove an Xbox virtual controller, hidden from games through HidHide. The DualShock 3 Bluetooth driver, Vosk voice recognition and Xbox Elite paddles have not run on an ARM64 PC.
+
+Where Windows enforces Code Integrity, as on a Surface with Memory integrity on, it refuses the WinUSB packages PadForge signs for a DualShock 3 on USB and for the vendor USB controllers its SDL build reads. PadForge then binds them to Windows' own WinUSB driver. No DualShock 3 has run this on ARM64 yet. If anything does not work on your ARM64 PC, tell us right away ([Community](#community)).
 
 ### Drivers
 

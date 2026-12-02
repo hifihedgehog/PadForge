@@ -31,7 +31,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheTables_AreOpenRgbsAtThePinnedCommit()
         {
-            Assert.Equal("6b681e3c3769755e20d0a89759abf38719d1d76f", WootingLayouts.OpenRgbCommit);
+            Assert.Equal("252dbed47ffdca6e8d47eec5800e28180091f09b", WootingLayouts.OpenRgbCommit);
             // The cells of each matrix map that are not NA
             // (RGBController_WootingKeyboard.cpp:23-30, 179-186, 311-318,
             // 443-449 and 539-545).

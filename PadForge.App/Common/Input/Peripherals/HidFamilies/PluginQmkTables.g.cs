@@ -9,7 +9,7 @@ namespace PadForge.Common.Input.Peripherals.HidFamilies
     {
         internal const string QmkPluginsCommit = "d476c65e8acb0ed1034b5343ecca368c6724aa2c";
         internal const string KeychronFirmwareCommit = "57e682caa0a821e6de1b589e6f983f266151ab02";
-        internal const string QmkFirmwareCommit = "80973aa0b5413e9a5bbbf9293507f39e870f9aa3";
+        internal const string QmkFirmwareCommit = "261e936c14c7b732a2fd6c9bd2a5ac4f405a987f";
 
         internal static readonly PluginQmkBoard[] Boards =
         {

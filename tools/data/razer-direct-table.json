@@ -15,7 +15,7 @@
    "openrgb_557": "c6fc8016"
   },
   "counts": {
-   "rows": 273,
+   "rows": 274,
    "disagreements": 180
   },
   "reader_check": {
@@ -110,7 +110,8 @@
    "plan.claim and plan.paint carry storage byte 00. The reference frame, with the storage byte the reference writes and its transaction ID, is under openrazer.zones[].frames.",
    "Line numbers refer to the revisions named under sources.",
    "The rows 00A4, 00E2 and 00E3 were added for #557 from OpenRGB c6fc8016 and openrazer 477f4d6d; their cites name those revisions.",
-   "The rows 0068, 0069, 007E, 0093, 00E7, 00E8, 0215, 02B3, 02B4, 02D2, 02D4, 02E4, 0517, 0518, 0532, 054A, 0C00-0C08, 0F03-0F52 were added for #557's second part from OpenRGB c6fc8016 and openrazer 477f4d6d."
+   "The rows 0068, 0069, 007E, 0093, 00E7, 00E8, 0215, 02B3, 02B4, 02D2, 02D4, 02E4, 0517, 0518, 0532, 054A, 0C00-0C08, 0F03-0F52 were added for #557's second part from OpenRGB c6fc8016 and openrazer 477f4d6d.",
+   "The row 00F1 was added for the 6.1.0 prep from OpenRGB 252dbed4 and openrazer 8523c5e3. Its cites name those revisions."
   ]
  },
  "devices": {
@@ -104318,6 +104319,96 @@
      "tx": 255,
      "rows": 1,
      "cols": 9,
+     "led": 0
+    }
+   },
+   "others": {}
+  },
+  "00F1": {
+   "pid": "00F1",
+   "list": "mouse",
+   "name_openrazer": "MOUSE_DOCK_V2_PRO",
+   "name_openrgb": "Razer Mouse Dock V2 Pro",
+   "name": "Razer Mouse Dock V2 Pro",
+   "windows_collection": {
+    "source": "OpenRGB detector",
+    "candidates": [
+     {
+      "interface": 3,
+      "usage_page": 12,
+      "usage": 1,
+      "cite": "RazerControllerDetect.cpp:479",
+      "note": "openrazer sends its reports to index 03 (razeraccessory_driver.c:41-43)"
+     }
+    ]
+   },
+   "reply_wait_us": 31000,
+   "reply_wait_source": "RAZER_NEW_DEVICE_WAIT_US, razeraccessory_driver.c:41-43 and razeraccessory_driver.h:41",
+   "hardware_report": "",
+   "plan": {
+    "alternates": [],
+    "notes": [
+     "openrazer paints this dock with its custom frame and no device-mode report (razeraccessory_driver.c:1215-1218), as OpenRGB does",
+     "OpenRGB sends every product the paired-device read, and a receiver's answer lists the devices paired to it (RazerControllerDetect.cpp:42-82). This dock is one: Razer sells it with a HyperSpeed transceiver built in"
+    ],
+    "method": "ext_matrix",
+    "tx": 255,
+    "leds": [
+     0
+    ],
+    "zones": [
+     "all"
+    ],
+    "source": "openrgb",
+    "claim": [],
+    "paint": [
+     "0F/03 [00 00 00 00 07 (R G B)x8]",
+     "0F/02 [00 00 08] size 0C"
+    ],
+    "cite_openrgb": "RazerDevices.cpp:9455-9482 (EXTENDED, ID FF, LED 00, 1x8), RazerController.cpp:207-258, 794-811 and 932-941",
+    "cite_openrazer": "razeraccessory_driver.c:367-370, 657-660 and 1215-1218 (ID FF, ZERO_LED), accessory.py RazerMouseDockV2Pro MATRIX_DIMS [1, 8]",
+    "handback_fallback": [
+     "0F/02 [00 00 03 00 00 00]"
+    ],
+    "handback_fallback_source": "OpenRGB Spectrum Cycle mode, RazerController.cpp:1908-1912 and 973-982, and openrazer razeraccessory_driver.c:367-370",
+    "no_spectrum_attribute": false,
+    "probe": {
+     "frame": "00/BF [] size 50",
+     "openrazer_tx": null,
+     "source": "OpenRGB paired-device read (RazerController.cpp:1276-1309)"
+    },
+    "method_text": "extended matrix frame (0F/03 rows, then 0F/02 effect 08)",
+    "color": true,
+    "storage_byte": 0,
+    "handback_read": "0F/82 [01 00] size 0C",
+    "tx_alternates": [],
+    "frame_dims": {
+     "rows": 1,
+     "cols": 8
+    },
+    "paint_mode": "frame"
+   },
+   "disagreements": [],
+   "confidence": "both agree",
+   "openrazer": {
+    "rev": "8523c5e3",
+    "driver": "razeraccessory_driver.c",
+    "macro": "USB_DEVICE_ID_RAZER_MOUSE_DOCK_V2_PRO",
+    "matrix_dims": [
+     1,
+     8
+    ],
+    "tx": 255
+   },
+   "openrgb": {
+    "rev": "252dbed4",
+    "entry": {
+     "name": "Razer Mouse Dock V2 Pro",
+     "line": 9463,
+     "matrix_type": "EXTENDED",
+     "tx": 255,
+     "rows": 1,
+     "cols": 8,
      "led": 0
     }
    },

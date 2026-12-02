@@ -22,7 +22,10 @@ namespace PadForge.Common.Input.Peripherals
         /// mouse paired to it (RazerDevices.h:278, RazerControllerDetect.cpp:42-82),
         /// the Mamba Hyperflux 0069, the Naga Classic 0093 and the Naga Pro V3,
         /// 00E7 wired and 00E8 wireless (RazerControllerDetect.cpp:399, 402,
-        /// 411-412).</summary>
+        /// 411-412). The 6.1.0 prep added the Mouse Dock V2 Pro, 00F1, a
+        /// receiver too, with HyperSpeed built in, which openrazer lists in
+        /// accessory.py as it lists the Mouse Dock Pro (RazerDevices.h:279
+        /// at 252dbed4, accessory.py at 8523c5e3).</summary>
         internal static readonly ushort[] RazerMice =
         {
             0x0013, 0x0015, 0x0016, 0x001F, 0x0020, 0x0024, 0x0025, 0x0029, 0x002E, 0x002F,
@@ -37,6 +40,7 @@ namespace PadForge.Common.Input.Peripherals
             0x00B6, 0x00B7, 0x00B8, 0x00B9, 0x00BE, 0x00BF, 0x00C0, 0x00C1, 0x00C2, 0x00C3,
             0x00C4, 0x00C5, 0x00C7, 0x00C8, 0x00CB, 0x00CC, 0x00CD, 0x00D0, 0x00D1, 0x00D3,
             0x00D4, 0x00D6, 0x00D7, 0x00A4, 0x00E2, 0x00E3, 0x0069, 0x0093, 0x00E7, 0x00E8,
+            0x00F1,
         };
 
         /// <summary>Every USB_PID in openrazer keyboards.py, the keypads

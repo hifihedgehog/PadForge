@@ -2,9 +2,9 @@
 //
 // One row for each Razer product ID in PeripheralProductIds, from the research
 // table of #494 (razer-direct-table.json), which was read out of openrazer 477f4d6d
-// and OpenRGB 01bd77c, with the rows of #557 read out of OpenRGB c6fc8016. 273 rows, 221 of them
+// and OpenRGB 01bd77c, with the rows of #557 read out of OpenRGB c6fc8016. 274 rows, 222 of them
 // with a color path: 135 extended matrix, 65 standard matrix, 11 classic LED, 7
-// extended one-row frame, 2 mouse extended matrix, 1 extended matrix frame. The
+// extended one-row frame, 2 mouse extended matrix, 2 extended matrix frame. The
 // comment on a row says how far the two projects agree on it.
 
 using System.Collections.Generic;
@@ -154,6 +154,7 @@ namespace PadForge.Common.Input.Peripherals
             new() { ProductId = 0x00E3, Name = "Razer Basilisk V4 Pro (Wireless)", Family = RazerFamily.Extended, TransactionId = 0x1F, Leds = Ids(0x00), SpectrumLeds = Ids(0x00), Probe = RazerProbe.RegionList, ReplyWaitUs = 31000, Collections = Interface3Consumer }, // OpenRGB only
             new() { ProductId = 0x00E7, Name = "Razer Naga Pro V3 (Wired)", Family = RazerFamily.Extended, TransactionId = 0x1F, Leds = Ids(0x00), SpectrumLeds = Ids(0x00), Probe = RazerProbe.RegionList, ReplyWaitUs = 31000, Collections = AnyInterfaceGeneric3 }, // OpenRGB only
             new() { ProductId = 0x00E8, Name = "Razer Naga Pro V3 (Wireless)", Family = RazerFamily.Extended, TransactionId = 0x1F, Leds = Ids(0x00), SpectrumLeds = Ids(0x00), Probe = RazerProbe.RegionList, ReplyWaitUs = 31000, Collections = AnyInterfaceGeneric3 }, // OpenRGB only
+            new() { ProductId = 0x00F1, Name = "Razer Mouse Dock V2 Pro", Family = RazerFamily.ExtendedMatrix, TransactionId = 0xFF, Leds = Ids(0x00), SpectrumLeds = Ids(0x00), Rows = 1, Columns = 8, Probe = RazerProbe.PairedDevices, ReplyWaitUs = 31000, Collections = Interface3Consumer }, // both agree
             new() { ProductId = 0x010D, Name = "Razer BlackWidow Ultimate 2012", Family = RazerFamily.Mono, TransactionId = 0xFF, Leds = Ids(0x04), ReplyWaitUs = 600, Collections = Interface2Mouse }, // no color path, collection inferred
             new() { ProductId = 0x010E, Name = "Razer BlackWidow Stealth Edition", Family = RazerFamily.Mono, TransactionId = 0xFF, Leds = Ids(0x04), ReplyWaitUs = 600, Collections = Interface2Mouse }, // no color path, collection inferred
             new() { ProductId = 0x010F, Name = "Razer Anansi", Family = RazerFamily.Classic, TransactionId = 0xFF, Leds = Ids(0x05), SpectrumLeds = Ids(0x05), Probe = RazerProbe.StandardBrightness, ProbeLed = 0x05, Flags = RazerRowFlags.EffectFirst, ReplyWaitUs = 600, Collections = Interface2Mouse }, // openrazer only, collection inferred

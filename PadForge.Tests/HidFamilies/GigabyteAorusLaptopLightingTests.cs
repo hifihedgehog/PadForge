@@ -16,7 +16,7 @@ namespace PadForge.Tests.LaptopFamilies
         public void EveryRegistration_FindsItsModel()
         {
             var registrations = OpenRgbRegistrations.Of(GigabyteAorusLaptopLighting.OpenRgbFamily).ToList();
-            Assert.Equal(4, registrations.Count);
+            Assert.Equal(6, registrations.Count);
             foreach (var r in registrations)
             {
                 var model = GigabyteAorusLaptopLighting.Instance.Match(CollectionOf(r, feature: 9, output: 65));

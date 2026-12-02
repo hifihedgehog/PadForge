@@ -1532,13 +1532,34 @@ namespace PadForge.Common.Input.Peripherals
             return again;
         }
 
+        /// <summary>The G733 headset, wireless and wired, the two product IDs
+        /// libratbag's G733 file names (data/devices/logitech-g733.device at
+        /// 1aec93b2).</summary>
+        private static readonly string[] G733Ids = { "vid_046d&pid_0ab5", "vid_046d&pid_0afe" };
+
+        /// <summary>The zones libratbag takes for a G733 whose 0x8070 GetInfo
+        /// fails, as the wired one's firmware fails it with
+        /// ERR_LOGITECH_INTERNAL. Each zone is then asked for its own info,
+        /// which the headset answers (HIDPP20_QUIRK_G733, hidpp20.c:951-962
+        /// at 1aec93b2).</summary>
+        internal const int G733ZoneCount = 2;
+
+        internal static bool IsG733(string path)
+        {
+            if (path == null) return false;
+            foreach (string id in G733Ids)
+                if (path.IndexOf(id, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            return false;
+        }
+
         /// <summary>The zones of a 0x8070 device that list the static effect,
         /// each with that effect's index. GetZoneInfo carries Solaar's
         /// trailing FF 00 (hidpp20.py:1354-1357). Null when a write failed.
         /// <paramref name="missed"/> is set at the first request that went
         /// unanswered or stayed busy (<see cref="Missed"/>), where the walk
         /// stops, so the caller asks again rather than keep a device with
-        /// zones missing.</summary>
+        /// zones missing. A G733 that refuses GetInfo has two zones
+        /// (<see cref="G733ZoneCount"/>).</summary>
         internal static HidppZone[] StaticZones(IHidppChannel channel, byte deviceIndex, byte featureIndex, int timeout,
             out bool missed, out ushort[] locations)
         {
@@ -1548,8 +1569,10 @@ namespace PadForge.Common.Input.Peripherals
             var info = channel.Request(deviceIndex, featureIndex, 0, Array.Empty<byte>(), timeout);
             if (info.Kind == HidppReplyKind.WriteFailed) return null;
             missed = Missed(info);
-            if (info.Kind != HidppReplyKind.Answer) return Array.Empty<HidppZone>();
-            int zoneCount = Math.Min((int)info.Param(0), 16);
+            int zoneCount;
+            if (info.Kind == HidppReplyKind.Answer) zoneCount = Math.Min((int)info.Param(0), 16);
+            else if (info.Kind == HidppReplyKind.Error && !missed && IsG733(channel.Path)) zoneCount = G733ZoneCount;
+            else return Array.Empty<HidppZone>();
             var zones = new List<HidppZone>(zoneCount);
             for (int z = 0; z < zoneCount; z++)
             {

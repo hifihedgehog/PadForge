@@ -433,21 +433,22 @@ namespace PadForge.Tests
         //  The product table
         // ─────────────────────────────────────────────
 
-        /// <summary>The table has one row for each of the 273 product IDs
-        /// PadForge lists, 221 of them with a color path: the research's
-        /// 98, 62, 11, 7 and 2, and #557's 41, the two Basilisk V4 Pro rows,
+        /// <summary>The table has one row for each of the 274 product IDs
+        /// PadForge lists, 222 of them with a color path: the research's
+        /// 98, 62, 11, 7 and 2, #557's 41, the two Basilisk V4 Pro rows,
         /// the Mouse Dock Pro on the extended matrix frame, and 38 mice,
         /// keyboards and accessories OpenRGB lights, 35 on the extended
-        /// matrix and 3 on the standard matrix.</summary>
+        /// matrix and 3 on the standard matrix, and the Mouse Dock V2 Pro of
+        /// the 6.1.0 prep, on the extended matrix frame too.</summary>
         [Fact]
-        public void TheTableHasARowForEveryListedProduct_AndTwoHundredTwentyOneColorPaths()
+        public void TheTableHasARowForEveryListedProduct_AndTwoHundredTwentyTwoColorPaths()
         {
             var rows = RazerDirectTable.Rows;
-            Assert.Equal(273, rows.Length);
-            Assert.Equal(273, rows.Select(r => r.ProductId).Distinct().Count());
-            Assert.Equal(221, rows.Count(r => r.HasColorPath));
+            Assert.Equal(274, rows.Length);
+            Assert.Equal(274, rows.Select(r => r.ProductId).Distinct().Count());
+            Assert.Equal(222, rows.Count(r => r.HasColorPath));
             int Of(RazerFamily family) => rows.Count(r => r.Family == family);
-            Assert.Equal((135, 65, 11, 7, 2, 1),
+            Assert.Equal((135, 65, 11, 7, 2, 2),
                 (Of(RazerFamily.Extended), Of(RazerFamily.Standard), Of(RazerFamily.Classic),
                  Of(RazerFamily.ExtendedFrame), Of(RazerFamily.MouseExtended), Of(RazerFamily.ExtendedMatrix)));
             Assert.Equal((21, 29, 2), (Of(RazerFamily.Mono), Of(RazerFamily.None), Of(RazerFamily.Legacy)));
@@ -459,7 +460,7 @@ namespace PadForge.Tests
                 .Concat(PeripheralProductIds.RazerAccessories).OrderBy(p => p).ToArray();
             Assert.Equal(listed.Length, listed.Distinct().Count());
             Assert.Equal(listed, rows.Select(r => r.ProductId).OrderBy(p => p).ToArray());
-            Assert.Equal(77, rows.Count(r => r.HasColorPath && PeripheralProductIds.RazerMice.Contains(r.ProductId)));
+            Assert.Equal(78, rows.Count(r => r.HasColorPath && PeripheralProductIds.RazerMice.Contains(r.ProductId)));
             Assert.Equal(115, rows.Count(r => r.HasColorPath && PeripheralProductIds.RazerKeyboards.Contains(r.ProductId)));
             Assert.Equal(29, rows.Count(r => r.HasColorPath && PeripheralProductIds.RazerAccessories.Contains(r.ProductId)));
 
@@ -468,14 +469,14 @@ namespace PadForge.Tests
 
             // The reply waits are openrazer's four classes for a product
             // that takes a color, and 47 laptops are kept awake.
-            Assert.Equal(new[] { (600, 178), (4900, 8), (31000, 31), (59900, 4) },
+            Assert.Equal(new[] { (600, 178), (4900, 8), (31000, 32), (59900, 4) },
                 rows.Where(r => r.HasColorPath).GroupBy(r => r.ReplyWaitUs).OrderBy(g => g.Key).Select(g => (g.Key, g.Count())));
-            Assert.Equal(35, rows.Count(r => r.HasColorPath && r.SlowReply));
+            Assert.Equal(36, rows.Count(r => r.HasColorPath && r.SlowReply));
             Assert.Equal(47, rows.Count(r => r.Has(RazerRowFlags.Laptop)));
 
-            // The first transaction ID of the 221: 1F, 3F, FF and 9F.
+            // The first transaction ID of the 222: 1F, 3F, FF and 9F.
             int First(byte id) => rows.Count(r => r.HasColorPath && r.TransactionId == id);
-            Assert.Equal((74, 74, 66, 7), (First(0x1F), First(0x3F), First(0xFF), First(0x9F)));
+            Assert.Equal((74, 74, 67, 7), (First(0x1F), First(0x3F), First(0xFF), First(0x9F)));
             Assert.Equal(80, rows.Count(r => r.HasColorPath && r.OtherTransactionIds.Length > 0));
         }
 
@@ -731,7 +732,7 @@ namespace PadForge.Tests
         [InlineData("ExtendedFrame", 7, "c92b94a865eadbef1b9b0cb3e138470b25ce3f1beb8e7cf23e28ba79f036250d")]
         [InlineData("Standard", 65, "b09ae24f168374833f62f1cf3c797d5de7ae496749f5c637c672ae2dcaac8d93")]
         [InlineData("MouseExtended", 2, "486f3bb0a135a3b124e890b7a9ad1220a21117632d6ea44410e8b451226fa231")]
-        [InlineData("ExtendedMatrix", 1, "679714ecbac9fa38d5206c3997048e70594f11143a441a044318e6119c1734d8")]
+        [InlineData("ExtendedMatrix", 2, "e89a759b38ffd84fa498c62de06f09bab49177f3f0b23e365f04269ed459c32d")]
         public void EveryRowOfAFamily_BuildsTheReportsTheResearchTableSpells(string name, int count, string digest)
         {
             var family = Enum.Parse<RazerFamily>(name);

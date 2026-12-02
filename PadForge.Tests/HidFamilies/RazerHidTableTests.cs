@@ -116,7 +116,7 @@ namespace PadForge.Tests
             _ => null,
         };
 
-        /// <summary>RazerControllerDetect.cpp:430-445, 465, 466 and 483:
+        /// <summary>RazerControllerDetect.cpp:430-445, 465, 466 and 484:
         /// seventeen lines, Kraken Kitty Edition and Kitty Black Edition
         /// (434-435) left to the Razer worker, whose detector is
         /// DetectRazerControllers.</summary>
@@ -131,9 +131,9 @@ namespace PadForge.Tests
                 "RazerControllerDetect.cpp:438", "RazerControllerDetect.cpp:439", "RazerControllerDetect.cpp:440",
                 "RazerControllerDetect.cpp:441", "RazerControllerDetect.cpp:442", "RazerControllerDetect.cpp:443",
                 "RazerControllerDetect.cpp:444", "RazerControllerDetect.cpp:445", "RazerControllerDetect.cpp:465",
-                "RazerControllerDetect.cpp:466", "RazerControllerDetect.cpp:483",
+                "RazerControllerDetect.cpp:466", "RazerControllerDetect.cpp:484",
             }, lines);
-            Assert.Equal("6b681e3c3769755e20d0a89759abf38719d1d76f", RazerHidTable.OpenRgbCommit);
+            Assert.Equal("252dbed47ffdca6e8d47eec5800e28180091f09b", RazerHidTable.OpenRgbCommit);
             Assert.All(RazerHidTable.Registrations, r => Assert.Equal(0x1532, r.VendorId));
             // The registration generator leaves the folder out, so no other
             // family's table holds these.
@@ -243,7 +243,7 @@ namespace PadForge.Tests
                 CollectionFor(RazerHidTable.Registrations.First(r => r.ProductId == pid), output: 512, feature: 512, input: 64)).Map;
 
             // The Kraken controller sends one color.
-            foreach (ushort pid in new ushort[] { 0x0501, 0x0506, 0x0504, 0x0510, 0x0560, 0x0527 })
+            foreach (ushort pid in new ushort[] { 0x0501, 0x0506, 0x0504, 0x0510, 0x0527 })
             {
                 var light = Assert.Single(MapOf(pid).Lights);
                 Assert.Equal((0, LightKind.Zone, 1), (light.Address, light.Kind, light.Zone));

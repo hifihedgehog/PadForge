@@ -5,7 +5,7 @@ namespace PadForge.Common.Input.Peripherals.HidFamilies
     /// (app/Peripherals/Keyboard at the pinned commit).</summary>
     internal static class GHelperKeyboardTables
     {
-        internal const string GHelperCommit = "aa0037c5326d002ecee316873dcf17de61fac228";
+        internal const string GHelperCommit = "f4b1435fecdee4b6bf4e9c0efa1d25944a8237b6";
 
         /// <summary>IsoMultiLayouts (AsusKeyboard.cs:363): the layout IDs of an ISO board.</summary>
         internal static readonly int[] IsoLayouts = { 3, 4, 5, 7, 8, 11, 12, 15, 18, 19, 20, 23, 25 };

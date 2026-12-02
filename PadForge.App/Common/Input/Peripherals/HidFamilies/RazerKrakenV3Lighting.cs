@@ -7,9 +7,24 @@ namespace PadForge.Common.Input.Peripherals
     /// <summary>
     /// The Kraken V3 headsets, lit as OpenRGB's RazerKrakenV3Controller
     /// lights them (#557): the Kraken V3 HyperSense (0533), V3 X (0537), V3
-    /// (0549) and Kitty V2 Pro (0554), each on the consumer collection of
-    /// interface 3 (RazerControllerDetect.cpp:438-441, read into
-    /// <see cref="RazerHidTable"/>). openrazer has no driver for them.
+    /// (0549), Kitty V2 Pro (0554) and Kitty Black Edition V2 (0560), each on
+    /// the consumer collection of interface 3 (RazerControllerDetect.cpp:436
+    /// and 438-441 at 252dbed4, read into <see cref="RazerHidTable"/>).
+    /// openrazer has no driver for the first four.
+    ///
+    /// <para>The Kitty Black Edition V2 came here from OpenRGB's first Kraken
+    /// controller in 9c8911c6, "Fix detector for Razer Kraken Kitty Black
+    /// Edition V2". The references part here. openrazer drives 0560 with
+    /// its Kraken driver, the 37-byte report 04 to RAM (razerkraken_driver.h:15
+    /// and razer_attr_write_matrix_effect_static, razerkraken_driver.c:304-347
+    /// at 8523c5e3), and openrazer-win does the same (protocol/kraken.py:77
+    /// at 6a626b2). SignalRGB's plugin sends the Kraken V3 commands, mode 08
+    /// then the colors after 40 03 00, but as a 9-byte feature report under
+    /// ID 0 and one color (Razer_Kraken_Headset_Controller.js:93-148 and
+    /// 155-186 at signal-plugins 9511979f, requiresReport). PadForge follows
+    /// OpenRGB: <see cref="RazerHidTable"/> is read from its detectors, and
+    /// its commit is the newest and calls the move a fix. No reference names
+    /// the headset's report descriptor.</para>
     ///
     /// <para>The wire. Every report is the 15-byte output report 40: the
     /// command, then 13 arguments (RazerKrakenV3Controller.h:19-39), written
@@ -27,9 +42,11 @@ namespace PadForge.Common.Input.Peripherals
     /// picture.</para>
     ///
     /// <para>The lights are the product's razer_device zones: one Headset
-    /// light on the three V3 headsets, and on the Kitty V2 Pro the two cat
-    /// ears and the two logos (RazerDevices.cpp:8469-8641). SetDirect sends
-    /// as many colors as the entry has columns, 1 and 4.</para>
+    /// light on the three V3 headsets, on the Kitty Black Edition V2 Headset
+    /// Left, Headset Right and the two cat ears (RazerDevices.cpp:8424-8467),
+    /// and on the Kitty V2 Pro the two cat ears and the two logos
+    /// (RazerDevices.cpp:8469-8641). SetDirect sends as many colors as the
+    /// entry has columns, 1 and 4.</para>
     ///
     /// <para>The hand-back. No reference reads the mode back. OpenRGB says
     /// "By default, the device starts as Wave/Spectrum Cycle"

@@ -1829,11 +1829,13 @@ namespace PadForge.Tests
         });
 
         /// <summary>Every trigger text builder labels a raw button through
-        /// <see cref="MacroItem.ButtonLabel"/>: the summary, the chips, the
-        /// recorded combination and the single-button label in MacroItem, and
-        /// the recorder's line in InputService. A builder that printed the
-        /// object's name as it is stored would show a published English name
-        /// untranslated.</summary>
+        /// <see cref="MacroItem.ButtonLabel"/>: the recorded combination and
+        /// the single-button label in MacroItem, the recorder's line in
+        /// InputService, and the summary's two entry paths and the chips,
+        /// which go through ButtonOrPovLabel. That helper names a device-free
+        /// entry as Add from List named it and labels a device's button
+        /// through ButtonLabel. A builder that printed the object's name as it
+        /// is stored would show a published English name untranslated.</summary>
         [Fact]
         public void EveryTriggerTextBuilder_LabelsButtonsThroughButtonLabel()
         {
@@ -1841,7 +1843,9 @@ namespace PadForge.Tests
             string service = File.ReadAllText(RepoPath("PadForge.App", "Services", "InputService.cs"));
             Assert.DoesNotContain("? obj.Name", macro);
             Assert.DoesNotContain("? obj.Name", service);
-            Assert.Equal(5, CountOf(macro, "ButtonLabel(obj, "));
+            Assert.Equal(2, CountOf(macro, "ButtonLabel(obj, "));
+            Assert.Equal(3, CountOf(macro, "ButtonOrPovLabel(entry, objects)"));
+            Assert.Equal(1, CountOf(macro, "return ButtonLabel(objects?.FirstOrDefault(o => o.IsButton && o.InputIndex == entry.RawButton), entry.RawButton);"));
             Assert.Equal(1, CountOf(service, "MacroItem.ButtonLabel(obj, "));
         }
 

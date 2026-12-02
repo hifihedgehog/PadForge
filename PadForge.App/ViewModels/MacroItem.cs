@@ -291,14 +291,9 @@ namespace PadForge.ViewModels
                         var inputs = new List<string>();
                         foreach (var entry in grp)
                         {
-                            if (entry.RawButton >= 0)
+                            if (entry.RawButton >= 0 || !string.IsNullOrEmpty(entry.Pov))
                             {
-                                var obj = objects?.FirstOrDefault(o => o.IsButton && o.InputIndex == entry.RawButton);
-                                inputs.Add(ButtonLabel(obj, entry.RawButton));
-                            }
-                            else if (!string.IsNullOrEmpty(entry.Pov))
-                            {
-                                inputs.Add(FormatPovTrigger(entry.Pov));
+                                inputs.Add(ButtonOrPovLabel(entry, objects));
                             }
                             else if (entry.AxisTarget != MacroAxisTarget.None)
                             {
@@ -339,14 +334,9 @@ namespace PadForge.ViewModels
                     var objects = ResolveDeviceObjects(grp.Key);
                     foreach (var entry in grp)
                     {
-                        if (entry.RawButton >= 0)
+                        if (entry.RawButton >= 0 || !string.IsNullOrEmpty(entry.Pov))
                         {
-                            var obj = objects?.FirstOrDefault(o => o.IsButton && o.InputIndex == entry.RawButton);
-                            parts.Add(ButtonLabel(obj, entry.RawButton));
-                        }
-                        else if (!string.IsNullOrEmpty(entry.Pov))
-                        {
-                            parts.Add(FormatPovTrigger(entry.Pov));
+                            parts.Add(ButtonOrPovLabel(entry, objects));
                         }
                         else if (entry.AxisTarget != MacroAxisTarget.None)
                         {
@@ -472,6 +462,41 @@ namespace PadForge.ViewModels
             => obj != null && !string.IsNullOrEmpty(obj.Name)
                 ? PadForge.Common.MappingDisplayResolver.LocalizeObjectName(obj.Name)
                 : string.Format(Strings.Instance.Macro_Button_Format, index);
+
+        /// <summary>A raw button's or a D-pad direction's label in a trigger's
+        /// text: for a device-free entry the name Add from List's "(Any
+        /// device)" group gave the input it was picked as
+        /// (<see cref="AnyDeviceChoiceName"/>), else the device's own name
+        /// (<see cref="ButtonLabel"/>, <see cref="FormatPovTrigger"/>).</summary>
+        private static string ButtonOrPovLabel(TriggerInputEntry entry, DeviceObjectItem[] objects)
+        {
+            if (entry.DeviceGuid == Guid.Empty && AnyDeviceChoiceName(entry) is { } picked)
+                return picked;
+            if (entry.RawButton >= 0)
+                return ButtonLabel(objects?.FirstOrDefault(o => o.IsButton && o.InputIndex == entry.RawButton), entry.RawButton);
+            return FormatPovTrigger(entry.Pov);
+        }
+
+        /// <summary>The name of the "(Any device)" choice that becomes this
+        /// raw button or D-pad direction: Add from List folds "Gamepad Left
+        /// Shoulder" to raw button 4 (<see cref="TryBuildTriggerEntry"/>), so
+        /// the entry is named back through the same group and the same
+        /// conversion, the first choice that converts to it. Null when no
+        /// choice does.</summary>
+        internal static string AnyDeviceChoiceName(TriggerInputEntry entry)
+        {
+            if (entry == null || (entry.RawButton < 0 && string.IsNullOrEmpty(entry.Pov))) return null;
+            foreach (var c in MappingDisplayResolver.BuildDeviceAgnosticChoices())
+            {
+                if (!TryBuildTriggerEntry(new InputChoice { Descriptor = c.Descriptor, DeviceGuid = string.Empty }, out var built))
+                    continue;
+                if (entry.RawButton >= 0
+                        ? built.RawButton == entry.RawButton
+                        : string.Equals(built.Pov, entry.Pov, StringComparison.Ordinal))
+                    return c.DisplayName;
+            }
+            return null;
+        }
 
         /// <summary>
         /// Formats a stored POV trigger ("povIndex:centidegrees") to display text ("POV 0 Up").
@@ -1606,14 +1631,9 @@ namespace PadForge.ViewModels
         {
             var objects = ResolveDeviceObjects(entry.DeviceGuid);
             string input;
-            if (entry.RawButton >= 0)
+            if (entry.RawButton >= 0 || !string.IsNullOrEmpty(entry.Pov))
             {
-                var obj = objects?.FirstOrDefault(o => o.IsButton && o.InputIndex == entry.RawButton);
-                input = ButtonLabel(obj, entry.RawButton);
-            }
-            else if (!string.IsNullOrEmpty(entry.Pov))
-            {
-                input = FormatPovTrigger(entry.Pov);
+                input = ButtonOrPovLabel(entry, objects);
             }
             else if (entry.AxisTarget != MacroAxisTarget.None)
             {

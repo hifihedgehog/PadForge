@@ -334,5 +334,40 @@ namespace PadForge.Tests
             var chip = macro.TriggerInputItems.First();
             Assert.StartsWith(sentinel + ":", chip.Label);
         }
+
+        /// <summary>The name "(Any device)" gives a choice in Add from List.</summary>
+        private static string AnyDeviceChoiceName(string descriptor)
+            => MappingDisplayResolver.BuildDeviceAgnosticChoices()
+                .First(c => c.Descriptor == descriptor).DisplayName;
+
+        /// <summary>Add from List folds "Gamepad Left Shoulder" to device-free
+        /// raw button 4, and the D-pad to POV 0. The chip and the summary
+        /// named the stored number ("Button 4", "POV 0 Up") where the picker
+        /// had named the input.</summary>
+        [Theory]
+        [InlineData("Gamepad LeftShoulder")]
+        [InlineData("Gamepad Paddle1")]
+        [InlineData("Touchpad 0 Click")]
+        [InlineData("Gamepad DPadUp")]
+        public void DeviceFreeEntry_ChipAndSummary_NameTheInputAsThePickerDid(string descriptor)
+        {
+            ArrangeSlotDevice();
+            var s = PadForge.Resources.Strings.Strings.Instance;
+            string picked = AnyDeviceChoiceName(descriptor);
+            string sentinel = s.Mapping_AnyDevice;
+
+            // Alone: the chip and the one-device summary.
+            var macro = MacroWithEntries(AnyDeviceEntry(descriptor));
+            Assert.Equal(sentinel + ": " + picked, macro.TriggerInputItems.First().Label);
+            Assert.Equal(picked + " " + sentinel, macro.TriggerDisplayText);
+
+            // Beside a button on a named device: the grouped summary.
+            var mixed = MacroWithEntries(AnyDeviceEntry(descriptor),
+                new MacroItem.TriggerInputEntry { DeviceGuid = DevGuid, RawButton = 3 });
+            Assert.Contains(sentinel + " [" + picked + "]", mixed.TriggerDisplayText);
+            // A named device's button keeps its device's naming (it lists
+            // no objects, so the number).
+            Assert.EndsWith(": " + string.Format(s.Macro_Button_Format, 3), mixed.TriggerInputItems.Last().Label);
+        }
     }
 }

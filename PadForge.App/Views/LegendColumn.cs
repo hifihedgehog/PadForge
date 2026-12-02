@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Windows;
 
 namespace PadForge.Views
 {
@@ -77,6 +78,53 @@ namespace PadForge.Views
                 tops[0] = Math.Max(tops[0], top);
             }
             return tops;
+        }
+
+        /// <summary>Which chip stands at each of a column's places, so that
+        /// no two leaders cross. <paramref name="anchors"/> are the controls'
+        /// points in the order <see cref="Tops"/> was given their heights,
+        /// <paramref name="ends"/> where each chip's leader meets its chip
+        /// (the chip's near edge), and <paramref name="tops"/> the places.
+        /// The chips stand in their controls' order from the top, and two
+        /// neighbors whose leaders cross trade places. Controls at one height
+        /// but far apart crossed: on the Xbox picture Share's leader ran from
+        /// beside the Xbox button, under A's, to the chip over A's (seen in
+        /// the 6.1.0 screenshots). Returns, for each place from the top, the
+        /// index of the chip there.</summary>
+        internal static int[] Order(IReadOnlyList<Point> anchors, IReadOnlyList<double> ends, IReadOnlyList<double> tops)
+        {
+            int count = anchors?.Count ?? 0;
+            var order = new int[count];
+            for (int i = 0; i < count; i++) order[i] = i;
+
+            Point End(int place) => new Point(ends[order[place]], tops[place] + ChipHeight / 2);
+
+            // A trade shortens the two leaders, so the passes end. The cap
+            // holds a column whose chips differ in width, where the ends move
+            // with the chips.
+            for (int pass = 0; pass < count; pass++)
+            {
+                bool traded = false;
+                for (int i = 0; i + 1 < count; i++)
+                {
+                    if (!Cross(anchors[order[i]], End(i), anchors[order[i + 1]], End(i + 1))) continue;
+                    (order[i], order[i + 1]) = (order[i + 1], order[i]);
+                    traded = true;
+                }
+                if (!traded) break;
+            }
+            return order;
+        }
+
+        /// <summary>Whether segment p1 p2 and segment q1 q2 cross at a point
+        /// inside both.</summary>
+        internal static bool Cross(Point p1, Point p2, Point q1, Point q2)
+        {
+            static double Side(Point a, Point b, Point c) => (b.X - a.X) * (c.Y - a.Y) - (b.Y - a.Y) * (c.X - a.X);
+            double d1 = Side(q1, q2, p1), d2 = Side(q1, q2, p2);
+            double d3 = Side(p1, p2, q1), d4 = Side(p1, p2, q2);
+            return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0))
+                && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
         }
     }
 }

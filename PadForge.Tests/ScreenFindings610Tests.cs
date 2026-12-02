@@ -553,4 +553,173 @@ namespace PadForge.Tests
             Assert.Matches(new Regex(@"HomePageView\.SlotCardClicked \+= \(s, slotIndex\) =>\s*\{\s*NavigateToSlot\(slotIndex\);\s*if \(PadPage\.KeyboardWasLast\(\)\) PadPageView\.TakeFocus\(\);"), code);
         }
     }
+
+    /// <summary>
+    /// A file dragged from Explorer while PadForge runs with rights the
+    /// shell lacks (tutorial 15 on 6.1). Windows keeps the shell's OLE drag
+    /// out of such a window, and only the Plugins page took the shell's
+    /// older WM_DROPFILES, so a file dropped on the Profiles page's tile or
+    /// on Get Profiles' Import a File never arrived. Every file drop target
+    /// takes the shell's drop through one ShellDrop and hands the files to
+    /// the code its OLE drop runs. The drops here are WM_DROPFILES sent to
+    /// the window with a handle shaped as the shell's.
+    /// </summary>
+    [Collection("WpfApplicationSingleton")]
+    public class ShellDropTargetsTests
+    {
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+        private static extern IntPtr GlobalAlloc(uint flags, UIntPtr bytes);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private static extern IntPtr GetProp(IntPtr hwnd, string name);
+
+        private static void Settle(Window window)
+        {
+            window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+            window.UpdateLayout();
+            window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+        }
+
+        /// <summary>Sends the window a shell drop of <paramref name="files"/>
+        /// at a point of <paramref name="at"/>, in its own units.</summary>
+        private static void DropOn(Window window, FrameworkElement at, Point point, params string[] files)
+        {
+            var source = (System.Windows.Interop.HwndSource)PresentationSource.FromVisual(window);
+            var inWindow = at.TranslatePoint(point, window);
+            var device = source.CompositionTarget.TransformToDevice.Transform(inWindow);
+            var header = new byte[ShellDrop.DropFilesSize];
+            BitConverter.GetBytes(ShellDrop.DropFilesSize).CopyTo(header, 0);
+            BitConverter.GetBytes((int)device.X).CopyTo(header, 4);
+            BitConverter.GetBytes((int)device.Y).CopyTo(header, 8);
+            BitConverter.GetBytes(1).CopyTo(header, 16);
+            byte[] names = System.Text.Encoding.Unicode.GetBytes(string.Concat(files.Select(f => f + "\0")) + "\0");
+            byte[] bytes = header.Concat(names).ToArray();
+            IntPtr block = GlobalAlloc(0x0040, (UIntPtr)bytes.Length);
+            Assert.NotEqual(IntPtr.Zero, block);
+            System.Runtime.InteropServices.Marshal.Copy(bytes, 0, block, bytes.Length);
+            // The window's hook frees the block (DragFinish).
+            SendMessage(source.Handle, ShellDrop.WM_DROPFILES, block, IntPtr.Zero);
+        }
+
+        private static Point Middle(FrameworkElement e) => new(e.ActualWidth / 2, e.ActualHeight / 2);
+
+        /// <summary>Runs <paramref name="body"/> as a copy with rights, with a
+        /// profile file on disk.</summary>
+        private static void AsCopyWithRights(Action<Dispatcher, string> body)
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var saved = ShellDrop.RunsWithRights;
+                ShellDrop.RunsWithRights = () => true;
+                string file = Path.Combine(Path.GetTempPath(), "shell-drop-" + Guid.NewGuid().ToString("N") + PadForge.Common.ProfileTransfer.FileExtension);
+                File.WriteAllText(file, "{}");
+                try { body(dispatcher, file); }
+                finally
+                {
+                    ShellDrop.RunsWithRights = saved;
+                    File.Delete(file);
+                }
+            }, TimeSpan.FromMinutes(2), "The shell drop test timed out.");
+        }
+
+        /// <summary>A drop on a target reaches it, a drop beside it does not,
+        /// and the window's OLE drop is off while a target takes the shell's
+        /// drop and back once the last one goes.</summary>
+        [Fact]
+        public void ADrop_ReachesTheTargetUnderIt_AndTheWindowsOleDropComesBack()
+        {
+            AsCopyWithRights((dispatcher, file) =>
+            {
+                var left = new Border { Width = 200, Height = 200 };
+                var right = new Border { Width = 200, Height = 200 };
+                var panel = new StackPanel { Orientation = Orientation.Horizontal };
+                panel.Children.Add(left);
+                panel.Children.Add(right);
+                var window = new Window
+                {
+                    Content = panel, Width = 600, Height = 400, Left = -10000, Top = -10000,
+                    ShowActivated = false, ShowInTaskbar = false,
+                };
+                var got = new List<string>();
+                var drop = new ShellDrop(left, files => got.AddRange(files));
+                try
+                {
+                    window.Show();
+                    Settle(window);
+                    var hwnd = new System.Windows.Interop.WindowInteropHelper(window).Handle;
+                    Assert.True(drop.IsTaking);
+                    Assert.Equal(IntPtr.Zero, GetProp(hwnd, "OleDropTargetInterface"));
+
+                    DropOn(window, right, Middle(right), file);
+                    Assert.Empty(got);
+                    DropOn(window, left, Middle(left), file);
+                    Assert.Equal(new[] { file }, got);
+
+                    left.Visibility = Visibility.Collapsed;
+                    Settle(window);
+                    Assert.False(drop.IsTaking);
+                    Assert.NotEqual(IntPtr.Zero, GetProp(hwnd, "OleDropTargetInterface"));
+                }
+                finally { window.Close(); }
+            });
+        }
+
+        /// <summary>The Profiles page's tile and cards take the shell's drop
+        /// and import the file as their OLE drop does.</summary>
+        [Fact]
+        public void TheProfilesPage_TakesTheShellsDrop()
+        {
+            AsCopyWithRights((dispatcher, file) =>
+            {
+                var page = new ProfilesPage { DataContext = new SettingsViewModel() };
+                var got = new List<string>();
+                page.ImportProfileFile = got.Add;
+                var window = new Window
+                {
+                    Content = page, Width = 1456, Height = 985, Left = -10000, Top = -10000,
+                    ShowActivated = false, ShowInTaskbar = false,
+                };
+                try
+                {
+                    window.Show();
+                    Settle(window);
+                    var tile = (FrameworkElement)page.FindName("DropTile");
+                    Assert.True(tile.IsVisible, "the drop tile does not show");
+                    DropOn(window, tile, Middle(tile), file, Path.Combine(Path.GetTempPath(), "notes.txt"));
+                    Assert.Equal(new[] { file }, got);
+                }
+                finally { window.Close(); }
+            });
+        }
+
+        /// <summary>Get Profiles' Import a File drop zone takes the shell's
+        /// drop and reads the file as its OLE drop does.</summary>
+        [Fact]
+        public void GetProfilesImportAFile_TakesTheShellsDrop()
+        {
+            AsCopyWithRights((dispatcher, file) =>
+            {
+                var got = new List<string>();
+                var dialog = new GetProfilesDialog(new SettingsViewModel { EnableCommunityConfigLookup = false }, GetProfilesTab.File)
+                {
+                    SizeToContent = SizeToContent.Manual, Height = 600, Left = -10000, Top = -10000, ShowActivated = false,
+                    // A refused file keeps the window open.
+                    FileImporter = (path, owner) => { got.Add(path); return new ProfileFileResult(null, "kept open"); },
+                };
+                try
+                {
+                    dialog.Show();
+                    Settle(dialog);
+                    var zone = (FrameworkElement)dialog.FindName("FileDropZone");
+                    Assert.True(zone.IsVisible, "the drop zone does not show");
+                    DropOn(dialog, zone, Middle(zone), file);
+                    Assert.Equal(new[] { file }, got);
+                }
+                finally { dialog.Close(); }
+            });
+        }
+    }
 }

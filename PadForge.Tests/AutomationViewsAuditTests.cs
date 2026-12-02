@@ -579,12 +579,14 @@ namespace PadForge.Tests
             var dir = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
             while (dir != null && !System.IO.File.Exists(System.IO.Path.Combine(dir.FullName, "PadForge.sln"))) dir = dir.Parent;
             Assert.NotNull(dir);
-            string page = string.Concat(System.IO.Directory.GetFiles(System.IO.Path.Combine(dir.FullName, "PadForge.App", "Views"), "ExtrasPage*.cs")
-                .Select(System.IO.File.ReadAllText));
-            Assert.Contains("WM_DROPFILES", page);
-            Assert.Contains("ChangeWindowMessageFilterEx", page);
-            Assert.Contains("DragAcceptFiles", page);
-            Assert.Contains("RevokeDragDrop", page);
+            string views = System.IO.Path.Combine(dir.FullName, "PadForge.App", "Views");
+            string drop = System.IO.File.ReadAllText(System.IO.Path.Combine(views, "ShellDrop.cs"));
+            Assert.Contains("WM_DROPFILES", drop);
+            Assert.Contains("ChangeWindowMessageFilterEx", drop);
+            Assert.Contains("DragAcceptFiles", drop);
+            Assert.Contains("RevokeDragDrop", drop);
+            Assert.Contains("new ShellDrop(this, DropPluginFiles, () => CurrentExtra == \"Plugins\");",
+                System.IO.File.ReadAllText(System.IO.Path.Combine(views, "ExtrasPage.xaml.cs")));
         }
     
 
@@ -626,8 +628,8 @@ namespace PadForge.Tests
         [Fact]
         public void TheShellDrop_CanGiveWpfsDropBack()
         {
-            Assert.NotNull(PadForge.Views.ExtrasPage.RegisterWpfDrop);
-            Assert.Equal(new[] { 0x0233, 0x004A, 0x0049 }, PadForge.Views.ExtrasPage.ShellDropMessages);
+            Assert.NotNull(PadForge.Views.ShellDrop.RegisterWpfDrop);
+            Assert.Equal(new[] { 0x0233, 0x004A, 0x0049 }, PadForge.Views.ShellDrop.ShellDropMessages);
         }
     
 
@@ -653,8 +655,8 @@ namespace PadForge.Tests
         [Fact]
         public void AShellDropHandle_IsTold_FromAnyOtherBlock()
         {
-            var header = new byte[PadForge.Views.ExtrasPage.DropFilesSize];
-            BitConverter.GetBytes(PadForge.Views.ExtrasPage.DropFilesSize).CopyTo(header, 0);
+            var header = new byte[PadForge.Views.ShellDrop.DropFilesSize];
+            BitConverter.GetBytes(PadForge.Views.ShellDrop.DropFilesSize).CopyTo(header, 0);
             BitConverter.GetBytes(1).CopyTo(header, 16);
             byte[] names = System.Text.Encoding.Unicode.GetBytes(@"C:\Plugins\bridge.exe" + "\0" + "\0");
             IntPtr drop = Block(header.Concat(names).ToArray());
@@ -662,10 +664,10 @@ namespace PadForge.Tests
             IntPtr open = Block(header.Concat(System.Text.Encoding.Unicode.GetBytes(@"C:\Plugins\bridge.exe")).ToArray());
             try
             {
-                Assert.True(PadForge.Views.ExtrasPage.LooksLikeShellDrop(drop));
-                Assert.False(PadForge.Views.ExtrasPage.LooksLikeShellDrop(zeros));
-                Assert.False(PadForge.Views.ExtrasPage.LooksLikeShellDrop(open));
-                Assert.False(PadForge.Views.ExtrasPage.LooksLikeShellDrop(IntPtr.Zero));
+                Assert.True(PadForge.Views.ShellDrop.LooksLikeShellDrop(drop));
+                Assert.False(PadForge.Views.ShellDrop.LooksLikeShellDrop(zeros));
+                Assert.False(PadForge.Views.ShellDrop.LooksLikeShellDrop(open));
+                Assert.False(PadForge.Views.ShellDrop.LooksLikeShellDrop(IntPtr.Zero));
             }
             finally
             {

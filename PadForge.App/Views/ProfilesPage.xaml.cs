@@ -17,6 +17,10 @@ namespace PadForge.Views
         public ProfilesPage()
         {
             InitializeComponent();
+            // A file dropped from Explorer while PadForge runs with rights
+            // the shell lacks (ShellDrop). The target's visibility event
+            // keeps it.
+            _ = new ShellDrop(ProfileGridHost, ImportDroppedFiles);
             // The drop tile shares the cards' grid through a
             // CompositeCollection, and its CollectionContainer sits outside
             // the visual tree, so a DataContext binding cannot reach the
@@ -204,12 +208,20 @@ namespace PadForge.Views
         {
             ProfileDropOverlay.Visibility = Visibility.Collapsed;
             if (e.Data.GetData(DataFormats.FileDrop) is not string[] files) return;
+            ImportDroppedFiles(files);
+            e.Handled = true;
+        }
+
+        /// <summary>The files of a drop on the tile or the cards, from WPF's
+        /// drop or the shell's: each one Import a File takes is
+        /// imported.</summary>
+        private void ImportDroppedFiles(string[] files)
+        {
             foreach (var file in files)
             {
                 if (IsImportableFile(file))
                     ImportProfileFile?.Invoke(file);
             }
-            e.Handled = true;
         }
 
         // ─────────────────────────────────────────────

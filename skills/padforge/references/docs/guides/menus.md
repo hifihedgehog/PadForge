@@ -122,8 +122,8 @@ A hotbar has no **Click Input** or **Layer Holds the Menu Open** row. Its **Laye
 
 **Add Cell** under the cell list adds a cell, **Remove Last Cell** in the menu's **More** menu takes the last one off, and the reset beside **Add Cell** puts the count back. A menu carries 1 to 20 cells. For a radial menu that is the ring count, with the optional **Center Cell** on top. Each cell has:
 
-- A **Label**, rendered on the overlay.
-- A binding: **None**, a **Keyboard Key**, a **Controller Button**, or a **Macro**.
+- A **Name**, shown on the overlay.
+- An **Action**: **None**, a **Keyboard Key**, a **Controller Button**, or a **Macro**.
 - An optional icon, set with the icon button on the row. See [Cell icons](#cell-icons).
 
 **Controller Button** speaks the slot's own lettering: Xbox letters on an Xbox slot, DualShock symbols on a PlayStation slot, Nintendo letters on a Nintendo slot, and the custom layout's numbered buttons on an Extended slot. Keyboard + Mouse, MIDI, and VR slots have no controller buttons to press, so the choice is not offered there, and a button binding left behind by a slot-type switch shows as **Controller Button (not on this slot type)**.

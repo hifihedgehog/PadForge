@@ -231,6 +231,8 @@ namespace PadForge.Tests
         private const string TouchOverlayFile = Services + "TouchController/Overlay/TouchControllerOverlay.cs";
         private const string TouchpadReaderFile = "PadForge.Engine/Common/PrecisionTouchpadReader.cs";
         private const string RawInputListenerFile = "PadForge.Engine/Common/RawInputListener.cs";
+        private const string AudioServiceWatchFile = Input + "AudioServiceWatch.cs";
+        private const string VendorStateNoticeFile = Input + "Peripherals/VendorStateNotice.cs";
 
         private const string RefusesHost = "if (PadForge.Engine.Common.OutboundNetworkGate.RefusesHost(host))";
         private const string VendorRefuses = "if (PadForge.Engine.Common.VendorProgramGate.Refuses";
@@ -289,6 +291,8 @@ namespace PadForge.Tests
             (TouchOverlayFile, "TouchControllerOverlay"),
             (TouchpadReaderFile, "PrecisionTouchpadReader"),
             (RawInputListenerFile, "RawInputListener"),
+            (AudioServiceWatchFile, "AudioServiceWatch"),
+            (VendorStateNoticeFile, "VendorStateNotice"),
         };
 
         private const string Flag = "OffLimitsForTest";
@@ -356,6 +360,8 @@ namespace PadForge.Tests
             Assert.True(PadForge.Services.TouchController.TouchControllerOverlay.OffLimitsForTest);
             Assert.True(PadForge.Engine.PrecisionTouchpadReader.OffLimitsForTest);
             Assert.True(PadForge.Engine.RawInputListener.OffLimitsForTest);
+            Assert.True(AudioServiceWatch.OffLimitsForTest);
+            Assert.True(VendorStateNotice.OffLimitsForTest);
         }
 
         /// <summary>Each flag is a plain field that starts false, and no
@@ -462,6 +468,11 @@ namespace PadForge.Tests
             // The Touch Controller's windows (#599): every one is made and
             // placed from this origin, far off every monitor in a test host.
             new object[] { TouchOverlayFile, "internal (int X, int Y) Origin", "OffLimitsForTest ? (OffMonitor, OffMonitor)" },
+
+            // The audio services' notices and the vendor programs' registry,
+            // folders and WMI process trace: no watch starts.
+            new object[] { AudioServiceWatchFile, "internal static AudioServiceWatch TryStart(Action restarted)", "if (OffLimitsForTest) return null;" },
+            new object[] { VendorStateNoticeFile, "internal static VendorStateNotice Start()", "if (OffLimitsForTest) return null;" },
 
             // The desktop's full-screen zoom (#585).
             new object[] { Magnifier, "internal static bool SetFullScreen(float zoom, int x, int y)", "if (OffLimitsForTest) return FullScreenSeam?.Invoke(zoom, x, y) ?? false;" },

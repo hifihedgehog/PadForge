@@ -435,7 +435,10 @@ namespace PadForge.Services
         /// package PadForge wrote is removed. A node that is not present is
         /// read through its stored properties: with its package gone it takes
         /// Windows' driver when it returns, and there is nothing to wait for
-        /// now.</summary>
+        /// now. A node PadForge bound to Windows' own WinUSB
+        /// (<see cref="IsInboxBinding"/>) has the value PadForge wrote deleted
+        /// and is uninstalled and re-enumerated, so it comes back on its own
+        /// driver. Another program's driver stays.</summary>
         internal static bool Restore(string instanceId, Action<string> log, CancellationToken ct)
         {
             // The test host changes no driver (NoDriverChangesForTest).
@@ -446,7 +449,10 @@ namespace PadForge.Services
                 var dev = PnPDevice.GetDeviceByInstanceId(instanceId, present ? DeviceLocationFlags.Normal : DeviceLocationFlags.Phantom);
                 string inf = dev.GetProperty<string>(DevicePropertyKey.Device_DriverInfPath);
                 string provider = dev.GetProperty<string>(DevicePropertyKey.Device_DriverProvider);
-                if (string.IsNullOrEmpty(inf) || !string.Equals(provider, "PadForge", StringComparison.Ordinal))
+                // PadForge's own binding to Windows' WinUSB, made on a PC that
+                // refused its package, is PadForge's to undo too.
+                bool inbox = present && IsInboxBinding(ServiceOf(instanceId), inf, InterfaceGuidsOf(instanceId));
+                if (!inbox && (string.IsNullOrEmpty(inf) || !string.Equals(provider, "PadForge", StringComparison.Ordinal)))
                 {
                     log($"{instanceId}: its driver is {inf ?? "(none)"} from {provider ?? "(unknown)"}, not PadForge's, so it stays.");
                     return false;
@@ -460,6 +466,13 @@ namespace PadForge.Services
                 // own driver, so PadForge lets go of the node first, and
                 // opens nothing on it until the wait below is over.
                 using var letGo = LetGoOf(instanceId);
+                if (inbox)
+                {
+                    // The value PadForge wrote goes, and the node is
+                    // uninstalled and re-enumerated onto its own driver.
+                    Ds3DriverInstaller.RestoreInboxBinding(instanceId, log);
+                    return WaitOffWinUsb(instanceId, "PadForge's binding to winusb.inf was undone", ct, log);
+                }
                 RemovePackage(inf, path);
                 if (!present)
                 {
@@ -467,24 +480,45 @@ namespace PadForge.Services
                     return true;
                 }
 
-                for (int i = 0; i < 20 && !ct.IsCancellationRequested; i++)
-                {
-                    string service = ServiceOf(instanceId);
-                    if (service != null && !service.Equals("WINUSB", StringComparison.OrdinalIgnoreCase))
-                    {
-                        log($"{instanceId} is back on {(service.Length == 0 ? "no driver" : service)}.");
-                        return true;
-                    }
-                    Thread.Sleep(250);
-                }
-                log($"{instanceId}: {inf} was removed, and the node still reports {ServiceOf(instanceId) ?? "(unknown)"}.");
-                return false;
+                return WaitOffWinUsb(instanceId, $"{inf} was removed", ct, log);
             }
             catch (Exception ex)
             {
                 log($"{instanceId}: restoring the Windows driver failed: {ex.Message}");
                 return false;
             }
+        }
+
+        /// <summary>Waits for a node Restore let go of to leave WinUSB.
+        /// <paramref name="done"/> says what Restore did, for the log when
+        /// the node stays.</summary>
+        private static bool WaitOffWinUsb(string instanceId, string done, CancellationToken ct, Action<string> log)
+        {
+            for (int i = 0; i < 20 && !ct.IsCancellationRequested; i++)
+            {
+                string service = ServiceOf(instanceId);
+                if (service != null && !service.Equals("WINUSB", StringComparison.OrdinalIgnoreCase))
+                {
+                    log($"{instanceId} is back on {(service.Length == 0 ? "no driver" : service)}.");
+                    return true;
+                }
+                Thread.Sleep(250);
+            }
+            log($"{instanceId}: {done}, and the node still reports {ServiceOf(instanceId) ?? "(unknown)"}.");
+            return false;
+        }
+
+        /// <summary>The node's DeviceInterfaceGUIDs, from Device Parameters,
+        /// or null.</summary>
+        private static string[] InterfaceGuidsOf(string instanceId)
+        {
+            try
+            {
+                using var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(
+                    @"SYSTEM\CurrentControlSet\Enum\" + instanceId + @"\Device Parameters");
+                return key?.GetValue("DeviceInterfaceGUIDs") as string[];
+            }
+            catch { return null; }
         }
 
         internal static bool HasCompatibleId(in UsbNode node, string id)
@@ -678,10 +712,22 @@ namespace PadForge.Services
                     return false;
                 }
 
+                // This PC refused PadForge's package earlier in this run, and
+                // nothing about that changes before PadForge restarts.
+                var route = RouteFor(plan, kind ?? KindOfId(plan.BindId), Ds3DriverInstaller.PackageRefused);
+                if (route == BindRoute.None)
+                {
+                    log($"{plan.Name}: Windows refused PadForge's driver package on this PC, so {plan.BindId} stays as it is.");
+                    return false;
+                }
+
                 // From here the device leaves and comes back on another
                 // driver: the connection overlays wait for it to settle (#600
                 // item 42). A bind refused above changed nothing.
                 PadForge.Engine.OwnDrops.Settle();
+
+                if (route == BindRoute.Inbox)
+                    return BindInboxNow(plan, instanceId, nodes, from, log, ct);
 
                 // Each driver's package in its own folder, since the catalog
                 // step catalogs every INF it finds in one.
@@ -722,7 +768,19 @@ namespace PadForge.Services
                     foreach (var n in nodes)
                         if (Names(n, plan.BindId)) letGo.Add(LetGoOf(n.InstanceId));
                     if (!ForceDriver(plan.BindId, inf))
-                        log($"{plan.Name}: forced {driverName} bind for {plan.BindId} returned err={Marshal.GetLastWin32Error()}.");
+                    {
+                        int err = Marshal.GetLastWin32Error();
+                        log($"{plan.Name}: forced {driverName} bind for {plan.BindId} returned err={err}.");
+                        // The signature refusal: no package was installed,
+                        // and none signed with this certificate will be.
+                        if (Ds3DriverInstaller.NotePackageInstallError(err))
+                        {
+                            log($"{plan.Name}: Windows refused PadForge's driver package on this PC. "
+                                + "No package is offered again until PadForge restarts.");
+                            return RouteFor(plan, kind ?? KindOfId(plan.BindId), true) == BindRoute.Inbox
+                                && BindInboxNow(plan, instanceId, nodes, from, log, ct);
+                        }
+                    }
 
                     // Done means the node itself is on the driver and the
                     // driver's interface on it is active, not that a call
@@ -753,6 +811,134 @@ namespace PadForge.Services
                 return false;
             }
         }
+
+        /// <summary>Binds the nodes the plan's ID names to Windows' own
+        /// WinUSB (<see cref="Ds3DriverInstaller.BindNodeToInboxWinUsb"/>),
+        /// each with the GUID PadForge's package writes, so libusb finds an
+        /// interface of a composite device through the same
+        /// DeviceInterfaceGUIDs value (windows_winusb.c get_guid) and the
+        /// bind's own proof, the interface active on the node, holds as on
+        /// the package route. Only the nodes the forced update would take:
+        /// those on a driver the bind takes nodes from.</summary>
+        private static bool BindInboxNow(BindPlan plan, string instanceId, IReadOnlyList<UsbNode> nodes,
+            string[] from, Action<string> log, CancellationToken ct)
+        {
+            if (NoDriverChangesForTest) return false;
+            var named = (nodes ?? Array.Empty<UsbNode>())
+                .Where(n => Names(n, plan.BindId) && from.Any(f => f.Equals(n.Service ?? string.Empty, StringComparison.OrdinalIgnoreCase)))
+                .ToList();
+            if (!named.Any(n => string.Equals(n.InstanceId, instanceId, StringComparison.OrdinalIgnoreCase)))
+            {
+                log($"{plan.Name}: {instanceId} is not on a driver the bind takes it from, so it stays as it is.");
+                return false;
+            }
+            var letGo = named.Select(n => LetGoOf(n.InstanceId)).ToList();
+            try
+            {
+                var service = named.ToDictionary(n => n.InstanceId, n => n.Service ?? string.Empty, StringComparer.OrdinalIgnoreCase);
+                bool bound = BindInbox(named.Select(n => n.InstanceId).ToList(),
+                    id => Ds3DriverInstaller.BindNodeToInboxWinUsb(id, service[id], InterfaceGuidValue, log),
+                    () =>
+                    {
+                        for (int i = 0; i < 20 && !ct.IsCancellationRequested; i++)
+                        {
+                            if (string.Equals(ServiceOf(instanceId), "WINUSB", StringComparison.OrdinalIgnoreCase)
+                                && HasActiveInterface(instanceId, InterfaceGuid))
+                                return true;
+                            Thread.Sleep(250);
+                        }
+                        return false;
+                    },
+                    id =>
+                    {
+                        // A node left on WinUSB goes back to its own driver.
+                        // One whose bind failed was put back already.
+                        if (!string.Equals(ServiceOf(id), "WINUSB", StringComparison.OrdinalIgnoreCase)) return;
+                        try { Ds3DriverInstaller.RestoreInboxBinding(id, log); }
+                        catch (Exception ex) { log($"Could not return {id} to its own driver: {ex.Message}"); }
+                    });
+                log(bound
+                    ? $"{plan.Name} ({instanceId}) is on Windows' own WinUSB driver."
+                    : $"{plan.Name}: Windows' own WinUSB driver did not take {instanceId}, so it is back on its own driver"
+                      + " and the automatic bind leaves it until PadForge restarts.");
+                return bound;
+            }
+            finally
+            {
+                foreach (var hold in letGo) hold.Dispose();
+            }
+        }
+
+        /// <summary>How a bind is made. Package: PadForge's package, signed
+        /// on this PC. Inbox: Windows' own winusb.inf, on a PC that refused
+        /// PadForge's packages (<see cref="Ds3DriverInstaller.PackageRefused"/>).
+        /// None: not at all, because the PC refused the package and Windows
+        /// has no inbox driver that does what it does.</summary>
+        internal enum BindRoute { Package, Inbox, None }
+
+        /// <summary><para>The route for a bind. Once Windows has refused one
+        /// of PadForge's packages for its signature, every package signed
+        /// with the same certificate meets the same refusal (0x800B0109
+        /// where Code Integrity is enforced, as on the ARM64 Surface Pro), so
+        /// none is offered again in that run, the DualShock 3's included.</para>
+        ///
+        /// <para>A WinUSB bind then goes to Windows' own WinUSB, as the
+        /// DualShock 3 does. An xusb22 bind has no inbox route: xusb22.inf
+        /// does not name these IDs. Nor do a keyboard or mouse taken from
+        /// Windows: when PadForge is not running, the give-back task returns
+        /// them by removing PadForge's package (GiveBackRun,
+        /// RemovePackagesBinding), and a binding that came with no package
+        /// would leave the keyboard or mouse on WinUSB.</para></summary>
+        internal static BindRoute RouteFor(BindPlan plan, OptInKind? kind, bool packageRefused)
+        {
+            if (!packageRefused) return BindRoute.Package;
+            if (plan.Driver != BindDriver.WinUsb) return BindRoute.None;
+            if (kind is OptInKind.Keyboard or OptInKind.Mouse) return BindRoute.None;
+            return BindRoute.Inbox;
+        }
+
+        /// <summary>Whether the auto-bind leaves a node alone without owing
+        /// it a retry: a node whose inbox bind failed this run
+        /// (<see cref="Ds3DriverInstaller.InboxBindHeld"/>), since each
+        /// attempt drops the device and puts it back, or a plan with no route
+        /// on this PC. A click on the Devices page still tries.</summary>
+        internal static bool AutoBindLeaves(in UsbNode node, BindPlan plan, bool packageRefused)
+            => Ds3DriverInstaller.InboxBindHeld(node.InstanceId)
+               || RouteFor(plan, KindOfId(plan.BindId), packageRefused) == BindRoute.None;
+
+        /// <summary>The inbox route over the nodes the plan's ID names, each
+        /// put on Windows' own WinUSB by <paramref name="bindNode"/>. Done
+        /// when <paramref name="landed"/> says the chosen node is on WinUSB
+        /// with PadForge's interface active. Otherwise every node goes back
+        /// to its own driver (<paramref name="putBack"/>) and is held from
+        /// the auto-bind for the run. A bind that lands releases them.</summary>
+        internal static bool BindInbox(IReadOnlyList<string> nodeIds, Func<string, bool> bindNode,
+            Func<bool> landed, Action<string> putBack)
+        {
+            bool bound = nodeIds.Count > 0;
+            foreach (string id in nodeIds)
+            {
+                if (bindNode(id)) continue;
+                bound = false;
+                break;
+            }
+            if (bound) bound = landed();
+            if (!bound)
+                foreach (string id in nodeIds) putBack(id);
+            Ds3DriverInstaller.NoteInboxBind(nodeIds, bound);
+            return bound;
+        }
+
+        /// <summary>The GUID the vendor package and the inbox route write,
+        /// in the form DeviceInterfaceGUIDs holds.</summary>
+        internal static string InterfaceGuidValue => "{" + InterfaceGuid.ToString().ToUpperInvariant() + "}";
+
+        /// <summary>True for a node PadForge bound to Windows' own WinUSB
+        /// through the vendor route: winusb.inf itself, with the vendor GUID
+        /// in DeviceInterfaceGUIDs. Another program's binding to winusb.inf
+        /// names its own GUID, and PadForge's package has an oem INF.</summary>
+        internal static bool IsInboxBinding(string service, string infPath, IEnumerable<string> interfaceGuids)
+            => Ds3DriverInstaller.IsPadForgeInboxBinding(service, infPath, interfaceGuids, InterfaceGuidValue);
 
         /// <summary>Why a bind is not made.</summary>
         internal enum BindRefusal

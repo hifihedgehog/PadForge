@@ -127,9 +127,15 @@ namespace PadForge.Common.Input
         {
             var nodes = VendorUsbDriverInstaller.ListPresentUsbNodes();
             var wanted = new List<(VendorUsbDriverInstaller.UsbNode Node, VendorUsbDriverInstaller.BindPlan Plan)>();
+            bool refused = Ds3DriverInstaller.PackageRefused;
             foreach (var node in nodes)
             {
-                if (VendorUsbDriverInstaller.Plan(node) is { } plan)
+                // A node whose inbox bind failed this run, or a plan this PC
+                // has no route for since it refused PadForge's package, is
+                // left alone and owes no retry: each try would drop the
+                // device again, or offer the refused package again.
+                if (VendorUsbDriverInstaller.Plan(node) is { } plan
+                    && !VendorUsbDriverInstaller.AutoBindLeaves(node, plan, refused))
                     wanted.Add((node, plan));
             }
 

@@ -1173,7 +1173,8 @@ Protocol documentation references (no code from these projects ships)
   own entry above.
   RetroArch (https://github.com/libretro/RetroArch, GPL-3.0-or-later): a
   custom web pad keeping each cluster's distance from the nearer edge of a
-  wider screen, as its overlays move their two halves.
+  wider screen, as its overlays move their two halves, and the Touch
+  Controller's touch rules, as its overlay reads a touch (input_driver.c).
   Ring-Con references: the Ring-Con start and stop sequences behind the SDL
   fork's Switch driver and the strain scale PadForge reads, read from
   demo-of-ring-con-with-web-hid

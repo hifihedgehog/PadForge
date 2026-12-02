@@ -1448,7 +1448,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Per-device keyboard and mouse input</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
-  <data name="About_RetroArchDesc" xml:space="preserve"><value>A custom web pad keeps each cluster’s distance from the nearer edge of a wider screen, as RetroArch’s overlays move their two halves. Read as documentation only, no GPL code ships.</value></data>
+  <data name="About_RetroArchDesc" xml:space="preserve"><value>A custom web pad keeps each cluster’s distance from the nearer edge of a wider screen, as RetroArch’s overlays move their two halves, and the Touch Controller’s touch rules follow its overlay. Read as documentation only, no GPL code ships.</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Virtual MIDI device output (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>

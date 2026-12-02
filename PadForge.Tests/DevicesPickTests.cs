@@ -120,6 +120,27 @@ namespace PadForge.Tests
             Assert.Equal("Gamepad, Keyboard, Mouse", vm.BatchKinds);
         }
 
+        /// <summary>The device service lets go of every Devices page event
+        /// it wired, the pick bar's two (#611) among them.</summary>
+        [Fact]
+        public void TheDeviceService_UnwiresEveryEventItWired()
+        {
+            var vm = new MainViewModel();
+            var service = new PadForge.Services.DeviceService(vm, new PadForge.Services.SettingsService(vm));
+            List<string> Held() => typeof(DevicesViewModel)
+                .GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .Where(f => typeof(Delegate).IsAssignableFrom(f.FieldType))
+                .Where(f => f.GetValue(vm.Devices) is Delegate d
+                    && d.GetInvocationList().Any(h => ReferenceEquals(h.Target, service)))
+                .Select(f => f.Name).ToList();
+
+            service.WireEvents();
+            Assert.Contains("ListHidingRequested", Held());
+            Assert.Contains("BatchSlotRequested", Held());
+            service.UnwireEvents();
+            Assert.Empty(Held());
+        }
+
         [Fact]
         public void HideFromList_MovesTheRowsToTheHiddenFold_AndShowInListBack()
         {

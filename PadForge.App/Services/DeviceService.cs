@@ -68,6 +68,8 @@ namespace PadForge.Services
             _mainVm.Devices.ToggleSlotRequested -= OnToggleSlot;
             _mainVm.Devices.RemoveDeviceRequested -= OnRemoveDevice;
             _mainVm.Devices.DeviceHidingChanged -= OnDeviceHidingChanged;
+            _mainVm.Devices.ListHidingRequested -= OnListHidingRequested;
+            _mainVm.Devices.BatchSlotRequested -= OnBatchSlotRequested;
         }
 
         // ─────────────────────────────────────────────

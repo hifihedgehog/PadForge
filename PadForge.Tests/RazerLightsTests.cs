@@ -350,7 +350,8 @@ namespace PadForge.Tests
         /// 03), and its answer is waited for as openrazer waits, 31 ms
         /// (RAZER_NEW_DEVICE_WAIT_US, razeraccessory_driver.c:41-43 and
         /// razeraccessory_driver.h:41). Its eight lights are its Base, edge
-        /// lighting, and it reaches the Chroma SDK as an accessory.</summary>
+        /// lighting. It is a receiver, as the Mouse Dock Pro is, so it is
+        /// listed with the mice, whose rows carry the paired mouse's input.</summary>
         [Fact]
         public void TheMouseDockV2Pro_IsPaintedByItsFrame()
         {
@@ -369,7 +370,8 @@ namespace PadForge.Tests
             Assert.Empty(P.Claim(row, 0xFF));
             Assert.Equal(new[] { Text(Expected(0xFF, 0x0F, 0x02, 6, 0, 0, 3)) }, Texts(P.SpectrumBack(row, 0xFF)));
             Assert.Equal(Kinds((8, LightKind.Edge)), Lights(0x00F1).Lights.Select(l => (l.Address, l.Kind)).ToArray());
-            Assert.Contains((ushort)0x00F1, PeripheralProductIds.RazerAccessories);
+            Assert.Contains((ushort)0x00F1, PeripheralProductIds.RazerMice);
+            Assert.DoesNotContain((ushort)0x00F1, PeripheralProductIds.RazerAccessories);
         }
 
         // ─────────────────────────────────────────────

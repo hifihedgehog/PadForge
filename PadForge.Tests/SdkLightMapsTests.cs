@@ -251,7 +251,6 @@ namespace PadForge.Tests
         [InlineData(0x0F03, "headset")] // Tiamat 7.1 V2
         [InlineData(0x0F19, "headset")] // Kraken Kitty Edition
         [InlineData(0x007E, "chromalink")] // Mouse Dock Chroma
-        [InlineData(0x00F1, "chromalink")] // Mouse Dock V2 Pro
         [InlineData(0x0215, "chromalink")] // Core
         [InlineData(0x0517, "chromalink")] // Nommo Chroma
         [InlineData(0x0518, "chromalink")] // Nommo Pro

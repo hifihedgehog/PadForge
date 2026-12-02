@@ -460,9 +460,9 @@ namespace PadForge.Tests
                 .Concat(PeripheralProductIds.RazerAccessories).OrderBy(p => p).ToArray();
             Assert.Equal(listed.Length, listed.Distinct().Count());
             Assert.Equal(listed, rows.Select(r => r.ProductId).OrderBy(p => p).ToArray());
-            Assert.Equal(77, rows.Count(r => r.HasColorPath && PeripheralProductIds.RazerMice.Contains(r.ProductId)));
+            Assert.Equal(78, rows.Count(r => r.HasColorPath && PeripheralProductIds.RazerMice.Contains(r.ProductId)));
             Assert.Equal(115, rows.Count(r => r.HasColorPath && PeripheralProductIds.RazerKeyboards.Contains(r.ProductId)));
-            Assert.Equal(30, rows.Count(r => r.HasColorPath && PeripheralProductIds.RazerAccessories.Contains(r.ProductId)));
+            Assert.Equal(29, rows.Count(r => r.HasColorPath && PeripheralProductIds.RazerAccessories.Contains(r.ProductId)));
 
             Assert.Null(RazerDirectTable.Find(0xFFFF));
             Assert.All(rows, row => Assert.Same(row, RazerDirectTable.Find(row.ProductId)));

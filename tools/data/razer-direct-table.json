@@ -104326,7 +104326,7 @@
   },
   "00F1": {
    "pid": "00F1",
-   "list": "accessory",
+   "list": "mouse",
    "name_openrazer": "MOUSE_DOCK_V2_PRO",
    "name_openrgb": "Razer Mouse Dock V2 Pro",
    "name": "Razer Mouse Dock V2 Pro",
@@ -104349,7 +104349,7 @@
     "alternates": [],
     "notes": [
      "openrazer paints this dock with its custom frame and no device-mode report (razeraccessory_driver.c:1215-1218), as OpenRGB does",
-     "the receiver relays reports sent under a paired device's ID (RazerControllerDetect.cpp:42-82)"
+     "OpenRGB sends every product the paired-device read, and a receiver's answer lists the devices paired to it (RazerControllerDetect.cpp:42-82). This dock is one: Razer sells it with a HyperSpeed transceiver built in"
     ],
     "method": "ext_matrix",
     "tx": 255,

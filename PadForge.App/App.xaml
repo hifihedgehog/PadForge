@@ -8,6 +8,7 @@
              xmlns:controls="clr-namespace:PadForge.Controls"
              xmlns:strings="clr-namespace:PadForge.Resources.Strings"
              xmlns:themes="clr-namespace:PadForge.Common.Themes"
+             xmlns:common="clr-namespace:PadForge.Common"
 >
 
     <Application.Resources>
@@ -710,8 +711,9 @@
                 read louder than the settings they stand beside. A reset
                 button rests with no ring and a dim glyph. Under the
                 pointer it takes the raised fill and the full glyph, and
-                keyboard focus adds a cold ring beside the app's focus
-                visual. Press feedback is EmberIconButton's, unchanged.
+                focus the keyboard gave it adds a cold ring beside the
+                app's focus visual (KeyboardFocusCue): a click, which gives
+                a button the keyboard focus too, adds none. Press feedback is EmberIconButton's, unchanged.
                 Every reset style in the app is based on this one.
 
                 A PadForge 6 row puts its reset at the row's far right, so
@@ -742,7 +744,7 @@
                     <Trigger Property="IsMouseOver" Value="True">
                         <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
                     </Trigger>
-                    <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Trigger Property="common:KeyboardFocusCue.Shown" Value="True">
                         <Setter Property="BorderBrush" Value="{DynamicResource ColdBrush}"/>
                         <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
                     </Trigger>

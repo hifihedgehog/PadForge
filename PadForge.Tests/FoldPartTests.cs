@@ -568,7 +568,7 @@ namespace PadForge.Tests
             var triggers = quiet.Descendants().Where(e => e.Name.LocalName == "Trigger").ToList();
             var pointer = Assert.Single(triggers, t => (string)t.Attribute("Property") == "IsMouseOver");
             Assert.Equal("{DynamicResource TextFillColorPrimaryBrush}", Setter(pointer, "Foreground"));
-            var keyboard = Assert.Single(triggers, t => (string)t.Attribute("Property") == "IsKeyboardFocused");
+            var keyboard = Assert.Single(triggers, t => (string)t.Attribute("Property") == "common:KeyboardFocusCue.Shown");
             Assert.Equal("{DynamicResource ColdBrush}", Setter(keyboard, "BorderBrush"));
             Assert.Equal("{DynamicResource TextFillColorPrimaryBrush}", Setter(keyboard, "Foreground"));
 

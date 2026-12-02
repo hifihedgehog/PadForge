@@ -153,7 +153,7 @@
                                     <Trigger Property="IsMouseOver" Value="True">
                                         <Setter TargetName="MarkBorder" Property="BorderBrush" Value="{DynamicResource EmberHotBrush}"/>
                                     </Trigger>
-                                    <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Trigger Property="common:KeyboardFocusCue.Shown" Value="True">
                                         <Setter TargetName="MarkBorder" Property="BorderBrush" Value="{DynamicResource EmberHotBrush}"/>
                                     </Trigger>
                                 </ControlTemplate.Triggers>

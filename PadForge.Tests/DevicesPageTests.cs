@@ -1066,7 +1066,7 @@ namespace PadForge.Tests
             var shows = style.Descendants().Where(e => e.Name.LocalName is "Trigger" or "DataTrigger").ToList();
             Assert.Equal(new[] { "{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}", null },
                 shows.Select(t => Attr(t, "Binding")).ToArray());
-            Assert.Equal("IsKeyboardFocused", Attr(shows[1], "Property"));
+            Assert.Equal("common:KeyboardFocusCue.Shown", Attr(shows[1], "Property"));
             Assert.All(shows, t => Assert.Equal("1", Attr(t.Elements().Single(), "Value")));
         }
 

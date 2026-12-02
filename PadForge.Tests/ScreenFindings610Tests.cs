@@ -782,4 +782,99 @@ namespace PadForge.Tests
             });
         }
     }
+
+    /// <summary>
+    /// A button's ring for the keyboard showed after a plain click (tutorial
+    /// 08b on 6.1): a click gives a WPF button the keyboard focus, and the
+    /// quiet reset style drew its cold ring on IsKeyboardFocused, so a
+    /// mapping row's Options chevron kept a blue ring until the focus moved.
+    /// A ring, an edge or a reveal a button shows for the keyboard now
+    /// follows KeyboardFocusCue.Shown, which is set only when the keyboard
+    /// put the focus there.
+    /// </summary>
+    [Collection("WpfApplicationSingleton")]
+    public class KeyboardRingFindings610Tests
+    {
+        private static void Settle(Window window)
+        {
+            window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+            window.UpdateLayout();
+            window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+        }
+
+        private static Color? ColorOf(Brush brush) => (brush as SolidColorBrush)?.Color;
+
+        /// <summary>A click leaves a quiet reset with no ring, and Tab gives
+        /// it its cold ring as before.</summary>
+        [Fact]
+        public void AQuietReset_RingsForTheKeyboard_AndNotForAClick()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var before = new Wpf.Ui.Controls.Button { Content = "Before" };
+                var reset = new Wpf.Ui.Controls.Button { Style = (Style)app.FindResource("SettingResetButton"), ToolTip = "Reset" };
+                var panel = new StackPanel();
+                panel.Children.Add(before);
+                panel.Children.Add(reset);
+                var window = new Window
+                {
+                    Content = panel, Width = 300, Height = 200, Left = -10000, Top = -10000,
+                    ShowActivated = false, ShowInTaskbar = false,
+                };
+                var cold = ColorOf((Brush)app.FindResource("ColdBrush"));
+                try
+                {
+                    window.Show();
+                    Settle(window);
+
+                    PadForge.Common.KeyboardPopup.FromKeyboardForTest = () => false;
+                    reset.Focus();
+                    Settle(window);
+                    Assert.True(reset.IsKeyboardFocused, "the reset took no keyboard focus");
+                    Assert.NotEqual(cold, ColorOf(reset.BorderBrush));
+
+                    before.Focus();
+                    PadForge.Common.KeyboardPopup.FromKeyboardForTest = () => true;
+                    reset.Focus();
+                    Settle(window);
+                    Assert.True(reset.IsKeyboardFocused, "the reset took no keyboard focus");
+                    Assert.Equal(cold, ColorOf(reset.BorderBrush));
+                }
+                finally
+                {
+                    PadForge.Common.KeyboardPopup.FromKeyboardForTest = null;
+                    window.Close();
+                }
+            }, TimeSpan.FromMinutes(2), "The quiet reset ring test timed out.");
+        }
+
+        /// <summary>No button style or template draws anything on
+        /// IsKeyboardFocused, which a click sets too: each one draws on
+        /// KeyboardFocusCue.Shown. Text fields keep IsKeyboardFocused, since a
+        /// click there is the start of typing.</summary>
+        [Fact]
+        public void NoButtonDrawsOnIsKeyboardFocused()
+        {
+            var dir = new DirectoryInfo(AppContext.BaseDirectory);
+            while (dir != null && !File.Exists(Path.Combine(dir.FullName, "PadForge.sln"))) dir = dir.Parent;
+            Assert.NotNull(dir);
+            string app = Path.Combine(dir.FullName, "PadForge.App");
+            var found = new List<string>();
+            foreach (string file in Directory.EnumerateFiles(app, "*.xaml", SearchOption.AllDirectories))
+            {
+                if (file.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)
+                    || file.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar)) continue;
+                var doc = XDocument.Parse(File.ReadAllText(file), LoadOptions.SetLineInfo);
+                foreach (var e in doc.Descendants().Where(e => (string)e.Attribute("Property") == "IsKeyboardFocused"
+                             && e.Name.LocalName is "Trigger" or "Condition"))
+                {
+                    var owner = e.Ancestors().FirstOrDefault(a => a.Name.LocalName is "Style" or "ControlTemplate");
+                    string target = (string)owner?.Attribute("TargetType") ?? "";
+                    if (target.EndsWith("Button", StringComparison.Ordinal) || target.EndsWith("Button}", StringComparison.Ordinal))
+                        found.Add(Path.GetFileName(file) + ":" + ((System.Xml.IXmlLineInfo)e).LineNumber + " " + target);
+                }
+            }
+            Assert.True(found.Count == 0, "Buttons that draw on IsKeyboardFocused: " + string.Join(", ", found));
+        }
+    }
 }

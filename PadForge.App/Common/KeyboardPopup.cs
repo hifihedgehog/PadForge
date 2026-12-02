@@ -24,7 +24,12 @@ namespace PadForge.Common
     {
         /// <summary>Whether the input that is being handled came from the
         /// keyboard.</summary>
-        internal static bool FromKeyboard => InputManager.Current.MostRecentInputDevice is KeyboardDevice;
+        internal static bool FromKeyboard => FromKeyboardForTest?.Invoke() ?? InputManager.Current.MostRecentInputDevice is KeyboardDevice;
+
+        /// <summary>Stands in for the last input device in tests, which
+        /// press no real key and click no real button. Null outside
+        /// tests.</summary>
+        internal static Func<bool> FromKeyboardForTest;
 
         internal static void Wire(Popup popup, UIElement opener, FrameworkElement content)
         {

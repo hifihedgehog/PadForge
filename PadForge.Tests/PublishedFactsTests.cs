@@ -820,7 +820,8 @@ namespace PadForge.Tests
             Assert.EndsWith("| MIT (PortMidi), MIT-style RtMidi license |", readme[row]);
             Assert.StartsWith("| Peripheral output references |", readme[row - 1]);
             Assert.StartsWith("| Profile import references |", readme[row + 1]);
-            Assert.StartsWith("| [protobuf-net](", readme[row + 2]);
+            Assert.StartsWith("| Program signer references |", readme[row + 2]);
+            Assert.StartsWith("| [protobuf-net](", readme[row + 3]);
 
             int bullet = readme.FindIndex(l => l.StartsWith("- **PortMidi**", StringComparison.Ordinal));
             Assert.True(bullet >= 0, "README's license list has no PortMidi and RtMidi entry");
@@ -832,7 +833,8 @@ namespace PadForge.Tests
                 Assert.Contains(part, readme[bullet]);
             Assert.StartsWith("- **Peripheral output references**", readme[bullet - 1]);
             Assert.StartsWith("- **Profile import references**", readme[bullet + 1]);
-            Assert.StartsWith("- **protobuf-net**", readme[bullet + 2]);
+            Assert.StartsWith("- **Program signer references**", readme[bullet + 2]);
+            Assert.StartsWith("- **protobuf-net**", readme[bullet + 3]);
 
             foreach (string start in new[] { "| [NAudio](", "- **NAudio**" })
             {

@@ -21,6 +21,15 @@
              would be read as its type. -->
         <Style x:Key="StarterItem" TargetType="ListBoxItem" BasedOn="{StaticResource DialogOptionItem}">
             <Setter Property="AutomationProperties.Name" Value="{Binding Name, TargetNullValue=''}"/>
+            <!-- WPF UI lays a list's scroll bar over the list's right edge:
+                 while the bar shows, a row ends where the bar starts, so the
+                 picked row's edge never runs under the thumb (as the Devices
+                 page keeps its bars in a padding). -->
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ComputedVerticalScrollBarVisibility, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" Value="Visible">
+                    <Setter Property="Margin" Value="0,0,16,0"/>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
     </views:DialogWindow.Resources>
 

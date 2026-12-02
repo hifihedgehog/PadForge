@@ -151,4 +151,102 @@ namespace PadForge.Tests
             }, TimeSpan.FromMinutes(2), "The key lights legend test timed out.");
         }
     }
+
+    /// <summary>
+    /// A list's scroll bar stands beside its rows, never on them. WPF UI
+    /// lays a list's scroll bar over its content's right edge, and the
+    /// picked row of Search's results and of Get Profiles' starters ran
+    /// under the bar's thumb (seen in the 6.1.0 screenshots). The Devices
+    /// page puts its bars in a padding for the same reason.
+    /// </summary>
+    [Collection("WpfApplicationSingleton")]
+    public class ListScrollBarRoomTests
+    {
+        private static IEnumerable<T> Under<T>(DependencyObject root) where T : DependencyObject
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = VisualTreeHelper.GetChild(root, i);
+                if (child is T match) yield return match;
+                foreach (var below in Under<T>(child)) yield return below;
+            }
+        }
+
+        private static void Settle(Window window)
+        {
+            window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+            window.UpdateLayout();
+            window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+        }
+
+        /// <summary>The picked row's right edge and the shown scroll bar's
+        /// left edge, in the list's own units.</summary>
+        private static (double RowRight, double BarLeft) Edges(ListBox list)
+        {
+            var bar = Under<ScrollBar>(list).Single(b => b.Orientation == Orientation.Vertical && b.IsVisible);
+            Assert.True(bar.ActualWidth > 0, "control: the list shows no scroll bar");
+            var row = (ListBoxItem)list.ItemContainerGenerator.ContainerFromItem(list.SelectedItem);
+            Assert.NotNull(row);
+            var edge = Under<Border>(row).First();
+            double rowRight = edge.TransformToAncestor(list).TransformBounds(new Rect(edge.RenderSize)).Right;
+            double barLeft = bar.TransformToAncestor(list).TransformBounds(new Rect(bar.RenderSize)).Left;
+            return (rowRight, barLeft);
+        }
+
+        [Fact]
+        public void SearchsScrollBarStandsBesideItsPickedResult()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var results = Enumerable.Range(1, 24).Select(i => new SearchResult
+                {
+                    Title = "Trigger " + i.ToString(CultureInfo.InvariantCulture),
+                    Where = "Extended #1, Sticks & Triggers",
+                    Group = SearchGroup.Settings,
+                    GroupLabel = "Settings",
+                }).ToList();
+                var search = new SearchViewModel(_ => results) { Query = "trigger" };
+                var panel = new SearchPanel { DataContext = search };
+                var window = new Window
+                {
+                    Content = panel, Width = 660, Height = 700, ShowActivated = false, ShowInTaskbar = false,
+                    Left = -10000, Top = -10000, WindowStyle = WindowStyle.None,
+                };
+                try
+                {
+                    window.Show();
+                    Settle(window);
+                    panel.FitTo(560);
+                    search.SelectedResult = results[0];
+                    Settle(window);
+                    var list = (ListBox)panel.FindName("SearchResultsList");
+                    var (rowRight, barLeft) = Edges(list);
+                    Assert.True(rowRight <= barLeft + 0.01, $"the picked result ends at {rowRight:0.0}, under the scroll bar from {barLeft:0.0}");
+                }
+                finally { window.Close(); }
+            }, TimeSpan.FromMinutes(2), "The search scroll bar test timed out.");
+        }
+
+        [Fact]
+        public void TheStartersScrollBarStandsBesideThePickedStarter()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var dialog = new GetProfilesDialog(new SettingsViewModel { EnableCommunityConfigLookup = false }, GetProfilesTab.Starters)
+                {
+                    SizeToContent = SizeToContent.Manual, Height = 460, Left = -10000, Top = -10000, ShowActivated = false,
+                };
+                try
+                {
+                    dialog.Show();
+                    Settle(dialog);
+                    var list = (ListBox)dialog.FindName("StarterList");
+                    Assert.NotNull(list.SelectedItem);
+                    var (rowRight, barLeft) = Edges(list);
+                    Assert.True(rowRight <= barLeft + 0.01, $"the picked starter ends at {rowRight:0.0}, under the scroll bar from {barLeft:0.0}");
+                }
+                finally { dialog.Close(); }
+            }, TimeSpan.FromMinutes(2), "The starters scroll bar test timed out.");
+        }
+    }
 }

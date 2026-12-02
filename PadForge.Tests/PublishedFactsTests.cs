@@ -118,7 +118,7 @@ namespace PadForge.Tests
                 "PeripheralOutputRefs", "PortMidiRtMidi", "ProfileImportRefs", "Psmoveapi", "TelemetryRefs",
                 "RingConRefs", "Ds3Research", "ScreenColorRefs", "SerialControllerRefs", "SInputRefs", "SpaceMouseRefs",
                 "SpecialtyUsbRefs", "SteamControllerRefs", "SteamKit2", "ThumbstickDeadzones", "TrainControllerRefs",
-                "SteeringRefs", "TritonLib", "WheelRefs", "XboxControllerRefs", "RivaTunerRefs",
+                "SteeringRefs", "TritonLib", "WheelRefs", "XboxControllerRefs", "RivaTunerRefs", "TouchControllerRefs",
             }),
         };
 

@@ -1299,6 +1299,12 @@ Protocol documentation references (no code from these projects ships)
   Thumbstick Deadzones (https://github.com/Minimuino/thumbstick-deadzones,
   GFDL-1.3-or-later for its article and GPL-3.0-or-later for its code, Carlos
   Pérez Ramil): the six deadzone shapes.
+  Touch Controller references: the D-pad's still middle, the fade and the
+  Arrange editor on the screen, read from PPSSPP's touch controls and
+  layout editor (https://github.com/hrydgard/ppsspp, GPL-2.0-or-later,
+  Copyright (c) 2012- PPSSPP Project) and GlassPad's D-pad zone and layout
+  editor (https://github.com/dansunmi/GlassPad, MIT, Copyright (c) 2026
+  Dansunmi).
   Touchmote (https://github.com/simphax/Touchmote, GPL-3.0) and its
   Ryochan7, Suegrini and Trihy forks (https://github.com/Ryochan7/Touchmote,
   https://github.com/Suegrini/Touchmote and

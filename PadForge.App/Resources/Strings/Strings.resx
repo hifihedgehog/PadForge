@@ -2167,7 +2167,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Smoothing</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Spread the Screen Across This Device’s Lights</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows is holding the screen for now, so the light keeps its last color.</value></data>
-  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge can’t read the screen on this PC right now and keeps trying. Save Snapshot in Settings records the reason.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge can’t read the screen on this PC right now and keeps trying. Save a Snapshot in Settings records the reason.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Reset Display</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Reset Screen Area</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Reset Left Edge</value></data>

@@ -1674,6 +1674,26 @@ function Set-SlotPreset {
     return $true
 }
 
+function Write-SonicLook {
+    # The owner's order of 2026-12-02: "When you film or take screenshots,
+    # please use the Sonic theme and Sonic Xbox controller." The theme is the
+    # Sonic starter, and every slot's Xbox look is the Sonic the Hedgehog
+    # Limited Edition (a colorway scene still sets its own slot). Written with
+    # PadForge closed and the slots created, the state a slot's look loads from.
+    param($Doc)
+    $app = $Doc.PadForgeSettings.SelectSingleNode("AppSettings")
+    if (-not $app) { Write-Host "  !! no AppSettings for the Sonic look" -ForegroundColor Red; return $false }
+    $theme = $app.SelectSingleNode("ThemeId")
+    if (-not $theme) { $theme = $Doc.CreateElement("ThemeId"); [void]$app.AppendChild($theme) }
+    $theme.InnerText = "Starter:sonic-blue-blur"
+    $looks = $app.SelectSingleNode("SlotModel3DAppearances")
+    if (-not $looks) { $looks = $Doc.CreateElement("SlotModel3DAppearances"); [void]$app.AppendChild($looks) }
+    while ($looks.ChildNodes.Count -lt 16) { [void]$looks.AppendChild($Doc.CreateElement("Appearance")) }
+    foreach ($cell in @($looks.ChildNodes)) { $cell.InnerText = "XboxSeries=Sonic" }
+    Write-Host "  wrote the Sonic theme and the Sonic Xbox look"
+    return $true
+}
+
 function Ensure-MacrosLoaded {
     # "Injected the macros" is not the same as "the app is showing macros", and
     # on 2026-08-09 the gap between those two shipped five blank screenshots.
@@ -1716,6 +1736,8 @@ function Ensure-MacrosLoaded {
         # running, read on the next launch), and folding them in here spends
         # one restart instead of two.
         Write-SlotStructures -Doc $mx | Out-Null
+        # The same closed-app window carries the Sonic theme and the Xbox look.
+        Write-SonicLook -Doc $mx | Out-Null
         $kept = Save-SettingsXml $mx $XmlPath
         Write-Host "  wrote $(@($frags).Count) macros into the closed settings file (the file before that write: $kept)"
     } catch {
@@ -3217,7 +3239,8 @@ function Get-ScreenStripHash {
 # The toggles are plain buttons, with no TogglePattern to read. Two checks
 # stand in for one. The pixels say the model changed, and changed back. The
 # toggle's own chrome says which way: its glyph and ring turn ColdBrush
-# (#58B6E4 on the dark theme, #1E6E9F on the light one, EmberTheme.cs) while
+# (#58B6E4 on the dark theme, #1E6E9F on the light one, EmberTheme.cs, and the
+# Sonic theme's secondary #9FD3FF, which the captures wear since 2026-12-02) while
 # the overlay is on and carry none of it while it is off
 # (UpdateAnnotationToggleChrome in ControllerModelView.Annotations.cs and
 # ControllerModel2DView.Annotations.cs). A fresh process starts with the
@@ -3235,7 +3258,8 @@ function Get-ColdPixelCount {
         for ($j = 0; $j -lt $H; $j++) {
             $c = $bmp.GetPixel($i, $j)
             if (([math]::Abs($c.R - 0x58) -le 24 -and [math]::Abs($c.G - 0xB6) -le 24 -and [math]::Abs($c.B - 0xE4) -le 24) -or
-                ([math]::Abs($c.R - 0x1E) -le 24 -and [math]::Abs($c.G - 0x6E) -le 24 -and [math]::Abs($c.B - 0x9F) -le 24)) { $n++ }
+                ([math]::Abs($c.R - 0x1E) -le 24 -and [math]::Abs($c.G - 0x6E) -le 24 -and [math]::Abs($c.B - 0x9F) -le 24) -or
+                ([math]::Abs($c.R - 0x9F) -le 24 -and [math]::Abs($c.G - 0xD3) -le 24 -and [math]::Abs($c.B - 0xFF) -le 24)) { $n++ }
         }
     }
     $bmp.Dispose()

@@ -908,14 +908,16 @@ namespace PadForge.Tests
 
         /// <summary>The screenshot script frames an extra's page, and the
         /// catalog, by words the page shows: a card's row, a button, a
-        /// tile. An anchor no string reads, or one the page stopped
-        /// binding, would refuse its shot at the next capture and say so
-        /// only then.</summary>
+        /// tile, a group's heading. It finds a tile's button by the tile's
+        /// key. An anchor no string reads, or one the page stopped binding,
+        /// would refuse its shot at the next capture and say so only
+        /// then.</summary>
         [Fact]
         public void TheExtrasRecipesAnchorOnNamesThePagesShow()
         {
             string script = RepoText("tools", "capture_all.ps1").Replace("\r\n", "\n");
             var anchors = new List<string>();
+            var tiles = new List<string>();
             foreach (string recipe in new[]
             {
                 "Capture-ExtrasPages", "Capture-ExtrasCatalog", "Capture-WebPlainSection", "Capture-GameModsCard",
@@ -940,10 +942,19 @@ namespace PadForge.Tests
                     }
                     foreach (Match shown in Regex.Matches(line, "Test-InFrame \"(?<a>[^\"]+)\""))
                         anchors.Add(shown.Groups["a"].Value);
+                    foreach (Match heading in Regex.Matches(line, "Scroll-PadGroupToTop .*-Name \"(?<a>[^\"]+)\""))
+                        anchors.Add(heading.Groups["a"].Value);
+                    foreach (Match tile in Regex.Matches(line, "-Aid \"Extras_Open_(?<k>\\w+)\""))
+                        tiles.Add(tile.Groups["k"].Value);
                 }
             }
             // Positive control: the scan read the recipes' anchors.
             Assert.True(anchors.Count >= 13, "only " + anchors.Count + " anchors read: " + string.Join(" | ", anchors));
+            Assert.Contains("More Ways to Play", anchors);
+            Assert.Equal(new[] { "Plugins", "WebController" }, tiles.Distinct().OrderBy(k => k, StringComparer.Ordinal));
+            string markup = RepoText("PadForge.App", "Views", "ExtrasPage.xaml");
+            foreach (string key in tiles.Distinct())
+                Assert.Contains("Key=\"" + key + "\"", markup);
 
             var english = System.Xml.Linq.XDocument.Parse(RepoText("PadForge.App", "Resources", "Strings", "Strings.resx"))
                 .Root.Elements("data").ToLookup(d => (string)d.Element("value"), d => (string)d.Attribute("name"));

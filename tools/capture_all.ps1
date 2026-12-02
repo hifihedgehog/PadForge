@@ -5140,17 +5140,20 @@ function Reset-DeviceFilters {
 # Puts the device list back at its top through its own scroll pattern, for
 # the page's own frames: a pick brings its row into view and leaves the
 # list there, and the 6.0.0 run's devices frame opened on the list's end.
-function Set-DeviceListTop {
+# Set-DeviceListAt 100.0 puts it at its end, for the Hidden fold's frame.
+function Set-DeviceListAt {
+    param([double]$Percent)
     $list = Find-UIA -Aid "Devices_ListScroll"
     if (-not $list) { return }
     try {
         $sp = $list.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern)
         if ($sp.Current.VerticallyScrollable) {
-            $sp.SetScrollPercent([System.Windows.Automation.ScrollPattern]::NoScroll, 0.0)
+            $sp.SetScrollPercent([System.Windows.Automation.ScrollPattern]::NoScroll, $Percent)
             Start-Sleep -Milliseconds 300
         }
     } catch { }
 }
+function Set-DeviceListTop { Set-DeviceListAt 0.0 }
 
 # The Devices page folds the devices PadForge remembers into a line under
 # the connected rows (#574). A row in a closed fold has no place on screen,
@@ -5774,30 +5777,33 @@ function Capture-UpdatesCard {
     Write-Host "  update check answered: $answer"
     # The answer adds a line above the button, so frame the card again. Stop
     # on a card boundary, one wheel notch at a time from the top, with the
-    # Appearance title just under the top edge: Appearance, Window and the
-    # whole Updates card then sit in the frame. ScrollContent moves three
-    # notches per step, and stopping on that grid cut the Language title in
-    # half at the top edge.
+    # Window title just under the top edge: Window and the whole Updates
+    # card then sit in the frame. The 6.1.0 run framed from the Appearance
+    # title, and the theme gallery under it pushed Check Now out of the
+    # frame. ScrollContent moves three notches per step, and stopping on
+    # that grid cut the Language title in half at the top edge.
     ScrollContent -Clicks 90
     $wr = New-Object Win32+RECT
     [Win32]::GetWindowRect($script:hwnd, [ref]$wr) | Out-Null
     $cx = [int](($wr.Left + $wr.Right) / 2 + 100)
     $cy = [int](($wr.Top + $wr.Bottom) / 2)
+    $textType = [System.Windows.Automation.ControlType]::Text
     for ($i = 0; $i -lt 60; $i++) {
-        $a = Get-Rect (Find-UIA -Name "Appearance")
+        $a = Get-Rect (Find-UIA -Name "Window" -CT $textType)
         if ($null -eq $a -or $a.Y -le ($wr.Top + 150)) { break }
         [Win32]::ScrollAt($cx, $cy, -1)
         Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 150
     }
     Park-Pointer
     Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 500
-    $a = Get-Rect (Find-UIA -Name "Appearance")
+    $a = Get-Rect (Find-UIA -Name "Window" -CT $textType)
     $b = Get-Rect (Find-UIA -Name "Check Now" -CT ([System.Windows.Automation.ControlType]::Button))
     $title = Get-Rect (Find-UIA -Name "Updates")
     if ($null -ne $a -and $a.Y -ge ($wr.Top + 90) -and $null -ne $title -and
         $null -ne $b -and ($b.Y + $b.Height) -le ($wr.Bottom - 80)) {
         Cap "settings-updates"
     } else {
+        Write-Host "  !! the Window title at $a, Check Now at $b, in a window from $($wr.Top) to $($wr.Bottom)" -ForegroundColor Yellow
         Refuse-Shots @("settings-updates") "the Updates card never fit one frame"
     }
 }
@@ -6223,13 +6229,32 @@ function Capture-ExtrasPages {
     }
 }
 
-# The Extras catalog (#574): the fifteen tiles in their four groups, the
-# Touch Controller's (#599) among them, from the first tile to the last.
+# The Extras catalog (#574): the sixteen tiles in their four groups, the
+# Touch Controller's (#599) and the Overlays' (#623) among them, from the
+# first tile to the last. The page's title does not fit above them since
+# 6.1.0, when the On Screen group's six tiles stand three and three, so the
+# first group's heading goes to the top of the page's view. In the 6.1.0
+# run the four groups, heading to last tile, measured 1447 pixels in a
+# view of 1450, so the heading is left one pixel under the view's top. Each tile's button covers its whole card, and WPF gives a part
+# out of view its whole rectangle, so the frame is the two buttons'
+# rectangles inside the view's.
 function Capture-ExtrasCatalog {
     if (-not (Want "extras-catalog")) { return }
     Write-Host "[6.0.0] Extras: the catalog"
     Nav "Extras"; Start-Sleep -Milliseconds 700
-    if (Show-ExtraAnchors -Anchors @("Web Controller", "Plugins")) { Cap "extras-catalog" }
+    $framed = $false
+    if (Scroll-PadGroupToTop -PageAid "ExtrasPageView" -ColumnAid "PageScroll" -Name "More Ways to Play" -Type "Text" -Margin 1 -Label "Extras") {
+        Park-Pointer
+        Start-Sleep -Milliseconds 300
+        $page = Find-UIA -Aid "ExtrasPageView"
+        $view = if ($page) { Get-Rect (Find-UIA -Parent $page -Aid "PageScroll") } else { $null }
+        $first = Get-Rect (Find-UIA -Aid "Extras_Open_WebController")
+        $last = Get-Rect (Find-UIA -Aid "Extras_Open_Plugins")
+        $framed = $null -ne $view -and $null -ne $first -and $null -ne $last -and
+            $first.Y -ge $view.Y -and ($last.Y + $last.Height) -le ($view.Y + $view.Height)
+        if (-not $framed) { Write-Host "  !! the view at $view, the first tile at $first, the last at $last" -ForegroundColor Yellow }
+    }
+    if ($framed) { Cap "extras-catalog" }
     else { Refuse-Shots @("extras-catalog") "the Extras catalog never framed its first and last tile" }
 }
 
@@ -8729,6 +8754,10 @@ function Capture-DevicesPickAndHidden {
                 Start-Sleep -Milliseconds 600
             } catch { Write-Host "  !! '$name' would not hide" -ForegroundColor Yellow }
         }
+        # The two were found in the Not Connected fold, which a find opens.
+        # It is closed again, so the list ends on the Hidden fold, not on
+        # every device PadForge remembers.
+        Close-DeviceFolds
         $fold = Find-UIA -Aid "Devices_Fold_Hidden"
         $foldPattern = $null
         try {
@@ -8736,18 +8765,27 @@ function Capture-DevicesPickAndHidden {
             $foldPattern.Expand()
             Start-Sleep -Milliseconds 500
         } catch { $foldPattern = $null }
-        # The fold's first row picked and brought into the list's view, so
-        # the fold and the panel's Show in List are in the frame.
+        # The list at its end, so the open fold stands whole above the hint
+        # under it, and the fold's first row picked, so the panel shows Show
+        # in List. WPF gives a part out of view its whole rectangle, so the
+        # fold's rectangle inside the window is the check. The 6.1.0 run
+        # checked a name the fold shares with its list, with the list
+        # scrolled only until the first row showed, and refused the frame.
         $shown = $false
         if ($foldPattern -and $hidden.Count -eq $script:HiddenForFrame.Count) {
+            Set-DeviceListAt 100.0
             $hiddenList = Find-UIA -Aid "Devices_List_Hidden"
             $first = $null
             try { $first = $hiddenList.FindFirst($TD, $li36) } catch { }
             try {
-                $first.GetCurrentPattern([System.Windows.Automation.ScrollItemPattern]::Pattern).ScrollIntoView()
                 $first.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
                 Start-Sleep -Milliseconds 800
-                $shown = (Test-InFrame "Hidden") -and [bool](Find-UIA -Aid "Devices_ShowInList")
+                $wr = New-Object Win32+RECT
+                [Win32]::GetWindowRect($script:hwnd, [ref]$wr) | Out-Null
+                $fr = Get-Rect (Find-UIA -Aid "Devices_Fold_Hidden")
+                $shown = $null -ne $fr -and $fr.Y -ge ($wr.Top + 60) -and ($fr.Y + $fr.Height) -le ($wr.Bottom - 8) -and
+                    [bool](Find-UIA -Aid "Devices_ShowInList")
+                if (-not $shown) { Write-Host "  !! the Hidden fold at $fr, in a window from $($wr.Top) to $($wr.Bottom)" -ForegroundColor Yellow }
             } catch { }
         }
         if ($shown) { Cap "devices-hidden" }

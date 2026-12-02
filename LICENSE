@@ -400,18 +400,6 @@ MCP C# SDK (ModelContextProtocol.Core)
   mcpdotnet (Copyright (c) 2024 Peder Holdgaard Pedersen, MIT License, text
   below)
 
-Microsoft.Extensions abstractions
-  https://github.com/dotnet/extensions and https://github.com/dotnet/runtime
-  Copyright (c) .NET Foundation. All rights reserved.
-  (Microsoft.Extensions.AI.Abstractions 10.11.0, from dotnet/extensions)
-  Copyright (c) .NET Foundation and Contributors
-  (Microsoft.Extensions.Logging.Abstractions 10.0.14 and
-  Microsoft.Extensions.DependencyInjection.Abstractions 10.0.14, from
-  dotnet/runtime)
-  The MCP C# SDK is built on them, and they ship unmodified inside the
-  executable.
-  Licensed under MIT License
-
 Microsoft GameInput SDK loader
   https://www.nuget.org/packages/Microsoft.GameInput/3.5.270
   Copyright (c) Microsoft Corporation.
@@ -424,6 +412,18 @@ Microsoft Visual C++ Runtime
   the ARM64 msvcp140.dll and vcruntime140.dll files (version 14.51.36247.0)
   are redistributed unmodified under the Microsoft Visual Studio license
   terms. Each build of PadForge.exe bundles the set for its architecture.
+
+Microsoft.Extensions abstractions
+  https://github.com/dotnet/extensions and https://github.com/dotnet/runtime
+  Copyright (c) .NET Foundation. All rights reserved.
+  (Microsoft.Extensions.AI.Abstractions 10.11.0, from dotnet/extensions)
+  Copyright (c) .NET Foundation and Contributors
+  (Microsoft.Extensions.Logging.Abstractions 10.0.14 and
+  Microsoft.Extensions.DependencyInjection.Abstractions 10.0.14, from
+  dotnet/runtime)
+  The MCP C# SDK is built on them, and they ship unmodified inside the
+  executable.
+  Licensed under MIT License
 
 MinGW-w64 runtime
   https://www.mingw-w64.org/

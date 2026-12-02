@@ -4584,7 +4584,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
   <data name="About_ZstdSharpDesc" xml:space="preserve"><value>Zstandard decompression SteamKit2 uses for Steam depot chunks, a C# port of the zstd library by Oleg Stepanischev.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
-  <data name="About_McpSdkDesc" xml:space="preserve"><value>The Model Context Protocol server and client behind the assistant connection and PadForge.exe --mcp, by Model Context Protocol a Series of LF Projects, LLC.</value></data>
+  <data name="About_McpSdkDesc" xml:space="preserve"><value>The Model Context Protocol server and client behind the assistant connection and PadForge.exe --mcp, by Model Context Protocol a Series of LF Projects, LLC. Contributions made before its move to Apache 2.0, and the mcpdotnet code it grew from, are under MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions and DependencyInjection.Abstractions, which the MCP C# SDK is built on, by Microsoft.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>

@@ -3524,12 +3524,11 @@ function Wait-SavedAssignments {
 # swap-on device's sub-source is an added source of the row, and its picker
 # is a ComboBox named "Source" on that source's line. Every line's picker
 # carries the same name, so the one wanted is found on the device's own line
-# under AddedSources. A click opens it and gives it the focus, and typing
-# the source's first letters moves its list to the gated source (WPF's
-# ComboBox jumps to the first item whose text starts with what was typed).
+# under AddedSources. A click opens it, and the gated family's first and
+# last sources, by name, are brought into view through their own pattern.
 # Assumes the device is on the slot beside the row's primary source.
 function Capture-SourcePicker {
-    param([string]$DeviceNamePart, [string]$TypeAhead, [string]$ShotName, [string]$ShowItem)
+    param([string]$DeviceNamePart, [string]$First, [string]$Last, [string]$ShotName)
     Select-MappedDevice $DeviceNamePart | Out-Null
     Start-Sleep -Milliseconds 800
     if (-not (Open-PickedRow -Output "X" -Label $ShotName)) {
@@ -3601,29 +3600,37 @@ function Capture-SourcePicker {
         Write-Host "  picker: the list did not open, clicking again" -ForegroundColor DarkGray
         Click-El $picker -Label "added source picker ($DeviceNamePart)" -Delay 900 | Out-Null
     }
-    [System.Windows.Forms.SendKeys]::SendWait($TypeAhead); Start-Sleep -Milliseconds 800  # type-ahead to the gated source
-    # The type-ahead brings the family's first source to the list's foot, so
-    # the rest of the family stood below it (wii-balance-sources and
-    # joycon2-mouse-sources of the 6.1.0 run). The family's last source is
-    # brought into view through its own pattern, which moves no focus, and
-    # the family stands whole at the foot of the list. A combo scrolls an
-    # item into view only while it is open, and picks nothing
+    # The gated family is brought into view through its sources' own scroll
+    # item pattern, with no key. A type-ahead moved the keyboard focus to the
+    # family's first source while the keyboard was the last input, and that
+    # source drew its focus ring (wii-balance-sources of the 6.1.0 retake).
+    # The list opened with a click, so the mouse is the last input and the
+    # item the open list focuses draws none. The family's last source comes
+    # into view first and then its first: an item scrolls only as far as it
+    # must (ComboBox.OnBringItemIntoView), so the family stands whole
+    # whichever way the list had to move. A combo scrolls an item into view
+    # only while it is open, and picks nothing
     # (ComboBoxAutomationPeer.ScrollItemIntoView), so a list that closed
-    # leaves the row's source as it was.
-    if ($ShowItem) {
-        try {
-            $icp = $picker.GetCurrentPattern([System.Windows.Automation.ItemContainerPattern]::Pattern)
-            $lastRow = $icp.FindItemByProperty($null, [System.Windows.Automation.AutomationElement]::NameProperty, $ShowItem)
-            if ($lastRow) {
-                try { $lastRow.GetCurrentPattern([System.Windows.Automation.VirtualizedItemPattern]::Pattern).Realize() } catch { }
-                $lastRow.GetCurrentPattern([System.Windows.Automation.ScrollItemPattern]::Pattern).ScrollIntoView()
-                Start-Sleep -Milliseconds 400
-            } else {
-                Write-Host "  .. the list holds no '$ShowItem'" -ForegroundColor DarkGray
-            }
-        } catch { Write-Host "  .. '$ShowItem' did not come into view ($($_.Exception.Message))" -ForegroundColor DarkGray }
+    # leaves the row's source as it was. The frame is refused when a source
+    # of the family is not in the list.
+    $missing = @()
+    try {
+        $icp = $picker.GetCurrentPattern([System.Windows.Automation.ItemContainerPattern]::Pattern)
+        foreach ($itemName in @($Last, $First)) {
+            if (-not $itemName) { continue }
+            $row = $icp.FindItemByProperty($null, [System.Windows.Automation.AutomationElement]::NameProperty, $itemName)
+            if (-not $row) { $missing += $itemName; continue }
+            try { $row.GetCurrentPattern([System.Windows.Automation.VirtualizedItemPattern]::Pattern).Realize() } catch { }
+            $row.GetCurrentPattern([System.Windows.Automation.ScrollItemPattern]::Pattern).ScrollIntoView()
+            Start-Sleep -Milliseconds 400
+        }
+    } catch { $missing += "($($_.Exception.Message))" }
+    if ($missing.Count -gt 0) {
+        Refuse-Shots @($ShotName) "the list did not bring $($missing -join ', ') into view"
+        try { $picker.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Collapse() } catch { }
+        return
     }
-    Write-Host "  picker: X row's options + '$DeviceNamePart' added source open, typed '$TypeAhead'" -ForegroundColor Green
+    Write-Host "  picker: X row's options + '$DeviceNamePart' added source open, '$First' to '$Last' in view" -ForegroundColor Green
     # -AllowModal: the open dropdown IS the subject of this shot. A WPF combo
     # popup is a separate top-level window of the app's own process, dialog
     # sized, so Find-DialogHwndByEnum counts it and the leak warning fired on
@@ -3632,7 +3639,9 @@ function Capture-SourcePicker {
     # warning that cries wolf on the shots that need it costs the leak counter
     # its meaning, which is the one thing it exists for.
     Cap $ShotName -AllowModal
-    [System.Windows.Forms.SendKeys]::SendWait("{ESC}"); Start-Sleep -Milliseconds 400  # close dropdown
+    # Closed through its pattern, which sends no key and picks nothing.
+    try { $picker.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Collapse() } catch { }
+    Start-Sleep -Milliseconds 400
 }
 
 # The four picker shots. Each device is swapped onto the Xbox slot (SlotNumber
@@ -3641,13 +3650,14 @@ function Capture-SourcePicker {
 # focused pass runs the ones named after writing the DualSense onto slot 1
 # itself, since -Only skips that staging and returns before the tail.
 $script:SourcePickerTargets = @(
-    @{ Dev = "Balance Board";    Type = "Balance";      Shot = "wii-balance-sources";   Show = "Balance Lean Y" },
-    @{ Dev = "Joy-Con (R)";      Type = "IR Bright";    Shot = "joycon-ir-source" },
-    @{ Dev = "Switch 2 Joy-Con"; Type = "Mouse Motion"; Shot = "joycon2-mouse-sources"; Show = "Mouse Motion Y" },
+    @{ Dev = "Balance Board";    First = "Balance Total Weight"; Last = "Balance Lean Y";        Shot = "wii-balance-sources" },
+    @{ Dev = "Joy-Con (R)";      First = "IR Brightness";        Last = "Ring-Con Pull";         Shot = "joycon-ir-source" },
+    @{ Dev = "Switch 2 Joy-Con"; First = "Mouse Motion X";       Last = "Mouse Motion Y";        Shot = "joycon2-mouse-sources" },
     # Abstract Gamepad descriptor branch (#9): any CapType-Gamepad device's
-    # source combo carries the "Gamepad ..." family, and type-ahead scrolls
-    # the open popup to it. The DS3 dummy is the swap-on device here.
-    @{ Dev = "DualShock 3";      Type = "Gamepad";      Shot = "gamepad-source-picker" }
+    # source combo carries the "Gamepad ..." family (Mapping_Gamepad_Format),
+    # brought into view in the open popup. The DS3 dummy is the swap-on
+    # device here.
+    @{ Dev = "DualShock 3";      First = "Gamepad A";            Last = "Gamepad Left Shoulder"; Shot = "gamepad-source-picker" }
 )
 function Capture-SourcePickerSet {
     param([object[]]$Targets)
@@ -3661,8 +3671,7 @@ function Capture-SourcePickerSet {
         if (-not (Assert-Staged $wpOk "assigning $($wp.Dev) to slot 1")) { continue }
         Start-Sleep -Milliseconds 800
         if (Open-SlotPage -Type 0 -Label "Xbox slot (picker $($wp.Dev))") {
-            $show = if ($wp.ContainsKey("Show")) { [string]$wp.Show } else { "" }
-            Capture-SourcePicker -DeviceNamePart $wp.Dev -TypeAhead $wp.Type -ShotName $wp.Shot -ShowItem $show
+            Capture-SourcePicker -DeviceNamePart $wp.Dev -First $wp.First -Last $wp.Last -ShotName $wp.Shot
         } else {
             Refuse-Shots @($wp.Shot) "the Xbox slot's page did not open"
         }
@@ -7628,12 +7637,17 @@ function Cap-Web {
     $edgeInset = 6
     [Win32]::SetWindowPos($ehwnd, [IntPtr]::Zero, 200, 200, ($Width + 2 * $edgeInset), ($Height + 2 * $edgeInset), 0x0040) | Out-Null  # SWP_SHOWWINDOW
     [Win32]::ForceFG($ehwnd)
-    # The pointer on the middle of the window's own title bar, off the page,
-    # so no control of the page shows its hover state. The stillness wait
-    # below outlasts any fade.
+    # The pointer off the Edge window, so no control of the page shows its
+    # hover state and Edge opens no tooltip: parked on its title bar, it
+    # opened the tab title's tooltip over the page's top right in
+    # web-landing of the 6.1.0 retake. It rests 40 px right of the window,
+    # or left of it when the screen ends first, outside the frame. The
+    # stillness wait below outlasts any fade.
     $er0 = New-Object Win32+RECT
     if ([Win32]::GetWindowRect($ehwnd, [ref]$er0)) {
-        [Win32]::MoveTo([int](($er0.Left + $er0.Right) / 2), ($er0.Top + 20))
+        $scr = [System.Windows.Forms.Screen]::FromHandle([IntPtr]$ehwnd).Bounds
+        $px = if (($er0.Right + 40) -lt $scr.Right) { $er0.Right + 40 } else { [math]::Max($scr.Left, $er0.Left - 40) }
+        [Win32]::MoveTo([int]$px, [int]($er0.Top + 20))
     }
     # The served pages set a title of their own ("PadForge - Controller"), so
     # a page whose window carries one has loaded. Its layout images arrive
@@ -9034,16 +9048,26 @@ function Capture-DevicesPickAndHidden {
             $picked = ($added -eq 2) -and [bool](Find-UIA -Name "3 devices selected")
             # Ctrl made the keyboard the last input, so the row that took the
             # focus with the pick drew its focus ring (the G29's, in the
-            # 6.1.0 run). The window takes the focus, which draws none
-            # (Clear-PaneFocusRing), and the pick stays: a list keeps its
-            # selection when the focus leaves it.
+            # 6.1.0 run and again in its retake, when the window took the
+            # focus through UI Automation). A click on the sidebar's empty
+            # room makes the mouse the last input and moves the focus, as
+            # Clear-PaneFocusRing does for a pane, so the row's ring goes and
+            # none is drawn for the new focus. A list keeps its selection when
+            # the focus leaves it. The frame is taken only when the focus has
+            # left the row and the panel still reads three devices.
             if ($picked) {
-                try { $script:uiaWin.SetFocus() } catch { }
-                [void][UiSettle]::Wait([IntPtr]$script:hwnd, 300, 20, 48, 0.35)
+                $rowFocus = $null
+                try { $rowFocus = [System.Windows.Automation.AutomationElement]::FocusedElement } catch { }
+                $clicked = (@(Set-MouseLastInput)[-1] -eq $true)
+                $nowFocus = $null
+                try { $nowFocus = [System.Windows.Automation.AutomationElement]::FocusedElement } catch { }
+                $stayed = $rowFocus -and $nowFocus -and [System.Windows.Automation.Automation]::Compare($rowFocus, $nowFocus)
+                $picked = $clicked -and -not $stayed -and [bool](Find-UIA -Name "3 devices selected")
+                if (-not $picked) { Write-Host "  !! after the click the row kept the focus, or the panel no longer reads 3 devices selected" -ForegroundColor Red }
             }
         }
         if ($picked) { Cap "devices-picked" }
-        else { Refuse-Shots @("devices-picked") "the panel never read 3 devices selected for the DualSense, the Xbox GIP pad and the G29" }
+        else { Refuse-Shots @("devices-picked") "the panel did not read 3 devices selected for the DualSense, the Xbox GIP pad and the G29 with the focus off their rows" }
         # One device picked again, as every other Devices frame expects. A
         # plain pick of a row the pick already holds leaves the pick as it
         # was (DeviceList_SelectionChanged returns on a change that adds no

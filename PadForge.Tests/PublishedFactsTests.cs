@@ -58,7 +58,7 @@ namespace PadForge.Tests
                 "Jc2Mouse", "JoyShockMapper", "Libinput", "MidiServices", "MvvmToolkit", "NAudio", "NefariusDevMgmt",
                 "DotNet", "Nipplejs", "QrCodeGen", "TriggerEffectGenerator", "TwitchChatRefs", "ViGEmClient",
                 "WiimoteLib", "ModernWpf", "X1nput", "Xbledctl", "MouseArt", "ZstdSharp", "MsExtensions",
-                "FlydigiSpaceStationMac", "FlydigiApex4Linux",
+                "FlydigiSpaceStationMac", "FlydigiApex4Linux", "SignerRefs",
             }),
             ("About_License_MitSdkLoader", new[] { "GameInput" }),
             ("About_License_Apache2", new[] { "Bluepad32", "McpSdk", "ProtobufNet", "Vosk" }),

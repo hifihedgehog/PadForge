@@ -4589,6 +4589,8 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions and DependencyInjection.Abstractions, which the MCP C# SDK is built on, by Microsoft.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner references</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>The overlays shown through RivaTuner Statistics Server, written in the layout of the RivaTuner SDK’s RTSSSharedMemory.h (no license published) as CapFrameX (MIT) and RTSSSharedMemoryNET (LGPL-3.0) write it, and as Handheld Companion and steam-deck-tools (CC BY-NC-SA 4.0) drive it. Documentation only, no code ships.</value></data>
+  <data name="About_SignerRefs" xml:space="preserve"><value>Program signer references</value></data>
+  <data name="About_SignerRefsDesc" xml:space="preserve"><value>Who signed a program that asks Automation for access, or a plugin, checked in the steps of System Informer’s verify.c and PowerShell’s Authenticode.cs. Documentation only, no code ships.</value></data>
   <data name="About_Dolphin" xml:space="preserve"><value>Dolphin</value></data>
   <data name="About_DolphinDesc" xml:space="preserve"><value>Documentation for the Wii pairing ceremony, the speaker ADPCM, the sideways and upright Wii Remote orientation, the stick-gate model and its storage format, and the gyro axis convention. Read as documentation only, no GPL code ships.</value></data>
   <data name="About_Ds4Windows" xml:space="preserve"><value>DS4Windows</value></data>

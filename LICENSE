@@ -1132,6 +1132,12 @@ Protocol documentation references (no code from these projects ships)
   reWASD's help (https://help.rewasd.com/, no license published), and the
   DS4Windows profile format, read from Schmaldeo's DS4Windows fork
   (https://github.com/schmaldeo/DS4Windows, GPL-3.0-or-later).
+  Program signer references: who signed a program that asks Automation for
+  access, or a plugin, checked in the steps of System Informer's
+  phlib/verify.c (https://github.com/winsiderss/systeminformer, MIT,
+  Copyright (c) 2022 Winsider Seminars & Solutions, Inc.) and PowerShell's
+  Authenticode.cs (https://github.com/PowerShell/PowerShell, MIT, Copyright
+  (c) Microsoft Corporation).
   Racing telemetry references: the shared-memory and UDP layouts behind Game
   Telemetry and the wheel RPM shift LEDs, read from CMTelemetry
   (https://github.com/gazz/CMTelemetry, no license published), CrewChiefV4

@@ -15,7 +15,7 @@ Three ways in, all from the **Profiles** page:
 
 - Click **Get Profiles** and open **Import a File**. **Import…** in its foot, or a click on its drop zone, opens a file dialog. The dialog's first filter, **Profiles**, shows `.pfprofile`, `.rewasd`, `.xml` and `.dsx` files together. The other filters narrow it to PadForge profiles, reWASD, DS4Windows, DSX, or all files. A file dropped on that zone imports too.
 - Click the dashed drop tile after the last profile card (**Drop a profile file here**). It opens **Get Profiles** on **Import a File**.
-- Drag the file from Explorer onto the profile cards. The dashed **Drop to Import Profile** overlay appears while a `.pfprofile`, `.rewasd`, `.xml` or `.dsx` file is over them. Dropping several files imports each one in turn.
+- Drag the file from Explorer and drop it on the profile cards, the drop tile after them or the **Import a File** tab's drop zone. It imports when it is dropped. No overlay shows while it is over the cards, because Windows passes Explorer's drop to PadForge, which runs with rights, without the hover. Dropping several files imports each one in turn.
 
 The dialog adds the three tools' profile folders to its places pane when they exist on this PC:
 

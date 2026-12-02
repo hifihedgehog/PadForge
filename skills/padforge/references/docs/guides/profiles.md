@@ -212,7 +212,7 @@ The same tab reads reWASD `.rewasd` configs, DS4Windows profile `.xml` files and
 
 ### Drag and drop
 
-Drag a `.pfprofile`, `.rewasd`, DS4Windows `.xml` or DSX `.dsx` file from Explorer and drop it onto the profile cards to import it. A dashed **Drop to Import Profile** overlay appears while a valid file is over the cards. Several files dropped at once import one after another. The drop tile after the last card (**Drop a profile file here**, **PadForge, reWASD, DS4Windows or DSX**) and the **Import a File** tab take a drop the same way.
+Drag a `.pfprofile`, `.rewasd`, DS4Windows `.xml` or DSX `.dsx` file from Explorer and drop it onto the profile cards to import it. No overlay shows while it is over the cards, because Windows passes Explorer's drop to PadForge, which runs with rights, without the hover. Several files dropped at once import one after another. The drop tile after the last card (**Drop a profile file here**, **PadForge, reWASD, DS4Windows or DSX**) and the **Import a File** tab take a drop the same way.
 
 ---
 

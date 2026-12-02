@@ -9337,6 +9337,139 @@ function Cap-WithChoice {
     }
 }
 
+# The mouse as the last input, through a click on the sidebar's empty room
+# (Get-SidebarRestPoint), which starts nothing. A picker opened through its
+# expand pattern gives its selected item the keyboard focus
+# (ComboBox.OnIsDropDownOpenChanged, NavigateToItem), and WPF draws that
+# item's focus ring while the keyboard was the last input
+# (KeyboardNavigation.ShowFocusVisual): the two stick pickers of the 6.1.0
+# run showed it. False when the sidebar has no empty room.
+function Set-MouseLastInput {
+    $spot = Get-SidebarRestPoint
+    if (-not $spot) {
+        Write-Host "  .. the sidebar has no empty room, so the keyboard may stay the last input" -ForegroundColor DarkGray
+        return $false
+    }
+    Click-At $spot.X $spot.Y
+    [void][UiSettle]::Wait([IntPtr]$script:hwnd, 300, 20, 48, 0.35)
+    return $true
+}
+
+# A picker of the controller page open over its card: the card brought into
+# view from the anchor table, the mouse made the last input so the open
+# list's selected item draws no keyboard ring, the picker expanded through
+# its own pattern, the frame taken and the picker closed. Both passes take
+# the stick pickers' frames through it.
+function Capture-PadPickerFrame {
+    param([string]$Shot, [string]$Aid, [string]$Refusal)
+    if (-not (Want $Shot)) { return }
+    $open = $null
+    if (Show-PadAnchor $Shot) {
+        [void](Set-MouseLastInput)
+        $open = Open-PadPicker -Aid $Aid
+    }
+    if ($open) { Cap $Shot; Close-PadPicker $open }
+    else { Refuse-Shots @($Shot) $Refusal }
+}
+
+# The PlayStation slot's Preset picker set to the DualSense, on the page that
+# is open. The PlayStation controller-page screenshot must ALWAYS show a
+# DualSense, the convention since the page's introduction. The slot's
+# default preset is the DualSense (DefaultPlayStationProfileId, the
+# dualsense-composite profile), but the slot may carry another, so the
+# preset combo (HMaestroProfileCombo) is set to the DualSense profile and the
+# 3D model, the 2D picture and the preset row read DualSense. It also keeps
+# the Adaptive Triggers / Lighting / Gyro / Touchpad shots that follow on a
+# DualSense. True once the DualSense is picked.
+function Set-PlayStationDualSense {
+    param($PadPage)
+    $psOnDualSense = $false
+    $psPreset = if ($PadPage) { Find-UIA -Parent $PadPage -Aid "HMaestroProfileCombo" } else { $null }
+    if ($psPreset) {
+        try {
+            $expPS = $psPreset.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern)
+            $expPS.Expand(); Start-Sleep -Milliseconds 600
+            $liCPS = New-Object System.Windows.Automation.PropertyCondition(
+                [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+                [System.Windows.Automation.ControlType]::ListItem)
+            $dsItem = $null
+            foreach ($it in $psPreset.FindAll($TD, $liCPS)) {
+                $nm = $it.Current.Name
+                if ($nm -like "*DualSense*" -and $nm -notlike "*Edge*") { $dsItem = $it; break }
+            }
+            if ($dsItem) {
+                try { $dsItem.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); $psOnDualSense = $true }
+                catch { $psOnDualSense = [bool](Click-El $dsItem -Label "DualSense preset") }
+                Write-Host "  PS preset -> $($dsItem.Current.Name)" -ForegroundColor Green
+                # Collapse the dropdown so it does not cover the controller model.
+                try { $expPS.Collapse() } catch {}
+                Start-Sleep -Milliseconds 1800
+            } else {
+                Write-Host "  !! DualSense preset not found in HMaestroProfileCombo" -ForegroundColor Yellow
+                try { $expPS.Collapse() } catch {}
+            }
+        } catch { Write-Host "  !! PS preset switch failed: $_" -ForegroundColor Yellow }
+    } else {
+        Write-Host "  !! HMaestroProfileCombo not found on PS slot" -ForegroundColor Yellow
+    }
+    return $psOnDualSense
+}
+
+# The PlayStation slot's picture (DualSense 3D model + preset row), on the
+# slot's page that is open, with the preset set to the DualSense first.
+# Returns whether the preset reads DualSense, which the 2D frame after it in
+# the full run needs.
+function Capture-PlayStationConfigBar {
+    param($PadPage)
+    $onDualSense = (@(Set-PlayStationDualSense -PadPage $PadPage)[-1] -eq $true)
+    Start-Sleep -Milliseconds 500
+    # Nothing but the answer leaves the function.
+    if ($onDualSense) { Cap "pad-playstation-configbar" | Out-Null }
+    else { Refuse-Shots @("pad-playstation-configbar") "the preset line was not set to the DualSense" | Out-Null }
+    return [bool]$onDualSense
+}
+
+# The Nintendo slot (virtual Switch Pro, #246, 4.1.0): its picture with its
+# preset line.
+function Capture-NintendoConfigBar {
+    if (-not (Want "pad-nintendo-configbar")) { return }
+    if (Open-SlotPage -Type 5 -Label "Nintendo slot") {
+        Tab "Preview" | Out-Null
+        Wait-ModelStill -CeilingMs 3000
+        Cap "pad-nintendo-configbar"
+    } else { Refuse-Shots @("pad-nintendo-configbar") "the Nintendo slot's page did not open" }
+}
+
+# Haptic-tone audio controls (Controller-Audio.md). The "Play mirrored audio"
+# + "High tones" groups render in the Audio group only for haptic-actuator
+# pads (DeviceHasHaptics: Joy-Con / Pro / Steam / Deck / SC2026). The
+# DualSense doesn't qualify, so its Audio group (pad-audio) lacks them. The
+# synthetic Steam Controller (VID 28DE / PID 1102 -> Family.Steam) goes onto
+# slot 1 alone, its Audio group is opened and taken, and it comes off again.
+# The tail reaches it with the other devices already off slot 1. The
+# focused pass, which calls it next to the DualShock 3's frames because it
+# changes slot 1, takes them off first, as Capture-Ds3Shots does: a device
+# already off the slot stays off.
+function Capture-AudioHapticControls {
+    if (-not (Want "pad-audio-haptic-controls")) { return }
+    Write-Host "[3c] Haptic-tone audio controls (Steam Controller)"
+    Nav "Devices"; Start-Sleep -Milliseconds 600
+    foreach ($other in @("Xbox Series X GIP", "Logitech G29", "DualSense Wireless Controller")) {
+        Assert-Staged (Assign-DeviceToSlot -DeviceNamePart $other -SlotNumberLabel "1" -Unassign) "unassigning $other from slot 1" | Out-Null
+    }
+    Assert-Staged (Assign-DeviceToSlot -DeviceNamePart "Steam Controller" -SlotNumberLabel "1") "assigning Steam Controller to slot 1" | Out-Null
+    Start-Sleep -Milliseconds 800
+    if (Open-SlotPage -Type 0 -Label "Xbox slot (Steam haptics)") {
+        # The frame waits for the Steam Controller to be the one picked: a
+        # DualSense on the slot has an Audio group too, without the haptic
+        # rows.
+        if ((Select-MappedDevice "Steam Controller") -and (Tab "Audio")) { Start-Sleep -Milliseconds 700; Cap "pad-audio-haptic-controls" }
+        else { Refuse-Shots @("pad-audio-haptic-controls") "the Steam Controller's Audio group did not open" }
+    } else { Refuse-Shots @("pad-audio-haptic-controls") "the Xbox slot's page did not open" }
+    Nav "Devices"; Start-Sleep -Milliseconds 600
+    Assert-Staged (Assign-DeviceToSlot -DeviceNamePart "Steam Controller" -SlotNumberLabel "1" -Unassign) "unassigning Steam Controller from slot 1" | Out-Null
+}
+
 # A picker of the open macro step, expanded so its choices show: the one of
 # the step's pickers whose list holds the named item. A picked step's fields
 # stand inside the step's own list item (the StepItem template), so the
@@ -9710,6 +9843,8 @@ if ($Only.Count -gt 0) {
     # "no focused recipe" for this name.
     $psTabTargets = @(
         @{ Shot = "pad-audio";     Tab = "Audio" },
+        # The Gyro group from its top, as the full run takes it.
+        @{ Shot = "pad-gyro";      Tab = "Gyro" },
         # The Touchpad section from its top, Swipe Haptics and Click
         # Haptics (#622) among its cards, as the full run takes it.
         @{ Shot = "pad-touchpad";  Tab = "Touchpad" },
@@ -9771,6 +9906,20 @@ if ($Only.Count -gt 0) {
             Refuse-Shots @($psWanted | ForEach-Object { $_.Shot }) "the PlayStation slot's page did not open"
         }
     }
+
+    # ── The PlayStation slot's picture on the DualSense and the Nintendo
+    #    slot's picture, through the full run's functions ──
+    if (Want "pad-playstation-configbar") {
+        Write-Host "[focused] PlayStation slot: pad-playstation-configbar"
+        $psCb = Open-SlotPage -Type 1 -Label "PlayStation slot (config bar)"
+        if ($psCb) {
+            Tab "Preview" | Out-Null
+            Start-Sleep -Milliseconds 600
+            Dismiss-AssignBanner | Out-Null
+            [void](Capture-PlayStationConfigBar -PadPage $psCb)
+        } else { Refuse-Shots @("pad-playstation-configbar") "the PlayStation slot's page did not open" }
+    }
+    Capture-NintendoConfigBar
 
     # ── The 2D controller preview: Xbox slot, then PlayStation slot ──
     # A run asking for nothing but these opens every pad page in 2D from the
@@ -9945,7 +10094,7 @@ if ($Only.Count -gt 0) {
     # The Sticks, Force Feedback, Impulse Triggers and Wheel frames joined it
     # in the 6.1.0 prep, which had to retake them.
     $xboxTourShots = @("pad-controller-3d", "pad-config-tabs", "pad-mapping-annotations", "3d-model-annotation-overlay",
-                       "pad-sticks", "pad-sticks-boundary-calibration",
+                       "pad-sticks", "pad-sticks-deadzone-dropdown", "pad-sticks-sensitivity-dropdown", "pad-sticks-boundary-calibration",
                        "pad-triggers", "pad-triggers-sensitivity-dropdown", "pad-trigger-instrument",
                        "pad-forcefeedback", "pad-motor-activity",
                        "pad-trigger-routing", "pad-lighting-guide-led", "pad-bass-shakers", "pad-impulse-triggers", "pad-wheel")
@@ -9987,6 +10136,15 @@ if ($Only.Count -gt 0) {
             if (Want "pad-sticks") {
                 if (Tab "Sticks") { Start-Sleep -Milliseconds 500; Cap "pad-sticks" }
                 else { Refuse-Shots @("pad-sticks") "the Sticks part did not open" }
+            }
+            # The two stick pickers open, through the full run's function.
+            if ((Want "pad-sticks-deadzone-dropdown") -or (Want "pad-sticks-sensitivity-dropdown")) {
+                if (Tab "Sticks") {
+                    Capture-PadPickerFrame -Shot "pad-sticks-deadzone-dropdown" -Aid "DeadZoneShapeCombo" -Refusal "the Deadzone Shape picker did not open"
+                    Capture-PadPickerFrame -Shot "pad-sticks-sensitivity-dropdown" -Aid "SensitivityBothCombo" -Refusal "the Sensitivity picker did not open"
+                } else {
+                    Refuse-Shots @(@("pad-sticks-deadzone-dropdown", "pad-sticks-sensitivity-dropdown") | Where-Object { Want $_ }) "the Sticks part did not open"
+                }
             }
             if (Want "pad-sticks-boundary-calibration") {
                 if ((Tab "Sticks") -and (Show-PadAnchor "pad-sticks-boundary-calibration")) { Start-Sleep -Milliseconds 400; Cap "pad-sticks-boundary-calibration" }
@@ -10245,8 +10403,10 @@ if ($Only.Count -gt 0) {
     Capture-LanguageShots
     Capture-Colorways
 
-    # Last of all: the DualShock 3's frames take every other device off
-    # slot 1, as the tail does.
+    # Next to last: the haptic-tone controls put the Steam Controller on
+    # slot 1 alone. Last of all: the DualShock 3's frames take every other
+    # device off slot 1, as the tail does.
+    Capture-AudioHapticControls
     Capture-Ds3Shots
 
     # Missed means this run did not write it. Existence alone passed the four
@@ -10424,15 +10584,11 @@ if (Open-SlotPage -Type 0 -Label "Xbox slot") {
     # stick's More row, which Tab opened with the section's other cards. It
     # is brought into view and expanded through its own pattern.
     Write-Host "[$(Next)/$total] Sticks - deadzone shape dropdown"
-    $open = if (Show-PadAnchor "pad-sticks-deadzone-dropdown") { Open-PadPicker -Aid "DeadZoneShapeCombo" } else { $null }
-    if ($open) { Cap "pad-sticks-deadzone-dropdown"; Close-PadPicker $open }
-    else { Refuse-Shots @("pad-sticks-deadzone-dropdown") "the Deadzone Shape picker did not open" }
+    Capture-PadPickerFrame -Shot "pad-sticks-deadzone-dropdown" -Aid "DeadZoneShapeCombo" -Refusal "the Deadzone Shape picker did not open"
 
     # 10. Sticks: the sensitivity preset picker open.
     Write-Host "[$(Next)/$total] Sticks - sensitivity preset dropdown"
-    $open = if (Show-PadAnchor "pad-sticks-sensitivity-dropdown") { Open-PadPicker -Aid "SensitivityBothCombo" } else { $null }
-    if ($open) { Cap "pad-sticks-sensitivity-dropdown"; Close-PadPicker $open }
-    else { Refuse-Shots @("pad-sticks-sensitivity-dropdown") "the Sensitivity picker did not open" }
+    Capture-PadPickerFrame -Shot "pad-sticks-sensitivity-dropdown" -Aid "SensitivityBothCombo" -Refusal "the Sensitivity picker did not open"
 
     # 10a. Boundary calibration (Stick-Deadzones.md): the Range part with the
     # Calibrate Boundary button and the circularity readout, under the
@@ -10630,49 +10786,10 @@ if ($padPage) {
         Write-Host "    [$ti] Name='$($sectionsSeen[$ti])'"
     }
 
-    # The PlayStation controller-page screenshot must ALWAYS show a
-    # DualSense, the convention since the page's introduction. The slot's
-    # default preset is the DualSense (DefaultPlayStationProfileId, the
-    # dualsense-composite profile), but the slot may carry another, so set the
-    # preset combo (HMaestroProfileCombo) to the DualSense profile so the
-    # 3D model, the 2D picture and the preset row read DualSense. It also
-    # keeps the Adaptive Triggers / Lighting / Gyro / Touchpad shots that
-    # follow on a DualSense.
-    $psOnDualSense = $false
-    $psPreset = Find-UIA -Parent $padPage -Aid "HMaestroProfileCombo"
-    if ($psPreset) {
-        try {
-            $expPS = $psPreset.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern)
-            $expPS.Expand(); Start-Sleep -Milliseconds 600
-            $liCPS = New-Object System.Windows.Automation.PropertyCondition(
-                [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
-                [System.Windows.Automation.ControlType]::ListItem)
-            $dsItem = $null
-            foreach ($it in $psPreset.FindAll($TD, $liCPS)) {
-                $nm = $it.Current.Name
-                if ($nm -like "*DualSense*" -and $nm -notlike "*Edge*") { $dsItem = $it; break }
-            }
-            if ($dsItem) {
-                try { $dsItem.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); $psOnDualSense = $true }
-                catch { $psOnDualSense = [bool](Click-El $dsItem -Label "DualSense preset") }
-                Write-Host "  PS preset -> $($dsItem.Current.Name)" -ForegroundColor Green
-                # Collapse the dropdown so it does not cover the controller model.
-                try { $expPS.Collapse() } catch {}
-                Start-Sleep -Milliseconds 1800
-            } else {
-                Write-Host "  !! DualSense preset not found in HMaestroProfileCombo" -ForegroundColor Yellow
-                try { $expPS.Collapse() } catch {}
-            }
-        } catch { Write-Host "  !! PS preset switch failed: $_" -ForegroundColor Yellow }
-    } else {
-        Write-Host "  !! HMaestroProfileCombo not found on PS slot" -ForegroundColor Yellow
-    }
-
-    # The PlayStation slot's picture (DualSense 3D model + preset row).
+    # The PlayStation slot's picture on the DualSense
+    # (Capture-PlayStationConfigBar, which both passes call).
     Write-Host "[$(Next)/$total] PlayStation config bar / Controller view"
-    Start-Sleep -Milliseconds 500
-    if ($psOnDualSense) { Cap "pad-playstation-configbar" }
-    else { Refuse-Shots @("pad-playstation-configbar") "the preset line was not set to the DualSense" }
+    $psOnDualSense = Capture-PlayStationConfigBar -PadPage $padPage
 
     # 2D touchpad finger dots (2D-Overlay-System.md): the DualSense 2D
     # preview shows the touchpad. The orange/blue finger dots only render
@@ -10778,11 +10895,7 @@ if ($padPage) {
 Write-Host ""
 Write-Host "--- Nintendo Slot ---" -ForegroundColor Yellow
 Write-Host "[$(Next)/$total] Nintendo config bar"
-if (Open-SlotPage -Type 5 -Label "Nintendo slot") {
-    Tab "Preview" | Out-Null
-    Wait-ModelStill -CeilingMs 3000
-    Cap "pad-nintendo-configbar"
-} else { Refuse-Shots @("pad-nintendo-configbar") "the Nintendo slot's page did not open" }
+Capture-NintendoConfigBar
 
 # ---- 14. Extended slot ----
 # The slots' recipes are functions both passes call (Capture-ExtendedSlot,
@@ -11082,23 +11195,7 @@ Write-Host "[3c] DualShock 3"
 Capture-Ds3Shots
 
 # --- Haptic-tone audio controls (Controller-Audio.md) ---
-# The "Play mirrored audio" + "High tones" groups render in the Audio group only
-# for haptic-actuator pads (DeviceHasHaptics: Joy-Con / Pro / Steam / Deck /
-# SC2026). The DualSense doesn't qualify, so its Audio group (pad-audio) lacks
-# them. Swap the synthetic Steam Controller (VID 28DE / PID 1102 -> Family.Steam)
-# onto slot 1 alone, open its Audio group, capture, then unassign.
-Write-Host "[3c] Haptic-tone audio controls (Steam Controller)"
-Nav "Devices"; Start-Sleep -Milliseconds 600
-Assert-Staged (Assign-DeviceToSlot -DeviceNamePart "Steam Controller" -SlotNumberLabel "1") "assigning Steam Controller to slot 1" | Out-Null
-Start-Sleep -Milliseconds 800
-if (Open-SlotPage -Type 0 -Label "Xbox slot (Steam haptics)") {
-    # The DualSense on this slot has an Audio group too, without the haptic
-    # rows, so the frame waits for the Steam Controller to be the one picked.
-    if ((Select-MappedDevice "Steam Controller") -and (Tab "Audio")) { Start-Sleep -Milliseconds 700; Cap "pad-audio-haptic-controls" }
-    else { Refuse-Shots @("pad-audio-haptic-controls") "the Steam Controller's Audio group did not open" }
-} else { Refuse-Shots @("pad-audio-haptic-controls") "the Xbox slot's page did not open" }
-Nav "Devices"; Start-Sleep -Milliseconds 600
-Assert-Staged (Assign-DeviceToSlot -DeviceNamePart "Steam Controller" -SlotNumberLabel "1" -Unassign) "unassigning Steam Controller from slot 1" | Out-Null
+Capture-AudioHapticControls
 
 # --- Devices page: the new 3.6.0 device types ---
 Nav "Devices"; Start-Sleep -Milliseconds 900

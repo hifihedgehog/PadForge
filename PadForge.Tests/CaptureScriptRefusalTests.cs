@@ -249,6 +249,8 @@ namespace PadForge.Tests
                 ["Capture-GyroEngage"] = new[] { "\"pad-gyro-engage\"" },
                 ["Capture-MacroShots"] = new[] { "\"pad-macros\"", "\"macro-add-from-list\"", "$script:MacroShots" },
                 ["Capture-MotionRow"] = new[] { "\"mapping-motion-rows\"" },
+                // Its shot is named at the call, which the loop above holds.
+                ["Capture-PadPickerFrame"] = Array.Empty<string>(),
             };
             foreach (Match m in Regex.Matches(body, @"(?m)^\s*(Capture-[A-Za-z0-9]+)\b"))
             {

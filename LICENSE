@@ -792,7 +792,9 @@ Protocol documentation references (no code from these projects ships)
   Eden (https://git.eden-emu.dev/eden-emu/eden, GPL-3.0-or-later): the DSU
   motion axis signs, checked against its UDP decoder, and a custom web pad's
   control sizes, measured against the screen's shorter side as its Android
-  overlay measures them.
+  overlay measures them, and the Touch Controller's Arrange editor, which
+  moves one control at a time and counts a touch as a drag from 20 pixels, as
+  Eden's overlay editor does.
   EDRefCard2 (https://github.com/brammmers/edrefcard2, MIT): the Elite
   Dangerous default presets behind the Space Sim starter profile.
   FFmpeg (https://github.com/FFmpeg/FFmpeg, LGPL-2.1-or-later): the Wii

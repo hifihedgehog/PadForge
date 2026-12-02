@@ -5843,7 +5843,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>GameCube adaptive-trigger preset values, by Mxater. Read for facts only.</value></data>
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
-  <data name="About_EdenDesc" xml:space="preserve"><value>DSU motion axis signs, checked against its UDP decoder, and a custom web pad’s control sizes, measured against the screen’s shorter side as its Android overlay measures them. Read as documentation only, no GPL code ships.</value></data>
+  <data name="About_EdenDesc" xml:space="preserve"><value>DSU motion axis signs, checked against its UDP decoder, and a custom web pad’s control sizes, measured against the screen’s shorter side as its Android overlay measures them, and the Touch Controller’s Arrange editor, which moves one control at a time and counts a touch as a drag from 20 pixels, as Eden’s overlay editor does. Read as documentation only, no GPL code ships.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Elite Dangerous default presets behind the Space Sim starter profile, by Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>

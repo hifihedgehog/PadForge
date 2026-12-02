@@ -518,6 +518,66 @@ namespace PadForge.Tests
             });
         }
 
+        private static IEnumerable<FrameworkElement> Under(DependencyObject root)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = VisualTreeHelper.GetChild(root, i);
+                if (child is FrameworkElement e) yield return e;
+                foreach (var below in Under(child)) yield return below;
+            }
+        }
+
+        /// <summary>In the list, the stop between the list's More button and
+        /// the first mapping row is the first group's band, which folds the
+        /// group. It took the focus with nothing a screen reader could name,
+        /// so NVDA said nothing (tutorial 26, take 1). WPF's group peer finds
+        /// an Expander's toggle by its template part name, HeaderSite
+        /// (Expander.ExpanderToggleButton, GroupItemAutomationPeer), and the
+        /// band was named Band. The band speaks as its group, with the group's
+        /// open or folded state, and Tab goes More, band, first row, and
+        /// Shift+Tab back the same way.</summary>
+        [Fact]
+        public void InTheList_TheStopBeforeTheFirstRow_IsTheGroupsBand_AndSpeaksAsTheGroup()
+        {
+            WithPage((vm, page, window, dispatcher) =>
+            {
+                vm.SelectedConfigTab = PadViewModel.MappingsTabIndex;
+                PageRenderDump.Settle(dispatcher);
+                window.UpdateLayout();
+                PageRenderDump.Settle(dispatcher);
+                Assert.True(vm.IsButtonsListView, "the list does not show");
+                var more = Under(page).Single(e => System.Windows.Automation.AutomationProperties.GetAutomationId(e) == "Pad_ListMore");
+                var grid = (DataGrid)page.FindName("MappingDataGrid");
+                Assert.True(grid.IsVisible && grid.Items.Count > 0, "the list has no rows");
+
+                more.Focus();
+                Assert.Same(more, FocusManager.GetFocusedElement(window));
+                more.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+                var band = Assert.IsAssignableFrom<ToggleButton>(FocusManager.GetFocusedElement(window));
+                var expander = Assert.IsType<Expander>(band.TemplatedParent);
+                Assert.Same(band, expander.Template.FindName("HeaderSite", expander));
+
+                var group = Assert.IsType<GroupItem>(expander.TemplatedParent);
+                var groupPeer = System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(group);
+                groupPeer.GetChildren();
+                var bandPeer = System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(band);
+                Assert.Same(groupPeer, bandPeer.EventsSource);
+                Assert.Equal(System.Windows.Automation.ExpandCollapseState.Expanded,
+                    ((System.Windows.Automation.Provider.IExpandCollapseProvider)groupPeer.GetPattern(System.Windows.Automation.Peers.PatternInterface.ExpandCollapse)).ExpandCollapseState);
+
+                band.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+                var at = FocusManager.GetFocusedElement(window);
+                var row = at as DataGridRow;
+                Assert.True(row != null && ReferenceEquals(row.Item, grid.Items[0]), "Tab from the band stops on " + Describe(at));
+
+                row.MoveFocus(new TraversalRequest(FocusNavigationDirection.Previous));
+                Assert.Same(band, FocusManager.GetFocusedElement(window));
+                band.MoveFocus(new TraversalRequest(FocusNavigationDirection.Previous));
+                Assert.Same(more, FocusManager.GetFocusedElement(window));
+            });
+        }
+
         /// <summary>The Profiles page's controller picture and the Overlays
         /// page's link to Macros &amp; Menus open a controller page from
         /// another page, and from the keyboard they hand it the focus: the

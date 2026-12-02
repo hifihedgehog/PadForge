@@ -245,7 +245,7 @@ namespace PadForge.Tests
             // The band: the board's 36 with 16 at each side, a step under
             // the card's fill, a hairline over it. It opens and folds the
             // group, and the rows show while the group is open.
-            var band = Named(style, "Band");
+            var band = Named(style, "HeaderSite");
             Assert.Equal("ToggleButton", band.Name.LocalName);
             Assert.Equal("Stretch", (string)band.Attribute("HorizontalAlignment"));
             Assert.Equal("{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}",

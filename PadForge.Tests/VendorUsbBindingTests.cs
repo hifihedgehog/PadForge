@@ -407,8 +407,8 @@ namespace PadForge.Tests
                      {
                          (vendor, "internal static bool Bind(BindPlan plan, string instanceId, IReadOnlyList<UsbNode> nodes,", "log(why);", "string dir = StagingDirectory("),
                          (vendor, "internal static bool Restore(string instanceId, Action<string> log, CancellationToken ct)", "not PadForge's, so it stays.", "RemovePackage(inf, path);"),
-                         (ds3, "public static void CycleBluetoothRadio(Action<string> log)", "log(\"No USB Bluetooth radio to cycle.\");", "radio.ToUsbPnPDevice().CyclePort();"),
-                         (ds3, "internal static void RestartOffRadio(Action<string> log)", "log(\"No Bluetooth radio to restart.\");", "radio.ToUsbPnPDevice().CyclePort();"),
+                         (ds3, "public static void CycleBluetoothRadio(Action<string> log)", "log(\"No Bluetooth radio to cycle.\");", "RestartRadioStack(radio, log, "),
+                         (ds3, "internal static void RestartOffRadio(Action<string> log)", "log(\"No Bluetooth radio to restart.\");", "RestartRadioStack(radio, log, "),
                      })
             {
                 string body = FenceSource.Body(source, signature);

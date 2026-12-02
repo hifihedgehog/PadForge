@@ -21,14 +21,16 @@ namespace PadForge.Services
     /// step is grounded in BthPS3's installer (BthPS3Installer/CustomActions.cs) and
     /// the drivers' own INFs.
     ///
-    /// The critical detail vs. a naive install: the radio is re-enumerated with
+    /// The critical detail vs. a naive install: a USB radio is re-enumerated with
     /// UsbPnPDevice.CyclePort() (IOCTL_USB_HUB_CYCLE_PORT), NOT Disable/Enable, which
-    /// would leave the devnode flagged CM_PROB_NEED_RESTART (pending reboot). The
+    /// would leave the devnode flagged CM_PROB_NEED_RESTART (pending reboot). A radio
+    /// on any other bus has its node removed and enumerated again, as BthPS3's setup
+    /// does for a BthMini radio (<see cref="RestartRadioStack"/>). The
     /// profile driver ships RawPDO=0/ExclusivePDO=1; the DsHidMini-less raw reader
     /// needs RawPDO=1 (enumerate with no function driver) and ExclusivePDO=0 (shared
     /// open), so those are rewritten.
     /// </summary>
-    internal static class Ds3DriverInstaller
+    internal static partial class Ds3DriverInstaller
     {
         // Bluetooth device setup class (BthPS3PSM registers as its lower filter).
         private static readonly Guid BluetoothClass = new Guid("e0cbf06c-cd8b-4647-bb8a-263b43f0f974");
@@ -1894,15 +1896,105 @@ namespace PadForge.Services
 
         private static string _lastUsbVerdict;
 
-        /// <summary><para>Reboot-free radio re-enumeration. CyclePort
-        /// (IOCTL_USB_HUB_CYCLE_PORT) first, and when the hub refuses it, a
-        /// devnode disable/enable of the radio itself. The fallback exists
-        /// because the refusal is real hardware behavior: on a MediaTek
-        /// MT7925 the port cycle failed, the filter never attached, the
-        /// advertised service PDO never re-enumerated, and the install
-        /// reported failure until the user toggled the adapter by hand in
-        /// Device Manager, which is exactly the disable/enable this now does
-        /// itself (observed on the 2026-08-06 arcade-PC rehearsal).</para></summary>
+        /// <summary>How a Bluetooth host radio is attached, classified as
+        /// BthPS3's setup classifies it (BthPS3Installer/RadioTransport.cs,
+        /// which mirrors BthPS3PSM_QueryTransportType): on the USB enumerator,
+        /// or on the Bluetooth Extensibility Transport (BTHX), a PCIe or UART
+        /// radio bound to Windows' BthMini.sys, known by the MS_BTHX_BTHMINI
+        /// compatible ID or the BthMini service. BthPS3PSM attaches to these
+        /// two. Any other radio is Other.</summary>
+        internal enum RadioTransport { Other, Usb, Bthx }
+
+        internal static RadioTransport ClassifyRadioTransport(string enumeratorName,
+            IEnumerable<string> compatibleIds, string serviceName)
+        {
+            if (string.Equals(enumeratorName, "USB", StringComparison.OrdinalIgnoreCase))
+                return RadioTransport.Usb;
+            if (compatibleIds != null
+                && compatibleIds.Any(id => string.Equals(id, "MS_BTHX_BTHMINI", StringComparison.OrdinalIgnoreCase)))
+                return RadioTransport.Bthx;
+            if (string.Equals(serviceName, "BthMini", StringComparison.OrdinalIgnoreCase))
+                return RadioTransport.Bthx;
+            return RadioTransport.Other;
+        }
+
+        private static RadioTransport ClassifyRadioTransport(PnPDevice radio)
+        {
+            string enumerator = null, service = null;
+            IEnumerable<string> compatible = null;
+            try { enumerator = radio.GetProperty<string>(DevicePropertyKey.Device_EnumeratorName); } catch { }
+            try { compatible = radio.CompatibleIds; } catch { }
+            try { service = radio.GetProperty<string>(DevicePropertyKey.Device_Service); } catch { }
+            return ClassifyRadioTransport(enumerator, compatible, service);
+        }
+
+        /// <summary>How a radio's stack is restarted, by its transport. A USB
+        /// radio by a port cycle and a BTHX radio by removing its device node
+        /// and enumerating it again, as BthPS3's setup restarts them
+        /// (RestartRadioAndAwait, BthPS3 #137, PnPDevice.RemoveAndSetup). Any
+        /// other radio the same way as a BTHX one: BthPS3's setup leaves such
+        /// a radio for a restart of Windows, which PadForge never asks
+        /// for.</summary>
+        internal enum RadioRestart { PortCycle, RebuildStack }
+
+        internal static RadioRestart ChooseRadioRestart(RadioTransport transport) =>
+            transport == RadioTransport.Usb ? RadioRestart.PortCycle : RadioRestart.RebuildStack;
+
+        /// <summary><para>Restarts the radio's stack the way its transport
+        /// takes, so a freshly registered class lower filter (BthPS3PSM)
+        /// attaches and an advertised service's node enumerates without a
+        /// reboot. Returns false when nothing was restarted. Called under
+        /// _cycleLock.</para>
+        ///
+        /// <para>A USB radio gets CyclePort (IOCTL_USB_HUB_CYCLE_PORT), and
+        /// when the hub refuses it, a disable and enable of the radio's node.
+        /// That fallback is real hardware behavior: on a MediaTek MT7925 the
+        /// port cycle failed, the filter never attached, the advertised
+        /// service's node never enumerated, and the install reported failure
+        /// until the user toggled the adapter by hand in Device Manager
+        /// (2026-08-06 arcade-PC rehearsal).</para>
+        ///
+        /// <para>Any other radio has its node removed and enumerated again
+        /// (<see cref="RebuildWithRetry"/>), and a removal Windows refuses is
+        /// tried once more and then reported as refused. Whatever the
+        /// transport, a restart can leave Windows' Bluetooth enumerator
+        /// unable to load again when a program keeps a removed Bluetooth
+        /// device open. The callers check for that once the radio is back
+        /// (<see cref="ReloadEnumerator"/>).</para></summary>
+        private static bool RestartRadioStack(PnPDevice radio, Action<string> log, string portCycleDone)
+        {
+            RadioTransport transport = ClassifyRadioTransport(radio);
+            if (ChooseRadioRestart(transport) == RadioRestart.RebuildStack)
+            {
+                if (!RebuildWithRetry(radio.RemoveAndSetup, IsRemovalVetoed, log, Thread.Sleep))
+                    return false;
+                log(transport == RadioTransport.Bthx
+                    ? "Bluetooth radio restarted by enumerating it again (a radio on Windows' BthMini driver)."
+                    : "Bluetooth radio restarted by enumerating it again (a radio on neither USB nor BthMini).");
+                return true;
+            }
+
+            // RadioRestart.PortCycle: a radio on USB.
+            try
+            {
+                radio.ToUsbPnPDevice().CyclePort();
+                log(portCycleDone);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                log("Radio port cycle refused (" + ex.Message + "). Toggling the adapter instead.");
+            }
+            radio.Disable();
+            Thread.Sleep(500);
+            radio.Enable();
+            log("Bluetooth radio toggled off and on.");
+            return true;
+        }
+
+        /// <summary>Reboot-free radio re-enumeration, the restart its
+        /// transport takes (<see cref="RestartRadioStack"/>), then a wait for
+        /// the radio to answer again.</summary>
         public static void CycleBluetoothRadio(Action<string> log)
         {
             if (OffLimitsForTest) return;
@@ -1912,27 +2004,14 @@ namespace PadForge.Services
                 {
                     if (!Devcon.FindByInterfaceGuid(RadioInterface, out PnPDevice radio))
                     {
-                        log("No USB Bluetooth radio to cycle.");
+                        log("No Bluetooth radio to cycle.");
                         return;
                     }
                     // Every Bluetooth device drops for seconds: the connection
                     // overlays wait for them to settle (#600 item 42).
                     PadForge.Engine.OwnDrops.Settle();
-                    try
-                    {
-                        radio.ToUsbPnPDevice().CyclePort();
-                        log("Bluetooth radio re-enumerated.");
-                        return;
-                    }
-                    catch (Exception ex)
-                    {
-                        log("Radio port cycle refused (" + ex.Message + "). Toggling the adapter instead.");
-                    }
-                    radio.Disable();
-                    Thread.Sleep(500);
-                    radio.Enable();
+                    RestartRadioStack(radio, log, "Bluetooth radio re-enumerated.");
                 }
-                log("Bluetooth radio toggled off and on.");
             }
             catch (Exception ex) { log("Radio cycle failed: " + ex.Message); }
             finally
@@ -1960,6 +2039,11 @@ namespace PadForge.Services
                 // teardown horizon so callers only ever probe and arm
                 // post-cycle reality.
                 Thread.Sleep(3000);
+
+                // A program that kept a removed Bluetooth device open keeps
+                // Windows' Bluetooth enumerator from loading again, and then
+                // no classic Bluetooth device can appear.
+                ReloadEnumeratorAfterRestart(log);
             }
         }
 
@@ -2767,13 +2851,13 @@ namespace PadForge.Services
         // ref needs a static field (can't ref a readonly through a property).
         private static Guid BthPs3ServiceGuidLocal = new Guid("1cb831ea-79cd-4508-b0fc-85f7c85ae8e0");
 
-        private static void EnablePrivilege(string name)
+        private static void EnablePrivilege(string name, bool enable = true)
         {
             if (!OpenProcessToken(GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY, out IntPtr tok)) return;
             try
             {
                 if (!LookupPrivilegeValue(null, name, out LUID luid)) return;
-                var tp = new TOKEN_PRIVILEGES { PrivilegeCount = 1, Luid = luid, Attributes = SE_PRIVILEGE_ENABLED };
+                var tp = new TOKEN_PRIVILEGES { PrivilegeCount = 1, Luid = luid, Attributes = enable ? SE_PRIVILEGE_ENABLED : 0 };
                 AdjustTokenPrivileges(tok, false, ref tp, 0, IntPtr.Zero, IntPtr.Zero);
             }
             finally { CloseHandle(tok); }
@@ -3239,9 +3323,10 @@ namespace PadForge.Services
         /// off, so its stack starts again without the PSM filter, the step
         /// BthPS3's own removal takes with HostRadio.RestartRadioDevice and a
         /// wait for the radio's interface to arrive (RestartRadioAndAwait,
-        /// 30 seconds). The restart is <see cref="CycleBluetoothRadio"/>'s
-        /// port cycle, with its fallback. The wait is for the interface to
-        /// go and come back, since an off radio gives no handle.</summary>
+        /// 30 seconds). The restart is the one the radio's transport takes
+        /// (<see cref="RestartRadioStack"/>). The wait is for the interface to
+        /// go and come back, since an off radio gives no handle, and is
+        /// skipped only when no restart was made.</summary>
         internal static void RestartOffRadio(Action<string> log)
         {
             if (OffLimitsForTest) return;
@@ -3259,21 +3344,8 @@ namespace PadForge.Services
                     // Every Bluetooth device drops for seconds: the connection
                     // overlays wait for them to settle (#600 item 42).
                     PadForge.Engine.OwnDrops.Settle();
-                    try
-                    {
-                        radio.ToUsbPnPDevice().CyclePort();
-                        log("Bluetooth radio restarted.");
-                        return;
-                    }
-                    catch (Exception ex)
-                    {
-                        log("Radio port cycle refused (" + ex.Message + "). Toggling the adapter instead.");
-                    }
-                    radio.Disable();
-                    Thread.Sleep(500);
-                    radio.Enable();
+                    restarting = RestartRadioStack(radio, log, "Bluetooth radio restarted.");
                 }
-                log("Bluetooth radio toggled off and on.");
             }
             catch (Exception ex) { log("Radio restart failed: " + ex.Message); }
             finally
@@ -3288,6 +3360,7 @@ namespace PadForge.Services
                     if (!WaitForCondition(Present, 30000, 500))
                         log("WARNING: the Bluetooth radio did not come back after the restart.");
                     Thread.Sleep(3000);
+                    ReloadEnumeratorAfterRestart(log);
                 }
             }
         }

@@ -61,8 +61,8 @@ namespace PadForge.Tests
             Service("BthPS3");
             Service("BthPS3PSM");
             Package("dshidmini.inf_amd64_0123456789abcdef");
-            Assert.False(Ds3DriverInstaller.IsProfileDriverInstalled(_services, _packages));
-            Assert.False(Ds3DriverInstaller.IsAnyBthPs3DriverInstalled(_services, _packages));
+            Assert.False(Ds3DriverInstaller.IsProfileDriverInstalled(_services, _packages.GetSubKeyNames()));
+            Assert.False(Ds3DriverInstaller.IsAnyBthPs3DriverInstalled(_services, _packages.GetSubKeyNames()));
         }
 
         [Fact]
@@ -70,8 +70,8 @@ namespace PadForge.Tests
         {
             Service("BthPS3");
             Package("bthps3.inf_amd64_0123456789abcdef");
-            Assert.True(Ds3DriverInstaller.IsProfileDriverInstalled(_services, _packages));
-            Assert.True(Ds3DriverInstaller.IsAnyBthPs3DriverInstalled(_services, _packages));
+            Assert.True(Ds3DriverInstaller.IsProfileDriverInstalled(_services, _packages.GetSubKeyNames()));
+            Assert.True(Ds3DriverInstaller.IsAnyBthPs3DriverInstalled(_services, _packages.GetSubKeyNames()));
         }
 
         [Fact]
@@ -79,8 +79,8 @@ namespace PadForge.Tests
         {
             Service("BthPS3PSM");
             Package("bthps3psm.inf_amd64_0123456789abcdef");
-            Assert.False(Ds3DriverInstaller.IsProfileDriverInstalled(_services, _packages));
-            Assert.True(Ds3DriverInstaller.IsAnyBthPs3DriverInstalled(_services, _packages));
+            Assert.False(Ds3DriverInstaller.IsProfileDriverInstalled(_services, _packages.GetSubKeyNames()));
+            Assert.True(Ds3DriverInstaller.IsAnyBthPs3DriverInstalled(_services, _packages.GetSubKeyNames()));
         }
     }
 

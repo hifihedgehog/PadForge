@@ -2520,6 +2520,7 @@ namespace PadForge
             HomePageView.SlotCardClicked += (s, slotIndex) =>
             {
                 NavigateToSlot(slotIndex);
+                if (PadPage.KeyboardWasLast()) PadPageView.TakeFocus();
             };
 
             // A controller's picture on the active profile's card opens
@@ -6251,9 +6252,11 @@ namespace PadForge
         /// what the popup's buttons did, for Add a Controller and for Home's
         /// first page. The close gives the sidebar back its current entry, so
         /// a create that fails leaves it as it was, and the new controller's
-        /// page then takes it.</summary>
+        /// page then takes it. A tile pressed from the keyboard hides the
+        /// control that had the focus, so the page takes the focus.</summary>
         private void CreateController(VirtualControllerType type, Guid device)
         {
+            bool fromKeyboard = PadPage.KeyboardWasLast();
             CloseAddController(returnFocus: false, restoreNav: true);
             int newSlot = _deviceService.CreateSlot(type);
             if (newSlot < 0) return;
@@ -6263,7 +6266,11 @@ namespace PadForge
                 _inputService.ReEvaluateHomeOffer();
             }
             int nav = FindLastSlotOfType(type);
-            Dispatcher.BeginInvoke(new Action(() => NavigateToSlot(nav >= 0 ? nav : newSlot)));
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                NavigateToSlot(nav >= 0 ? nav : newSlot);
+                if (fromKeyboard) PadPageView.TakeFocus();
+            }));
         }
 
         /// <summary>What Add a Controller shows: the device given, or every

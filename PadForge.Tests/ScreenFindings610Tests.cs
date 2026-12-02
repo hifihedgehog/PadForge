@@ -412,7 +412,9 @@ namespace PadForge.Tests
     /// Keyboard focus after a key opens a place (tutorial 26, NVDA on 6.1).
     /// Ctrl+Tab on a mapping row opened Sticks &amp; Triggers and left the
     /// focus on the window, so a screen reader said "PadForge, window" and a
-    /// second Ctrl+Tab went nowhere.
+    /// second Ctrl+Tab went nowhere. Enter on Home's first-run Xbox tile
+    /// made the controller and opened its page with the focus on the window,
+    /// and the next Tab started over at the sidebar.
     /// </summary>
     [Collection("WpfApplicationSingleton")]
     public class KeyboardFocusFindings610Tests
@@ -469,6 +471,40 @@ namespace PadForge.Tests
                         "section " + vm.SelectedSection + ": the focus is on " + Describe(at) + ", outside the section");
                 }
             });
+        }
+
+        /// <summary>The page, shown with the focus on nothing, puts it on its
+        /// first control.</summary>
+        [Fact]
+        public void TakeFocus_LandsOnThePagesFirstControl()
+        {
+            WithPage((vm, page, window, dispatcher) =>
+            {
+                FocusManager.SetFocusedElement(window, null);
+                Keyboard.ClearFocus();
+                page.TakeFocus();
+                PageRenderDump.Settle(dispatcher);
+                var at = FocusManager.GetFocusedElement(window);
+                Assert.True(at is Control { IsTabStop: true } c && c.IsDescendantOf(page), "the focus is on " + Describe(at));
+            });
+        }
+
+        /// <summary>A controller made from the keyboard, by a first-run
+        /// tile or by Add a Controller, and a Home card opened from the
+        /// keyboard, hand the focus to the controller's page once it
+        /// shows.</summary>
+        [Fact]
+        public void AControllerPageOpenedFromTheKeyboard_TakesTheFocus()
+        {
+            string code = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs");
+            int maker = code.IndexOf("private void CreateController(VirtualControllerType type, Guid device)", StringComparison.Ordinal);
+            Assert.True(maker > 0);
+            string method = code.Substring(maker, code.IndexOf("\n        }", maker, StringComparison.Ordinal) - maker);
+            int keyboard = method.IndexOf("bool fromKeyboard = PadPage.KeyboardWasLast();", StringComparison.Ordinal);
+            int open = method.IndexOf("NavigateToSlot(", StringComparison.Ordinal);
+            int focus = method.IndexOf("if (fromKeyboard) PadPageView.TakeFocus();", StringComparison.Ordinal);
+            Assert.True(keyboard >= 0 && open > keyboard && focus > open, "a controller made from the keyboard leaves the focus on the window");
+            Assert.Matches(new Regex(@"HomePageView\.SlotCardClicked \+= \(s, slotIndex\) =>\s*\{\s*NavigateToSlot\(slotIndex\);\s*if \(PadPage\.KeyboardWasLast\(\)\) PadPageView\.TakeFocus\(\);"), code);
         }
     }
 }

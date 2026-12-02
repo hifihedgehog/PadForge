@@ -2550,6 +2550,26 @@ namespace PadForge.Views
             GoToSection(sections[next]);
         }
 
+        /// <summary>Whether the last input came from the keyboard, as a key a
+        /// screen reader passes on does. A page opened that way takes the
+        /// focus (<see cref="TakeFocus"/>), and one opened with the mouse
+        /// is left as it was.</summary>
+        internal static bool KeyboardWasLast()
+            => System.Windows.Input.InputManager.Current.MostRecentInputDevice is KeyboardDevice;
+
+        /// <summary>Puts the focus on the page's first control once the page
+        /// shows, unless it is in the page already. The window opens this
+        /// page from Home's first-run tiles, Add a Controller and a Home
+        /// card, and each of those left the focus on a control that the
+        /// page change hid, so the focus fell to the window and the next Tab
+        /// started over at the sidebar.</summary>
+        internal void TakeFocus()
+            => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() =>
+            {
+                if (IsVisible && !IsKeyboardFocusWithin)
+                    MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+            }));
+
         /// <summary>The header's power button: turn the slot on or off.</summary>
         private void SlotPower_Click(object sender, RoutedEventArgs e)
         {

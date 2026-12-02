@@ -1205,7 +1205,7 @@ Protocol documentation references (no code from these projects ships)
   RTSSCoreControl.cpp (https://github.com/CXWorld/CapFrameX, MIT, Copyright
   (c) 2018-2026 DevTechProfile) and RTSSSharedMemoryNET's OSD.cpp
   (https://github.com/spencerhakim/RTSSSharedMemoryNET, LGPL-3.0, Copyright
-  (c) 2014 Spencer Hakim) write it, and as Handheld Companion and
+  (c) Spencer Hakim 2014) write it, and as Handheld Companion and
   steam-deck-tools (https://github.com/ayufan/steam-deck-tools,
   CC BY-NC-SA 4.0) drive it.
   Screen Color references: the capture behind Screen Color lighting, read from

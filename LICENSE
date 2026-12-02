@@ -396,14 +396,20 @@ MCP C# SDK (ModelContextProtocol.Core)
   and server of PadForge.exe --mcp. Version 2.4.0 ships unmodified inside
   the executable as ModelContextProtocol.Core.dll. Licensed under the
   Apache License 2.0 (text below), with contributions made before the
-  project's relicensing under the MIT License (text below)
+  project's relicensing under the MIT License (text below). It descends from
+  mcpdotnet (Copyright (c) 2024 Peder Holdgaard Pedersen, MIT License, text
+  below)
 
 Microsoft.Extensions abstractions
   https://github.com/dotnet/extensions and https://github.com/dotnet/runtime
-  Copyright (c) .NET Foundation and Contributors. Microsoft.Extensions.AI.
-  Abstractions 10.11.0, Microsoft.Extensions.Logging.Abstractions 10.0.14
-  and Microsoft.Extensions.DependencyInjection.Abstractions 10.0.14, which
-  the MCP C# SDK is built on, ship unmodified inside the executable.
+  Copyright (c) .NET Foundation. All rights reserved.
+  (Microsoft.Extensions.AI.Abstractions 10.11.0, from dotnet/extensions)
+  Copyright (c) .NET Foundation and Contributors
+  (Microsoft.Extensions.Logging.Abstractions 10.0.14 and
+  Microsoft.Extensions.DependencyInjection.Abstractions 10.0.14, from
+  dotnet/runtime)
+  The MCP C# SDK is built on them, and they ship unmodified inside the
+  executable.
   Licensed under MIT License
 
 Microsoft GameInput SDK loader
@@ -4556,15 +4562,16 @@ SOFTWARE.
 --------------------------------------------------------------------------------
 
 MIT License (Bouncy Castle, CommunityToolkit.Mvvm, HelixToolkit, HidHide,
-HIDMaestro, the MCP C# SDK's earlier contributions, the Microsoft.Extensions
-abstractions, NAudio, Nefarius.Utilities.DeviceManagement, nefcon with the
-colorwin, easyloggingpp, Microsoft Detours, neflib and Windows
-Implementation Libraries code inside it, the .NET runtime and
-WinRT.Runtime, the Windows MIDI Services projection, winpthreads, WPF UI
-with the components inside Wpf.Ui.dll, and ZstdSharp, all redistributed in
-binary form, and xbledctl, whose packet layout PadForge's writer derives.
-The same notice covers the other MIT-licensed code and artwork that
-PadForge ports or embeds, each named above)
+HIDMaestro, the MCP C# SDK's earlier contributions, mcpdotnet inside the MCP
+C# SDK, the Microsoft.Extensions abstractions, NAudio,
+Nefarius.Utilities.DeviceManagement, nefcon with the colorwin,
+easyloggingpp, Microsoft Detours, neflib and Windows Implementation
+Libraries code inside it, the .NET runtime and WinRT.Runtime, the Windows
+MIDI Services projection, winpthreads, WPF UI with the components inside
+Wpf.Ui.dll, and ZstdSharp, all redistributed in binary form, and xbledctl,
+whose packet layout PadForge's writer derives. The same notice covers the
+other MIT-licensed code and artwork that PadForge ports or embeds, each
+named above)
 ==========================================================================
 
 Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc.
@@ -4572,7 +4579,11 @@ Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc.
 Copyright (c) 2016 Jeff Rebacz
   (colorwin, inside nefconc.exe)
 Copyright (c) .NET Foundation and Contributors
-  (CommunityToolkit.Mvvm, the .NET runtime and WPF)
+  (CommunityToolkit.Mvvm, Microsoft.Extensions.Logging.Abstractions,
+  Microsoft.Extensions.DependencyInjection.Abstractions, the .NET runtime
+  and WPF)
+Copyright (c) .NET Foundation. All rights reserved.
+  (Microsoft.Extensions.AI.Abstractions)
 Copyright (c) 2012-present @abumq (Majid Q.)
   (easyloggingpp, inside nefconc.exe)
 Copyright (c) 2022 Helix Toolkit contributors
@@ -4582,6 +4593,10 @@ Copyright (c) 2021-2024 Benjamin Höglinger-Stelzer
   (HidHide)
 Copyright (c) 2026 HIDMaestro Contributors
   (HIDMaestro)
+Copyright (c) 2024-2026 Model Context Protocol a Series of LF Projects, LLC.
+  (the MCP C# SDK's earlier contributions)
+Copyright (c) 2024 Peder Holdgaard Pedersen
+  (mcpdotnet, inside ModelContextProtocol.Core.dll)
 Copyright 2020 Mark Heath
   (NAudio)
 Copyright (c) 2022 Benjamin Höglinger-Stelzer

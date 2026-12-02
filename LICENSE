@@ -396,15 +396,9 @@ MCP C# SDK (ModelContextProtocol.Core)
   and server of PadForge.exe --mcp. Version 2.4.0 ships unmodified inside
   the executable as ModelContextProtocol.Core.dll. Licensed under the
   Apache License 2.0 (text below), with contributions made before the
-  project's relicensing under the MIT License (text below)
-
-Microsoft.Extensions abstractions
-  https://github.com/dotnet/extensions and https://github.com/dotnet/runtime
-  Copyright (c) .NET Foundation and Contributors. Microsoft.Extensions.AI.
-  Abstractions 10.11.0, Microsoft.Extensions.Logging.Abstractions 10.0.14
-  and Microsoft.Extensions.DependencyInjection.Abstractions 10.0.14, which
-  the MCP C# SDK is built on, ship unmodified inside the executable.
-  Licensed under MIT License
+  project's relicensing under the MIT License (text below). It descends from
+  mcpdotnet (Copyright (c) 2024 Peder Holdgaard Pedersen, MIT License, text
+  below)
 
 Microsoft GameInput SDK loader
   https://www.nuget.org/packages/Microsoft.GameInput/3.5.270
@@ -418,6 +412,18 @@ Microsoft Visual C++ Runtime
   the ARM64 msvcp140.dll and vcruntime140.dll files (version 14.51.36247.0)
   are redistributed unmodified under the Microsoft Visual Studio license
   terms. Each build of PadForge.exe bundles the set for its architecture.
+
+Microsoft.Extensions abstractions
+  https://github.com/dotnet/extensions and https://github.com/dotnet/runtime
+  Copyright (c) .NET Foundation. All rights reserved.
+  (Microsoft.Extensions.AI.Abstractions 10.11.0, from dotnet/extensions)
+  Copyright (c) .NET Foundation and Contributors
+  (Microsoft.Extensions.Logging.Abstractions 10.0.14 and
+  Microsoft.Extensions.DependencyInjection.Abstractions 10.0.14, from
+  dotnet/runtime)
+  The MCP C# SDK is built on them, and they ship unmodified inside the
+  executable.
+  Licensed under MIT License
 
 MinGW-w64 runtime
   https://www.mingw-w64.org/
@@ -690,6 +696,9 @@ Protocol documentation references (no code from these projects ships)
   signed-8-bit Bluetooth haptics encoding.
   Colore (https://github.com/chroma-sdk/Colore, MIT): corroboration of
   the Razer Chroma REST API request and effect framing.
+  CPython (https://github.com/python/cpython, PSF-2.0): how a Python
+  plugin or script is started when the file names no program, through the
+  py launcher and the installs it finds.
   Crosshair and magnifier references: the Cross and its dot, as Skarbo's
   CS:GO crosshair generator draws them (CSGOCrosshair,
   https://github.com/Skarbo/CSGOCrosshair, no license published). The
@@ -710,8 +719,8 @@ Protocol documentation references (no code from these projects ships)
   (https://github.com/jdenicola/dji-rc-windows, no license published),
   DJI_RC-N1_SIMULATOR_FLY_DCL
   (https://github.com/IvanYaky/DJI_RC-N1_SIMULATOR_FLY_DCL, Apache-2.0),
-  DJI_RC_Motion_Bridge (https://github.com/v1kr4m-ai/DJI_RC_Motion_Bridge,
-  MIT), DJI_RCN1_for_drone_simulators
+  DJI_RC_Motion_Bridge by v1kr4m-ai (MIT, repository since deleted, no
+  archive), DJI_RCN1_for_drone_simulators
   (https://github.com/pverhaert/DJI_RCN1_for_drone_simulators, no license
   published), DJI_RCNx_for_drone_simulators
   (https://github.com/pverhaert/DJI_RCNx_for_drone_simulators, no license
@@ -786,12 +795,20 @@ Protocol documentation references (no code from these projects ships)
   Eden (https://git.eden-emu.dev/eden-emu/eden, GPL-3.0-or-later): the DSU
   motion axis signs, checked against its UDP decoder, and a custom web pad's
   control sizes, measured against the screen's shorter side as its Android
-  overlay measures them.
+  overlay measures them, and the Touch Controller's Arrange editor, which
+  moves one control at a time and counts a touch as a drag from 20 pixels, as
+  Eden's overlay editor does.
   EDRefCard2 (https://github.com/brammmers/edrefcard2, MIT): the Elite
   Dangerous default presets behind the Space Sim starter profile.
   FFmpeg (https://github.com/FFmpeg/FFmpeg, LGPL-2.1-or-later): the Wii
   Remote speaker's ADPCM nibble order, and the SBC decoder that checked the
   DualShock 4 encoder in testing.
+  Flydigi Vader references: the SDL fork's Vader 3 and Vader 3 Pro motion.
+  The report bytes and the accelerometer's 4096 per g, from fishchev's
+  vader-3-pro-gyro (https://github.com/fishchev/vader-3-pro-gyro, no
+  license published). The device table and the factory both pads share,
+  from openflydigi's notes (https://github.com/mkaliaha/openflydigi, MIT).
+  The Apex 4 dongle's name, from flydigi-apex4-linux.
   Gamepad Battery Monitor (https://github.com/fruel/GamepadBatteryMonitor,
   MIT): the low-battery notification rule and the Identify rumble pattern.
   GunCon references: the GunCon 2 reports behind the SDL fork's driver and
@@ -1126,6 +1143,12 @@ Protocol documentation references (no code from these projects ships)
   reWASD's help (https://help.rewasd.com/, no license published), and the
   DS4Windows profile format, read from Schmaldeo's DS4Windows fork
   (https://github.com/schmaldeo/DS4Windows, GPL-3.0-or-later).
+  Program signer references: who signed a program that asks Automation for
+  access, or a plugin, checked in the steps of System Informer's
+  phlib/verify.c (https://github.com/winsiderss/systeminformer, MIT,
+  Copyright (c) 2022 Winsider Seminars & Solutions, Inc.) and PowerShell's
+  Authenticode.cs (https://github.com/PowerShell/PowerShell, MIT, Copyright
+  (c) Microsoft Corporation).
   Racing telemetry references: the shared-memory and UDP layouts behind Game
   Telemetry and the wheel RPM shift LEDs, read from CMTelemetry
   (https://github.com/gazz/CMTelemetry, no license published), CrewChiefV4
@@ -1161,7 +1184,8 @@ Protocol documentation references (no code from these projects ships)
   own entry above.
   RetroArch (https://github.com/libretro/RetroArch, GPL-3.0-or-later): a
   custom web pad keeping each cluster's distance from the nearer edge of a
-  wider screen, as its overlays move their two halves.
+  wider screen, as its overlays move their two halves, and the Touch
+  Controller's touch rules, as its overlay reads a touch (input_driver.c).
   Ring-Con references: the Ring-Con start and stop sequences behind the SDL
   fork's Switch driver and the strain scale PadForge reads, read from
   demo-of-ring-con-with-web-hid
@@ -1175,6 +1199,15 @@ Protocol documentation references (no code from these projects ships)
   MIT), Ringcon-Driver (https://github.com/ringrunnermg/Ringcon-Driver, MIT)
   and RingconProtocolDebug
   (https://github.com/nobu-e758/RingconProtocolDebug, Apache-2.0).
+  RivaTuner references: the overlays shown through RivaTuner Statistics
+  Server. The RTSSSharedMemoryV2 layout, from the RivaTuner SDK's
+  RTSSSharedMemory.h (no license published), written as CapFrameX's
+  RTSSCoreControl.cpp (https://github.com/CXWorld/CapFrameX, MIT, Copyright
+  (c) 2018-2026 DevTechProfile) and RTSSSharedMemoryNET's OSD.cpp
+  (https://github.com/spencerhakim/RTSSSharedMemoryNET, LGPL-3.0, Copyright
+  (c) Spencer Hakim 2014) write it, and as Handheld Companion and
+  steam-deck-tools (https://github.com/ayufan/steam-deck-tools,
+  CC BY-NC-SA 4.0) drive it.
   Screen Color references: the capture behind Screen Color lighting, read from
   Prismatik (https://github.com/psieg/Lightpack, GPL-2.0-or-later),
   AlkaidLab's foundation-sunshine fork of Sunshine
@@ -1247,13 +1280,17 @@ Protocol documentation references (no code from these projects ships)
   totalreverse (https://github.com/totalreverse/ttyT1941, GPL-3.0, with a
   wiki that publishes no license) and xbox360bb
   (https://github.com/micolous/xbox360bb, GPL-2.0-or-later).
-  Steam Controller protocol references: swipe-haptic ticks, report 0x42
+  Steam Controller protocol references: swipe-haptic ticks, the touchpad tick
+  and click gains and which pad each haptic command plays on, report 0x42
   button bits, the power-off command and the dongle relay, read from
-  OpenPuck (https://github.com/safijari/OpenPuck, AGPL-3.0), sc2-research
-  (https://github.com/CouchTurtle/sc2-research, MIT), steam_controller_tools
+  libvirtualgamepad (https://github.com/Nonary/libvirtualgamepad, MIT,
+  Copyright (c) 2026 Chase Payne), OpenPuck
+  (https://github.com/safijari/OpenPuck, AGPL-3.0), sc2-research
+  (https://github.com/CouchTurtle/sc2-research, MIT), sc26re
+  (https://github.com/mwdmwd/sc26re, AGPL-3.0-or-later),
+  steam_controller_tools
   (https://github.com/mitchmikusek/steam_controller_tools, GPL-2.0) and
-  SteamlessController (https://github.com/ddeverill/SteamlessController,
-  MIT).
+  SteamlessController (https://github.com/ddeverill/SteamlessController, MIT).
   Steering feel references: the steering torque model behind Centering's
   Vehicle mode, from Avinash Balachandran and J. Christian Gerdes,
   "Designing Steering Feel for Steer-by-Wire Vehicles Using Objective
@@ -1274,6 +1311,12 @@ Protocol documentation references (no code from these projects ships)
   Thumbstick Deadzones (https://github.com/Minimuino/thumbstick-deadzones,
   GFDL-1.3-or-later for its article and GPL-3.0-or-later for its code, Carlos
   Pérez Ramil): the six deadzone shapes.
+  Touch Controller references: the D-pad's still middle, the fade and the
+  Arrange editor on the screen, read from PPSSPP's touch controls and
+  layout editor (https://github.com/hrydgard/ppsspp, GPL-2.0-or-later,
+  Copyright (c) 2012- PPSSPP Project) and GlassPad's D-pad zone and layout
+  editor (https://github.com/dansunmi/GlassPad, MIT, Copyright (c) 2026
+  Dansunmi).
   Touchmote (https://github.com/simphax/Touchmote, GPL-3.0) and its
   Ryochan7, Suegrini and Trihy forks (https://github.com/Ryochan7/Touchmote,
   https://github.com/Suegrini/Touchmote and
@@ -1328,6 +1371,11 @@ Protocol documentation references (no code from these projects ships)
   calibration block.
   WiimoteLib (https://github.com/BrianPeek/WiimoteLib, MIT): Wii IR
   camera and Balance Board behavior.
+  Wine (https://gitlab.winehq.org/wine/wine, LGPL-2.1-or-later): how
+  DirectInput reads a HID game controller, behind steering with a relative
+  axis and a recording's second reader: the object formats and their
+  matching, each object's report and collection, and the axis and hat
+  scaling.
   X1nput (https://github.com/araghon007/X1nput, MIT): the Xbox
   impulse-trigger 9-byte report and its write path.
   Xbox controller references: the protocols behind the SDL fork's original
@@ -4556,15 +4604,16 @@ SOFTWARE.
 --------------------------------------------------------------------------------
 
 MIT License (Bouncy Castle, CommunityToolkit.Mvvm, HelixToolkit, HidHide,
-HIDMaestro, the MCP C# SDK's earlier contributions, the Microsoft.Extensions
-abstractions, NAudio, Nefarius.Utilities.DeviceManagement, nefcon with the
-colorwin, easyloggingpp, Microsoft Detours, neflib and Windows
-Implementation Libraries code inside it, the .NET runtime and
-WinRT.Runtime, the Windows MIDI Services projection, winpthreads, WPF UI
-with the components inside Wpf.Ui.dll, and ZstdSharp, all redistributed in
-binary form, and xbledctl, whose packet layout PadForge's writer derives.
-The same notice covers the other MIT-licensed code and artwork that
-PadForge ports or embeds, each named above)
+HIDMaestro, the MCP C# SDK's earlier contributions, mcpdotnet inside the MCP
+C# SDK, the Microsoft.Extensions abstractions, NAudio,
+Nefarius.Utilities.DeviceManagement, nefcon with the colorwin,
+easyloggingpp, Microsoft Detours, neflib and Windows Implementation
+Libraries code inside it, the .NET runtime and WinRT.Runtime, the Windows
+MIDI Services projection, winpthreads, WPF UI with the components inside
+Wpf.Ui.dll, and ZstdSharp, all redistributed in binary form, and xbledctl,
+whose packet layout PadForge's writer derives. The same notice covers the
+other MIT-licensed code and artwork that PadForge ports or embeds, each
+named above)
 ==========================================================================
 
 Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc.
@@ -4572,7 +4621,11 @@ Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc.
 Copyright (c) 2016 Jeff Rebacz
   (colorwin, inside nefconc.exe)
 Copyright (c) .NET Foundation and Contributors
-  (CommunityToolkit.Mvvm, the .NET runtime and WPF)
+  (CommunityToolkit.Mvvm, Microsoft.Extensions.Logging.Abstractions,
+  Microsoft.Extensions.DependencyInjection.Abstractions, the .NET runtime
+  and WPF)
+Copyright (c) .NET Foundation. All rights reserved.
+  (Microsoft.Extensions.AI.Abstractions)
 Copyright (c) 2012-present @abumq (Majid Q.)
   (easyloggingpp, inside nefconc.exe)
 Copyright (c) 2022 Helix Toolkit contributors
@@ -4582,6 +4635,10 @@ Copyright (c) 2021-2024 Benjamin Höglinger-Stelzer
   (HidHide)
 Copyright (c) 2026 HIDMaestro Contributors
   (HIDMaestro)
+Copyright (c) 2024-2026 Model Context Protocol a Series of LF Projects, LLC.
+  (the MCP C# SDK's earlier contributions)
+Copyright (c) 2024 Peder Holdgaard Pedersen
+  (mcpdotnet, inside ModelContextProtocol.Core.dll)
 Copyright 2020 Mark Heath
   (NAudio)
 Copyright (c) 2022 Benjamin Höglinger-Stelzer

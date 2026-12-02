@@ -1929,6 +1929,18 @@ public class Strings : INotifyPropertyChanged
     public string About_McpSdkDesc => Get("About_McpSdkDesc");
     public string About_MsExtensions => Get("About_MsExtensions");
     public string About_MsExtensionsDesc => Get("About_MsExtensionsDesc");
+    public string About_RivaTunerRefs => Get("About_RivaTunerRefs");
+    public string About_RivaTunerRefsDesc => Get("About_RivaTunerRefsDesc");
+    public string About_SignerRefs => Get("About_SignerRefs");
+    public string About_SignerRefsDesc => Get("About_SignerRefsDesc");
+    public string About_TouchControllerRefs => Get("About_TouchControllerRefs");
+    public string About_TouchControllerRefsDesc => Get("About_TouchControllerRefsDesc");
+    public string About_Wine => Get("About_Wine");
+    public string About_WineDesc => Get("About_WineDesc");
+    public string About_CPython => Get("About_CPython");
+    public string About_CPythonDesc => Get("About_CPythonDesc");
+    public string About_FlydigiVaderRefs => Get("About_FlydigiVaderRefs");
+    public string About_FlydigiVaderRefsDesc => Get("About_FlydigiVaderRefsDesc");
     public string About_Dolphin => Get("About_Dolphin");
     public string About_DolphinDesc => Get("About_DolphinDesc");
     public string About_Ds4Windows => Get("About_Ds4Windows");
@@ -1986,6 +1998,7 @@ public class Strings : INotifyPropertyChanged
     public string About_License_Copyrighted => Get("About_License_Copyrighted");
     public string About_License_SmithsonianTerms => Get("About_License_SmithsonianTerms");
     public string About_License_Several => Get("About_License_Several");
+    public string About_License_Psf2 => Get("About_License_Psf2");
     public string DeviceType_Gamepad => Get("DeviceType_Gamepad");
     public string DeviceType_Joystick => Get("DeviceType_Joystick");
     public string DeviceType_Wheel => Get("DeviceType_Wheel");

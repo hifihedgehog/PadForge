@@ -58,7 +58,7 @@ namespace PadForge.Tests
                 "Jc2Mouse", "JoyShockMapper", "Libinput", "MidiServices", "MvvmToolkit", "NAudio", "NefariusDevMgmt",
                 "DotNet", "Nipplejs", "QrCodeGen", "TriggerEffectGenerator", "TwitchChatRefs", "ViGEmClient",
                 "WiimoteLib", "ModernWpf", "X1nput", "Xbledctl", "MouseArt", "ZstdSharp", "MsExtensions",
-                "FlydigiSpaceStationMac", "FlydigiApex4Linux",
+                "FlydigiSpaceStationMac", "FlydigiApex4Linux", "SignerRefs",
             }),
             ("About_License_MitSdkLoader", new[] { "GameInput" }),
             ("About_License_Apache2", new[] { "Bluepad32", "McpSdk", "ProtobufNet", "Vosk" }),
@@ -85,7 +85,7 @@ namespace PadForge.Tests
                 "AntiMicroX", "ApexSenseBridge", "Ds4Windows", "Eden", "InputPlumber", "RetroArch", "SpecialK", "ViiperHbashton",
             }),
             ("About_License_Agpl3", new[] { "ChiakiNg", "Ds5Bridge" }),
-            ("About_License_Lgpl21OrLater", new[] { "FFmpeg", "Libusb" }),
+            ("About_License_Lgpl21OrLater", new[] { "FFmpeg", "Libusb", "Wine" }),
             ("About_License_Lgpl3", new[] { "OpenTabletDriver" }),
             ("About_License_Lgpl3OrLater", new[] { "Libwdi" }),
             ("About_License_CcByNcSa4", new[] { "HandheldCompanion", "ValveCad" }),
@@ -98,6 +98,7 @@ namespace PadForge.Tests
                 "ThemeArtSonicRunning", "ThemeArtMiddleEarthMap", "ThemeArtHouseCrests", "ThemeArtVaderHelmet", "ThemeArtEnterpriseD",
             }),
             ("About_License_SmithsonianTerms", new[] { "ThemeArtEnterpriseModel" }),
+            ("About_License_Psf2", new[] { "CPython" }),
             ("About_License_Ofl", new[] { "AurebeshFont" }),
             ("About_License_CgTrader", new[] { "3doverstock", "Hado" }),
             ("About_License_WyvrnEula", new[] { "Interhaptics" }),
@@ -118,7 +119,7 @@ namespace PadForge.Tests
                 "PeripheralOutputRefs", "PortMidiRtMidi", "ProfileImportRefs", "Psmoveapi", "TelemetryRefs",
                 "RingConRefs", "Ds3Research", "ScreenColorRefs", "SerialControllerRefs", "SInputRefs", "SpaceMouseRefs",
                 "SpecialtyUsbRefs", "SteamControllerRefs", "SteamKit2", "ThumbstickDeadzones", "TrainControllerRefs",
-                "SteeringRefs", "TritonLib", "WheelRefs", "XboxControllerRefs",
+                "SteeringRefs", "TritonLib", "WheelRefs", "XboxControllerRefs", "RivaTunerRefs", "TouchControllerRefs", "FlydigiVaderRefs",
             }),
         };
 
@@ -820,7 +821,8 @@ namespace PadForge.Tests
             Assert.EndsWith("| MIT (PortMidi), MIT-style RtMidi license |", readme[row]);
             Assert.StartsWith("| Peripheral output references |", readme[row - 1]);
             Assert.StartsWith("| Profile import references |", readme[row + 1]);
-            Assert.StartsWith("| [protobuf-net](", readme[row + 2]);
+            Assert.StartsWith("| Program signer references |", readme[row + 2]);
+            Assert.StartsWith("| [protobuf-net](", readme[row + 3]);
 
             int bullet = readme.FindIndex(l => l.StartsWith("- **PortMidi**", StringComparison.Ordinal));
             Assert.True(bullet >= 0, "README's license list has no PortMidi and RtMidi entry");
@@ -832,7 +834,8 @@ namespace PadForge.Tests
                 Assert.Contains(part, readme[bullet]);
             Assert.StartsWith("- **Peripheral output references**", readme[bullet - 1]);
             Assert.StartsWith("- **Profile import references**", readme[bullet + 1]);
-            Assert.StartsWith("- **protobuf-net**", readme[bullet + 2]);
+            Assert.StartsWith("- **Program signer references**", readme[bullet + 2]);
+            Assert.StartsWith("- **protobuf-net**", readme[bullet + 3]);
 
             foreach (string start in new[] { "| [NAudio](", "- **NAudio**" })
             {

@@ -1026,7 +1026,7 @@ Protocol documentation references (no code from these projects ships)
   OpenRGB (https://gitlab.com/CalcProgrammer1/OpenRGB, GPL-2.0-or-later):
   detection rules, report frames, LED tables and key layouts for the lighting
   families PadForge drives directly, ported and generated from OpenRGB at commit
-  6b681e3c, DualSense and DualShock 4 lightbar output-report byte usage, and the
+  252dbed4, DualSense and DualShock 4 lightbar output-report byte usage, and the
   Logitech HID++ 0x8070 lighting frames and collection layout.
   The generated tables, whose header comments name OpenRGB, and the family
   classes that cite OpenRGB source lines are GPL-2.0-or-later. PadForge's

@@ -40,12 +40,13 @@ namespace PadForge.Tests
         /// the job: xusb22.inf names none of these IDs, and a taken keyboard
         /// or mouse is given back by removing PadForge's package.</summary>
         [Theory]
-        [InlineData(null, true)]
-        [InlineData(VendorUsbDriverInstaller.OptInKind.Keyboard, false)]
-        [InlineData(VendorUsbDriverInstaller.OptInKind.Mouse, false)]
-        public void ARefusal_LeavesNoRoute_WhereTheInboxDriverCannotStandIn(VendorUsbDriverInstaller.OptInKind? kind, bool xusb)
+        [InlineData(-1, true)]
+        [InlineData((int)VendorUsbDriverInstaller.OptInKind.Keyboard, false)]
+        [InlineData((int)VendorUsbDriverInstaller.OptInKind.Mouse, false)]
+        public void ARefusal_LeavesNoRoute_WhereTheInboxDriverCannotStandIn(int kind, bool xusb)
             => Assert.Equal(VendorUsbDriverInstaller.BindRoute.None,
-                VendorUsbDriverInstaller.RouteFor(xusb ? Receiver : Pad, kind, true));
+                VendorUsbDriverInstaller.RouteFor(xusb ? Receiver : Pad,
+                    kind < 0 ? null : (VendorUsbDriverInstaller.OptInKind)kind, true));
 
         /// <summary>The auto-bind leaves a node with no route, or one whose
         /// inbox bind failed this run, and owes it nothing.</summary>

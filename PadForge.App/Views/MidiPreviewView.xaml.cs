@@ -298,10 +298,7 @@ namespace PadForge.Views
                 BuildPianoKeys(noteNumbers, pianoX, topY);
 
                 // Calculate piano width for canvas sizing
-                int whiteCount = 0;
-                for (int i = 0; i < noteNumbers.Length; i++)
-                    if (!IsBlackKey[noteNumbers[i] % 12]) whiteCount++;
-                double pianoWidth = whiteCount * WhiteKeyWidth;
+                double pianoWidth = WhiteKeys(noteNumbers).Count * WhiteKeyWidth;
                 x = Math.Max(x, pianoX + pianoWidth + LayoutPadding);
                 topY += WhiteKeyHeight + LabelHeight + 4;
             }
@@ -480,73 +477,76 @@ namespace PadForge.Views
         //  Piano keyboard
         // ─────────────────────────────────────────────
 
-        /// <summary>Where a black key stands, kept on the keyboard: a range
-        /// that ends on a black key drew that key half past the last white
-        /// key's edge (A#4 past A4), and one that starts on a black key drew
-        /// it half before the first. <paramref name="right"/> is the last
-        /// white key's right edge.</summary>
-        internal static double BlackKeyLeft(double placed, double startX, double right)
-            => Math.Max(startX, Math.Min(placed, right - BlackKeyWidth));
+        /// <summary>The white keys a run of notes is drawn on, from the left:
+        /// each white note, and the white key next to a black note at either
+        /// end of the run, so every black key stands between its two white
+        /// keys. A run that ended on A#4 drew it half past A4's edge. The
+        /// white key added for it is not a note of the run (IsNote false).</summary>
+        internal static List<(int Note, bool IsNote)> WhiteKeys(IReadOnlyList<int> noteNumbers)
+        {
+            var whites = new List<(int Note, bool IsNote)>();
+            if (noteNumbers == null || noteNumbers.Count == 0) return whites;
+            int lowest = int.MaxValue, highest = int.MinValue;
+            foreach (int note in noteNumbers)
+            {
+                lowest = Math.Min(lowest, note);
+                highest = Math.Max(highest, note);
+            }
+            // A black key's white neighbors are the notes either side of it.
+            if (IsBlackKey[lowest % 12]) whites.Add((lowest - 1, false));
+            foreach (int note in noteNumbers)
+                if (!IsBlackKey[note % 12]) whites.Add((note, true));
+            if (IsBlackKey[highest % 12]) whites.Add((highest + 1, false));
+            return whites;
+        }
 
         private void BuildPianoKeys(int[] noteNumbers, double startX, double y, bool inputMode = false)
         {
-            // First pass: identify which notes are white and black
-            var whiteNotes = new List<int>(); // indices into noteNumbers
-            var blackNotes = new List<int>();
-
-            for (int i = 0; i < noteNumbers.Length; i++)
-            {
-                if (IsBlackKey[noteNumbers[i] % 12])
-                    blackNotes.Add(i);
-                else
-                    whiteNotes.Add(i);
-            }
-
-            // Place white keys first (they go underneath)
+            // White keys first (they go underneath), then the black keys on
+            // top, each between the white key before it and the one after.
             double wx = startX;
             var whiteKeyPositions = new Dictionary<int, double>(); // noteNumber -> x position
-            foreach (int idx in whiteNotes)
+            foreach (var (note, isNote) in WhiteKeys(noteNumbers))
             {
-                int note = noteNumbers[idx];
-                var key = CreatePianoKey(idx, note, wx, y, WhiteKeyWidth, WhiteKeyHeight,
-                    WhiteKeyBrush, WhiteKeyPressedBrush, false, inputMode);
-                _keyWidgets.Add(key);
+                if (isNote)
+                    _keyWidgets.Add(CreatePianoKey(Array.IndexOf(noteNumbers, note), note, wx, y, WhiteKeyWidth, WhiteKeyHeight,
+                        WhiteKeyBrush, WhiteKeyPressedBrush, false, inputMode));
+                else
+                    AddEdgeKey(wx, y);
                 whiteKeyPositions[note] = wx;
                 wx += WhiteKeyWidth;
             }
 
-            // Place black keys on top (between white keys)
-            foreach (int idx in blackNotes)
+            for (int idx = 0; idx < noteNumbers.Length; idx++)
             {
                 int note = noteNumbers[idx];
-                int noteInOctave = note % 12;
-
-                // Find the white key just before this black key
-                int prevWhite = note - 1;
-                while (prevWhite >= 0 && IsBlackKey[prevWhite % 12]) prevWhite--;
-
-                double bx;
-                if (whiteKeyPositions.TryGetValue(prevWhite, out double prevX))
-                {
-                    bx = prevX + WhiteKeyWidth - BlackKeyWidth / 2;
-                }
-                else
-                {
-                    // Edge case: no preceding white key in our range
-                    // Find next white key and place before it
-                    int nextWhite = note + 1;
-                    while (nextWhite < 128 && IsBlackKey[nextWhite % 12]) nextWhite++;
-                    if (whiteKeyPositions.TryGetValue(nextWhite, out double nextX))
-                        bx = nextX - BlackKeyWidth / 2;
-                    else
-                        continue; // Can't place this black key
-                }
-                bx = BlackKeyLeft(bx, startX, wx);
-
-                var key = CreatePianoKey(idx, note, bx, y, BlackKeyWidth, BlackKeyHeight,
-                    BlackKeyBrush, BlackKeyPressedBrush, true, inputMode);
-                _keyWidgets.Add(key);
+                if (!IsBlackKey[note % 12]) continue;
+                if (!whiteKeyPositions.TryGetValue(note - 1, out double prevX)) continue;
+                double bx = prevX + WhiteKeyWidth - BlackKeyWidth / 2;
+                _keyWidgets.Add(CreatePianoKey(idx, note, bx, y, BlackKeyWidth, BlackKeyHeight,
+                    BlackKeyBrush, BlackKeyPressedBrush, true, inputMode));
             }
+        }
+
+        /// <summary>A white key at the keyboard's edge that is no note of the
+        /// run: drawn faint, with no name, and it takes no clicks.</summary>
+        private void AddEdgeKey(double x, double y)
+        {
+            var rect = new Rectangle
+            {
+                Width = WhiteKeyWidth,
+                Height = WhiteKeyHeight,
+                Fill = WhiteKeyBrush,
+                Stroke = KeyBorderBrush,
+                StrokeThickness = 1,
+                RadiusX = 3,
+                RadiusY = 3,
+                Opacity = 0.35,
+                IsHitTestVisible = false,
+            };
+            Canvas.SetLeft(rect, x);
+            Canvas.SetTop(rect, y);
+            MidiCanvas.Children.Add(rect);
         }
 
         private PianoKeyWidget CreatePianoKey(int noteIndex, int midiNote, double x, double y,

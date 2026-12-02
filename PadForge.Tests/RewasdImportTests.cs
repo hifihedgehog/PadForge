@@ -3011,5 +3011,30 @@ namespace PadForge.Tests
                 SettingsManager.Profiles.AddRange(saved);
             }
         }
+
+        /// <summary>The built-in Default card's name is taken, though no
+        /// saved profile holds it: the Default card exported and imported
+        /// back came in as a second card named Default (tutorial 15 on 6.1).
+        /// Every import names its profile here.</summary>
+        [Fact]
+        public void TheDefaultCardsName_IsTakenForAnImport()
+        {
+            var saved = SettingsManager.Profiles.ToList();
+            try
+            {
+                SettingsManager.Profiles.Clear();
+                string shown = PadForge.Resources.Strings.Strings.Instance.Profile_Default;
+                Assert.Equal(shown + " (2)", SettingsManager.UniqueProfileName(shown));
+                Assert.Equal(shown.ToLowerInvariant() + " (2)", SettingsManager.UniqueProfileName(shown.ToLowerInvariant()));
+                SettingsManager.Profiles.Add(new ProfileData { Name = shown + " (2)" });
+                Assert.Equal(shown + " (3)", SettingsManager.UniqueProfileName(shown));
+                Assert.Equal("Test Game", SettingsManager.UniqueProfileName("Test Game"));
+            }
+            finally
+            {
+                SettingsManager.Profiles.Clear();
+                SettingsManager.Profiles.AddRange(saved);
+            }
+        }
     }
 }

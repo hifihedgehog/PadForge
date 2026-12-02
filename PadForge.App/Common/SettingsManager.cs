@@ -42,17 +42,24 @@ namespace PadForge.Common.Input
         /// string table's Import_UnnamedProfile when it has none (a
         /// .pfprofile with an empty name reaches here unnamed), then the
         /// first "name (n)" from 2 up that no profile has, compared without
-        /// case. Every import and the import preview use it, so the preview
-        /// names the profile the import adds.</summary>
+        /// case. The name the built-in Default card shows counts as taken:
+        /// it is no saved profile, and the Default card exported and imported
+        /// back came in as a second card named Default. Every import and the
+        /// import preview use it, so the preview names the profile the import
+        /// adds.</summary>
         internal static string UniqueProfileName(string name)
         {
             string baseName = string.IsNullOrWhiteSpace(name) ? Strings.Instance.Import_UnnamedProfile : name.Trim();
             string unique = baseName;
             int n = 2;
-            while (Profiles.Any(p => string.Equals(p.Name, unique, System.StringComparison.OrdinalIgnoreCase)))
+            while (IsProfileNameTaken(unique))
                 unique = $"{baseName} ({n++})";
             return unique;
         }
+
+        private static bool IsProfileNameTaken(string name)
+            => string.Equals(name, Strings.Instance.Profile_Default, System.StringComparison.OrdinalIgnoreCase)
+               || Profiles.Any(p => string.Equals(p.Name, name, System.StringComparison.OrdinalIgnoreCase));
 
         private static string _activeProfileId;
 

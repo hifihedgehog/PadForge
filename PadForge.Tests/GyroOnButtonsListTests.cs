@@ -18,7 +18,8 @@ namespace PadForge.Tests
     /// library's list item, 12 of padding on every side and a 1 edge, so a
     /// button took 58 where a check box takes 32, the list's 160 showed under
     /// three of them, and their boxes stood 24 right of the pickers over them
-    /// (seen in the 6.0.0 screenshots).
+    /// (seen in the 6.0.0 screenshots). Its scroll bar shows its track, and
+    /// the buttons keep clear of it.
     /// </summary>
     [Collection("WpfApplicationSingleton")]
     public class GyroOnButtonsListTests
@@ -118,6 +119,20 @@ namespace PadForge.Tests
                     var reset = Descendants<Button>(page).Single(b =>
                         BindingOperations.GetBinding(b, ButtonBase.CommandProperty)?.Path?.Path == "ResetGyroActivationButtonsCommand");
                     Assert.True(Math.Abs(Middle(On(page, reset)) - Middle(On(page, first))) < 0.5, "the reset stands off the first button's middle");
+
+                    // More buttons than the list's 160 show: its bar shows
+                    // its track at rest, and no button's words run under it.
+                    // The library's list faded the track out and left a thumb
+                    // a few pixels tall, a dot beside the first button (seen
+                    // in the 6.1.0 screenshots).
+                    Assert.True(list.Items.Count > 5, list.Items.Count + " buttons");
+                    var bar = Descendants<Wpf.Ui.Controls.DynamicScrollBar>(list).Single(b => b.Orientation == Orientation.Vertical);
+                    Assert.True(Shows(bar) && bar.ActualHeight > 0, "the list's bar does not show");
+                    var track = Descendants<Border>(bar).Single(b => b.Name == "PART_Border");
+                    Assert.Equal(1, track.Opacity);
+                    double barLeft = On(page, bar).Left;
+                    foreach (var words in items.SelectMany(i => Descendants<TextBlock>(i)).Where(t => Shows(t) && t.ActualWidth > 0))
+                        Assert.True(On(page, words).Right <= barLeft, $"\"{words.Text}\" runs to {On(page, words).Right}, under the bar at {barLeft}");
                 }
                 finally
                 {

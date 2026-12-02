@@ -184,5 +184,183 @@ namespace PadForge.Tests
             Assert.Equal("0", padding.Split(',')[0]);
             Assert.All(panel.Elements().Where(c => c.Name.LocalName == "CheckBox"), c => Assert.Null(c.Attribute("Padding")));
         }
+
+        private static XElement Named(XDocument page, string name)
+            => page.Descendants().Single(e => (string)e.Attribute(X + "Name") == name);
+
+        /// <summary>A band's Frequency, Gain and Q boxes stand at the middle
+        /// of its row, as its Type picker does, with their numbers at the
+        /// boxes' middle. They took the row's 44 and wrote their numbers at
+        /// its top, 5 pixels over the picker's words (seen in the 6.1.0
+        /// screenshots).</summary>
+        [Fact]
+        public void TheEqBandsNumberBoxesStandAtTheirRowsMiddle()
+        {
+            var bands = Page().Descendants().Single(e => e.Name.LocalName == "ItemsControl" && (string)e.Attribute("ItemsSource") == "{Binding EqBands}");
+            var boxes = bands.Descendants().Where(e => e.Name.LocalName == "TextBox").ToList();
+            Assert.Equal(3, boxes.Count);
+            Assert.All(boxes, b => Assert.Equal(("Center", "Center"), ((string)b.Attribute("VerticalAlignment"), (string)b.Attribute("VerticalContentAlignment"))));
+        }
+
+        /// <summary>The SOCD card's pickers are the page's pickers: their
+        /// words in the picker's face and size and at its inset, and Key
+        /// Pairs at the middle of its first pair. The Mode picker's value was
+        /// a semibold 12, its words and the pairs' sat 4 from the box's edge,
+        /// and Key Pairs stood 4 above its pickers' middle (seen in the 6.1.0
+        /// screenshots).</summary>
+        [Fact]
+        public void TheSocdCardsPickersAreThePagesPickers()
+        {
+            var card = Named(Page(), "SocdFoldCard");
+            var pickers = card.Descendants().Where(e => e.Name.LocalName == "ComboBox").ToList();
+            Assert.Equal(3, pickers.Count);
+            Assert.All(pickers, p => Assert.Null(p.Attribute("Padding")));
+            var name = pickers[0].Descendants().First(e => e.Name.LocalName == "TextBlock");
+            Assert.Equal("{Binding Name}", (string)name.Attribute("Text"));
+            Assert.Null(name.Attribute("FontSize"));
+            Assert.Null(name.Attribute("FontWeight"));
+
+            var label = card.Descendants().Single(e => (string)e.Attribute("Text") == "{Binding Pad_Socd_Pairs_Label, Source={x:Static strings:Strings.Instance}}");
+            Assert.Equal("Center", (string)label.Attribute("VerticalAlignment"));
+            Assert.Null(label.Attribute("Margin"));
+            var band = label.Parent!;
+            Assert.Equal(("Grid", "Top"), (band.Name.LocalName, (string)band.Attribute("VerticalAlignment")));
+            // As tall as a picker, which the app's picker style makes 34.
+            var app = XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "App.xaml"));
+            var style = app.Descendants().Single(e => e.Name.LocalName == "Style" && (string)e.Attribute("TargetType") == "ComboBox"
+                && (string)e.Attribute("BasedOn") == "{StaticResource DefaultComboBoxStyle}");
+            string least = (string)style.Elements().Single(s => (string)s.Attribute("Property") == "MinHeight").Attribute("Value");
+            Assert.Equal(least, (string)band.Attribute("Height"));
+        }
+
+        /// <summary>A menu's setting pickers are as wide as its input
+        /// pickers at the least, so every picker of the Opens block ends at
+        /// one line and every Record button starts at one. A hotbar's Opens
+        /// With picker was 200 where Show or Hide's was 260, and its Record
+        /// button stood 60 left of the ones under it (seen in the 6.1.0
+        /// screenshots).</summary>
+        [Fact]
+        public void AMenusPickersStartTheirRecordButtonsAtOneLine()
+        {
+            var combos = Page().Descendants().Where(e => e.Name.LocalName == "ComboBox").ToList();
+            var settings = combos.Where(c => c.Attributes().Any(a => a.Name.LocalName == "ComboBoxWidthBehavior.WidthGroup" && a.Value == "MenuSettingCombos")).ToList();
+            var inputs = combos.Where(c => ((string)c.Attribute("ItemsSource") ?? "").EndsWith("ChoicesView}", System.StringComparison.Ordinal)).ToList();
+            Assert.Equal(7, settings.Count);
+            Assert.True(inputs.Count >= 6, inputs.Count + " input pickers");
+            Assert.All(inputs, c => Assert.Equal("260", (string)c.Attribute("MinWidth")));
+            Assert.All(settings, c => Assert.Equal("260", (string)c.Attribute("MinWidth")));
+        }
+
+        /// <summary>The Trigger Routing pickers of a trigger are one width:
+        /// the choices are as wide as the widest of them and the Activator as
+        /// wide as they are in English. Each was as wide as its pick, so Mode
+        /// on Duplicate (Keep Main Motor) ended 6 right of the pickers over
+        /// and under it (seen in the 6.1.0 screenshots).</summary>
+        [Fact]
+        public void TheTriggerRoutingPickersAreOneWidth()
+        {
+            var page = Page();
+            foreach (string side in new[] { "Left", "Right" })
+            {
+                var choices = new[] { "TriggerRouteSource", "TriggerRouteMode", "TriggerRouteActivatorMode" }
+                    .Select(p => page.Descendants().Single(e => e.Name.LocalName == "ComboBox"
+                        && (string)e.Attribute("SelectedValue") == "{Binding " + side + p + ", Mode=TwoWay}")).ToList();
+                var activator = page.Descendants().Single(e => e.Name.LocalName == "ComboBox"
+                    && (string)e.Attribute("SelectedItem") == "{Binding " + side + "TriggerRouteActivatorSelectedInput, Mode=TwoWay}");
+                Assert.All(choices, c =>
+                {
+                    Assert.Equal("True", c.Attributes().Single(a => a.Name.LocalName == "ComboBoxWidthBehavior.SizeToItems").Value);
+                    Assert.Equal("TriggerRoutingCombos", c.Attributes().Single(a => a.Name.LocalName == "ComboBoxWidthBehavior.WidthGroup").Value);
+                });
+                Assert.All(choices.Append(activator), c => Assert.Equal("260", (string)c.Attribute("MinWidth")));
+            }
+        }
+
+        private static bool HoldsSlider(XElement row) => row.Elements().Any(e => e.Name.LocalName == "Slider");
+
+        /// <summary>The Flick Stick card's sliders end at one line: its rows
+        /// share a value column that holds Flick Time's number and seconds.
+        /// With none, each slider gave way to its own value, and they ended
+        /// at seven places (seen in the 6.1.0 screenshots).</summary>
+        [Fact]
+        public void TheFlickStickSlidersEndAtOneLine()
+        {
+            var rows = Named(Page(), "FlickStickCard").Descendants().Where(e => e.Name.LocalName == "SettingRow" && HoldsSlider(e)).ToList();
+            Assert.Equal(7, rows.Count);
+            Assert.Single(rows.Select(r => (string)r.Attribute("ValueWidth")).Distinct());
+            Assert.Equal("110", (string)rows[0].Attribute("ValueWidth"));
+        }
+
+        /// <summary>A stick's row with no raw value keeps the raw value's
+        /// room, so its box stands in the column of the percent boxes over and
+        /// under it. Linear's box stood 96 pixels right of them, and Momentum
+        /// Glide's, which has no unit either, 122 (seen in the 6.1.0
+        /// screenshots).</summary>
+        [Fact]
+        public void AStickRowWithNoRawValueKeepsItsRoom()
+        {
+            var page = Page();
+            var room = page.Descendants().Single(e => (string)e.Attribute(X + "Key") == "DzDigitRoom");
+            var digit = room.Parent!.Elements().Single(e => (string)e.Attribute(X + "Key") == "DzDigitEdit");
+            string Setter(XElement style, string property) => (string)style.Elements().Single(s => (string)s.Attribute("Property") == property).Attribute("Value");
+            Assert.Equal((Setter(digit, "Width"), Setter(digit, "Margin")), (Setter(room, "Width"), Setter(room, "Margin")));
+
+            XElement RowOf(string binding) => page.Descendants().Single(e => e.Name.LocalName == "SettingRow"
+                && e.Elements().Any(c => c.Name.LocalName == "Slider" && ((string)c.Attribute("Value") ?? "").StartsWith(binding, System.StringComparison.Ordinal)));
+            string[] Parts(XElement row) => row.Elements().Where(e => !e.Name.LocalName.Contains('.'))
+                .Select(e => e.Name.LocalName + "|" + ((string)e.Attribute("Style") ?? "")).ToArray();
+            var full = Parts(RowOf("{Binding DeadZoneX,"));
+            Assert.Equal(Parts(RowOf("{Binding Linear,")).Select(p => p.Replace("Border|{StaticResource DzDigitRoom}", "TextBox|{StaticResource DzDigitEdit}")), full);
+            var glide = RowOf("{Binding MomentumGlide,");
+            Assert.Equal(Parts(glide).Select(p => p.Replace("Border|{StaticResource DzDigitRoom}", "TextBox|{StaticResource DzDigitEdit}")), full);
+            Assert.Equal("Hidden", (string)glide.Elements().Single(e => (string)e.Attribute("Style") == "{StaticResource DzPercent}").Attribute("Visibility"));
+        }
+
+        /// <summary>Beside its live view a part card's settings take a row's
+        /// reach, so the resets of its first rows stand in the column of its
+        /// More rows' resets. They took 560, and the Gyro card's first
+        /// resets stood 100 left of its More rows' (seen in the 6.1.0
+        /// screenshots). The live view keeps the 318 it had at the least.</summary>
+        [Fact]
+        public void APartCardsSettingsTakeARowsReach()
+        {
+            double Default(System.Windows.DependencyProperty p) => p.GetMetadata(typeof(PadForge.Controls.PartBodyPanel)).DefaultValue is double d ? d : double.NaN;
+            Assert.Equal(PadForge.Controls.SettingRow.DefaultReach, Default(PadForge.Controls.PartBodyPanel.SettingsWidthProperty));
+            Assert.Equal(318, Default(PadForge.Controls.PartBodyPanel.LiveLeastWidthProperty));
+            var (side, settings, live) = PadForge.Controls.PartBodyPanel.Widths(1000, Default(PadForge.Controls.PartBodyPanel.SideBySideWidthProperty),
+                PadForge.Controls.SettingRow.DefaultReach, 22, 318);
+            Assert.True(side);
+            Assert.Equal((660.0, 318.0), (settings, live));
+            Assert.False(PadForge.Controls.PartBodyPanel.Widths(999, 900, PadForge.Controls.SettingRow.DefaultReach, 22, 318).SideBySide);
+        }
+
+        /// <summary>The Lighting Hold picker is capped at its widest option
+        /// in the language, so in English its reset stands in the column of
+        /// the card's resets. A row asks for its picker's cap, and the 534
+        /// that holds the Spanish last option put the reset about 90 right of
+        /// the others (seen in the 6.1.0 screenshots).</summary>
+        [Fact]
+        public void TheLightingHoldPickerIsCappedAtItsOptions()
+        {
+            Assert.Equal(412, PadForge.Views.PadPage.LightingHoldCap(new[] { 120.0, 351.8, 162.4 }));
+            string code = ExtrasPageTests.RepoText("PadForge.App", "Views", "PadPage.xaml.cs");
+            Assert.Contains("SizeLightingHold();", code);
+            Assert.Contains("picker.MaxWidth = LightingHoldCap(widths);", code);
+
+            // English's widest option, in the body face at a picker's 14,
+            // leaves the reset its room inside the reach after the label
+            // column of 170 and 12.
+            string family = (string)XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "App.xaml")).Descendants()
+                .Single(e => e.Name.LocalName == "FontFamily" && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "BodyFontFamily"));
+            var face = new System.Windows.Media.Typeface(new System.Windows.Media.FontFamily(family), System.Windows.FontStyles.Normal,
+                System.Windows.FontWeights.Normal, System.Windows.FontStretches.Normal);
+            var s = PadForge.Resources.Strings.Strings.Instance;
+            var widths = new[] { s.Pad_Lighting_ClaimLevel_Colors, s.Pad_Lighting_ClaimLevel_Power, s.Pad_Lighting_ClaimLevel_HostMode }
+                .Select(t => new System.Windows.Media.FormattedText(t, CultureInfo.InvariantCulture, System.Windows.FlowDirection.LeftToRight, face, 14,
+                    System.Windows.Media.Brushes.Black, 1.0).WidthIncludingTrailingWhitespace);
+            double cap = PadForge.Views.PadPage.LightingHoldCap(widths);
+            Assert.True(cap < 534, "English's cap is " + cap);
+            Assert.True(PadForge.Controls.SettingRow.DefaultReach - 182 - cap >= 40, "English's cap of " + cap + " leaves the reset no room");
+        }
     }
 }

@@ -1929,6 +1929,8 @@ public class Strings : INotifyPropertyChanged
     public string About_McpSdkDesc => Get("About_McpSdkDesc");
     public string About_MsExtensions => Get("About_MsExtensions");
     public string About_MsExtensionsDesc => Get("About_MsExtensionsDesc");
+    public string About_RivaTunerRefs => Get("About_RivaTunerRefs");
+    public string About_RivaTunerRefsDesc => Get("About_RivaTunerRefsDesc");
     public string About_Dolphin => Get("About_Dolphin");
     public string About_DolphinDesc => Get("About_DolphinDesc");
     public string About_Ds4Windows => Get("About_Ds4Windows");

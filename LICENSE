@@ -1181,6 +1181,15 @@ Protocol documentation references (no code from these projects ships)
   MIT), Ringcon-Driver (https://github.com/ringrunnermg/Ringcon-Driver, MIT)
   and RingconProtocolDebug
   (https://github.com/nobu-e758/RingconProtocolDebug, Apache-2.0).
+  RivaTuner references: the overlays shown through RivaTuner Statistics
+  Server. The RTSSSharedMemoryV2 layout, from the RivaTuner SDK's
+  RTSSSharedMemory.h (no license published), written as CapFrameX's
+  RTSSCoreControl.cpp (https://github.com/CXWorld/CapFrameX, MIT, Copyright
+  (c) 2018-2026 DevTechProfile) and RTSSSharedMemoryNET's OSD.cpp
+  (https://github.com/spencerhakim/RTSSSharedMemoryNET, LGPL-3.0, Copyright
+  (c) 2014 Spencer Hakim) write it, and as Handheld Companion and
+  steam-deck-tools (https://github.com/ayufan/steam-deck-tools,
+  CC BY-NC-SA 4.0) drive it.
   Screen Color references: the capture behind Screen Color lighting, read from
   Prismatik (https://github.com/psieg/Lightpack, GPL-2.0-or-later),
   AlkaidLab's foundation-sunshine fork of Sunshine

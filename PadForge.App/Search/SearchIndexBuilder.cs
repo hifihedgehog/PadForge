@@ -177,6 +177,12 @@ namespace PadForge.Search
         private static string OnData(Ctx ctx, string path)
             => string.IsNullOrEmpty(ctx.DataPath) || string.IsNullOrEmpty(path) ? path : ctx.DataPath + "." + path;
 
+        /// <summary>A label on the data under <paramref name="ctx"/>: a path
+        /// reads through the data an element on the way down set for itself,
+        /// and none is read under data the index cannot follow.</summary>
+        private static SearchLabel OnData(Ctx ctx, SearchLabel label)
+            => label?.Path == null ? label : ctx.DataUnread ? null : label with { Path = OnData(ctx, label.Path) };
+
         private sealed class PageWalk
         {
             private readonly SearchPage _page;
@@ -329,8 +335,8 @@ namespace PadForge.Search
                 _entries.Add(new SearchEntry(kind, _page, label, qualifier, card, ctx.Section, ctx.Tab, extraKey ?? ctx.ExtraKey,
                     ctx.UnderMore, ctx.RowOptions, ctx.ScopeName, ctx.ItemsPath, ctx.Gates, value, target, source, _order++)
                 {
-                    Name = element == null ? null : WordsOf(element, "AutomationProperties.Name"),
-                    Help = element == null ? null : WordsOf(element, "AutomationProperties.HelpText") ?? WordsOf(element, "ToolTip"),
+                    Name = element == null ? null : OnData(ctx, WordsOf(element, "AutomationProperties.Name")),
+                    Help = element == null ? null : OnData(ctx, WordsOf(element, "AutomationProperties.HelpText") ?? WordsOf(element, "ToolTip")),
                     AutomationId = element == null ? null : PlainAttr(element, "AutomationProperties.AutomationId"),
                     Reach = ReachOf(element, ctx),
                     Why = ReachOf(element, ctx) == PadForge.Common.ReachClass.Asks ? WhyOf(element, ctx) : PadForge.Common.ReachReason.None,
@@ -525,7 +531,7 @@ namespace PadForge.Search
                     var title = local == "FoldCard"
                         ? (KeyIn(Attr(e, "Header")) is { } header ? new SearchLabel(header, null) : null)
                         : CardTitleOf(e);
-                    if (title?.Path != null) title = ctx.DataUnread ? null : title with { Path = OnData(ctx, title.Path) };
+                    title = OnData(ctx, title);
                     ctx = ctx with { Card = new CardState { Title = title } };
                     if (title != null && !ctx.RowOptions)
                     {
@@ -755,7 +761,7 @@ namespace PadForge.Search
                 if (_entries[at].Help == null)
                 {
                     var labelText = Kids(row).FirstOrDefault(k => Local(k) == "TextBlock" && TextLabel(k, false) is { } l && l.Equals(label));
-                    if (labelText != null && WordsOf(labelText, "ToolTip") is { } tip) _entries[at] = _entries[at] with { Help = tip };
+                    if (labelText != null && OnData(ctx, WordsOf(labelText, "ToolTip")) is { } tip) _entries[at] = _entries[at] with { Help = tip };
                 }
             }
 

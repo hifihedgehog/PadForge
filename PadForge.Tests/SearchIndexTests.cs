@@ -227,5 +227,39 @@ namespace PadForge.Tests
             Assert.Single(Regex.Matches(page, "CommandParameter=\"TouchControllerPadId\""));
             Assert.DoesNotContain("<RadioButton GroupName=\"TouchControllerPadShown\"", page);
         }
+
+        /// <summary>Every path an Extras entry reads outside an item's card,
+        /// its screen-reader name and help included, is a path on the page's
+        /// data (DashboardViewModel), through the data a panel on the way
+        /// down set for itself. The magnifier's cards sit under
+        /// DataContext="{Binding Magnifier}". The 6.1.0 prep's sweep caught
+        /// Search reading the lens width's name as LensWidthName on the page's
+        /// data, which has no such property: a binding error each time.</summary>
+        [Fact]
+        public void EveryExtrasPath_OutsideAnItemsCard_IsAPathOnThePagesData()
+        {
+            int read = 0;
+            foreach (var entry in Index().Entries.Where(e => e.Page == SearchPage.Extras && e.ItemsPath == null && !e.RowOptions))
+                foreach (string path in new[] { entry.Label?.Path, entry.Qualifier?.Path, entry.CardTitle?.Path, entry.Name?.Path, entry.Help?.Path, entry.Value?.Path })
+                {
+                    if (path == null || path.StartsWith('=')) continue;
+                    read++;
+                    Assert.True(IsPathOn(typeof(DashboardViewModel), path), entry.AutomationId + " reads " + path + ", which the Extras page's data does not have");
+                }
+            Assert.True(read > 0);
+            var lens = Assert.Single(Index().Entries, e => e.Page == SearchPage.Extras && e.AutomationId == "Magnifier_LensWidth");
+            Assert.Equal("Magnifier.LensWidthName", lens.Name?.Path);
+        }
+
+        private static bool IsPathOn(Type type, string path)
+        {
+            foreach (string part in path.Split('.'))
+            {
+                var property = type?.GetProperty(part, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+                if (property == null) return false;
+                type = property.PropertyType;
+            }
+            return true;
+        }
     }
 }

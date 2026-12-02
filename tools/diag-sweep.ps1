@@ -567,10 +567,14 @@ if (Test-Path $diag) {
     # perfectly clean harvest. A bar that fails on a healthy run gets ignored
     # within a week, which is worse than no bar. Real failures in this log are
     # uppercase (BINDERR, "... FAILED"); the field is lowercase.
-    $hits = Select-String -Path $diag -Pattern 'BINDERR', 'FAILED' -CaseSensitive -ErrorAction SilentlyContinue
-    $hits += Select-String -Path $diag -Pattern 'exception' -ErrorAction SilentlyContinue
-    $hits = $hits | Sort-Object LineNumber -Unique
-    if ($hits) {
+    # Arrays throughout: one hit alone is a single MatchInfo, which += cannot
+    # add to, and the throw skipped the verdict and the clean relaunch below
+    # (6.1.0 prep, 2026-12-02: one BINDERR, no verdict, and the app put back
+    # with PADFORGE_DIAG still set, writing diag.log beside the exe).
+    $hits = @(Select-String -Path $diag -Pattern 'BINDERR', 'FAILED' -CaseSensitive -ErrorAction SilentlyContinue)
+    $hits += @(Select-String -Path $diag -Pattern 'exception' -ErrorAction SilentlyContinue)
+    $hits = @($hits | Sort-Object LineNumber -Unique)
+    if ($hits.Count -gt 0) {
         $verdict = "FAIL ($($hits.Count) error-class line(s))"
         Note "ACCEPTANCE: $verdict"
         # Echo a bounded sample so the failure is actionable from this file
@@ -630,6 +634,9 @@ finally {
             Remove-Item $pfBak -Force
         } catch { Note "the backup could not be cleared and stays beside the restored file: $($_.Exception.Message)" }
         Note "owner settings restored (the file the restore replaced is kept as $kept, the backup as $keptBak)"
+        # The mirror is never armed for the app this puts back, whichever way
+        # the sweep ended.
+        Remove-Item Env:PADFORGE_DIAG -ErrorAction SilentlyContinue
         Start-Process $dst
     }
 }

@@ -10570,7 +10570,8 @@
                                                ToolTip="{Binding Pad_Pointer_FpsSpeed_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                     <Slider Value="{Binding PointerFpsSpeed, Mode=TwoWay}"
                                             Minimum="5" Maximum="100" Style="{StaticResource DzSlider}" TickFrequency="1" MinWidth="60" VerticalAlignment="Center"/>
-                                    <TextBlock Text="{Binding PointerFpsSpeed}" Style="{StaticResource DzValueText}"/>
+                                    <TextBox Text="{Binding PointerFpsSpeed, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"
+                                             AutomationProperties.Name="{Binding Pad_Pointer_FpsSpeed, Source={x:Static strings:Strings.Instance}}"/>
                                     <ui:Button Command="{Binding ResetPointerFpsSpeedCommand}" Style="{StaticResource ResetButton}"
                                             ToolTip="{Binding Pad_ResetPointerFpsSpeed, Source={x:Static strings:Strings.Instance}}"/>
                                 </controls:SettingRow>
@@ -10598,7 +10599,9 @@
                                             <Slider Value="{Binding IrSensorBarCompPercent, Mode=TwoWay}"
                                                     AutomationProperties.Name="{Binding Pad_Pointer_Compensation, Source={x:Static strings:Strings.Instance}}"
                                                     Minimum="0" Maximum="50" Style="{StaticResource DzSlider}" TickFrequency="1" MinWidth="60" VerticalAlignment="Center"/>
-                                            <TextBlock Text="{Binding IrSensorBarCompPercent, StringFormat={}{0}%}" Style="{StaticResource DzValueText}"/>
+                                            <TextBox Text="{Binding IrSensorBarCompPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"
+                                                     AutomationProperties.Name="{Binding Pad_Pointer_Compensation, Source={x:Static strings:Strings.Instance}}"/>
+                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                             <ui:Button Command="{Binding ResetIrSensorBarCompCommand}" Style="{StaticResource ResetButton}"
                                                     ToolTip="{Binding Pad_ResetSensorBarComp, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
@@ -10607,7 +10610,9 @@
                                             <Slider Value="{Binding IrSmoothingPercent, Mode=TwoWay}"
                                                     AutomationProperties.Name="{Binding Pad_Pointer_Smoothing, Source={x:Static strings:Strings.Instance}}"
                                                     Minimum="0" Maximum="100" Style="{StaticResource DzSlider}" TickFrequency="1" MinWidth="60" VerticalAlignment="Center"/>
-                                            <TextBlock Text="{Binding IrSmoothingPercent, StringFormat={}{0}%}" Style="{StaticResource DzValueText}"/>
+                                            <TextBox Text="{Binding IrSmoothingPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"
+                                                     AutomationProperties.Name="{Binding Pad_Pointer_Smoothing, Source={x:Static strings:Strings.Instance}}"/>
+                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                             <ui:Button Command="{Binding ResetIrSmoothingCommand}" Style="{StaticResource ResetButton}"
                                                     ToolTip="{Binding Pad_ResetIrSmoothing, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>

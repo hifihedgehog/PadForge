@@ -98,6 +98,7 @@ namespace PadForge.Tests
                 "ThemeArtSonicRunning", "ThemeArtMiddleEarthMap", "ThemeArtHouseCrests", "ThemeArtVaderHelmet", "ThemeArtEnterpriseD",
             }),
             ("About_License_SmithsonianTerms", new[] { "ThemeArtEnterpriseModel" }),
+            ("About_License_Psf2", new[] { "CPython" }),
             ("About_License_Ofl", new[] { "AurebeshFont" }),
             ("About_License_CgTrader", new[] { "3doverstock", "Hado" }),
             ("About_License_WyvrnEula", new[] { "Interhaptics" }),

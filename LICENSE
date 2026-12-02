@@ -696,6 +696,9 @@ Protocol documentation references (no code from these projects ships)
   signed-8-bit Bluetooth haptics encoding.
   Colore (https://github.com/chroma-sdk/Colore, MIT): corroboration of
   the Razer Chroma REST API request and effect framing.
+  CPython (https://github.com/python/cpython, PSF-2.0): how a Python
+  plugin or script is started when the file names no program, through the
+  py launcher and the installs it finds.
   Crosshair and magnifier references: the Cross and its dot, as Skarbo's
   CS:GO crosshair generator draws them (CSGOCrosshair,
   https://github.com/Skarbo/CSGOCrosshair, no license published). The

@@ -1937,6 +1937,8 @@ public class Strings : INotifyPropertyChanged
     public string About_TouchControllerRefsDesc => Get("About_TouchControllerRefsDesc");
     public string About_Wine => Get("About_Wine");
     public string About_WineDesc => Get("About_WineDesc");
+    public string About_CPython => Get("About_CPython");
+    public string About_CPythonDesc => Get("About_CPythonDesc");
     public string About_Dolphin => Get("About_Dolphin");
     public string About_DolphinDesc => Get("About_DolphinDesc");
     public string About_Ds4Windows => Get("About_Ds4Windows");
@@ -1994,6 +1996,7 @@ public class Strings : INotifyPropertyChanged
     public string About_License_Copyrighted => Get("About_License_Copyrighted");
     public string About_License_SmithsonianTerms => Get("About_License_SmithsonianTerms");
     public string About_License_Several => Get("About_License_Several");
+    public string About_License_Psf2 => Get("About_License_Psf2");
     public string DeviceType_Gamepad => Get("DeviceType_Gamepad");
     public string DeviceType_Joystick => Get("DeviceType_Joystick");
     public string DeviceType_Wheel => Get("DeviceType_Wheel");

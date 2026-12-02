@@ -1247,8 +1247,8 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Stays: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Could not be read: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Not removed: {0}</value></data>
-  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Removed</value></data>
-  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kept</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Will Be Removed</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Stays</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Not Read</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Not Removed</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Device</value></data>
@@ -5264,8 +5264,8 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Record any two axes to steer the menu, each pushed past the Engage Deadzone. While Opens With is empty, that push opens the menu too. This is how joysticks, wheels, and other non-gamepad devices host menus.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Click Input</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>The button the On Click and On Click Release fire modes use, recordable from any assigned device. Empty keeps the host’s default: the stick click or the trackpad click. Custom Axes openers have no default, so record one to use those fire modes.</value></data>
-  <data name="Menu_ClickDefault" xml:space="preserve"><value>(host default)</value></data>
-  <data name="Menu_NotRecorded" xml:space="preserve"><value>(not set)</value></data>
+  <data name="Menu_ClickDefault" xml:space="preserve"><value>(Host Default)</value></data>
+  <data name="Menu_NotRecorded" xml:space="preserve"><value>(Not Set)</value></data>
   <data name="Menu_Binding_Unsupported_Format" xml:space="preserve"><value>{0} (not on this slot type)</value></data>
   <data name="Menu_Binding_RowBound" xml:space="preserve"><value>Used by a mapping or macro</value></data>
   <data name="Mapping_MenuItem_Format" xml:space="preserve"><value>Menu {0} Cell {1}</value></data>
@@ -6233,9 +6233,9 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Your channel’s name or its twitch.tv address.</value></data>
   <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>Who Approves !claim</value></data>
   <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>Who can give a viewer the sole control they ask for with !claim, by typing !accept @name. Two viewers can be one person with spare accounts.</value></data>
-  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Only you</value></data>
-  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>You and your moderators</value></data>
-  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>You, your moderators or two other viewers</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Only You</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>You and Your Moderators</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>You, Your Moderators or Two Other Viewers</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Pause</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Resume</value></data>
   <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Stops the command playing, clears the line and ignores chat commands until you resume.</value></data>

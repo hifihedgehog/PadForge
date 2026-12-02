@@ -35,6 +35,15 @@
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+            <!-- WPF UI lays a list's scroll bar over the list's right edge:
+                 while the bar shows, a row ends where the bar starts, so the
+                 picked row's edge never runs under the thumb (as the Devices
+                 page keeps its bars in a padding). -->
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ComputedVerticalScrollBarVisibility, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" Value="Visible">
+                    <Setter Property="Margin" Value="0,0,16,0"/>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
 
         <!-- The title, the qualifier after it in the quieter color, where it

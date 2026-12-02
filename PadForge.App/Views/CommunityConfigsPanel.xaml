@@ -377,10 +377,20 @@
                                    VerticalAlignment="Center"/>
                     </StackPanel>
                 </ui:Button>
-                <!-- The game's name and its count of configs, on one baseline. -->
-                <TextBlock VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="13"
-                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"><Run x:Name="GameNameText" FontSize="15" FontWeight="SemiBold"
-                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/><Run Text=" "/><Run x:Name="GameCountText"/></TextBlock>
+                <!-- The game's name and its count of configs, on one baseline:
+                     one line height in one face sets the two sizes' baselines
+                     at one depth. A long name trims and the count keeps its
+                     width (ListTagPanel): in one text the count was cut
+                     first ("42…"). -->
+                <controls:ListTagPanel VerticalAlignment="Center" NameLeast="48">
+                    <TextBlock x:Name="GameNameText" controls:ListTagPanel.Part="Name" VerticalAlignment="Center"
+                               FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                               LineHeight="20" LineStackingStrategy="BlockLineHeight"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    <TextBlock x:Name="GameCountText" controls:ListTagPanel.Part="Fixed" VerticalAlignment="Center" Margin="4,0,0,0"
+                               FontSize="13" LineHeight="20" LineStackingStrategy="BlockLineHeight"
+                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                </controls:ListTagPanel>
             </DockPanel>
             <!-- Search WITHIN this game's configs. A game can carry
                  thousands, and paging to them is not finding them. -->

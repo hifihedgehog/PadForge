@@ -103,6 +103,8 @@ namespace PadForge.Tests
                 Declare(set, "setting key=invert kind=switch name=Invert help=\"Turns the axis over.\"");
                 Declare(set, "setting key=steer kind=pad name=Steer stay=1");
                 Declare(set, "setting key=port kind=status name=Port");
+                // A status is drawn once it has a line.
+                set.PluginSet(null, "port", "27015");
                 Declare(set, "setting key=cal kind=button name=Calibrate");
                 var host = new PluginSettingsHost(set, null, "Test", dispatcher);
                 var view = new PluginSettingsView { DataContext = host };
@@ -134,6 +136,78 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>A switch's or a button's words stand under its row, from
+        /// the control column, as the Extras page's row notes do, so every
+        /// switch of a card stands in the control column. Beside the switch
+        /// the words pushed it to the end of the row, and the Test
+        /// Controller's card had its switches in two columns (seen in the
+        /// 6.1.0 screenshots).</summary>
+        [Fact]
+        public void ASwitchsWords_StandUnderItsRow_AndTheCardsSwitchesShareTheControlColumn()
+        {
+            WithAppResources(dispatcher =>
+            {
+                var set = new PluginSettingSet();
+                Declare(set, "setting key=buttons kind=switch name=\"Press Buttons\" default=true");
+                Declare(set, "setting key=nav kind=switch name=\"Press Navigation Buttons\" help=\"Windows apps act on a virtual Xbox controller’s A, B, Back, Start and D-pad in the window in front, and Guide opens Xbox Game Bar.\"");
+                Declare(set, "setting key=time kind=number name=\"Press Time\" min=50 max=5000 step=50 default=250");
+                Declare(set, "setting key=hand kind=switch name=\"By Hand\" help=\"Stops the motion. Set its inputs below with the mouse.\"");
+                var host = new PluginSettingsHost(set, null, "Test", dispatcher);
+                var view = new PluginSettingsView { DataContext = host };
+                Lay(view);
+                FrameworkElement Control(string key)
+                    => Under(view).OfType<FrameworkElement>().First(e => System.Windows.Automation.AutomationProperties.GetAutomationId(e) == host.Item(key).AutomationId);
+                Rect At(FrameworkElement part) => part.TransformToAncestor(view).TransformBounds(new Rect(part.RenderSize));
+                double column = view.LabelWidth + 12;
+
+                // The slider stands at the control column, and so does every switch.
+                Assert.Equal(column, At(Control("time")).Left, 1);
+                foreach (string key in new[] { "buttons", "nav", "hand" })
+                    Assert.True(Math.Abs(At(Control(key)).Left - column) < 1, $"{key}'s switch stands at {At(Control(key)).Left:0.0}, the column is {column:0.0}");
+
+                // The words stand under the switch's row, from the column.
+                foreach (string key in new[] { "nav", "hand" })
+                {
+                    var words = Under(view).OfType<System.Windows.Controls.TextBlock>().Single(t => t.Text == host.Item(key).Help);
+                    Assert.True(Shown(words, view), key + "'s words are not drawn");
+                    Assert.Equal(column, At(words).Left, 1);
+                    Assert.True(At(words).Top >= At(Control(key)).Bottom, $"{key}'s words stand at {At(words).Top:0.0}, beside its switch");
+                }
+            });
+        }
+
+        /// <summary>A status with no line is not drawn, and is once the
+        /// plugin sends one: the Test Controller's Reads per Second showed
+        /// its name beside nothing while the Test Controller was off (seen in
+        /// the 6.1.0 screenshots).</summary>
+        [Fact]
+        public void AStatusWithNoLine_IsNotDrawn_UntilItHasOne()
+        {
+            WithAppResources(dispatcher =>
+            {
+                var set = new PluginSettingSet();
+                Declare(set, "setting key=dead kind=number name=\"Dead Zone\" min=0 max=20 default=3");
+                Declare(set, "setting key=reads kind=status name=\"Reads per Second\"");
+                var host = new PluginSettingsHost(set, null, "Test", dispatcher);
+                var view = new PluginSettingsView { DataContext = host };
+                Lay(view);
+                bool NameShown() => Under(view).OfType<System.Windows.Controls.TextBlock>()
+                    .Any(t => t.Text == "Reads per Second" && Shown(t, view));
+                Assert.True(Under(view).OfType<System.Windows.Controls.TextBlock>().Any(t => t.Text == "Dead Zone" && Shown(t, view)), "control: the number's row is not drawn");
+                Assert.False(NameShown(), "a status with no line is drawn");
+
+                set.PluginSet(null, "reads", "1,000");
+                host.Refresh();
+                Lay(view);
+                Assert.True(NameShown(), "a status with a line is not drawn");
+
+                set.PluginSet(null, "reads", "");
+                host.Refresh();
+                Lay(view);
+                Assert.False(NameShown(), "a status whose line was taken away is still drawn");
+            });
+        }
+
         /// <summary>A setting whose value differs from its default shows its
         /// name in ember and says Changed to UI Automation, on a plugin's
         /// card and on a device's, in the full row and in a compact one. It
@@ -151,6 +225,8 @@ namespace PadForge.Tests
                 Declare(set, "setting key=dead kind=number name=\"Dead Zone\" min=0 max=20 default=3");
                 Declare(set, "setting key=curve kind=choice name=\"Brake Curve\" {\"choices\":[\"Linear\",\"Progressive\"],\"default\":\"Linear\"}");
                 Declare(set, "setting key=port kind=status name=Port");
+                // A status is drawn once it has a line.
+                set.PluginSet(null, "port", "27015");
                 Declare(set, "setting key=trigger kind=number name=Trigger min=0 max=100 default=0 look=compact");
                 Declare(set, "setting key=stick kind=pad name=Stick look=compact");
                 Declare(set, "setting key=hand kind=switch name=A look=compact default=true");

@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -404,6 +405,70 @@ namespace PadForge.Tests
                 }
                 finally { window.Close(); }
             }, TimeSpan.FromMinutes(2), "The Workshop head test timed out.");
+        }
+    }
+
+    /// <summary>
+    /// Keyboard focus after a key opens a place (tutorial 26, NVDA on 6.1).
+    /// Ctrl+Tab on a mapping row opened Sticks &amp; Triggers and left the
+    /// focus on the window, so a screen reader said "PadForge, window" and a
+    /// second Ctrl+Tab went nowhere.
+    /// </summary>
+    [Collection("WpfApplicationSingleton")]
+    public class KeyboardFocusFindings610Tests
+    {
+        private static void WithPage(Action<PadViewModel, PadPage, Window, Dispatcher> body)
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var vm = new PadViewModel(0) { OutputType = PadForge.Engine.VirtualControllerType.Xbox };
+                var page = new PadPage { DataContext = vm };
+                var window = new Window
+                {
+                    Width = 1500, Height = 1400, ShowActivated = false, ShowInTaskbar = false,
+                    Left = -10000, Top = -10000, Content = page,
+                };
+                try
+                {
+                    window.Show();
+                    vm.SelectedConfigTab = 0;
+                    window.UpdateLayout();
+                    PageRenderDump.Settle(dispatcher);
+                    window.UpdateLayout();
+                    body(vm, page, window, dispatcher);
+                }
+                finally { window.Close(); }
+            }, TimeSpan.FromMinutes(3), "The keyboard focus test timed out.");
+        }
+
+        private static string Describe(object focused)
+            => focused == null ? "nothing" : focused.GetType().Name + " " + ((focused as FrameworkElement)?.Name ?? "");
+
+        /// <summary>Each Ctrl+Tab and Ctrl+Shift+Tab opens the next or the
+        /// previous section with the focus inside it, so the key works
+        /// again.</summary>
+        [Fact]
+        public void CtrlTab_PutsTheFocusInsideTheSectionItOpens()
+        {
+            WithPage((vm, page, window, dispatcher) =>
+            {
+                var tabs = (TabControl)page.FindName("SectionTabs");
+                var picture = (RadioButton)page.FindName("TabController");
+                picture.Focus();
+                Assert.Same(picture, FocusManager.GetFocusedElement(window));
+
+                foreach (bool backward in new[] { false, false, true })
+                {
+                    int before = vm.SelectedSection;
+                    page.CycleSection(backward);
+                    PageRenderDump.Settle(dispatcher);
+                    Assert.NotEqual(before, vm.SelectedSection);
+                    var content = Assert.IsAssignableFrom<Visual>(tabs.SelectedContent);
+                    var at = FocusManager.GetFocusedElement(window);
+                    Assert.True(at is Visual v && (ReferenceEquals(v, content) || v.IsDescendantOf(content)),
+                        "section " + vm.SelectedSection + ": the focus is on " + Describe(at) + ", outside the section");
+                }
+            });
         }
     }
 }

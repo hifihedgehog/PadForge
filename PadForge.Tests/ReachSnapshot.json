@@ -1460,7 +1460,7 @@
   "Views/PadPage.xaml \u003CRadioButton\u003E id:Section_Motion = Free",
   "Views/PadPage.xaml \u003CRadioButton\u003E id:Section_Lights = Free",
   "Views/PadPage.xaml \u003CRadioButton\u003E id:Section_Macros = Free",
-  "Views/PadPage.xaml \u003CContentTabControl\u003E SelectedIndex:SelectedSection = Free",
+  "Views/PadPage.xaml \u003CContentTabControl\u003E name:SectionTabs = Free",
   "Views/PadPage.xaml \u003CRadioButton\u003E id:TabController = Free",
   "Views/PadPage.xaml \u003CRadioButton\u003E id:MappingsTab = Free",
   "Views/PadPage.xaml \u003CItemsControl\u003E name:ShiftLayerTabStrip = Free",

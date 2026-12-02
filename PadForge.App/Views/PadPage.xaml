@@ -2939,7 +2939,7 @@
              number, 0 to 17, in SelectedConfigTab, and
              PadViewModel.Sections.cs maps a tab to its section.
              ═══════════════════════════════════════════ -->
-        <controls:ContentTabControl Grid.Row="1"
+        <controls:ContentTabControl Grid.Row="1" x:Name="SectionTabs"
                     PreviewKeyDown="ConfigTabControl_PreviewKeyDown"
                     SelectedIndex="{Binding SelectedSection, Mode=OneWay}">
             <TabControl.Template>

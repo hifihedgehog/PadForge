@@ -2520,8 +2520,22 @@ namespace PadForge.Views
 
         /// <summary>Move to the next (or previous) section the header shows
         /// for this controller type and device, wrapping. Each opens where
-        /// it was left, as a click on its button does.</summary>
-        private void CycleSection(bool backward)
+        /// it was left, as a click on its button does. The key was pressed
+        /// inside the old section, whose content leaves the page, so the
+        /// focus goes to the new section's first control once it is laid
+        /// out. Left there, it fell to the window, and the next Ctrl+Tab
+        /// never reached this page.</summary>
+        internal void CycleSection(bool backward)
+        {
+            StepSection(backward);
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() =>
+            {
+                if (SectionTabs.SelectedContent is UIElement content && content.IsVisible && !content.IsKeyboardFocusWithin)
+                    content.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+            }));
+        }
+
+        private void StepSection(bool backward)
         {
             if (DataContext is not PadViewModel vm) return;
             var sections = new List<int>();

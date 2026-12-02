@@ -180,6 +180,9 @@ namespace PadForge.Views
                     "install-failed" => Strings.Instance.Ds3Pair_InstallFailed,
                     "no-radio" => Strings.Instance.Ds3Pair_NoRadio,
                     "driver-untrusted" => Strings.Instance.Ds3Pair_DriverUntrusted,
+                    "bluetooth-held" => string.IsNullOrEmpty(result.HeldBy)
+                        ? Strings.Instance.Ds3Pair_BluetoothHeldUnnamed
+                        : string.Format(Strings.Instance.Ds3Pair_BluetoothHeld, result.HeldBy),
                     _ => Strings.Instance.Ds3Pair_Failed,
                 };
                 SetStatus(msg, error: true);

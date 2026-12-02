@@ -98,9 +98,9 @@ namespace PadForge.Tests
         [InlineData("PadForge.Engine/Common/Tablets/TabletNative.cs", "internal static void RestartCollection(string instance, CancellationToken stop)",
             "OwnDrops.Every();", "CM_Disable_DevNode(node, 0);")]
         [InlineData("PadForge.App/Services/Ds3DriverInstaller.cs", "public static void CycleBluetoothRadio(Action<string> log)",
-            "PadForge.Engine.OwnDrops.Settle();", "radio.ToUsbPnPDevice().CyclePort();")]
+            "PadForge.Engine.OwnDrops.Settle();", "RestartRadioStack(radio, log, ")]
         [InlineData("PadForge.App/Services/Ds3DriverInstaller.cs", "internal static void RestartOffRadio(Action<string> log)",
-            "PadForge.Engine.OwnDrops.Settle();", "radio.ToUsbPnPDevice().CyclePort();")]
+            "PadForge.Engine.OwnDrops.Settle();", "RestartRadioStack(radio, log, ")]
         [InlineData("PadForge.App/Services/VendorUsbDriverInstaller.cs", "internal static bool Bind(BindPlan plan,",
             "PadForge.Engine.OwnDrops.Settle();", "string dir = StagingDirectory(")]
         [InlineData("PadForge.App/Services/VendorUsbDriverInstaller.cs", "internal static bool Restore(string instanceId,",

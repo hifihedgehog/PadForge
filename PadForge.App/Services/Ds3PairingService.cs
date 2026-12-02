@@ -462,8 +462,13 @@ namespace PadForge.Services
             public bool Success { get; set; }
             /// <summary>One of: no-radio, no-ds3-usb, winusb-bind-failed, sixpair-failed,
             /// sixpair-not-committed, identity-inject-failed, install-failed,
-            /// driver-untrusted, psm-filter-missing, psm-arm-failed, canceled, ok.</summary>
+            /// driver-untrusted, psm-filter-missing, psm-arm-failed, bluetooth-held,
+            /// canceled, ok.</summary>
             public string Error { get; set; }
+            /// <summary>With bluetooth-held: the programs holding a removed
+            /// Bluetooth device, by name, or null when none was found
+            /// (Ds3DriverInstaller.ReloadEnumerator).</summary>
+            public string HeldBy { get; set; }
         }
 
         // ── the six-step ceremony ───────────────────────────────────────────────
@@ -478,10 +483,11 @@ namespace PadForge.Services
 
             // 0. Ensure the driver stack is present (install once). Filled after grounding.
             _step(Strings.Instance.Ds3Pair_Step_Drivers);
+            if (!EnumeratorLoaded(r)) return r;
             if (!EnsureBthPs3Installed())
             {
                 _log("BthPS3 driver install failed.");
-                r.Error = "install-failed";
+                if (!EnumeratorHeldAfterRestart(r)) r.Error = "install-failed";
                 return r;
             }
 
@@ -663,6 +669,7 @@ namespace PadForge.Services
                 _step(Strings.Instance.Ds3Pair_Step_Restart);
                 CycleRadio();
             }
+            if (EnumeratorHeldAfterRestart(r)) return r;
 
             // 7. The cycle just detached the filter. Do not tell the user to
             // press PS until it is back AND patching is armed on it, because
@@ -1147,10 +1154,11 @@ namespace PadForge.Services
             var r = new PairResult();
 
             _step(Strings.Instance.Ds3Pair_Step_Drivers);
+            if (!EnumeratorLoaded(r)) return r;
             if (!EnsureBthPs3Installed())
             {
                 _log("BthPS3 driver install failed.");
-                r.Error = "install-failed";
+                if (!EnumeratorHeldAfterRestart(r)) r.Error = "install-failed";
                 return r;
             }
 
@@ -1508,6 +1516,7 @@ namespace PadForge.Services
                 _step(Strings.Instance.Ds3Pair_Step_Restart);
                 CycleRadio();
             }
+            if (EnumeratorHeldAfterRestart(r)) return r;
 
             if (!Ds3DriverInstaller.WaitForPsmControlDevice(20000))
             {
@@ -2058,6 +2067,33 @@ namespace PadForge.Services
         private bool EnsureBthPs3Installed()
         {
             lock (_radioGate) return Ds3DriverInstaller.EnsureInstalled(_log);
+        }
+
+        /// <summary>Loads Windows' Bluetooth enumerator again before the
+        /// ceremony restarts anything, when an earlier radio restart left it
+        /// stuck (Ds3DriverInstaller.EnsureEnumeratorLoaded). False, with
+        /// the result filled in, when a program still holds it.</summary>
+        private bool EnumeratorLoaded(PairResult r)
+        {
+            bool loaded;
+            lock (_radioGate) loaded = Ds3DriverInstaller.EnsureEnumeratorLoaded(_log);
+            if (loaded) return true;
+            Ds3DriverInstaller.EnumeratorHeld(out string heldBy);
+            r.Error = "bluetooth-held";
+            r.HeldBy = heldBy;
+            return false;
+        }
+
+        /// <summary>True, with the result filled in, when the last radio
+        /// restart left Windows' Bluetooth enumerator held: no classic
+        /// Bluetooth device can connect then, so telling the user to press
+        /// PS would only leave the pad flashing.</summary>
+        private static bool EnumeratorHeldAfterRestart(PairResult r)
+        {
+            if (!Ds3DriverInstaller.EnumeratorHeld(out string heldBy)) return false;
+            r.Error = "bluetooth-held";
+            r.HeldBy = heldBy;
+            return true;
         }
         private bool EnsureWinUsbBound(CancellationToken ct) => Ds3DriverInstaller.EnsureWinUsbBound(_log, ct);
         private void CycleRadio() => Ds3DriverInstaller.CycleBluetoothRadio(_log);

@@ -533,6 +533,11 @@ namespace PadForge.Tests
             new object[] { Ds3Driver, "internal static bool DeleteDriverService(string name, Action<string> log)", "if (OffLimitsForTest) return false;" },
             new object[] { Ds3Driver, "internal static bool DeleteDriverFile(string path, Action<string> log)", "if (OffLimitsForTest) return false;" },
             new object[] { Ds3Driver, "internal static void RemoveSigningCertificate(Action<string> log)", "if (OffLimitsForTest) return;" },
+            // Windows' audio services restarted, enumerator nodes removed and
+            // the hardware rescanned when a radio restart leaves Windows'
+            // Bluetooth enumerator stuck.
+            new object[] { Services + "Ds3DriverInstaller.Enumerator.cs", "internal static bool EnsureEnumeratorLoaded(Action<string> log)", "if (OffLimitsForTest) return true;" },
+            new object[] { Services + "Ds3DriverInstaller.Enumerator.cs", "private static void ReloadEnumeratorAfterRestart(Action<string> log)", "if (OffLimitsForTest) return;" },
             new object[] { Services + "Ds3PairingService.cs", "private static IntPtr CreateFile(string n, uint a, uint s, IntPtr sa, uint d, uint f, IntPtr t)", "Ds3DriverInstaller.OffLimitsForTest ? INVALID_HANDLE : CreateFileNative(n, a, s, sa, d, f, t);" },
 
             // Force Dimension's Falcon driver (#521), which stocks and forces

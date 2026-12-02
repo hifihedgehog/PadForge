@@ -317,8 +317,10 @@ namespace PadForge.Services
         internal static string LastWinUsbFailure => _lastWinUsbFailure;
         private static volatile string _lastWinUsbFailure;
 
-        /// <summary><para>True once Windows has refused PadForge's own WinUSB
-        /// package on this PC for its signature. An ARM64 Surface Pro with
+        /// <summary><para>True once Windows has refused one of PadForge's own
+        /// WinUSB packages on this PC for its signature, the DualShock 3's or
+        /// a vendor controller's (<see cref="VendorUsbDriverInstaller.Bind"/>),
+        /// which are signed with the same certificate. An ARM64 Surface Pro with
         /// Memory integrity on refused it with PadForge's certificate in Root
         /// and TrustedPublisher (setupapi.dev.log: "Driver package catalog
         /// file certificate does not belong to Trusted Root Certificates, and
@@ -823,24 +825,7 @@ namespace PadForge.Services
             PadForge.Engine.OwnDrops.Settle();
             foreach (var n in nodes)
             {
-                if (!WriteDs3InterfaceGuid(n.InstanceId, out int werr))
-                {
-                    log($"Could not name the WinUSB interface of {n.InstanceId} (err={werr}); it stays on "
-                        + $"{(n.Service.Length == 0 ? "(no driver)" : n.Service)}.");
-                    NoteInboxBind(ids, landed: false);
-                    return false;
-                }
-                IPnPDevice dev = null;
-                try
-                {
-                    dev = PnPDevice.GetDeviceByInstanceId(n.InstanceId, DeviceLocationFlags.Normal);
-                    dev.InstallNullDriver(out _);
-                    int ierr = InstallInboxWinUsb(n.InstanceId, log);
-                    if (ierr == 0) continue;
-                    log($"Windows' own WinUSB driver did not install on {n.InstanceId} (err={ierr}).");
-                }
-                catch (Exception ex) { log($"Windows' own WinUSB driver did not install on {n.InstanceId}: {ex.Message}"); }
-                try { dev?.Uninstall(out _); Devcon.Refresh(); } catch { }
+                if (BindNodeToInboxWinUsb(n.InstanceId, n.Service, Ds3InterfaceGuid, log)) continue;
                 NoteInboxBind(ids, landed: false);
                 return false;
             }
@@ -856,7 +841,7 @@ namespace PadForge.Services
                 {
                     foreach (var n in now)
                     {
-                        if (!WriteDs3InterfaceGuid(n.InstanceId, out _)) continue;
+                        if (!WriteInterfaceGuid(n.InstanceId, Ds3InterfaceGuid, out _)) continue;
                         try { PnPDevice.GetDeviceByInstanceId(n.InstanceId, DeviceLocationFlags.Normal).ToUsbPnPDevice().CyclePort(); }
                         catch (Exception ex) { log($"Could not cycle the port of {n.InstanceId}: {ex.Message}"); }
                     }
@@ -881,6 +866,38 @@ namespace PadForge.Services
             return bound;
         }
 
+        /// <summary>Puts one node on Windows' own WinUSB driver: the
+        /// DeviceInterfaceGUIDs value first, with <paramref name="interfaceGuid"/>,
+        /// then the null driver and winusb.inf's "WinUsb Device" entry
+        /// (<see cref="InstallInboxWinUsb"/>). False when it did not take:
+        /// a node whose value could not be written is left on its driver, and
+        /// a node that took the null driver and not WinUSB is uninstalled and
+        /// re-enumerated, so it comes back on its own driver. The DualShock 3
+        /// bind and the vendor bind
+        /// (<see cref="VendorUsbDriverInstaller.Bind"/>) both bind this way
+        /// on a PC that refused PadForge's package.</summary>
+        internal static bool BindNodeToInboxWinUsb(string instanceId, string service, string interfaceGuid, Action<string> log)
+        {
+            if (!WriteInterfaceGuid(instanceId, interfaceGuid, out int werr))
+            {
+                log($"Could not name the WinUSB interface of {instanceId} (err={werr}); it stays on "
+                    + $"{(string.IsNullOrEmpty(service) ? "(no driver)" : service)}.");
+                return false;
+            }
+            IPnPDevice dev = null;
+            try
+            {
+                dev = PnPDevice.GetDeviceByInstanceId(instanceId, DeviceLocationFlags.Normal);
+                dev.InstallNullDriver(out _);
+                int ierr = InstallInboxWinUsb(instanceId, log);
+                if (ierr == 0) return true;
+                log($"Windows' own WinUSB driver did not install on {instanceId} (err={ierr}).");
+            }
+            catch (Exception ex) { log($"Windows' own WinUSB driver did not install on {instanceId}: {ex.Message}"); }
+            try { dev?.Uninstall(out _); Devcon.Refresh(); } catch { }
+            return false;
+        }
+
         private const string Ds3InterfaceGuid = "{B35924D6-3E16-4A9E-9782-5524A4B79BAC}";
 
         /// <summary>True for a node PadForge bound to Windows' own WinUSB
@@ -888,11 +905,14 @@ namespace PadForge.Services
         /// winusb.inf itself, with PadForge's GUID in DeviceInterfaceGUIDs.
         /// A node on PadForge's package has an oem INF and goes with the
         /// package. A node on another program's driver (DsHidMini's WUDFRd)
-        /// is not on WINUSB.</summary>
-        internal static bool IsPadForgeInboxBinding(string service, string infPath, IEnumerable<string> interfaceGuids)
+        /// is not on WINUSB. <paramref name="ourGuid"/> is the GUID the bind
+        /// wrote: the DualShock 3's unless the vendor bind asks with its
+        /// own.</summary>
+        internal static bool IsPadForgeInboxBinding(string service, string infPath, IEnumerable<string> interfaceGuids,
+            string ourGuid = Ds3InterfaceGuid)
             => string.Equals(service, "WINUSB", StringComparison.OrdinalIgnoreCase)
                && string.Equals(Path.GetFileName(infPath ?? string.Empty), "winusb.inf", StringComparison.OrdinalIgnoreCase)
-               && (interfaceGuids ?? Array.Empty<string>()).Any(g => string.Equals(g, Ds3InterfaceGuid, StringComparison.OrdinalIgnoreCase));
+               && (interfaceGuids ?? Array.Empty<string>()).Any(g => string.Equals(g, ourGuid, StringComparison.OrdinalIgnoreCase));
 
         /// <summary>The DualShock 3 and Navigation nodes PadForge bound to
         /// Windows' own WinUSB, for the driver removal. Reads only.</summary>
@@ -947,9 +967,11 @@ namespace PadForge.Services
 
         /// <summary>Writes DeviceInterfaceGUIDs (REG_MULTI_SZ) into the
         /// node's hardware key, Device Parameters, which SetupDiCreateDevRegKey
-        /// opens for DIREG_DEV. The value ds3_winusb.inf's HW section
-        /// writes.</summary>
-        private static bool WriteDs3InterfaceGuid(string instanceId, out int err)
+        /// opens for DIREG_DEV: the value ds3_winusb.inf's HW section writes
+        /// with the DualShock 3's GUID, and the vendor package's with its
+        /// own. libusb reads the same value from the same key
+        /// (windows_winusb.c get_guid, SetupDiOpenDevRegKey DIREG_DEV).</summary>
+        private static bool WriteInterfaceGuid(string instanceId, string interfaceGuid, out int err)
         {
             err = 0;
             if (OffLimitsForTest) { err = 5; return false; }
@@ -963,7 +985,7 @@ namespace PadForge.Services
                 IntPtr hkey = SetupDiCreateDevRegKey(set, ref dev, DICS_FLAG_GLOBAL, 0, DIREG_DEV, IntPtr.Zero, IntPtr.Zero);
                 if (hkey == new IntPtr(-1)) { err = Marshal.GetLastWin32Error(); return false; }
                 using var key = RegistryKey.FromHandle(new Microsoft.Win32.SafeHandles.SafeRegistryHandle(hkey, true));
-                key.SetValue("DeviceInterfaceGUIDs", new[] { Ds3InterfaceGuid }, RegistryValueKind.MultiString);
+                key.SetValue("DeviceInterfaceGUIDs", new[] { interfaceGuid }, RegistryValueKind.MultiString);
                 return true;
             }
             catch (Exception ex) { err = ex.HResult; return false; }

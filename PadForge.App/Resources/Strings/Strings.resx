@@ -1909,7 +1909,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Right Trigger</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Swap Left and Right Trigger Motors</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>Translate Adaptive Trigger Vibrations</value></data>
-  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>When a game drives this slot as a virtual DualSense, or a game mod sends trigger effects, the vibration-style adaptive trigger effects play on this controller’s impulse trigger motors. Resistance-style effects have no vibration equivalent and are ignored.</value></data>
+  <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>When a game drives this slot as a virtual DualSense, a game mod sends trigger effects, or a macro plays an Adaptive Trigger Effect, the vibration-style adaptive trigger effects play on this controller’s impulse trigger motors. Resistance-style effects have no vibration equivalent and are ignored.</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} is setting these triggers. The settings here return when it stops.</value></data>
   <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} is sending trigger effects. With Translate Adaptive Trigger Vibrations on, their vibrations play here.</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} is setting these lights. The settings here return when it stops.</value></data>

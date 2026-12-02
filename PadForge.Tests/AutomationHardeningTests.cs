@@ -724,8 +724,13 @@ namespace PadForge.Tests
             Assert.Equal("ok bye", client.Final("bye"));
             client.Dispose();
             Assert.True(SpinWait.SpinUntil(() => rig.Host.Sessions.Devices.Find(id) == null, 5000));
+            // The session's thread takes the entry, then the row, then raises
+            // Forgotten, so the count is read once the event has come: read at
+            // once, it ran between the row and the event under a loaded
+            // machine in the 6.1.0 prep's full run.
+            Assert.True(SpinWait.SpinUntil(() => Volatile.Read(ref forgotten) == 1, 5000));
             Assert.Null(SettingsManager.FindDeviceByInstanceGuid(guid));
-            Assert.Equal(1, forgotten);
+            Assert.Equal(1, Volatile.Read(ref forgotten));
         }
 
         [Fact]

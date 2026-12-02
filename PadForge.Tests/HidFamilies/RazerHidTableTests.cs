@@ -243,7 +243,7 @@ namespace PadForge.Tests
                 CollectionFor(RazerHidTable.Registrations.First(r => r.ProductId == pid), output: 512, feature: 512, input: 64)).Map;
 
             // The Kraken controller sends one color.
-            foreach (ushort pid in new ushort[] { 0x0501, 0x0506, 0x0504, 0x0510, 0x0560, 0x0527 })
+            foreach (ushort pid in new ushort[] { 0x0501, 0x0506, 0x0504, 0x0510, 0x0527 })
             {
                 var light = Assert.Single(MapOf(pid).Lights);
                 Assert.Equal((0, LightKind.Zone, 1), (light.Address, light.Kind, light.Zone));

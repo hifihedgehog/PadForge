@@ -18,13 +18,12 @@ namespace PadForge.Tests
         /// length, address high and low, arguments.</summary>
         private static string Req(string head) => head + string.Concat(Enumerable.Repeat(" 00", 37 - head.Split(' ').Length));
 
-        /// <summary>SetModeCustom: the color to 1189 at length 3 on the four
+        /// <summary>SetModeCustom: the color to 1189 at length 3 on the three
         /// that take it, then the effect byte 01 at the product's address,
-        /// 172D on the V2, the Kitty Black Edition V2 and the Ultimate, 1008
-        /// on the 7.1 Chroma (RazerKrakenController.cpp:43-63 and 301-328).</summary>
+        /// 172D on the V2 and the Ultimate, 1008 on the 7.1 Chroma
+        /// (RazerKrakenController.cpp:43-63 and 301-328).</summary>
         [Theory]
         [InlineData(0x0510, "17 2D")]
-        [InlineData(0x0560, "17 2D")]
         [InlineData(0x0527, "17 2D")]
         [InlineData(0x0504, "10 08")]
         public void APicture_IsTheCustomColorThenTheStaticEffect(int pid, string effect)
@@ -162,6 +161,32 @@ namespace PadForge.Tests
             var session = model.Begin(io, io.Wait);
             session.Paint(io, io.Wait, model.Map.Lights, new[] { 0x010203, 0x040506, 0x070809, 0x0A0B0C });
             Assert.Equal("40 03 00 01 02 03 04 05 06 07 08 09 0A 0B 0C", Hex(io.Writes.Last()));
+        }
+
+        /// <summary>The Kraken Kitty Black Edition V2 (0560) is a Kraken V3
+        /// headset since OpenRGB 9c8911c6 (RazerControllerDetect.cpp:436 at
+        /// 252dbed4): its consumer collection on interface 3 is this family's
+        /// and no longer the first Kraken family's, its lights are its
+        /// razer_device zones, Headset Left, Headset Right and the two cat
+        /// ears (RazerDevices.cpp:8424-8467), and a picture is SetDirect with
+        /// the entry's four columns.</summary>
+        [Fact]
+        public void TheKittyBlackEditionV2_IsAKrakenV3Headset()
+        {
+            var collection = CollectionFor(RazerHidTable.Registrations.Single(r => r.ProductId == 0x0560), output: 37);
+            Assert.Null(RazerKrakenLighting.Instance.Match(collection));
+            var model = RazerKrakenV3Lighting.Instance.Match(collection);
+            Assert.NotNull(model);
+            Assert.Equal("Razer Kraken Kitty Black Edition V2", model.Name);
+            Assert.Equal(new[] { 1, 2, 3, 3 }, model.Map.Lights.Select(l => l.Zone));
+            Assert.All(model.Map.Lights, l => Assert.Equal(LightKind.Zone, l.Kind));
+
+            var io = new RazerScriptChannel { OutputReportLength = 15 };
+            var session = model.Begin(io, io.Wait);
+            Assert.Equal(HidLightingPaint.Sent,
+                session.Paint(io, io.Wait, model.Map.Lights, new[] { 0x010203, 0x040506, 0x070809, 0x0A0B0C }));
+            Assert.Equal(new[] { R15("40 01 00 0F 08"), R15("40 02 00 00 FF"), "40 03 00 01 02 03 04 05 06 07 08 09 0A 0B 0C" },
+                io.Writes.Select(w => Hex(w)));
         }
 
         [Fact]

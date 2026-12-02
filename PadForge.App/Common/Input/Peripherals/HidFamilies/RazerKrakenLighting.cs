@@ -7,10 +7,11 @@ namespace PadForge.Common.Input.Peripherals
     /// <summary>
     /// The first Kraken headsets, lit as OpenRGB's RazerKrakenController
     /// lights them (#557): the Kraken 7.1 (0501, 0506), the Kraken 7.1 Chroma
-    /// (0504), the Kraken 7.1 V2 (0510), the Kraken Kitty Black Edition V2
-    /// (0560) and the Kraken Ultimate (0527), each on the consumer collection
-    /// of interface 3 (RazerControllerDetect.cpp:430-437, read into
-    /// <see cref="RazerHidTable"/>).
+    /// (0504), the Kraken 7.1 V2 (0510) and the Kraken Ultimate (0527), each
+    /// on the consumer collection of interface 3 (RazerControllerDetect.cpp:430-433
+    /// and 437 at 252dbed4, read into <see cref="RazerHidTable"/>). The Kraken
+    /// Kitty Black Edition V2 (0560) left this controller for the Kraken V3
+    /// one in OpenRGB 9c8911c6 (<see cref="RazerKrakenV3Lighting"/>).
     ///
     /// <para>The wire. Every request is the 37-byte output report 04: the
     /// destination, the length, the address high byte first and up to 32
@@ -22,10 +23,9 @@ namespace PadForge.Common.Input.Peripherals
     /// it, and the answer is the input report 05 with the bytes from
     /// argument 1 on (razerkraken_driver.h:54-64, razerkraken_driver.c:111-173
     /// and 844-856). The addresses are a product's: the effect byte at
-    /// 172D and the custom color at 1189 on the V2, the Kitty Black Edition
-    /// V2 and the Ultimate, the effect byte at 1008 and the custom color at
-    /// 1189 on the others (RazerKrakenController.cpp:43-63,
-    /// razerkraken_driver.h:73-136).</para>
+    /// 172D and the custom color at 1189 on the V2 and the Ultimate, the
+    /// effect byte at 1008 and the custom color at 1189 on the others
+    /// (RazerKrakenController.cpp:43-63, razerkraken_driver.h:73-136).</para>
     ///
     /// <para>A picture is OpenRGB's Direct mode, SetModeCustom: the color
     /// written to the custom address, then the effect byte 01, the static
@@ -40,9 +40,7 @@ namespace PadForge.Common.Input.Peripherals
     ///
     /// <para>The lights. OpenRGB's Kraken controller sends the first color
     /// alone (RGBController_RazerKraken.cpp:162-169), so each headset is one
-    /// light, the Kitty Black Edition V2 too, whose four LEDs OpenRGB lists
-    /// (RazerDevices.cpp:8424-8467) and paints in that one color. The Kraken
-    /// 7.1 has no razer_device entry, and OpenRGB names its zones from the
+    /// light. The Kraken 7.1 has no razer_device entry, and OpenRGB names its zones from the
     /// list's first entry instead (the device_index of 0 at
     /// RazerKrakenController.cpp:24, never set for it at lines 29-38).</para>
     ///
@@ -74,7 +72,6 @@ namespace PadForge.Common.Input.Peripherals
         internal const ushort Kraken = 0x0504;
         internal const ushort KrakenV2 = 0x0510;
         internal const ushort KrakenUltimate = 0x0527;
-        internal const ushort KrakenKittyBlackV2 = 0x0560;
 
         /// <summary>The request and the answer report IDs, and the request's
         /// length with its ID (razerkraken_driver.h:57-58 and 144-152).</summary>
@@ -145,14 +142,16 @@ namespace PadForge.Common.Input.Peripherals
             };
         }
 
-        /// <summary>Whether a product takes a color: the four OpenRGB
-        /// writes the custom color to (RazerKrakenController.cpp:317-325).</summary>
+        /// <summary>Whether a product takes a color: the ones OpenRGB writes
+        /// the custom color to (RazerKrakenController.cpp:317-325). That list
+        /// still names the Kitty Black Edition V2, which the detector no
+        /// longer brings to this controller.</summary>
         internal static bool TakesColor(ushort productId)
-            => productId is Kraken or KrakenV2 or KrakenKittyBlackV2 or KrakenUltimate;
+            => productId is Kraken or KrakenV2 or KrakenUltimate;
 
         /// <summary>The effect byte's address (RazerKrakenController.cpp:43-63).</summary>
         internal static ushort EffectAddress(ushort productId)
-            => productId is KrakenV2 or KrakenKittyBlackV2 or KrakenUltimate ? KylieEffect : RainieEffect;
+            => productId is KrakenV2 or KrakenUltimate ? KylieEffect : RainieEffect;
 
         /// <summary>razer_kraken_create_report with its arguments
         /// (RazerKrakenController.cpp:140-159).</summary>

@@ -1445,7 +1445,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>The rows of a section that has row styles of its own: a
-        /// row grows its slider and holds its value in a column 66 wide, so
+        /// row grows its slider and holds its value in a column 80 wide, so
         /// the sliders of a card end at one line, and opens on its label. A
         /// row whose switch stands at its end opens on a label that takes the
         /// row's room, and sets neither Grow nor ValueWidth, which its layout
@@ -1464,7 +1464,7 @@ namespace PadForge.Tests
             {
                 bool ends = r.Attributes().Any(a => a.Name.LocalName == "SettingRow.Ends" && a.Value == "True");
                 Assert.Equal(ends ? null : "True", (string)r.Attribute("Grow"));
-                Assert.Equal(ends ? null : "66", (string)r.Attribute("ValueWidth"));
+                Assert.Equal(ends ? null : "80", (string)r.Attribute("ValueWidth"));
                 Assert.Null(r.Attribute("Margin"));
                 var first = r.Elements().First(e => !e.Name.LocalName.Contains('.'));
                 Assert.Equal("TextBlock", first.Name.LocalName);

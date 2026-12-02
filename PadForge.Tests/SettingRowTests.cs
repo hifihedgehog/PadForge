@@ -292,14 +292,15 @@ namespace PadForge.Tests
         [InlineData(66, 90, 0)]
         [InlineData(66, 0, 0)]
         [InlineData(0, 40, 0)]
-        public void AValueNarrowerThanItsColumn_LeavesTheDifferenceBeforeIt(double valueWidth, double value, double expected)
+        public void AValueNarrowerThanItsColumn_LeavesTheDifferenceAfterIt(double valueWidth, double value, double expected)
             => Assert.Equal(expected, SettingRow.ValuePad(valueWidth, value));
 
         /// <summary>Two rows of one card, a short number and a long one:
-        /// both sliders end at one line and both numbers end against the
-        /// reset, as the Motion and Lights boards draw a card's rows.</summary>
+        /// both sliders end at one line and both numbers start at one, right
+        /// after the slider, as the Motion and Lights boards draw a card's
+        /// rows.</summary>
         [Fact]
-        public void RowsWithAValueWidth_EndTheirSlidersAtOneLine_AndTheirValuesAtTheRight() => RunSta(() =>
+        public void RowsWithAValueWidth_EndTheirSlidersAtOneLine_AndStartTheirValuesAtOne() => RunSta(() =>
         {
             var (shortRow, _, shortSlider, shortValue, shortReset) = SliderRow();
             var (longRow, _, longSlider, longValue, _) = SliderRow();
@@ -315,9 +316,9 @@ namespace PadForge.Tests
             // 800 less the label's 242, the value column's 66 and the reset's 32.
             Assert.Equal(460, shortSlider.RenderSize.Width);
             Assert.Equal(460, longSlider.RenderSize.Width);
-            // Each value stands at the right of the column.
-            Assert.Equal(768 - 40, LeftOf(shortValue, shortRow));
-            Assert.Equal(768 - 60, LeftOf(longValue, longRow));
+            // Each value stands at the start of the column.
+            Assert.Equal(242 + 460, LeftOf(shortValue, shortRow));
+            Assert.Equal(242 + 460, LeftOf(longValue, longRow));
             Assert.Equal(768, LeftOf(shortReset, shortRow));
         });
 
@@ -352,7 +353,8 @@ namespace PadForge.Tests
         });
 
         /// <summary>A slider that stops at its own width keeps the column
-        /// too: the value stands the difference away from it.</summary>
+        /// too: the value follows the slider, and the column's room is left
+        /// after it.</summary>
         [Fact]
         public void AValueWidth_HoldsForASliderThatDoesNotGrow() => RunSta(() =>
         {
@@ -361,7 +363,7 @@ namespace PadForge.Tests
             Layout(row, 800);
 
             Assert.Equal(280, slider.RenderSize.Width);
-            Assert.Equal(242 + 280 + 26, LeftOf(value, row));
+            Assert.Equal(242 + 280, LeftOf(value, row));
 
             // With no bound the row asks for the column as well.
             row.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
@@ -456,6 +458,39 @@ namespace PadForge.Tests
             Layout(row, 1000);
             Assert.Equal(420, meters.RenderSize.Width);
             Assert.Equal(662, LeftOf(test, row));
+        });
+
+        /// <summary>In rows with a value column, the sliders end at one line
+        /// and the value boxes start at one, a box with a unit after it and
+        /// one without alike. The value stood at the column's right, so the
+        /// Audio card's Audio Buffer Length box stood 25 pixels right of
+        /// Headphone Volume's (seen in the 6.1.0 screenshots), while the
+        /// Adaptive Triggers card, whose sliders keep their width, starts its
+        /// boxes at one line.</summary>
+        [Fact]
+        public void TheValueBoxesOfAValueColumnStartAtOneLine() => RunSta(() =>
+        {
+            (SettingRow Row, Slider Slider, Border Box) Row(bool unit)
+            {
+                var row = Unbounded(new SettingRow { MinHeight = 44, Grow = true, ValueWidth = 80 });
+                var slider = new Slider();
+                var box = new Border { Width = 46, Height = 30, Margin = new Thickness(10, 0, 0, 0) };
+                var reset = new Border { Width = 32, Height = 32 };
+                DockPanel.SetDock(reset, Dock.Right);
+                row.Children.Add(new Border { Width = 182, Height = 20 });
+                row.Children.Add(slider);
+                row.Children.Add(box);
+                if (unit) row.Children.Add(new Border { Width = 16, Height = 16, Margin = new Thickness(6, 0, 0, 0) });
+                row.Children.Add(reset);
+                Layout(row, 660);
+                return (row, slider, box);
+            }
+            var withUnit = Row(unit: true);
+            var bare = Row(unit: false);
+            Assert.Equal(withUnit.Slider.RenderSize.Width, bare.Slider.RenderSize.Width, 3);
+            Assert.Equal(LeftOf(withUnit.Box, withUnit.Row), LeftOf(bare.Box, bare.Row), 3);
+            // The box follows the slider by its own margin.
+            Assert.Equal(182 + bare.Slider.RenderSize.Width + 10, LeftOf(bare.Box, bare.Row), 3);
         });
 
         /// <summary>A picker in a row that grows: 260 wide while the row

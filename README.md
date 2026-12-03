@@ -39,7 +39,7 @@ PadForge is for sim racers running wheels in games that only understand Xbox con
 </p>
 
 <p align="center"><b>Softpedia Editor's Pick: rated 5/5, Excellent.</b><br>
-<i>"The program shines best in its incredibly vast range of supported controller types … A masterclass in terms of input customization."</i> (<a href="https://www.softpedia.com/get/Gaming-Related/PadForge.shtml">Softpedia's editor review</a>)</p>
+<i>"[PadForge] shines best in its incredibly vast range of supported controller types […] A masterclass in terms of input customization."</i> (<a href="https://www.softpedia.com/get/Gaming-Related/PadForge.shtml">Softpedia's editor review</a>)</p>
 
 <p align="center">
   <a href="https://github.com/hifihedgehog/HIDMaestro">

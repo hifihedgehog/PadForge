@@ -87,7 +87,7 @@ jobs:
             -f o="$o" -f n="$n" -F num="$NUMBER" --jq .data.repository.discussion.id)
           echo "DISCUSSION_ID=$id" >> "$GITHUB_ENV"
           body=$(cat <<'NOTICE'
-          Thanks for posting. New discussions are paused for now while work on the next release is underway, so this one is locked and will be removed in about an hour. Replies to existing discussions are still open. Please post it again once the pause lifts.
+          Thanks for posting. New discussions are paused until January 11, so this one is locked and will be removed in about an hour. Replies to existing discussions are still open. Please post it again on or after January 11.
 
           <!-- padforge-new-discussion-pause -->
           NOTICE

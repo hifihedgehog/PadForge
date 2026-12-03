@@ -77,13 +77,6 @@
     <Using Remove="System.Windows.Forms" />
   </ItemGroup>
 
-  <ItemGroup>
-    <EmbeddedResource Update="Resources\Strings\Strings.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-  </ItemGroup>
-
   <!-- Every translation builds into a satellite resource, whatever its tag (#505).
        MSBuild names the culture of Strings.<tag>.resx itself only for a tag it
        knows. Strings.chk.resx, Strings.tzo.resx and the like it would embed in

@@ -7,11 +7,10 @@ using Xunit;
 
 namespace PadForge.Tests
 {
-    /// <summary>The standing rule of docs/ui-exposure-ledger.md, as tests: a
-    /// value the engine reads sits behind a control the user can edit. An
-    /// import's slot stamp is only a carrier, so it must be moved into the
-    /// device's own setting at assignment and cleared, and the engine must
-    /// never read it as a second, hidden setting.</summary>
+    /// <summary>A value the engine reads sits behind a control the user can
+    /// edit. An import's slot stamp is only a carrier, so it must be moved
+    /// into the device's own setting at assignment and cleared, and the
+    /// engine must never read it as a second, hidden setting.</summary>
     public class UiExposureLedgerTests
     {
         private static string RepoRoot()

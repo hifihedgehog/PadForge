@@ -11,7 +11,7 @@ namespace PadForge.Tests
     /// edit. An import's slot stamp is only a carrier, so it must be moved
     /// into the device's own setting at assignment and cleared, and the
     /// engine must never read it as a second, hidden setting.</summary>
-    public class UiExposureLedgerTests
+    public class UiExposureTests
     {
         private static string RepoRoot()
         {

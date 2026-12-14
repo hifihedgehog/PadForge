@@ -351,6 +351,7 @@ namespace PadForge.Tests
 
         private static readonly (string Version, string Sha256)[] RecordedNewInBlocks =
         {
+            ("6.1.2", "e2da7feaf7960469b44502b34c676ba953822920e730a53c967b8d7e11613f7c"),
             ("6.1.1", "04b2ea7b932ecd60a280d24964fe66d5161c8019ad90df1fe71c2cfa91328bae"),
             ("6.1.0", "4e7c90d8f26d2ffd6ba505dec8f2f44c0175009803f1c450217971a107c8421b"),
             ("6.0.1", "5cde89b549cf95da16d5417030795b1c062c16b14131196c39c0b4be7426398c"),

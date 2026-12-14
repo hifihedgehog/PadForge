@@ -53,6 +53,14 @@ PadForge is for sim racers running wheels in games that only understand Xbox con
 </p>
 
 <details>
+<summary><b>New in 6.1.2:</b> a profile switch no longer drops mappings from a controller it makes Nintendo or Extended, and a renamed shift layer keeps its Gyro On settings and key colors</summary>
+
+- Switching to a profile that makes the controller last shown on the Pad page a Nintendo or Extended controller no longer drops some of its mappings. A Switch 2 Pro set lost Minus, LS, Home, Capture, GR, GL and C, and the mappings of a device the profile had not assigned yet were lost too.
+- Renaming a shift layer keeps its Gyro On settings and its Key Colors. Before, the renamed layer fell back to Base's. Deleting a layer removes them, so a layer added later under the same name starts with none, including the ones 6.1.1 and earlier left behind.
+
+</details>
+
+<details>
 <summary><b>New in 6.1.1:</b> a macro's Switch Layer step no longer turns into a jump to Base when its layer is deleted or renamed</summary>
 
 - Deleting a layer no longer turns the Switch Layer step selected in Macros & Menus into Switch to layer Base. The step keeps the deleted layer as its target and does nothing, like every other step aimed at it. Renaming a layer no longer leaves that step on Base. It follows the new name.

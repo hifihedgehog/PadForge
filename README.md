@@ -53,6 +53,13 @@ PadForge is for sim racers running wheels in games that only understand Xbox con
 </p>
 
 <details>
+<summary><b>New in 6.1.1:</b> a macro's Switch Layer step no longer turns into a jump to Base when its layer is deleted or renamed</summary>
+
+- Deleting a layer no longer turns the Switch Layer step selected in Macros & Menus into Switch to layer Base. The step keeps the deleted layer as its target and does nothing, like every other step aimed at it. Renaming a layer no longer leaves that step on Base. It follows the new name.
+
+</details>
+
+<details>
 <summary><b>New in 6.1.0:</b> a controller you build on a touch screen, assistants, scripts and plugins at a level you set, a problem recorder, overlays inside full screen games through RivaTuner, menus that open with any input, several devices picked at once, touchpad clicks you can feel, and a polling rate picked for your PC</summary>
 
 - The Touch Controller is a new extra: a pad you build, drawn over the game on a touch screen. It is the Touch Controller row on the Devices page, mapped like any controller. New Pad starts one from Full Gamepad, Racing Pad, Handheld Pad or Touch Area and opens Arrange on that screen, where buttons, sticks, triggers, D-pads and a touch area are placed with a finger or the mouse. Each profile keeps its own pad, and macros show and hide it. A game in exclusive full screen hides it ([#599](https://github.com/hifihedgehog/PadForge/issues/599)).

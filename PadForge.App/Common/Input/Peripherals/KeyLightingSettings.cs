@@ -172,6 +172,36 @@ namespace PadForge.Common.Input.Peripherals
             return new KeyLightingSettings(layers);
         }
 
+        /// <summary>These settings with layer <paramref name="oldMask"/>'s
+        /// colors under <paramref name="newMask"/>, for a renamed shift
+        /// layer. Unchanged when either mask is Base, when the new mask
+        /// cannot be saved (<see cref="ValidMask"/>), when the old layer has
+        /// no colors, or when the new mask already has colors of its
+        /// own.</summary>
+        public KeyLightingSettings WithLayerRenamed(string oldMask, string newMask)
+        {
+            if (oldMask == null || oldMask == BaseMask || newMask == BaseMask || !ValidMask(newMask)
+                || string.Equals(oldMask, newMask, StringComparison.Ordinal)
+                || !Layers.TryGetValue(oldMask, out var layer) || Layers.ContainsKey(newMask))
+                return this;
+            var layers = new Dictionary<string, KeyLightingLayer>(Layers, StringComparer.Ordinal);
+            layers.Remove(oldMask);
+            // The constructor gives the layer its new mask.
+            layers[newMask] = layer;
+            return new KeyLightingSettings(layers);
+        }
+
+        /// <summary>These settings without layer <paramref name="mask"/>'s
+        /// colors, for a deleted shift layer. Base's are never
+        /// removed.</summary>
+        public KeyLightingSettings WithoutLayer(string mask)
+        {
+            if (mask == null || mask == BaseMask || !Layers.ContainsKey(mask)) return this;
+            var layers = new Dictionary<string, KeyLightingLayer>(Layers, StringComparer.Ordinal);
+            layers.Remove(mask);
+            return new KeyLightingSettings(layers);
+        }
+
         /// <summary>These settings with no single-light colors, for a copy
         /// onto another device, whose light numbers mean other lights.</summary>
         public KeyLightingSettings WithoutLights()

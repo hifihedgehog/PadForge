@@ -3484,11 +3484,12 @@ namespace PadForge.Views
                     // split-brained: its ring stepped onto the dead mask while
                     // the globally-retagged macros waited on the new one. The
                     // rename therefore follows the mask EVERYWHERE: activators,
-                    // cycle rings, rows, menus, and macros on every slot. For
+                    // cycle rings, rows, menus, gyro activations, key colors
+                    // and macros on every slot. For
                     // two independently hand-authored same-named layers this
                     // co-renames both, which is visible and non-lossy; the
                     // half-global alternative silently broke imports.
-                    RenameMaskEverywhere(oldMask, existing.LayerMask, existing);
+                    RenameMaskEverywhere(oldMask, existing.LayerMask, existing, AllPadViewModels());
 
                     // Drop engagement so nothing stays parked on a mask that no
                     // longer exists (R12). Scoped to the slots the rename
@@ -4074,6 +4075,39 @@ namespace PadForge.Views
                             mac.LayerMask = "";
                         }
                     }
+
+                // The layer's gyro activation and key colors on this slot go
+                // with it, as its rows do. Left behind, a layer added later
+                // under the same name took them over. Another slot's layer
+                // of the same name keeps its own.
+                slotMs.WorkshopGyroActivation = PadForge.Engine.Data.GyroActivation.RemoveLayer(
+                    slotMs.WorkshopGyroActivation, mask);
+                if (slotIndex >= 0)
+                {
+                    var settings = PadForge.Common.Input.SettingsManager.UserSettings;
+                    if (settings != null)
+                    {
+                        lock (settings.SyncRoot)
+                        {
+                            foreach (var us in settings.Items)
+                            {
+                                if (us == null || us.MapTo != slotIndex) continue;
+                                var ps = us.GetPadSetting();
+                                if (ps != null)
+                                    ps.GyroActivation = PadForge.Engine.Data.GyroActivation.RemoveLayer(ps.GyroActivation, mask);
+                            }
+                        }
+                    }
+                    foreach (var padVm in padVms)
+                    {
+                        if (padVm == null || padVm.PadIndex != slotIndex) continue;
+                        padVm.GyroActivation = PadForge.Engine.Data.GyroActivation.RemoveLayer(padVm.GyroActivation, mask);
+                        foreach (var cfg in padVm.PerDeviceSlotConfigs.Values)
+                            if (cfg != null)
+                                cfg.KeyLighting = PadForge.Common.Input.Peripherals.KeyLightingSettings.Parse(cfg.KeyLighting)
+                                    .WithoutLayer(mask).Format();
+                    }
+                }
                     // Keep the menu's authored layer gate after deletion.
                 }
             }
@@ -4123,7 +4157,9 @@ namespace PadForge.Views
         /// <summary>Renames a layer mask across the persisted
         /// configuration: every slot activators list, cycle rings,
         /// mapping rows, and layer-scoped menus (audit 2026-07-25 round
-        /// four, R10/R19/R28). Mask equality is layer identity across
+        /// four, R10/R19/R28), and the gyro activation and key colors
+        /// each device keeps by layer, in the stored pad settings and in
+        /// <paramref name="padVms"/>. Mask equality is layer identity across
         /// slots; see the Configure caller for the policy note.
         /// MACROS ARE DELIBERATELY NOT HERE (round six, R2): their masks
         /// feed the editor's Layer picker through a SelectedValue
@@ -4134,7 +4170,8 @@ namespace PadForge.Views
         /// selection, so every rename blanked the picker over intact
         /// data. <see cref="RetagMacrosEverywhere"/> runs AFTER all tab
         /// rebuilds instead.</summary>
-        private void RenameMaskEverywhere(string oldMask, string newMask, PadForge.Engine.Data.ShiftActivator renamed)
+        internal static void RenameMaskEverywhere(string oldMask, string newMask, PadForge.Engine.Data.ShiftActivator renamed,
+            System.Collections.Generic.IEnumerable<PadViewModel> padVms)
         {
             var sets = PadForge.Common.Input.SettingsManager.SlotMappingSets;
             if (sets != null)
@@ -4192,8 +4229,41 @@ namespace PadForge.Views
                         // old mask would never open again.
                         foreach (var mn in set.Menus)
                             if (mn != null && string.Equals(mn.LayerMask, oldMask, StringComparison.Ordinal))
+                    // An import's gyro activation that no device has taken yet.
+                    set.WorkshopGyroActivation = PadForge.Engine.Data.GyroActivation.RenameLayer(
+                        set.WorkshopGyroActivation, oldMask, newMask);
                                 mn.LayerMask = newMask;
                     }
+
+            // The settings keyed by the layer's mask follow it too: the Gyro
+            // card's activation by layer on every device and on each pad's
+            // view of its selected device, and the Key Colors card's colors
+            // by layer. Left behind, the renamed layer fell back to Base's
+            // gyro activation and colors, and a layer given the old name
+            // later took them over.
+            var settings = PadForge.Common.Input.SettingsManager.UserSettings;
+            if (settings != null)
+            {
+                lock (settings.SyncRoot)
+                {
+                    foreach (var us in settings.Items)
+                    {
+                        var ps = us?.GetPadSetting();
+                        if (ps != null)
+                            ps.GyroActivation = PadForge.Engine.Data.GyroActivation.RenameLayer(ps.GyroActivation, oldMask, newMask);
+                    }
+                }
+            }
+            if (padVms == null) return;
+            foreach (var padVm in padVms)
+            {
+                if (padVm == null) continue;
+                padVm.GyroActivation = PadForge.Engine.Data.GyroActivation.RenameLayer(padVm.GyroActivation, oldMask, newMask);
+                foreach (var cfg in padVm.PerDeviceSlotConfigs.Values)
+                    if (cfg != null)
+                        cfg.KeyLighting = PadForge.Common.Input.Peripherals.KeyLightingSettings.Parse(cfg.KeyLighting)
+                            .WithLayerRenamed(oldMask, newMask).Format();
+            }
                 }
             }
         }

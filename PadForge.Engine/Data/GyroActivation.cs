@@ -64,5 +64,56 @@ namespace PadForge.Engine.Data
             }
             return sb.ToString();
         }
+
+        /// <summary>The text with layer <paramref name="oldMask"/>'s entry
+        /// keyed <paramref name="newMask"/> in its place, for a renamed
+        /// layer. Every other entry keeps its text and order. Unchanged when
+        /// either mask is Base or empty, when the new mask cannot be a key
+        /// (it holds ";" or "="), when no entry is keyed by the old mask, or
+        /// when one is already keyed by the new mask.</summary>
+        public static string RenameLayer(string text, string oldMask, string newMask)
+        {
+            if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(oldMask) || string.IsNullOrEmpty(newMask)
+                || oldMask == "Base" || newMask == "Base"
+                || string.Equals(oldMask, newMask, StringComparison.Ordinal)
+                || newMask.IndexOfAny(KeyBreakers) >= 0)
+                return text;
+            string[] entries = text.Split(';');
+            bool found = false;
+            foreach (string entry in entries)
+            {
+                string key = KeyOf(entry);
+                if (string.Equals(key, newMask, StringComparison.Ordinal)) return text;
+                if (string.Equals(key, oldMask, StringComparison.Ordinal)) found = true;
+            }
+            if (!found) return text;
+            for (int i = 0; i < entries.Length; i++)
+                if (string.Equals(KeyOf(entries[i]), oldMask, StringComparison.Ordinal))
+                    entries[i] = newMask + entries[i].Substring(oldMask.Length);
+            return string.Join(";", entries);
+        }
+
+        /// <summary>The text without layer <paramref name="mask"/>'s entry,
+        /// for a deleted layer. Every other entry keeps its text and order.
+        /// Base's entry is never removed.</summary>
+        public static string RemoveLayer(string text, string mask)
+        {
+            if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(mask) || mask == "Base") return text;
+            string[] entries = text.Split(';');
+            var kept = new List<string>(entries.Length);
+            foreach (string entry in entries)
+                if (!string.Equals(KeyOf(entry), mask, StringComparison.Ordinal)) kept.Add(entry);
+            return kept.Count == entries.Length ? text : string.Join(";", kept);
+        }
+
+        private static readonly char[] KeyBreakers = { ';', '=' };
+
+        /// <summary>An entry's layer mask, as <see cref="Parse"/> reads it:
+        /// the text before the first "=", or null when there is none.</summary>
+        private static string KeyOf(string entry)
+        {
+            int eq = entry.IndexOf('=');
+            return eq <= 0 ? null : entry.Substring(0, eq);
+        }
     }
 }

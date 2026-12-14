@@ -174,20 +174,28 @@ namespace PadForge.Common.Input.Peripherals
 
         /// <summary>These settings with layer <paramref name="oldMask"/>'s
         /// colors under <paramref name="newMask"/>, for a renamed shift
-        /// layer. Unchanged when either mask is Base, when the new mask
-        /// cannot be saved (<see cref="ValidMask"/>), when the old layer has
-        /// no colors, or when the new mask already has colors of its
-        /// own.</summary>
-        public KeyLightingSettings WithLayerRenamed(string oldMask, string newMask)
+        /// layer. Colors already under the new mask stay and the old layer's
+        /// are left alone, unless <paramref name="replace"/> says the new
+        /// mask's colors are a leftover of a layer gone before: then they are
+        /// dropped, with or without an old layer's colors to take their
+        /// place. Unchanged when either mask is Base or when the new mask
+        /// cannot be saved (<see cref="ValidMask"/>).</summary>
+        public KeyLightingSettings WithLayerRenamed(string oldMask, string newMask, bool replace = false)
         {
             if (oldMask == null || oldMask == BaseMask || newMask == BaseMask || !ValidMask(newMask)
-                || string.Equals(oldMask, newMask, StringComparison.Ordinal)
-                || !Layers.TryGetValue(oldMask, out var layer) || Layers.ContainsKey(newMask))
+                || string.Equals(oldMask, newMask, StringComparison.Ordinal))
                 return this;
+            bool found = Layers.TryGetValue(oldMask, out var layer);
+            bool taken = Layers.ContainsKey(newMask);
+            if (taken ? !replace : !found) return this;
             var layers = new Dictionary<string, KeyLightingLayer>(Layers, StringComparer.Ordinal);
-            layers.Remove(oldMask);
-            // The constructor gives the layer its new mask.
-            layers[newMask] = layer;
+            layers.Remove(newMask);
+            if (found)
+            {
+                layers.Remove(oldMask);
+                // The constructor gives the layer its new mask.
+                layers[newMask] = layer;
+            }
             return new KeyLightingSettings(layers);
         }
 

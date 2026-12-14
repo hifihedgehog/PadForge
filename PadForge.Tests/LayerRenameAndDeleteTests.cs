@@ -17,7 +17,9 @@ namespace PadForge.Tests
     /// They are keyed by the layer's mask, and a rename or a delete moved
     /// only the activators, rows, menus and macros. A renamed layer then
     /// fell back to Base's gyro activation and Base's colors, and a layer
-    /// added later under a deleted one's name took over its settings.</summary>
+    /// added later under a deleted one's name took over its settings. Files
+    /// saved by those builds still hold such leftovers, so a new layer drops
+    /// the ones under its name, and a rename replaces them.</summary>
     [Collection("SettingsManagerStatics")]
     public class LayerRenameAndDeleteTests : IDisposable
     {
@@ -48,21 +50,10 @@ namespace PadForge.Tests
         private const string StampText = "Shift1=Hold,Any,Button 7";
         private const string Colors = "Base>k04=FF0000|Shift1>k06=00FF00";
 
-        private sealed class Bench
-        {
-            public MainViewModel Vm;
-            public SettingsService Ss;
-            public MappingSet Set0, Set1;
-            public PadSetting Selected, Second, OtherSlot;
-            public DeviceSlotConfig SelectedColors, OtherSlotColors;
-        }
-
-        /// <summary>Slot 0 has layer Shift1 and two devices: the selected
-        /// one and a second. Slot 1 holds its own Shift1, as a split
-        /// import's twin does, with one device. Each device's gyro
-        /// activation and key colors name Shift1, and slot 0 carries an
-        /// import's gyro stamp that no device has taken yet.</summary>
-        private static Bench Arrange()
+        /// <summary>Two created slots with the given layers, and the view
+        /// model and settings service over them.</summary>
+        private static (MainViewModel Vm, SettingsService Ss, MappingSet Set0, MappingSet Set1) Slots(
+            IEnumerable<ShiftActivator> slot0, IEnumerable<ShiftActivator> slot1)
         {
             SettingsManager.UserDevices = new DeviceCollection();
             SettingsManager.UserSettings = new SettingsCollection();
@@ -70,108 +61,108 @@ namespace PadForge.Tests
             Array.Clear(SettingsManager.SlotCreated, 0, SettingsManager.SlotCreated.Length);
             SettingsManager.SlotCreated[0] = true;
             SettingsManager.SlotCreated[1] = true;
-
-            var b = new Bench
-            {
-                Set0 = new MappingSet
-                {
-                    ShiftActivators = new List<ShiftActivator> { new() { LayerMask = "Shift1", LayerName = "Shift1" } },
-                    WorkshopGyroActivation = StampText,
-                },
-                Set1 = new MappingSet
-                {
-                    ShiftActivators = new List<ShiftActivator> { new() { LayerMask = "Shift1", LayerName = "Shift1" } },
-                },
-            };
-            SettingsManager.SlotMappingSets[0] = b.Set0;
-            SettingsManager.SlotMappingSets[1] = b.Set1;
-
-            Guid selected = Guid.NewGuid(), second = Guid.NewGuid(), other = Guid.NewGuid();
-            b.Selected = AddDevice(selected, 0, SelectedText);
-            b.Second = AddDevice(second, 0, SecondText);
-            b.OtherSlot = AddDevice(other, 1, OtherSlotText);
-
-            b.Vm = new MainViewModel();
-            b.Ss = new SettingsService(b.Vm);
-
-            // The pad must have a selected device, or the save's push skips
-            // it and the view model's stale text never reaches the device.
-            var pad0 = b.Vm.Pads[0];
-            var mapped0 = new PadViewModel.MappedDeviceInfo { InstanceGuid = selected };
-            pad0.MappedDevices.Add(mapped0);
-            pad0.MappedDevices.Add(new PadViewModel.MappedDeviceInfo { InstanceGuid = second });
-            pad0.SelectedMappedDevice = mapped0;
-            pad0.GyroActivation = SelectedText;
-            pad0.EnsureDeviceSlotConfigsForMappedDevices();
-            b.SelectedColors = pad0.PeekDeviceConfig(selected);
-            b.SelectedColors.KeyLighting = Colors;
-
-            var pad1 = b.Vm.Pads[1];
-            var mapped1 = new PadViewModel.MappedDeviceInfo { InstanceGuid = other };
-            pad1.MappedDevices.Add(mapped1);
-            pad1.SelectedMappedDevice = mapped1;
-            pad1.GyroActivation = OtherSlotText;
-            pad1.EnsureDeviceSlotConfigsForMappedDevices();
-            b.OtherSlotColors = pad1.PeekDeviceConfig(other);
-            b.OtherSlotColors.KeyLighting = Colors;
-
-            foreach (var pad in b.Vm.Pads)
-            {
-                var set = SettingsManager.SlotMappingSets[pad.PadIndex];
-                if (set != null) pad.RebuildLayerTabs(set.ShiftActivators);
-            }
-            return b;
+            var set0 = new MappingSet { ShiftActivators = new List<ShiftActivator>(slot0) };
+            var set1 = new MappingSet { ShiftActivators = new List<ShiftActivator>(slot1) };
+            SettingsManager.SlotMappingSets[0] = set0;
+            SettingsManager.SlotMappingSets[1] = set1;
+            var vm = new MainViewModel();
+            return (vm, new SettingsService(vm), set0, set1);
         }
 
-        private static PadSetting AddDevice(Guid guid, int slot, string gyroActivation)
+        private static ShiftActivator Layer(string mask) => new() { LayerMask = mask, LayerName = mask };
+
+        /// <summary>A device on <paramref name="slot"/> with the given gyro
+        /// activation and key colors. The selected one's text is also the
+        /// pad's, which the save pushes down: the pad must have a selected
+        /// device, or the push skips it.</summary>
+        private static (PadSetting Setting, DeviceSlotConfig Config) Device(
+            MainViewModel vm, int slot, string gyro, string colors, bool selected)
         {
+            var guid = Guid.NewGuid();
             lock (SettingsManager.UserDevices.SyncRoot)
                 SettingsManager.UserDevices.Items.Add(new UserDevice { InstanceGuid = guid, IsOnline = true });
-            var ps = new PadSetting { GyroActivation = gyroActivation };
+            var ps = new PadSetting { GyroActivation = gyro };
             var us = new UserSetting { InstanceGuid = guid, MapTo = slot };
             us.SetPadSetting(ps);
             lock (SettingsManager.UserSettings.SyncRoot)
                 SettingsManager.UserSettings.Items.Add(us);
-            return ps;
+
+            var pad = vm.Pads[slot];
+            var mapped = new PadViewModel.MappedDeviceInfo { InstanceGuid = guid };
+            pad.MappedDevices.Add(mapped);
+            if (selected)
+            {
+                pad.SelectedMappedDevice = mapped;
+                pad.GyroActivation = gyro;
+            }
+            pad.EnsureDeviceSlotConfigsForMappedDevices();
+            var cfg = pad.PeekDeviceConfig(guid);
+            cfg.KeyLighting = colors;
+            return (ps, cfg);
+        }
+
+        private static void RebuildTabs(MainViewModel vm)
+        {
+            foreach (var pad in vm.Pads)
+            {
+                var set = SettingsManager.SlotMappingSets[pad.PadIndex];
+                if (set != null) pad.RebuildLayerTabs(set.ShiftActivators);
+            }
         }
 
         /// <summary>The Shift Layer window's OK on a new name, in its order:
         /// the activator takes the new mask, the rename runs everywhere,
         /// every pad's tabs rebuild, the macros retag last, and the save
         /// pushes the view models down.</summary>
+        private static void Rename(MainViewModel vm, SettingsService ss, ShiftActivator renamed, string newMask)
+        {
+            string oldMask = renamed.LayerMask;
+            renamed.LayerMask = newMask;
+            renamed.LayerName = newMask;
+            PadForge.Views.PadPage.RenameMaskEverywhere(oldMask, newMask, renamed, vm.Pads);
+            RebuildTabs(vm);
+            PadForge.Views.PadPage.RetagMacrosEverywhere(vm.Pads, oldMask, newMask);
+            ss.UpdatePadSettingsFromViewModels();
+        }
+
+        private static int? KeyColor(DeviceSlotConfig cfg, string mask, ushort key)
+        {
+            var layer = KeyLightingSettings.Parse(cfg.KeyLighting).LayerOf(mask);
+            return layer != null && layer.Keys.TryGetValue(key, out int rgb) ? rgb : null;
+        }
+
+        /// <summary>Slot 0 has layer Shift1 and two devices, the selected
+        /// one and a second. Slot 1 holds its own Shift1, as a split
+        /// import's twin does, with one device. Each device's gyro
+        /// activation and key colors name Shift1, and slot 0 carries an
+        /// import's gyro stamp that no device has taken yet.</summary>
         [Fact]
         public void Rename_CarriesTheLayersGyroActivationAndKeyColors()
         {
-            var b = Arrange();
-            var renamed = b.Set0.ShiftActivators[0];
-            renamed.LayerMask = "Aim";
-            renamed.LayerName = "Aim";
+            var (vm, ss, set0, set1) = Slots(new[] { Layer("Shift1") }, new[] { Layer("Shift1") });
+            set0.WorkshopGyroActivation = StampText;
+            var selected = Device(vm, 0, SelectedText, Colors, selected: true);
+            var second = Device(vm, 0, SecondText, "", selected: false);
+            var other = Device(vm, 1, OtherSlotText, Colors, selected: true);
+            RebuildTabs(vm);
 
-            PadForge.Views.PadPage.RenameMaskEverywhere("Shift1", "Aim", renamed, b.Vm.Pads);
-            foreach (var pad in b.Vm.Pads)
-            {
-                var set = SettingsManager.SlotMappingSets[pad.PadIndex];
-                if (set != null) pad.RebuildLayerTabs(set.ShiftActivators);
-            }
-            PadForge.Views.PadPage.RetagMacrosEverywhere(b.Vm.Pads, "Shift1", "Aim");
-            b.Ss.UpdatePadSettingsFromViewModels();
+            Rename(vm, ss, set0.ShiftActivators[0], "Aim");
 
             // Same-window positive control: the rename itself landed on
             // both slots' activators.
-            Assert.Equal("Aim", b.Set1.ShiftActivators[0].LayerMask);
+            Assert.Equal("Aim", set1.ShiftActivators[0].LayerMask);
 
-            Assert.Equal("Base=Hold,Any,Button 1;Aim=Toggle,All,Button 3|Button 4", b.Selected.GyroActivation);
-            Assert.Equal("Base=Hold,Any,Button 1;Aim=Toggle,All,Button 3|Button 4", b.Vm.Pads[0].GyroActivation);
-            Assert.Equal("Aim=Toggle,Any,Button 2", b.Second.GyroActivation);
-            Assert.Equal("Aim=Hold,All,Button 5", b.OtherSlot.GyroActivation);
-            Assert.Equal("Aim=Hold,Any,Button 7", b.Set0.WorkshopGyroActivation);
+            Assert.Equal("Base=Hold,Any,Button 1;Aim=Toggle,All,Button 3|Button 4", selected.Setting.GyroActivation);
+            Assert.Equal("Base=Hold,Any,Button 1;Aim=Toggle,All,Button 3|Button 4", vm.Pads[0].GyroActivation);
+            Assert.Equal("Aim=Toggle,Any,Button 2", second.Setting.GyroActivation);
+            Assert.Equal("Aim=Hold,All,Button 5", other.Setting.GyroActivation);
+            Assert.Equal("Aim=Hold,Any,Button 7", set0.WorkshopGyroActivation);
 
-            foreach (var cfg in new[] { b.SelectedColors, b.OtherSlotColors })
+            foreach (var cfg in new[] { selected.Config, other.Config })
             {
-                var lights = KeyLightingSettings.Parse(cfg.KeyLighting);
-                Assert.Null(lights.LayerOf("Shift1"));
-                Assert.Equal(0x00FF00, lights.LayerOf("Aim")?.Keys[0x06]);
-                Assert.Equal(0xFF0000, lights.LayerOf("Base")?.Keys[0x04]);
+                Assert.Null(KeyColor(cfg, "Shift1", 0x06));
+                Assert.Equal(0x00FF00, KeyColor(cfg, "Aim", 0x06));
+                Assert.Equal(0xFF0000, KeyColor(cfg, "Base", 0x04));
             }
         }
 
@@ -182,51 +173,260 @@ namespace PadForge.Tests
         [Fact]
         public void Delete_DropsTheLayersGyroActivationAndKeyColors_OnItsSlotOnly()
         {
-            var b = Arrange();
+            var (vm, ss, set0, _) = Slots(new[] { Layer("Shift1") }, new[] { Layer("Shift1") });
+            set0.WorkshopGyroActivation = StampText;
+            var selected = Device(vm, 0, SelectedText, Colors, selected: true);
+            var second = Device(vm, 0, SecondText, "", selected: false);
+            var other = Device(vm, 1, OtherSlotText, Colors, selected: true);
+            RebuildTabs(vm);
 
-            PadForge.Views.PadPage.ExecuteLayerDelete(b.Set0, b.Set0.ShiftActivators[0], "Shift1", b.Vm.Pads);
-            b.Vm.Pads[0].RebuildLayerTabs(b.Set0.ShiftActivators);
-            b.Ss.UpdatePadSettingsFromViewModels();
+            PadForge.Views.PadPage.ExecuteLayerDelete(set0, set0.ShiftActivators[0], "Shift1", vm.Pads);
+            vm.Pads[0].RebuildLayerTabs(set0.ShiftActivators);
+            ss.UpdatePadSettingsFromViewModels();
 
             // Positive control: the delete removed slot 0's activator.
-            Assert.Empty(b.Set0.ShiftActivators);
+            Assert.Empty(set0.ShiftActivators);
 
-            Assert.Equal("Base=Hold,Any,Button 1", b.Selected.GyroActivation);
-            Assert.Equal("Base=Hold,Any,Button 1", b.Vm.Pads[0].GyroActivation);
-            Assert.Equal("", b.Second.GyroActivation);
-            Assert.Equal("", b.Set0.WorkshopGyroActivation);
-            var lights = KeyLightingSettings.Parse(b.SelectedColors.KeyLighting);
-            Assert.Null(lights.LayerOf("Shift1"));
-            Assert.Equal(0xFF0000, lights.LayerOf("Base")?.Keys[0x04]);
+            Assert.Equal("Base=Hold,Any,Button 1", selected.Setting.GyroActivation);
+            Assert.Equal("Base=Hold,Any,Button 1", vm.Pads[0].GyroActivation);
+            Assert.Equal("", second.Setting.GyroActivation);
+            Assert.Equal("", set0.WorkshopGyroActivation);
+            Assert.Null(KeyColor(selected.Config, "Shift1", 0x06));
+            Assert.Equal(0xFF0000, KeyColor(selected.Config, "Base", 0x04));
 
-            Assert.Equal(OtherSlotText, b.OtherSlot.GyroActivation);
-            Assert.Equal(OtherSlotText, b.Vm.Pads[1].GyroActivation);
-            Assert.Equal(0x00FF00, KeyLightingSettings.Parse(b.OtherSlotColors.KeyLighting).LayerOf("Shift1")?.Keys[0x06]);
+            Assert.Equal(OtherSlotText, other.Setting.GyroActivation);
+            Assert.Equal(OtherSlotText, vm.Pads[1].GyroActivation);
+            Assert.Equal(0x00FF00, KeyColor(other.Config, "Shift1", 0x06));
+        }
+
+        /// <summary>Slot 0's devices hold settings under Aim, left there by a
+        /// build whose delete or rename did not take them along: slot 0 has
+        /// no Aim layer. Renaming Shift1 to Aim replaces them with Shift1's,
+        /// and drops one where Shift1 had none, so the layer follows Base as
+        /// it did before. Slot 1 has a live Aim layer beside its own Shift1,
+        /// and the rename joins them there: Aim keeps its settings.</summary>
+        [Fact]
+        public void Rename_ReplacesALeftoverUnderTheNewName_ButNotALiveLayersSettings()
+        {
+            var (vm, ss, set0, set1) = Slots(new[] { Layer("Shift1") }, new[] { Layer("Shift1"), Layer("Aim") });
+            var selected = Device(vm, 0,
+                "Base=Hold,Any,Button 1;Shift1=Toggle,All,Button 3;Aim=Hold,Any,Button 9",
+                "Base>k04=FF0000|Shift1>k06=00FF00|Aim>k09=0000FF", selected: true);
+            var second = Device(vm, 0, "Aim=Hold,Any,Button 9", "Aim>k09=0000FF", selected: false);
+            const string LiveText = "Shift1=Hold,All,Button 5;Aim=Toggle,Any,Button 6";
+            const string LiveColors = "Aim>k09=0000FF|Shift1>k06=00FF00";
+            var live = Device(vm, 1, LiveText, LiveColors, selected: true);
+            RebuildTabs(vm);
+
+            Rename(vm, ss, set0.ShiftActivators[0], "Aim");
+
+            Assert.Equal("Base=Hold,Any,Button 1;Aim=Toggle,All,Button 3", selected.Setting.GyroActivation);
+            Assert.Equal("Base=Hold,Any,Button 1;Aim=Toggle,All,Button 3", vm.Pads[0].GyroActivation);
+            Assert.Equal(0x00FF00, KeyColor(selected.Config, "Aim", 0x06));
+            Assert.Null(KeyColor(selected.Config, "Aim", 0x09));
+            Assert.Null(KeyColor(selected.Config, "Shift1", 0x06));
+            Assert.Equal("", second.Setting.GyroActivation);
+            Assert.Equal("", second.Config.KeyLighting);
+
+            // Positive control: slot 1's Shift1 took the new name, and its
+            // live Aim layer kept its own settings.
+            Assert.All(set1.ShiftActivators, a => Assert.Equal("Aim", a.LayerMask));
+            Assert.Equal(LiveText, live.Setting.GyroActivation);
+            Assert.Equal(LiveColors, live.Config.KeyLighting);
+        }
+
+        /// <summary>Slot 1 has a live Aim layer and no Shift1, and its device
+        /// keeps a leftover under Shift1 that a build whose delete left
+        /// settings behind wrote there. Renaming slot 0's Shift1 to Aim
+        /// leaves slot 1's settings as they are: the leftover does not become
+        /// its Aim layer's gyro activation or colors.</summary>
+        [Fact]
+        public void Rename_LeavesTheSettingsOfASlotWithoutTheLayer()
+        {
+            var (vm, ss, set0, _) = Slots(new[] { Layer("Shift1") }, new[] { Layer("Aim") });
+            var selected = Device(vm, 0, "Shift1=Toggle,All,Button 3", "Shift1>k06=00FF00", selected: true);
+            const string LeftoverText = "Base=Hold,Any,Button 1;Shift1=Hold,Any,Button 9";
+            const string LeftoverColors = "Shift1>k09=0000FF";
+            var other = Device(vm, 1, LeftoverText, LeftoverColors, selected: true);
+            RebuildTabs(vm);
+
+            Rename(vm, ss, set0.ShiftActivators[0], "Aim");
+
+            // Positive control: slot 0's settings followed the rename.
+            Assert.Equal("Aim=Toggle,All,Button 3", selected.Setting.GyroActivation);
+            Assert.Equal(0x00FF00, KeyColor(selected.Config, "Aim", 0x06));
+
+            Assert.Equal(LeftoverText, other.Setting.GyroActivation);
+            Assert.Equal(LeftoverText, vm.Pads[1].GyroActivation);
+            Assert.Equal(LeftoverColors, other.Config.KeyLighting);
+        }
+
+        /// <summary>A device taken off every slot may come back to any of
+        /// them. Its settings follow the rename, and one already under the
+        /// new name gives way only when no slot has a layer of that
+        /// name.</summary>
+        [Theory]
+        [InlineData(false, "Aim=Hold,Any,Button 3")]
+        [InlineData(true, "Shift1=Hold,Any,Button 3;Aim=Hold,Any,Button 9")]
+        public void Rename_ADeviceOnNoSlot_ReplacesOnlyWhenNoSlotHasTheNewName(bool aimOnSlot1, string expected)
+        {
+            var (vm, ss, set0, _) = Slots(new[] { Layer("Shift1") },
+                aimOnSlot1 ? new[] { Layer("Aim") } : Array.Empty<ShiftActivator>());
+            var parked = new PadSetting { GyroActivation = "Shift1=Hold,Any,Button 3;Aim=Hold,Any,Button 9" };
+            var us = new UserSetting { InstanceGuid = Guid.NewGuid(), MapTo = -1 };
+            us.SetPadSetting(parked);
+            lock (SettingsManager.UserSettings.SyncRoot)
+                SettingsManager.UserSettings.Items.Add(us);
+            RebuildTabs(vm);
+
+            Rename(vm, ss, set0.ShiftActivators[0], "Aim");
+
+            Assert.Equal(expected, parked.GyroActivation);
+        }
+
+        /// <summary>The Gyro card shows Shift1 when it is renamed, with its
+        /// pickers bound as PadPage.xaml binds them, in a shown window. The
+        /// rename reloads the card, and the tab rebuild takes Shift1 out of
+        /// the layer picker's list, which writes null back and shows Base.
+        /// Neither writes the card's picks over the renamed text.</summary>
+        [Fact]
+        public void Rename_WithTheGyroCardShowingTheLayer_KeepsTheRenamedText()
+        {
+            SettingsPageTests.RunSta(() =>
+            {
+                var (vm, ss, set0, _) = Slots(new[] { Layer("Shift1") }, Array.Empty<ShiftActivator>());
+                var selected = Device(vm, 0, SelectedText, Colors, selected: true);
+                RebuildTabs(vm);
+                var pad = vm.Pads[0];
+                pad.GyroActivationLayer = "Shift1";
+
+                var layerPicker = Picker(pad, nameof(PadViewModel.SwitchLayerChoices),
+                    nameof(PadViewModel.GyroActivationLayer), "LayerMask", "LayerName");
+                var modePicker = Picker(pad, nameof(PadViewModel.GyroActivationModeChoices),
+                    nameof(PadViewModel.GyroActivationMode), "Value", "Display");
+                var needsPicker = Picker(pad, nameof(PadViewModel.GyroActivationNeedsChoices),
+                    nameof(PadViewModel.GyroActivationNeeds), "Value", "Display");
+                var panel = new System.Windows.Controls.StackPanel();
+                panel.Children.Add(layerPicker);
+                panel.Children.Add(modePicker);
+                panel.Children.Add(needsPicker);
+                var window = new System.Windows.Window
+                {
+                    Content = panel, Width = 260, Height = 120, ShowActivated = false, ShowInTaskbar = false,
+                    Left = -10000, Top = -10000, WindowStyle = System.Windows.WindowStyle.None,
+                };
+                try
+                {
+                    window.Show();
+                    Pump(window);
+                    Assert.Equal("Shift1", layerPicker.SelectedValue);
+                    Assert.Equal("Toggle", modePicker.SelectedValue);
+                    Assert.Equal("All", needsPicker.SelectedValue);
+
+                    Rename(vm, ss, set0.ShiftActivators[0], "Aim");
+                    Pump(window);
+
+                    // Positive control: the layer picker lost its pick and
+                    // wrote back, so the card shows Base.
+                    Assert.Equal("Base", pad.GyroActivationLayer);
+                    Assert.Equal("Hold", modePicker.SelectedValue);
+                    Assert.Equal("Base=Hold,Any,Button 1;Aim=Toggle,All,Button 3|Button 4", pad.GyroActivation);
+                    Assert.Equal("Base=Hold,Any,Button 1;Aim=Toggle,All,Button 3|Button 4", selected.Setting.GyroActivation);
+                }
+                finally { window.Close(); }
+            });
+        }
+
+        private static System.Windows.Controls.ComboBox Picker(PadViewModel pad, string items, string value,
+            string valuePath, string displayPath)
+        {
+            var picker = new System.Windows.Controls.ComboBox
+            {
+                DataContext = pad, SelectedValuePath = valuePath, DisplayMemberPath = displayPath,
+            };
+            picker.SetBinding(System.Windows.Controls.ItemsControl.ItemsSourceProperty,
+                new System.Windows.Data.Binding(items));
+            picker.SetBinding(System.Windows.Controls.Primitives.Selector.SelectedValueProperty,
+                new System.Windows.Data.Binding(value) { Mode = System.Windows.Data.BindingMode.TwoWay });
+            return picker;
+        }
+
+        private static void Pump(System.Windows.Window window)
+            => window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+
+        /// <summary>Add Layer under a name no layer on the slot has drops the
+        /// settings a layer gone before left under it on the slot's devices,
+        /// so the new layer starts as empty as its rows. Slot 1's live layer
+        /// of the same name keeps its own.</summary>
+        [Fact]
+        public void AddLayer_DropsLeftoversUnderItsName_OnItsSlotOnly()
+        {
+            var (vm, ss, set0, _) = Slots(Array.Empty<ShiftActivator>(), new[] { Layer("Shift 1") });
+            set0.WorkshopGyroActivation = "Shift 1=Hold,Any,Button 7";
+            var selected = Device(vm, 0, "Base=Hold,Any,Button 1;Shift 1=Hold,Any,Button 9",
+                "Base>k04=FF0000|Shift 1>k09=0000FF", selected: true);
+            var other = Device(vm, 1, "Shift 1=Toggle,Any,Button 2", "Shift 1>k09=0000FF", selected: true);
+            RebuildTabs(vm);
+
+            var added = Layer("Shift 1");
+            PadForge.Views.PadPage.AddLayer(set0, 0, added, vm.Pads);
+            vm.Pads[0].RebuildLayerTabs(set0.ShiftActivators);
+            ss.UpdatePadSettingsFromViewModels();
+
+            Assert.Same(added, Assert.Single(set0.ShiftActivators));
+            Assert.Equal("Base=Hold,Any,Button 1", selected.Setting.GyroActivation);
+            Assert.Equal("Base=Hold,Any,Button 1", vm.Pads[0].GyroActivation);
+            Assert.Equal("", set0.WorkshopGyroActivation);
+            Assert.Null(KeyColor(selected.Config, "Shift 1", 0x09));
+            Assert.Equal(0xFF0000, KeyColor(selected.Config, "Base", 0x04));
+
+            Assert.Equal("Shift 1=Toggle,Any,Button 2", other.Setting.GyroActivation);
+            Assert.Equal(0x0000FF, KeyColor(other.Config, "Shift 1", 0x09));
+        }
+
+        /// <summary>A Cycle activator's ring can hold a layer that has no
+        /// activator of its own, and the engine engages it, so settings
+        /// under that name belong to a live layer. Adding a layer of that
+        /// name keeps them.</summary>
+        [Fact]
+        public void AddLayer_KeepsSettingsOfALayerARingAlreadyHolds()
+        {
+            var ring = new ShiftActivator { LayerMask = "Gears", LayerName = "Gears", Mode = "Cycle", CycleLayers = "Gears|Shift 1" };
+            var (vm, ss, set0, _) = Slots(new[] { ring }, Array.Empty<ShiftActivator>());
+            var selected = Device(vm, 0, "Shift 1=Hold,Any,Button 9", "Shift 1>k09=0000FF", selected: true);
+            RebuildTabs(vm);
+
+            PadForge.Views.PadPage.AddLayer(set0, 0, Layer("Shift 1"), vm.Pads);
+            ss.UpdatePadSettingsFromViewModels();
+
+            Assert.Equal(2, set0.ShiftActivators.Count);
+            Assert.Equal("Shift 1=Hold,Any,Button 9", selected.Setting.GyroActivation);
+            Assert.Equal(0x0000FF, KeyColor(selected.Config, "Shift 1", 0x09));
         }
 
         [Theory]
         // Every entry keyed by the old mask is renamed in place, and the rest keep their text and order.
-        [InlineData("Base=Hold,Any,B1;Shift1=Toggle,All,B3;Shift2=Hold,Any,B4", "Shift1", "Aim", "Base=Hold,Any,B1;Aim=Toggle,All,B3;Shift2=Hold,Any,B4")]
+        [InlineData("Base=Hold,Any,B1;Shift1=Toggle,All,B3;Shift2=Hold,Any,B4", "Shift1", "Aim", false, "Base=Hold,Any,B1;Aim=Toggle,All,B3;Shift2=Hold,Any,B4")]
         // A mask that only starts with the old one is another layer.
-        [InlineData("Shift10=Hold,Any,B1", "Shift1", "Aim", "Shift10=Hold,Any,B1")]
-        // An entry already keyed by the new mask is never overwritten.
-        [InlineData("Shift1=Hold,Any,B1;Aim=Toggle,Any,B2", "Shift1", "Aim", "Shift1=Hold,Any,B1;Aim=Toggle,Any,B2")]
+        [InlineData("Shift10=Hold,Any,B1", "Shift1", "Aim", false, "Shift10=Hold,Any,B1")]
+        // An entry under the new mask stays, and the old one with it, unless it is a leftover.
+        [InlineData("Shift1=Hold,Any,B1;Aim=Toggle,Any,B2", "Shift1", "Aim", false, "Shift1=Hold,Any,B1;Aim=Toggle,Any,B2")]
+        [InlineData("Shift1=Hold,Any,B1;Aim=Toggle,Any,B2", "Shift1", "Aim", true, "Aim=Hold,Any,B1")]
+        [InlineData("Aim=Toggle,Any,B2;Shift1=Hold,Any,B1", "Shift1", "Aim", true, "Aim=Hold,Any,B1")]
+        // A leftover goes even when the renamed layer has no entry to take its place.
+        [InlineData("Base=Hold,Any,B1;Aim=Toggle,Any,B2", "Shift1", "Aim", true, "Base=Hold,Any,B1")]
+        [InlineData("Base=Hold,Any,B1;Aim=Toggle,Any,B2", "Shift1", "Aim", false, "Base=Hold,Any,B1;Aim=Toggle,Any,B2")]
         // A new mask the text cannot use as a key.
-        [InlineData("Shift1=Hold,Any,B1", "Shift1", "A;m", "Shift1=Hold,Any,B1")]
-        [InlineData("Shift1=Hold,Any,B1", "Shift1", "A=m", "Shift1=Hold,Any,B1")]
+        [InlineData("Shift1=Hold,Any,B1", "Shift1", "A;m", true, "Shift1=Hold,Any,B1")]
+        [InlineData("Shift1=Hold,Any,B1", "Shift1", "A=m", true, "Shift1=Hold,Any,B1")]
         // Base is never renamed, and nothing is renamed to Base.
-        [InlineData("Base=Hold,Any,B1", "Base", "Aim", "Base=Hold,Any,B1")]
-        [InlineData("Shift1=Hold,Any,B1", "Shift1", "Base", "Shift1=Hold,Any,B1")]
+        [InlineData("Base=Hold,Any,B1", "Base", "Aim", true, "Base=Hold,Any,B1")]
+        [InlineData("Shift1=Hold,Any,B1;Base=Toggle,Any,B2", "Shift1", "Base", true, "Shift1=Hold,Any,B1;Base=Toggle,Any,B2")]
         // A comma in a mask is part of the key.
-        [InlineData("Shift1=Hold,Any,B1", "Shift1", "Aim, Fire", "Aim, Fire=Hold,Any,B1")]
-        [InlineData("", "Shift1", "Aim", "")]
-        public void GyroActivation_RenameLayer(string text, string oldMask, string newMask, string expected)
-        {
-            string renamed = GyroActivation.RenameLayer(text, oldMask, newMask);
-            Assert.Equal(expected, renamed);
-            if (renamed != text)
-                Assert.Equal(GyroActivation.Parse(text)[oldMask].Mode, GyroActivation.Parse(renamed)[newMask].Mode);
-        }
+        [InlineData("Shift1=Hold,Any,B1", "Shift1", "Aim, Fire", false, "Aim, Fire=Hold,Any,B1")]
+        [InlineData("", "Shift1", "Aim", true, "")]
+        public void GyroActivation_RenameLayer(string text, string oldMask, string newMask, bool replace, string expected)
+            => Assert.Equal(expected, GyroActivation.RenameLayer(text, oldMask, newMask, replace));
 
         [Theory]
         [InlineData("Base=Hold,Any,B1;Shift1=Toggle,All,B3;Shift2=Hold,Any,B4", "Shift1", "Base=Hold,Any,B1;Shift2=Hold,Any,B4")]
@@ -245,13 +445,19 @@ namespace PadForge.Tests
             Assert.Equal("Base>k04=FF0000|Aim>bg=off,k06=00FF00|Shift2>k07=0000FF", renamed.Format());
             Assert.Equal("Aim", renamed.LayerOf("Aim").Mask);
 
-            // Nothing moves onto a mask that has colors, onto or off Base,
-            // onto a mask the text cannot hold, or from a layer with none.
+            // A leftover under the new mask gives way only when told it is one.
             Assert.Same(lights, lights.WithLayerRenamed("Shift1", "Shift2"));
-            Assert.Same(lights, lights.WithLayerRenamed("Shift1", "Base"));
-            Assert.Same(lights, lights.WithLayerRenamed("Base", "Aim"));
-            Assert.Same(lights, lights.WithLayerRenamed("Shift1", "Aim, Fire"));
-            Assert.Same(lights, lights.WithLayerRenamed("Missing", "Aim"));
+            Assert.Equal("Base>k04=FF0000|Shift2>bg=off,k06=00FF00",
+                lights.WithLayerRenamed("Shift1", "Shift2", replace: true).Format());
+            Assert.Equal("Base>k04=FF0000|Shift1>bg=off,k06=00FF00",
+                lights.WithLayerRenamed("Missing", "Shift2", replace: true).Format());
+
+            // Nothing moves onto or off Base, onto a mask the text cannot
+            // hold, or from a layer with no colors.
+            Assert.Same(lights, lights.WithLayerRenamed("Shift1", "Base", replace: true));
+            Assert.Same(lights, lights.WithLayerRenamed("Base", "Aim", replace: true));
+            Assert.Same(lights, lights.WithLayerRenamed("Shift1", "Aim, Fire", replace: true));
+            Assert.Same(lights, lights.WithLayerRenamed("Missing", "Aim", replace: true));
         }
 
         [Fact]

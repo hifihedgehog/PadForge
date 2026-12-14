@@ -67,11 +67,14 @@ namespace PadForge.Engine.Data
 
         /// <summary>The text with layer <paramref name="oldMask"/>'s entry
         /// keyed <paramref name="newMask"/> in its place, for a renamed
-        /// layer. Every other entry keeps its text and order. Unchanged when
-        /// either mask is Base or empty, when the new mask cannot be a key
-        /// (it holds ";" or "="), when no entry is keyed by the old mask, or
-        /// when one is already keyed by the new mask.</summary>
-        public static string RenameLayer(string text, string oldMask, string newMask)
+        /// layer. Every other entry keeps its text and order. An entry
+        /// already keyed by the new mask stays and the old mask's entry is
+        /// left alone, unless <paramref name="replace"/> says the new mask's
+        /// entry is a leftover of a layer gone before: then it is dropped,
+        /// with or without an old mask's entry to take its place. Unchanged
+        /// when either mask is Base or empty, or when the new mask cannot be
+        /// a key (it holds ";" or "=").</summary>
+        public static string RenameLayer(string text, string oldMask, string newMask, bool replace = false)
         {
             if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(oldMask) || string.IsNullOrEmpty(newMask)
                 || oldMask == "Base" || newMask == "Base"
@@ -79,18 +82,23 @@ namespace PadForge.Engine.Data
                 || newMask.IndexOfAny(KeyBreakers) >= 0)
                 return text;
             string[] entries = text.Split(';');
-            bool found = false;
+            bool found = false, taken = false;
             foreach (string entry in entries)
             {
                 string key = KeyOf(entry);
-                if (string.Equals(key, newMask, StringComparison.Ordinal)) return text;
-                if (string.Equals(key, oldMask, StringComparison.Ordinal)) found = true;
+                if (string.Equals(key, newMask, StringComparison.Ordinal)) taken = true;
+                else if (string.Equals(key, oldMask, StringComparison.Ordinal)) found = true;
             }
-            if (!found) return text;
-            for (int i = 0; i < entries.Length; i++)
-                if (string.Equals(KeyOf(entries[i]), oldMask, StringComparison.Ordinal))
-                    entries[i] = newMask + entries[i].Substring(oldMask.Length);
-            return string.Join(";", entries);
+            if (taken ? !replace : !found) return text;
+            var renamed = new List<string>(entries.Length);
+            foreach (string entry in entries)
+            {
+                string key = KeyOf(entry);
+                if (string.Equals(key, newMask, StringComparison.Ordinal)) continue;
+                renamed.Add(string.Equals(key, oldMask, StringComparison.Ordinal)
+                    ? newMask + entry.Substring(oldMask.Length) : entry);
+            }
+            return string.Join(";", renamed);
         }
 
         /// <summary>The text without layer <paramref name="mask"/>'s entry,

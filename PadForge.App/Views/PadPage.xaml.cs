@@ -4111,9 +4111,10 @@ namespace PadForge.Views
 
         /// <summary>Drops the gyro activation and key colors the devices on
         /// slot <paramref name="slotIndex"/> keep for layer
-        /// <paramref name="mask"/>, and the slot's import stamp for it. A
-        /// delete calls it as the layer's rows go, and Add Layer before a new
-        /// layer takes a name no layer on the slot has, so the new layer
+        /// <paramref name="mask"/>, and the import stamp for it in
+        /// <paramref name="slotMs"/> when one is given. A delete calls it as
+        /// the layer's rows go, and Add Layer, Paste and Copy From before a
+        /// new layer takes a name no layer on the slot has, so the new layer
         /// starts as empty as its rows. Another slot's layer of the same name
         /// keeps its own. Base's are never dropped.</summary>
         internal static void DropLayerSettings(
@@ -4150,6 +4151,42 @@ namespace PadForge.Views
                         cfg.KeyLighting = PadForge.Common.Input.Peripherals.KeyLightingSettings.Parse(cfg.KeyLighting)
                             .WithoutLayer(mask).Format();
             }
+        }
+
+        /// <summary>The masks of the layers slot <paramref name="slotIndex"/>
+        /// has: each activator's own and every stop of its ring.</summary>
+        internal static System.Collections.Generic.HashSet<string> DeclaredLayers(int slotIndex)
+        {
+            var masks = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+            var sets = PadForge.Common.Input.SettingsManager.SlotMappingSets;
+            if (sets == null || slotIndex < 0 || slotIndex >= sets.Length || sets[slotIndex]?.ShiftActivators == null)
+                return masks;
+            foreach (var a in sets[slotIndex].ShiftActivators)
+            {
+                if (a == null) continue;
+                if (!string.IsNullOrEmpty(a.LayerMask)) masks.Add(a.LayerMask);
+                if (!string.IsNullOrEmpty(a.CycleLayers))
+                    foreach (string stop in a.CycleLayers.Split('|', StringSplitOptions.RemoveEmptyEntries))
+                        masks.Add(stop);
+            }
+            return masks;
+        }
+
+        /// <summary>A Paste or a Copy From that brings another slot's layers
+        /// onto slot <paramref name="slotIndex"/>, after the layers land:
+        /// drops what a layer gone before left on the slot's devices under
+        /// the name of a layer the slot did not have
+        /// (<paramref name="before"/>), as Add Layer does. The copy writes its
+        /// own gyro activation and key colors after this, onto the devices it
+        /// carries them for. The slot's import stamp is left as the copy made
+        /// it.</summary>
+        internal static void DropLeftoversOfNewLayers(int slotIndex,
+            System.Collections.Generic.ISet<string> before,
+            System.Collections.Generic.IEnumerable<PadViewModel> padVms)
+        {
+            foreach (string mask in DeclaredLayers(slotIndex))
+                if (before == null || !before.Contains(mask))
+                    DropLayerSettings(null, slotIndex, mask, padVms);
         }
 
         /// <summary>True when an activator of <paramref name="set"/> engages

@@ -277,10 +277,12 @@ namespace PadForge.Tests
             var copiedFrom = InputService.ClipboardSlotLayout(ps, sourceType, sourceRaw);
             bool copiesWhole = InputService.CopiesWhole(copiedFrom, targetLayout);
             var wire = InputService.WireMoveOf(copiedFrom, targetLayout);
+            var layersBefore = PadPage.DeclaredLayers(slot);
 
             InputService.ApplySlotRowsFromClipboard(slot, ps, sourceType, sourceRaw, InputService.SlotLayoutOf(pad));
             if (!string.IsNullOrEmpty(ps.SlotShiftActivatorsJson) && copiesWhole)
                 InputService.ApplyShiftLayerSnapshotJson(slot, ps.SlotShiftActivatorsJson);
+            PadPage.DropLeftoversOfNewLayers(slot, layersBefore, _vm.Pads);
             if (!string.IsNullOrEmpty(ps.SlotMenusJson) && copiesWhole)
                 InputService.ApplyMenusSnapshotJson(slot, ps.SlotMenusJson);
             if (!string.IsNullOrEmpty(ps.SlotSetExtrasJson))
@@ -340,6 +342,7 @@ namespace PadForge.Tests
             var sourceLayout = otherSlot && entry.SourceSlot < _vm.Pads.Count
                 ? InputService.SlotLayoutOf(_vm.Pads[entry.SourceSlot])
                 : new InputService.SlotLayout(entry.OutputType, entry.IsExtended);
+            var layersBefore = PadPage.DeclaredLayers(pad.PadIndex);
             if (otherSlot && InputService.CopiesWhole(sourceLayout, targetLayout))
             {
                 InputService.ReplaceSlotMappingSet(pad.PadIndex, entry.SourceSlot,
@@ -357,6 +360,7 @@ namespace PadForge.Tests
                 entry.PadSetting.DeviceScopedMultiSourceRows =
                     InputService.ExtractDeviceScopedRowsForSlot(entry.SourceSlot, entry.InstanceGuid);
             }
+            PadPage.DropLeftoversOfNewLayers(pad.PadIndex, layersBefore, _vm.Pads);
 
             Guid? targetDeviceOverride = null;
             lock (SettingsManager.UserSettings.SyncRoot)
@@ -2351,8 +2355,9 @@ namespace PadForge.Tests
         /// <summary>Source-text lock. The handlers read the clipboard and
         /// open a dialog, so these tests make their calls for them, and the
         /// calls are pinned here: the row step where Paste and Copy From run
-        /// it, with the layouts they pass, and the two resets a replaced
-        /// table needs.</summary>
+        /// it, with the layouts they pass, the drop of what a layer gone
+        /// before left under a copied layer's name, and the two resets a
+        /// replaced table needs.</summary>
         [Fact]
         public void TheHandlersRunTheRowStepWhereTheseTestsRunIt()
         {
@@ -2382,33 +2387,40 @@ namespace PadForge.Tests
             int pasteFrom = At(paste, "var copiedFrom = InputService.ClipboardSlotLayout(ps, srcType, srcIsExtended);");
             int pasteWhole = At(paste, "bool copiesWhole = InputService.CopiesWhole(copiedFrom, targetLayout);");
             int pasteWire = At(paste, "var wire = InputService.WireMoveOf(copiedFrom, targetLayout);");
+            int pasteBefore = At(paste, "var layersBefore = PadForge.Views.PadPage.DeclaredLayers(padVm.PadIndex);");
             int rows = At(paste, "InputService.ApplySlotRowsFromClipboard(padVm.PadIndex, ps,");
             int layouts = At(paste, "srcType, srcIsExtended, InputService.SlotLayoutOf(padVm));");
             int shift = At(paste, "if (!string.IsNullOrEmpty(ps.SlotShiftActivatorsJson) && copiesWhole)");
+            int pasteDrop = At(paste, "PadForge.Views.PadPage.DropLeftoversOfNewLayers(padVm.PadIndex, layersBefore, _viewModel.Pads);");
             int menus = At(paste, "if (!string.IsNullOrEmpty(ps.SlotMenusJson) && copiesWhole)");
             int extras = At(paste, "InputService.ApplySlotSetExtrasJson(padVm.PadIndex, ps.SlotSetExtrasJson,");
             int extrasMove = At(paste, "copiesWhole, wire);");
             int tuning = At(paste, "_inputService.ApplyPadSettingToCurrentDeviceTranslated(");
             int tuningFrom = At(paste, "targetType, targetIsExtended, copiedFrom: copiedFrom);");
             int perDevice = At(paste, "srcType, srcIsExtended, targetType, targetIsExtended, copiedFrom);");
-            Assert.True(pasteFrom < pasteWhole && pasteWhole < pasteWire && pasteWire < rows && rows < layouts
-                && layouts < shift && shift < menus && menus < extras && extras < extrasMove && extrasMove < tuning
+            Assert.True(pasteFrom < pasteWhole && pasteWhole < pasteWire && pasteWire < pasteBefore
+                && pasteBefore < rows && rows < layouts && layouts < shift && shift < pasteDrop
+                && pasteDrop < menus && menus < extras && extras < extrasMove && extrasMove < tuning
                 && tuning < tuningFrom && tuningFrom < perDevice);
 
             string copyFrom = Between(window, "private void OnCopyFrom(", "internal static void ApplyCopyFromSettings(");
             int other = At(copyFrom, "bool otherSlot = srcEntry.SourceSlot >= 0 && srcEntry.SourceSlot != padVm.PadIndex;");
             int targetLayout = At(copyFrom, "var targetLayout = InputService.SlotLayoutOf(padVm);");
             int sourceLayout = At(copyFrom, "? InputService.SlotLayoutOf(_viewModel.Pads[srcEntry.SourceSlot])");
+            int copyBefore = At(copyFrom, "var layersBefore = PadForge.Views.PadPage.DeclaredLayers(padVm.PadIndex);");
             int choice = At(copyFrom, "if (otherSlot && InputService.CopiesWhole(sourceLayout, targetLayout))");
             int whole = At(copyFrom, "InputService.ReplaceSlotMappingSet(padVm.PadIndex, srcEntry.SourceSlot,");
             int wholeMove = At(copyFrom, "InputService.WireMoveOf(sourceLayout, targetLayout));");
             int translated = At(copyFrom, "InputService.TranslateSlotMappingSet(padVm.PadIndex, srcEntry.SourceSlot,");
             int translatedLayouts = At(copyFrom, "sourceLayout, targetLayout);");
+            int sameSlot = At(copyFrom, "InputService.ExtractDeviceScopedRowsForSlot(srcEntry.SourceSlot, srcEntry.InstanceGuid);");
+            int copyDrop = At(copyFrom, "PadForge.Views.PadPage.DropLeftoversOfNewLayers(padVm.PadIndex, layersBefore, _viewModel.Pads);");
             int apply = At(copyFrom, "ApplyCopyFromSettings(_inputService, _settingsService, padVm, srcEntry,");
             int applyFrom = At(copyFrom, "targetOutputType, targetIsExtended, targetDeviceOverride, otherSlot ? sourceLayout : null);");
-            Assert.True(other < targetLayout && targetLayout < sourceLayout && sourceLayout < choice && choice < whole
+            Assert.True(other < targetLayout && targetLayout < sourceLayout && sourceLayout < copyBefore
+                && copyBefore < choice && choice < whole
                 && whole < wholeMove && wholeMove < translated && translated < translatedLayouts
-                && translatedLayouts < apply && apply < applyFrom);
+                && translatedLayouts < sameSlot && sameSlot < copyDrop && copyDrop < apply && apply < applyFrom);
 
             string settings = Between(window, "internal static void ApplyCopyFromSettings(", "internal static string DescribeDriverFailure(");
             At(settings, "targetDeviceOverride, copiedFrom);");
@@ -2421,6 +2433,80 @@ namespace PadForge.Tests
             int swap = At(step, "else current.Rows = replaced;");
             int reset = At(step, "Common.Input.InputManager.ResetSourceKindRuntimeForSlot(padIndex);");
             Assert.True(owed < swap && swap < reset);
+        }
+
+        // A copied layer and what a layer gone before left.
+
+        private static readonly Guid OtherPad = new("c1055004-1111-2222-3333-444444444444");
+        private static readonly Guid OtherModel = new("c1055005-1111-2222-3333-444444444444");
+
+        /// <summary>The target slot has no Aim layer, and its devices keep
+        /// a gyro activation and key colors under Aim that a layer gone
+        /// before left there, as a delete in 6.1.1 or earlier did, and as a
+        /// paste of a slot without that layer still does on a device it
+        /// carries nothing for. The copy brings the source's Aim. A device
+        /// the copy carries settings for takes the source's. One it carries
+        /// none for, a second pad of another model the source slot lacks,
+        /// loses its leftover instead of handing it to the new layer, and
+        /// keeps its Base entry. Where the target had an Aim layer of its
+        /// own, that device's Aim entry belongs to a live layer and
+        /// stays.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        [InlineData(true, true)]
+        public void ACopiedLayerStartsWithoutTheLeftoversUnderItsName(bool copyFrom, bool targetHasAim)
+        {
+            const string SourceText = "Aim=Toggle,Any,Button 2";
+            const string LeftoverText = "Base=Hold,Any,Button 1;Aim=Hold,Any,Button 9";
+            const string LeftoverColors = "Base>k04=FF0000|Aim>k09=0000FF";
+            Arrange(Xbox, Xbox);
+            AddDevice(OtherPad, OtherModel, TargetSlot);
+            _input.RefreshDeviceList();
+            Select(SourceSlot, SourcePad);
+            Select(TargetSlot, TargetPad);
+            SettingsManager.SlotMappingSets[SourceSlot].ShiftActivators.Add(new ShiftActivator
+            {
+                DeviceGuid = SourcePad.ToString(), Descriptor = "Button 4", LayerMask = "Aim", LayerName = "Aim",
+            });
+            Reload(SourceSlot);
+            SettingsManager.FindSettingByInstanceGuidAndSlot(SourcePad, SourceSlot).GetPadSetting().GyroActivation = SourceText;
+            _vm.Pads[SourceSlot].GyroActivation = SourceText;
+            SettingsManager.FindSettingByInstanceGuidAndSlot(TargetPad, TargetSlot).GetPadSetting().GyroActivation = LeftoverText;
+            _vm.Pads[TargetSlot].GyroActivation = LeftoverText;
+            var other = SettingsManager.FindSettingByInstanceGuidAndSlot(OtherPad, TargetSlot).GetPadSetting();
+            other.GyroActivation = LeftoverText;
+            _vm.Pads[TargetSlot].EnsureDeviceSlotConfigsForMappedDevices();
+            var otherConfig = _vm.Pads[TargetSlot].PeekDeviceConfig(OtherPad);
+            otherConfig.KeyLighting = LeftoverColors;
+            if (targetHasAim)
+            {
+                SettingsManager.SlotMappingSets[TargetSlot].ShiftActivators.Add(new ShiftActivator
+                {
+                    DeviceGuid = TargetPad.ToString(), Descriptor = "Button 5", LayerMask = "Aim", LayerName = "Aim",
+                });
+                Reload(TargetSlot);
+            }
+
+            Transfer(copyFrom);
+            AutosavePush();
+
+            // Positive control: the layer landed, and the device the copy
+            // carries settings for took the source's under it.
+            Assert.Equal("Button 4", Assert.Single(SettingsManager.SlotMappingSets[TargetSlot].ShiftActivators).Descriptor);
+            Assert.Equal(SourceText,
+                SettingsManager.FindSettingByInstanceGuidAndSlot(TargetPad, TargetSlot).GetPadSetting().GyroActivation);
+            Assert.Equal(SourceText,
+                SettingsManager.FindSettingByInstanceGuidAndSlot(SourcePad, SourceSlot).GetPadSetting().GyroActivation);
+
+            if (targetHasAim)
+            {
+                Assert.Equal(LeftoverText, other.GyroActivation);
+                return;
+            }
+            Assert.Equal("Base=Hold,Any,Button 1", other.GyroActivation);
+            Assert.Null(PadForge.Common.Input.Peripherals.KeyLightingSettings.Parse(otherConfig.KeyLighting).LayerOf("Aim"));
         }
 
         // A slot with no device.

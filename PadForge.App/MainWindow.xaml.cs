@@ -8392,6 +8392,7 @@ namespace PadForge
                 var copiedFrom = InputService.ClipboardSlotLayout(ps, srcType, srcIsExtended);
                 bool copiesWhole = InputService.CopiesWhole(copiedFrom, targetLayout);
                 var wire = InputService.WireMoveOf(copiedFrom, targetLayout);
+                var layersBefore = PadForge.Views.PadPage.DeclaredLayers(padVm.PadIndex);
                 InputService.ApplySlotRowsFromClipboard(padVm.PadIndex, ps,
                     srcType, srcIsExtended, InputService.SlotLayoutOf(padVm));
 
@@ -8402,6 +8403,11 @@ namespace PadForge
                 {
                     InputService.ApplyShiftLayerSnapshotJson(padVm.PadIndex, ps.SlotShiftActivatorsJson);
                 }
+                // A pasted layer whose name the slot had no layer under starts
+                // without the gyro activation and key colors a layer gone
+                // before left there. The device settings below carry the
+                // pasted ones.
+                PadForge.Views.PadPage.DropLeftoversOfNewLayers(padVm.PadIndex, layersBefore, _viewModel.Pads);
 
                 // Restore the slot's menus after the row replace, same gate and
                 // ordering as the shift authoring above. Wiped otherwise: the
@@ -8964,6 +8970,7 @@ namespace PadForge
                 var sourceLayout = otherSlot && srcEntry.SourceSlot < _viewModel.Pads.Count
                     ? InputService.SlotLayoutOf(_viewModel.Pads[srcEntry.SourceSlot])
                     : new InputService.SlotLayout(srcEntry.OutputType, srcEntry.IsExtended);
+                var layersBefore = PadForge.Views.PadPage.DeclaredLayers(padVm.PadIndex);
                 if (otherSlot && InputService.CopiesWhole(sourceLayout, targetLayout))
                 {
                     InputService.ReplaceSlotMappingSet(padVm.PadIndex, srcEntry.SourceSlot,
@@ -8996,6 +9003,10 @@ namespace PadForge
                     srcEntry.PadSetting.DeviceScopedMultiSourceRows =
                         InputService.ExtractDeviceScopedRowsForSlot(srcEntry.SourceSlot, srcEntry.InstanceGuid);
                 }
+                // As a Paste does: a copied layer whose name this slot had no
+                // layer under starts without what a layer gone before left on
+                // its devices, before the copy writes the source's.
+                PadForge.Views.PadPage.DropLeftoversOfNewLayers(padVm.PadIndex, layersBefore, _viewModel.Pads);
 
                 // Pick the device on THIS slot that receives the per-device
                 // tuning copy (deadzones / sensitivity / FFB, plus the legacy

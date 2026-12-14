@@ -354,6 +354,45 @@ namespace PadForge.Tests
         private static void Pump(System.Windows.Window window)
             => window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
 
+        /// <summary>The Key Colors card colors Shift1 when it is renamed.
+        /// The card keeps no copy of the colors, and the tab rebuild moves
+        /// it to Base, since Shift1 is gone. Picked under its new name, the
+        /// layer shows the colors it had, and a color given there lands in
+        /// the renamed layer beside them.</summary>
+        [Fact]
+        public void Rename_WithTheKeyColorsCardOnTheLayer_KeepsItsColors()
+        {
+            var (vm, ss, set0, _) = Slots(new[] { Layer("Shift1") }, Array.Empty<ShiftActivator>());
+            var selected = Device(vm, 0, SelectedText, Colors, selected: true);
+            RebuildTabs(vm);
+            var pad = vm.Pads[0];
+            Assert.Same(selected.Config, pad.DeviceConfig);
+            var card = pad.KeyColors;
+            card.Attach(pad.DeviceConfig, new LightMap(new[]
+            {
+                new LightInfo(0, LightKind.Key, 0x04, LightKeySource.Device),
+                new LightInfo(1, LightKind.Key, 0x06, LightKeySource.Device),
+            }), pad.LayerTabs);
+            card.SelectedLayerMask = "Shift1";
+            card.SetSelection(new[] { 1 });
+            Assert.Equal("00FF00", card.PaintHex);
+
+            Rename(vm, ss, set0.ShiftActivators[0], "Aim");
+
+            // Positive control: the card lost Shift1 and shows Base, where
+            // the first light is red.
+            Assert.Equal("Base", card.SelectedLayerMask);
+            card.SetSelection(new[] { 0 });
+            Assert.Equal("FF0000", card.PaintHex);
+
+            card.SelectedLayerMask = "Aim";
+            card.SetSelection(new[] { 1 });
+            Assert.Equal("00FF00", card.PaintHex);
+            card.SetSelection(new[] { 0 });
+            card.ColorSelection(0x0000FF);
+            Assert.Equal("Base>k04=FF0000|Aim>k04=0000FF,k06=00FF00", selected.Config.KeyLighting);
+        }
+
         /// <summary>Add Layer under a name no layer on the slot has drops the
         /// settings a layer gone before left under it on the slot's devices,
         /// so the new layer starts as empty as its rows. Slot 1's live layer

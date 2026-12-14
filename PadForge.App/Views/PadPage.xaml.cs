@@ -6453,12 +6453,13 @@ namespace PadForge.Views
             if (_currentPadVm?.DeviceConfig is { } cfg)
             {
                 // RefreshMicLedDevices replaces the ItemsSource, which triggers a WPF
-                // Selector Reset: MicLedDeviceItem has reference equality, so the
-                // previously-selected item isn't found in the new list and the Selector
-                // pushes SelectedValue=null back through the TwoWay binding, ERASING the
-                // saved MicLedFollowDeviceId (the DS5 mic LED then stops following the
-                // endpoint). Capture and restore it across the refresh so a user who
-                // just opens the picker to look doesn't lose their saved device.
+                // Selector Reset. MicLedDeviceItem is equal by endpoint id, so a saved
+                // device that is still listed stays picked. One that is gone, such as an
+                // unplugged headset, is not in the new list, and the Selector pushes
+                // SelectedValue=null back through the TwoWay binding, ERASING the saved
+                // MicLedFollowDeviceId (the DS5 mic LED then follows no endpoint).
+                // Capture and restore it across the refresh so a user who just opens
+                // the picker to look doesn't lose their saved device.
                 var keep = cfg.MicLedFollowDeviceId;
                 cfg.RefreshMicLedDevices();
                 if (!string.IsNullOrEmpty(keep) && cfg.MicLedFollowDeviceId != keep)

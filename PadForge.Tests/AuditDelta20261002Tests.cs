@@ -440,6 +440,124 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>The same type step on the slot the Pad page is bound to,
+        /// which is always one of them: the page is made at launch and keeps
+        /// the last slot shown. Its Preset picker is bound as PadPage.xaml
+        /// binds it. The type step raises the new type's list first, the
+        /// picked profile leaves the picker, and WPF's Selector writes null
+        /// back to ProfileId before the default assignment runs. The setter
+        /// read that null as a live move off the default's wire: a Nintendo
+        /// slot translated the incoming set onto no wire and pruned the row
+        /// past the original's fourteen buttons, and a Nintendo or Extended
+        /// slot merged every slot's set, which stripped the sources of a
+        /// device the profile had not assigned yet. PlayStation and MIDI are
+        /// the controls: neither moved anything, and MIDI ends with no
+        /// profile.</summary>
+        [Theory]
+        [InlineData(VirtualControllerType.Nintendo)]
+        [InlineData(VirtualControllerType.Extended)]
+        [InlineData(VirtualControllerType.PlayStation)]
+        [InlineData(VirtualControllerType.Midi)]
+        public void ATypeChangeLeavesTheIncomingSetAloneUnderTheBoundPresetPicker(VirtualControllerType type)
+        {
+            SettingsPageTests.RunSta(() =>
+            {
+                var settings = SettingsManager.UserSettings;
+                var devices = SettingsManager.UserDevices;
+                var sets = SettingsManager.SlotMappingSets;
+                var created = SettingsManager.SlotCreated;
+                var hook = SettingsService.AfterMappingSetsRefreshed;
+                string stamp = SettingsManager.GetWireStamp(0);
+                System.Windows.Window window = null;
+                try
+                {
+                    SettingsManager.UserSettings = new SettingsCollection();
+                    SettingsManager.UserDevices = new DeviceCollection();
+                    SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+                    SettingsManager.SlotCreated = new bool[InputManager.MaxPads];
+                    SettingsManager.SlotCreated[0] = true;
+                    SettingsService.AfterMappingSetsRefreshed = null;
+                    string xbox = InputManager.GetDefaultProfileId(VirtualControllerType.Xbox);
+                    SettingsManager.StampNintendoWire(0, xbox);
+                    var vm = new PadViewModel(0) { ProfileId = xbox };
+
+                    var picker = new System.Windows.Controls.ComboBox
+                    {
+                        DataContext = vm, DisplayMemberPath = "Name", SelectedValuePath = "Id",
+                    };
+                    picker.SetBinding(System.Windows.Controls.ItemsControl.ItemsSourceProperty,
+                        new System.Windows.Data.Binding(nameof(PadViewModel.PresetChoices)));
+                    picker.SetBinding(System.Windows.Controls.Primitives.Selector.SelectedValueProperty,
+                        new System.Windows.Data.Binding(nameof(PadViewModel.ProfileId))
+                        {
+                            Mode = System.Windows.Data.BindingMode.TwoWay,
+                            UpdateSourceTrigger = System.Windows.Data.UpdateSourceTrigger.PropertyChanged,
+                        });
+                    window = new System.Windows.Window
+                    {
+                        Content = picker, Width = 260, Height = 60, ShowActivated = false, ShowInTaskbar = false,
+                        Left = -10000, Top = -10000, WindowStyle = System.Windows.WindowStyle.None,
+                    };
+                    window.Show();
+                    Pump(window);
+                    // The picker holds the slot's profile, so the type step
+                    // has a pick to take away.
+                    Assert.Equal(xbox, Assert.IsType<PadViewModel.PresetChoice>(picker.SelectedItem).Id);
+
+                    // The incoming set: a row past the original Pro
+                    // Controller's fourteen buttons, and a row of a device the
+                    // profile assigns after the type step.
+                    string incoming = Guid.NewGuid().ToString();
+                    var set = new MappingSet();
+                    set.Rows.Add(new MappingRow
+                    {
+                        Target = "RawBtn15", LayerMask = "Base",
+                        Sources = { new MappingSource { Kind = "Direct", Descriptor = "Button 3" } },
+                    });
+                    set.Rows.Add(new MappingRow
+                    {
+                        Target = "RawBtn0", LayerMask = "Base",
+                        Sources = { new MappingSource { Kind = "Direct", Descriptor = "Button 1", DeviceGuid = incoming } },
+                    });
+                    SettingsManager.SlotMappingSets[0] = set;
+
+                    var seen = new List<string>();
+                    vm.PropertyChanged += (_, e) =>
+                    {
+                        if (e.PropertyName == nameof(PadViewModel.ProfileId)) seen.Add(vm.ProfileId);
+                    };
+                    vm.OutputType = type;
+                    Pump(window);
+
+                    // The positive control: the picker wrote null, so the
+                    // setter had the null to read.
+                    Assert.Contains(null, seen);
+                    string fallback = InputManager.GetDefaultProfileId(type);
+                    Assert.Equal(fallback, seen[^1]);
+                    Assert.Equal(fallback, vm.ProfileId);
+                    Assert.Equal(fallback, picker.SelectedValue);
+                    Assert.Equal(fallback, SettingsManager.GetWireStamp(0));
+                    var rows = SettingsManager.SlotMappingSets[0].Rows;
+                    Assert.Equal(new[] { "RawBtn15", "RawBtn0" }, rows.Select(r => r.Target));
+                    Assert.Equal("Button 3", Assert.Single(rows[0].Sources).Descriptor);
+                    Assert.Equal(incoming, Assert.Single(rows[1].Sources).DeviceGuid);
+                }
+                finally
+                {
+                    window?.Close();
+                    SettingsManager.StampNintendoWire(0, stamp);
+                    SettingsService.AfterMappingSetsRefreshed = hook;
+                    SettingsManager.UserSettings = settings;
+                    SettingsManager.UserDevices = devices;
+                    SettingsManager.SlotMappingSets = sets;
+                    SettingsManager.SlotCreated = created;
+                }
+            });
+        }
+
+        private static void Pump(System.Windows.Window window)
+            => window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+
         /// <summary>A profile change on a slot whose stamp is unknown adopts
         /// the new profile and moves nothing, so the next change on the slot
         /// reads as the live change it is.</summary>

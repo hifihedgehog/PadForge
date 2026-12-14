@@ -258,9 +258,11 @@ namespace PadForge.ViewModels
                 if (SetProperty(ref _outputType, value))
                 {
                     // The new category's default owns the slot's wire from
-                    // here, stamped before anything below can run the
-                    // ProfileId setter (the default assignment, or the
-                    // profile picker's binding as its list changes). A type
+                    // here, stamped before the default assignment below runs
+                    // the ProfileId setter. On the slot the Pad page is bound
+                    // to, the Preset picker's binding runs it first, with
+                    // null, as the new list takes its pick away, and the
+                    // setter moves nothing for a null. A type
                     // change never carries mapping data onto a new wire: a
                     // user's change re-authors the slot for the new type
                     // first (ReAutoMapSlot), and load, profile apply and slot
@@ -372,7 +374,17 @@ namespace PadForge.ViewModels
                     //
                     // Read the stamp BEFORE translating, which overwrites it.
                     string fromWire = SettingsManager.GetWireStamp(PadIndex);
+                    // A null names no wire, so it moves nothing. The Preset
+                    // picker writes one whenever a list change takes its
+                    // pick away, and a type change raises the new type's
+                    // list before it assigns the new default. Read as a
+                    // move, that null pruned an incoming Nintendo set past
+                    // the original Pro Controller's fourteen buttons, and on
+                    // a Nintendo or Extended slot it merged the sets before
+                    // the profile had assigned their devices, which stripped
+                    // those devices' sources.
                     bool liveRetarget = !string.IsNullOrEmpty(fromWire)
+                        && !string.IsNullOrEmpty(value)
                         && !string.Equals(fromWire, value, System.StringComparison.OrdinalIgnoreCase);
                     // An unknown stamp adopts this profile and moves nothing,
                     // the contract SettingsManager documents for it. Without

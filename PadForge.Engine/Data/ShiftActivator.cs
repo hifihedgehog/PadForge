@@ -17,7 +17,7 @@ namespace PadForge.Engine.Data
     ///
     /// <para>
     /// v2/v3 extensions (<see cref="Kind"/>, <see cref="ChordSecondDescriptor"/>,
-    /// <see cref="AxisThreshold"/>, <see cref="JumpToLayer"/>, <see cref="DelayMs"/>,
+    /// <see cref="AxisThreshold"/>, <see cref="DelayMs"/>,
     /// <see cref="PostponeMapping"/>, <see cref="Color"/>) are serialized as
     /// optional attributes; v1 configs round-trip cleanly through them.
     /// </para>
@@ -36,9 +36,9 @@ namespace PadForge.Engine.Data
 
         /// <summary>Activation mode. <c>"Hold"</c> (default): layer is active
         /// while the input is engaged. <c>"Toggle"</c>: each press flips
-        /// engagement. <c>"Custom"</c> (v2): press triggers a transition to
-        /// <see cref="JumpToLayer"/>; layer stays until another transition
-        /// fires. <c>"Cycle"</c> (v3): press advances through an ordered list
+        /// engagement. <c>"Custom"</c> (shown as Latch, #119): a press engages
+        /// this activator's own layer and holds it, and a press again releases
+        /// it. <c>"Cycle"</c> (v3): press advances through an ordered list
         /// of layers. <c>"Sticky"</c> (v3): one-shot — engages on press,
         /// auto-releases after the next input fires on the engaged layer.
         /// Runtime state does not persist across app restart.</summary>
@@ -71,10 +71,6 @@ namespace PadForge.Engine.Data
         [XmlAttribute] public bool InheritUnmapped { get; set; } = false;
 
         // ── v2 fields (declared in v1 schema for forward-compat) ──
-
-        /// <summary>v2 Custom mode: layer to jump to on press. Empty
-        /// disables. Used only when <see cref="Mode"/> == <c>"Custom"</c>.</summary>
-        [XmlAttribute] public string JumpToLayer { get; set; } = "";
 
         /// <summary>v2 debounce: milliseconds the activator must remain
         /// engaged before the layer change fires. <c>0</c> = instant.</summary>

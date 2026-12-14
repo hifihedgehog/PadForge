@@ -7085,7 +7085,7 @@ namespace PadForge.SteamWorkshop.Translation
                     // The Jump_* mask is a merge placeholder only: paired
                     // same-input jumps become one Cycle, and any leftover is
                     // re-lowered by LowerUnmergedJumps (the runtime's Custom
-                    // mode latches LayerMask itself and ignores JumpToLayer,
+                    // mode latches its own LayerMask and has no jump target,
                     // so a persisted Jump_* mask would engage a rowless layer).
                     var jumpReq = new ActivatorRequest
                     {
@@ -8343,7 +8343,7 @@ namespace PadForge.SteamWorkshop.Translation
                 // one input differ in nothing else, so the second read as a
                 // duplicate and was dropped, which is the same class of loss
                 // the timing fields above were added to stop.
-                if (!seen.Add($"{req.LayerMask}|{req.Descriptor}|{req.GateDescriptor}|{req.Gate2Descriptor}|{req.Mode}|{req.JumpToLayer}|{req.CycleLayers}|{(req.AxisHalf ? 1 : 0)}{(req.AxisInvert ? 1 : 0)}|{req.DelayMs}|{req.ReleaseDelayMs}|{req.DoublePressMs}|{(req.FireOnRelease ? 1 : 0)}|{req.AxisThreshold.ToString("R", System.Globalization.CultureInfo.InvariantCulture)}")) continue;
+                if (!seen.Add($"{req.LayerMask}|{req.Descriptor}|{req.GateDescriptor}|{req.Gate2Descriptor}|{req.Mode}|{req.CycleLayers}|{(req.AxisHalf ? 1 : 0)}{(req.AxisInvert ? 1 : 0)}|{req.DelayMs}|{req.ReleaseDelayMs}|{req.DoublePressMs}|{(req.FireOnRelease ? 1 : 0)}|{req.AxisThreshold.ToString("R", System.Globalization.CultureInfo.InvariantCulture)}")) continue;
 
                 // Layer-gated macros are layer CONTENT too (v25,
                 // always_on_action): a set whose only authored binding is
@@ -8414,7 +8414,6 @@ namespace PadForge.SteamWorkshop.Translation
                     Mode = req.Mode,
                     LayerMask = req.LayerMask,
                     LayerName = req.LayerName,
-                    JumpToLayer = req.JumpToLayer,
                     InheritUnmapped = req.InheritUnmapped,
                     Kind = req.Kind,
                     // The second leg lands on the kind's own carrier: the
@@ -8464,8 +8463,8 @@ namespace PadForge.SteamWorkshop.Translation
 
         /// <summary>CHANGE_PRESET jumps left unmerged (no counterpart on the
         /// same input) can't keep the placeholder Jump_* mask: the runtime's
-        /// Custom mode latches the activator's OWN LayerMask and ignores
-        /// JumpToLayer (#119 retired the jump-to-target behavior), so the
+        /// Custom mode latches the activator's OWN LayerMask and has no jump
+        /// target (#119 retired the jump-to-target behavior), so the
         /// placeholder engaged a rowless layer and blanked the pad. A jump
         /// to a preset layer becomes a Latch of that layer (press again
         /// releases back to Base, the mode's own gesture). A lone jump to
@@ -8497,7 +8496,6 @@ namespace PadForge.SteamWorkshop.Translation
                 {
                     req.LayerMask = req.JumpToLayer;
                 }
-                req.JumpToLayer = "";
             }
         }
 
@@ -8603,7 +8601,6 @@ namespace PadForge.SteamWorkshop.Translation
         /// though only the first stop is the activator's own mask.</summary>
         private static bool ActivatorReachesLayer(ShiftActivator a, string layer)
             => a.LayerMask == layer
-            || a.JumpToLayer == layer
             || (!string.IsNullOrEmpty(a.CycleLayers)
                 && a.CycleLayers.Split('|', StringSplitOptions.RemoveEmptyEntries)
                     .Contains(layer, StringComparer.Ordinal));

@@ -7,7 +7,7 @@ namespace PadForge.SteamWorkshop.Tests
 {
     /// <summary>Translator v9 (audit 2026-07-16) contracts the corpus
     /// goldens don't pin: unmerged CHANGE_PRESET lowering (the runtime's
-    /// Custom mode latches LayerMask and ignores JumpToLayer),
+    /// Custom mode latches its own LayerMask),
     /// mouse_joystick as stick output (sc-controller's importer lowers the
     /// mode to ABS_RX/ABS_RY), stick-hosted diamond cells, the multi-pad
     /// center_trackpad skip, clamp-macro mouse_region dropped keys, and
@@ -81,7 +81,6 @@ namespace PadForge.SteamWorkshop.Tests
             var act = Assert.Single(p.KbmMappingSet.ShiftActivators);
             Assert.Equal("Custom", act.Mode);
             Assert.Equal("Layer_42_1", act.LayerMask);
-            Assert.Equal("", act.JumpToLayer); // runtime latches LayerMask, dialog shape
             Assert.Equal("Gamepad ButtonA", act.Descriptor);
             Assert.False(act.InheritUnmapped); // action sets replace
         }
@@ -103,7 +102,6 @@ namespace PadForge.SteamWorkshop.Tests
             Assert.Equal("Cycle", act.Mode);
             Assert.Equal("Layer_42_1", act.CycleLayers);
             Assert.True(act.CycleIncludeBase);
-            Assert.Equal("", act.JumpToLayer);
             Assert.Equal("Gamepad ButtonA", act.Descriptor);
         }
 

@@ -964,9 +964,6 @@ namespace PadForge.Views
             // spring to life if the user later switches the mode.
             string hostLayerMask = isPassive ? "" : (HostLayerCombo.SelectedValue as string ?? "");
 
-            // Latch (#119) has no jump target; it engages its own layer.
-            string jumpToLayer = "";
-
             string cycleLayers = "";
             // Only a Cycle activator carries a ring (audit 2026-07-25 round
             // four, R26). The list is merely HIDDEN when the mode is not
@@ -1008,7 +1005,6 @@ namespace PadForge.Views
                 ChordSecondDescriptor = isCycle ? "" : (chordSecond?.Descriptor ?? ""),
                 AxisThreshold = AxisThresholdSlider.Value,
                 HostLayerMask = hostLayerMask,
-                JumpToLayer = jumpToLayer,
                 CycleLayers = cycleLayers,
                 CyclePrevDeviceGuid = isCycle ? (chordSecond?.DeviceGuid ?? "") : "",
                 CyclePrevDescriptor = isCycle ? (chordSecond?.Descriptor ?? "") : "",

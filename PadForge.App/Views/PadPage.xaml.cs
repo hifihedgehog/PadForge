@@ -3552,7 +3552,6 @@ namespace PadForge.Views
                 || existing.ChordSecondDescriptor != replacement.ChordSecondDescriptor
                 || existing.AxisThreshold != replacement.AxisThreshold
                 || existing.HostLayerMask != replacement.HostLayerMask
-                || existing.JumpToLayer != replacement.JumpToLayer
                 || existing.CycleLayers != replacement.CycleLayers
                 || existing.CyclePrevDeviceGuid != replacement.CyclePrevDeviceGuid
                 || existing.CyclePrevDescriptor != replacement.CyclePrevDescriptor
@@ -3575,7 +3574,6 @@ namespace PadForge.Views
                 existing.ChordSecondDescriptor = replacement.ChordSecondDescriptor;
                 existing.AxisThreshold = replacement.AxisThreshold;
                 existing.HostLayerMask = replacement.HostLayerMask;
-                existing.JumpToLayer = replacement.JumpToLayer;
                 existing.CycleLayers = replacement.CycleLayers;
                 existing.CyclePrevDeviceGuid = replacement.CyclePrevDeviceGuid;
                 existing.CyclePrevDescriptor = replacement.CyclePrevDescriptor;
@@ -4075,6 +4073,8 @@ namespace PadForge.Views
                             mac.LayerMask = "";
                         }
                     }
+                    // Keep the menu's authored layer gate after deletion.
+                }
 
                 // The layer's gyro activation and key colors on this slot go
                 // with it, as its rows do. Left behind, a layer added later
@@ -4107,8 +4107,6 @@ namespace PadForge.Views
                                 cfg.KeyLighting = PadForge.Common.Input.Peripherals.KeyLightingSettings.Parse(cfg.KeyLighting)
                                     .WithoutLayer(mask).Format();
                     }
-                }
-                    // Keep the menu's authored layer gate after deletion.
                 }
             }
             finally
@@ -4229,11 +4227,13 @@ namespace PadForge.Views
                         // old mask would never open again.
                         foreach (var mn in set.Menus)
                             if (mn != null && string.Equals(mn.LayerMask, oldMask, StringComparison.Ordinal))
+                                mn.LayerMask = newMask;
+                    }
                     // An import's gyro activation that no device has taken yet.
                     set.WorkshopGyroActivation = PadForge.Engine.Data.GyroActivation.RenameLayer(
                         set.WorkshopGyroActivation, oldMask, newMask);
-                                mn.LayerMask = newMask;
-                    }
+                }
+            }
 
             // The settings keyed by the layer's mask follow it too: the Gyro
             // card's activation by layer on every device and on each pad's
@@ -4263,8 +4263,6 @@ namespace PadForge.Views
                     if (cfg != null)
                         cfg.KeyLighting = PadForge.Common.Input.Peripherals.KeyLightingSettings.Parse(cfg.KeyLighting)
                             .WithLayerRenamed(oldMask, newMask).Format();
-            }
-                }
             }
         }
 

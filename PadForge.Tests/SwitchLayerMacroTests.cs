@@ -2,6 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
+using System.Windows.Threading;
 using PadForge.Common.Input;
 using PadForge.Engine.Data;
 using PadForge.ViewModels;
@@ -159,6 +165,93 @@ namespace PadForge.Tests
             Assert.Equal("NewMask", mac.Actions[0].SwitchLayerMask);
         }
 
+        /// <summary>The step open in the macro editor, through a picker with
+        /// the editor's binding (PadPage.xaml, StepFieldsSwitchLayer):
+        /// SelectedValue two-way on SwitchLayerMask over the pad's
+        /// SwitchLayerChoices, by LayerMask. Deleting the step's layer takes
+        /// its entry out of that list, and WPF's Selector then clears the
+        /// picker and pushes null into the step. The setter read the null as
+        /// Base, so the open step became a jump to the base layer, while every
+        /// other step aimed at the deleted layer kept its mask and went inert.
+        /// The open step now goes inert with them.</summary>
+        [Fact]
+        public void AnOpenStep_KeepsItsTarget_WhenItsLayerIsDeleted()
+        {
+            RunSta(() =>
+            {
+                var (set, pad, step) = PadWithAStepOn("Shift1");
+                var (window, combo) = OpenPicker(pad, step);
+                try
+                {
+                    // Positive control: the picker shows the step's target.
+                    Assert.Equal("Shift1", combo.SelectedValue);
+
+                    // ConfirmAndDeleteLayer's order: the delete, then the tabs.
+                    PadForge.Views.PadPage.ExecuteLayerDelete(set, set.ShiftActivators[0], "Shift1", new[] { pad });
+                    pad.RebuildLayerTabs(set.ShiftActivators);
+                    Pump(window);
+
+                    // The picker lost its pick, as the editor's does, and the
+                    // step kept its target.
+                    Assert.Null(combo.SelectedItem);
+                    Assert.Equal("Shift1", step.SwitchLayerMask);
+                }
+                finally
+                {
+                    window.Close();
+                }
+            });
+        }
+
+        /// <summary>A rename changes the layer's mask, and the Shift Layer
+        /// window's OK rebuilds the layer lists before it retags the macros
+        /// (PadPage, round six R2). The open step's picker lost the old entry
+        /// first and wrote Base into the step, so the retag no longer found
+        /// the old mask on it and the step stayed on Base. The open step now
+        /// follows the rename like every other.</summary>
+        [Fact]
+        public void AnOpenStep_FollowsItsLayer_WhenTheLayerIsRenamed()
+        {
+            RunSta(() =>
+            {
+                var (set, pad, step) = PadWithAStepOn("Shift1");
+                var (window, combo) = OpenPicker(pad, step);
+                try
+                {
+                    Assert.Equal("Shift1", combo.SelectedValue);
+
+                    // The window derives the mask from the name. Its OK's
+                    // order: the activator takes the new mask, the tabs
+                    // rebuild, and the macros retag last.
+                    set.ShiftActivators[0].LayerMask = "Pit Stop";
+                    set.ShiftActivators[0].LayerName = "Pit Stop";
+                    pad.RebuildLayerTabs(set.ShiftActivators);
+                    PadForge.Views.PadPage.RetagMacrosEverywhere(new[] { pad }, "Shift1", "Pit Stop");
+                    Pump(window);
+
+                    Assert.Equal("Pit Stop", step.SwitchLayerMask);
+                    Assert.Equal("Pit Stop", combo.SelectedValue);
+                }
+                finally
+                {
+                    window.Close();
+                }
+            });
+        }
+
+        /// <summary>The setter's contract: a null is a picker artifact and
+        /// changes nothing, and an empty mask, which a settings file can
+        /// hold, still means Base.</summary>
+        [Fact]
+        public void SwitchLayerMask_IgnoresANullWrite_AndReadsEmptyAsBase()
+        {
+            var step = new MacroAction { Type = MacroActionType.SwitchLayer, SwitchLayerMask = "Shift2" };
+            step.SwitchLayerMask = null;   // what WPF's Selector pushes
+            Assert.Equal("Shift2", step.SwitchLayerMask);
+            step.SwitchLayerMask = "";
+            Assert.Equal("Base", step.SwitchLayerMask);
+        }
+
         /// <summary>Source contracts: the executor case resolves the slot
         /// through macro.PadIndex and calls the runtime helper, and the
         /// editor card binds the slot's switch targets, a list kept in place
@@ -245,6 +338,64 @@ namespace PadForge.Tests
             // The tick that used to undo it.
             Assert.Equal("Base", InputManager.ResolveActiveLayerMask(0, set, up, dev.ToString()));
             Assert.Equal("Base", InputManager.GetEngagedLayerMask(0, set));
+        }
+
+        private static (MappingSet Set, PadViewModel Pad, MacroAction Step) PadWithAStepOn(string mask)
+        {
+            SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+            var set = SetWithLayers("Shift1", "Shift2");
+            SettingsManager.SlotMappingSets[0] = set;
+            var pad = new PadViewModel(0);
+            pad.RebuildLayerTabs(set.ShiftActivators);
+            var step = new MacroAction { Type = MacroActionType.SwitchLayer, SwitchLayerMask = mask };
+            var mac = new MacroItem { Name = "jump" };
+            mac.Actions.Add(step);
+            pad.Macros.Add(mac);
+            return (set, pad, step);
+        }
+
+        /// <summary>The editor's picker for one step, in an off-screen
+        /// window, built the way PickerItemEqualityTests builds its pickers.
+        /// The editor reaches the same list through the page's
+        /// DataContext.</summary>
+        private static (Window Window, ComboBox Combo) OpenPicker(PadViewModel pad, MacroAction step)
+        {
+            var combo = new ComboBox
+            {
+                DataContext = step,
+                ItemsSource = pad.SwitchLayerChoices,
+                SelectedValuePath = nameof(ShiftLayerInfo.LayerMask),
+                DisplayMemberPath = nameof(ShiftLayerInfo.LayerName),
+            };
+            combo.SetBinding(Selector.SelectedValueProperty,
+                new Binding(nameof(MacroAction.SwitchLayerMask)) { Mode = BindingMode.TwoWay });
+            var window = new Window
+            {
+                Content = combo, Width = 260, Height = 60, ShowActivated = false, ShowInTaskbar = false,
+                Left = -10000, Top = -10000, WindowStyle = WindowStyle.None,
+            };
+            window.Show();
+            Pump(window);
+            return (window, combo);
+        }
+
+        private static void Pump(Window window)
+            => window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+
+        private static void RunSta(Action body)
+        {
+            Exception failure = null;
+            var t = new Thread(() =>
+            {
+                try { body(); }
+                catch (Exception ex) { failure = ex; }
+                finally { Dispatcher.CurrentDispatcher.InvokeShutdown(); }
+            });
+            t.SetApartmentState(ApartmentState.STA);
+            t.IsBackground = true;
+            t.Start();
+            Assert.True(t.Join(20000), "STA test body timed out");
+            if (failure != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
         }
 
         private static string RepoText(params string[] parts)

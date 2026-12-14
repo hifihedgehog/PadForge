@@ -6396,6 +6396,16 @@ namespace PadForge.ViewModels
             get => _switchLayerMask;
             set
             {
+                // A null write is a picker artifact, never a user choice, the
+                // same defense as MacroItem.LayerMask (audit 2026-07-25, C1).
+                // A layer delete or rename takes this step's target out of
+                // SwitchLayerChoices, and WPF's Selector then clears the open
+                // step's picker and pushes null here. Read as Base, that made
+                // the open step a jump to the base layer, where every other
+                // step aimed at a deleted layer goes inert, and a rename's
+                // retag no longer found the old mask on it. An empty mask, as
+                // a settings file can hold, still means Base.
+                if (value == null) return;
                 if (SetProperty(ref _switchLayerMask, string.IsNullOrEmpty(value) ? "Base" : value))
                     OnPropertyChanged(nameof(DisplayText));
             }

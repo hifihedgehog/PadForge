@@ -226,9 +226,11 @@ public sealed class LightbarPaletteLockTests
         Assert.True(held.Wait(5000));
         try
         {
-            var read = Task.Run(() => Rgb(Read(config, kind)));
-            Assert.True(read.Wait(2000), "the read waited on the palette lock");
-            Assert.Equal(Defaults, read.Result);
+            string seen = null;
+            var reader = new Thread(() => seen = Rgb(Read(config, kind))) { IsBackground = true };
+            reader.Start();
+            Assert.True(reader.Join(2000), "the read waited on the palette lock");
+            Assert.Equal(Defaults, seen);
         }
         finally
         {

@@ -27,6 +27,8 @@ namespace PadForge.ViewModels
         {
             HookPalette(_lightbarPalette);
             HookInputReactivePalette(_lightbarInputReactivePalette);
+            _lightbarPaletteCopy = _lightbarPalette.ToArray();
+            _lightbarInputReactivePaletteCopy = _lightbarInputReactivePalette.ToArray();
         }
 
         // Subscribe collection + per-item PropertyChanged so the
@@ -84,7 +86,7 @@ namespace PadForge.ViewModels
                             entry.PropertyChanged += OnPaletteEntryChanged;
                             _basePaletteEntriesHooked.Add(entry);
                         }
-                OnPropertyChanged(nameof(LightbarPalette));
+                NoteLightbarPaletteChange();
                 return;
             }
             if (e.OldItems != null)
@@ -101,7 +103,7 @@ namespace PadForge.ViewModels
                         add.PropertyChanged += OnPaletteEntryChanged;
                         _basePaletteEntriesHooked.Add(add);
                     }
-            OnPropertyChanged(nameof(LightbarPalette));
+            NoteLightbarPaletteChange();
         }
 
         private void OnPaletteEntryChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -1247,13 +1249,18 @@ namespace PadForge.ViewModels
         // user can add or remove entries from the Lighting group. Synth
         // iterates with idx % Count so any size from 1..N works.
         //
-        // Threading: the collection is mutated on the UI thread (palette
-        // commands) and read on the lighting timer thread (DrainInputPulses
-        // and Ds5EffectSynthesizer.PaletteAt). ObservableCollection<T> is
-        // not thread-safe, so timer-thread reads MUST go through
-        // SnapshotLightbarPalette() — calling .Count or indexing the live
-        // collection from off-thread can throw or read torn state during
-        // a concurrent UI add/remove.
+        // Threading: the collection is changed on the UI thread (palette
+        // commands, settings load) and read on the lighting timer thread
+        // (Ds5EffectSynthesizer's Color Cycle color) and the engine thread (a
+        // macro's palette step). ObservableCollection<T> is not thread-safe, so
+        // those reads go through SnapshotLightbarPalette(), the copy each
+        // finished change publishes, and never take the lock. A lighting pass
+        // reads the palette while it holds the device lock, and a change's
+        // notice starts a pass that takes the device lock. A read that waited
+        // on this lock while a change held it and waited on the device lock
+        // stopped both threads for good. So the writers change the list under
+        // the lock and announce the change after letting go of it: nothing
+        // waits on another lock while holding this one.
         private readonly object _lightbarPaletteLock = new();
         private ObservableCollection<LightbarPaletteEntry> _lightbarPalette
             = new ObservableCollection<LightbarPaletteEntry>
@@ -1263,6 +1270,13 @@ namespace PadForge.ViewModels
                 new LightbarPaletteEntry(0x00, 0x00, 0xFF),
                 new LightbarPaletteEntry(0xFF, 0xFF, 0x00),
             };
+        // The palette as its last finished change left it. The entries are the
+        // live ones, so a color edit shows in the next read without a republish.
+        private volatile LightbarPaletteEntry[] _lightbarPaletteCopy;
+        // Set while ChangeLightbarPalette runs a change under the lock. The
+        // collection handler then only notes the change, and the writer
+        // publishes and announces it once the change is whole.
+        private bool _lightbarPaletteChanging, _lightbarPaletteChanged;
         public ObservableCollection<LightbarPaletteEntry> LightbarPalette
         {
             get => _lightbarPalette;
@@ -1275,78 +1289,97 @@ namespace PadForge.ViewModels
                     UnhookPalette(_lightbarPalette);
                     _lightbarPalette = v;
                     HookPalette(_lightbarPalette);
+                    _lightbarPaletteCopy = v.ToArray();
                 }
                 OnPropertyChanged(nameof(LightbarPalette));
             }
         }
 
-        /// <summary>Thread-safe snapshot of the current palette colors.
-        /// Timer-thread consumers call this instead of touching
-        /// <see cref="LightbarPalette"/> directly so a concurrent UI-thread
-        /// Add / Remove / Clear can't tear the read.</summary>
-        public LightbarPaletteEntry[] SnapshotLightbarPalette()
-        {
-            lock (_lightbarPaletteLock)
-            {
-                return _lightbarPalette.ToArray();
-            }
-        }
+        /// <summary>The palette as its last finished change left it. Readers on
+        /// other threads call this instead of touching <see cref="LightbarPalette"/>.
+        /// It takes no lock, so a lighting pass that holds the device lock never
+        /// waits on a palette change. Every caller shares the array: read it,
+        /// never write into it.</summary>
+        public LightbarPaletteEntry[] SnapshotLightbarPalette() => _lightbarPaletteCopy;
 
-        /// <summary>Atomically replace the palette contents with a new set
-        /// of entries under the same lock the timer-thread snapshot uses.
-        /// Settings load drives this when restoring a saved config.</summary>
+        /// <summary>Replaces the palette's entries in one change. Settings load
+        /// drives this when restoring a saved config.</summary>
         public void ReplaceLightbarPalette(IEnumerable<LightbarPaletteEntry> entries)
+            => ChangeLightbarPalette(palette =>
+            {
+                palette.Clear();
+                if (entries != null)
+                    foreach (var e in entries)
+                        palette.Add(e);
+            });
+
+        /// <summary>Runs one change to the palette under the lock, publishes the
+        /// finished copy, and announces it after letting go of the lock, so the
+        /// pass the notice starts reads the whole change.</summary>
+        private void ChangeLightbarPalette(Action<ObservableCollection<LightbarPaletteEntry>> change)
         {
+            bool changed;
             lock (_lightbarPaletteLock)
             {
-                _lightbarPalette.Clear();
-                if (entries != null)
+                _lightbarPaletteChanging = true;
+                _lightbarPaletteChanged = false;
+                try { change(_lightbarPalette); }
+                finally
                 {
-                    foreach (var e in entries)
-                        _lightbarPalette.Add(e);
+                    _lightbarPaletteChanging = false;
+                    changed = _lightbarPaletteChanged;
+                    if (changed) _lightbarPaletteCopy = _lightbarPalette.ToArray();
                 }
             }
+            if (changed) OnPropertyChanged(nameof(LightbarPalette));
+        }
+
+        /// <summary>A change inside ChangeLightbarPalette waits for the writer to
+        /// announce it. One made on the collection by anything else is
+        /// published and announced here.</summary>
+        private void NoteLightbarPaletteChange()
+        {
+            if (_lightbarPaletteChanging) { _lightbarPaletteChanged = true; return; }
+            _lightbarPaletteCopy = _lightbarPalette.ToArray();
+            OnPropertyChanged(nameof(LightbarPalette));
         }
 
         public RelayCommand AddPaletteColorCommand =>
-            _addPalette ??= new RelayCommand(() =>
+            _addPalette ??= new RelayCommand(() => ChangeLightbarPalette(palette =>
             {
                 // Roll a fresh hue distinct from the last entry. Keeps the
                 // newly added swatch visually different from the one above
                 // so the user can immediately see it landed.
                 byte r = 0xFF, g = 0xFF, b = 0xFF;
-                lock (_lightbarPaletteLock)
+                if (palette.Count > 0)
                 {
-                    if (_lightbarPalette.Count > 0)
-                    {
-                        var last = _lightbarPalette[_lightbarPalette.Count - 1];
-                        if (last.R == 0xFF && last.G == 0x00 && last.B == 0x00) { r = 0x00; g = 0xFF; b = 0x00; }
-                        else if (last.R == 0x00 && last.G == 0xFF && last.B == 0x00) { r = 0x00; g = 0x00; b = 0xFF; }
-                        else if (last.R == 0x00 && last.G == 0x00 && last.B == 0xFF) { r = 0xFF; g = 0xFF; b = 0x00; }
-                        else { r = 0xFF; g = 0x00; b = 0x00; }
-                    }
-                    _lightbarPalette.Add(new LightbarPaletteEntry(r, g, b));
+                    var last = palette[palette.Count - 1];
+                    if (last.R == 0xFF && last.G == 0x00 && last.B == 0x00) { r = 0x00; g = 0xFF; b = 0x00; }
+                    else if (last.R == 0x00 && last.G == 0xFF && last.B == 0x00) { r = 0x00; g = 0x00; b = 0xFF; }
+                    else if (last.R == 0x00 && last.G == 0x00 && last.B == 0xFF) { r = 0xFF; g = 0xFF; b = 0x00; }
+                    else { r = 0xFF; g = 0x00; b = 0x00; }
                 }
-            });
+                palette.Add(new LightbarPaletteEntry(r, g, b));
+            }));
         private RelayCommand _addPalette;
 
         public RelayCommand<LightbarPaletteEntry> RemovePaletteColorCommand =>
             _removePalette ??= new RelayCommand<LightbarPaletteEntry>(entry =>
             {
                 if (entry == null) return;
-                lock (_lightbarPaletteLock)
+                ChangeLightbarPalette(palette =>
                 {
-                    if (_lightbarPalette.Count <= 1) return; // never let it go empty
-                    _lightbarPalette.Remove(entry);
-                }
+                    if (palette.Count > 1) palette.Remove(entry); // never let it go empty
+                });
             });
         private RelayCommand<LightbarPaletteEntry> _removePalette;
 
         // ── InputReactive = Cycle palette — SEPARATE from the ColorCycle palette above. ──
         // The base ColorCycle effect and the InputReactive Cycle overlay each step their own
         // palette. They were briefly wired to the one collection above, so editing one changed
-        // the other; that was never intended. Same threading contract: timer-thread reads go
-        // through SnapshotLightbarInputReactivePalette().
+        // the other; that was never intended. Same threading contract: other threads read
+        // SnapshotLightbarInputReactivePalette(), the copy each finished change publishes,
+        // and the writers announce a change after letting go of the lock.
         private readonly object _lightbarInputReactivePaletteLock = new();
         private ObservableCollection<LightbarPaletteEntry> _lightbarInputReactivePalette
             = new ObservableCollection<LightbarPaletteEntry>
@@ -1356,6 +1389,8 @@ namespace PadForge.ViewModels
                 new LightbarPaletteEntry(0x00, 0x00, 0xFF),
                 new LightbarPaletteEntry(0xFF, 0xFF, 0x00),
             };
+        private volatile LightbarPaletteEntry[] _lightbarInputReactivePaletteCopy;
+        private bool _inputReactivePaletteChanging, _inputReactivePaletteChanged;
         public ObservableCollection<LightbarPaletteEntry> LightbarInputReactivePalette
         {
             get => _lightbarInputReactivePalette;
@@ -1368,25 +1403,49 @@ namespace PadForge.ViewModels
                     UnhookInputReactivePalette(_lightbarInputReactivePalette);
                     _lightbarInputReactivePalette = v;
                     HookInputReactivePalette(_lightbarInputReactivePalette);
+                    _lightbarInputReactivePaletteCopy = v.ToArray();
                 }
                 OnPropertyChanged(nameof(LightbarInputReactivePalette));
             }
         }
 
-        public LightbarPaletteEntry[] SnapshotLightbarInputReactivePalette()
-        {
-            lock (_lightbarInputReactivePaletteLock)
-                return _lightbarInputReactivePalette.ToArray();
-        }
+        /// <summary>The twin of <see cref="SnapshotLightbarPalette"/>: no lock,
+        /// and every caller shares the array.</summary>
+        public LightbarPaletteEntry[] SnapshotLightbarInputReactivePalette() => _lightbarInputReactivePaletteCopy;
 
         public void ReplaceLightbarInputReactivePalette(IEnumerable<LightbarPaletteEntry> entries)
+            => ChangeInputReactivePalette(palette =>
+            {
+                palette.Clear();
+                if (entries != null)
+                    foreach (var e in entries) palette.Add(e);
+            });
+
+        /// <summary>The twin of <see cref="ChangeLightbarPalette"/>.</summary>
+        private void ChangeInputReactivePalette(Action<ObservableCollection<LightbarPaletteEntry>> change)
         {
+            bool changed;
             lock (_lightbarInputReactivePaletteLock)
             {
-                _lightbarInputReactivePalette.Clear();
-                if (entries != null)
-                    foreach (var e in entries) _lightbarInputReactivePalette.Add(e);
+                _inputReactivePaletteChanging = true;
+                _inputReactivePaletteChanged = false;
+                try { change(_lightbarInputReactivePalette); }
+                finally
+                {
+                    _inputReactivePaletteChanging = false;
+                    changed = _inputReactivePaletteChanged;
+                    if (changed) _lightbarInputReactivePaletteCopy = _lightbarInputReactivePalette.ToArray();
+                }
             }
+            if (changed) OnPropertyChanged(nameof(LightbarInputReactivePalette));
+        }
+
+        /// <summary>The twin of <see cref="NoteLightbarPaletteChange"/>.</summary>
+        private void NoteInputReactivePaletteChange()
+        {
+            if (_inputReactivePaletteChanging) { _inputReactivePaletteChanged = true; return; }
+            _lightbarInputReactivePaletteCopy = _lightbarInputReactivePalette.ToArray();
+            OnPropertyChanged(nameof(LightbarInputReactivePalette));
         }
 
         // Subscribed entries tracked explicitly because Clear() raises
@@ -1445,54 +1504,47 @@ namespace PadForge.ViewModels
                             _paletteEntriesHooked.Add(add);
                         }
             }
-            OnPropertyChanged(nameof(LightbarInputReactivePalette));
+            NoteInputReactivePaletteChange();
         }
         private void OnInputReactivePaletteEntryChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
             => OnPropertyChanged(nameof(LightbarInputReactivePalette));
 
         public RelayCommand AddInputReactivePaletteColorCommand =>
-            _addInputReactivePalette ??= new RelayCommand(() =>
+            _addInputReactivePalette ??= new RelayCommand(() => ChangeInputReactivePalette(palette =>
             {
                 byte r = 0xFF, g = 0xFF, b = 0xFF;
-                lock (_lightbarInputReactivePaletteLock)
+                if (palette.Count > 0)
                 {
-                    if (_lightbarInputReactivePalette.Count > 0)
-                    {
-                        var last = _lightbarInputReactivePalette[_lightbarInputReactivePalette.Count - 1];
-                        if (last.R == 0xFF && last.G == 0x00 && last.B == 0x00) { r = 0x00; g = 0xFF; b = 0x00; }
-                        else if (last.R == 0x00 && last.G == 0xFF && last.B == 0x00) { r = 0x00; g = 0x00; b = 0xFF; }
-                        else if (last.R == 0x00 && last.G == 0x00 && last.B == 0xFF) { r = 0xFF; g = 0xFF; b = 0x00; }
-                        else { r = 0xFF; g = 0x00; b = 0x00; }
-                    }
-                    _lightbarInputReactivePalette.Add(new LightbarPaletteEntry(r, g, b));
+                    var last = palette[palette.Count - 1];
+                    if (last.R == 0xFF && last.G == 0x00 && last.B == 0x00) { r = 0x00; g = 0xFF; b = 0x00; }
+                    else if (last.R == 0x00 && last.G == 0xFF && last.B == 0x00) { r = 0x00; g = 0x00; b = 0xFF; }
+                    else if (last.R == 0x00 && last.G == 0x00 && last.B == 0xFF) { r = 0xFF; g = 0xFF; b = 0x00; }
+                    else { r = 0xFF; g = 0x00; b = 0x00; }
                 }
-            });
+                palette.Add(new LightbarPaletteEntry(r, g, b));
+            }));
         private RelayCommand _addInputReactivePalette;
 
         public RelayCommand<LightbarPaletteEntry> RemoveInputReactivePaletteColorCommand =>
             _removeInputReactivePalette ??= new RelayCommand<LightbarPaletteEntry>(entry =>
             {
                 if (entry == null) return;
-                lock (_lightbarInputReactivePaletteLock)
+                ChangeInputReactivePalette(palette =>
                 {
-                    if (_lightbarInputReactivePalette.Count <= 1) return; // never let it go empty
-                    _lightbarInputReactivePalette.Remove(entry);
-                }
+                    if (palette.Count > 1) palette.Remove(entry); // never let it go empty
+                });
             });
         private RelayCommand<LightbarPaletteEntry> _removeInputReactivePalette;
 
         public RelayCommand ResetInputReactivePaletteCommand =>
-            _resetInputReactivePalette ??= new RelayCommand(() =>
+            _resetInputReactivePalette ??= new RelayCommand(() => ChangeInputReactivePalette(palette =>
             {
-                lock (_lightbarInputReactivePaletteLock)
-                {
-                    _lightbarInputReactivePalette.Clear();
-                    _lightbarInputReactivePalette.Add(new LightbarPaletteEntry(0xFF, 0x00, 0x00));
-                    _lightbarInputReactivePalette.Add(new LightbarPaletteEntry(0x00, 0xFF, 0x00));
-                    _lightbarInputReactivePalette.Add(new LightbarPaletteEntry(0x00, 0x00, 0xFF));
-                    _lightbarInputReactivePalette.Add(new LightbarPaletteEntry(0xFF, 0xFF, 0x00));
-                }
-            });
+                palette.Clear();
+                palette.Add(new LightbarPaletteEntry(0xFF, 0x00, 0x00));
+                palette.Add(new LightbarPaletteEntry(0x00, 0xFF, 0x00));
+                palette.Add(new LightbarPaletteEntry(0x00, 0x00, 0xFF));
+                palette.Add(new LightbarPaletteEntry(0xFF, 0xFF, 0x00));
+            }));
         private RelayCommand _resetInputReactivePalette;
 
         private int _lightbarInputHoldMs;
@@ -2021,17 +2073,14 @@ namespace PadForge.ViewModels
         private RelayCommand _resetAudCrossFade;
 
         public RelayCommand ResetPaletteCommand =>
-            _resetPalette ??= new RelayCommand(() =>
+            _resetPalette ??= new RelayCommand(() => ChangeLightbarPalette(palette =>
             {
-                lock (_lightbarPaletteLock)
-                {
-                    _lightbarPalette.Clear();
-                    _lightbarPalette.Add(new LightbarPaletteEntry(0xFF, 0x00, 0x00));
-                    _lightbarPalette.Add(new LightbarPaletteEntry(0x00, 0xFF, 0x00));
-                    _lightbarPalette.Add(new LightbarPaletteEntry(0x00, 0x00, 0xFF));
-                    _lightbarPalette.Add(new LightbarPaletteEntry(0xFF, 0xFF, 0x00));
-                }
-            });
+                palette.Clear();
+                palette.Add(new LightbarPaletteEntry(0xFF, 0x00, 0x00));
+                palette.Add(new LightbarPaletteEntry(0x00, 0xFF, 0x00));
+                palette.Add(new LightbarPaletteEntry(0x00, 0x00, 0xFF));
+                palette.Add(new LightbarPaletteEntry(0xFF, 0xFF, 0x00));
+            }));
         private RelayCommand _resetPalette;
     }
 

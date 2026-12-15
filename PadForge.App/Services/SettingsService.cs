@@ -3954,6 +3954,32 @@ namespace PadForge.Services
                     cfgData.ApplyOutputPortTo(cfg);
                     _mainVm.Pads[idx].RebuildMappings();
 
+                    // The saved descriptors are read under the settings lock
+                    // and put in the rows after it is let go. A row's notices
+                    // read the device list, and the device thread holds the
+                    // device lock while it takes the settings lock to rename
+                    // a device that came back under a new identity
+                    // (FindOrCreateUserDevice, MigrateUserSettingGuid).
+                    var saved = new List<(MappingItem Mapping, string Value, string NegValue)>();
+                    lock (SettingsManager.UserSettings.SyncRoot)
+                    {
+                        foreach (var us in SettingsManager.UserSettings.Items)
+                        {
+                            if (us.MapTo != idx) continue;
+                            var ps = us.GetPadSetting();
+                            if (ps == null) continue;
+                            foreach (var mapping in _mainVm.Pads[idx].Mappings)
+                            {
+                                string target = mapping.TargetSettingName;
+                                string neg = mapping.NegSettingName;
+                                saved.Add((mapping,
+                                    target.StartsWith("Midi", StringComparison.Ordinal) ? ps.GetMidiMapping(target) : string.Empty,
+                                    neg != null && neg.StartsWith("Midi", StringComparison.Ordinal) ? ps.GetMidiMapping(neg) : string.Empty));
+                            }
+                            break;
+                        }
+                    }
+
                     // A load, under the reload guard, so the grid's edit hooks
                     // never read the saved descriptors as the user's binding.
                     // Set after the rebuild, whose own refresh clears it.
@@ -3961,30 +3987,12 @@ namespace PadForge.Services
                     InputService.SuppressMappingEditPush = true;
                     try
                     {
-                        lock (SettingsManager.UserSettings.SyncRoot)
+                        foreach (var (mapping, value, negValue) in saved)
                         {
-                            foreach (var us in SettingsManager.UserSettings.Items)
-                            {
-                                if (us.MapTo != idx) continue;
-                                var ps = us.GetPadSetting();
-                                if (ps == null) continue;
-                                foreach (var mapping in _mainVm.Pads[idx].Mappings)
-                                {
-                                    string target = mapping.TargetSettingName;
-                                    string value = target.StartsWith("Midi", StringComparison.Ordinal)
-                                        ? ps.GetMidiMapping(target) : string.Empty;
-                                    if (!string.IsNullOrEmpty(value))
-                                        mapping.LoadDescriptor(value);
-                                    if (mapping.NegSettingName != null)
-                                    {
-                                        string negValue = mapping.NegSettingName.StartsWith("Midi", StringComparison.Ordinal)
-                                            ? ps.GetMidiMapping(mapping.NegSettingName) : string.Empty;
-                                        if (!string.IsNullOrEmpty(negValue))
-                                            mapping.LoadNegDescriptor(negValue);
-                                    }
-                                }
-                                break;
-                            }
+                            if (!string.IsNullOrEmpty(value))
+                                mapping.LoadDescriptor(value);
+                            if (!string.IsNullOrEmpty(negValue))
+                                mapping.LoadNegDescriptor(negValue);
                         }
                     }
                     finally { InputService.SuppressMappingEditPush = suppressed; }

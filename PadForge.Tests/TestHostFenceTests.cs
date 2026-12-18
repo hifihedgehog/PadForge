@@ -511,6 +511,7 @@ namespace PadForge.Tests
             // The logon task.
             new object[] { Startup, "private static void DeleteLegacyRunEntry()", "if (OffLimitsForTest) return;" },
             new object[] { Startup, "private static int RunSchtasks(string arguments)", "if (OffLimitsForTest) return -1;" },
+            new object[] { Startup, "private static void CreateScheduledTask()", "if (OffLimitsForTest) return;" },
 
             // The DualShock 3 drivers, the radio and the pairing records.
             new object[] { Ds3Driver, "public static bool EnsureInstalled(Action<string> log)", "if (OffLimitsForTest) return false;" },

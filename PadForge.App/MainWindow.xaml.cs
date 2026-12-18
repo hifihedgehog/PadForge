@@ -8071,8 +8071,26 @@ namespace PadForge
         //  System tray
         // ─────────────────────────────────────────────
 
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private static extern uint RegisterWindowMessage(string lpString);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool ChangeWindowMessageFilter(uint message, uint dwFlag);
+
+        private const uint MSGFLT_ADD = 1;
+
         private void SetupNotifyIcon()
         {
+            // Explorer sends "TaskbarCreated" to every top-level window when its
+            // taskbar comes up, at sign-in and after Explorer restarts, and the
+            // tray icon adds itself again on it (WinForms NotifyIcon,
+            // WmTaskbarCreated). Explorer runs without administrator rights and
+            // PadForge with them, so Windows keeps that message out until it is
+            // let through (UIPI). Without it, an icon added before the taskbar
+            // is up, which a start at sign-in can do, never shows. Only this
+            // message is let through, to every window of the process, as
+            // AutoHotkey lets WM_CANCELMODE through (AutoHotkey.cpp).
+            ChangeWindowMessageFilter(RegisterWindowMessage("TaskbarCreated"), MSGFLT_ADD);
             _notifyIcon = new System.Windows.Forms.NotifyIcon();
             _notifyIcon.Text = Strings.Instance.Common_PadForge;
 

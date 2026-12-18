@@ -53,6 +53,15 @@ PadForge is for sim racers running wheels in games that only understand Xbox con
 </p>
 
 <details>
+<summary><b>New in 6.1.4:</b> Start at Login starts PadForge on battery too, keeps it running, and brings its tray icon back after sign-in</summary>
+
+- Start at Login now starts PadForge when the PC runs on battery. Windows no longer stops it when the PC goes on battery or after 72 hours, and it runs at normal priority in its own folder.
+- The tray icon now comes back when the taskbar appears after PadForge has started, at sign-in or after Explorer restarts. Before, a PadForge started to the tray at sign-in could run with no icon.
+- With Start at Login already on, the first start of 6.1.4 updates the sign-in task.
+
+</details>
+
+<details>
 <summary><b>New in 6.1.3:</b> changing a lighting palette while Color Cycle runs, and loading saved MIDI mappings while a controller reconnects, no longer hang PadForge</summary>
 
 - Pressing Reset Palette, or adding or removing a color, while Color Cycle ran could hang PadForge. The palette change and the lighting pass each waited for the other. The Input Reactive palette had the same fault.

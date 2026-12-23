@@ -7742,18 +7742,20 @@ namespace PadForge.Common.Input
             if (wake) MouseWorkSignal.Set();
         }
 
+        /// <summary>Windows has 65,536 steps across the desktop, however wide it
+        /// is. The one in a pixel's middle never lands on its
+        /// neighbor.</summary>
+        internal static int StepOf(int pixel, int length) => (int)((2L * pixel + 1) * 65536 / (2L * length));
+
         /// <summary>Puts the pointer on a pixel of the desktop, in order with
         /// the keys and the clicks: after the motion made before, ahead of what
         /// follows. A place that still waits when the next one comes is left
         /// out.</summary>
-        /// <param name="desktop">The rectangle around all displays. Windows has
-        /// 65,536 steps across it, and the one in a pixel's middle never lands
-        /// on its neighbor.</param>
+        /// <param name="desktop">The rectangle around all displays.</param>
         internal static void QueueMouseMoveTo(int x, int y, System.Windows.Int32Rect desktop, OutputCause cause)
         {
             const uint flags = MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK;
-            static int Step(int pixel, int length) => (int)((2L * pixel + 1) * 65536 / (2L * length));
-            var e = MouseOutput(Step(x - desktop.X, desktop.Width), Step(y - desktop.Y, desktop.Height), 0, flags);
+            var e = MouseOutput(StepOf(x - desktop.X, desktop.Width), StepOf(y - desktop.Y, desktop.Height), 0, flags);
             bool wake;
             lock (_injectQueueLock)
             {

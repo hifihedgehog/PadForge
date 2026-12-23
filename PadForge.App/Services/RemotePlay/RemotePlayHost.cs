@@ -41,17 +41,21 @@ namespace PadForge.Services.RemotePlay
         /// <param name="sound">Test seam: what opens the PC's sound.</param>
         /// <param name="touches">Test seam: what touches the PC's
         /// screen.</param>
+        /// <param name="desktop">Test seam: what Windows says of the
+        /// desktop.</param>
         internal RemotePlayHost(RemotePlaySessions sessions, Func<IReadOnlyList<RemotePlayDisplay>> displays = null, Action<string, StreamViewer> watch = null,
-            Func<ISoundCapture> sound = null, TouchOutput touches = null)
+            Func<ISoundCapture> sound = null, TouchOutput touches = null, RemotePlayDesktop desktop = null)
         {
             _sessions = sessions ?? throw new ArgumentNullException(nameof(sessions));
             _displays = displays ?? Attached;
             _watch = watch ?? Watch;
             _sound = new PcSound(sound);
             Touches = touches ?? TouchOutput.Shared;
+            Desktop = desktop ?? new RemotePlayDesktop();
         }
 
         internal TouchOutput Touches { get; }
+        internal RemotePlayDesktop Desktop { get; }
 
         /// <summary>Raised with the picture's port when another program or
         /// Windows holds it, and with 0 once a port opened. On the thread that
@@ -94,11 +98,12 @@ namespace PadForge.Services.RemotePlay
 
         /// <summary>The stream of a device over one way to it. The sessions
         /// hear when it can show nothing, and the device when Windows keeps the
-        /// desktop to itself.</summary>
+        /// desktop to itself or a program hides the pointer.</summary>
         internal RemotePlayStream Make(RemotePlayLine line, IRtpPath path, Action hangUp, MediaPlan plan, string profile, int width, int height, int fps)
         {
             var stream = new RemotePlayStream(this, path, hangUp, plan, profile, width, height, fps) { Held = line.Tell };
             stream.Failed = why => _sessions.End(stream, why);
+            stream.Input.PointerSeen = line.Tell;
             return stream;
         }
 

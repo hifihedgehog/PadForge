@@ -104,9 +104,15 @@ namespace PadForge.Services.RemotePlay
     /// one since drops the answer.</param>
     internal sealed record RemotePlayAnswer(int Turn, string Sdp);
 
+    /// <summary>This PC's pointer, as a device hears of it.</summary>
+    /// <param name="Shown">False while a program hides it.</param>
+    /// <param name="At">Its place in the device's picture, from 0 to 65535 each
+    /// way, or null while it is not there.</param>
+    internal readonly record struct RemotePlayPointer(bool Shown, (int X, int Y)? At);
+
     /// <summary>One thing a device is told: it waits, it may watch, how its
-    /// connection is made, that the picture stands still, or that it ended and
-    /// why.</summary>
+    /// connection is made, that the picture stands still, where the pointer is,
+    /// or that it ended and why.</summary>
     /// <param name="Left">How long a card still waits, how long to wait
     /// before asking again, or how long a pause lasts.</param>
     /// <param name="Resume">The token that brings its session, or its card,
@@ -119,8 +125,11 @@ namespace PadForge.Services.RemotePlay
     /// it.</param>
     /// <param name="Input">Whether it may control this PC. Null says nothing
     /// about it.</param>
+    /// <param name="Pointer">This PC's pointer. Null says nothing about
+    /// it.</param>
     internal sealed record RemotePlayNews(RemotePlayState? State, RemotePlayEnd? End, TimeSpan Left,
-        string Resume = null, string Pad = null, RemotePlayView View = null, RemotePlayAnswer Answer = null, bool? Held = null, bool? Input = null);
+        string Resume = null, string Pad = null, RemotePlayView View = null, RemotePlayAnswer Answer = null, bool? Held = null, bool? Input = null,
+        RemotePlayPointer? Pointer = null);
 
     /// <summary>One connection of a device. The news comes in the order it
     /// happened, and the last of it says how it ended.</summary>
@@ -128,7 +137,7 @@ namespace PadForge.Services.RemotePlay
     {
         private readonly Channel<RemotePlayNews> _news =
             Channel.CreateUnbounded<RemotePlayNews>(new UnboundedChannelOptions { SingleReader = true });
-        private bool _held;
+        private bool _held, _hidden;
 
         internal ChannelReader<RemotePlayNews> News => _news.Reader;
 
@@ -155,6 +164,16 @@ namespace PadForge.Services.RemotePlay
             if (held == _held) return;
             _held = held;
             _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Held: held));
+        }
+
+        /// <summary>Says whether this PC shows its pointer: when the device
+        /// asks, and once for each change. Until it hears otherwise a device
+        /// takes the pointer for shown.</summary>
+        internal void Tell(RemotePlayPointer pointer, bool asked)
+        {
+            if (!asked && pointer.Shown != _hidden) return;
+            _hidden = !pointer.Shown;
+            _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Pointer: pointer));
         }
 
         /// <summary>Says that the user lets the device control this PC, or no

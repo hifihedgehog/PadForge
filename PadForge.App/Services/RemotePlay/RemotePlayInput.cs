@@ -25,8 +25,10 @@ namespace PadForge.Services.RemotePlay
 
         /// <summary>A mouse moves up to 1,000 times a second, and a display
         /// changes its size when a game starts. So Windows is asked where the
-        /// display is while the mouse moves, and no more often than
-        /// this.</summary>
+        /// display is while the mouse moves, and no more often than this. While
+        /// the mouse only says how far it went, the same goes for the pointer. A
+        /// place has to know of it each time, and that takes Windows a
+        /// microsecond.</summary>
         internal static readonly TimeSpan BetweenLooks = TimeSpan.FromMilliseconds(50);
 
         /// <summary>While so many events wait for Windows, a device adds none but
@@ -54,6 +56,11 @@ namespace PadForge.Services.RemotePlay
         /// meanwhile.</summary>
         private readonly List<(PlayInputEvent Down, Action<bool> Press)> _held = new();
         private bool _on, _over;
+
+        /// <summary>Tells the device whether this PC shows its pointer, and
+        /// where. True when it has asked. Called at mouse messages with a lock
+        /// held, so it does not wait.</summary>
+        internal Action<RemotePlayPointer, bool> PointerSeen;
 
         /// <param name="touch">What touches the screen.</param>
         /// <param name="desktop">Test seam: what Windows says of the
@@ -134,9 +141,10 @@ namespace PadForge.Services.RemotePlay
         {
             lock (_gate)
             {
-                if (!Counts || !HasRoom) return;
+                if (!Counts) return;
                 Look();
-                if (_bounds.HasArea && _whole.HasArea)
+                // A game that hides the pointer keeps it in the middle, and turns its view by how far it got away from there.
+                if (SeePointer(false) && HasRoom && _bounds.HasArea && _whole.HasArea)
                     InputManager.QueueMouseMoveTo(Place(x, _bounds.X, _bounds.Width), Place(y, _bounds.Y, _bounds.Height), _whole, _cause);
             }
         }
@@ -144,18 +152,45 @@ namespace PadForge.Services.RemotePlay
         public void Move(int dx, int dy)
         {
             lock (_gate)
-                if (Counts) InputManager.AccumulateMouseMoveInput(dx, dy, _cause);
+            {
+                if (!Counts) return;
+                if (Look()) SeePointer(false);
+                InputManager.AccumulateMouseMoveInput(dx, dy, _cause);
+            }
+        }
+
+        /// <summary>The device asks whether this PC shows its pointer.</summary>
+        internal void AskPointer()
+        {
+            lock (_gate)
+            {
+                if (!Counts) return;
+                Look();
+                SeePointer(true);
+            }
         }
 
         /// <summary>Asks Windows where the display is, unless it did so a moment
-        /// ago.</summary>
-        private void Look()
+        /// ago. True when it asked.</summary>
+        private bool Look()
         {
             long now = _time.GetTimestamp();
-            if (_looked is { } last && _time.GetElapsedTime(last, now) < BetweenLooks) return;
+            if (_looked is { } last && _time.GetElapsedTime(last, now) < BetweenLooks) return false;
             _looked = now;
             _bounds = _desktop.BoundsOf(_display);
             _whole = _desktop.Whole;
+            return true;
+        }
+
+        /// <summary>Asks Windows for its pointer and passes it on. True while no
+        /// program hides it.</summary>
+        private bool SeePointer(bool asked)
+        {
+            var (shown, at) = _desktop.Pointer;
+            (int, int)? place = at is { } p && p.X >= _bounds.X && p.X - _bounds.X < _bounds.Width && p.Y >= _bounds.Y && p.Y - _bounds.Y < _bounds.Height
+                ? (InputManager.StepOf(p.X - _bounds.X, _bounds.Width), InputManager.StepOf(p.Y - _bounds.Y, _bounds.Height)) : null;
+            PointerSeen?.Invoke(new RemotePlayPointer(shown, place), asked);
+            return shown;
         }
 
         private const uint MOUSEEVENTF_LEFTDOWN = 0x0002, MOUSEEVENTF_RIGHTDOWN = 0x0008, MOUSEEVENTF_MIDDLEDOWN = 0x0020, MOUSEEVENTF_XDOWN = 0x0080;

@@ -484,6 +484,40 @@ namespace PadForge.Tests
             Assert.Equal($"0 cancel {at.X},{at.Y}", screen.Next());
         }
 
+        /// <summary>The page asks whether the PC shows its pointer, once it has a
+        /// picture. It hears by itself when a game has hidden it, at the next
+        /// place its mouse goes to.</summary>
+        [Fact]
+        public async Task ThePage_HearsWhetherThePcShowsItsPointer()
+        {
+            var desk = new Desk();
+            using var run = new Run(ServedPages.Play, desktop: desk);
+            using var page = await run.Open("/play/socket", WebSecrets.New());
+            await Say(page, """{"type":"ask"}""");
+            await Hear(page);
+            run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: true, remember: false, input: true);
+            Assert.Equal("choices", Text((await Hear(page), await Hear(page)).Item2, "type"));
+            await Say(page, """{"type":"pointer"}""");
+            using var browser = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            await Offer(page, 1, browser.Offer);
+            Assert.Equal("answer", Text(await Hear(page), "type"));
+
+            await Say(page, """{"type":"pointer"}""");
+            Assert.Equal("""{"type":"pointer","shown":true,"x":49184,"y":16416}""", (await Hear(page)).GetRawText());
+            desk.Arrow = (false, null);
+            await Say(page, """{"type":"mouse","x":5,"y":5}""");
+            Assert.Equal("""{"type":"pointer","shown":false}""", (await Hear(page)).GetRawText());
+        }
+
+        /// <summary>A desktop of one display, on which a test hides the
+        /// pointer.</summary>
+        private sealed class Desk : RemotePlayDesktop
+        {
+            public (bool Shown, (int X, int Y)? At) Arrow = (true, (750, 250));
+            internal override System.Windows.Int32Rect BoundsOf(string display) => new(0, 0, 1000, 1000);
+            internal override (bool Shown, (int X, int Y)? At) Pointer => Arrow;
+        }
+
         /// <summary>A browser that closes its connection may come back with
         /// another offer, so the talk goes on. The page's line may drop and the
         /// picture plays on.</summary>
@@ -685,10 +719,11 @@ namespace PadForge.Tests
             public readonly string Main, Plain;
             public readonly int Port;
 
-            public Run(ServedPages pages, bool plain = false, PadForge.Common.Input.TouchOutput touches = null)
+            public Run(ServedPages pages, bool plain = false, PadForge.Common.Input.TouchOutput touches = null, RemotePlayDesktop desktop = null)
             {
                 var rng = new Random();
-                var play = new RemotePlayWeb(Sessions, new RemotePlayHost(Sessions, () => s_displays, (display, viewer) => Watched.Enqueue((display, viewer)), touches: touches));
+                var play = new RemotePlayWeb(Sessions, new RemotePlayHost(Sessions, () => s_displays, (display, viewer) => Watched.Enqueue((display, viewer)),
+                    touches: touches, desktop: desktop));
                 for (int attempt = 0; attempt < 10; attempt++)
                 {
                     int port = Port = 20000 + rng.Next(20000);

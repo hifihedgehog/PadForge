@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows;
 using PadForge.Common.Input;
 using PadForge.Engine.RemotePlay;
@@ -31,8 +32,11 @@ namespace PadForge.Tests
             /// keys at places.</summary>
             public readonly Dictionary<char, short> Keys = new();
             public readonly Dictionary<ushort, ushort> Places = new();
-            /// <summary>How often it was asked where a display is.</summary>
-            public int Looks;
+            /// <summary>Whether the pointer shows, and where it is.</summary>
+            public (bool Shown, (int X, int Y)? At) Arrow = (true, (0, 0));
+            /// <summary>How often it was asked where a display is, and for the
+            /// pointer.</summary>
+            public int Looks, Glances;
 
             internal override Int32Rect BoundsOf(string display)
             {
@@ -42,6 +46,7 @@ namespace PadForge.Tests
 
             internal override Int32Rect Whole => new(-2560, -300, 4480, 1440);
             internal override bool ButtonsSwapped => Swapped;
+            internal override (bool Shown, (int X, int Y)? At) Pointer { get { Glances++; return Arrow; } }
             internal override short KeyOf(char character) => Keys.GetValueOrDefault(character, (short)-1);
             internal override ushort KeyAt(ushort place) => Places.GetValueOrDefault(place);
         }
@@ -52,6 +57,7 @@ namespace PadForge.Tests
             public readonly TouchedScreen Screen = new();
             public readonly TurnedClock Clock = new();
             public readonly Desk Desk = new();
+            public readonly RemotePlayLine Line = new();
             public readonly RemotePlayInput Input;
             private readonly List<InputManager.InjectedEvent> _sent = new();
 
@@ -65,7 +71,7 @@ namespace PadForge.Tests
             /// <summary>One more device that sees the main display.</summary>
             public RemotePlayInput Another()
             {
-                var input = new RemotePlayInput(Screen.Touches, Desk, Clock);
+                var input = new RemotePlayInput(Screen.Touches, Desk, Clock) { PointerSeen = Line.Tell };
                 input.Show(Main);
                 input.On = true;
                 return input;
@@ -114,6 +120,16 @@ namespace PadForge.Tests
                     _sent.Clear();
                     return words;
                 }
+            }
+
+            /// <summary>What the device has heard of the pointer since it was
+            /// asked last.</summary>
+            public string Told()
+            {
+                var words = new List<string>();
+                while (Line.News.TryRead(out var news))
+                    words.Add((news.Pointer.Value.Shown ? "shown" : "hidden") + (news.Pointer.Value.At is { } at ? $" {at.X},{at.Y}" : ""));
+                return string.Join(" | ", words);
             }
 
             private string Word(InputManager.InjectedEvent e)
@@ -272,6 +288,112 @@ namespace PadForge.Tests
                 rig.Button(number, false);
             }
             Assert.Equal(sent, rig.Sent());
+        }
+
+        // ─────────────────────────────────────────────
+        //  Whether this PC shows its pointer
+        // ─────────────────────────────────────────────
+
+        /// <summary>Each question has its answer, also when it is the same one.
+        /// The pointer's place is counted in the device's picture, so that a
+        /// mouse that goes there leaves the pointer on its pixel. On another
+        /// display it has none, and neither has one that Windows says nothing
+        /// about.</summary>
+        [Theory]
+        [InlineData(true, 1919, 270, "shown 65518,16414")]
+        [InlineData(false, 0, 1079, "hidden 17,65505")]
+        [InlineData(true, 1920, 0, "shown")]
+        [InlineData(true, -1, 0, "shown")]
+        [InlineData(false, 0, 1080, "hidden")]
+        [InlineData(true, null, null, "shown")]
+        public void AQuestionForThePointer_IsAnsweredEachTime(bool shown, int? x, int? y, string told)
+        {
+            using var rig = new Rig();
+            rig.Desk.Arrow = (shown, x is { } atX && y is { } atY ? (atX, atY) : null);
+            rig.Input.AskPointer();
+            rig.Input.AskPointer();
+            Assert.Equal(told + " | " + told, rig.Told());
+
+            string[] parts = told.Split(' ', ',');
+            if (parts.Length == 1) return;
+            rig.Desk.Arrow = (true, null);
+            rig.Input.Point(int.Parse(parts[1]), int.Parse(parts[2]));
+            Assert.Equal($"at {x},{y}", rig.Sent());
+        }
+
+        /// <summary>A game hides the pointer, keeps it in the middle, and turns
+        /// its view by how far it got away from there. So a place that comes
+        /// then is left out, and the device hears of it right then, without a
+        /// question. How far its mouse goes counts, and so does a click. Once the
+        /// pointer shows again, a place counts too.</summary>
+        [Fact]
+        public void WhileAGameHidesThePointer_NoPlaceMovesIt()
+        {
+            using var rig = new Rig();
+            rig.Input.Point(0, 0);
+            Assert.Equal(("at 0,0", ""), (rig.Sent(), rig.Told()));
+            rig.Desk.Arrow = (false, (960, 540));
+            for (int i = 0; i < 3; i++) rig.Input.Point(65535, 0);
+            rig.Button(1, true);
+            rig.Input.Move(3, 4);
+            rig.Button(1, false);
+            Assert.Equal(("left+ by 3,4 left-", "hidden 32785,32798"), (rig.Sent(), rig.Told()));
+
+            // Its picture got another connection meanwhile. The device still knows.
+            using var next = rig.Another();
+            next.Point(65535, 0);
+            Assert.Equal(("", ""), (rig.Sent(), rig.Told()));
+            rig.Desk.Arrow = (true, (960, 540));
+            next.Point(65535, 0);
+            Assert.Equal(("at 1919,0", "shown 32785,32798"), (rig.Sent(), rig.Told()));
+        }
+
+        /// <summary>While a mouse says how far it goes, Windows is asked for the
+        /// pointer 20 times a second at most. The answer is compared with what
+        /// the device heard last. So a change between two looks is told with the
+        /// next one, however long the mouse rested.</summary>
+        [Fact]
+        public void APointerThatShowsAgain_IsToldWithTheNextMotion()
+        {
+            using var rig = new Rig();
+            (int, string) After(double seconds)
+            {
+                rig.Clock.Turn(seconds);
+                rig.Input.Move(1, 1);
+                return (rig.Desk.Glances, rig.Told());
+            }
+            Assert.Equal((1, ""), After(0));
+            rig.Desk.Arrow = (false, null);
+            Assert.Equal((1, ""), After(0.049));
+            Assert.Equal((2, "hidden"), After(0.001));
+            Assert.Equal((3, ""), After(0.05));
+            rig.Desk.Arrow = (true, null);
+            Assert.Equal((3, ""), After(0.01));
+            Assert.Equal((4, "shown"), After(60));
+        }
+
+        /// <summary>A program hides the pointer by a count, or by taking its
+        /// shape away. After a touch, and on a PC without a mouse, Windows draws
+        /// none by itself. If that counted as hidden, a click on the desktop
+        /// would lock the mouse of the browser that watches.</summary>
+        [Theory]
+        [InlineData(1, 65539, true, true)]
+        [InlineData(0, 65539, true, false)]
+        [InlineData(1, 0, true, false)]
+        [InlineData(2, 65539, true, true)]
+        [InlineData(2, 0, true, true)]
+        [InlineData(0, 65539, false, true)]
+        [InlineData(0, 0, false, true)]
+        public void OnlyAProgram_HidesThePointer(int flags, int shape, bool hasMouse, bool shown)
+            => Assert.Equal(shown, RemotePlayDesktop.IsShown(flags, shape, hasMouse));
+
+        /// <summary>The structure is laid out as winuser.h has it. Windows
+        /// refuses one of another size.</summary>
+        [Fact]
+        public void ThePointersStructure_IsWindowsOwn()
+        {
+            static int At(string field) => (int)Marshal.OffsetOf<RemotePlayDesktop.CursorInfo>(field);
+            Assert.Equal((24, 0, 4, 8, 16, 20), (Marshal.SizeOf<RemotePlayDesktop.CursorInfo>(), At("Size"), At("Flags"), At("Shape"), At("X"), At("Y")));
         }
 
         // ─────────────────────────────────────────────
@@ -475,10 +597,10 @@ namespace PadForge.Tests
             rig.Touch(0, PlayTouchPhase.Move, 1);
             rig.Touch(0, PlayTouchPhase.Up);
 
-            using var blind = new RemotePlayInput(rig.Screen.Touches, rig.Desk, rig.Clock) { On = true };
+            using var blind = new RemotePlayInput(rig.Screen.Touches, rig.Desk, rig.Clock) { On = true, PointerSeen = rig.Line.Tell };
             blind.Touch(new[] { new PlayTouch(0, PlayTouchPhase.Down, 0, 0) });
             All(blind);
-            Assert.Equal("", rig.Sent());
+            Assert.Equal(("", ""), (rig.Sent(), rig.Told()));
 
             rig.Desk.MainBounds = default;
             rig.Down();
@@ -493,6 +615,7 @@ namespace PadForge.Tests
                 input.Move(1, 1);
                 input.Point(1, 1);
                 foreach (var kind in Enum.GetValues<PlayInputKind>()) input.Apply(new PlayInputEvent(kind, false, 1, 1));
+                input.AskPointer();
                 input.Hold();
             }
         }

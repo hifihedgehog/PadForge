@@ -66,7 +66,7 @@ namespace PadForge.Services.RemotePlay
             (_host, _hangUp, _profile, _width, _height, _fps) = (host, hangUp, profile, width, height, fps);
             _sender = new MediaSender(path, plan, new RateControl(FirstRate, FirstRate));
             _hears = plan.Audio >= 0;
-            Input = new RemotePlayInput(host.Touches);
+            Input = new RemotePlayInput(host.Touches, host.Desktop);
         }
 
         public RemotePlayInput Input { get; }

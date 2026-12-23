@@ -26,6 +26,12 @@ namespace PadForge.Services.RemotePlay
     /// that. What it does here comes as <see cref="PlayPageInput"/> reads
     /// it.</para>
     ///
+    /// <para><c>{type:"pointer"}</c> asks whether this PC shows its pointer, and
+    /// hears <c>{type:"pointer", shown, x, y}</c>. A device that moves the mouse
+    /// hears it also when a program has hidden the pointer or shows it again.
+    /// <c>x</c> and <c>y</c> are its place in the picture, and missing when it is
+    /// on another display.</para>
+    ///
     /// <para>A linked PC's <c>ask</c> can also name one of its places in
     /// <c>viewer</c>, and say <c>controllers: false</c> when its controllers do
     /// not play here.</para>
@@ -69,6 +75,7 @@ namespace PadForge.Services.RemotePlay
                 case "view" when message.TryGetProperty("view", out var view): sessions.Look(line, v => v.With(view)); break;
                 case "rest": sessions.Rest(line, message.TryGetProperty("on", out var on) && on.ValueKind == JsonValueKind.True); break;
                 case "leave": sessions.Leave(line); break;
+                case "pointer": sessions.InputOf(line)?.AskPointer(); break;
                 default: PlayPageInput.Give(message, sessions.InputOf(line)); break;
             }
         }
@@ -79,6 +86,12 @@ namespace PadForge.Services.RemotePlay
         {
             if (news.Answer is { } answer) return new() { ["type"] = "answer", ["turn"] = answer.Turn, ["sdp"] = answer.Sdp };
             if (news.Held is { } held) return new() { ["type"] = "held", ["on"] = held };
+            if (news.Pointer is { } pointer)
+            {
+                var words = new JsonObject { ["type"] = "pointer", ["shown"] = pointer.Shown };
+                if (pointer.At is { } at) (words["x"], words["y"]) = (at.X, at.Y);
+                return words;
+            }
             int seconds = (int)Math.Ceiling(news.Left.TotalSeconds);
             if (news.End is { } end)
             {

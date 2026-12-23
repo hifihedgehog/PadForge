@@ -122,6 +122,9 @@ public sealed class LinkWatch : IDisposable
 
     public LinkWatchNumbers Numbers => Current?.Receiver?.Numbers ?? new LinkWatchNumbers(-1, 0, 0, 0, 0, 0, 0);
 
+    /// <summary>This PC's keyboard and mouse, for the stream that runs. Null while none does. Each stream has a new one, so nobody keeps it.</summary>
+    public PlayInputSender Input => Current?.Input;
+
     private Request Current { get { lock (_gate) return _request; } }
 
     /// <summary>Does what is due: asks, reports, asks for lost packets again, notices a lost way. One thread calls it, every 5 ms.</summary>
@@ -159,6 +162,7 @@ public sealed class LinkWatch : IDisposable
         talk?.Say(view);
         if (look) Look(now);
         request?.Receiver?.Tick(now);
+        request?.Input?.Tick(now);
 
         LinkWatchState state;
         lock (_gate)
@@ -369,6 +373,7 @@ public sealed class LinkWatch : IDisposable
         /// <summary>The user of the other PC is being asked.</summary>
         public bool Waits;
         public volatile StreamReceiver Receiver;
+        public volatile PlayInputSender Input;
         public long OpenedAt { get; private set; }
         /// <summary>When the last packet came, or 0.</summary>
         public long LastCame => Volatile.Read(ref _lastCame);
@@ -388,13 +393,16 @@ public sealed class LinkWatch : IDisposable
                     PictureReady = OnPicture,
                     SoundReady = sound => watch.SoundReady?.Invoke(sound),
                 };
+                var input = new PlayInputSender(packet => carrier.Send(packet));
                 OpenedAt = host.Now;
                 Receiver = receiver;
+                Input = input;
                 host.Attach(number, carrier, packet =>
                 {
                     long now = host.Now;
                     Volatile.Write(ref _lastCame, now);
-                    receiver.OnPacket(packet, now);
+                    if (packet[0] == PlayInputWire.Answer) input.OnAnswer(packet);
+                    else receiver.OnPacket(packet, now);
                 }, true);
             }
         }
@@ -415,6 +423,7 @@ public sealed class LinkWatch : IDisposable
             }
             _carrier?.Close();
             Receiver?.Close();
+            Input?.Close();
             Talk.Host.GiveBack(number);
         }
     }

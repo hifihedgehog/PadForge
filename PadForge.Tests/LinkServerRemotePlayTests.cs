@@ -452,6 +452,43 @@ namespace PadForge.Tests
             Assert.Single(b.ConnectedFingerprints());
         }
 
+        private sealed class Typed : IPlayInputOutput
+        {
+            private readonly ConcurrentQueue<(ushort Code, int X)> _events = new();
+            private int _x;
+            public int Count => _events.Count;
+            public (ushort Code, int X)[] Events => _events.ToArray();
+            public void Move(int x, int y) => _x += x;
+            public void Apply(in PlayInputEvent input) => _events.Enqueue((input.Code, _x));
+        }
+
+        /// <summary>The watching PC's keys and mouse go to the other PC in the stream's own datagrams, while one of a hundred is thrown away each way.</summary>
+        [Fact]
+        public async Task Keys_GoBesideThePicture()
+        {
+            using var a = PlayServer();
+            using var b = PlayServer();
+            var showing = new Showing(a);
+            await LinkAsync(a, b);
+            var dice = new Random(5);
+            using var between = new Between(a, b) { Copies = (d, _) => { lock (dice) return d[0] >> 4 == (int)LinkMessageType.Stream && dice.Next(100) == 0 ? 0 : 1; } };
+            using var watching = new Watching(b, b.ConnectedFingerprints()[0], showing);
+            Assert.True(await WaitUntil(() => watching.Count >= 5, 10_000), watching.Watch.State.ToString());
+            var typed = new Typed();
+            showing.Stream.Input = typed;
+            var input = watching.Watch.Input;
+            input.Motion(0, 0, MediaClock.Now);                        // where the mouse's totals stand
+            for (int i = 1; i <= 600; i++)
+            {
+                Assert.True(input.Event(new PlayInputEvent(PlayInputKind.Character, false, (ushort)i, 0), i * 3, 0, MediaClock.Now));
+                if (i % 30 == 0) Assert.True(await WaitUntil(() => typed.Count == i, 5000), typed.Count + " of " + i);
+            }
+            Assert.Equal(Enumerable.Range(1, 600).Select(i => ((ushort)i, i * 3)), typed.Events);
+            int from = watching.Count;
+            Assert.True(await WaitUntil(() => watching.Count >= from + 10, 10_000), watching.Watch.State.ToString());
+            Assert.Null(watching.Wrong);
+        }
+
         /// <summary>However a stream ends, nothing of it stays: no number, no queue, no thread's work, and the socket's buffers are as they were.</summary>
         [Theory]
         [InlineData("leave")]

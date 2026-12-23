@@ -100,6 +100,7 @@ public sealed class LinkStream : IRtpPath, IDisposable
     private readonly LinkTalk _talk;
     private readonly LinkTerms _terms;
     private readonly LinkCarrier _carrier;
+    private readonly PlayInputReceiver _input = new();
     private readonly ITimer _timer;
     private volatile bool _sent, _heard, _closed;
     private int _silent, _givenBack;
@@ -131,6 +132,10 @@ public sealed class LinkStream : IRtpPath, IDisposable
     /// <summary>A plain compound RTCP packet from the watching PC, on the network thread.</summary>
     public Action<byte[]> RtcpArrived;
 
+    /// <summary>Takes the watching PC's keyboard and mouse. Null until the user has allowed that, and then they meet nothing.
+    /// What that PC holds goes up when this changes and when the stream ends, and after that nothing comes to the old one.</summary>
+    public IPlayInputOutput Input { get => _input.Output; set => _input.Output = value; }
+
     public int MaxPacket => LinkCarrier.MaxPacket;
 
     public void SendRtp(byte[] packet, int length) => Send(packet, length);
@@ -149,6 +154,11 @@ public sealed class LinkStream : IRtpPath, IDisposable
         _heard = true;
         Volatile.Write(ref _silent, 0);
         if (packet.Length >= 8 && packet[0] >> 6 == 2 && (packet[1] & 0x7F) is >= 64 and <= 95) RtcpArrived?.Invoke(packet.ToArray());
+        else if (packet[0] == PlayInputWire.Message)
+        {
+            Span<byte> answer = stackalloc byte[PlayInputWire.AnswerSize];
+            if (_input.OnMessage(packet, _talk.Host.Now, answer)) _carrier.Send(answer);
+        }
     }
 
     /// <summary>
@@ -164,6 +174,7 @@ public sealed class LinkStream : IRtpPath, IDisposable
             int silent = _heard || _sent ? Interlocked.Increment(ref _silent) : 0;
             if (silent >= (_heard ? MostSilent : MostUntilTheFirst) || _carrier.IsUsedUp) _talk.Lose();
             else _timer.Change(Beat, Timeout.InfiniteTimeSpan);
+            _input.Tick(_talk.Host.Now);
         }
         catch (ObjectDisposedException) { }                            // it was closed just now
         catch (Exception e) { SdlDiagLog.WriteLine("REMOTE PLAY stream: " + e); }
@@ -177,5 +188,6 @@ public sealed class LinkStream : IRtpPath, IDisposable
         _carrier.Close();
         _timer.Dispose();
         _talk.Host.GiveBack(_terms.Slot);
+        _input.Close();
     }
 }

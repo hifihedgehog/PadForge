@@ -1596,5 +1596,133 @@ namespace PadForge.Tests
             Assert.Equal([LinkWatchState.Asking, LinkWatchState.Starting, LinkWatchState.Watching], watcher.Names);
             Assert.Equal(1, screen.Running);
         }
+
+        // ─────────────────────────────────────────────
+        //  The keyboard and mouse beside the picture
+        // ─────────────────────────────────────────────
+
+        /// <summary>A program that notes what the other PC's keyboard and mouse do.</summary>
+        private sealed class Typed : IPlayInputOutput
+        {
+            public readonly List<string> Said = new();
+            public void Move(int x, int y) => Said.Add(x + "," + y);
+            public void Apply(in PlayInputEvent input) => Said.Add(input.Kind + " " + (char)input.Code);
+        }
+
+        private static PlayInputEvent Key(char key, bool down) => new(down ? PlayInputKind.KeyDown : PlayInputKind.KeyUp, false, key, 0x11);
+
+        [Fact]
+        public void KeysAndMotion_ComeOutOnTheOtherPc()
+        {
+            var (wire, watcher, screen) = Both();
+            screen.Instead = _ => "{\"type\":\"waiting\"}";
+            wire.Turn(0.5);
+            Assert.Null(watcher.Watch.Input);                          // no stream, no way
+            screen.Allow();
+            wire.Turn(0.5);
+            var typed = new Typed();
+            var input = watcher.Watch.Input;
+            Assert.Same(input, watcher.Watch.Input);
+            Assert.True(input.Event(Key('A', true), 100, 100, wire.A.Now));
+            Assert.True(input.Event(Key('A', false), 100, 100, wire.A.Now));
+            wire.Turn(0.1);
+            Assert.Null(screen.Stream.Input);
+            screen.Stream.Input = typed;                               // its user allows it now
+            wire.Turn(0.1);
+            Assert.Empty(typed.Said);                                  // and what was typed before is gone
+            for (int i = 1; i <= 200; i++)                             // more than may be on their way at once
+            {
+                Assert.True(input.Event(Key('W', i % 2 == 1), 100 + i, 100, wire.A.Now), i.ToString());
+                wire.Turn(0.01);
+            }
+            Assert.Equal(Enumerable.Range(1, 200).SelectMany(i => new[] { "1,0", i % 2 == 1 ? "KeyDown W" : "KeyUp W" }), typed.Said);
+            input.Motion(290, 105, wire.A.Now);
+            wire.Turn(0.1);
+            Assert.Equal("-10,5", typed.Said[^1]);
+            // Neither half takes it for a part of the picture.
+            Assert.InRange(watcher.Pictures.Count, 45, 60);
+            Assert.Equal((0, 0), (watcher.Watch.Numbers.Lost, screen.KeyFramesWanted));
+            Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
+        }
+
+        /// <summary>The user holds W. It goes up over there when the way is gone, when the permission is taken back and when the stream ends, and never stays down.</summary>
+        [Fact]
+        public void AHeldKey_GoesUpWithTheWay()
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(0.5);
+            var typed = new Typed();
+            screen.Stream.Input = typed;
+            var input = watcher.Watch.Input;
+            input.Event(Key('W', true), 0, 0, wire.A.Now);
+            wire.Turn(5);
+            Assert.Equal(["KeyDown W"], typed.Said);                   // it is down for as long as it is held
+            wire.LosesStream = _ => true;
+            wire.Turn(0.35);
+            Assert.Single(typed.Said);
+            wire.Turn(0.3);
+            Assert.Equal(["KeyDown W", "KeyUp W"], typed.Said);
+            wire.LosesStream = _ => false;                             // back in time, and W is still held
+            wire.Turn(0.2);
+            Assert.Equal(["KeyDown W", "KeyUp W", "KeyDown W"], typed.Said);
+            screen.Stream.Input = null;
+            Assert.Equal(["KeyDown W", "KeyUp W", "KeyDown W", "KeyUp W"], typed.Said);
+            screen.Stream.Input = typed;
+            wire.Turn(0.2);
+            input.Event(Key('E', true), 0, 0, wire.A.Now);
+            wire.Turn(0.1);
+            Assert.Equal(["KeyDown E"], typed.Said.Skip(4));
+
+            // The way stays away this time. A new stream has a new keyboard, on which nothing is held.
+            var before = screen.Stream;
+            wire.LosesStream = _ => true;
+            wire.Turn(3);
+            wire.LosesStream = _ => false;
+            wire.Turn(3);
+            Assert.NotSame(before, screen.Stream);
+            Assert.Equal(["KeyDown E", "KeyUp E"], typed.Said.Skip(4));
+            Assert.NotSame(input, watcher.Watch.Input);
+            Assert.False(input.Event(Key('E', false), 0, 0, wire.A.Now));
+            input = watcher.Watch.Input;
+            screen.Stream.Input = typed;
+            Assert.True(input.Event(Key('D', true), 0, 0, wire.A.Now));
+            wire.Turn(0.1);
+            screen.Talk.End("{\"type\":\"ended\",\"why\":\"stopped\"}");
+            Assert.Equal(["KeyDown D", "KeyUp D"], typed.Said.Skip(6));
+            wire.Turn(0.1);
+            Assert.False(input.Event(Key('D', false), 0, 0, wire.A.Now));
+            Assert.Null(watcher.Watch.Input);
+            wire.Turn(1);
+            Assert.Equal(8, typed.Said.Count);
+        }
+
+        /// <summary>The program that takes the keys fails at letting go of them. The talk ends all the same, and its end is told.</summary>
+        [Fact]
+        public void AFaultWhileLettingGo_DoesNotStopTheEnd()
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(0.5);
+            var fails = new Fails();
+            screen.Stream.Input = fails;
+            watcher.Watch.Input.Event(Key('W', true), 0, 0, wire.A.Now);
+            wire.Turn(0.1);
+            Assert.True(fails.Down);
+            screen.Talk.End("{\"type\":\"ended\",\"why\":\"stopped\"}");
+            wire.Turn(0.1);
+            Assert.Equal("Ended", screen.Heard[^1]);
+            Assert.Equal((0, 0), (wire.B.Taken, wire.B.Attached));
+            Assert.Equal((LinkWatchState.Ended, "stopped"), (watcher.Watch.State, watcher.Watch.Why));
+        }
+
+        private sealed class Fails : IPlayInputOutput
+        {
+            public bool Down;
+            public void Move(int x, int y) { }
+            public void Apply(in PlayInputEvent input)
+            {
+                if (input.Kind == PlayInputKind.KeyUp) throw new InvalidOperationException("a fault of the program");
+                Down = true;
+            }
+        }
     }
 }

@@ -38,14 +38,21 @@ namespace PadForge.Services.RemotePlay.Sound
 
         /// <summary>Throws when there is no output, and when one program keeps
         /// it to itself.</summary>
-        internal static ISoundCapture Open()
+        internal static ISoundCapture Open() => Open(false);
+
+        /// <summary>One that goes on hearing the PC when its output is muted.
+        /// Throws where Windows has no loopback of all programs.</summary>
+        internal static ISoundCapture OpenPastMute() => Open(true);
+
+        private static ISoundCapture Open(bool pastMute)
         {
             if (AudioEndpointAccess.Refuses) throw new InvalidOperationException("no output is opened here");
-            var capture = new SoundCapture();
+            // As if the output were turned down now, so the mute that follows is no change.
+            var capture = new SoundCapture { _turnedDown = pastMute };
             try
             {
                 capture.Find();
-                capture.Start();
+                capture.Start(pastMute);
             }
             catch
             {
@@ -60,26 +67,34 @@ namespace PadForge.Services.RemotePlay.Sound
         /// <see cref="Changed"/>.</summary>
         private void Find()
         {
-            const EEndpointHardwareSupport Own = EEndpointHardwareSupport.Volume | EEndpointHardwareSupport.Mute;
             static bool Down(float volume, bool muted) => muted || volume < 0.995f;
             _devices.RegisterEndpointNotificationCallback(this);
             _output = _devices.GetDefaultAudioEndpoint(DataFlow.Render, Role.Console);
             try
             {
                 var volume = _output.AudioEndpointVolume;
-                if ((volume.HardwareSupport & Own) == Own) return;
+                if (TurnsItselfDown(volume)) return;
                 volume.OnVolumeNotification += now => { if (Down(now.MasterVolume, now.Muted) != _turnedDown) _changed = true; };
-                _turnedDown = Down(volume.MasterVolumeLevelScalar, volume.Mute);
+                _turnedDown |= Down(volume.MasterVolumeLevelScalar, volume.Mute);
             }
             catch (Exception e) { SdlDiagLog.WriteLine("REMOTE PLAY sound: no volume: " + e.Message); }
         }
 
-        private void Start()
+        /// <summary>Whether an output has volume and mute of its own. Its
+        /// loopback hears the sound before both.</summary>
+        internal static bool TurnsItselfDown(AudioEndpointVolume volume)
+        {
+            const EEndpointHardwareSupport Own = EEndpointHardwareSupport.Volume | EEndpointHardwareSupport.Mute;
+            return (volume.HardwareSupport & Own) == Own;
+        }
+
+        private void Start(bool pastMute)
         {
             _client = _turnedDown ? OfPrograms() : null;
             bool programs = _client != null;
             if (!programs)
             {
+                if (pastMute) throw new InvalidOperationException("a mute output is silent here");
                 _client = _output.AudioClient;
                 // An output nothing plays on hands over nothing. One stream that is started and never fed keeps it going.
                 _awake = _output.AudioClient;
@@ -120,14 +135,7 @@ namespace PadForge.Services.RemotePlay.Sound
             catch (Exception e) { SdlDiagLog.WriteLine("REMOTE PLAY sound: outputs: " + e.Message); }
             _client?.Dispose();
             _awake?.Dispose();
-            try { _output?.Dispose(); }
-            catch (Exception e)
-            {
-                SdlDiagLog.WriteLine("REMOTE PLAY sound: volume: " + e.Message);
-                // Their finalizers would throw the same again, and that would end PadForge.
-                GC.SuppressFinalize(_output.AudioEndpointVolume);
-                GC.SuppressFinalize(_output);
-            }
+            PcOutputs.Close(_output);
             _devices.Dispose();
             _ready.Dispose();
         }

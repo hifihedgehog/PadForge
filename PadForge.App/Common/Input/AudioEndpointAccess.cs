@@ -6,10 +6,10 @@ namespace PadForge.Common.Input
     /// sound macro on the default output, rumble on a chosen endpoint, and a
     /// controller's own speaker over USB. While somebody listens over Remote
     /// Play it also holds a silent stream open on the default output. It
-    /// changes a setting in four: the master volume and a program's volume in
-    /// the mixer, both from a macro, an endpoint it switches on, and the
-    /// default output it puts back. Always yes in the app, where nothing sets
-    /// the flag.
+    /// changes a setting in five: the master volume and a program's volume in
+    /// the mixer, both from a macro, an endpoint it switches on, the default
+    /// output it puts back, and the mute of the PC while somebody watches it.
+    /// Always yes in the app, where nothing sets the flag.
     ///
     /// <para>The test host says no for its whole life (AudioEndpointOffLimits
     /// in PadForge.Tests). A test hands a service a player of its own. A

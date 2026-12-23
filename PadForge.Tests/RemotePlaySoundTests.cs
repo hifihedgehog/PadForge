@@ -3,6 +3,7 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using Concentus;
 using PadForge.Engine;
 using PadForge.Engine.RemotePlay.Media;
@@ -29,6 +30,9 @@ namespace PadForge.Tests
             private long _taken = MediaClock.Now;
             internal volatile bool Quiet, Broken, Closed, IsChanged;
             internal int Reads;
+            /// <summary>It is quiet up to that moment, as one that was just
+            /// opened.</summary>
+            internal long ReadyAt;
 
             public bool Changed => IsChanged;
 
@@ -40,8 +44,9 @@ namespace PadForge.Tests
                 Interlocked.Increment(ref Reads);
                 long now = MediaClock.Now;
                 int packets = (int)Math.Min((now - _taken) / (10 * Millisecond), 50);
-                _taken = Quiet ? now : _taken + packets * 10 * Millisecond;
-                if (Quiet) return default;
+                bool quiet = Quiet || now < ReadyAt;
+                _taken = quiet ? now : _taken + packets * 10 * Millisecond;
+                if (quiet) return default;
                 var sound = _sound.AsSpan(0, packets * RtpOpus.FrameSamples * RtpOpus.Channels);
                 foreach (ref float sample in sound) sample = _random.NextSingle() - 0.5f;
                 return sound;
@@ -272,7 +277,98 @@ namespace PadForge.Tests
 
         /// <summary>This test host opens none of the PC's outputs.</summary>
         [Fact]
-        public void TheTestHost_HearsNothing() => Assert.Throws<InvalidOperationException>(() => SoundCapture.Open());
+        public void TheTestHost_HearsNothing()
+        {
+            Assert.Throws<InvalidOperationException>(() => SoundCapture.Open());
+            Assert.Throws<InvalidOperationException>(() => SoundCapture.OpenPastMute());
+        }
+
+        // ─────────────────────────────────────────────
+        //  Before a mute
+        // ─────────────────────────────────────────────
+
+        /// <summary>PadForge is about to mute an output that is silent for the
+        /// viewers then too. A capture that hears past the mute takes the
+        /// present one's place first. That one is heard until the other is
+        /// ready, so the viewers hear no gap.</summary>
+        [Fact]
+        public void BeforeAMute_AnotherCaptureTakesOver()
+        {
+            Ear former = new(), past = null;
+            var sound = new PcSound(() => former, () => past = new Ear { ReadyAt = MediaClock.Now + 100 * Millisecond });
+            using var viewer = new Viewer();
+            sound.Listen(viewer.Sender, true);
+            viewer.Hears(10);
+            Assert.True(sound.PassMute());
+            Assert.Equal((true, false), (former.Closed, past?.Closed));
+            viewer.Hears(viewer.Heard.Count + 20);
+            sound.Listen(viewer.Sender, false);
+            Until(() => past.Closed);
+            AssertSteady(viewer);
+            Assert.All(viewer.Loudness().Skip(2), l => Assert.InRange(l, 0.2, 0.4));
+        }
+
+        /// <summary>Windows before version 2004 has none that hears past a mute.
+        /// The answer says so, and the viewers hear on.</summary>
+        [Fact]
+        public void WithoutOnePastTheMute_ThePresentOneGoesOn()
+        {
+            var ear = new Ear();
+            var sound = new PcSound(() => ear, () => throw new InvalidOperationException("a mute output is silent here"));
+            using var viewer = new Viewer();
+            sound.Listen(viewer.Sender, true);
+            viewer.Hears(10);
+            Assert.False(sound.PassMute());
+            viewer.Hears(viewer.Heard.Count + 20);
+            Assert.False(ear.Closed);
+            sound.Listen(viewer.Sender, false);
+            Until(() => ear.Closed);
+            AssertSteady(viewer);
+        }
+
+        /// <summary>One that breaks while it gets ready takes over nothing. It is
+        /// closed.</summary>
+        [Fact]
+        public void OneThatBreaksBeforeTheMute_TakesOverNothing()
+        {
+            Ear former = new(), past = new() { Broken = true };
+            var sound = new PcSound(() => former, () => past);
+            using var viewer = new Viewer();
+            sound.Listen(viewer.Sender, true);
+            viewer.Hears(10);
+            Assert.False(sound.PassMute());
+            Assert.Equal((false, true), (former.Closed, past.Closed));
+            sound.Listen(viewer.Sender, false);
+            Until(() => former.Closed);
+        }
+
+        /// <summary>Nobody listens yet. A device that asks for the sound later
+        /// would hear nothing, so it is tried all the same.</summary>
+        [Fact]
+        public void WithNobodyListening_TheWayPastAMuteIsTried()
+        {
+            var past = new Ear();
+            Assert.True(new PcSound(() => new Ear(), () => past).PassMute());
+            Assert.True(past.Closed);
+            Assert.False(new PcSound(() => new Ear(), () => throw new InvalidOperationException("a mute output is silent here")).PassMute());
+        }
+
+        /// <summary>The last viewer stops listening while the other capture gets
+        /// ready. Neither stays open.</summary>
+        [Fact]
+        public async Task AViewerWhoLeavesBeforeTheMute_LeavesNothingOpen()
+        {
+            Ear former = new(), past = new();
+            var sound = new PcSound(() => former, () => past);
+            using var viewer = new Viewer();
+            sound.Listen(viewer.Sender, true);
+            viewer.Hears(5);
+            var passes = Task.Run(sound.PassMute);
+            Until(() => past.Reads > 2);
+            sound.Listen(viewer.Sender, false);
+            Assert.True(await passes.WaitAsync(TimeSpan.FromSeconds(10)));
+            Until(() => former.Closed && past.Closed);
+        }
 
         // ─────────────────────────────────────────────
         //  When somebody listens

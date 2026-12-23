@@ -49,7 +49,7 @@ namespace PadForge.Services.RemotePlay
             _sessions = sessions ?? throw new ArgumentNullException(nameof(sessions));
             _displays = displays ?? Attached;
             _watch = watch ?? Watch;
-            _sound = new PcSound(sound);
+            _sound = new PcSound(sound, sound);
             Touches = touches ?? TouchOutput.Shared;
             Desktop = desktop ?? new RemotePlayDesktop();
         }
@@ -95,6 +95,10 @@ namespace PadForge.Services.RemotePlay
 
         /// <summary>Starts or ends the PC's sound for one viewer.</summary>
         internal void Listen(MediaSender viewer, bool on) => _sound.Listen(viewer, on);
+
+        /// <summary>Takes everyone who listens past a mute of the PC's output.
+        /// False when they would hear nothing after it.</summary>
+        internal bool PassMute() => _sound.PassMute();
 
         /// <summary>The stream of a device over one way to it. The sessions
         /// hear when it can show nothing, and the device when Windows keeps the

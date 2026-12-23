@@ -219,6 +219,8 @@ namespace PadForge.Tests
         private const string ScreenCapture = Input + "ScreenColor/ScreenColorSource.cs";
         private const string PlayPictures = Services + "RemotePlay/Picture/DisplayPictures.cs";
         private const string PlayEncoder = Services + "RemotePlay/Picture/MediaFoundation.cs";
+        private const string PlayOutputs = Services + "RemotePlay/Sound/PcOutputs.cs";
+        private const string PlayMute = Services + "RemotePlay/Sound/PcMute.cs";
         private const string KeyboardLayout = "PadForge.App/Common/ConfigImport/DirectInputKeys.cs";
         private const string SlotIdentity = "PadForge.Engine/Common/XInputSlotIdentity.cs";
         private const string Magnifier = "PadForge.App/Common/Crosshairs/MagnifierNative.cs";
@@ -589,7 +591,10 @@ namespace PadForge.Tests
             new object[] { Macros, "private void SetSystemVolume(float volume, bool showOsd = true)", "if (AudioEndpointAccess.Refuses) return;" },
             new object[] { Macros, "internal static bool TrySetSessionVolume(IntPtr pSession, float volume)", "if (AudioEndpointAccess.Refuses) return false;" },
             // Remote Play's silent stream on the default output, which keeps its loopback going.
-            new object[] { Services + "RemotePlay/Sound/SoundCapture.cs", "internal static ISoundCapture Open()", "if (AudioEndpointAccess.Refuses) throw new InvalidOperationException(" },
+            new object[] { Services + "RemotePlay/Sound/SoundCapture.cs", "private static ISoundCapture Open(bool pastMute)", "if (AudioEndpointAccess.Refuses) throw new InvalidOperationException(" },
+            // Mute This PC While Streaming.
+            new object[] { PlayOutputs, "internal static IPcOutputs Open(Action news)", "if (AudioEndpointAccess.Refuses) throw new InvalidOperationException(" },
+            new object[] { PlayOutputs, "public void SetMute(string id, bool on)", "if (AudioEndpointAccess.Refuses) return;" },
             new object[] { AudioAccess, "internal static bool Refuses", "OffLimitsForTest;" },
 
             // The programs other vendors run on the PC.
@@ -1016,14 +1021,15 @@ namespace PadForge.Tests
         }
 
         /// <summary>Sound is played on an endpoint in three places and a
-        /// sound setting changed in four, each in a member that asks
-        /// first.</summary>
+        /// sound setting changed in five, each in a member that asks first.
+        /// PcMute calls the fifth, PcOutputs', in two places.</summary>
         [Fact]
         public void EverySoundOutputAndSoundSetting_IsOnTheList()
         {
-            Assert.Equal(Map((Passthrough, 3), (Macros, 3), (RumbleAudio, 1), (SoundMacro, 1)), FenceSource.Census(
+            Assert.Equal(Map((Passthrough, 3), (Macros, 3), (RumbleAudio, 1), (SoundMacro, 1), (PlayOutputs, 1), (PlayMute, 2)), FenceSource.Census(
                 Creates("WasapiOut|WaveOutEvent|DirectSoundOut|AsioOut")
                 + @"|\.(SetEndpointVisibility|SetDefaultEndpoint|SetMasterVolumeLevelScalar|SetMasterVolumeLevel|SetMute)\("
+                + @"|\.(Mute|MasterVolumeLevelScalar|MasterVolumeLevel)\s*=(?![=>])"
                 + @"|GetDelegateForFunctionPointer<SetMasterVolumeFn>"));
 
             string passthrough = OffLimitsSource.Read(Passthrough);

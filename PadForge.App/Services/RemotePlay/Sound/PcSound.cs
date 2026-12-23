@@ -26,6 +26,7 @@ namespace PadForge.Services.RemotePlay.Sound
         /// <summary>The length of one packet, from Windows and to a
         /// viewer.</summary>
         private const long Packet = 10 * MediaClock.Millisecond;
+        private const int PacketMillis = (int)(Packet / MediaClock.Millisecond);
 
         /// <summary>When Windows hands over nothing for this long, silence
         /// fills the gap. A viewer's player would draw out the last sound until
@@ -44,12 +45,19 @@ namespace PadForge.Services.RemotePlay.Sound
         /// output one program keeps to itself.</summary>
         private const long Retry = MediaClock.Second;
 
+        /// <summary>The most milliseconds one waits to take over. The thread
+        /// may be opening another.</summary>
+        private const int LongestHandover = 1000;
+
         private static readonly float[] s_silence = new float[Samples(MostSilence)];
 
         private readonly object _gate = new();
-        private readonly Func<ISoundCapture> _open;
+        private readonly Func<ISoundCapture> _open, _openPast;
         private volatile MediaSender[] _listeners = [];
         private bool _runs;
+        /// <summary>The one that is to take the present one's
+        /// place.</summary>
+        private volatile ISoundCapture _next;
 
         // The thread's own.
         private ISoundCapture _capture;
@@ -66,7 +74,10 @@ namespace PadForge.Services.RemotePlay.Sound
         private long _until;
 
         /// <param name="open">Test seam: what opens the PC's sound.</param>
-        internal PcSound(Func<ISoundCapture> open = null) => _open = open ?? SoundCapture.Open;
+        /// <param name="openPast">Test seam: what opens the sound that a mute
+        /// does not silence.</param>
+        internal PcSound(Func<ISoundCapture> open = null, Func<ISoundCapture> openPast = null)
+            => (_open, _openPast) = (open ?? SoundCapture.Open, openPast ?? SoundCapture.OpenPastMute);
 
         /// <summary>Starts or ends the sound for one viewer.</summary>
         internal void Listen(MediaSender viewer, bool on)
@@ -80,6 +91,38 @@ namespace PadForge.Services.RemotePlay.Sound
             }
         }
 
+        /// <summary>The PC's output is about to be muted, and its sound is
+        /// silent for the viewers then too. A capture that hears past the mute
+        /// takes the present one's place first. False when there is
+        /// none.</summary>
+        internal bool PassMute()
+        {
+            ISoundCapture past = null;
+            try
+            {
+                past = _openPast();
+                // The present one goes on until this one is ready.
+                for (long ready = MediaClock.Now + Settling; _listeners.Length > 0 && MediaClock.Now < ready;) past.Read(PacketMillis);
+                lock (_gate)
+                {
+                    if (_runs)
+                    {
+                        _next = past;
+                        while (_runs && _next != null && Monitor.Wait(_gate, LongestHandover)) { }
+                        if (_next == null) past = null;
+                        _next = null;
+                    }
+                    return past == null || !_runs;
+                }
+            }
+            catch (Exception e)
+            {
+                SdlDiagLog.WriteLine("REMOTE PLAY sound: no way past a mute: " + e.Message);
+                return false;
+            }
+            finally { past?.Dispose(); }
+        }
+
         private void Run()
         {
             while (true)
@@ -88,7 +131,13 @@ namespace PadForge.Services.RemotePlay.Sound
                 {
                     Close(0);
                     _opus = null;
-                    lock (_gate) if (_listeners.Length == 0) { _runs = false; return; }
+                    lock (_gate)
+                        if (_listeners.Length == 0)
+                        {
+                            _runs = false;
+                            Monitor.Pulse(_gate);
+                            return;
+                        }
                 }
                 try { Turn(); }
                 catch (Exception e)
@@ -112,6 +161,17 @@ namespace PadForge.Services.RemotePlay.Sound
         {
             long now = MediaClock.Now;
             if (_opus == null) (_opus, _until, _fills) = (new RtpOpus(Send), 0, false);
+            if (_next != null)
+            {
+                Close(0);
+                lock (_gate)
+                {
+                    (_capture, _next) = (_next, null);
+                    Monitor.Pulse(_gate);
+                }
+                // The former one told the viewers of all that came before now.
+                _capture?.Read(0);
+            }
             if (_capture is { Changed: true })
             {
                 // The present one goes on meanwhile.
@@ -120,10 +180,9 @@ namespace PadForge.Services.RemotePlay.Sound
             }
             if (_capture == null && now >= _openAt) (_capture, _said) = (_open(), null);
 
-            const int Millis = (int)(Packet / MediaClock.Millisecond);
             ReadOnlySpan<float> sound = default;
-            if (_capture != null) sound = _capture.Read(Millis);
-            else Thread.Sleep(Millis);
+            if (_capture != null) sound = _capture.Read(PacketMillis);
+            else Thread.Sleep(PacketMillis);
             now = MediaClock.Now;
             if (!sound.IsEmpty)
             {

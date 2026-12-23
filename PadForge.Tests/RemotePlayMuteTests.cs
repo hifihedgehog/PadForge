@@ -377,6 +377,24 @@ namespace PadForge.Tests
             Assert.Equal(pc.Opened, pc.Closed);
         }
 
+        /// <summary>The mute headphones are unplugged and plugged in again while
+        /// somebody watches, and they come back with their sound on. The user
+        /// did not do that, so they are mute again.</summary>
+        [Fact]
+        public void AnOutputThatComesBackWithItsSoundOn_IsMuteAgain()
+        {
+            var pc = new Pc { Default = "headphones" };
+            pc.Watch(true);
+            pc.Unplug("headphones");
+            Until(() => pc.Speakers.Mute);
+            pc.Headphones.Mute = false;
+            pc.PlugIn("headphones");
+            pc.Plays("headphones");
+            Until(() => pc.Headphones.Mute);
+            pc.Settles();
+            Assert.False(pc.Speakers.Mute);
+        }
+
         /// <summary>A PC without any output has nothing to mute. The first one
         /// that is plugged in is mute.</summary>
         [Fact]
@@ -409,17 +427,36 @@ namespace PadForge.Tests
         }
 
         /// <summary>Somebody watches as soon as PadForge is back. The PC is not
-        /// taken for one that the user muted, and has its sound in the
-        /// end.</summary>
+        /// taken for one that the user muted, and has its sound in the end. When
+        /// the user turned the sound on before that start, this visit is another
+        /// one and mutes the PC.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AfterACrash_TheNextVisitEndsWithTheSoundOn(bool turnedOn)
+        {
+            var pc = new Pc();
+            pc.Watch(true);
+            if (turnedOn) pc.Speakers.Mute = false;
+            pc.Start();
+            pc.Settles();
+            Assert.True(pc.Speakers.Mute);
+            pc.Watch(false);
+            Assert.False(pc.Speakers.Mute);
+        }
+
+        /// <summary>The same, and the user turns the sound on during that visit.
+        /// It stays on.</summary>
         [Fact]
-        public void AfterACrash_TheNextVisitEndsWithTheSoundOn()
+        public void AfterACrash_WhatTheUserTurnsOnIsTheirs()
         {
             var pc = new Pc();
             pc.Watch(true);
             pc.Start();
             pc.Settles();
-            Assert.True(pc.Speakers.Mute);
-            pc.Watch(false);
+            pc.UserMutes("speakers", false);
+            Until(() => pc.Muted.Ids.Length == 0);
+            pc.Settles();
             Assert.False(pc.Speakers.Mute);
         }
 
@@ -486,6 +523,26 @@ namespace PadForge.Tests
             Assert.False(pc.Speakers.Mute);
         }
 
+        /// <summary>An output drops out while the settings are saved for it, and
+        /// PadForge cannot even tell whether it is mute. It is not taken for one
+        /// that the user turned on.</summary>
+        [Fact]
+        public void AnOutputThatDropsOutDuringTheSave_IsMuteAfterAll()
+        {
+            var pc = new Pc();
+            pc.Saves = () =>
+            {
+                pc.Saves = () => true;
+                pc.Speakers.Busy = 2;
+                return true;
+            };
+            pc.Watch(true);
+            Assert.True(pc.Speakers.Mute);
+            pc.Watch(false);
+            Assert.False(pc.Speakers.Mute);
+            Assert.Empty(pc.Muted.Ids);
+        }
+
         /// <summary>One that cannot be muted keeps its sound, and nothing of it
         /// is left in the record. One that says yes and stays on is tried once
         /// in a visit, since each try writes the settings file.</summary>
@@ -546,7 +603,7 @@ namespace PadForge.Tests
         /// They go over to a sound that hears past the mute first. An output
         /// that mutes itself needs none of it.</summary>
         [Theory]
-        [InlineData(false, "saved speakers, asked to pass, muted speakers")]
+        [InlineData(false, "asked to pass, saved speakers, muted speakers")]
         [InlineData(true, "saved speakers, muted speakers")]
         public void ThoseWhoListen_PassTheMuteFirst(bool mutesItself, string done)
         {
@@ -556,15 +613,16 @@ namespace PadForge.Tests
         }
 
         /// <summary>Windows before version 2004 has no such sound. The PC is not
-        /// muted then, and that is asked once in a visit. The headphones mute
-        /// themselves, so they are mute there too.</summary>
+        /// muted then, the settings file is not written for it, and that is
+        /// asked once in a visit. The headphones mute themselves, so they are
+        /// mute there too.</summary>
         [Fact]
         public void WithoutAWayPastIt_NothingIsMute()
         {
             var pc = new Pc { Passes = false, Speakers = { MutesItself = false } };
             pc.Watch(true);
             pc.Settles();
-            Assert.Equal(new[] { "saved speakers", "asked to pass" }, pc.Done);
+            Assert.Equal(new[] { "asked to pass" }, pc.Done);
             Assert.False(pc.Speakers.Mute);
             Assert.Empty(pc.Muted.Ids);
             pc.Plays("headphones");

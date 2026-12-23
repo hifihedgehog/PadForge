@@ -59,6 +59,9 @@ namespace PadForge.Services.RemotePlay.Sound
 
         // The turns' own.
         private IPcOutputs _outputs;
+        /// <summary>The outputs that are known to have been mute by PadForge's
+        /// hand. When one of them is on, the user turned it on.</summary>
+        private readonly HashSet<string> _ours = new();
         /// <summary>The outputs that stay as they are until nobody
         /// watches.</summary>
         private readonly HashSet<string> _left = new();
@@ -142,10 +145,17 @@ namespace PadForge.Services.RemotePlay.Sound
         private void Review(string id, bool wanted, string now)
         {
             bool? mute = _outputs.IsMute(id);
-            if (mute == null || (mute.Value && wanted && id == now)) return;
+            if (mute == true && wanted && id == now)
+            {
+                _ours.Add(id);
+                return;
+            }
+            // One that comes back with its sound on, or that PadForge turns on, was not turned on by the user.
+            bool ours = _ours.Remove(id);
+            if (mute == null) return;
             if (mute.Value) _outputs.SetMute(id, false);
             // The user did it, or the output only said that it is mute.
-            else if (wanted) _left.Add(id);
+            else if (wanted && ours) _left.Add(id);
             _muted.Remove(id);
         }
 
@@ -155,26 +165,26 @@ namespace PadForge.Services.RemotePlay.Sound
         private void Mute(string id)
         {
             bool? mute = _outputs.IsMute(id);
-            if (mute == true) _left.Add(id);
-            if (mute != false) return;
+            if (mute == null) return;
+            // The user muted it, or there is no way past its mute. Both are asked once in a visit.
+            if (mute.Value || (!_outputs.MutesItself(id) && !_pass()))
+            {
+                _left.Add(id);
+                return;
+            }
 
-            bool done = false;
             _muted.Add(id);
             try
             {
                 if (!_save()) throw new InvalidOperationException("the settings are not saved");
-                // Without a way past the mute, another try would end the same.
-                if (!_outputs.MutesItself(id) && !_pass()) _left.Add(id);
-                else if (!_ended)
-                {
-                    _outputs.SetMute(id, true);
-                    done = true;
-                }
+                if (_ended) return;
+                _outputs.SetMute(id, true);
+                _ours.Add(id);
             }
             finally
             {
                 // One that refused may be mute all the same.
-                if (!done && _outputs.IsMute(id) == false) _muted.Remove(id);
+                if (!_ours.Contains(id) && _outputs.IsMute(id) == false) _muted.Remove(id);
             }
         }
     }

@@ -385,7 +385,11 @@ namespace PadForge.Common.Recording
 
         /// <summary>The scrub check over the parts <paramref name="kept"/>
         /// names, as they were when it was asked, not as the switches stand
-        /// while it runs.</summary>
+        /// while it runs. It leaves out the lines the search at the stop left
+        /// out (<see cref="ProblemRecorder.Finish"/>), which have PadForge's own
+        /// words alone, and finds a value where that search replaces one. A pad
+        /// whose serial number is 42 would keep every recording from being saved
+        /// otherwise.</summary>
         internal CheckResult Check(IReadOnlyList<(PrivateKind Kind, string Value)> live, RecordingParts kept)
         {
             bool Keeps(RecordingParts part) => part == RecordingParts.None || (kept & part) != 0;
@@ -396,11 +400,21 @@ namespace PadForge.Common.Recording
             foreach (var (_, value) in live)
                 if (!string.IsNullOrWhiteSpace(value) && value.Trim().Length > 1) values.Add(value.Trim());
             bool events = false;
+            string section = null;
             foreach (var (offset, place) in _all)
             {
-                if (place == Place.End) continue;
+                if (place == Place.End || offset == 0) continue;
                 string line = ReadAt(offset);
-                if (line == RecordingCodec.EventsHeader) { events = true; continue; }
+                if (!events)
+                {
+                    if (line.StartsWith("== ", StringComparison.Ordinal))
+                    {
+                        section = line;
+                        events = line == RecordingCodec.EventsHeader;
+                        continue;
+                    }
+                    if (section == RecordingCodec.ScrubHeader || line.StartsWith(RecordingCodec.StatusPrefix, StringComparison.Ordinal)) continue;
+                }
                 if (place == Place.Summary && !Keeps(Summary)) continue;
                 if (place == Place.Part && !Keeps(PartOfLine(line, events))) continue;
                 if (!ProblemRecorder.IsSearched(line, events)) continue;
@@ -412,7 +426,7 @@ namespace PadForge.Common.Recording
                 }
                 foreach (string value in values)
                 {
-                    if (line.IndexOf(value, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    if (!PrivacyScrubber.Holds(line, value)) continue;
                     found++;
                     break;
                 }

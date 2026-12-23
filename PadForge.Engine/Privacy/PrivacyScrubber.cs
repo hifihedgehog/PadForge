@@ -1216,7 +1216,7 @@ namespace PadForge.Engine.Privacy
         /// <summary>Whether text still holds a value, where the search
         /// replaces one: a short value as a word of its own, and an end that
         /// is a digit away from other digits (<see cref="BoundsOf"/>).</summary>
-        private static bool Holds(string text, string value)
+        public static bool Holds(string text, string value)
         {
             bool word = value.Length < GluedFrom;
             bool digitStart = char.IsAsciiDigit(value[0]), digitEnd = char.IsAsciiDigit(value[^1]);

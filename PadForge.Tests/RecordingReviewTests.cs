@@ -186,6 +186,32 @@ namespace PadForge.Tests
             Assert.Equal(0, review.Check(live).Found);
         }
 
+        /// <summary>A pad whose serial number is 42, and a PC with the name of
+        /// the program. The search at the stop leaves so short a number alone
+        /// inside a longer one, and the file's own first line as it is. The
+        /// check asks the same, so the recording can be saved. As a word of its
+        /// own, in a line that came later, the value is found.</summary>
+        [Theory]
+        [InlineData(PrivateKind.SerialNumber, "42")]
+        [InlineData(PrivateKind.SerialNumber, "10")]
+        [InlineData(PrivateKind.PcName, "padforge")]
+        [InlineData(PrivateKind.PcName, "finished")]
+        public void TheScrubCheck_TakesNothingTheSearchLeftAlone(PrivateKind kind, string value)
+        {
+            var live = new List<(PrivateKind Kind, string Value)> { (kind, value) };
+            var (host, zip) = Recorded(h =>
+            {
+                h.Live.AddRange(live);
+                h.Lines.Add((System.Diagnostics.Stopwatch.GetTimestamp(), "HEARTBEAT load=1042 took 4210 of it"));
+            });
+            using var owned = host;
+            using (var review = RecordingReview.Open(zip)) Assert.Equal(0, review.Check(live).Found);
+
+            var (other, second) = Recorded(h => h.Lines.Add((System.Diagnostics.Stopwatch.GetTimestamp(), "HEARTBEAT it is " + value + " by now")));
+            using var ownedToo = other;
+            using (var review = RecordingReview.Open(second)) Assert.NotEqual(0, review.Check(live).Found);
+        }
+
         [Fact]
         public async Task TheModel_SavesAsTheUser_ThenTheWaitingRecordingLeaves_AndSaveStaysOffWhileTheCheckFails()
         {

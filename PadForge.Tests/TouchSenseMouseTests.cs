@@ -516,11 +516,21 @@ namespace PadForge.Tests
             lane.Bound = new[] { IFeel };
             Assert.True(lane.Cycle());
             var row = Assert.Single(lane.Manager.TouchSenseMice);
-            lane.Opened[0].Deliver(0x04, 0x02, 0x03, 0x00);
+            AllMice.Read();
+            lane.Opened[0].Deliver(0x04, 0x02, 0x03, 0x01);
             var state = lane.Record(RowId).Device.GetCurrentState();
             Assert.Equal((2, 3), (state.MouseRawDX, state.MouseRawDY));
             Assert.True(state.Buttons[1]);
             Assert.True(row.IsAttached);
+
+            // Raw Input lists no mouse on WinUSB, so the row brings it to All
+            // Mice, and what it held goes when its channel closes.
+            var all = AllMice.Read();
+            Assert.Equal((2, 3, 120), (all.Dx, all.Dy, all.Wheel));
+            Assert.Equal(new[] { false, true, false, false, false }, all.Buttons);
+            lane.Opened[0].Dispose();
+            Assert.True(lane.Pass());
+            Assert.DoesNotContain(true, AllMice.Read().Buttons);
         }
 
         /// <summary>A channel that closed, here as the backend closes it

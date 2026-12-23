@@ -427,6 +427,24 @@ namespace PadForge.Engine
         /// <summary>Aggregate mouse state. Accumulates from all mice independently.</summary>
         private static readonly MouseDeviceState _aggregateMouseState = new();
 
+        /// <summary>Counts and wheel units of a mouse that Raw Input does not
+        /// list, into the merged mouse and the running totals
+        /// (<see cref="MergedInput"/>). Any thread.</summary>
+        internal static void AddMergedMotion(int dx, int dy, int wheel, int wheelH)
+        {
+            Add(ref _aggregateMouseState.DeltaX, ref _tapX, dx);
+            Add(ref _aggregateMouseState.DeltaY, ref _tapY, dy);
+            Add(ref _aggregateMouseState.ScrollDelta, ref _tapWheel, wheel);
+            Add(ref _aggregateMouseState.ScrollDeltaH, ref _tapWheelH, wheelH);
+
+            static void Add(ref long merged, ref long total, int units)
+            {
+                if (units == 0) return;
+                Interlocked.Add(ref merged, units);
+                Interlocked.Add(ref total, units);
+            }
+        }
+
         // ── Consumer Control state (issue #168) ──
 
         /// <summary>Per-device held-button state, keyed by hDevice and indexed
@@ -1493,6 +1511,7 @@ namespace PadForge.Engine
                             dest[i] = true;
                     }
                 }
+                MergedInput.AddKeys(dest, n);
                 return;
             }
 
@@ -1584,6 +1603,7 @@ namespace PadForge.Engine
                             dest[i] = true;
                     }
                 }
+                MergedInput.AddButtons(dest, n);
                 // The buttons held when the mice were listened to again,
                 // which no record has pressed or released since.
                 for (int i = 0; i < n; i++)

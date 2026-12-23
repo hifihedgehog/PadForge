@@ -7,6 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using PadForge.Common;
 using PadForge.Common.Input;
+using PadForge.Common.Input.Touchpads;
 using PadForge.Common.Input.WinUsbKeyboards;
 using PadForge.Engine;
 using PadForge.Engine.Common;
@@ -412,6 +413,33 @@ namespace PadForge.Tests
             one.Feed(new byte[] { 0, 0, 0, 0xFF, 0 });
             Assert.Equal(-1, one.PendingWheelForTest);
         }
+
+        /// <summary>Eight counts to a notch are 15 of Windows' units each, for
+        /// the row's Wheel Travel and for All Mice. What a count leaves over
+        /// waits for the next.</summary>
+        [Fact]
+        public void AFineWheel_KeepsItsPrecision_InAllMiceToo()
+        {
+            var channel = new FakeKeyboardChannel(Path, WinUsbMouseTests.BootMouse, mouse: true) { WheelMultiplier = 8 };
+            using var row = new WinUsbMouseDevice(new WinUsbKeyboard(Path, 1, 2, Guid.NewGuid(), "M", IsMouse: true), channel, start: false);
+            row.Merged.Join();
+            AllMice.Read();
+            for (int count = 0; count < 3; count++) row.Feed(new byte[] { 0, 0, 0, 0x01, 0 });
+            Assert.Equal(45, AllMice.Read().Wheel);
+            Assert.Equal(45, row.GetCurrentState().MouseRawWheel);
+
+            var uneven = new FakeKeyboardChannel(Path, WinUsbMouseTests.BootMouse, mouse: true) { WheelMultiplier = 7 };
+            using var other = new WinUsbMouseDevice(new WinUsbKeyboard(Path, 1, 2, Guid.NewGuid(), "M", IsMouse: true), uneven, start: false);
+            other.Merged.Join();
+            int units = 0;
+            for (int count = 0; count < 7; count++)
+            {
+                other.Feed(new byte[] { 0, 0, 0, 0x01, 0 });
+                units += AllMice.Read().Wheel;
+            }
+            Assert.Equal(120, units);
+            Assert.Equal(120, other.GetCurrentState().MouseRawWheel);
+        }
     }
 
     /// <summary>A mouse row whose Raw Input handle left, and the mouse row a
@@ -488,6 +516,75 @@ namespace PadForge.Tests
             Assert.Same(row, im.FindTouchpadMouseRow(capture));
             Assert.Empty(queued);
         }
+
+        /// <summary>A touchpad read alone moves no pointer, so its mouse row
+        /// brings what it takes to All Mice, on the passes that read the row
+        /// and on those that drop its motion. Its buttons go when the capture
+        /// stops reading.</summary>
+        [Fact]
+        public void ATouchpadReadAlone_StaysPartOfAllMice()
+        {
+            var taken = new Queue<(bool, int, int, int, int)>(new[]
+            {
+                (true, 5, -4, 120, 0b010), (true, 7, 1, -30, 0b101), (false, 0, 0, 0, 0),
+            });
+            using var row = new TouchpadMouseDevice("tp-path", "mouse-path", Guid.NewGuid(), "Touchpad", 0, 0, null, taken.Dequeue);
+            row.Merged.Join();
+            AllMice.Read();
+
+            Assert.NotNull(row.GetCurrentState());
+            var all = AllMice.Read();
+            Assert.Equal((5, -4, 120), (all.Dx, all.Dy, all.Wheel));
+            Assert.Equal(new[] { false, false, true, false, false }, all.Buttons);
+
+            Assert.True(row.DiscardPendingMotion());
+            all = AllMice.Read();
+            Assert.Equal((7, 1, -30), (all.Dx, all.Dy, all.Wheel));
+            Assert.Equal(new[] { true, true, false, false, false }, all.Buttons);
+
+            Assert.Null(row.GetCurrentState());
+            Assert.DoesNotContain(true, AllMice.Read().Buttons);
+        }
+
+        /// <summary>The row the device pass makes for the capture has joined
+        /// All Mice, and leaves with the capture.</summary>
+        [Fact]
+        public async Task TheRowOfACapture_IsPartOfAllMice_WhileTheCaptureReads()
+        {
+            const System.Reflection.BindingFlags own = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            SettingsManager.UserDevices = new DeviceCollection();
+            var record = new UserDevice { InstanceGuid = Guid.NewGuid(), CapType = InputDeviceType.Mouse, DevicePath = MousePath, IsOnline = true };
+            SettingsManager.UserDevices.Items.Add(record);
+
+            using var capture = new TouchpadCapture(new TouchpadGiveBackTests.Host(), TouchpadPath, TouchpadId, "Touchpad", 1, 2,
+                null, _ => new TouchpadGiveBackTests.Quiet(), _ => { }, () => true);
+            capture.SetCapture(true);
+            await TouchpadGiveBackTests.Until(() => capture.IsReading);
+            var reader = new PrecisionTouchpadReader();
+            ((Dictionary<string, TouchpadCapture>)typeof(PrecisionTouchpadReader).GetField("_captures", own).GetValue(reader)).Add(TouchpadPath, capture);
+            var im = new InputManager
+            {
+                TouchpadMiceBeside = _ => new List<string> { MouseId },
+                TouchpadTreeRun = work => { work(); return Task.CompletedTask; },
+            };
+            typeof(InputManager).GetField("_ptpReader", own).SetValue(im, reader);
+            void Pass() => typeof(InputManager).GetMethod("UpdateTouchpadMouseRows", own).Invoke(im, new object[] { false });
+
+            Pass();   // asks which mouse is the touchpad's
+            Pass();
+            var row = Assert.IsType<TouchpadMouseDevice>(record.Device);
+            AllMice.Read();
+            row.Merged.Report(4, 0, 0, 0, 0b001);
+            var all = AllMice.Read();
+            Assert.Equal(4, all.Dx);
+            Assert.True(all.Buttons[0]);
+
+            capture.SetCapture(false);
+            await TouchpadGiveBackTests.Until(() => !capture.IsReading);
+            Pass();
+            Assert.Null(record.Device);
+            Assert.DoesNotContain(true, AllMice.Read().Buttons);
+        }
     }
 
     /// <summary>How a touchpad taken through HidHide goes back to Windows when
@@ -516,7 +613,7 @@ namespace PadForge.Tests
             public void Dispose() { }
         }
 
-        private sealed class Host : ITouchpadCaptureHost
+        internal sealed class Host : ITouchpadCaptureHost
         {
             internal Exception DescribeFails;
             public ITouchpadLayout Describe(TouchpadCapture capture) => DescribeFails != null ? throw DescribeFails : new Layout();
@@ -526,7 +623,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>A stream that waits for its close.</summary>
-        private sealed class Quiet : MemoryStream
+        internal sealed class Quiet : MemoryStream
         {
             private readonly TaskCompletionSource<int> _closed = new(TaskCreationOptions.RunContinuationsAsynchronously);
             public override async ValueTask<int> ReadAsync(Memory<byte> buffer, System.Threading.CancellationToken stop = default)
@@ -541,7 +638,7 @@ namespace PadForge.Tests
             }
         }
 
-        private static async Task Until(Func<bool> condition)
+        internal static async Task Until(Func<bool> condition)
         {
             using var timeout = new System.Threading.CancellationTokenSource(Bound);
             while (!condition()) await Task.Delay(5, timeout.Token);

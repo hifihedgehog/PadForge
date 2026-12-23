@@ -316,6 +316,7 @@ namespace PadForge.Common.Input
             UserDevice ud = FindOrCreateUserDevice(row.InstanceGuid);
             ud.LoadFromExternalDevice(row);
             ud.IsOnline = true;
+            row.Merged.Join();
         }
 
         /// <summary>Takes a row offline and stops its reader, which closes

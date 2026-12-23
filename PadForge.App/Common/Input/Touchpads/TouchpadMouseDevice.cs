@@ -69,6 +69,20 @@ namespace PadForge.Common.Input.Touchpads
         /// <summary>The touchpad collection this row reads.</summary>
         public string TouchpadPath { get; }
 
+        /// <summary>Its part in "All Mice", which the device pass joins as it
+        /// makes the row. The row hands on what it takes from the touchpad,
+        /// also on the passes that drop it for the row's own reads.</summary>
+        internal MergedInput Merged { get; } = MergedInput.Mouse();
+
+        private bool Take(out int dx, out int dy, out int wheel, out int buttons)
+        {
+            (bool reading, dx, dy, wheel, buttons) = _consume();
+            // The reader hands left as bit 0, right as bit 1 and middle as
+            // bit 2, as HID numbers them.
+            if (reading) Merged.Report(dx, dy, wheel, 0, buttons);
+            return reading;
+        }
+
         // ─── ISdlInputDevice identity / capabilities ───
         public uint SdlInstanceId { get; }
         public string Name { get; }
@@ -166,10 +180,10 @@ namespace PadForge.Common.Input.Touchpads
         public CustomInputState GetCurrentState(bool forceRaw = false)
         {
             if (_retired) return null;
-            var (reading, dx, dy, wheel, buttons) = _consume();
-            if (!reading)
+            if (!Take(out int dx, out int dy, out int wheel, out int buttons))
             {
                 _reading = false;
+                Merged.Leave();
                 return null;
             }
 
@@ -187,8 +201,7 @@ namespace PadForge.Common.Input.Touchpads
             state.Axis[2] = Math.Clamp(AxisCenter + (int)(scrollSum * ScrollScale), 0, 65535);
 
             // A mouse row's order is left, middle, right, then the side
-            // buttons. The reader hands left as bit 0, right as bit 1 and
-            // middle as bit 2.
+            // buttons.
             state.Buttons[0] = (buttons & 1) != 0;
             state.Buttons[1] = (buttons & 4) != 0;
             state.Buttons[2] = (buttons & 2) != 0;
@@ -206,13 +219,17 @@ namespace PadForge.Common.Input.Touchpads
         public bool DiscardPendingMotion()
         {
             if (_retired) return false;
-            var (reading, _, _, _, _) = _consume();
+            bool reading = Take(out _, out _, out _, out _);
             _velocity.Reset();
             return reading;
         }
 
         /// <summary>Retires the row. The capture keeps its own life.</summary>
-        public void Dispose() => _retired = true;
+        public void Dispose()
+        {
+            _retired = true;
+            Merged.Leave();
+        }
 
         private static Guid Md5Guid(string identifier)
         {

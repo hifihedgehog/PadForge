@@ -109,6 +109,7 @@ public partial class InputManager
                 try { previous.Dispose(); } catch { }
             }
             _touchpadMice[capture.DevicePath] = device;
+            device.Merged.Join();
             MarkChanged(ref changed, "touchpad", $"+ pointer of {capture.Name} on {row.InstanceName}");
         }
 

@@ -60,17 +60,13 @@ namespace PadForge.Common.Input.WinUsbKeyboards
         // Guarded by _sync.
         private int _dx, _dy, _wheel, _wheelResidue, _buttons;
 
-        // The wheel's own counts times a notch's 120, for Wheel Travel
-        // (#600): divided by the Resolution Multiplier at the poll, with
-        // the remainder kept, they are Windows' wheel units at the wheel's
-        // full precision, as Raw Input reports a fine-scrolling wheel.
-        // Guarded by _sync.
-        private int _wheelFine;
-
-        // The horizontal wheel's the same way (AC Pan), for Wheel Travel
-        // Sideways, divided by its own Resolution Multiplier
-        // (HidMouseReports.PanMultiplierFeature). Guarded by _sync.
-        private int _panFine;
+        // The wheel in Windows' units, 120 to a notch, for Wheel Travel
+        // (#600), and the horizontal wheel (AC Pan) for Wheel Travel
+        // Sideways. Each report's counts are divided by the wheel's own
+        // Resolution Multiplier and the remainder waits for the next, so the
+        // units keep the wheel's full precision, as Raw Input reports a
+        // fine-scrolling wheel. Guarded by _sync.
+        private int _wheelUnits, _wheelRemainder, _panUnits, _panRemainder;
 
         /// <param name="start">False leaves the reader off, for a test that
         /// feeds reports itself (<see cref="Feed"/>).</param>
@@ -105,6 +101,8 @@ namespace PadForge.Common.Input.WinUsbKeyboards
 
         /// <summary>The channel this row reads.</summary>
         public IKeyboardChannel Channel => _channel;
+
+        public MergedInput Merged { get; } = MergedInput.Mouse();
 
         // ─── ISdlInputDevice identity / capabilities ───
         public uint SdlInstanceId { get; }
@@ -206,13 +204,9 @@ namespace PadForge.Common.Input.WinUsbKeyboards
                 dy = _dy;
                 wheel = _wheel;
                 buttons = _buttons;
-                _dx = _dy = _wheel = 0;
-                int multiplier = Math.Max(1, _channel.WheelMultiplier);
-                wheelUnits = _wheelFine / multiplier;
-                _wheelFine -= wheelUnits * multiplier;
-                int panMultiplier = Math.Max(1, _channel.PanMultiplier);
-                panUnits = _panFine / panMultiplier;
-                _panFine -= panUnits * panMultiplier;
+                wheelUnits = _wheelUnits;
+                panUnits = _panUnits;
+                _dx = _dy = _wheel = _wheelUnits = _panUnits = 0;
             }
 
             var state = _statePool.Next();
@@ -253,16 +247,19 @@ namespace PadForge.Common.Input.WinUsbKeyboards
         {
             var pointer = _channel.Pointer;
             if (pointer == null) return;
+            int dx = 0, dy = 0, wheel = 0, pan = 0, buttons, wheelUnits, panUnits;
             lock (_sync)
             {
-                int dx = 0, dy = 0, wheel = 0, pan = 0, buttons = _buttons;
+                buttons = _buttons;
                 if (!pointer.Decode(report, ref dx, ref dy, ref wheel, ref pan, ref buttons)) return;
                 _dx += dx;
                 _dy += dy;
-                _panFine += pan * WheelDelta;
+                wheelUnits = Units(ref _wheelRemainder, wheel, _channel.WheelMultiplier);
+                panUnits = Units(ref _panRemainder, pan, _channel.PanMultiplier);
+                _wheelUnits += wheelUnits;
+                _panUnits += panUnits;
                 if (wheel != 0)
                 {
-                    _wheelFine += wheel * WheelDelta;
                     _wheelResidue += wheel * WheelDelta / _channel.WheelMultiplier;
                     int notches = _wheelResidue / WheelDelta;
                     _wheelResidue -= notches * WheelDelta;
@@ -270,6 +267,17 @@ namespace PadForge.Common.Input.WinUsbKeyboards
                 }
                 _buttons = buttons;
             }
+            Merged.Report(dx, dy, wheelUnits, panUnits, buttons);
+        }
+
+        /// <summary>A wheel's counts in Windows' units.</summary>
+        private static int Units(ref int remainder, int counts, int multiplier)
+        {
+            multiplier = Math.Max(1, multiplier);
+            remainder += counts * WheelDelta;
+            int units = remainder / multiplier;
+            remainder -= units * multiplier;
+            return units;
         }
 
         private void ReadLoop()
@@ -289,6 +297,7 @@ namespace PadForge.Common.Input.WinUsbKeyboards
             finally
             {
                 _ended = true;
+                Merged.Leave();
                 // On this thread, where waiting for the handle to close
                 // holds nobody up.
                 try { _channel.Dispose(); } catch { }
@@ -302,6 +311,7 @@ namespace PadForge.Common.Input.WinUsbKeyboards
         public void Dispose()
         {
             _stop = true;
+            Merged.Leave();
             if (_reader != null) return;
             try { _channel.Dispose(); } catch { }
         }
@@ -311,6 +321,7 @@ namespace PadForge.Common.Input.WinUsbKeyboards
         public void Close()
         {
             _stop = true;
+            Merged.Leave();
             try { _channel.Dispose(); } catch { }
             var reader = _reader;
             if (reader != null && reader != Thread.CurrentThread)

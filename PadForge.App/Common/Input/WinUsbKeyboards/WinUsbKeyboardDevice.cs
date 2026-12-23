@@ -24,6 +24,10 @@ namespace PadForge.Common.Input.WinUsbKeyboards
         /// <summary>The channel this row reads.</summary>
         IKeyboardChannel Channel { get; }
 
+        /// <summary>Its part in "All Keyboards" or "All Mice", which the
+        /// device pass joins as it registers the row.</summary>
+        MergedInput Merged { get; }
+
         /// <summary>Retires the row and returns only once its handle is
         /// closed, for the manager's shutdown.</summary>
         void Close();
@@ -99,6 +103,7 @@ namespace PadForge.Common.Input.WinUsbKeyboards
             var all = new int[_numKeys];
             for (int i = 0; i < all.Length; i++) all[i] = i;
             SupportedButtonIndices = all;
+            Merged = MergedInput.Keyboard(_keys);
             if (start)
             {
                 _reader = new Thread(ReadLoop) { IsBackground = true, Name = "WinUsbKeyboard" };
@@ -114,6 +119,8 @@ namespace PadForge.Common.Input.WinUsbKeyboards
 
         /// <summary>The channel this row reads.</summary>
         public IKeyboardChannel Channel => _channel;
+
+        public MergedInput Merged { get; }
 
         // ─── ISdlInputDevice identity / capabilities ───
         public uint SdlInstanceId { get; }
@@ -231,6 +238,7 @@ namespace PadForge.Common.Input.WinUsbKeyboards
             finally
             {
                 _ended = true;
+                Merged.Leave();
                 // On this thread, where waiting for the handle to close
                 // holds nobody up.
                 try { _channel.Dispose(); } catch { }
@@ -244,6 +252,7 @@ namespace PadForge.Common.Input.WinUsbKeyboards
         public void Dispose()
         {
             _stop = true;
+            Merged.Leave();
             if (_reader != null) return;
             try { _channel.Dispose(); } catch { }
         }
@@ -254,6 +263,7 @@ namespace PadForge.Common.Input.WinUsbKeyboards
         public void Close()
         {
             _stop = true;
+            Merged.Leave();
             try { _channel.Dispose(); } catch { }
             var reader = _reader;
             if (reader != null && reader != Thread.CurrentThread)

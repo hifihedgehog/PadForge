@@ -1105,6 +1105,61 @@ namespace PadForge.Tests
             Assert.True(record.Device.GetCurrentState().Buttons[0]);
         }
 
+        /// <summary>A keyboard taken from Windows sends Raw Input nothing, so
+        /// its row brings its keys to All Keyboards, where a reWASD import's
+        /// mappings read every keyboard. A key it held goes with it.</summary>
+        [Fact]
+        public void ATakenKeyboard_StaysPartOfAllKeyboards_UntilItsChannelCloses()
+        {
+            const int pause = 0x13;
+            static bool Held()
+            {
+                var keys = new bool[256];
+                RawInputListener.GetKeyboardState(RawInputListener.AggregateKeyboardHandle, keys, keys.Length);
+                return keys[pause];
+            }
+
+            using var lane = new Lane();
+            lane.Bound = new[] { Pad };
+            Assert.True(lane.Cycle());
+            var row = Assert.IsType<WinUsbKeyboardDevice>(Assert.Single(lane.Manager.WinUsbKeyboardRows));
+            Assert.False(Held());
+            row.Feed(new byte[] { 0, 0, 0x48, 0, 0, 0, 0, 0 });
+            Assert.True(Held());
+            row.Feed(new byte[] { 0, 0, 0, 0, 0, 0, 0, 0 });
+            Assert.False(Held());
+
+            row.Feed(new byte[] { 0, 0, 0x48, 0, 0, 0, 0, 0 });
+            lane.Opened[0].Dispose();
+            Assert.True(lane.Pass());
+            Assert.False(Held());
+        }
+
+        /// <summary>A mouse taken from Windows stays part of All Mice the same
+        /// way: its motion, both wheels and its buttons. Its own row reads
+        /// the same report as before.</summary>
+        [Fact]
+        public void ATakenMouse_StaysPartOfAllMice_UntilItsChannelCloses()
+        {
+            using var lane = new Lane();
+            lane.Bound = new[] { new WinUsbKeyboard(WinUsbMouseTests.Path, 0x046D, 0xC54D, RowId, "Gaming Mouse", IsMouse: true) };
+            Assert.True(lane.Cycle());
+            var row = Assert.IsType<WinUsbMouseDevice>(Assert.Single(lane.Manager.WinUsbKeyboardRows));
+
+            AllMice.Read();
+            row.Feed(new byte[] { 0x02, 0x03, 0xFE, 0x01, 0x02 });
+            var all = AllMice.Read();
+            Assert.Equal((3, -2, 120, 240), (all.Dx, all.Dy, all.Wheel, all.WheelH));
+            Assert.Equal(new[] { false, false, true, false, false }, all.Buttons);
+            var own = row.GetCurrentState();
+            Assert.Equal((3, -2, 120, 240), (own.MouseRawDX, own.MouseRawDY, own.MouseRawWheel, own.MouseRawWheelH));
+            Assert.True(own.Buttons[2]);
+
+            lane.Opened[0].Dispose();
+            Assert.True(lane.Pass());
+            Assert.DoesNotContain(true, AllMice.Read().Buttons);
+        }
+
         [Fact]
         public void ADriverSwitchsHold_ClosesTheKeyboardsChannel_AndTheRowRetires()
         {

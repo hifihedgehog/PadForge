@@ -95,6 +95,10 @@ namespace PadForge.Common.Input.Peripherals
         /// <summary>The channel this row reads.</summary>
         internal ITouchSenseChannel Channel => _channel;
 
+        /// <summary>Its part in "All Mice", which the device pass joins as it
+        /// registers the row.</summary>
+        internal MergedInput Merged { get; } = MergedInput.Mouse();
+
         // ─── ISdlInputDevice identity / capabilities ───
         public uint SdlInstanceId { get; }
         public string Name { get; }
@@ -240,6 +244,8 @@ namespace PadForge.Common.Input.Peripherals
                 _wheel += wheel;
                 _buttons = buttons;
             }
+            // Its button bits are HID's (TouchSenseProtocol.ButtonLeft on).
+            Merged.Report(dx, dy, wheel * WheelDelta, 0, buttons);
         }
 
         private void ReadLoop()
@@ -259,6 +265,7 @@ namespace PadForge.Common.Input.Peripherals
             finally
             {
                 _ended = true;
+                Merged.Leave();
                 // On this thread, where waiting for the handle to close
                 // holds nobody up.
                 try { _channel.Dispose(); } catch { }
@@ -272,6 +279,7 @@ namespace PadForge.Common.Input.Peripherals
         public void Dispose()
         {
             _stop = true;
+            Merged.Leave();
             if (_reader != null) return;
             try { _channel.Dispose(); } catch { }
         }
@@ -282,6 +290,7 @@ namespace PadForge.Common.Input.Peripherals
         internal void Close()
         {
             _stop = true;
+            Merged.Leave();
             try { _channel.Dispose(); } catch { }
             var reader = _reader;
             if (reader != null && reader != Thread.CurrentThread)

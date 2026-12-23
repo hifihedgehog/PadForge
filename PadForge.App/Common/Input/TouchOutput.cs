@@ -38,6 +38,11 @@ namespace PadForge.Common.Input
 
         internal const int RepeatMs = 100;
 
+        /// <summary>While so many frames wait, no finger goes down. A page can tap
+        /// faster than Windows takes it, and its taps would go on long after the
+        /// user has stopped it.</summary>
+        private const int MostWaiting = 32;
+
         private struct Finger
         {
             /// <summary>Whose it is, or null while this place is
@@ -86,10 +91,11 @@ namespace PadForge.Common.Input
                     }
                     if (touch.Phase == PlayTouchPhase.Down)
                     {
+                        if (_waiting.Count >= MostWaiting) continue;
                         if (i >= 0)
                         {
-                            // Its up got lost.
-                            _fingers[i].Flags = Up;
+                            // Its up got lost, and nobody tapped there.
+                            _fingers[i].Flags = Cancel;
                             Frame();
                         }
                         i = Array.FindIndex(_fingers, f => f.Owner == null);

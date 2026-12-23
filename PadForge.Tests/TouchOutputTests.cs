@@ -162,11 +162,11 @@ namespace PadForge.Tests
             Assert.Equal(new[] { "0 down 1,1", "0 up 1,1", "0 down 7,7", "0 move 8,8", "0 up 8,8" },
                 Enumerable.Range(0, 5).Select(_ => screen.Next()));
 
-            // Its up got lost on the way.
+            // Its up got lost on the way, and nobody tapped there.
             Send(screen, this, Down(0, 1, 1));
             Send(screen, this, Down(0, 5, 5));
             Send(screen, this, new PlayTouch(0, PlayTouchPhase.Cancel, 0, 0));
-            Assert.Equal(new[] { "0 down 1,1", "0 up 1,1", "0 down 5,5", "0 cancel 5,5" }, Enumerable.Range(0, 4).Select(_ => screen.Next()));
+            Assert.Equal(new[] { "0 down 1,1", "0 cancel 1,1", "0 down 5,5", "0 cancel 5,5" }, Enumerable.Range(0, 4).Select(_ => screen.Next()));
 
             // A finger that is not down does nothing.
             Send(screen, this, Move(3, 9, 9), Up(3));
@@ -212,6 +212,28 @@ namespace PadForge.Tests
             screen.Open.Set();
             Assert.Equal(new[] { "0 move 50,50", "0 move 50,50 | 1 down 5,5", "0 move 50,50 | 1 move 5,55", "0 up 50,50 | 1 move 5,55" },
                 Enumerable.Range(0, 4).Select(_ => screen.Next()));
+        }
+
+        /// <summary>A page that is not PadForge's own taps faster than Windows
+        /// takes it. What waits of it is over within a moment once the user has
+        /// stopped it, and none of its fingers stays down.</summary>
+        [Fact]
+        public void AFloodOfTaps_EndsWithItsDevice()
+        {
+            using var screen = new TouchedScreen();
+            object flood = new(), tablet = new();
+            Send(screen, tablet, Down(0, 9999, 1));
+            Assert.Equal("0 down 9999,1", screen.Next());
+            screen.Open.Reset();
+            for (int i = 0; i < 5000; i++) Send(screen, flood, Down(0, i, i), Up(0), Down(1, i, i), Down(1, i, i));
+            screen.Touches.LetGo(flood);
+            Send(screen, tablet, Up(0));
+            screen.Open.Set();
+
+            var frames = new List<string>();
+            do frames.Add(screen.Next()); while (!frames[^1].Contains("0 up 9999,1"));
+            Assert.InRange(frames.Count, 3, 45);
+            Assert.Equal("0 up 9999,1", frames[^1]);
         }
 
         /// <summary>Windows ends a touch it hears nothing of, so a finger that

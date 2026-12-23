@@ -63,7 +63,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 uint profile = plan.Profile switch { "640c" or "6400" => 100, "4d00" => 77, _ => 66 };
                 if (SetTypes(_transform, 0, 0, plan, profile, plan.MostRate, colors: true) < 0)
                     Com.Check(SetTypes(_transform, 0, 0, plan, profile, plan.MostRate, colors: false), "SetOutputType and SetInputType");
-                Com.Check(MFCreateMemoryBuffer((uint)(plan.Width * plan.Height * 2), out _into), "MFCreateMemoryBuffer");
+                Com.Check(MFCreateMemoryBuffer(OutputOf(_transform).Size, out _into), "MFCreateMemoryBuffer");
                 _outcome = Sample(_into, 0, plan.Fps);
                 _texture = gpu.Texture(plan.Width, plan.Height, StreamGpu.FormatNv12, StreamGpu.ShaderDraws);
                 _readable = gpu.Texture(plan.Width, plan.Height, StreamGpu.FormatNv12, 0, usage: Staging, access: ProcessorReads);

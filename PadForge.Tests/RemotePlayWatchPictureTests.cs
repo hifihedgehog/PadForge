@@ -106,6 +106,7 @@ namespace PadForge.Tests
         [InlineData(640, 360)]
         [InlineData(362, 642)]
         [InlineData(256, 128)]
+        [InlineData(256, 130)]
         public void EveryPicture_ComesOutInOrderAndInItsColors(int width, int height)
         {
             using var card = new Card();

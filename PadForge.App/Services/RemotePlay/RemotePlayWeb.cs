@@ -52,7 +52,7 @@ namespace PadForge.Services.RemotePlay
 
         /// <summary>How long a page has to close after it heard the
         /// end.</summary>
-        private static readonly TimeSpan Farewell = TimeSpan.FromSeconds(2);
+        internal static readonly TimeSpan Farewell = TimeSpan.FromSeconds(2);
 
         /// <summary>The most bytes of one message. The longest is a
         /// connection offer.</summary>
@@ -120,9 +120,13 @@ namespace PadForge.Services.RemotePlay
         /// answered for its device.</summary>
         internal static string PageCookie(RemotePlayRequest request)
             => request.Secure
-                ? $"{CookieName}={KeyOf(request.Cookie) ?? WebSecrets.New()}; Path={RoutePath}; " +
+                ? $"{CookieName}={KeyOf(request) ?? WebSecrets.New()}; Path={RoutePath}; " +
                   $"Max-Age={WebAnswer.CookieSeconds.ToString(CultureInfo.InvariantCulture)}; HttpOnly; Secure; SameSite=Lax"
                 : null;
+
+        /// <summary>The key a request brings. A browser sends it over HTTPS
+        /// only.</summary>
+        internal static string KeyOf(RemotePlayRequest request) => request.Secure ? KeyOf(request.Cookie) : null;
 
         /// <summary>The key in a raw Cookie header, or null for none and for
         /// one PadForge cannot have made.</summary>
@@ -143,9 +147,10 @@ namespace PadForge.Services.RemotePlay
         /// it. Beside the words of <see cref="RemotePlayTalk"/> the page hears
         /// once, when it may have a pad, the <c>choices</c> its menu
         /// offers.</summary>
+        /// <param name="request">The one that opened the socket.</param>
         /// <param name="local">The address the page came in on, with the port
         /// for the picture.</param>
-        internal async Task TalkAsync(WebSocket socket, IPEndPoint local, IPAddress remote, string key, CancellationToken stop)
+        internal async Task TalkAsync(WebSocket socket, RemotePlayRequest request, IPEndPoint local, IPAddress remote, CancellationToken stop)
         {
             RemotePlayLine line = null;
             var telling = Task.CompletedTask;
@@ -156,7 +161,7 @@ namespace PadForge.Services.RemotePlay
                 over.CancelAfter(Patience);
                 if (await HearAsync(socket, buffer, over.Token).ConfigureAwait(false) is not { } ask || RemotePlayTalk.Text(ask, "type") != "ask") return;
                 over.CancelAfter(Timeout.InfiniteTimeSpan);
-                line = _words.Ask(ask, Written(remote), key);
+                line = _words.Ask(ask, Written(remote), KeyOf(request), plain: request.Plain);
                 telling = TellAsync(socket, line, over);
                 while (await HearAsync(socket, buffer, over.Token).ConfigureAwait(false) is { } message) _words.Hear(line, message, _ => local);
             }

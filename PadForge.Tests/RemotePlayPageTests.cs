@@ -388,7 +388,7 @@ namespace PadForge.Tests
         /// <summary>A page nobody sees tells the PC, which sends nothing
         /// meanwhile. Seen again soon it goes on with the same connection, and
         /// starts what the phone paused. After longer the phone has ended the
-        /// connection, so it makes another.</summary>
+        /// connection, so it makes another, whatever its card says.</summary>
         [Fact]
         public void APageNobodySees_Rests()
         {
@@ -397,7 +397,29 @@ namespace PadForge.Tests
             Assert.Equal((1, false, "playing"), (page.Number("peers.length"), page.Is("nodes.picture.paused"), page.Card.State));
             page.Run("hide(true); advance(5001); hide(false)");
             Assert.Equal(2, page.Number("peers.length"));
+
+            foreach (var left in new[]
+                     {
+                         Playing().Hear("""{"type":"held","on":true}"""),
+                         Allowed().Run("advance(400); reply(0, 1)"),
+                         Allowed().Run("refuses = 'all'; advance(400); reply(0, 1); nodes.picture.frame()"),
+                     })
+            {
+                string state = left.Card.State;
+                left.Run("hide(true); nodes.picture.paused = true; advance(4000); hide(false)");
+                Assert.Equal((1, state, state == "tap"), (left.Number("peers.length"), left.Card.State, left.Is("nodes.picture.paused")));
+                left.Run("hide(true); advance(5001); hide(false)");
+                Assert.Equal((2, "starting"), (left.Number("peers.length"), left.Card.State));
+            }
         }
+
+        /// <summary>A page that is left while its line opens says so once it has
+        /// asked, so the PC sends a dark phone nothing.</summary>
+        [Theory]
+        [InlineData("hide(true); emit(0, 'open')")]
+        [InlineData("emit(0, 'open'); hide(true)")]
+        public void APageLeftWhileItConnects_SaysSo(string order)
+            => Assert.Equal("""["ask","rest",true]""", new Page().Load().Run(order).Json("[sockets[0].sent[0].type, sockets[0].sent[1].type, sockets[0].sent[1].on]"));
 
         /// <summary>The menu offers this PC's displays by the names PadForge
         /// gives them, once there is more than one. A display that is gone

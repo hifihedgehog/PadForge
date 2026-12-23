@@ -41,9 +41,9 @@ namespace PadForge.Services.RemotePlay
             => message.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out int n) ? n : 0;
 
         /// <summary>The line of a device whose message asks to watch.</summary>
-        internal RemotePlayLine Ask(JsonElement message, string address, string key = null, string peer = null)
+        internal RemotePlayLine Ask(JsonElement message, string address, string key = null, string peer = null, bool plain = false)
             => sessions.Ask(new RemotePlayAsk(Text(message, "name"), address, key, peer, Text(message, "resume"), Text(message, "pad"),
-                new RemotePlayView().With(message.TryGetProperty("view", out var view) ? view : default), Text(message, "viewer")));
+                new RemotePlayView().With(message.TryGetProperty("view", out var view) ? view : default), Text(message, "viewer"), plain));
 
         /// <summary>Does what a device says after that.</summary>
         /// <param name="local">Where the browser that makes this offer reaches

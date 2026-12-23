@@ -203,6 +203,8 @@
                 var resume = null;
                 try { resume = sessionStorage.getItem(RESUME); } catch (e) { }
                 ws.send(JSON.stringify({ type: "ask", name: name, resume: resume, pad: kept.own, view: view }));
+                ws.asked = true;
+                if (document.hidden) tell({ type: "rest", on: true });      // it was left while its line opened
                 PlayPicture.warm();
             });
         };
@@ -277,8 +279,9 @@
         }
     }
 
+    // Nothing goes before the ask.
     function tell(message) {
-        if (talk && talk.readyState === WebSocket.OPEN) talk.send(JSON.stringify(message));
+        if (talk && talk.asked && talk.readyState === WebSocket.OPEN) talk.send(JSON.stringify(message));
     }
 
     // ── The picture ──
@@ -821,7 +824,7 @@
             }
             if (pad.ws) watchPad(); else dialPad();
             // A phone ends the connection of a page it has put to sleep.
-            if (state === "playing" || state === "lost") { if (Date.now() - leftAt > 5000 && heard) { starts = 0; startPicture(); } else picture.seen(); }
+            if (heard && state !== "waiting") { if (Date.now() - leftAt > 5000) { starts = 0; startPicture(); } else picture.seen(); }
             if (!talk && (state === "asking" || state === "lost")) dial();
             stayAwake();
         });

@@ -92,8 +92,10 @@ namespace PadForge.Services.RemotePlay
     /// with a television and a phone has two, and each has a picture of its
     /// own. That PC keeps what each of them picked, so nothing of it is kept
     /// here.</param>
+    /// <param name="Plain">Whether it comes by the plain address, past its
+    /// access code.</param>
     internal sealed record RemotePlayAsk(string Name, string Address, string Key = null, string Peer = null,
-        string Resume = null, string Pad = null, RemotePlayView View = null, string Viewer = null);
+        string Resume = null, string Pad = null, RemotePlayView View = null, string Viewer = null, bool Plain = false);
 
     /// <summary>The answer to a browser's offer.</summary>
     /// <param name="Turn">The offer's own number. A page that has made another
@@ -168,10 +170,14 @@ namespace PadForge.Services.RemotePlay
         internal int Id { get; init; }
 
         /// <summary>Which device this is: its key's hash, its fingerprint, or
-        /// its address when it has neither.</summary>
+        /// its address and the name its page gave its pad when it has
+        /// neither.</summary>
         internal string Who { get; init; }
         internal string Key { get; init; }
         internal string Peer { get; init; }
+
+        /// <summary>It came by the plain address.</summary>
+        internal bool Plain { get; init; }
 
         /// <summary>The place at a linked PC that keeps its own picks, or
         /// null.</summary>
@@ -207,11 +213,12 @@ namespace PadForge.Services.RemotePlay
         internal DateTimeOffset Asked { get; init; }
         internal DateTimeOffset? Started { get; set; }
 
-        /// <summary>When the card's time is over.</summary>
-        internal DateTimeOffset QuestionEnds { get; init; }
+        /// <summary>When the card's time is over, as
+        /// <see cref="RemotePlaySessions"/> counts.</summary>
+        internal TimeSpan QuestionEnds { get; init; }
 
         /// <summary>When the clock acts next, or null.</summary>
-        internal DateTimeOffset? Due { get; set; }
+        internal TimeSpan? Due { get; set; }
         internal ITimer Clock { get; set; }
     }
 
@@ -247,7 +254,8 @@ namespace PadForge.Services.RemotePlay
     /// The same device asking again, as a reloaded page does, takes its card
     /// over with the time it has left. An allowed session whose connection
     /// drops comes back within <see cref="Grace"/> with no card: a kept
-    /// device by its key, and any other by the token its page holds.</para>
+    /// device by its key, and any other by the token its page holds, from the
+    /// address it had.</para>
     ///
     /// <para>A no makes the same address wait before its next card, 30
     /// seconds at first and twice as long after each further no, so a page
@@ -287,7 +295,7 @@ namespace PadForge.Services.RemotePlay
         /// of its places.</summary>
         internal const int LongestName = 40;
 
-        private sealed record Noes(int Count, DateTimeOffset Until, DateTimeOffset Forget);
+        private sealed record Noes(int Count, TimeSpan Until, TimeSpan Forget);
 
         private readonly object _sync = new object();
         private readonly List<RemotePlaySession> _sessions = new();
@@ -295,6 +303,7 @@ namespace PadForge.Services.RemotePlay
         private readonly Dictionary<string, Noes> _noes = new(StringComparer.OrdinalIgnoreCase);
         private readonly RemotePlayStore _store;
         private readonly TimeProvider _time;
+        private readonly long _made;
         private bool _on;
         private DateTimeOffset? _pausedUntil;
         private ITimer _pauseClock;
@@ -304,7 +313,14 @@ namespace PadForge.Services.RemotePlay
         {
             _store = store ?? throw new ArgumentNullException(nameof(store));
             _time = time ?? TimeProvider.System;
+            _made = _time.GetTimestamp();
         }
+
+        /// <summary>How long this has been here. Every wait is measured with
+        /// it, so a clock that is set, as Windows does after another system ran
+        /// on the PC, makes none longer. A pause alone ends at a time of
+        /// day.</summary>
+        private TimeSpan Now => _time.GetElapsedTime(_made);
 
         /// <summary>Raised when a card comes or goes, or when a device starts,
         /// drops, comes back or stops, on the thread that made the
@@ -341,8 +357,11 @@ namespace PadForge.Services.RemotePlay
             get
             {
                 lock (_sync)
+                {
+                    var made = _time.GetUtcNow() - Now;
                     return _sessions.Select(s => new RemotePlayEntry(s.Id, s.DeviceId, s.Name, s.Address, s.State,
-                        CanKeep(s), s.Asked, s.QuestionEnds, s.Started)).ToArray();
+                        CanKeep(s), s.Asked, made + s.QuestionEnds, s.Started)).ToArray();
+                }
             }
         }
 
@@ -361,7 +380,7 @@ namespace PadForge.Services.RemotePlay
             if (string.IsNullOrEmpty(ask.Peer) || !IsMadeName(ask.Viewer)) ask = ask with { Viewer = null };
             lock (_sync)
             {
-                var now = _time.GetUtcNow();
+                var now = Now;
                 string who = WhoIs(ask);
                 var device = _store.Find(ask.Key, ask.Peer);
                 if (!_on) { line = Refuse(RemotePlayEnd.Off); changed = false; }
@@ -370,9 +389,9 @@ namespace PadForge.Services.RemotePlay
                     line = Take(going, ask);
                     line.Tell();
                 }
-                else if (PauseLeft(now) is { } left) { line = Refuse(RemotePlayEnd.Paused, left); changed = false; }
+                else if (PauseLeft(_time.GetUtcNow()) is { } left) { line = Refuse(RemotePlayEnd.Paused, left); changed = false; }
                 else if (device?.Permission == RemotePlayPermission.Never) { line = Refuse(RemotePlayEnd.Blocked); changed = false; }
-                else if (_sessions.Find(s => s.State == RemotePlayState.Waiting && (s.Who == who || Same(ask.Resume, s.Resume))) is { } waiting)
+                else if (_sessions.Find(s => s.State == RemotePlayState.Waiting && (s.Who == who || Brings(ask, s))) is { } waiting)
                 {
                     line = Take(waiting, ask);
                     line.Tell(waiting.QuestionEnds - now);
@@ -411,7 +430,7 @@ namespace PadForge.Services.RemotePlay
                 if (session == null || !ReferenceEquals(session.Line, line)) return;
                 session.Line = null;
                 line.Close();
-                var now = _time.GetUtcNow();
+                var now = Now;
                 if (session.State == RemotePlayState.Waiting)
                 {
                     var until = now + QuestionGrace;
@@ -557,7 +576,7 @@ namespace PadForge.Services.RemotePlay
             {
                 // Its time ran out, or its page went, since.
                 if (Card() == null) return false;
-                var now = _time.GetUtcNow();
+                var now = Now;
                 string address = AddressOf(session.Peer, session.Address);
                 if (!allow)
                 {
@@ -568,12 +587,15 @@ namespace PadForge.Services.RemotePlay
                 else
                 {
                     if (kept != null)
-                    {
-                        session.DeviceId = kept.Id;
-                        if (session.Viewer == null) (session.Pad, session.View) = (kept.Id, kept.View.Clone());
-                    }
+                        foreach (var s in _sessions)
+                        {
+                            if (s != session && (s.DeviceId != null || !SamePc(s, session))) continue;
+                            s.DeviceId = kept.Id;
+                            if (s.Viewer == null) (s.Pad, s.View) = (kept.Id, kept.View.Clone());
+                        }
                     _noes.Remove(address);
                     Start(session, now);
+                    if (remember) StartCards(kept?.Id, now);
                     started = true;
                 }
             }
@@ -603,12 +625,24 @@ namespace PadForge.Services.RemotePlay
             End(_ => true, why, left);
         }
 
+        /// <summary>Stops every picture that came by the plain address, takes
+        /// its cards away, and lets no page come back for one. For a new access
+        /// code, which is how the user shuts out whoever had the old
+        /// one.</summary>
+        internal void StopPlain() => End(s => s.Plain, RemotePlayEnd.Stopped);
+
         /// <summary>Changes what a kept device may do. Never also ends its
-        /// picture and its pad.</summary>
+        /// picture and its pad, and Always answers its cards.</summary>
         internal void SetPermission(string deviceId, RemotePlayPermission permission)
         {
-            if (_store.SetPermission(deviceId, permission) && permission == RemotePlayPermission.Never)
-                EndDevice(deviceId, RemotePlayEnd.Blocked);
+            if (!_store.SetPermission(deviceId, permission)) return;
+            if (permission == RemotePlayPermission.Never) EndDevice(deviceId, RemotePlayEnd.Blocked);
+            if (permission != RemotePlayPermission.Always) return;
+            bool started;
+            lock (_sync) started = StartCards(deviceId, Now);
+            if (!started) return;
+            _store.Watched(deviceId);
+            Changed?.Invoke(this, EventArgs.Empty);
         }
 
         /// <summary>Forgets a device and ends its picture and its pad. It asks
@@ -705,7 +739,7 @@ namespace PadForge.Services.RemotePlay
         private static string WhoIs(RemotePlayAsk ask)
             => !string.IsNullOrEmpty(ask.Key) ? "key:" + WebSecrets.Hash(ask.Key)
                 : !string.IsNullOrEmpty(ask.Peer) ? $"pc:{ask.Peer.ToUpperInvariant()}/{ask.Viewer}"
-                : "at:" + ask.Address;
+                : $"at:{ask.Address}/{(IsMadeName(ask.Pad) ? ask.Pad : null)}";
 
         /// <summary>What a no counts against: the address, so a browser that
         /// drops its cookie is the same asker, and a linked PC's fingerprint,
@@ -720,10 +754,17 @@ namespace PadForge.Services.RemotePlay
             foreach (var s in _sessions)
             {
                 if (s.State == RemotePlayState.Waiting) continue;
-                if (Same(ask.Resume, s.Resume) || (CanKeep(s) && s.Who == who)) return s;
+                if (Brings(ask, s) || (CanKeep(s) && s.Who == who)) return s;
             }
             return null;
         }
+
+        /// <summary>Whether an ask brings a session's token. A page with no key
+        /// may have got it over plain HTTP, where others on the network can read
+        /// it. So it counts by the way it was given, and without a key from the
+        /// same address.</summary>
+        private static bool Brings(RemotePlayAsk ask, RemotePlaySession s)
+            => Same(ask.Resume, s.Resume) && ask.Plain == s.Plain && (CanKeep(s) || ask.Address == s.Address);
 
         private static bool Same(string offered, string expected)
             => !string.IsNullOrEmpty(offered)
@@ -761,7 +802,7 @@ namespace PadForge.Services.RemotePlay
             return line;
         }
 
-        private RemotePlaySession Add(RemotePlayAsk ask, string who, RemotePlayDevice device, DateTimeOffset now)
+        private RemotePlaySession Add(RemotePlayAsk ask, string who, RemotePlayDevice device, TimeSpan now)
         {
             var session = new RemotePlaySession
             {
@@ -769,6 +810,7 @@ namespace PadForge.Services.RemotePlay
                 Who = who,
                 Key = ask.Key,
                 Peer = ask.Peer,
+                Plain = ask.Plain,
                 Viewer = ask.Viewer,
                 Name = device?.Name ?? WebAnswer.CleanName(ask.Name),
                 Address = ask.Address,
@@ -777,7 +819,7 @@ namespace PadForge.Services.RemotePlay
                 View = ((ask.Viewer == null ? device?.View : null) ?? ask.View ?? new RemotePlayView()).Clone().Normalize(),
                 State = RemotePlayState.Waiting,
                 Resume = WebSecrets.New(),
-                Asked = now,
+                Asked = _time.GetUtcNow(),
                 QuestionEnds = now + QuestionLife,
             };
             session.Line = new RemotePlayLine { Session = session };
@@ -795,12 +837,27 @@ namespace PadForge.Services.RemotePlay
 
         /// <summary>The session may watch from now on. A card answered while
         /// its page reloads waits for the page.</summary>
-        private void Start(RemotePlaySession session, DateTimeOffset now)
+        private void Start(RemotePlaySession session, TimeSpan now)
         {
-            session.Started = now;
+            session.Started = _time.GetUtcNow();
             session.State = session.Line != null ? RemotePlayState.Allowed : RemotePlayState.Interrupted;
             SetClock(session, session.Line != null ? null : now + Grace);
             session.Line?.Tell();
+        }
+
+        /// <summary>Starts the cards of a device that needs none any more: the
+        /// places at a linked PC the user always allows, for one. Those beyond
+        /// <see cref="MostWatching"/> wait on.</summary>
+        private bool StartCards(string deviceId, TimeSpan now)
+        {
+            bool any = false;
+            foreach (var s in _sessions)
+            {
+                if (deviceId == null || s.DeviceId != deviceId || s.State != RemotePlayState.Waiting || Watching >= MostWatching) continue;
+                Start(s, now);
+                any = true;
+            }
+            return any;
         }
 
         private bool End(Predicate<RemotePlaySession> which, RemotePlayEnd why, TimeSpan left = default)
@@ -832,7 +889,7 @@ namespace PadForge.Services.RemotePlay
         /// <summary>Counts a no. A card nobody answered counts from the second
         /// one on: the first time the user may only have been in another
         /// room.</summary>
-        private void CountNo(string address, DateTimeOffset now, bool answered)
+        private void CountNo(string address, TimeSpan now, bool answered)
         {
             foreach (string old in _noes.Where(n => n.Value.Forget <= now).Select(n => n.Key).ToArray()) _noes.Remove(old);
             int count = _noes.TryGetValue(address, out var noes) ? noes.Count + 1 : 1;
@@ -840,18 +897,18 @@ namespace PadForge.Services.RemotePlay
             _noes[address] = new Noes(count, now + wait, now + wait + NoLife);
         }
 
-        private TimeSpan? WaitLeft(string address, DateTimeOffset now)
+        private TimeSpan? WaitLeft(string address, TimeSpan now)
             => _noes.TryGetValue(address, out var noes) && noes.Until > now ? noes.Until - now : null;
 
         /// <summary>When the session's clock acts next, or null to stop
         /// it.</summary>
-        private void SetClock(RemotePlaySession session, DateTimeOffset? due)
+        private void SetClock(RemotePlaySession session, TimeSpan? due)
         {
             session.Clock?.Dispose();
             session.Clock = null;
             session.Due = due;
             if (due != null)
-                session.Clock = _time.CreateTimer(_ => ClockDue(session), null, TimerLength(due.Value - _time.GetUtcNow()), Timeout.InfiniteTimeSpan);
+                session.Clock = _time.CreateTimer(_ => ClockDue(session), null, TimerLength(due.Value - Now), Timeout.InfiniteTimeSpan);
         }
 
         private void ClockDue(RemotePlaySession session)
@@ -859,7 +916,7 @@ namespace PadForge.Services.RemotePlay
             lock (_sync)
             {
                 if (session.Due == null || !_sessions.Contains(session)) return;
-                var now = _time.GetUtcNow();
+                var now = Now;
                 // A timer another one replaced, or one that ran early.
                 if (session.Due > now)
                 {

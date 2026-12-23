@@ -254,6 +254,10 @@ namespace PadForge.Services
         /// made anew. Guarded by <see cref="_registrationLock"/>.</summary>
         private CancellationTokenSource _plainAdmission = new();
 
+        /// <summary>Canceled when Remote Play's page is taken away, and made
+        /// anew. Guarded by <see cref="_registrationLock"/>.</summary>
+        private CancellationTokenSource _playAdmission = new();
+
         /// <summary>The optional second address, served over plain HTTP on its
         /// own port beside the main one. It is for browsers that refuse
         /// PadForge's self-signed certificate and for a tunnel or reverse proxy
@@ -371,8 +375,8 @@ namespace PadForge.Services
         /// serving. A change drops every session that joined through the plain
         /// address, because a new code is how the user shuts out whoever had
         /// the old one. Their browsers hold the old code in a cookie and are
-        /// refused until they open the address with the new code. An invalid
-        /// code is ignored.</summary>
+        /// refused until they open the address with the new code. Remote Play's
+        /// pictures end the same way. An invalid code is ignored.</summary>
         public void SetPlainAccessCode(string code)
         {
             string normalized = WebControllerAccess.Normalize(code);
@@ -384,9 +388,11 @@ namespace PadForge.Services
             // new code there and is refused.
             List<ClientSession> revoked;
             CancellationTokenSource admission;
+            bool replaced;
             lock (_registrationLock)
             {
                 if (normalized == _accessCode) return;
+                replaced = _accessCode != null;
                 _accessCode = normalized;
                 revoked = _clients.Values.Where(s => s.ViaPlain).ToList();
                 admission = _plainAdmission;
@@ -400,6 +406,10 @@ namespace PadForge.Services
                 try { session.CancellationSource.Cancel(); }
                 catch (ObjectDisposedException) { /* already torn down */ }
             }
+            // A picture goes on without its page's line, and waits for the page
+            // to come back. The code of a listener that was just made replaces
+            // none.
+            if (replaced) Play?.Sessions.StopPlain();
         }
 
         // ─────────────────────────────────────────────
@@ -576,12 +586,16 @@ namespace PadForge.Services
         internal void SetPages(ServedPages pages)
         {
             List<ClientSession> ended;
+            CancellationTokenSource talks = null;
             lock (_registrationLock)
             {
                 if (_pages == pages) return;
+                if (Serves(ServedPages.Play) && !pages.HasFlag(ServedPages.Play)) (talks, _playAdmission) = (_playAdmission, new CancellationTokenSource());
                 _pages = pages;
                 ended = _clients.Values.Where(s => !Serves(s.Page)).ToList();
             }
+            // Remote Play may just have told its pages why it ends.
+            talks?.CancelAfter(RemotePlay.RemotePlayWeb.Farewell);
             // Canceled outside the lock, as SetPlainAccessCode does.
             foreach (var session in ended)
             {
@@ -983,7 +997,7 @@ namespace PadForge.Services
                     WriteOwnPage(ctx, "play.html", RemotePlay.RemotePlayWeb.PageCookie(request));
                 else if (request.Path == RemotePlay.RemotePlayWeb.PadPath)
                 {
-                    var pad = play.Sessions.OpenPad(asked.QueryString["id"], RemotePlay.RemotePlayWeb.KeyOf(request.Cookie));
+                    var pad = play.Sessions.OpenPad(asked.QueryString["id"], RemotePlay.RemotePlayWeb.KeyOf(request));
                     if (pad == null) { Refuse(ctx, 403); return; }
                     try { await HandleWebSocketAsync(ctx, lifetime, generation, viaPlain, code, pad).ConfigureAwait(false); }
                     finally { play.Sessions.ClosePad(pad); }
@@ -996,28 +1010,31 @@ namespace PadForge.Services
             }
         }
 
-        /// <summary>The socket Remote Play's page asks on. One that came in by
-        /// the plain address ends when its code is replaced.</summary>
+        /// <summary>The socket Remote Play's page asks on. It ends when the page
+        /// is taken away, and one that came in by the plain address when its code
+        /// is replaced.</summary>
         private async Task TalkAsync(HttpListenerContext ctx, RemotePlay.RemotePlayWeb play, RemotePlay.RemotePlayRequest request,
             CancellationToken lifetime, string code)
         {
-            CancellationToken admitted = default;
-            if (request.Plain)
-                lock (_registrationLock)
-                {
-                    if (code != _accessCode) { Refuse(ctx, 403); return; }
-                    admitted = _plainAdmission.Token;
-                }
+            CancellationToken served, admitted;
+            int status;
+            lock (_registrationLock)
+            {
+                status = !Serves(ServedPages.Play) ? 404 : request.Plain && code != _accessCode ? 403 : 200;
+                served = _playAdmission.Token;
+                admitted = request.Plain ? _plainAdmission.Token : default;
+            }
+            if (status != 200) { Refuse(ctx, status); return; }
             try
             {
                 if (Interlocked.Increment(ref _playTalks) > RemotePlay.RemotePlayWeb.MostTalks) { Refuse(ctx, 503); return; }
-                using var over = CancellationTokenSource.CreateLinkedTokenSource(lifetime, admitted);
+                using var over = CancellationTokenSource.CreateLinkedTokenSource(lifetime, served, admitted);
                 // The keep-alive every pad's socket has: a phone that left the
                 // network is noticed.
                 var accepted = await ctx.AcceptWebSocketAsync(null, TimeSpan.FromSeconds(30)).ConfigureAwait(false);
                 // The picture has the main address's port number, on UDP.
-                await play.TalkAsync(accepted.WebSocket, new IPEndPoint(ctx.Request.LocalEndPoint.Address, _port), ctx.Request.RemoteEndPoint?.Address,
-                    RemotePlay.RemotePlayWeb.KeyOf(request.Cookie), over.Token).ConfigureAwait(false);
+                await play.TalkAsync(accepted.WebSocket, request, new IPEndPoint(ctx.Request.LocalEndPoint.Address, _port), ctx.Request.RemoteEndPoint?.Address,
+                    over.Token).ConfigureAwait(false);
             }
             finally { Interlocked.Decrement(ref _playTalks); }
         }

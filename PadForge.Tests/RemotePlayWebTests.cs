@@ -161,6 +161,9 @@ namespace PadForge.Tests
             using var phone = await run.Open("/play/pad?id=" + run.Sessions.Store.Devices.Single().Id, key);
             Assert.Equal("connected", (await Hear(phone)).GetProperty("type").GetString());
             Assert.Equal(1, run.Server.ClientCount);
+            using var talk = await run.Open("/play/socket", WebSecrets.New());
+            await Say(talk, """{"type":"ask"}""");
+            Assert.Equal("waiting", Text(await Hear(talk), "type"));
 
             run.Server.SetPages(ServedPages.Play);
             await Gone(pad);
@@ -170,6 +173,7 @@ namespace PadForge.Tests
 
             run.Server.SetPages(ServedPages.Controls);
             await Gone(phone);
+            await Gone(talk);
             await Serves("/play", false);
             await Serves("/controller.html", true);
         }
@@ -299,8 +303,10 @@ namespace PadForge.Tests
             foreach (var one in many) { one.Abort(); one.Dispose(); }
         }
 
-        /// <summary>By the plain address a page has no key, so the card offers
-        /// no box, and a new access code ends the talk.</summary>
+        /// <summary>By the plain address a page has no key, whatever cookie it
+        /// sends, so the card offers no box. A new access code ends the talk and
+        /// the picture, and the page's token brings the picture back by neither
+        /// address.</summary>
         [Fact]
         public async Task ByThePlainAddress_ThePageHasNoKey_AndANewCodeEndsIt()
         {
@@ -313,13 +319,25 @@ namespace PadForge.Tests
                 Assert.DoesNotContain(RemotePlayWeb.CookieName, page.Headers.GetValues("Set-Cookie").Single());
             }
             using var talk = new ClientWebSocket();
-            talk.Options.SetRequestHeader("Cookie", WebControllerAccess.CookieName + "=" + run.Code);
+            talk.Options.SetRequestHeader("Cookie", WebControllerAccess.CookieName + "=" + run.Code + "; " + RemotePlayWeb.CookieName + "=" + WebSecrets.New());
             await talk.ConnectAsync(new Uri(run.Plain.Replace("http:", "ws:") + "/play/socket"), run.Stop.Token);
             await Say(talk, """{"type":"ask","name":"Tab","pad":"ptablet"}""");
             Assert.Equal("waiting", Text(await Hear(talk), "type"));
             Assert.False(run.Sessions.Entries.Single().CanRemember);
+            run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: true, remember: false);
+            string token = Text(await Hear(talk), "resume");
+            await Hear(talk);
+            using var browser = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            await Offer(talk, 1, browser.Offer);
+            browser.Take(Text(await Hear(talk), "sdp"));
+            Assert.True(run.Watched.TryDequeue(out var watched));
+
             run.Server.SetPlainAccessCode(WebControllerAccess.Generate());
             await Gone(talk);
+            Assert.True(watched.Viewer.Ended);
+            using var again = await run.Open("/play/socket");
+            await Say(again, JsonSerializer.Serialize(new { type = "ask", name = "Tab", pad = "ptablet", resume = token }));
+            Assert.Equal("waiting", Text(await Hear(again), "type"));
         }
 
         // ─────────────────────────────────────────────

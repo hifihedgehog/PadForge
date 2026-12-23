@@ -38,8 +38,8 @@ namespace PadForge.Tests
                 Sessions.PauseChanged += (_, _) => Pauses++;
             }
 
-            public RemotePlayLine Ask(string key = null, string resume = null, string from = Phone, string name = "Pixel 8", string pad = null)
-                => Sessions.Ask(new RemotePlayAsk(name, from, key, Resume: resume, Pad: pad));
+            public RemotePlayLine Ask(string key = null, string resume = null, string from = Phone, string name = "Pixel 8", string pad = null, bool plain = false)
+                => Sessions.Ask(new RemotePlayAsk(name, from, key, Resume: resume, Pad: pad, Plain: plain));
 
             /// <summary>The phone with the key, allowed. <paramref name="remember"/>
             /// is the card's box.</summary>
@@ -278,6 +278,21 @@ namespace PadForge.Tests
             Assert.Equal(RemotePlayState.Allowed, News(second).State);
         }
 
+        /// <summary>Two phones that reach the plain address through one router
+        /// have a card each, and each takes its own over.</summary>
+        [Fact]
+        public void TwoPhonesBehindOneAddress_HaveACardEach()
+        {
+            var rig = new Rig();
+            var anna = rig.Ask(name: "Anna's phone", pad: "p1", plain: true);
+            var ben = rig.Ask(name: "Ben's phone", pad: "p2", plain: true);
+            Assert.Equal(new[] { "Anna's phone", "Ben's phone" }, rig.Sessions.Entries.Select(e => e.Name));
+            var again = rig.Ask(name: "Anna's phone", pad: "p1", plain: true);
+            Ended(anna, RemotePlayEnd.Replaced);
+            rig.Sessions.Answer(rig.Sessions.Entries[0].Id, allow: true, remember: false);
+            Assert.Equal((RemotePlayState.Allowed, RemotePlayState.Waiting), (News(again).State, News(ben).State));
+        }
+
         /// <summary>A page that went away leaves its card for ten seconds, or
         /// for what is left of its minute.</summary>
         [Theory]
@@ -357,6 +372,29 @@ namespace PadForge.Tests
                 rig.Sessions.Leave(other);
             }
             Assert.Equal(RemotePlayState.Interrupted, rig.Entry.State);
+        }
+
+        /// <summary>Over plain HTTP others on the network can read a page's
+        /// token. From another address it brings them no picture and no card,
+        /// and by the other of the PC's two addresses neither.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public void APagesToken_CountsForItsOwnDevice(bool allowed, bool elsewhere)
+        {
+            var rig = new Rig();
+            var line = rig.Ask(pad: "p1", plain: true);
+            string token = News(line).Resume;
+            if (allowed) rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false);
+            var other = elsewhere ? rig.Ask(resume: token, from: Other, plain: true) : rig.Ask(resume: token, plain: false);
+            Assert.Equal(RemotePlayState.Waiting, News(other).State);
+            Assert.Equal(2, rig.Sessions.Entries.Count);
+            Assert.False(line.News.Completion.IsCompleted);
+            // The page's own next line gets it, whatever name it brings.
+            Assert.Equal(allowed ? RemotePlayState.Allowed : RemotePlayState.Waiting, News(rig.Ask(resume: token, pad: "p9", plain: true)).State);
+            Assert.Equal(2, rig.Sessions.Entries.Count);
         }
 
         /// <summary>The same phone in a second page takes the picture, and the
@@ -443,6 +481,75 @@ namespace PadForge.Tests
             rig.Ask(rig.Key);
             rig.Sessions.Stop(rig.Entry.Id, block: true);
             Ended(rig.Ask(rig.Key), RemotePlayEnd.Blocked);
+        }
+
+        /// <summary>A new access code stops what came by the plain address: a
+        /// picture, one whose page is on its way back, and a card. The phone
+        /// that came by the main address watches on.</summary>
+        [Fact]
+        public void WhatCameByThePlainAddress_StopsTogether()
+        {
+            var rig = new Rig();
+            var own = rig.Allowed();
+            RemotePlayLine Plain(string pad, bool allow)
+            {
+                var line = rig.Ask(from: Other, pad: pad, plain: true);
+                if (allow) rig.Sessions.Answer(rig.Sessions.Entries.Last().Id, allow: true, remember: false);
+                return line;
+            }
+            RemotePlayLine watches = Plain("p1", true), away = Plain("p2", true), waits = Plain("p3", false);
+            string token = News(away).Resume;
+            rig.Sessions.Lost(away);
+            var picture = new Stream();
+            Assert.True(rig.Sessions.Show(watches, picture));
+            var pad = rig.Sessions.OpenPad("p1", null);
+            rig.Sessions.StopPlain();
+            Ended(watches, RemotePlayEnd.Stopped);
+            Ended(waits, RemotePlayEnd.Stopped);
+            Assert.Equal("end", picture.Told.Last());
+            Assert.True(pad.Ended.IsCancellationRequested);
+            Assert.Equal(RemotePlayState.Allowed, rig.Entry.State);
+            Assert.True(Quiet(own));
+            Assert.Equal(RemotePlayState.Waiting, News(rig.Ask(resume: token, from: Other, plain: true)).State);
+        }
+
+        /// <summary>Always, on a card or in the list, answers every card of
+        /// that device, up to the number that may watch. A linked PC has one
+        /// for each of its places. Never and Remove take them all
+        /// away.</summary>
+        [Fact]
+        public void AlwaysAnswersEveryCardOfItsDevice()
+        {
+            RemotePlayLine Place(Rig rig, string viewer) => rig.Sessions.Ask(new RemotePlayAsk("Living Room", "Living Room", Peer: "AB12", Viewer: viewer));
+            var rig = new Rig();
+            RemotePlayLine tv = Place(rig, "tv"), phone = Place(rig, "phone");
+            rig.Sessions.Answer(rig.Sessions.Entries[0].Id, allow: true, remember: true);
+            Assert.Equal((RemotePlayState.Allowed, RemotePlayState.Allowed), (News(tv).State, News(phone).State));
+
+            // Each of these cards came before the PC was kept.
+            foreach (var act in new Action<string>[]
+                     {
+                         id => rig.Sessions.SetPermission(id, RemotePlayPermission.Always),
+                         id => rig.Sessions.SetPermission(id, RemotePlayPermission.Never),
+                         id => rig.Sessions.Forget(id),
+                     })
+            {
+                rig = new Rig();
+                (tv, phone) = (Place(rig, "tv"), Place(rig, "phone"));
+                rig.Sessions.Answer(rig.Sessions.Entries[0].Id, allow: true, remember: false);
+                Assert.Equal((RemotePlayState.Allowed, RemotePlayState.Waiting), (News(tv).State, News(phone).State));
+                int changes = rig.Changes;
+                act(rig.Store.Devices.Single().Id);
+                Assert.Equal(changes + 1, rig.Changes);
+                if (rig.Store.Devices.SingleOrDefault()?.Permission != RemotePlayPermission.Always) Assert.Empty(rig.Sessions.Entries);
+                else Assert.Equal(RemotePlayState.Allowed, News(phone).State);
+            }
+
+            rig = new Rig();
+            for (int i = 0; i < 3; i++) rig.Sessions.Answer(rig.Sessions.Ask(new RemotePlayAsk("P", "192.168.1." + i, WebSecrets.New())).Session.Id, true, false);
+            (tv, phone) = (Place(rig, "tv"), Place(rig, "phone"));
+            rig.Sessions.Answer(rig.Sessions.Entries[3].Id, allow: true, remember: true);
+            Assert.Equal((RemotePlayState.Allowed, RemotePlayState.Waiting), (News(tv).State, News(phone).State));
         }
 
         /// <summary>Changing a kept phone to Never, or removing it, ends its
@@ -557,7 +664,7 @@ namespace PadForge.Tests
             RemotePlayLine Ask(string viewer, string pad) => rig.Sessions.Ask(new RemotePlayAsk("Phone", "Living Room", Peer: "AB12", Pad: pad, Viewer: viewer));
             RemotePlayLine one = Ask("one", "pad1"), two = Ask("two", null), third = Ask("three", "no name/");
             Assert.Equal(new[] { RemotePlayState.Waiting, RemotePlayState.Waiting, RemotePlayState.Waiting }, rig.Sessions.Entries.Select(e => e.State));
-            for (int i = 0; i < 3; i++) Assert.True(rig.Sessions.Answer(rig.Sessions.Entries[i].Id, true, remember: i == 0));
+            for (int i = 0; i < 3; i++) Assert.True(rig.Sessions.Answer(rig.Sessions.Entries[i].Id, true, remember: i == 2));
             Assert.Equal(("pad1", "two", "three"), (News(one).Pad, News(two).Pad, News(third).Pad));
             Assert.Single(rig.Store.Devices);
             // Now that the PC is kept, a place has its own from the start as well.
@@ -897,6 +1004,44 @@ namespace PadForge.Tests
             static (RemotePlayQuality, double, double) Of(RemotePlayView v) => (v.Quality, v.Pointer, v.PadOpacity);
             static string Written(RemotePlayView v)
                 => JsonSerializer.Serialize(v.ForPage(), new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+        }
+
+        // ─────────────────────────────────────────────
+        //  Time
+        // ─────────────────────────────────────────────
+
+        /// <summary>A PC that also runs another system starts hours ahead, until
+        /// Windows sets its clock. A card, a dropped picture and the wait after a
+        /// no last as long as they should all the same, and the card's end is
+        /// shown by the clock as it is now. A pause ends at its time of
+        /// day.</summary>
+        [Fact]
+        public void AClockThatIsSetBack_MakesNoWaitLonger()
+        {
+            var ahead = TimeSpan.FromHours(-8);
+            var rig = new Rig();
+            var line = rig.Ask(rig.Key);
+            rig.Clock.Turn(20);
+            rig.Clock.Set(ahead);
+            Assert.Equal(rig.Clock.Now.AddSeconds(40), rig.Entry.QuestionEnds);
+            rig.Clock.Turn(40);
+            Ended(line, RemotePlayEnd.NoAnswer);
+
+            rig.Sessions.Lost(rig.Allowed());
+            rig.Clock.Set(ahead);
+            rig.Clock.Turn(120);
+            Assert.Empty(rig.Sessions.Entries);
+
+            line = rig.Ask(rig.Key);
+            rig.Sessions.Answer(rig.Entry.Id, allow: false, remember: false);
+            Ended(line, RemotePlayEnd.Refused, 30);
+            rig.Clock.Set(ahead);
+            rig.Clock.Turn(30);
+            Assert.Equal(RemotePlayState.Waiting, News(rig.Ask(rig.Key)).State);
+
+            rig.Sessions.Pause(TimeSpan.FromHours(1));
+            rig.Clock.Set(TimeSpan.FromHours(1));
+            Assert.Null(rig.Sessions.PausedUntil);
         }
 
         // ─────────────────────────────────────────────

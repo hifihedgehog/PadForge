@@ -1,0 +1,193 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Threading;
+using PadForge.Common.Input;
+using PadForge.Engine.RemotePlay.Link;
+using PadForge.Engine.RemotePlay.Media;
+using PadForge.Services.RemotePlay.Watch;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// Another PC's sound on its way to this one's speaker. The speaker is made
+    /// up, and the test takes out of it what a real one would play. Nothing is
+    /// heard.
+    /// </summary>
+    public class RemotePlayWatchSoundTests
+    {
+        /// <summary>A speaker that plays when the test asks for it.</summary>
+        internal sealed class MadeUpSpeaker(SpeakerTake take, Action changed) : ISpeaker
+        {
+            private readonly float[] _block = new float[RtpOpus.FrameSamples * RtpOpus.Channels];
+            private volatile bool _changed;
+            public volatile bool Gone;
+
+            public bool Changed => _changed;
+
+            /// <summary>What Windows does when the user picks another
+            /// output.</summary>
+            public void Leave()
+            {
+                _changed = true;
+                changed();
+            }
+
+            /// <summary>Plays 10 ms. Returns the loudest sample.</summary>
+            public float Play()
+            {
+                take(_block);
+                return _block.Max(Math.Abs);
+            }
+
+            public void Dispose() => Gone = true;
+        }
+
+        /// <summary>The other PC plays a tone. Each <see cref="Next"/> is 10 ms
+        /// of it.</summary>
+        internal sealed class Tone
+        {
+            internal const float Loud = 0.5f;
+            private readonly RtpOpus _opus;
+            private readonly float[] _block = new float[RtpOpus.FrameSamples * RtpOpus.Channels];
+            private int _at;
+
+            public Tone(Action<ReadOnlyMemory<byte>, long> send) => _opus = new RtpOpus(send);
+
+            public void Next()
+            {
+                for (int i = 0; i < RtpOpus.FrameSamples; i++, _at++)
+                    _block[i * 2] = _block[i * 2 + 1] = Loud * MathF.Sin(2 * MathF.PI * 500 * _at / RtpOpus.SampleRate);
+                _opus.Push(_block, MediaClock.Now);
+            }
+        }
+
+        /// <summary>The sound of a watch with a made-up speaker, and the tone
+        /// that comes for it.</summary>
+        private sealed class Rig : IDisposable
+        {
+            private readonly Tone _tone;
+            private ushort _number;
+            public readonly List<MadeUpSpeaker> Speakers = [];
+            public readonly WatchSound Sound;
+            public volatile int Tries, NoOutput;
+
+            public Rig()
+            {
+                Sound = new WatchSound((take, changed) =>
+                {
+                    Tries++;
+                    if (NoOutput > 0) throw new InvalidOperationException("no output " + NoOutput--);
+                    var speaker = new MadeUpSpeaker(take, changed);
+                    lock (Speakers) Speakers.Add(speaker);
+                    return speaker;
+                });
+                _tone = new Tone((packet, _) => Sound.Put(new LinkSound(_number, (uint)_number++ * RtpOpus.FrameSamples, packet.ToArray())));
+            }
+
+            public MadeUpSpeaker Last { get { lock (Speakers) return Speakers.LastOrDefault(); } }
+
+            public int Opened { get { lock (Speakers) return Speakers.Count; } }
+
+            public void Next() => _tone.Next();
+
+            /// <summary>Lets the tone come until the open speaker plays it this
+            /// loudly.</summary>
+            public void Hears(float loud) => Until(() =>
+            {
+                Next();
+                return Last is { Gone: false } speaker && Math.Abs(speaker.Play() - loud) < 0.08f;
+            }, $"the speaker does not play it at {loud}");
+
+            public void Dispose()
+            {
+                Sound.Dispose();
+                Until(() => Last?.Gone != false, "the speaker is still open");
+            }
+        }
+
+        private static void Until(Func<bool> done, string what)
+        {
+            for (var clock = Stopwatch.StartNew(); !done(); Thread.Sleep(1)) Assert.True(clock.Elapsed < TimeSpan.FromSeconds(20), what);
+        }
+
+        /// <summary>The user hears the other PC, turns it down, and turns it off
+        /// and on again. Off gives the speaker back.</summary>
+        [Fact]
+        public void TheOtherPcsSound_IsHeardAsLoudAsTheUserWants()
+        {
+            using var rig = new Rig();
+            Assert.Equal((true, 1.0, 0), (rig.Sound.On, rig.Sound.Volume, rig.Opened));
+            rig.Hears(Tone.Loud);
+            rig.Sound.Volume = 0.5;
+            rig.Hears(Tone.Loud / 2);
+            rig.Sound.Volume = 0;
+            rig.Hears(0);
+            rig.Sound.Volume = 7;
+            Assert.Equal(1, rig.Sound.Volume);
+            rig.Hears(Tone.Loud);
+
+            rig.Sound.On = false;
+            Until(() => rig.Last.Gone, "the speaker is still open");
+            for (int i = 0; i < 50; i++) rig.Next();
+            Assert.Equal(1, rig.Opened);
+            rig.Sound.On = true;
+            rig.Hears(Tone.Loud);
+            Assert.Equal(2, rig.Opened);
+        }
+
+        /// <summary>The user plugs in a headset, or picks another output. The
+        /// sound goes there, and the old output is closed.</summary>
+        [Fact]
+        public void AnotherOutput_IsFollowed()
+        {
+            using var rig = new Rig();
+            rig.Hears(Tone.Loud);
+            var first = rig.Last;
+            first.Leave();
+            Until(() =>
+            {
+                rig.Next();
+                return first.Gone;
+            }, "the old output is still open");
+            rig.Hears(Tone.Loud);
+            Assert.Equal(2, rig.Opened);
+        }
+
+        /// <summary>A PC without an output has the picture alone. An output that
+        /// comes later is found.</summary>
+        [Fact]
+        public void WithoutAnOutput_ItIsTriedAgain()
+        {
+            using var rig = new Rig { NoOutput = 2 };
+            var clock = Stopwatch.StartNew();
+            rig.Hears(Tone.Loud);
+            Assert.Equal((3, 1), (rig.Tries, rig.Opened));
+            Assert.True(clock.Elapsed > TimeSpan.FromSeconds(1.9)); // not again and again at once
+        }
+
+        /// <summary>Nothing comes from the other PC any more: it rests, or the
+        /// watch is over. The speaker is not held for silence, and opens again
+        /// with the next sound.</summary>
+        [Fact]
+        public void WithoutSound_TheSpeakerIsClosed()
+        {
+            using var rig = new Rig();
+            rig.Hears(Tone.Loud);
+            Until(() => rig.Last.Gone, "the speaker is still open");
+            Assert.Equal(1, rig.Opened);
+            rig.Hears(Tone.Loud);
+            Assert.Equal(2, rig.Opened);
+        }
+
+        /// <summary>The test host opens no real output, whoever asks for
+        /// one.</summary>
+        [Fact]
+        public void ARealSpeaker_IsNotOpenedHere()
+        {
+            Assert.True(AudioEndpointAccess.Refuses);
+            Assert.Throws<InvalidOperationException>(() => Speaker.Open(_ => { }, () => { }));
+        }
+    }
+}

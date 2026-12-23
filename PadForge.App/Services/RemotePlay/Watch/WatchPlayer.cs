@@ -11,10 +11,11 @@ using MediaClock = PadForge.Engine.RemotePlay.Media.MediaClock;
 namespace PadForge.Services.RemotePlay.Watch
 {
     /// <summary>
-    /// The picture of a <see cref="LinkWatch"/> on this PC. It takes the watch's
-    /// pictures and turns its <see cref="LinkWatch.Tick"/>, on a thread of its
-    /// own that also decodes them and shows them in <see cref="Element"/>. The
-    /// interface's thread waits for nothing here but <see cref="Still"/>.
+    /// The picture and the sound of a <see cref="LinkWatch"/> on this PC. It
+    /// takes what the watch receives and turns its <see cref="LinkWatch.Tick"/>,
+    /// on a thread of its own that also decodes the pictures and shows them in
+    /// <see cref="Element"/>. The interface's thread waits for nothing here but
+    /// <see cref="Still"/>.
     ///
     /// <para>While the window is minimized the other PC is asked to rest. What
     /// goes on then is the watch's Tick, 20 times a second, which keeps the
@@ -36,6 +37,7 @@ namespace PadForge.Services.RemotePlay.Watch
         private readonly LinkWatch _watch;
         private readonly WatchHost _host;
         private readonly WatchDecoder _decoder;
+        private readonly WatchSound _sound;
         private readonly Func<nint, IWatchDisplay> _find;
         private readonly ManualResetEvent _done = new(false); // the card has done the picture it was given
         private readonly MediaWait _wait;
@@ -60,14 +62,16 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <param name="find">Test seam: finds the display that a window is
         /// on.</param>
         /// <param name="open">Test seam: what opens the decoders.</param>
-        internal WatchPlayer(LinkWatch watch, Func<nint, IWatchDisplay> find = null, DecoderMaker open = null)
+        /// <param name="speak">Test seam: what opens the speaker.</param>
+        internal WatchPlayer(LinkWatch watch, Func<nint, IWatchDisplay> find = null, DecoderMaker open = null, SpeakerMaker speak = null)
         {
             _watch = watch;
             _find = find ?? (window => new WatchDisplay(window));
             _decoder = new WatchDecoder(NeedKeyFrame, open);
             _wait = new MediaWait(_done);
             _host = new WatchHost(_wait.Wake);
-            watch.PictureReady = OnPicture;
+            _sound = new WatchSound(speak);
+            (watch.PictureReady, watch.SoundReady) = (OnPicture, _sound.Put);
             new Thread(Run) { IsBackground = true, Name = "Remote Play watch", Priority = ThreadPriority.Highest }.Start();
         }
 
@@ -86,6 +90,14 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <summary>This PC cannot decode the picture. It comes once, on the
         /// interface's thread.</summary>
         internal event Action Fails;
+
+        /// <summary>Whether the other PC is heard. Off closes the
+        /// speaker.</summary>
+        internal bool Sound { get => _sound.On; set => _sound.On = value; }
+
+        /// <summary>How loud it is, from 0 to 1, for this sound
+        /// alone.</summary>
+        internal double Volume { get => _sound.Volume; set => _sound.Volume = value; }
 
         /// <summary>The last picture in a small size, for the interface's thread.
         /// It waits a tenth of a second at most, and is null when there is
@@ -165,6 +177,7 @@ namespace PadForge.Services.RemotePlay.Watch
                 }
             }
             _watch.Dispose();
+            _sound.Dispose();
             DropWaiting();
             LetGoOfAll();
             _beat?.Dispose();

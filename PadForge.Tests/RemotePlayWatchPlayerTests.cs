@@ -20,6 +20,7 @@ using PadForge.Services.RemotePlay.Watch;
 using Card = PadForge.Tests.RemotePlayPictureTests.Card;
 using MediaClock = PadForge.Engine.RemotePlay.Media.MediaClock;
 using Screens = PadForge.Tests.RemotePlayWatchPictureTests;
+using Sounds = PadForge.Tests.RemotePlayWatchSoundTests;
 
 namespace PadForge.Tests
 {
@@ -147,6 +148,9 @@ namespace PadForge.Tests
                 return true;
             }
 
+            /// <summary>Sends 10 ms of sound.</summary>
+            public void Send(ReadOnlyMemory<byte> opus, long time) => Volatile.Read(ref _sender)?.SendAudio(opus, time);
+
             /// <summary>Sends a made-up picture, which <see cref="MadeUpDecoder"/>
             /// knows, and a key frame when one is wanted. Its number is in the
             /// last two bytes, none of them 0.</summary>
@@ -224,7 +228,9 @@ namespace PadForge.Tests
             /// looked for.</param>
             /// <param name="decoder">Opens a decoder, or null for the made-up
             /// one.</param>
-            public ThisPc(Func<StreamGpu> open, Func<long> card = null, DecoderMaker decoder = null)
+            /// <param name="speak">Opens a speaker, or null when nothing is
+            /// heard.</param>
+            public ThisPc(Func<StreamGpu> open, Func<long> card = null, DecoderMaker decoder = null, SpeakerMaker speak = null)
             {
                 Pc here = new(_wire), there = new(_wire);
                 (here.Other, there.Other) = (there, here);
@@ -240,7 +246,7 @@ namespace PadForge.Tests
                     var made = new MadeUpDecoder(this, gpu);
                     Decoders.Enqueue(made);
                     return made;
-                }));
+                }), speak);
                 int thread = Environment.CurrentManagedThreadId;
                 Player.Shows += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Shows++; };
                 Player.Fails += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Fails++; };
@@ -544,6 +550,33 @@ namespace PadForge.Tests
             pc.Window.RootVisual = null;
             other.RootVisual = pc.Player.Element;
             Until(() => Rest() == "{\"type\":\"rest\",\"on\":false}" && pc.Display.On, "the other PC still rests");
+        });
+
+        /// <summary>The other PC's sound comes with its picture. The user turns
+        /// it down, off and on again, and it ends with the watch.</summary>
+        [Fact]
+        public void TheOtherPcsSound_ComesWithThePicture() => OnSta(() =>
+        {
+            using var card = new Card();
+            Sounds.MadeUpSpeaker speaker = null;
+            using (var pc = new ThisPc(card.Gpu.Share, speak: (take, changed) => speaker = new Sounds.MadeUpSpeaker(take, changed)))
+            {
+                var tone = new Sounds.Tone(pc.There.Send);
+                void Hears(float loud) => Until(() =>
+                {
+                    tone.Next();
+                    return Volatile.Read(ref speaker) is { Gone: false } open && Math.Abs(open.Play() - loud) < 0.08f;
+                }, $"the speaker does not play it at {loud}");
+                Assert.Equal((true, 1.0), (pc.Player.Sound, pc.Player.Volume));
+                Hears(Sounds.Tone.Loud);
+                pc.Player.Volume = 0.5;
+                Hears(Sounds.Tone.Loud / 2);
+                pc.Player.Sound = false;
+                Until(() => speaker.Gone, "the speaker is still open");
+                pc.Player.Sound = true;
+                Hears(Sounds.Tone.Loud / 2);
+            }
+            Until(() => speaker.Gone, "the speaker is still open");
         });
 
         /// <summary>The window closes while pictures come. The interface's thread

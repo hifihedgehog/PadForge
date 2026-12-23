@@ -595,6 +595,8 @@ namespace PadForge.Tests
             // Mute This PC While Streaming.
             new object[] { PlayOutputs, "internal static IPcOutputs Open(Action news)", "if (AudioEndpointAccess.Refuses) throw new InvalidOperationException(" },
             new object[] { PlayOutputs, "public void SetMute(string id, bool on)", "if (AudioEndpointAccess.Refuses) return;" },
+            // Another PC's sound on this one's default output.
+            new object[] { Services + "RemotePlay/Watch/Speaker.cs", "internal static ISpeaker Open(SpeakerTake take, Action changed)", "if (AudioEndpointAccess.Refuses) throw new InvalidOperationException(" },
             new object[] { AudioAccess, "internal static bool Refuses", "OffLimitsForTest;" },
 
             // The programs other vendors run on the PC.
@@ -1019,13 +1021,13 @@ namespace PadForge.Tests
             Assert.Contains("BluetoothRemoveDevice(", pass, StringComparison.Ordinal);
         }
 
-        /// <summary>Sound is played on an endpoint in three places and a
+        /// <summary>Sound is played on an endpoint in four places and a
         /// sound setting changed in five, each in a member that asks first.
         /// PcMute calls the fifth, PcOutputs', in two places.</summary>
         [Fact]
         public void EverySoundOutputAndSoundSetting_IsOnTheList()
         {
-            Assert.Equal(Map((Passthrough, 3), (Macros, 3), (RumbleAudio, 1), (SoundMacro, 1), (PlayOutputs, 1), (PlayMute, 2)), FenceSource.Census(
+            Assert.Equal(Map((Passthrough, 3), (Macros, 3), (RumbleAudio, 1), (SoundMacro, 1), (PlayOutputs, 1), (PlayMute, 2), (Services + "RemotePlay/Watch/Speaker.cs", 1)), FenceSource.Census(
                 Creates("WasapiOut|WaveOutEvent|DirectSoundOut|AsioOut")
                 + @"|\.(SetEndpointVisibility|SetDefaultEndpoint|SetMasterVolumeLevelScalar|SetMasterVolumeLevel|SetMute)\("
                 + @"|\.(Mute|MasterVolumeLevelScalar|MasterVolumeLevel)\s*=(?![=>])"

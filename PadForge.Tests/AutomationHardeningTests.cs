@@ -220,7 +220,7 @@ namespace PadForge.Tests
 
         /// <summary>Runs <paramref name="body"/> on an STA thread, which a
         /// button and the input events need.</summary>
-        private static void OnSta(Action body)
+        internal static void OnSta(Action body)
         {
             Exception error = null;
             var thread = new Thread(() =>

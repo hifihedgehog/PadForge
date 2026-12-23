@@ -2,12 +2,17 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
+using PadForge.Common;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Common;
 using PadForge.Engine.RemotePlay;
+using MouseButton = System.Windows.Input.MouseButton;
+using MouseButtonEventArgs = System.Windows.Input.MouseButtonEventArgs;
+using StylusDevice = System.Windows.Input.StylusDevice;
 
 namespace PadForge.Tests
 {
@@ -248,6 +253,7 @@ namespace PadForge.Tests
             long began = Environment.TickCount64;
             for (int i = 0; i < 3; i++) Assert.Equal("0 move 10,20", screen.Raw());
             Assert.True(Environment.TickCount64 - began >= 2 * TouchOutput.RepeatMs, "it is said again too often");
+            Assert.InRange(TouchOutput.RepeatMs, 1, 250);
             Send(screen, this, Up(0));
             Assert.Equal("0 up 10,20", screen.Next());
             Thread.Sleep(3 * TouchOutput.RepeatMs);
@@ -271,6 +277,18 @@ namespace PadForge.Tests
             Assert.Equal("0 down 2,2", screen.Raw());
         }
 
+        /// <summary>Windows is asked ten times. A frame it does not take then is
+        /// given up, and the next touch is a new one.</summary>
+        [Fact]
+        public void AFrameWindowsNeverTakes_IsGivenUp()
+        {
+            using var screen = new TouchedScreen(Enumerable.Repeat(TouchOutput.NotReady, 10).Prepend(0).ToArray());
+            Send(screen, this, Down(0, 1, 1), Move(0, 2, 2));
+            Assert.Equal(Enumerable.Repeat("0 move 2,2", 10).Prepend("0 down 1,1").Append("0 cancel 2,2"), Enumerable.Range(0, 12).Select(_ => screen.Raw()));
+            Send(screen, this, Down(0, 3, 3));
+            Assert.Equal("0 down 3,3", screen.Raw());
+        }
+
         /// <summary>A security prompt has the display, or a display changed and
         /// Windows ended every touch by itself. What was down is taken off, and
         /// a finger counts again once it comes down anew.</summary>
@@ -282,8 +300,9 @@ namespace PadForge.Tests
             screen.Open.Reset();
             Send(screen, phone, Down(0, 1, 1));
             Assert.Equal("0 down 1,1", screen.Next());
-            // The second finger was never down for Windows, so only the first is taken off.
+            // The second finger was never down for Windows, so only the first is taken off. What it did next is left out with it.
             Send(screen, tablet, Down(0, 2, 2));
+            Send(screen, tablet, Up(0));
             screen.Open.Set();
             Assert.Equal("0 move 1,1 | 1 down 2,2", screen.Next());
             Assert.Equal("0 cancel 1,1", screen.Next());
@@ -451,6 +470,45 @@ namespace PadForge.Tests
                 RawInputListener.ConsumeMouseDelta(RawInputListener.AggregateMouseHandle, out _, out _);
             }
         }
+
+        /// <summary>Windows refused a touch, so nothing of PadForge's is on the
+        /// screen. Otherwise the user's own finger could answer nothing until a
+        /// device touches again.</summary>
+        [Fact]
+        public void ATouchThatWindowsRefuses_IsOver()
+        {
+            var down = new[] { new TouchContact(0, TouchOutput.Down, 1, 1) };
+            Assert.Equal(0, TouchOutput.Noted(down, _ => 0));
+            Assert.True(OwnTouch.Within(-1));
+            Assert.Equal(5, TouchOutput.Noted(down, _ => 5));
+            Assert.False(OwnTouch.Within(-1));
+        }
+
+        /// <summary>WPF makes the click of a touch by itself, and Windows'
+        /// signature is not on it. The stylus device in the event tells a
+        /// button that gives a right.</summary>
+        [Fact]
+        public void AButtonThatGivesARight_KnowsTheClickOfATouch() => AutomationHardeningTests.OnSta(() =>
+        {
+            ProgramInputGate.InForceSeam = () => false;
+            ProgramInputGate.ExtraInfoSeam = () => 0;
+            var button = new System.Windows.Controls.Button();
+            OwnOutputGuard.SetRefuses(button, true);
+            bool Taken(StylusDevice finger)
+            {
+                var press = new MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0, MouseButton.Left, finger)
+                { RoutedEvent = System.Windows.UIElement.PreviewMouseDownEvent };
+                button.RaiseEvent(press);
+                return press.Handled;
+            }
+            // Only WPF can make a real one, and the button asks no more than whether there is one.
+            var finger = (StylusDevice)RuntimeHelpers.GetUninitializedObject(typeof(StylusDevice));
+
+            Assert.False(Taken(finger));
+            OwnTouch.Down();
+            Assert.True(Taken(finger));
+            Assert.False(Taken(null));
+        });
 
         /// <summary>A device that touches this PC cannot give itself a right.
         /// WPF can raise a click seconds after the touch, with the signature or

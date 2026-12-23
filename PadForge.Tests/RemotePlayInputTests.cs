@@ -756,6 +756,24 @@ namespace PadForge.Tests
             Assert.Equal(0, rig.Clock.Timers);
         }
 
+        /// <summary>A finger rests on the picture at a linked PC, as for a long
+        /// press. The link brings its down, and then nothing until it moves. It
+        /// is still down after three seconds.</summary>
+        [Fact]
+        public void AFingerThatRests_AtALinkedPc_StaysDown()
+        {
+            using var rig = new Rig();
+            IPlayInputOutput link = rig.Input;
+            link.Touch([new PlayTouch(0, PlayTouchPhase.Down, 32768, 0)]);
+            Assert.Equal("0 down 960,0", rig.Screen.Next());
+            rig.Clock.Turn(3);
+            Assert.Equal(0, rig.Clock.Timers);
+            link.Touch([new PlayTouch(0, PlayTouchPhase.Move, 0, 0)]);
+            Assert.Equal("0 move 0,0", rig.Screen.Next());
+            link.Touch([new PlayTouch(0, PlayTouchPhase.Up, 0, 0)]);
+            Assert.Equal("0 up 0,0", rig.Screen.Next());
+        }
+
         /// <summary>The user stops a device in the middle of a long text or of
         /// more clicks than Windows takes, or it falls silent: what Windows has
         /// not got yet is taken back, and what may be down goes up. What another

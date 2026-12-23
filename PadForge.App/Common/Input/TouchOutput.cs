@@ -68,7 +68,7 @@ namespace PadForge.Common.Input
 
         /// <param name="send">Test seam: takes a frame in place of Windows, and
         /// gives the error, or 0.</param>
-        internal TouchOutput(Func<TouchContact[], int> send = null) => _send = send ?? Inject;
+        internal TouchOutput(Func<TouchContact[], int> send = null) => _send = send ?? (frame => Noted(frame, Inject));
 
         /// <summary>What a device's fingers did, all at one moment. Returns at
         /// once.</summary>
@@ -206,10 +206,17 @@ namespace PadForge.Common.Input
 
         private static int Inject(TouchContact[] frame)
         {
+            s_ready = s_ready || InitializeTouchInjection(PlayTouch.MostFingers, TOUCH_FEEDBACK_DEFAULT);
+            return s_ready && InjectTouchInput((uint)frame.Length, Array.ConvertAll(frame, Contact)) ? 0 : Marshal.GetLastPInvokeError();
+        }
+
+        /// <summary>Gives Windows a frame, and notes that PadForge touches the
+        /// screen until the last finger went up or Windows refused.</summary>
+        internal static int Noted(TouchContact[] frame, Func<TouchContact[], int> windows)
+        {
             // A hook hears of the touch before Windows returns.
             OwnTouch.Down();
-            s_ready = s_ready || InitializeTouchInjection(PlayTouch.MostFingers, TOUCH_FEEDBACK_DEFAULT);
-            int error = s_ready && InjectTouchInput((uint)frame.Length, Array.ConvertAll(frame, Contact)) ? 0 : Marshal.GetLastPInvokeError();
+            int error = windows(frame);
             if (error != 0 || Array.TrueForAll(frame, c => (c.Flags & Up) != 0)) OwnTouch.Up();
             return error;
         }

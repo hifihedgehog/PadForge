@@ -1029,11 +1029,9 @@ namespace PadForge.Services
             {
                 if (Interlocked.Increment(ref _playTalks) > RemotePlay.RemotePlayWeb.MostTalks) { Refuse(ctx, 503); return; }
                 using var over = CancellationTokenSource.CreateLinkedTokenSource(lifetime, served, admitted);
-                // The keep-alive every pad's socket has: a phone that left the
-                // network is noticed.
-                var accepted = await ctx.AcceptWebSocketAsync(null, TimeSpan.FromSeconds(30)).ConfigureAwait(false);
+                var socket = await PageSocket.AcceptAsync(ctx).ConfigureAwait(false);
                 // The picture has the main address's port number, on UDP.
-                await play.TalkAsync(accepted.WebSocket, request, new IPEndPoint(ctx.Request.LocalEndPoint.Address, _port), ctx.Request.RemoteEndPoint?.Address,
+                await play.TalkAsync(socket, request, new IPEndPoint(ctx.Request.LocalEndPoint.Address, _port), ctx.Request.RemoteEndPoint?.Address,
                     over.Token).ConfigureAwait(false);
             }
             finally { Interlocked.Decrement(ref _playTalks); }
@@ -1407,8 +1405,7 @@ namespace PadForge.Services
                 // of parking a receive that never returns: without traffic the
                 // TCP connection has nothing to fail on, and the session held
                 // its device online and one of the MaxClients slots forever.
-                var wsCtx = await ctx.AcceptWebSocketAsync(null, TimeSpan.FromSeconds(30));
-                ws = wsCtx.WebSocket;
+                ws = await PageSocket.AcceptAsync(ctx);
 
                 // Create device — reuse pad number for reconnecting clients.
                 bool isTouchpadClient = clientType.Equals("touchpad", StringComparison.OrdinalIgnoreCase);
@@ -2088,8 +2085,7 @@ namespace PadForge.Services
             CancellationTokenSource stop = null;
             try
             {
-                var wsCtx = await ctx.AcceptWebSocketAsync(null, TimeSpan.FromSeconds(30)).ConfigureAwait(false);
-                ws = wsCtx.WebSocket;
+                ws = await PageSocket.AcceptAsync(ctx).ConfigureAwait(false);
                 stop = CancellationTokenSource.CreateLinkedTokenSource(lifetime);
                 var token = stop.Token;
                 var socket = ws;

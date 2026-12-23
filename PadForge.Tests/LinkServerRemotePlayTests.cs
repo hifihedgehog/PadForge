@@ -364,11 +364,13 @@ namespace PadForge.Tests
             {
                 Assert.True(await WaitUntil(() => watching.Count >= 180, 20_000), $"{watching.Count} pictures of {showing.Pictures.Count}, {watching.Watch.State}, " + Traffic(("a", a), ("b", b)));
                 Assert.Null(watching.Wrong);
+                int[] shown;                                           // pictures go on coming, so it is read before the numbers
+                lock (watching.Shown) shown = watching.Shown.Select(s => s.Index).ToArray();
                 var numbers = watching.Watch.Numbers;
                 Assert.InRange(thrown, 10, 1000);
                 Assert.InRange(numbers.Repaired, 1, thrown);
                 // On a PC that stood still for a quarter of a second in between, a key frame may have been asked for.
-                if (numbers.KeyFramesAsked == 0) Assert.Equal(Enumerable.Range(0, watching.Count), watching.Shown.Select(s => s.Index));
+                if (numbers.KeyFramesAsked == 0) Assert.Equal(Enumerable.Range(0, shown.Length), shown);
                 Assert.InRange(numbers.RoundTrip, 0, MediaClock.Second / 10);
                 Assert.Equal(LinkWatchState.Asking, watching.States.First());
                 Assert.Equal(LinkWatchState.Watching, watching.Watch.State);

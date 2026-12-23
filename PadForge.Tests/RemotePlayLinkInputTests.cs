@@ -35,6 +35,9 @@ namespace PadForge.Tests
         {
             public readonly List<(PlayInputEvent Input, int X, int Y, long At)> Events = new();
             public readonly HashSet<(bool IsButton, bool Extended, ushort Code)> Down = new();
+            /// <summary>A key as <see cref="Down"/> lists it. One that has its place alone is there with that.</summary>
+            public static (bool IsButton, bool Extended, ushort Code) Listed(in PlayInputEvent input)
+                => (input.Kind is PlayInputKind.ButtonDown or PlayInputKind.ButtonUp, input.Extended, input.Code != 0 ? input.Code : (ushort)(0x8000 | input.Scan));
             public int X, Y, UpsWithoutADown, MovesToNowhere;
             public long Now;
             /// <summary>The next move, or the next event of this kind, is one the program fails at.</summary>
@@ -82,7 +85,7 @@ namespace PadForge.Tests
             {
                 if (input.Kind == FailsAt) { FailsAt = 0; throw new InvalidOperationException("a fault of the program"); }
                 Events.Add((input, X, Y, Now));
-                var what = (input.Kind is PlayInputKind.ButtonDown or PlayInputKind.ButtonUp, input.Extended, input.Code);
+                var what = Listed(input);
                 if (input.Kind is PlayInputKind.KeyDown or PlayInputKind.ButtonDown)
                 {
                     Down.Add(what);
@@ -629,6 +632,8 @@ namespace PadForge.Tests
         [InlineData(false, "wheel")]
         [InlineData(true, "Ctrl")]
         [InlineData(false, "Ctrl")]
+        [InlineData(true, "character")]
+        [InlineData(false, "character")]
         public void AfterAStandstill_ShiftIsDownBeforeWhatNeedsIt(bool during, string next)
         {
             var (shift, w) = (Key(true, 0xA0, 0x2A), Key(true, 'W', 0x11));
@@ -637,6 +642,7 @@ namespace PadForge.Tests
                 "key" => Key(true, 'A', 0x1E),
                 "button" => Button(1, true),
                 "wheel" => new PlayInputEvent(PlayInputKind.Wheel, false, 120, 0),
+                "character" => new PlayInputEvent(PlayInputKind.Character, false, 'a', 0),
                 _ => Key(true, 0xA2, 0x1D),
             };
             var pair = new Pair();
@@ -654,6 +660,40 @@ namespace PadForge.Tests
             if (!during) pair.Event(input);
             pair.Turn(200 * Ms);
             Assert.Equal([shift, input, w], pair.Notes.Events.Select(e => e.Input));
+        }
+
+        /// <summary>The same for each key that changes what comes after it, when a browser says no more than its place, and for a character,
+        /// which is the press of its key while Ctrl is held. The other keys wait until they are sure to be held.</summary>
+        [Theory]
+        [InlineData(0x2A, false, true)]                                // Shift
+        [InlineData(0x36, false, true)]
+        [InlineData(0x1D, false, true)]                                // Ctrl
+        [InlineData(0x1D, true, true)]
+        [InlineData(0x38, false, true)]                                // Alt
+        [InlineData(0x38, true, true)]
+        [InlineData(0x5B, true, true)]                                 // the Windows key
+        [InlineData(0x5C, true, true)]
+        [InlineData(0x5B, false, false)]                               // F16 of some keyboards
+        [InlineData(0x36, true, false)]
+        [InlineData(0x1E, false, false)]                               // A
+        public void AfterAStandstill_AModifierIsKnownByItsPlace(int scan, bool extended, bool goesFirst)
+        {
+            foreach (var next in new[] { new PlayInputEvent(PlayInputKind.Character, false, 'c', 0), Key(true, 0, 0x2E), Button(1, true) })
+            {
+                var held = Key(true, 0, scan, extended);
+                var pair = new Pair();
+                pair.Event(held);
+                pair.Turn(200 * Ms);
+                pair.Still = true;
+                pair.Turn(600 * Ms);
+                Assert.Empty(pair.Notes.Down);
+                pair.Notes.Events.Clear();
+                pair.Event(next);
+                pair.Turn(20 * Ms);
+                pair.Still = false;
+                pair.Turn(200 * Ms);
+                Assert.Equal(goesFirst ? [held, next] : [next, held], pair.Notes.Events.Select(e => e.Input));
+            }
         }
 
         /// <summary>The receiver's clock beats between two of the messages that arrive at once. The first says that W is held, and the
@@ -721,6 +761,14 @@ namespace PadForge.Tests
         [InlineData(0x03, 0x46, true, 0x91, 0x46, false)]              // Ctrl+Pause and ScrollLock
         [InlineData(0xA2, 0x45, true, 0x56, 0x45, true)]               // Ctrl+V from a program that gives every key one scan code
         [InlineData(0xA2, 0, false, 0x56, 0, false)]                   // and from one that gives them none
+        [InlineData(0, 0x1D, false, 0, 0x1D, true)]                    // a browser's keys have their place alone: the left and the right Ctrl
+        [InlineData(0, 0x38, false, 0, 0x38, true)]                    // Alt
+        [InlineData(0, 0x1C, false, 0, 0x1C, true)]                    // Enter, and the one of the number pad
+        [InlineData(0, 0x48, false, 0, 0x48, true)]                    // the number pad's 8, and the arrow
+        [InlineData(0, 0x45, false, 0, 0x45, true)]                    // Pause and NumLock
+        [InlineData(0, 0x35, false, 0, 0x35, true)]                    // the slash, and the one of the number pad
+        [InlineData(0, 0x1E, false, 0, 0x1F, false)]                   // A and S
+        [InlineData(0, 0x1E, false, 0x1E, 0x1E, false)]                // and a virtual key with the number of a place
         public void TwoKeysThatShareACode_AreTwo(int code, int scan, bool extended, int otherCode, int otherScan, bool otherExtended)
         {
             foreach (bool firstGoesFirst in new[] { true, false })
@@ -733,11 +781,48 @@ namespace PadForge.Tests
                 var (goes, stays) = firstGoesFirst ? (one, other) : (other, one);
                 pair.Event(goes with { Kind = PlayInputKind.KeyUp });
                 pair.Turn(Second);
-                Assert.Equal((false, stays.Extended, stays.Code), Assert.Single(pair.Notes.Down));
+                Assert.Equal(Notes.Listed(stays), Assert.Single(pair.Notes.Down));
                 pair.Event(stays with { Kind = PlayInputKind.KeyUp });
                 Assert.Equal(4, pair.Notes.Events.Count);
                 pair.HoldsNothing();
             }
+        }
+
+        /// <summary>A browser says where a key is, and nothing else. The key goes down, repeats and comes up as every other does. The up of
+        /// the key with the same number and the other E0 flag lets go of nothing: that one went down while another window had it.</summary>
+        [Theory]
+        [InlineData(0x1E, false)]                                      // A
+        [InlineData(0x1D, false)]                                      // the left Ctrl
+        [InlineData(0x1D, true)]
+        [InlineData(0x48, false)]                                      // the number pad's 8
+        [InlineData(0x48, true)]                                       // the arrow
+        [InlineData(0x37, true)]                                       // Print Screen, and the number pad's times
+        [InlineData(0x01, false)]
+        [InlineData(0x7F, true)]
+        public void AKeyThatIsKnownByItsPlaceAlone_IsAKey(int scan, bool extended)
+        {
+            PlayInputEvent down = Key(true, 0, scan, extended), up = down with { Kind = PlayInputKind.KeyUp };
+            var pair = new Pair();
+            pair.Event(down);
+            pair.Event(down);
+            pair.Event(up with { Extended = !extended });
+            pair.Turn(10 * Second);
+            Assert.Equal([down, down], pair.Notes.Events.Select(e => e.Input));
+            pair.Event(up);
+            Assert.Equal([down, down, up], pair.Notes.Events.Select(e => e.Input));
+            pair.HoldsNothing();
+
+            // The way was gone meanwhile. It goes up, and down again because it is still held.
+            pair = new Pair();
+            pair.Event(down);
+            pair.Dead = true;
+            pair.Turn(Second);
+            Assert.Equal([down, up], pair.Notes.Events.Select(e => e.Input));
+            pair.Dead = false;
+            pair.Turn(Second);
+            pair.Event(up);
+            Assert.Equal([down, up, down, up], pair.Notes.Events.Select(e => e.Input));
+            pair.HoldsNothing();
         }
 
         /// <summary>NumLock is on, and Shift is pressed or let go while a key of the number pad is held. Windows gives the key's up as
@@ -1091,7 +1176,7 @@ namespace PadForge.Tests
             Assert.All(notes.Touches, t => Assert.True(t.Finger is >= 0 and <= 9 && t.X is >= 0 and <= 65535 && t.Y is >= 0 and <= 65535, t.ToString()));
             Assert.All(notes.Events, e => Assert.True(e.Input.Kind switch
             {
-                PlayInputKind.KeyDown or PlayInputKind.KeyUp => e.Input.Code is >= 1 and <= 254,
+                PlayInputKind.KeyDown or PlayInputKind.KeyUp => e.Input.Code <= 254 && e.Input.Scan <= 0x7F && e.Input.Code + e.Input.Scan > 0,
                 PlayInputKind.ButtonDown or PlayInputKind.ButtonUp => e.Input.Code is >= 1 and <= 5,
                 PlayInputKind.Wheel or PlayInputKind.WheelSideways or PlayInputKind.Character => true,
                 _ => false,
@@ -1099,7 +1184,8 @@ namespace PadForge.Tests
 
             // Keys and buttons that do not exist, and events after the one that is waited for, which no PadForge sends.
             var pair = new Pair();
-            foreach (int code in new[] { 0, 255, 256, 0xFFFF }) pair.Event(KeyDown((char)code));
+            foreach (int code in new[] { 255, 256, 0xFFFF }) pair.Event(KeyDown((char)code));
+            foreach (int scan in new[] { 0, 0x80, 0xFF00 }) pair.Event(Key(true, 0, scan));
             foreach (int code in new[] { 0, 6, 0xFFFF }) pair.Event(Button(code, true));
             Assert.Empty(pair.Notes.Events);
             foreach (int code in new[] { 1, 254 }) pair.Event(KeyDown((char)code));
@@ -1110,7 +1196,7 @@ namespace PadForge.Tests
             var skips = pair.Messages[^1].ToArray();
             skips[6]++;
             Assert.True(pair.Receiver.OnMessage(skips, pair.Now, answer));
-            Assert.Equal(new byte[] { 2, 0, 12, 0, 0, 0 }, answer);
+            Assert.Equal(new byte[] { 2, 0, 14, 0, 0, 0 }, answer);
             Assert.Equal(4, pair.Notes.Events.Count);
 
             // The answers are another PC's bytes too.

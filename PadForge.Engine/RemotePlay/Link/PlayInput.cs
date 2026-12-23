@@ -19,20 +19,28 @@ public enum PlayInputKind : byte
 }
 
 /// <param name="Extended">The key's E0 flag.</param>
-/// <param name="Code">A key's virtual key, a button's number (1 left, 2 middle, 3 right, 4 and 5 at the side), wheel units, or a UTF-16 unit.</param>
-/// <param name="Scan">A key's scan code, or 0 when it has none.</param>
+/// <param name="Code">A key's virtual key, or 0 when only its place on the keyboard is known, which is all that a browser says. A button's
+/// number (1 left, 2 middle, 3 right, 4 and 5 at the side), wheel units, or a UTF-16 unit.</param>
+/// <param name="Scan">A key's scan code, which is its place. 0 for a key that has a virtual key alone.</param>
 public readonly record struct PlayInputEvent(PlayInputKind Kind, bool Extended, ushort Code, ushort Scan)
 {
     /// <summary>One number for a key or a button, for the lists of what is held. A key of the number pad is known by its place: with NumLock on
     /// it goes down as 8, and comes up as an arrow when Shift was pressed meanwhile. The other keys are known by their virtual key,
-    /// because a program that types may give all of them one scan code. Ctrl makes Pause of NumLock and Break of ScrollLock.</summary>
+    /// because a program that types may give all of them one scan code. Ctrl makes Pause of NumLock and Break of ScrollLock. A key
+    /// without a virtual key has its place alone, with the E0 flag as a part of it.</summary>
     internal int Identity => Kind is PlayInputKind.ButtonDown or PlayInputKind.ButtonUp ? 0x10000 | Code
         : !Extended && (Scan & 0x7F) is >= 0x47 and <= 0x53 ? 0x20000 | Scan & 0x7F
-        : (Extended ? 0x40000 : 0) | Code switch { 0x13 => 0x90, 0x03 => 0x91, _ => Code };
+        : (Extended ? 0x40000 : 0) | (Code == 0 ? 0x80000 | Scan & 0x7F : Code switch { 0x13 => 0x90, 0x03 => 0x91, _ => Code });
 
     /// <summary>The number an up's key has in such a list. Its E0 flag may be another one than the down's: Print Screen has none while
-    /// Alt is down, and some programs that type set it for the down alone. An up that found nothing would leave its key down.</summary>
-    internal int IdentityIn(ICollection<int> held) => held.Contains(Identity) ? Identity : (this with { Extended = !Extended }).Identity;
+    /// Alt is down, and some programs that type set it for the down alone. An up that found nothing would leave its key down. Where the
+    /// place is all there is, the other flag is another key.</summary>
+    internal int IdentityIn(ICollection<int> held) => Code == 0 || held.Contains(Identity) ? Identity : (this with { Extended = !Extended }).Identity;
+
+    /// <summary>Shift, Ctrl, Alt and the Windows key, which change what comes after them.</summary>
+    internal bool IsModifier => Kind == PlayInputKind.KeyDown && (Code != 0
+        ? Code is >= 0x10 and <= 0x12 or >= 0xA0 and <= 0xA5 or 0x5B or 0x5C
+        : (Scan & 0x7F) is 0x1D or 0x38 || (Scan & 0x7F) is 0x2A or 0x36 && !Extended || (Scan & 0x7F) is 0x5B or 0x5C && Extended);
 }
 
 /// <summary>What the streaming PC does with the other PC's touch, mouse and keyboard. Called from several threads, one call at a time,
@@ -45,7 +53,8 @@ public interface IPlayInputOutput
     void Move(int x, int y);
     /// <summary>Puts the pointer at a place. It comes in front of a button or a key that was pressed there.</summary>
     void Point(int x, int y);
-    /// <summary>One event. An up has the codes its down had, whatever they are on the other PC by then.</summary>
+    /// <summary>One event. An up has the codes its down had, whatever they are on the other PC by then. A key with the code 0 is the
+    /// one that this PC's keyboard layout has at that place.</summary>
     void Apply(in PlayInputEvent input);
     /// <summary>What fingers did, all at one moment and each at most once. A finger's first word is <see cref="PlayTouchPhase.Down"/>,
     /// and one <see cref="PlayTouchPhase.Up"/> or <see cref="PlayTouchPhase.Cancel"/> ends it. The up can be at another place than the
@@ -332,7 +341,7 @@ public sealed class PlayInputSender
     }
 }
 
-/// <summary>The streaming PC's half, for one stream. The bytes come from another PC, so every length is checked, and only the keys 1 to 254, the buttons 1 to 5 and the fingers 0 to 9 are taken.</summary>
+/// <summary>The streaming PC's half, for one stream. The bytes come from another PC, so every length is checked, and only the keys 1 to 254, keys with a place alone, the buttons 1 to 5 and the fingers 0 to 9 are taken.</summary>
 internal sealed class PlayInputReceiver
 {
     /// <summary>After so long without a message, nothing stays held: the way is gone, and the user cannot let go of a key any more.</summary>
@@ -455,7 +464,7 @@ internal sealed class PlayInputReceiver
         int key = input.Identity;
         switch (input.Kind)
         {
-            case PlayInputKind.KeyDown when input.Code is 0 or > 254:
+            case PlayInputKind.KeyDown when input.Code > 254 || input.Code == 0 && input.Scan == 0:
             case PlayInputKind.ButtonDown when input.Code is 0 or > 5:
                 break;
             case PlayInputKind.KeyDown or PlayInputKind.ButtonDown:
@@ -476,11 +485,9 @@ internal sealed class PlayInputReceiver
                 LetGo();
                 _held.Clear();
                 break;
-            case PlayInputKind.Wheel or PlayInputKind.WheelSideways:
+            // With Ctrl held a character is the press of its key.
+            case PlayInputKind.Wheel or PlayInputKind.WheelSideways or PlayInputKind.Character:
                 HoldModifiers();
-                Apply(input);
-                break;
-            case PlayInputKind.Character:
                 Apply(input);
                 break;
             // A kind of a later version is counted and left out.
@@ -492,7 +499,7 @@ internal sealed class PlayInputReceiver
     {
         if (_down.Count == _held.Count) return;
         foreach (var (key, input) in _held)
-            if (input.Kind == PlayInputKind.KeyDown && input.Code is >= 0x10 and <= 0x12 or >= 0xA0 and <= 0xA5 or 0x5B or 0x5C && _down.Add(key)) Apply(input);
+            if (input.IsModifier && _down.Add(key)) Apply(input);
     }
 
     private void LetGo()

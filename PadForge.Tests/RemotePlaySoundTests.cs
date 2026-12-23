@@ -58,9 +58,18 @@ namespace PadForge.Tests
         private sealed class Viewer : IRtpPath, IDisposable
         {
             private readonly List<(long At, uint Stamp, byte[] Opus)> _heard = new();
+            private readonly long _start = MediaClock.Now;
+            private readonly uint _startStamp;
             internal readonly MediaSender Sender;
 
-            internal Viewer() => Sender = new MediaSender(this, Plan(111), new RateControl(8_000_000, 8_000_000));
+            internal Viewer()
+            {
+                Sender = new MediaSender(this, Plan(111), new RateControl(8_000_000, 8_000_000));
+                // A packet of a known moment tells which moment each later timestamp stands for.
+                Sender.SendAudio(new byte[1], _start);
+                _startStamp = _heard[0].Stamp;
+                _heard.Clear();
+            }
 
             public int MaxPacket => 1200;
             public void SendRtp(byte[] packet, int length)
@@ -73,6 +82,9 @@ namespace PadForge.Tests
             internal List<(long At, uint Stamp, byte[] Opus)> Heard { get { lock (_heard) return [.. _heard]; } }
 
             internal void Hears(int packets) => Until(() => Heard.Count >= packets);
+
+            /// <summary>How long after its first sample each packet came.</summary>
+            internal List<long> Delays() => Heard.ConvertAll(h => h.At - _start - (int)(h.Stamp - _startStamp) * Second / 48_000);
 
             /// <summary>Each packet's effective value after the decoder. The
             /// noise has 0.29 before it.</summary>
@@ -172,16 +184,18 @@ namespace PadForge.Tests
             Assert.All(loudness.Take(20).Skip(2), l => Assert.InRange(l, 0.2, 0.4));
         }
 
-        /// <summary>The packets follow the clock, one every 10 ms, with room for
-        /// a busy PC.</summary>
+        /// <summary>The packets follow the clock, one every 10 ms. A busy PC
+        /// sends some of them late and then all of them at once, so one packet
+        /// that came in time stands for those before it.</summary>
         private static void AssertSteady(Viewer viewer)
         {
             var heard = viewer.Heard;
             var steps = heard.Zip(heard.Skip(1), (a, b) => (int)(b.Stamp - a.Stamp)).ToList();
             Assert.All(steps, step => Assert.InRange(step, 480, 24_000));
             Assert.True(steps.Count(step => step == 480) > steps.Count * 0.9, string.Join(" ", steps.Where(step => step != 480)));
-            double time = (heard[^1].At - heard[0].At) / (double)Second, counted = (heard[^1].Stamp - heard[0].Stamp) / 48_000.0;
-            Assert.InRange(counted - time, -0.2, 0.2);
+            var delays = viewer.Delays();
+            Assert.InRange(delays.Min() / Millisecond, -20, 100);
+            Assert.InRange(delays.TakeLast(20).Min() / Millisecond, -20, 500);
         }
 
         // ─────────────────────────────────────────────

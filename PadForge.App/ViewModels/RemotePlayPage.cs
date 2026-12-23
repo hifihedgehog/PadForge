@@ -269,13 +269,15 @@ namespace PadForge.ViewModels
             return d.Peer == null ? line : s.Extras_RemotePlay_Device_PairedPc + " " + line;
         }
 
+        private string Moment(DateTimeOffset when, string today = "{0}") => Moment(when, _now(), today);
+
         /// <summary>A time of today as "10:30 PM", another day's with its
         /// date.</summary>
-        private string Moment(DateTimeOffset when, string today = "{0}")
+        internal static string Moment(DateTimeOffset when, DateTimeOffset now, string today)
         {
             var local = when.ToLocalTime();
             string time = local.ToString("t", CultureInfo.CurrentCulture);
-            return local.Date == _now().ToLocalTime().Date ? Format(today, time)
+            return local.Date == now.ToLocalTime().Date ? Format(today, time)
                 : Format(Strings.Instance.Answer_When_Day_Format, local.ToString("d", CultureInfo.CurrentCulture), time);
         }
 

@@ -7329,4 +7329,58 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Hidden</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Remove Devices</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} devices will be removed from the device list and their saved settings forgotten.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Ask Again</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Try Again</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Watch Again</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} in {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Connecting</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>No Answer Yet</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} does not answer. PadForge keeps trying.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Looking for {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>This PC has no connection to {0} right now. PadForge keeps looking.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} Needs a Newer PadForge</value></data>
+  <data name="Watch_Unsupported_Line_Format" xml:space="preserve"><value>The PadForge there does not have Remote Play yet. Update PadForge on {0}.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Looking for a direct connection to {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>No Direct Connection</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>The picture needs a direct connection to {0}, and there is none yet. PadForge keeps looking. A VPN that both PCs are on gives them one.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Allow It on {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>A card on {0} asks whether to show its screen here. Press Allow there.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>It waits {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Starting the Picture</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Waiting for Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} shows a security prompt or its lock screen, and Windows keeps those private. The picture comes back afterward.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Reconnecting</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>The connection to {0} dropped.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge keeps trying for {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Not Allowed</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>The answer on {0} was Don’t Allow.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} does not show its screen to this PC. Its Remote Play page can change that.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>No Answer</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Nobody answered the card on {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Not Yet</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} did not allow this PC a moment ago.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play Is Paused</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>It is back {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Four Devices Are Watching</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} shows its screen to four devices at most.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Other Devices Are Asking</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Answer the cards on {0} first.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Stopped on {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge on {0} ended the picture here.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Connection Lost</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} did not come back.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play Is Off</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Turn it on in PadForge on {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>No Display</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} has no display attached.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>No Picture</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} could not make the picture.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>The Picture Has Ended</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>This PC Cannot Show It</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows’ own decoder for H.264 video does not work here. On an N edition of Windows, install the Media Feature Pack.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Click the picture to use your keyboard and mouse on {0}.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Press Ctrl+Alt+Shift+Z to get your keyboard and mouse back from {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>To use your keyboard and mouse here, turn on Control This PC on PadForge’s Remote Play page on {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Primary Display</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Display {0} ({1} x {2})</value></data>
 </root>

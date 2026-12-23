@@ -44,6 +44,17 @@ namespace PadForge.Services.RemotePlay
         Fill = 1,
     }
 
+    /// <summary>What a finger on the viewer's picture does at this PC. Saved
+    /// by name.</summary>
+    public enum RemotePlayTouch
+    {
+        /// <summary>It touches the screen where it is.</summary>
+        Screen = 0,
+
+        /// <summary>Nothing. Only the pad plays.</summary>
+        Off = 1,
+    }
+
     /// <summary>
     /// What one device picked for its picture, its sound and the pad over
     /// them. Kept on this PC with the device, because a browser may drop what
@@ -78,6 +89,8 @@ namespace PadForge.Services.RemotePlay
 
         [XmlAttribute] public RemotePlayFit Fit { get; set; }
 
+        [XmlAttribute] public RemotePlayTouch Touch { get; set; }
+
         [XmlAttribute] public string Pad { get; set; } = StandardPad;
 
         /// <summary>How solid the pad is over the picture.</summary>
@@ -94,6 +107,7 @@ namespace PadForge.Services.RemotePlay
         {
             if (!Enum.IsDefined(Quality)) Quality = RemotePlayQuality.Balanced;
             if (!Enum.IsDefined(Fit)) Fit = RemotePlayFit.Whole;
+            if (!Enum.IsDefined(Touch)) Touch = RemotePlayTouch.Screen;
             Pointer = Within(Pointer, LeastPointer, MostPointer, LeastPointer);
             PadOpacity = Within(PadOpacity, LeastOpacity, MostOpacity, DefaultOpacity);
             Display = Cut(Display, 64);
@@ -110,6 +124,7 @@ namespace PadForge.Services.RemotePlay
             if (message.ValueKind != JsonValueKind.Object) return next;
             if (Name(message, "quality") is { } quality && Enum.TryParse(quality, true, out RemotePlayQuality q)) next.Quality = q;
             if (Name(message, "fit") is { } fit && Enum.TryParse(fit, true, out RemotePlayFit f)) next.Fit = f;
+            if (Name(message, "touch") is { } touch && Enum.TryParse(touch, true, out RemotePlayTouch t)) next.Touch = t;
             if (Name(message, "display") is { } display) next.Display = display;
             if (Name(message, "pad") is { } pad && IsPad(pad)) next.Pad = pad;
             if (Flag(message, "sound") is { } sound) next.Sound = sound;
@@ -127,6 +142,7 @@ namespace PadForge.Services.RemotePlay
             display = Display,
             pointer = Pointer,
             fit = Fit.ToString().ToLowerInvariant(),
+            touch = Touch.ToString().ToLowerInvariant(),
             pad = Pad,
             padOpacity = PadOpacity,
             playOnOpen = PlayOnOpen,

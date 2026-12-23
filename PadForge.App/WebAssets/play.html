@@ -36,10 +36,12 @@
         :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
         /* Where the picture is. js/play_client.js sets its box. The card
-           stands at its middle and never above it. */
+           stands at its middle and never above it. While the picture plays,
+           js/play_input.js zooms and moves it there. */
         #stage { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: flex; }
-        #picture { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
-        #picture.fill { object-fit: cover; }
+        body[data-state="playing"] #stage { overflow: hidden; }
+        #picture { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 0 0; opacity: 0; }
+        body:not([data-state="playing"]) #picture { transform: none !important; }
         body[data-state="playing"] #picture { opacity: 1; }
         body[data-state="held"] #picture, body[data-state="lost"] #picture { opacity: 0.35; }
 
@@ -73,18 +75,25 @@
         #pad.off { filter: grayscale(1) opacity(0.45); }
         /* A controller attached to the phone is in use. */
         #pad.aside { opacity: 0 !important; }
-        /* That controller plays, and the sound still waits for a touch. */
-        #quiet {
+        #pad.aside .widget { pointer-events: none; }
+        /* The user put it away. */
+        #pad.away .widget { display: none; }
+        /* Why a tap did nothing, or that the sound waits for one. */
+        #note {
             position: fixed;
             left: 50%;
             bottom: calc(52px + env(safe-area-inset-bottom));
             transform: translateX(-50%);
+            width: max-content;
+            max-width: min(420px, calc(100% - 32px));
             padding: 6px 14px;
             border-radius: 14px;
             background: var(--veil);
             font-size: 13px;
+            text-align: center;
             pointer-events: none;
         }
+        #note.above { bottom: auto; transform: translate(-50%, -100%); }
 
         /* What the page has to say, over the pad where there is no room
            beside it. */
@@ -135,13 +144,11 @@
         #act { width: 100%; margin-top: 10px; font-variant-numeric: tabular-nums; }
         button:disabled { opacity: 0.55; cursor: default; }
 
-        /* The way into the menu: a small bar at the bottom's middle, where no
-           thumb rests. js/play_client.js moves it off a built pad's control.
-           Its touch area is larger than what is drawn. */
-        #menuButton {
-            position: fixed;
-            left: calc(50% - 32px);
-            bottom: env(safe-area-inset-bottom);
+        /* The pad's button and the way into the menu. js/play_client.js says
+           where the bar is. A touch area is larger than what is drawn. */
+        #bar { position: fixed; display: flex; }
+        #bar.column { flex-direction: column; }
+        #bar button {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -151,7 +158,7 @@
             border: 0;
             background: transparent;
         }
-        #menuButton span {
+        #bar span {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -163,7 +170,8 @@
             color: var(--text-1);
             opacity: 0.75;
         }
-        #menuButton svg { width: 18px; height: 18px; }
+        #bar svg { width: 18px; height: 18px; }
+        #padButton[aria-pressed="true"] span { color: var(--ember); }
 
         /* The menu: beside the picture on a screen held sideways, under it on
            one held upright, so what it changes is seen as it changes. */
@@ -203,6 +211,8 @@
             border-top: 1px solid var(--line-soft);
         }
         .row.tall { flex-direction: column; align-items: stretch; justify-content: center; gap: 8px; padding: 10px 0 12px; }
+        .row .no { flex: 1 1 0; min-height: 42px; margin: 8px 0; }
+        #touchNote { font-size: 13px; color: var(--text-2); }
         .row select {
             min-width: 0;
             max-width: 190px;
@@ -279,10 +289,15 @@
     </div>
 </div>
 <div id="pad" class="off" aria-label="Controller"></div>
-<div id="quiet" role="status" hidden>Tap the screen for sound</div>
-<button id="menuButton" type="button" aria-expanded="false" aria-controls="menu" aria-label="Remote Play settings">
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></span>
-</button>
+<div id="note" role="status" hidden></div>
+<div id="bar">
+    <button id="padButton" type="button" aria-pressed="true" aria-label="Pad">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6h9a5 5 0 0 1 4.9 4l1 5a2.6 2.6 0 0 1-4.6 2L16 15H8l-1.8 2a2.6 2.6 0 0 1-4.6-2l1-5a5 5 0 0 1 4.9-4ZM8 9v3.5M6.25 10.75h3.5M15.5 10.75h.01M18 10.75h.01"/></svg></span>
+    </button>
+    <button id="menuButton" type="button" aria-expanded="false" aria-controls="menu" aria-label="Remote Play settings">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></span>
+    </button>
+</div>
 <div id="scrim" hidden></div>
 <section id="menu" aria-label="Remote Play settings" hidden>
     <div class="mhead">
@@ -291,6 +306,17 @@
             <div id="linkLine"></div>
         </div>
         <button id="playButton" class="go" type="button">Play</button>
+    </div>
+    <div class="row" id="padRow">
+        <button id="padAway" class="no" type="button">Hide Pad</button>
+    </div>
+    <div class="row tall" id="touchRow">
+        <span id="touchName">Touch</span>
+        <div class="seg" id="touch" role="radiogroup" aria-labelledby="touchName">
+            <button type="button" role="radio" data-value="screen">Touchscreen</button>
+            <button type="button" role="radio" data-value="off">Off</button>
+        </div>
+        <div id="touchNote"></div>
     </div>
     <div class="row tall">
         <span id="qualityName">Quality</span>
@@ -335,6 +361,7 @@
 <script src="/js/pad_fit.js"></script>
 <script src="/js/pad_widgets.js"></script>
 <script src="/js/play_picture.js"></script>
+<script src="/js/play_input.js"></script>
 <script src="/js/play_client.js"></script>
 </body>
 </html>

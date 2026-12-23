@@ -35,9 +35,10 @@ namespace PadForge.Tests
         /// what fingers do, each with its number and its place on the page.
         /// <c>advance(ms)</c> turns the clock and runs the timers.
         /// <c>said</c> is a list for what a script sends, and
-        /// <c>news()</c> empties it.
+        /// <c>news()</c> empties it. RemotePlayPageTests makes the browser of a
+        /// whole page of it.
         /// </summary>
-        private const string Browser = """
+        internal const string Browser = """
             var clock = 1768410800000, timers = {}, timerId = 0, frames = [], said = [];
             Date.now = function () { return clock; };
             var performance = { now: function () { return clock - 1768410800000; } };

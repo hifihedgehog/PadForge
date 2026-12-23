@@ -113,7 +113,7 @@ namespace PadForge.Tests
                 string html = await page.Content.ReadAsStringAsync();
                 Assert.Equal(ExtrasPageTests.RepoText("PadForge.App", "WebAssets", "play.html"), html);
                 var links = Regex.Matches(html, "(?:href|src)=\"(/[^\"]+)\"").Select(m => m.Groups[1].Value).ToArray();
-                Assert.Equal(9, links.Length);
+                Assert.Equal(10, links.Length);
                 Assert.All(RemotePlayWeb.Files, f => Assert.Contains(f, links));
                 foreach (string link in links)
                     using (var file = await run.Get(link))

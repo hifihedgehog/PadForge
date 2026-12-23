@@ -1197,15 +1197,15 @@ namespace PadForge.Tests
             foreach (string bad in new[]
                      {
                          "[]", "7", "\"best\"", "{}", """{"quality":3,"fit":true,"sound":"yes","pointer":"2","pad":5,"playOnOpen":null}""",
-                         """{"quality":"huge","fit":"stretch","pad":"../x"}""", """{"pad":"custom:012345678901234567890123456789012345"}""",
+                         """{"quality":"huge","fit":"stretch","touch":"both","pad":"../x"}""", """{"pad":"custom:012345678901234567890123456789012345"}""",
                          """{"key":"x","permission":"Always"}""",
                      })
                 Assert.Equal(Written(view), Written(view.With(Json(bad))));
 
             var all = view.With(Json("""
-                {"quality":"Fastest","sound":false,"display":"\\\\.\\DISPLAY2","pointer":0.1,"fit":"fill","pad":"custom:abc","padOpacity":7,"playOnOpen":false}
+                {"quality":"Fastest","sound":false,"display":"\\\\.\\DISPLAY2","pointer":0.1,"fit":"fill","touch":"Off","pad":"custom:abc","padOpacity":7,"playOnOpen":false}
                 """));
-            Assert.Equal("""{"quality":"fastest","sound":false,"display":"\\\\.\\DISPLAY2","pointer":1,"fit":"fill","pad":"custom:abc","padOpacity":1,"playOnOpen":false}""", Written(all));
+            Assert.Equal("""{"quality":"fastest","sound":false,"display":"\\\\.\\DISPLAY2","pointer":1,"fit":"fill","touch":"off","pad":"custom:abc","padOpacity":1,"playOnOpen":false}""", Written(all));
             // The view it came from is another one.
             Assert.True(view.Sound);
             Assert.Equal("none", view.With(Json("""{"pad":"none"}""")).Pad);

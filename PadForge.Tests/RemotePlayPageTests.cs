@@ -13,8 +13,8 @@ namespace PadForge.Tests
     /// and the scripts play.html links before it run in Jint on that page's
     /// elements, with sockets, a video, a clock and storage the test drives. It
     /// holds what the page says at each step, how it comes back after a dropped
-    /// line, how the picture starts and starts again, what it sends of its pad,
-    /// and where the pad and the menu's button are drawn.
+    /// line, how the picture starts and starts again, what it sends of its pad
+    /// and of fingers on the picture, and where the pad and the bar are drawn.
     /// </summary>
     public class RemotePlayPageTests
     {
@@ -390,11 +390,11 @@ namespace PadForge.Tests
                 frame();
                 """;
             page = Playing();
-            Assert.True(page.Is("nodes.quiet.hidden"));
+            Assert.Equal("", page.Note);
             page.Run(Press);
-            Assert.True(page.Is("nodes.picture.muted && !nodes.quiet.hidden"));
+            Assert.Equal((true, "Tap the screen for sound"), (page.Is("nodes.picture.muted"), page.Note));
             page.Run("fire(document, 'touchend')");
-            Assert.True(page.Is("!nodes.picture.muted && nodes.quiet.hidden"));
+            Assert.Equal((false, ""), (page.Is("nodes.picture.muted"), page.Note));
             Assert.False(Playing().Run("navigator.userActivation = { isActive: true };" + Press).Is("nodes.picture.muted"));
         }
 
@@ -406,7 +406,7 @@ namespace PadForge.Tests
         public void APageNobodySees_Rests()
         {
             var page = Playing().Run("hide(true); nodes.picture.paused = true; advance(4000); hide(false)");
-            Assert.Equal("""[{"type":"rest","on":true},{"type":"rest","on":false}]""", page.Json("sockets[0].sent.slice(2)"));
+            Assert.Equal("""[{"type":"rest","on":true},{"type":"rest","on":false}]""", page.Json("sockets[0].sent"));
             Assert.Equal((1, false, "playing"), (page.Number("peers.length"), page.Is("nodes.picture.paused"), page.Card.State));
             page.Run("hide(true); advance(5001); hide(false)");
             Assert.Equal(2, page.Number("peers.length"));
@@ -471,8 +471,8 @@ namespace PadForge.Tests
                 page.Number("sockets[0].sent[0].view.padOpacity"), page.Text("sockets[0].sent[0].view.fit")));
             page.Hear("""{"type":"allowed","pc":"STUDY","resume":"r1","pad":null,"view":{"quality":"balanced","sound":false,"padOpacity":0.8,"fit":"fill"}}""");
             Assert.Equal("""[{"type":"view","view":{"quality":"best"}}]""", page.Json("sockets[0].sent.slice(1)"));
-            Assert.Equal(("best", "false", "80%", true), (page.Checked("quality"), page.Text("nodes.sound.attributes['aria-checked']"),
-                page.Text("nodes.opacityValue.textContent"), page.Is("nodes.picture.classList.contains('fill')")));
+            Assert.Equal(("best", "false", "80%", "fill"), (page.Checked("quality"), page.Text("nodes.sound.attributes['aria-checked']"),
+                page.Text("nodes.opacityValue.textContent"), page.Checked("fit")));
 
             page.Pick("quality", "fastest").Pick("quality", "fastest").Click("sound");
             page.Run("nodes.opacity.value = '45'; fire(nodes.opacity, 'input')");
@@ -686,6 +686,156 @@ namespace PadForge.Tests
         }
 
         // ─────────────────────────────────────────────
+        //  Fingers on the picture
+        // ─────────────────────────────────────────────
+
+        /// <summary>A finger on the picture touches the PC's screen at the same
+        /// place, and the PC hears four times a second that it is still down. A
+        /// second finger takes it back, and the two zoom the picture
+        /// here.</summary>
+        [Fact]
+        public void AFingerOnThePicture_TouchesThePc()
+        {
+            var page = Playing(new Page(width: 800, height: 450), input: true);
+            page.Finger("touchstart", (1, 400, 180)).Finger("touchmove", (1, 480, 270)).Run("advance(250)");
+            Assert.Equal("""[[0,32768,26214],[1,39321,39321],"hold"]""", page.Said());
+            page.Finger("touchend", (1, 480, 270)).Run("advance(1000)");
+            Assert.Equal("[[2,39321,39321]]", page.Said());
+
+            page.Finger("touchstart", (1, 360, 180)).Finger("touchstart", (2, 440, 180)).Finger("touchmove", (1, 320, 180), (2, 480, 180));
+            Assert.Equal(("[[0,29491,26214],[3,29491,26214]]", "translate(-400px, -180px) scale(2)"), (page.Said(), page.Text("nodes.picture.style.transform")));
+            // Another way to show the picture begins with all of it.
+            page.Pick("fit", "fill");
+            Assert.Equal("", page.Text("nodes.picture.style.transform"));
+            // So does a picture of another shape, which this one then covers the screen with.
+            page.Run("nodes.picture.videoWidth = 1920; nodes.picture.videoHeight = 1200; fire(nodes.picture, 'resize', {}, true)");
+            Assert.Matches(@"scale\(1\.11\d+\)$", page.Text("nodes.picture.style.transform"));
+        }
+
+        /// <summary>A device the user did not let control this PC sends no
+        /// touches. Its page says once, after a tap, where that can be turned
+        /// on. Turned on there, it counts at once.</summary>
+        [Theory]
+        [InlineData("https:", "To use touch here, turn on Control This PC on PadForge’s Remote Play page on STUDY.")]
+        [InlineData("http:", "To use touch here, open this page again and tick Let It Control This PC Too on the card that STUDY shows.")]
+        public void WithoutTheRight_ATapSaysWhy(string protocol, string why)
+        {
+            var page = Playing(new Page(width: 800, height: 450, protocol: protocol));
+            Assert.Equal(("", why), (page.Note, page.Text("nodes.touchNote.textContent")));
+            Page Tap() => page.Finger("touchstart", (1, 400, 180)).Finger("touchend", (1, 400, 180));
+            Assert.Equal(("[]", why), (Tap().Said(), page.Note));
+            Assert.Equal("", page.Run("advance(8000)").Note);
+            Assert.Equal("", Tap().Note);
+
+            page.Hear("""{"type":"input","on":true}""");
+            Assert.StartsWith("A tap clicks,", page.Text("nodes.touchNote.textContent"));
+            Assert.Equal("[[0,32768,26214],[2,32768,26214]]", Tap().Said());
+            Assert.Equal("""["letGo"]""", page.Finger("touchstart", (1, 400, 180)).Run("sockets[0].sent = []").Hear("""{"type":"input","on":false}""").Said());
+            Assert.Equal("[]", page.Finger("touchmove", (1, 480, 180)).Finger("touchend", (1, 480, 180)).Said());
+        }
+
+        /// <summary>Touch can be turned off for the picture. Then only the pad
+        /// plays, and a tap says nothing.</summary>
+        [Fact]
+        public void TouchOff_LeavesThePadAlone()
+        {
+            var page = Playing(new Page(width: 800, height: 450), "d1", input: true).Pick("touch", "off");
+            Assert.Equal("""[{"type":"view","view":{"touch":"off"}}]""", page.Json("sockets[0].sent.splice(0)"));
+            Assert.StartsWith("Only the pad plays.", page.Text("nodes.touchNote.textContent"));
+            page.Finger("touchstart", (1, 400, 180)).Finger("touchend", (1, 400, 180));
+            Assert.Equal(("[]", ""), (page.Said(), page.Note));
+            Assert.Equal(1, page.Touch(A, "touchstart").Number("sockets[1].sent[sockets[1].sent.length - 1].value"));
+        }
+
+        /// <summary>A thumb that misses a control does not click on the PC. A
+        /// finger beside the pad counts for nothing within 48 pixels of a
+        /// control, while a control is held, and for 0.7 seconds after the last
+        /// one was let go.</summary>
+        [Fact]
+        public void AThumbBesideAControl_DoesNotTouchThePc()
+        {
+            var page = Playing(new Page(width: 800, height: 450), "d1", input: true);
+            var stick = page.Rects()[RightStick];
+            bool Counts(double x, double y)
+            {
+                string said = page.Finger("touchstart", (2, x, y)).Finger("touchend", (2, x, y)).Said();
+                Assert.Matches(@"^\[(\[0,\d+,\d+\],\[2,\d+,\d+\])?\]$", said);
+                return said != "[]";
+            }
+            Assert.Equal((false, true), (Counts(stick.X - 47, 280), Counts(stick.X - 49, 280)));
+            page.Touch(A, "touchstart");
+            Assert.False(Counts(400, 180));
+            page.Touch(A, "touchend");
+            Assert.False(Counts(400, 180));
+            page.Run("advance(699)");
+            Assert.False(Counts(400, 180));
+            page.Run("advance(1)");
+            Assert.True(Counts(400, 180));
+        }
+
+        /// <summary>What takes the picture from under a finger lets it go on the
+        /// PC. The finger counts again only from its next touch.</summary>
+        [Theory]
+        [InlineData("hide(true)", "[\"letGo\",\"rest\"]")]
+        [InlineData("fire(window, 'blur')", "[\"letGo\"]")]
+        [InlineData("fire(nodes.menuButton, 'click')", "[\"letGo\"]")]
+        [InlineData("emit(0, 'message', { type: 'held', on: true })", "[\"letGo\"]")]
+        [InlineData("fire(nodes.touch.children[1], 'click')", "[\"view\",\"letGo\"]")]
+        [InlineData("emit(0, 'message', { type: 'ended', why: 'stopped' })", "[]")]
+        [InlineData("emit(0, 'close')", "[]")]
+        public void AFingerThatLosesThePicture_IsLetGo(string how, string said)
+        {
+            var page = Playing(new Page(width: 800, height: 450), input: true).Finger("touchstart", (1, 400, 180));
+            page.Run("sockets[0].sent = []").Run(how);
+            Assert.Equal(said, page.Said());
+            page.Finger("touchmove", (1, 480, 180)).Run("advance(400)").Finger("touchend", (1, 480, 180));
+            Assert.Equal("[]", page.Said());
+        }
+
+        /// <summary>The bar's button puts the drawn pad away and brings it
+        /// back, as does the menu's. The pad lets go of what it holds and stays
+        /// connected. Without it the picture has the whole of a screen held
+        /// upright, and touches count where its controls were.</summary>
+        [Fact]
+        public void ThePad_CanBePutAway()
+        {
+            var page = Playing(new Page(width: 390, height: 844), "d1", input: true);
+            double stage = page.Number("nodes.stage.clientHeight");
+            var a = page.Rects()[A];
+            Assert.Equal((true, "Hide Pad"), (page.Is("nodes.padButton.hidden"), page.Text("nodes.padAway.textContent")));
+
+            page.Touch(A, "touchstart").Click("menuButton").Click("padAway");
+            Assert.Equal((0, 0), (page.Number("sockets[1].sent[sockets[1].sent.length - 1].value"), page.Number("sockets[1].closeCalls")));
+            Assert.Equal((true, true, 844, "Show Pad", "false"), (page.Is("nodes.menu.hidden"), page.Is("nodes.pad.classList.contains('away')"),
+                page.Number("nodes.stage.clientHeight"), page.Text("nodes.padAway.textContent"), page.Text("nodes.padButton.attributes['aria-pressed']")));
+            page.Touch(A, "touchend").Said();
+            page.Pick("fit", "fill").Said();
+            Assert.StartsWith("[[0,", page.Finger("touchstart", (1, a.X, a.Y)).Finger("touchend", (1, a.X, a.Y)).Said());
+
+            page.Click("padButton");
+            Assert.Equal((false, stage), (page.Is("nodes.pad.classList.contains('away')"), page.Number("nodes.stage.clientHeight")));
+            Assert.Equal("[]", page.Finger("touchstart", (1, a.X, a.Y)).Said());
+        }
+
+        /// <summary>While a controller attached to the phone plays, the whole
+        /// picture is there to touch. The pad stays away then, until its button
+        /// is pressed. Where touches do not count, one brings the pad
+        /// back.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void WithAController_ATouchIsForThePicture(bool input)
+        {
+            var page = Playing(new Page(width: 800, height: 450), "d1", input).Run(Attach);
+            var stick = page.Rects()[RightStick];
+            page.Run("gp.buttons[1] = { pressed: true, value: 1 }; frame(); sockets[0].sent = []");
+            Assert.True(page.Is("nodes.pad.classList.contains('aside')"));
+            page.Finger("touchstart", (1, stick.X, stick.Y)).Finger("touchend", (1, stick.X, stick.Y));
+            Assert.Equal((input, input), (page.Said() != "[]", page.Is("nodes.pad.classList.contains('aside')")));
+            if (input) Assert.False(page.Click("padButton").Is("nodes.pad.classList.contains('aside')"));
+        }
+
+        // ─────────────────────────────────────────────
         //  What is drawn
         // ─────────────────────────────────────────────
 
@@ -731,18 +881,21 @@ namespace PadForge.Tests
             // Guide is for no thumb: at the top, over the picture's edge, on a
             // sideways screen however tall it is.
             if (sideways) Assert.Equal(3 * unit, at[Guide].Y, 2);
-            // An upright picture has all the room above the pad.
-            Assert.Equal(sideways ? "100%" : Math.Max(width * 9 / 16.0, at.Min(r => r.Y) - 8) + "px", page.Text("nodes.stage.style.height"));
-            // The menu's button keeps the place play.html gives it.
-            Assert.Equal("", page.Text("nodes.menuButton.style.left"));
-            Assert.All(at, r => Assert.False(r.Touches(new Rect((width - 64) / 2.0, height - 44, 64, 44))));
+            // An upright picture has all the room above the pad, and the note
+            // stands on it and not on the sticks.
+            double high = Math.Max(width * 9 / 16.0, at.Min(r => r.Y) - 8);
+            Assert.Equal(sideways ? "100%" : high + "px", page.Text("nodes.stage.style.height"));
+            Assert.Equal((!sideways, sideways ? "" : high - 8 + "px"), (page.Is("nodes.note.classList.contains('above')"), page.Text("nodes.note.style.top")));
+            // The bar is at the bottom's middle. Upright it has the menu's button alone.
+            int wide = sideways ? 128 : 64;
+            Assert.Equal((new Rect((width - wide) / 2.0, height - 44, wide, 44), sideways), (page.Bar, page.Is("!nodes.padButton.hidden")));
+            Assert.All(at, r => Assert.False(r.Touches(page.Bar)));
         }
 
-        /// <summary>A built pad may have a control where the menu's button is.
-        /// The button goes to the nearest free place then, and back when the
-        /// pad leaves.</summary>
+        /// <summary>A built pad may have a control where the bar is. The bar
+        /// goes to the nearest free place then.</summary>
         [Fact]
-        public void TheMenusButton_KeepsClearOfABuiltPad()
+        public void TheBar_KeepsClearOfABuiltPad()
         {
             var page = Allowed("d1");
             page.Hear("""
@@ -753,28 +906,43 @@ namespace PadForge.Tests
                 """);
             Assert.Equal("""[["standard","Standard"],["custom:abc","Racing"],["custom:def","Both"],["none","None"]]""",
                 page.Json("nodes.padPick.children.map(function (o) { return [o.value, o.textContent]; })"));
-            Rect Button(string pad)
+            Rect Bar(string pad)
             {
                 page.Run($"nodes.padPick.value = 'custom:{pad}'; fire(nodes.padPick, 'change')");
                 Assert.Equal(2, page.Rects().Length);
-                Assert.Equal("auto", page.Text("nodes.menuButton.style.bottom"));
-                var at = new Rect(page.Number("parseFloat(nodes.menuButton.style.left)"), page.Number("parseFloat(nodes.menuButton.style.top)"), 64, 44);
-                Assert.All(page.Rects(), r => Assert.False(r.Meets(at)));
-                return at;
+                Assert.All(page.Rects(), r => Assert.False(r.Meets(page.Bar)));
+                return page.Bar;
             }
             // Beside both controls at the bottom, then above one that takes
             // the top's middle too: along the bottom, just clear of it.
-            var beside = Button("def");
+            var beside = Bar("def");
             Assert.Equal(346, beside.Y);
-            Assert.InRange(Math.Abs(beside.X + 32 - 422), 91, 99);
-            Assert.Equal(new Rect(390, 0, 64, 44), Button("abc"));
+            Assert.InRange(Math.Abs(beside.X + 64 - 422), 123, 131);
+            Assert.Equal(new Rect(358, 0, 128, 44), Bar("abc"));
             // A tapped control still answers there.
             page.Touch(1, "touchstart");
             Assert.Equal(1, page.Number("sockets[1].sent[sockets[1].sent.length - 1].code"));
             page.Run("nodes.padPick.value = 'none'; fire(nodes.padPick, 'change')");
-            Assert.Equal(("", 0, true), (page.Text("nodes.menuButton.style.left"), page.Rects().Length, page.Is("nodes.opacityRow.hidden")));
+            Assert.Equal((0, true, true), (page.Rects().Length, page.Is("nodes.opacityRow.hidden"), page.Is("nodes.padButton.hidden && nodes.padRow.hidden")));
             // The pad that went let go of what was held on it.
             Assert.Equal("""[1,0]""", page.Json("[1, 1].map(function (_, i) { return sockets[1].sent.filter(function (m) { return m.code === 1; })[i].value; })"));
+        }
+
+        /// <summary>Without the pad the bar keeps off the middle of the
+        /// picture's lower edge, where the PC has its Start button. It is under
+        /// the picture where there is room, else beside it, else at the right
+        /// edge's middle.</summary>
+        [Theory]
+        [InlineData(390, 844, "whole", 131, 800, false)]
+        [InlineData(1180, 820, "whole", 526, 776, false)]
+        [InlineData(844, 390, "whole", 774.33, 282, true)]
+        [InlineData(844, 390, "fill", 780, 151, true)]
+        [InlineData(800, 450, "whole", 736, 181, true)]
+        [InlineData(390, 844, "fill", 326, 378, true)]
+        public void TheBar_WithoutThePad(int width, int height, string shown, double x, double y, bool column)
+        {
+            var page = Playing(new Page(width: width, height: height)).Pick("fit", shown).Click("menuButton").Click("padAway");
+            Assert.Equal((x, y, column ? 64 : 128, column ? 88 : 44), (Math.Round(page.Bar.X, 2), Math.Round(page.Bar.Y, 2), page.Bar.Width, page.Bar.Height));
         }
 
         /// <summary>A built pad the PC no longer has is the standard one. The
@@ -820,20 +988,20 @@ namespace PadForge.Tests
         }
 
         /// <summary>The script and the page agree on what both say: the size of
-        /// the menu's button, and the range of each slider with what PadForge
-        /// keeps.</summary>
+        /// the bar's buttons, and the range of each slider and the values of
+        /// each choice with what PadForge keeps.</summary>
         [Fact]
         public void TheScriptAndThePageAgree()
         {
-            var size = Regex.Match(Web("js", "play_client.js"), @"MENU_BUTTON = \[(\d+), (\d+)\]");
-            string rule = Regex.Match(Html, @"#menuButton \{(.*?)\}", RegexOptions.Singleline).Groups[1].Value;
+            var size = Regex.Match(Web("js", "play_client.js"), @"BAR_BUTTON = \[(\d+), (\d+)\]");
+            string rule = Regex.Match(Html, @"#bar button \{(.*?)\}", RegexOptions.Singleline).Groups[1].Value;
             Assert.Contains("width: " + size.Groups[1].Value + "px;", rule);
             Assert.Contains("height: " + size.Groups[2].Value + "px;", rule);
-            Assert.Contains("left: calc(50% - " + int.Parse(size.Groups[1].Value) / 2 + "px);", rule);
             Assert.Contains($"id=\"pointer\" type=\"range\" min=\"{RemotePlayView.LeastPointer}\" max=\"{RemotePlayView.MostPointer}\"", Html);
             Assert.Contains($"id=\"opacity\" type=\"range\" min=\"{RemotePlayView.LeastOpacity * 100}\" max=\"{RemotePlayView.MostOpacity * 100}\"", Html);
             Assert.Equal(Enum.GetNames<RemotePlayQuality>().Select(n => n.ToLowerInvariant()).OrderBy(n => n), Values("quality").OrderBy(v => v));
             Assert.Equal(Enum.GetNames<RemotePlayFit>().Select(n => n.ToLowerInvariant()).OrderBy(n => n), Values("fit").OrderBy(v => v));
+            Assert.Equal(Enum.GetNames<RemotePlayTouch>().Select(n => n.ToLowerInvariant()).OrderBy(n => n), Values("touch").OrderBy(v => v));
         }
 
         // ─────────────────────────────────────────────
@@ -852,14 +1020,16 @@ namespace PadForge.Tests
             return pad == null ? page : page.Run("emit(1, 'open')");
         }
 
-        private static Page Allow(Page page, string pad = null)
+        private static Page Allow(Page page, string pad = null, bool input = false)
             => page.Load().Run("emit(0, 'open')")
-                .Hear("{\"type\":\"allowed\",\"pc\":\"STUDY\",\"seconds\":0,\"resume\":\"r1\",\"pad\":" + JsonSerializer.Serialize(pad) + ",\"view\":{}}");
+                .Hear("{\"type\":\"allowed\",\"input\":" + (input ? "true" : "false") + ",\"pc\":\"STUDY\",\"seconds\":0,\"resume\":\"r1\",\"pad\":" + JsonSerializer.Serialize(pad) + ",\"view\":{}}");
 
         /// <summary>The same with a picture on the screen.</summary>
-        private static Page Playing()
+        private static Page Playing(Page of = null, string pad = null, bool input = false)
         {
-            var page = Allowed().Run("advance(400); reply(0, 1); nodes.picture.frame()");
+            var page = Allow(of ?? new Page(), pad, input);
+            if (pad != null) page.Run("emit(1, 'open')");
+            page.Run("advance(400); reply(0, 1); nodes.picture.frame()").Run("sockets[0].sent = []");
             Assert.Equal("playing", page.Card.State);
             return page;
         }
@@ -890,11 +1060,14 @@ namespace PadForge.Tests
             public Page(string kept = null, int width = 844, int height = 390, string agent = Phone, string protocol = "https:", string before = "")
             {
                 _js = new Jint.Engine(o => { o.TimeoutInterval(TimeSpan.FromSeconds(20)); o.MaxStatements(20_000_000); o.LocalTimeZone(TimeZoneInfo.Utc); });
-                _js.SetValue("IDS", Regex.Matches(Html, " id=\"([^\"]+)\"").Select(m => m.Groups[1].Value).ToArray());
+                var elements = Regex.Matches(Html, "<[^<>]* id=\"([^\"]+)\"([^<>]*)>");
+                _js.SetValue("IDS", elements.Select(m => m.Groups[1].Value).ToArray());
+                _js.SetValue("HIDDEN", elements.Where(m => m.Groups[2].Value.EndsWith(" hidden")).Select(m => m.Groups[1].Value).ToArray());
                 _js.SetValue("WIDTH", width).SetValue("HEIGHT", height).SetValue("AGENT", agent).SetValue("PROTOCOL", protocol);
+                Run(PageScript.Browser);
                 Run(Browser);
                 Run(before);
-                foreach (string group in new[] { "quality", "fit" })
+                foreach (string group in new[] { "quality", "fit", "touch" })
                     foreach (string value in Values(group))
                         Run($"choice('{group}', '{value}')");
                 if (kept != null) Run("localStorage.setItem('padforge_play', " + JsonSerializer.Serialize(kept) + ")");
@@ -907,12 +1080,22 @@ namespace PadForge.Tests
             public Page Hear(string message) => Run("emit(0, 'message', " + message + ")");
             public Page Click(string id) => Run($"if (nodes.{id}.disabled) throw new Error('{id} is disabled'); fire(nodes.{id}, 'click')");
             public Page Pick(string group, string value)
-                => Run($"nodes.{group}.children.forEach(function (b) {{ if (b.attributes['data-value'] === '{value}') fire(nodes.{group}, 'click', {{ target: b }}); }})");
+                => Run($"nodes.{group}.children.forEach(function (b) {{ if (b.attributes['data-value'] === '{value}') fire(b, 'click'); }})");
 
             /// <summary>A finger on a control of the pad, at shares of its
             /// width and height.</summary>
             public Page Touch(int control, string kind, double x = 0.5, double y = 0.5)
-                => Run(FormattableString.Invariant($"touch(nodes.pad.children[{control}], '{kind}', {x}, {y})"));
+                => Run(FormattableString.Invariant($"press(nodes.pad.children[{control}], '{kind}', {x}, {y})"));
+
+            /// <summary>Fingers on the picture, each with its number and its
+            /// place on the screen.</summary>
+            public Page Finger(string kind, params (int Finger, double X, double Y)[] at)
+                => Run("touch(nodes.picture, '" + kind + "', " + JsonSerializer.Serialize(at.Select(f => new[] { f.Finger, f.X, f.Y })) + ")");
+
+            /// <summary>What went to the PC on the talk's line since the last
+            /// look, one touch written as its phase and place.</summary>
+            public string Said()
+                => Json("sockets[0].sent.splice(0).map(function (m) { return m.type === 'touch' ? m.at[0].slice(1) : m.type; })");
 
             public string Text(string expression) => _js.Evaluate(expression).AsString();
             public double Number(string expression) => _js.Evaluate(expression).AsNumber();
@@ -920,6 +1103,20 @@ namespace PadForge.Tests
             public string Json(string expression) => _js.Evaluate("JSON.stringify(" + expression + ")").AsString();
             public JsonElement Read(string expression) => JsonSerializer.Deserialize<JsonElement>(Json(expression));
             public string Checked(string group) => Text($"nodes.{group}.children.filter(function (b) {{ return b.attributes['aria-checked'] === 'true'; }})[0].attributes['data-value']");
+            public string Note => Is("nodes.note.hidden") ? "" : Text("nodes.note.textContent");
+
+            /// <summary>Where the bar is, as large as the buttons it
+            /// shows.</summary>
+            public Rect Bar
+            {
+                get
+                {
+                    int count = Is("nodes.padButton.hidden") ? 1 : 2;
+                    bool column = Is("nodes.bar.classList.contains('column')");
+                    return new Rect(Number("parseFloat(nodes.bar.style.left)"), Number("parseFloat(nodes.bar.style.top)"), column ? 64 : 64 * count, column ? 44 * count : 44);
+                }
+            }
+
             public Rect[] Rects() => Read("nodes.pad.children.map(box)").EnumerateArray()
                 .Select(r => new Rect(r.GetProperty("left").GetDouble(), r.GetProperty("top").GetDouble(), r.GetProperty("width").GetDouble(), r.GetProperty("height").GetDouble())).ToArray();
 
@@ -929,61 +1126,43 @@ namespace PadForge.Tests
                     Is("nodes.act.hidden") ? "" : Text("nodes.act.textContent"));
         }
 
-        // What of a browser the page uses. The clock starts on Wednesday,
-        // January 14, 2026 at 17:13:20 UTC.
+        // What of a browser the page uses beyond PageScript's, whose clock
+        // starts on Wednesday, January 14, 2026 at 17:13:20 UTC. The page has
+        // been open for a while, so its own clock is far from zero.
         private const string Browser = """
-            var clock = 1768410800000, timers = {}, timerId = 0, frames = [], sockets = [], gamepads = [], shakes = [], nodes = {};
+            var sockets = [], gamepads = [], shakes = [], nodes = {};
+            performance.now = function () { return clock; };
             Date = class extends Date {
                 constructor(...at) { if (at.length) super(...at); else super(clock); }
                 static now() { return clock; }
                 toLocaleTimeString() { return this.toISOString().slice(11, 16); }
                 toLocaleString(_, how) { return (how.weekday ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][this.getUTCDay()] + " " : "") + this.toLocaleTimeString(); }
             };
-            function Node(id) {
-                var node = this;
-                node.id = id || ""; node.style = {}; node.listeners = {}; node.attributes = {}; node.children = []; node.words = "";
-                node.className = ""; node.innerHTML = ""; node.value = ""; node.hidden = false; node.disabled = false;
-                node.clientWidth = WIDTH; node.clientHeight = HEIGHT; node.offsetLeft = 0; node.offsetTop = 0;
-                var classes = function () { return node.className.split(" ").filter(function (c) { return c; }); };
-                node.classList = {
-                    contains: function (c) { return classes().indexOf(c) >= 0; },
-                    add: function (c) { if (!this.contains(c)) node.className = classes().concat(c).join(" "); },
-                    remove: function (c) { node.className = classes().filter(function (k) { return k !== c; }).join(" "); },
-                    toggle: function (c, on) { if (on === undefined ? !this.contains(c) : on) this.add(c); else this.remove(c); }
-                };
-            }
-            Node.prototype = {
-                get textContent() { return this.words; },
-                set textContent(text) { this.words = String(text); this.children = []; },
-                setAttribute: function (name, value) { this.attributes[name] = String(value); },
-                getAttribute: function (name) { return this.attributes.hasOwnProperty(name) ? this.attributes[name] : null; },
-                addEventListener: function (name, fn) { (this.listeners[name] = this.listeners[name] || []).push(fn); },
-                appendChild: function (child) { this.children.push(child); return child; },
-                querySelector: function (wanted) { return this.children.filter(function (c) { return c.classList.contains(wanted.slice(1)); })[0] || null; },
-                querySelectorAll: function () { return this.children; },
-                getBoundingClientRect: function () { return box(this); },
-                focus: function () { }
-            };
-            function box(node) { var s = node.style; return { left: parseFloat(s.left), top: parseFloat(s.top), width: parseFloat(s.width), height: parseFloat(s.height) }; }
-            for (var i = 0; i < IDS.length; i++) nodes[IDS[i]] = new Node(IDS[i]);
-            function choice(group, value) { var b = new Node(); b.setAttribute("data-value", value); nodes[group].children.push(b); }
 
-            var window = new Node(), document = new Node(), performance = { now: function () { return clock; } };
-            window.performance = performance;
-            document.body = new Node();
-            document.hidden = false;
-            document.getElementById = function (id) { return nodes[id] || null; };
-            document.createElement = function () { return new Node(); };
-            document.querySelectorAll = function (wanted) { if (wanted !== ".seg") throw new Error(wanted); return [nodes.quality, nodes.fit]; };
-            function fire(node, name, event) {
-                event = event || {};
-                event.preventDefault = function () { };
-                (node.listeners[name] || []).forEach(function (fn) { fn.call(node, event); });
+            // play.html's elements, each as large as the screen but for the stage, whose top and height the page sets.
+            window.at = document.body.at = { left: 0, top: 0, width: WIDTH, height: HEIGHT };
+            for (var i = 0; i < IDS.length; i++) {
+                nodes[IDS[i]] = (IDS[i] === "picture" ? nodes.stage : document.body).appendChild(new Node(window.at));
+                nodes[IDS[i]].id = IDS[i];
             }
+            for (var i = 0; i < HIDDEN.length; i++) nodes[HIDDEN[i]].hidden = true;
+            Object.defineProperties(nodes.stage, {
+                offsetTop: { get: function () { return parseFloat(this.style.top) || 0; } },
+                clientHeight: { get: function () { return /px$/.test(this.style.height) ? parseFloat(this.style.height) : HEIGHT; } }
+            });
+            function choice(group, value) { nodes[group].appendChild(new Node()).setAttribute("data-value", value); }
+            function box(node) { var s = node.style; return { left: parseFloat(s.left), top: parseFloat(s.top), width: parseFloat(s.width), height: parseFloat(s.height) }; }
+            Node.prototype.getBoundingClientRect = function () { return box(this); };
+            Node.prototype.querySelector = function (wanted) { return this.children.filter(function (c) { return c.classList.contains(wanted.slice(1)); })[0] || null; };
+            Node.prototype.querySelectorAll = function () { return this.children; };
+            document.getElementById = function (id) { return nodes[id] || null; };
+            document.querySelectorAll = function (wanted) { if (wanted !== ".seg") throw new Error(wanted); return [nodes.quality, nodes.fit, nodes.touch]; };
+
             function hide(hidden) { document.hidden = hidden; fire(document, "visibilitychange"); }
-            function touch(node, kind, x, y) {
-                var r = box(node);
-                fire(node, kind, { changedTouches: [{ identifier: 1, clientX: r.left + r.width * x, clientY: r.top + r.height * y }] });
+            // Finger 1 on a control of the pad, at shares of its width and height.
+            function press(control, kind, x, y) {
+                var r = box(control);
+                touch(control, kind, [[1, r.left + r.width * x, r.top + r.height * y]]);
             }
 
             function Storage() { this.kept = {}; }
@@ -996,26 +1175,6 @@ namespace PadForge.Tests
             var crypto = { getRandomValues: function (bytes) { for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256); return bytes; } };
             var location = { protocol: PROTOCOL, host: "192.168.1.24:8080", search: "" };
             var navigator = { userAgent: AGENT, maxTouchPoints: 5, vibrate: function (ms) { shakes.push(ms); return true; }, getGamepads: function () { return gamepads; } };
-
-            function setTimeout(fn, delay) { timers[++timerId] = { fn: fn, at: clock + delay, every: 0 }; return timerId; }
-            function setInterval(fn, delay) { timers[++timerId] = { fn: fn, at: clock + delay, every: delay }; return timerId; }
-            function clearTimeout(id) { delete timers[id]; }
-            var clearInterval = clearTimeout;
-            function advance(delay) {
-                var until = clock + delay, count = 0;
-                while (true) {
-                    var next = Object.keys(timers).sort(function (a, b) { return timers[a].at - timers[b].at || a - b; })[0];
-                    if (!next || timers[next].at > until) break;
-                    if (++count > 2000) throw new Error("the timers do not settle");
-                    var t = timers[next];
-                    clock = t.at;
-                    if (t.every) t.at += t.every; else delete timers[next];
-                    t.fn();
-                }
-                clock = until;
-            }
-            function requestAnimationFrame(fn) { frames.push(fn); return frames.length; }
-            function frame() { var now = frames; frames = []; now.forEach(function (fn) { fn(clock); }); }
 
             function WebSocket(url) { this.url = url; this.readyState = 0; this.closeCalls = 0; this.bufferedAmount = 0; this.sent = []; sockets.push(this); }
             WebSocket.OPEN = 1;

@@ -749,6 +749,7 @@ namespace PadForge.Tests
             new object[] { Krpc, "public async Task SendAsync(byte[] datagram, IPEndPoint node, CancellationToken ct)", "if (PadForge.Engine.Common.OutboundNetworkGate.Refuses(node?.Address)) return;", "_socket.SendToAsync(" },
             new object[] { LinkServerFile, "public async Task SendAsync(byte[] dg, CancellationToken ct)", "if (PadForge.Engine.Common.OutboundNetworkGate.Refuses(ep.Address)) return;", "_sock.SendToAsync(" },
             new object[] { LinkServerFile, "private bool SendSealed(LinkPeerConnection c, byte[] dg)", "if (ep != null && PadForge.Engine.Common.OutboundNetworkGate.Refuses(ep.Address)) return false;", "sock.SendTo(dg, ep)" },
+            new object[] { "PadForge.Engine/RemoteLink/LinkServer.RemotePlay.cs", "public bool SendStream(ReadOnlySpan<byte> datagram)", "if (PadForge.Engine.Common.OutboundNetworkGate.Refuses(ep.Address)) return false;", "socket.SendTo(datagram, SocketFlags.None, way.Address)" },
             new object[] { SteamClientFile, "public async Task EnsureLoggedOnAsync(CancellationToken ct = default)", "if (SteamHttp.OffLimitsForTest)", "_client.Connect()" },
 
             // The port every DSU client polls.
@@ -1113,6 +1114,7 @@ namespace PadForge.Tests
                 ("PadForge.Engine/RemoteLink/HolePuncher.cs", 2),
                 ("PadForge.Engine/RemoteLink/LinkDiscovery.cs", 1),
                 (LinkServerFile, 4),
+                ("PadForge.Engine/RemoteLink/LinkServer.RemotePlay.cs", 1),
                 (Stun, 1),
                 ("PadForge.Engine/RemotePlay/Rtc/RtcSocket.cs", 1)), FenceSource.Census(@"\.SendTo(Async)?\("));
             Assert.Equal(2, Regex.Matches(OffLimitsSource.Read("PadForge.Engine/RemoteLink/HolePuncher.cs"), @"_transport\.SendToAsync\(").Count);

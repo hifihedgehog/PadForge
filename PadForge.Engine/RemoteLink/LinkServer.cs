@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
+using PadForge.Engine.RemotePlay.Link;
 
 namespace PadForge.Engine.RemoteLink
 {
@@ -19,7 +20,7 @@ namespace PadForge.Engine.RemoteLink
     /// identity gate (LinkConnection) runs before any RemotePeerDevice is created,
     /// so an unknown peer's input never reaches the pipeline.
     /// </summary>
-    public sealed class LinkServer : IDisposable
+    public sealed partial class LinkServer : IDisposable
     {
         private const int SIO_UDP_CONNRESET = unchecked((int)0x9800000C);
 
@@ -1639,6 +1640,7 @@ namespace PadForge.Engine.RemoteLink
             {
                 if (dg == null || dg.Length == 0 || src is not { Length: 32 }) return;
                 byte tag = dg[0];
+                if ((tag & 0xF0) == 0xD0) return; // a stream never comes over a relay
                 if (tag == TagRelayHello && dg.Length >= 17)
                 {
                     // Nonce-addressed HELLO (the DHT-assisted lane).
@@ -2052,6 +2054,7 @@ namespace PadForge.Engine.RemoteLink
                     payload => conn.Lifetime.Send(LinkMessageType.Assignments, 0, payload),
                     context => AssignmentHandler?.Invoke(context) ?? Task.FromResult(
                         LinkAssignmentReply.For(context.Request, LinkAssignmentStatus.Unavailable)));
+                conn.Talks = MakeTalks(conn, result);
 
                 LinkPeerConnection[] dupes = Array.Empty<LinkPeerConnection>();
                 bool published = result.Admission.TryPublish(() =>
@@ -2080,6 +2083,7 @@ namespace PadForge.Engine.RemoteLink
                 {
                     conn.Lifetime.Retire();
                     conn.Assignments.Close();
+                    conn.Talks?.Close();
                     RejectRegistration(result, client);
                     return false;
                 }
@@ -2140,7 +2144,13 @@ namespace PadForge.Engine.RemoteLink
                 System.Threading.Interlocked.Increment(ref DiagDatagramsReceived);
                 var datagram = buf.AsSpan(0, r.ReceivedBytes);
                 var from = (IPEndPoint)r.RemoteEndPoint;
-                RouteDatagram(datagram, from);
+                // Remote Play's picture goes past everything else. While this PC
+                // watches another one, the rest waits its turn on a task of its
+                // own, because a rumble write to a Bluetooth pad can take 16 ms,
+                // and the picture would wait behind it.
+                if (datagram.Length > 0 && (datagram[0] & 0xF0) == 0xD0) OnStreamDatagram(datagram, from);
+                else if (Volatile.Read(ref _aside) is { } aside) aside.TryWrite((datagram.ToArray(), from));
+                else RouteDatagram(datagram, from);
             }
         }
 
@@ -2155,7 +2165,7 @@ namespace PadForge.Engine.RemoteLink
             // by their leading tag ahead of session routing. No-op unless an
             // internet connect is active (the sink maps are empty otherwise), so
             // the LAN/TCP data path is unchanged. A sealed LinkSession frame's
-            // first byte is (type<<4)|epoch with type 1..8, never 0xC0-0xC5.
+            // first byte is (type<<4)|epoch with type 1..10, never 0xC0-0xC5.
             {
                 byte tag0 = datagram.Length > 0 ? datagram[0] : (byte)0;
                 if (tag0 == 0xC2 || tag0 == 0xC3) // punch ping/pong
@@ -2227,6 +2237,8 @@ namespace PadForge.Engine.RemoteLink
                 if (!c.Lifetime.IsCurrent) return true;
                 if (type == LinkMessageType.Assignments)
                     c.Assignments?.Receive(payload);
+                else if (type == LinkMessageType.RemotePlay)
+                    c.Talks?.Receive(payload);
                 else if (type == LinkMessageType.Input)
                 {
                     // Route by slot id to the matching device (the peer streams each of
@@ -2695,6 +2707,7 @@ namespace PadForge.Engine.RemoteLink
             }
             c.Admission?.Dispose();
             c.Assignments?.Close();
+            c.Talks?.Close();
             foreach (var device in c.RemoteDevices.Values)
             {
                 device.SetConnected(false);
@@ -2731,6 +2744,8 @@ namespace PadForge.Engine.RemoteLink
             public LinkExposureSnapshot Exposure;
             public IReadOnlyList<RemotePeerDeviceInfo> LatestInventory;
             public LinkAssignmentChannel Assignments;
+            /// <summary>Remote Play's talks with this peer, or null when one of the two PCs does not know it.</summary>
+            public LinkTalks Talks;
             public LinkSession DataSession;
             /// <summary>Devices the peer exposes, keyed by their stable link slot (#138 live
             /// device sync). Concurrent: the UDP loop routes + reconciles it, the reaper

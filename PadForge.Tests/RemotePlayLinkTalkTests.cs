@@ -1,0 +1,1600 @@
+using System;
+using System.Buffers.Binary;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Threading;
+using System.Threading.Tasks;
+using PadForge.Engine.RemotePlay.Link;
+using PadForge.Engine.RemotePlay.Media;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// Remote Play between two PCs, from the request to its end: the talk,
+    /// the stream that hangs on it, and the watching side's steps. Two linked
+    /// PCs without sockets, on a clock the test turns.
+    /// </summary>
+    public class RemotePlayLinkTalkTests
+    {
+        private const long Ms = MediaClock.Millisecond, Second = MediaClock.Second;
+
+        // ─────────────────────────────────────────────
+        //  Two PCs
+        // ─────────────────────────────────────────────
+
+        /// <summary>What lies between them.</summary>
+        private sealed class Wire
+        {
+            public readonly TurnedClock Clock = new();
+            public readonly byte[] Key = Enumerable.Range(0, 32).Select(i => (byte)i).ToArray();
+            public readonly Pc A, B;
+            /// <summary>Loses a message of the talk. It gets the sender and the message.</summary>
+            public Func<Pc, byte[], bool> LosesTalk = (_, _) => false;
+            /// <summary>Loses a datagram of the stream.</summary>
+            public Func<Pc, bool> LosesStream = _ => false;
+            /// <summary>How long a message takes.</summary>
+            public Func<double> Seconds = () => 0.005;
+            public bool Doubles;
+            /// <summary>Loses everything of the talk the first time it is sent, the answers too.</summary>
+            public Wire LosesEachOnce()
+            {
+                var sent = new HashSet<string>();
+                LosesTalk = (from, m) => sent.Add(from.Name + Convert.ToHexString(m));
+                return this;
+            }
+            public readonly List<(double At, Pc From, byte[] Message)> Talk = new();
+            /// <summary>The timers that run, and the talks each PC keeps.</summary>
+            public (int, int, int) Left => (Clock.Timers, A.Kept, B.Kept);
+            private readonly DateTimeOffset _start;
+
+            public Wire()
+            {
+                _start = Clock.Now;
+                A = new Pc(this, "a");
+                B = new Pc(this, "b");
+                (A.Other, B.Other) = (B, A);
+                Connect();
+            }
+
+            public double Time => (Clock.Now - _start).TotalSeconds;
+            public void Turn(double seconds) => Clock.Turn(seconds);
+
+            /// <summary>A new connection, as after a drop.</summary>
+            public void Connect()
+            {
+                RandomKey();
+                foreach (var pc in new[] { A, B }) pc.Talks = new LinkTalks(pc, () => pc.Opened);
+            }
+
+            private void RandomKey() => new Random(Clock.Now.Millisecond).NextBytes(Key);
+
+            public void Drop() { A.Talks.Close(); B.Talks.Close(); }
+
+            public void Later(double seconds, Action call)
+            {
+                ITimer timer = null;
+                timer = Clock.CreateTimer(_ => { timer?.Dispose(); call(); }, null, TimeSpan.FromSeconds(seconds), Timeout.InfiniteTimeSpan);
+            }
+        }
+
+        private sealed class Pc(Wire wire, string name) : ILinkHost
+        {
+            private sealed record End(LinkCarrier Carrier, LinkPacket Received, bool Watching);
+
+            private readonly End[] _streams = new End[256];
+            private readonly bool[] _taken = new bool[256];
+            public readonly string Name = name;
+            public Pc Other;
+            public LinkTalks Talks;
+            public Action<LinkTalk> Opened;
+            public int Offers;
+            public readonly List<string> Log = new();
+
+            public string PeerFingerprint => Other.Name;
+            public byte[] DataKey => [.. wire.Key];
+            public bool IsDirect { get; set; } = true;
+            public long Now => wire.Clock.Now.Ticks;
+            public TimeProvider Timers => wire.Clock;
+            public int Taken => _taken.Count(t => t);
+            public int Attached => _streams.Count(s => s != null);
+            public int Kept => Count(Talks, "_talks");
+
+            public void OnPool(Action call) => wire.Later(0, call);
+
+            public void SendTalk(byte[] message)
+            {
+                Assert.False(Monitor.IsEntered(Talks.Gate));           // a send can wait, so nothing is locked around it
+                wire.Talk.Add((wire.Time, this, message));
+                if (wire.LosesTalk(this, message)) return;
+                var to = Other.Talks;
+                for (int i = wire.Doubles ? 2 : 1; i > 0; i--) wire.Later(wire.Seconds(), () => to.Receive(message));
+            }
+
+            public bool SendStream(ReadOnlySpan<byte> datagram)
+            {
+                if (!IsDirect || wire.LosesStream(this)) return false;
+                byte[] d = datagram.ToArray();
+                wire.Later(0.005, () =>
+                {
+                    if (Other._streams[d[1]] is { } end && end.Carrier.Open(d, out var packet)) end.Received(packet);
+                });
+                return true;
+            }
+
+            public void OfferPath() => Offers++;
+
+            private int _next;
+
+            public int TakeNumber()
+            {
+                for (int i = 0; i < 256; i++)
+                {
+                    int n = _next++ & 255;
+                    if (_taken[n]) continue;
+                    _taken[n] = true;
+                    return n;
+                }
+                return -1;
+            }
+
+            public void Attach(int number, LinkCarrier carrier, LinkPacket received, bool watching)
+            {
+                Assert.True(_taken[number]);
+                Assert.Null(_streams[number]);
+                _streams[number] = new End(carrier, received, watching);
+            }
+
+            public void GiveBack(int number)
+            {
+                Assert.True(_taken[number]);
+                _taken[number] = false;
+                _streams[number] = null;
+            }
+
+            /// <summary>Takes every talk the other PC begins and notes what it says.</summary>
+            public Pc Listens(Action<LinkTalk, string> on = null)
+            {
+                Opened = talk => Notes(talk, on);
+                return this;
+            }
+
+            public LinkTalk Notes(LinkTalk talk, Action<LinkTalk, string> on = null)
+            {
+                talk.MessageArrived = json => { Log.Add(json); on?.Invoke(talk, json); };
+                talk.Closed = why => Log.Add(why.ToString());
+                return talk;
+            }
+        }
+
+        private static int Count(object of, string field)
+            => ((ICollection)of.GetType().GetField(field, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(of)).Count;
+
+        private static bool IsMessage(byte[] m) => m[1] == 1;
+        private static bool IsHeard(byte[] m) => m[1] == 2;
+        private static bool IsGone(byte[] m) => m[1] == 3;
+
+        // ─────────────────────────────────────────────
+        //  The talk
+        // ─────────────────────────────────────────────
+
+        [Fact]
+        public void AMessage_IsLaidOutAsTheTwoPcsReadIt()
+        {
+            var wire = new Wire();
+            wire.B.Listens();
+            var talk = wire.A.Talks.Open();
+            Assert.True(talk.Say("{\"type\":\"ask\"}"));
+            wire.Turn(0.1);
+            byte[] number = new byte[16];
+            BinaryPrimitives.WriteUInt128BigEndian(number, talk.Number);
+            Assert.Equal(2, wire.Talk.Count);
+            Assert.Equal((wire.A, wire.B), (wire.Talk[0].From, wire.Talk[1].From));
+            Assert.Equal([1, 1, .. number, 1, 0, 0, 0, .. "{\"type\":\"ask\"}"u8], wire.Talk[0].Message);
+            Assert.Equal([1, 2, .. number, 1, 0, 0, 0], wire.Talk[1].Message);
+            Assert.Equal(["{\"type\":\"ask\"}"], wire.B.Log);
+            Assert.Equal(("b", "a"), (talk.PeerFingerprint, wire.B.PeerFingerprint));
+            talk.End();
+            wire.Turn(0.1);
+            Assert.Equal(4, wire.Talk.Count);
+            Assert.Equal([1, 3, .. number, 2, 0, 0, 0], wire.Talk[2].Message);
+            Assert.Equal([1, 2, .. number, 2, 0, 0, 0], wire.Talk[3].Message);
+            Assert.Equal(["{\"type\":\"ask\"}", "Lost"], wire.B.Log);
+        }
+
+        /// <summary>Messages and answers are lost, delayed, doubled and overtaken, and arrive once each and in order.</summary>
+        [Theory]
+        [InlineData(0.0, false)]
+        [InlineData(0.15, false)]
+        [InlineData(0.15, true)]
+        [InlineData(0.6, true)]
+        public void Messages_ArriveOnceAndInOrder(double loss, bool doubles)
+        {
+            for (int seed = 0; seed < 5; seed++)
+            {
+                var random = new Random(seed);
+                var wire = new Wire { LosesTalk = (_, _) => random.NextDouble() < loss, Seconds = () => random.NextDouble() * 0.8, Doubles = doubles };
+                LinkTalk back = null;
+                wire.B.Listens();
+                var opened = wire.B.Opened;
+                wire.B.Opened = t => { back = t; opened(t); };
+                var talk = wire.A.Notes(wire.A.Talks.Open());
+                var heard = new List<int>();
+                for (int i = 0; i < 30; i++) { int n = i; Assert.True(talk.Say("a" + n, () => heard.Add(n))); }
+                for (int i = 0; i < 400 && back == null; i++) wire.Turn(0.1);
+                for (int i = 0; i < 30; i++) Assert.True(back.Say("b" + i));
+                wire.Turn(200);
+                // With six of ten lost, a message can fail ten times. What came is still in order and without a hole.
+                int came = wire.B.Log.Count(l => l[0] == 'a'), answered = wire.A.Log.Count(l => l[0] == 'b');
+                if (loss < 0.5) Assert.Equal((30, 30), (came, answered));
+                Assert.Equal(Enumerable.Range(0, came).Select(i => "a" + i), wire.B.Log.Where(l => l[0] == 'a'));
+                Assert.Equal(Enumerable.Range(0, answered).Select(i => "b" + i), wire.A.Log.Where(l => l[0] == 'b'));
+                Assert.Equal(Enumerable.Range(0, heard.Count), heard);
+                Assert.InRange(heard.Count, came - 1, came);
+            }
+        }
+
+        [Fact]
+        public void ALostAnswer_IsGivenAgain()
+        {
+            var wire = new Wire();
+            wire.B.Listens();
+            int answers = 0, heard = 0;
+            wire.LosesTalk = (_, m) => !IsMessage(m) && ++answers < 4;
+            wire.A.Talks.Open().Say("x", () => heard++);
+            wire.Turn(1.4);
+            Assert.Equal((3, 0), (answers, heard));
+            wire.Turn(0.2);
+            Assert.Equal((4, 1), (answers, heard));
+            Assert.Equal(["x"], wire.B.Log);                           // handled once
+            wire.Turn(10);
+            Assert.Equal(4, wire.Talk.Count(m => IsMessage(m.Message)));
+            Assert.Equal(0, wire.Clock.Timers);
+        }
+
+        /// <summary>The streaming PC opens its half of a stream when "allowed" was heard. The watching PC's half has to be open by then.</summary>
+        [Fact]
+        public void HeardMeans_TheHandlerHasReturned()
+        {
+            var wire = new Wire();
+            byte[] first = null;
+            bool inside = false;
+            wire.B.Listens((_, _) =>
+            {
+                Assert.DoesNotContain(wire.Talk, m => !IsMessage(m.Message));
+                inside = true;
+                wire.B.Talks.Receive(first);                           // it comes again while the handler works
+                Assert.DoesNotContain(wire.Talk, m => !IsMessage(m.Message));
+            });
+            wire.A.Talks.Open().Say("x");
+            first = wire.Talk[0].Message;
+            wire.Turn(0.1);
+            Assert.True(inside);
+            Assert.Single(wire.Talk, m => !IsMessage(m.Message));
+            wire.B.Talks.Receive(first);                               // and again later
+            Assert.Equal(2, wire.Talk.Count(m => !IsMessage(m.Message)));
+            Assert.Equal(["x"], wire.B.Log);
+        }
+
+        [Fact]
+        public void AHandlerThatFails_DoesNotStopTheTalk()
+        {
+            var wire = new Wire();
+            wire.B.Listens((_, json) => { if (json == "1") throw new InvalidOperationException(); });
+            var talk = wire.A.Talks.Open();
+            int heard = 0;
+            for (int i = 1; i <= 3; i++) talk.Say(i.ToString(), () => { heard++; throw new InvalidOperationException(); });
+            wire.Turn(1);
+            Assert.Equal(["1", "2", "3"], wire.B.Log);
+            Assert.Equal(3, heard);
+        }
+
+        /// <summary>The user of the other PC gets no answer for five seconds. Whether that PC still hears this one is not known here, so it is told for twenty more.</summary>
+        [Fact]
+        public void FiveSecondsWithoutAnAnswer_AreTheEnd()
+        {
+            var wire = new Wire { LosesTalk = (_, _) => true };
+            var talk = wire.A.Notes(wire.A.Talks.Open());
+            wire.Turn(100);                                            // a talk that says nothing waits for nothing
+            Assert.True(talk.Say("x", () => wire.A.Log.Add("heard")));
+            Assert.True(talk.Say("y"));
+            wire.Turn(4.9);
+            Assert.Empty(wire.A.Log);
+            wire.Turn(0.2);
+            Assert.Equal(["Lost"], wire.A.Log);
+            Assert.False(talk.Say("z"));
+            talk.End("bye");
+            wire.Turn(30);
+            Assert.Equal(["Lost"], wire.A.Log);
+            Assert.Equal(Enumerable.Range(0, 10).Select(i => 100 + i * 0.5), wire.Talk.Where(m => IsMessage(m.Message)).Select(m => Math.Round(m.At, 3)));
+            Assert.Equal(Enumerable.Range(0, 40).Select(i => 105 + i * 0.5), wire.Talk.Where(m => IsGone(m.Message)).Select(m => Math.Round(m.At, 3)));
+            Assert.Equal(50, wire.Talk.Count);
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        [Fact]
+        public void ADroppedConnection_EndsBothEnds()
+        {
+            var wire = new Wire();
+            LinkTalk back = null;
+            wire.B.Listens((t, _) => back = t);
+            var talk = wire.A.Notes(wire.A.Talks.Open());
+            talk.Say("x");
+            wire.Turn(0.1);
+            wire.LosesTalk = (_, _) => true;
+            talk.Say("y");
+            wire.Drop();
+            wire.Turn(10);
+            Assert.Equal(["Disconnected"], wire.A.Log);
+            Assert.Equal(["x", "Disconnected"], wire.B.Log);
+            Assert.False(talk.Say("z"));
+            Assert.False(back.Say("z"));
+            Assert.Null(wire.A.Talks.Open());
+            wire.B.Talks.Receive(wire.Talk[0].Message);
+            Assert.Equal(3, wire.Talk.Count);                          // x, its answer, y
+            Assert.Equal(0, wire.Clock.Timers);
+        }
+
+        [Fact]
+        public void TheLongestMessage_GoesThrough()
+        {
+            var wire = new Wire();
+            wire.B.Listens();
+            var talk = wire.A.Talks.Open();
+            string longest = new string('x', 32 * 1024 - 2) + "\u00E4";                              // two bytes of UTF-8
+            Assert.True(talk.Say(longest));
+            Assert.False(talk.Say(longest + "y"));
+            Assert.Throws<ArgumentException>(() => talk.End(longest + "y"));
+            Assert.True(talk.Say("still open"));
+            wire.Turn(0.1);
+            Assert.Equal([longest, "still open"], wire.B.Log);
+            Assert.InRange(wire.Talk.Max(m => m.Message.Length), 32 * 1024, PadForge.Engine.RemoteLink.LinkSession.HeaderSize + 33 * 1024);
+
+            // Longer ones do not come from a PadForge.
+            var next = wire.A.Talks.Open();
+            wire.B.Talks.Receive(LinkTalks.WriteMessage(next.Number, 1, new byte[32 * 1024 + 1]));
+            wire.Turn(0.1);
+            Assert.Equal(2, wire.B.Log.Count);
+        }
+
+        [Fact]
+        public void ThePartsOfATalk_AreCounted()
+        {
+            var wire = new Wire { LosesTalk = (_, _) => true };
+            var talk = wire.A.Talks.Open();
+            for (int i = 0; i < 1 + LinkTalk.MostWaiting; i++) Assert.True(talk.Say("x"));
+            Assert.False(talk.Say("x"));
+
+            // Sixteen talks, begun here or there.
+            var talks = Enumerable.Range(0, 15).Select(_ => wire.A.Talks.Open()).ToList();
+            Assert.DoesNotContain(null, talks);
+            Assert.Null(wire.A.Talks.Open());
+            wire.A.Listens();
+            wire.A.Talks.Receive(LinkTalks.WriteMessage(5, 1, "x"u8.ToArray()));
+            wire.Turn(0.1);
+            Assert.Empty(wire.A.Log);
+            talks[0].End();
+            wire.A.Talks.Receive(LinkTalks.WriteMessage(5, 1, "x"u8.ToArray()));
+            wire.Turn(0.1);
+            Assert.Equal(["x"], wire.A.Log);
+        }
+
+        // ─────────────────────────────────────────────
+        //  The end of a talk
+        // ─────────────────────────────────────────────
+
+        /// <summary>The page of a browser goes away, and the PC in between ends its talk. No stream falls silent here, so the end has to be said.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AnEndWithoutAWord_ReachesTheOtherPc(bool losesEachOnce)
+        {
+            var wire = new Wire();
+            LinkTalk back = null;
+            wire.B.Listens((t, _) => back = t);
+            var talk = wire.A.Notes(wire.A.Talks.Open());
+            talk.Say("ask");
+            wire.Turn(0.1);
+            back.Say("allowed");
+            wire.Turn(0.1);
+            if (losesEachOnce) wire.LosesEachOnce();
+            talk.End();
+            wire.Turn(losesEachOnce ? 0.6 : 0.1);
+            Assert.Equal(["ask", "Lost"], wire.B.Log);
+            Assert.False(back.Say("news"));
+            wire.Turn(60);
+            Assert.Equal(["allowed", "Ended"], wire.A.Log);
+            Assert.Equal(["ask", "Lost"], wire.B.Log);
+            Assert.Equal(losesEachOnce ? 3 : 1, wire.Talk.Count(m => IsGone(m.Message)));            // lost, its answer lost, heard
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        /// <summary>Pages come and go on one connection. A talk that is over takes no place at either PC, and one whose end was not heard yet takes none either.</summary>
+        [Theory]
+        [InlineData(false, 0.1)]
+        [InlineData(true, 3)]
+        [InlineData(true, 0.05)]
+        public void ManyTalks_FollowEachOther(bool losesEachOnce, double pause)
+        {
+            var wire = new Wire();
+            var begun = new List<LinkTalk>();
+            wire.B.Opened = t => { begun.Add(t); wire.B.Notes(t, (talk, _) => talk.Say("allowed")); };
+            if (losesEachOnce) wire.LosesEachOnce();
+            for (int i = 1; i <= 41; i++)
+            {
+                var talk = wire.A.Notes(wire.A.Talks.Open());
+                Assert.True(talk.Say("ask " + i));
+                wire.Turn(pause);
+                talk.End();
+            }
+            wire.Turn(10);
+            // Seldom does a request of 50 ms find all sixteen places taken. It comes again after half a second, and every one is heard.
+            Assert.Equal(41, begun.Count);
+            Assert.Equal(Enumerable.Range(1, 41).Select(i => "ask " + i).Order(), wire.B.Log.Where(l => l != "Lost").Order());
+            Assert.Equal(41, wire.B.Log.Count(l => l == "Lost"));
+            Assert.Equal(41, wire.A.Log.Count(l => l == "Ended"));
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        /// <summary>Both let go in the same moment. Each has its own end, once, and neither waits for the other.</summary>
+        [Theory]
+        [InlineData(null, null)]
+        [InlineData("leave", null)]
+        [InlineData(null, "ended")]
+        [InlineData("leave", "ended")]
+        public void BothEndAtOnce(string here, string there)
+        {
+            foreach (bool losesEachOnce in new[] { false, true })
+            {
+                var wire = new Wire();
+                LinkTalk back = null;
+                wire.B.Listens((t, _) => back = t);
+                var talk = wire.A.Notes(wire.A.Talks.Open());
+                talk.Say("ask");
+                wire.Turn(0.1);
+                if (losesEachOnce) wire.LosesEachOnce();
+                talk.End(here);
+                back.End(there);
+                wire.Turn(losesEachOnce ? 3 : 0.1);
+                Assert.Equal(["Ended"], wire.A.Log);
+                Assert.Equal(["ask", "Ended"], wire.B.Log);
+                Assert.Equal((0, 0, 0), wire.Left);
+                int sent = wire.Talk.Count;
+                wire.Turn(60);
+                Assert.Equal(sent, wire.Talk.Count);
+            }
+        }
+
+        /// <summary>The Stop button of the page says "leave" and closes its socket in the same moment.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void WhatWasSaidBeforeTheEnd_StillArrives(bool losesEachOnce)
+        {
+            var wire = new Wire();
+            if (losesEachOnce) wire.LosesEachOnce();
+            wire.B.Listens();
+            var talk = wire.A.Notes(wire.A.Talks.Open());
+            foreach (string said in new[] { "ask", "view", "leave" }) Assert.True(talk.Say(said, () => wire.A.Log.Add("heard")));
+            talk.End();
+            Assert.False(talk.Say("late"));
+            wire.Turn(5);
+            Assert.Equal(["ask", "view", "leave", "Lost"], wire.B.Log);
+            Assert.Equal(["Ended"], wire.A.Log);                       // and nobody is called about it any more
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        /// <summary>"leave" has to arrive, and the talk is over here before it has. The way is dead for 14 seconds, one less than drop a connection.</summary>
+        [Fact]
+        public void TheEnd_IsRepeatedUntilItWasHeard()
+        {
+            var wire = new Wire();
+            LinkTalk back = null;
+            wire.B.Listens((t, _) => back = t);
+            var talk = wire.A.Notes(wire.A.Talks.Open(), (_, _) => Assert.Fail("nothing arrives after the end"));
+            talk.Say("ask");
+            wire.Turn(0.1);
+            wire.LosesTalk = (_, _) => true;
+            talk.Say("on its way", () => wire.A.Log.Add("heard"));
+            talk.End("leave");
+            talk.End("again");
+            wire.Turn(12);
+            Assert.Equal(["Ended"], wire.A.Log);
+            Assert.True(back.Say("news"));                             // the other PC does not know yet
+            wire.Turn(1.9);
+            Assert.Equal(["ask"], wire.B.Log);
+            wire.LosesTalk = (_, _) => false;
+            wire.Turn(1);
+            Assert.Equal(["ask", "on its way", "leave", "Lost"], wire.B.Log);
+            Assert.False(back.Say("more news"));
+            wire.Turn(30);
+            Assert.Equal(["ask", "on its way", "leave", "Lost"], wire.B.Log);
+            Assert.Equal(["Ended"], wire.A.Log);
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        /// <summary>A long message goes in many pieces, and some ways lose each one of those. The end is short and gets through.</summary>
+        [Fact]
+        public void AMessageThatNeverArrives_DoesNotHoldTheEnd()
+        {
+            var wire = new Wire { LosesTalk = (_, m) => m.Length > 1500 };
+            wire.B.Listens();
+            var talk = wire.A.Notes(wire.A.Talks.Open());
+            talk.Say("ask");
+            wire.Turn(0.1);
+            talk.Say(new string('x', 5000));
+            talk.Say("behind it");                                     // it cannot come before the other one
+            talk.End();
+            wire.Turn(19);
+            Assert.Equal(["ask"], wire.B.Log);
+            wire.Turn(2);
+            Assert.Equal(["ask", "Lost"], wire.B.Log);
+            Assert.Equal((0, 0, 0), wire.Left);
+
+            // Without an end it is a loss after five seconds, for both.
+            wire.B.Log.Clear();
+            talk = wire.A.Notes(wire.A.Talks.Open());
+            talk.Say("ask");
+            talk.Say(new string('x', 5000));
+            wire.Turn(5.2);
+            Assert.Equal(["ask", "Lost"], wire.B.Log);
+            Assert.Equal(["Ended", "Lost"], wire.A.Log);
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        /// <summary>One way of the two is dead. The PC that hears nothing gives up, and the one that is not heard learns of it.</summary>
+        [Fact]
+        public void APcThatIsHeardButDoesNotHear_IsTold()
+        {
+            var wire = new Wire();
+            LinkTalk back = null;
+            wire.B.Listens((t, _) => back = t);
+            var talk = wire.A.Notes(wire.A.Talks.Open());
+            talk.Say("ask");
+            wire.Turn(0.1);
+            wire.LosesTalk = (from, _) => from == wire.A;
+            back.Say("allowed");                                       // it arrives, and the answer does not
+            wire.Turn(4.8);
+            Assert.Equal(["allowed"], wire.A.Log);
+            wire.Turn(0.3);
+            Assert.Equal(["ask", "Lost"], wire.B.Log);
+            Assert.Equal(["allowed", "Lost"], wire.A.Log);
+            wire.Turn(30);
+            Assert.Equal(["allowed", "Lost"], wire.A.Log);
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        /// <summary>Copies from a slow way arrive when it is over. No talk begins, and nobody is called.</summary>
+        [Fact]
+        public void ATalkThatIsOver_IsNotTakenUpAgain()
+        {
+            var wire = new Wire();
+            wire.B.Listens((t, _) => t.Say("hello"));
+            var talk = wire.A.Notes(wire.A.Talks.Open());
+            talk.Say("x");
+            wire.Turn(0.006);                                          // it has arrived, and the answer is on its way
+            talk.End();
+            wire.Turn(1);
+            Assert.Equal(["Ended"], wire.A.Log);
+            Assert.Equal(["x", "Lost"], wire.B.Log);
+            int sent = wire.Talk.Count;
+            foreach (var (_, from, m) in wire.Talk.ToArray()) from.Other.Talks.Receive(m);
+            wire.B.Talks.Receive(LinkTalks.WriteMessage(talk.Number, 3, "behind the end"u8.ToArray()));
+            wire.Turn(1);
+            Assert.Equal(["Ended"], wire.A.Log);
+            Assert.Equal(["x", "Lost"], wire.B.Log);
+            Assert.All(wire.Talk.Skip(sent), m => Assert.True(IsHeard(m.Message)));                  // the end alone is answered
+            Assert.Equal(sent + 1, wire.Talk.Count);
+
+            // The end overtakes the only message there was. When that comes, it is too late.
+            var late = wire.A.Talks.Open();
+            wire.B.Talks.Receive(LinkTalks.WriteGone(late.Number, 2));
+            Assert.Equal(LinkTalks.WriteGone(late.Number, 2)[2..], wire.Talk[^1].Message[2..]);
+            Assert.True(IsHeard(wire.Talk[^1].Message));
+            wire.B.Talks.Receive(LinkTalks.WriteMessage(late.Number, 1, "ask"u8.ToArray()));
+            wire.Turn(1);
+            Assert.Equal(["x", "Lost"], wire.B.Log);
+            late.End();
+            wire.Turn(1);
+            Assert.Equal(sent + 2, wire.Talk.Count);                   // it had said nothing, so there is no end to say
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        /// <summary>The PC that was asked ends the talk without ever having said a word, in its handler or later.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void ThePcThatWasAsked_MayEndWithoutAWord(bool inTheHandler)
+        {
+            var wire = new Wire();
+            LinkTalk back = null;
+            wire.B.Listens((t, _) => { back = t; if (inTheHandler) t.End(); });
+            wire.A.Notes(wire.A.Talks.Open()).Say("ask");
+            wire.Turn(1);
+            back.End();
+            wire.Turn(1);
+            Assert.Equal(["Lost"], wire.A.Log);
+            Assert.Equal(["ask", "Ended"], wire.B.Log);
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        /// <summary>Everything gets through but the end. After twenty seconds this PC forgets the talk, and what the other one says is not heard any more. So that one gives up too.</summary>
+        [Fact]
+        public void AnEndThatNeverArrives_IsNoticedByWhatIsNotHeard()
+        {
+            var wire = new Wire();
+            LinkTalk back = null;
+            wire.B.Listens((t, _) => back = t);
+            var talk = wire.A.Notes(wire.A.Talks.Open());
+            talk.Say("ask");
+            wire.Turn(0.1);
+            wire.LosesTalk = (from, m) => from == wire.A && IsGone(m);
+            talk.End();
+            wire.Turn(19);
+            Assert.True(back.Say("heard while it is still said"));
+            wire.Turn(5);
+            Assert.Equal((0, 0, 1), wire.Left);
+            Assert.True(back.Say("not heard"));
+            wire.Turn(5.2);
+            Assert.Equal(["ask", "Lost"], wire.B.Log);
+            Assert.Equal(["Ended"], wire.A.Log);
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        /// <summary>A handler works while the end comes. It is over when that one has returned, and what it still says goes nowhere.</summary>
+        [Fact]
+        public void TheEndWaitsForTheHandler()
+        {
+            var wire = new Wire();
+            LinkTalk talk = null;
+            bool over = false;
+            wire.B.Listens((t, json) =>
+            {
+                if (json != "work") return;
+                for (int i = 0; i < 100; i++) wire.B.Talks.Receive(LinkTalks.WriteGone(talk.Number, 3));
+                Assert.Equal(1, Count(t, "_calls"));                   // the other PC cannot make a pile of them
+                wire.B.Talks.Receive(LinkTalks.WriteMessage(talk.Number, 3, "late"u8.ToArray()));
+                Assert.False(t.Say("done"));
+                Assert.Equal(["ask", "work"], wire.B.Log);
+                if (over) t.End("mine");
+            });
+            foreach (bool endsItself in new[] { false, true })
+            {
+                over = endsItself;
+                wire.B.Log.Clear();
+                talk = wire.A.Notes(wire.A.Talks.Open());
+                talk.Say("ask");
+                talk.Say("work");
+                wire.Turn(1);
+                Assert.Equal(["ask", "work", endsItself ? "Ended" : "Lost"], wire.B.Log);
+                Assert.DoesNotContain(wire.Talk, m => m.From == wire.B && !IsHeard(m.Message));
+                talk.End();
+                wire.Turn(1);
+                Assert.Equal((0, 0, 0), wire.Left);
+            }
+        }
+
+        /// <summary>The connection drops while the end is on its way. Nobody hears of it twice.</summary>
+        [Fact]
+        public void ADropAfterTheEnd_IsNoSecondEnd()
+        {
+            var wire = new Wire();
+            wire.B.Listens();
+            var talk = wire.A.Notes(wire.A.Talks.Open());
+            talk.Say("ask");
+            wire.Turn(0.1);
+            wire.LosesTalk = (_, _) => true;
+            talk.End();
+            wire.Turn(1);
+            wire.Drop();
+            wire.Turn(30);
+            Assert.Equal(["Ended"], wire.A.Log);
+            Assert.Equal(["ask", "Disconnected"], wire.B.Log);
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        /// <summary>A way that is dead for long keeps what was not heard, and that has an end too.</summary>
+        [Fact]
+        public void EndsThatWait_AreCounted()
+        {
+            var wire = new Wire { LosesTalk = (_, _) => true };
+            for (int i = 0; i < 64; i++)
+            {
+                var talk = wire.A.Talks.Open();
+                talk.Say("ask");
+                talk.End();
+            }
+            Assert.Null(wire.A.Talks.Open());
+            wire.A.Listens();
+            wire.A.Talks.Receive(LinkTalks.WriteMessage(5, 1, "x"u8.ToArray()));
+            wire.Turn(0.1);
+            Assert.Empty(wire.A.Log);
+            wire.Turn(50);
+            Assert.Equal((0, 0, 0), wire.Left);
+            Assert.NotNull(wire.A.Talks.Open());
+        }
+
+        /// <summary>What another PC can make this one remember has an end: the last 64 talks. A message of an older one looks like the first of a new talk.</summary>
+        [Fact]
+        public void TheLastTalks_AreRemembered()
+        {
+            var wire = new Wire();
+            int begun = 0;
+            wire.B.Opened = talk => { begun++; talk.MessageArrived = _ => talk.End(); };
+            for (int i = 0; i < 70; i++)
+            {
+                var talk = wire.A.Talks.Open();
+                talk.Say("x");
+                wire.Turn(0.1);
+                talk.End();
+            }
+            Assert.Equal(70, begun);
+            var said = wire.Talk.Where(t => t.From == wire.A && IsMessage(t.Message)).Select(t => t.Message).ToArray();
+            Assert.Equal(70, said.Length);
+            foreach (var late in said[6..]) wire.B.Talks.Receive(late);
+            wire.Turn(1);
+            Assert.Equal(70, begun);
+            wire.B.Talks.Receive(said[5]);
+            wire.Turn(1);
+            Assert.Equal(71, begun);
+            // The end of one talk, again and again, does not push the others out.
+            for (int i = 0; i < 100; i++) wire.B.Talks.Receive(LinkTalks.WriteGone(7, 2));
+            foreach (var late in said[8..]) wire.B.Talks.Receive(late);
+            wire.Turn(1);
+            Assert.Equal(71, begun);
+        }
+
+        /// <summary>The handler of "leave" is still at work when the end comes in on the network's thread. The program ends the talk there, and that is the end that counts.</summary>
+        [Fact]
+        public async Task AnEndBehindAMessage_WaitsUntilThatWasHandled()
+        {
+            Threaded a = new(), b = new();
+            (a.Other, b.Other) = (b, a);
+            using var works = new SemaphoreSlim(0);
+            using var goesOn = new SemaphoreSlim(0);
+            var ends = new List<LinkTalkEnd>();
+            b.Opened = talk =>
+            {
+                talk.Closed = why => { lock (ends) ends.Add(why); };
+                talk.MessageArrived = _ => { works.Release(); Assert.True(goesOn.Wait(5000)); talk.End(); };
+            };
+            var number = new UInt128(5, 0);
+            b.Talks.Receive(LinkTalks.WriteMessage(number, 1, "leave"u8.ToArray()));
+            Assert.True(await works.WaitAsync(5000));
+            b.Talks.Receive(LinkTalks.WriteGone(number, 2));
+            await Task.Delay(50);
+            lock (ends) Assert.Empty(ends);
+            goesOn.Release();
+            Assert.True(SpinWait.SpinUntil(() => { lock (ends) return ends.Count > 0; }, 5000));
+            await Task.Delay(50);
+            Assert.Equal([LinkTalkEnd.Ended], ends);
+        }
+
+        [Fact]
+        public void AHandlerMayEndTheTalk()
+        {
+            var wire = new Wire();
+            wire.B.Listens((t, json) => { t.Say("one"); t.End("no"); t.Say("two"); });
+            var talk = wire.A.Notes(wire.A.Talks.Open());
+            talk.Say("x");
+            talk.Say("y");
+            wire.Turn(1);
+            Assert.Equal(["x", "Ended"], wire.B.Log);
+            Assert.Equal(["one", "no", "Lost"], wire.A.Log);
+            Assert.Equal(0, wire.Clock.Timers);
+        }
+
+        [Fact]
+        public void MessagesThatMakeNoSense_AreDropped()
+        {
+            var wire = new Wire();
+            wire.A.Listens();
+            byte[] good = LinkTalks.WriteMessage(9, 1, "x"u8.ToArray());
+            void Bad(Action<byte[]> change) { byte[] b = [.. good]; change(b); wire.A.Talks.Receive(b); }
+            Bad(b => b[0] = 2);
+            Bad(b => b[1] = 0);
+            Bad(b => b[1] = 4);
+            Bad(b => b[18] = 0);                                       // number 0
+            Bad(b => (b[1], b[18]) = (3, 0));
+            Bad(b => b[18] = 2);                                       // it does not begin a talk
+            Bad(b => b[21] = 1);
+            Bad(b => b[1] = 2);                                        // the answer to nothing
+            for (int length = 0; length < LinkTalks.Header; length++) wire.A.Talks.Receive(good[..length]);
+            wire.Turn(1);
+            Assert.Empty(wire.A.Log);
+            Assert.Empty(wire.Talk);
+            wire.A.Opened = null;                                      // Remote Play is not there
+            wire.A.Talks.Receive(good);
+            wire.Turn(1);
+            Assert.Empty(wire.Talk);
+            wire.A.Listens();
+            wire.A.Talks.Receive(good[..LinkTalks.Header]);            // no text at all
+            wire.Turn(1);
+            Assert.Equal([""], wire.A.Log);
+            // The third message is ahead of the second one. It waits for nobody here, and comes again.
+            wire.A.Talks.Receive(LinkTalks.WriteMessage(9, 3, "third"u8.ToArray()));
+            wire.Turn(1);
+            Assert.Single(wire.Talk);
+            foreach (uint n in new uint[] { 2, 3 })
+            {
+                wire.A.Talks.Receive(LinkTalks.WriteMessage(9, n, [(byte)('0' + n)]));
+                wire.Turn(1);
+            }
+            Assert.Equal(["", "2", "3"], wire.A.Log);
+        }
+
+        /// <summary>Talks begun, used, ended and cut off from many threads at once. Each one is closed once, after everything else, and nothing hangs.</summary>
+        [Fact]
+        public async Task ManyThreads_LeaveNothingBehind()
+        {
+            var work = Task.Run(() => Parallel.For(0, 200, new ParallelOptions { MaxDegreeOfParallelism = 8 }, round =>
+            {
+                Threaded a = new(), b = new();
+                (a.Other, b.Other) = (b, a);
+                b.Opened = talk =>
+                {
+                    b.Watch(talk);
+                    talk.MessageArrived = json => { b.Said(talk); talk.Say("back " + json); if (json == "7") talk.End("enough"); };
+                };
+                var talks = Enumerable.Range(0, 4).Select(_ => a.Watch(a.Talks.Open())).ToArray();
+                Parallel.ForEach(talks, talk =>
+                {
+                    talk.MessageArrived = _ => a.Said(talk);
+                    for (int i = 0; i < 10; i++) talk.Say(i.ToString(), () => a.Said(talk));
+                    if (round % 3 == 0) talk.End(round % 2 == 0 ? "bye" : null);
+                });
+                if (round % 3 != 1) Thread.SpinWait(round * 50);
+                LinkTalk[] begun = b.Watched;
+                Parallel.Invoke(
+                    () => { if (round % 4 != 0) { a.Talks.Close(); b.Talks.Close(); } },
+                    () => { foreach (var talk in talks) talk.End(); },
+                    () => { foreach (var talk in begun) talk.End(); });
+                Assert.True(SpinWait.SpinUntil(() => a.AllClosed && b.AllClosed, 5000));
+            }));
+            await work.WaitAsync(TimeSpan.FromSeconds(60));
+        }
+
+        private sealed class Threaded : ILinkHost
+        {
+            private readonly Dictionary<LinkTalk, int> _closed = new();
+            public Threaded Other;
+            public readonly LinkTalks Talks;
+            public Action<LinkTalk> Opened;
+            public Threaded() => Talks = new LinkTalks(this, () => Opened);
+            public string PeerFingerprint => "";
+            public byte[] DataKey => new byte[32];
+            public bool IsDirect => true;
+            public long Now => MediaClock.Now;
+            public TimeProvider Timers => TimeProvider.System;
+            public void OnPool(Action call) => ThreadPool.UnsafeQueueUserWorkItem(_ => call(), null);
+            public void SendTalk(byte[] message) { if (message[2] % 5 != 0) Other.Talks.Receive(message); else OnPool(() => Other.Talks.Receive(message)); }
+            public bool SendStream(ReadOnlySpan<byte> datagram) => false;
+            public void OfferPath() { }
+            public int TakeNumber() => -1;
+            public void Attach(int number, LinkCarrier carrier, LinkPacket received, bool watching) { }
+            public void GiveBack(int number) { }
+
+            public LinkTalk Watch(LinkTalk talk)
+            {
+                lock (_closed) _closed.Add(talk, 0);
+                talk.Closed = _ => { lock (_closed) Assert.Equal(1, ++_closed[talk]); };
+                return talk;
+            }
+
+            public LinkTalk[] Watched { get { lock (_closed) return [.. _closed.Keys]; } }
+            public void Said(LinkTalk talk) { lock (_closed) Assert.Equal(0, _closed[talk]); }
+            public bool AllClosed { get { lock (_closed) return _closed.Values.All(c => c == 1); } }
+        }
+
+        // ─────────────────────────────────────────────
+        //  The streaming PC's half
+        // ─────────────────────────────────────────────
+
+        /// <summary>A program that shows its screen, as far as the link sees it: it allows, starts when that was heard, and stops at the end.</summary>
+        private sealed class Screen
+        {
+            private readonly Wire _wire;
+            public readonly Pc Pc;
+            /// <summary>What it says to a request in place of "allowed", or null.</summary>
+            public Func<int, string> Instead = _ => null;
+            public readonly List<JsonElement> Asks = new();
+            public readonly List<string> Heard = new();
+            public LinkTalk Talk;
+            public LinkStream Stream;
+            public MediaSender Sender;
+            public int KeyFramesWanted, Running;
+            public bool Still;
+            /// <summary>Does nothing when it hears "leave".</summary>
+            public bool Forgets;
+            private bool _wantsKey;
+            private int _spoken;
+
+            public Screen(Wire wire, Pc pc)
+            {
+                _wire = wire;
+                Pc = pc;
+                pc.Opened = talk =>
+                {
+                    talk.MessageArrived = json =>
+                    {
+                        Heard.Add(json);
+                        var m = JsonDocument.Parse(json).RootElement;
+                        if (m.GetProperty("type").GetString() == "leave" && !Forgets) talk.End();
+                        if (m.GetProperty("type").GetString() != "ask") return;
+                        Talk = talk;
+                        Asks.Add(m);
+                        if (Instead(Asks.Count) is not { } said) Allow();
+                        else if (said.Contains("ended")) talk.End(said);
+                        else if (said != "") talk.Say(said);
+                    };
+                    talk.Closed = why => { Heard.Add(why.ToString()); if (talk == Talk) Sender = null; };
+                };
+            }
+
+            public void Allow(string more = null)
+            {
+                var talk = Talk;
+                var wish = LinkStreamWish.Read(Asks[^1]).Value;
+                Stream = talk.OpenStream(wish.Slot);
+                var sender = new MediaSender(Stream, Stream.Plan, new RateControl(10_000_000, 10_000_000)) { KeyFrameWanted = () => { KeyFramesWanted++; _wantsKey = true; } };
+                Stream.RtcpArrived = p => sender.OnRtcp(p);
+                var allowed = new JsonObject { ["type"] = "allowed", ["pc"] = "Living Room", ["resume"] = "token " + Asks.Count, ["pad"] = null, ["displays"] = new JsonArray(1, 2), ["stream"] = Stream.Terms };
+                Assert.True(talk.Say(allowed.ToJsonString(), () => { Sender = sender; Running++; _wantsKey = true; Step(sender); }));
+            }
+
+            private void Step(MediaSender sender)
+            {
+                if (Sender != sender) { Running--; sender.Dispose(); return; }
+                if (!Still)
+                {
+                    sender.SendVideo(Picture(_wantsKey), Pc.Now);
+                    sender.SendAudio(new byte[] { 0xFC, (byte)_spoken++ }, Pc.Now);
+                    _wantsKey = false;
+                }
+                sender.Pump(Pc.Now);
+                _wire.Later(0.05, () => Step(sender));
+            }
+
+            private static byte[] Picture(bool key)
+            {
+                byte[] slice = [0, 0, 0, 1, key ? (byte)0x65 : (byte)0x41, .. Enumerable.Repeat((byte)7, 2500)];
+                return key ? [0, 0, 0, 1, 0x67, 1, 2, 3, 0, 0, 0, 1, 0x68, 4, .. slice] : slice;
+            }
+        }
+
+        /// <summary>Asks by hand, as the watching side does, and gives the talk back.</summary>
+        private static LinkTalk AsksOnce(Wire wire, Pc pc, int slot)
+        {
+            var talk = pc.Notes(pc.Talks.Open());
+            talk.Say($"{{\"type\":\"ask\",\"stream\":{{\"slot\":{slot},\"width\":800,\"height\":600}}}}");
+            return talk;
+        }
+
+        [Fact]
+        public void AStreamThatIsNeverHeard_EndsAfterFiveSeconds()
+        {
+            var wire = new Wire();
+            var screen = new Screen(wire, wire.B);
+            AsksOnce(wire, wire.A, 7);
+            wire.Turn(0.05);
+            Assert.Equal((1, 1, 1), (screen.Running, wire.B.Taken, wire.B.Attached));
+            wire.Turn(4.8);
+            Assert.DoesNotContain("Lost", screen.Heard);
+            wire.Turn(0.3);
+            Assert.Equal("Lost", screen.Heard[^1]);
+            wire.Turn(0.2);
+            Assert.Equal((0, 0, 0), (screen.Running, wire.B.Taken, wire.B.Attached));
+            Assert.Equal(2, wire.A.Log.Count);                         // "allowed", and the loss at once: the picture may arrive there without a sign of it here
+            Assert.Equal("Lost", wire.A.Log[^1]);
+        }
+
+        /// <summary>The watching PC lets its request go without a word while the picture runs. The other PC stops at once and not when the silence is noticed.</summary>
+        [Fact]
+        public void AStream_EndsWithTheOtherEndOfItsTalk()
+        {
+            var wire = new Wire();
+            var screen = new Screen(wire, wire.B);
+            var talk = AsksOnce(wire, wire.A, wire.A.TakeNumber());
+            wire.Turn(0.5);
+            Assert.Equal((1, 1, 1), (screen.Running, wire.B.Taken, wire.B.Attached));
+            talk.End();
+            wire.Turn(0.1);
+            Assert.Equal((0, 0, 0), (screen.Running, wire.B.Taken, wire.B.Attached));
+            Assert.Equal("Lost", screen.Heard[^1]);
+        }
+
+        /// <summary>"allowed" is on its way for as long as it takes. The five seconds begin with the first packet.</summary>
+        [Fact]
+        public void AStreamThatHasNotBegun_Waits()
+        {
+            var wire = new Wire();
+            var screen = new Screen(wire, wire.B);
+            int lost = 0;
+            wire.LosesTalk = (from, m) => from == wire.B && IsMessage(m) && ++lost < 9;
+            AsksOnce(wire, wire.A, 7);
+            wire.Turn(4.1);
+            Assert.Equal(1, screen.Running);
+            wire.Turn(4.5);
+            Assert.Equal(1, screen.Running);
+            wire.Turn(1);
+            Assert.Equal(0, screen.Running);
+        }
+
+        [Fact]
+        public void TwoSecondsOfSilence_EndAStreamThatRan()
+        {
+            var wire = new Wire();
+            var screen = new Screen(wire, wire.B);
+            AsksOnce(wire, wire.A, wire.A.TakeNumber());
+            wire.Turn(0.05);
+            var terms = LinkTerms.Read(JsonDocument.Parse(wire.A.Log[0]).RootElement).Value;
+            var carrier = new LinkCarrier(wire.Key, terms.KeySalt(screen.Talk.Number), false, (byte)terms.Slot, wire.A.SendStream);
+            var report = new byte[8];
+            RtcpWriter.ReceiverReport(report, 1);
+            for (int i = 0; i < 60; i++) { carrier.Send(report); wire.Turn(0.2); }                  // twelve seconds
+            Assert.Equal(1, screen.Running);
+            carrier.Send([1, 2, 3]);                                   // anything that opens is a sign
+            wire.Turn(1.9);
+            Assert.Equal(1, screen.Running);
+            wire.Turn(0.4);
+            Assert.Equal(0, screen.Running);
+            Assert.Equal("Lost", screen.Heard[^1]);
+        }
+
+        [Fact]
+        public void OnlyReports_ReachTheSender()
+        {
+            var wire = new Wire();
+            var screen = new Screen(wire, wire.B);
+            AsksOnce(wire, wire.A, wire.A.TakeNumber());
+            wire.Turn(0.05);
+            var got = new List<byte[]>();
+            screen.Stream.RtcpArrived = got.Add;
+            var terms = LinkTerms.Read(JsonDocument.Parse(wire.A.Log[0]).RootElement).Value;
+            var carrier = new LinkCarrier(wire.Key, terms.KeySalt(screen.Talk.Number), false, (byte)terms.Slot, wire.A.SendStream);
+            byte[] report = [0x80, 201, 0, 1, 0, 0, 0, 1];
+            carrier.Send(report);
+            carrier.Send(report.AsSpan(0, 7));                         // too short for one
+            carrier.Send([0x80, 96, 0, 1, 0, 0, 0, 1]);                // the watching side sends no pictures
+            carrier.Send([0x40, 201, 0, 1, 0, 0, 0, 1]);
+            carrier.Send([1, 201, 0, 1, 0, 0, 0, 1]);
+            carrier.Send([0x80, 0xFF, 0, 1, 0, 0, 0, 1]);              // type 127 of a picture with its marker
+            carrier.Send(report);
+            wire.Turn(0.1);
+            Assert.Equal(new[] { report, report }, got);
+        }
+
+        [Fact]
+        public void AStream_IsOneForEachTalk()
+        {
+            var wire = new Wire();
+            LinkTalk back = null;
+            wire.B.Listens((t, _) => back ??= t);
+            var talk = wire.A.Talks.Open();
+            talk.Say("x");
+            wire.Turn(0.1);
+            Assert.Null(back.OpenStream(-1));
+            Assert.Null(back.OpenStream(256));
+            var stream = back.OpenStream(255);
+            Assert.NotNull(stream);
+            Assert.Null(back.OpenStream(255));                         // the watching side takes one
+            Assert.Equal((1, 1), (wire.B.Taken, wire.B.Attached));
+            Assert.Equal(1200, stream.MaxPacket);
+            Assert.NotSame(stream.Terms, stream.Terms);                // each can be put into a message
+            Assert.Equal(stream.Terms.ToJsonString(), stream.Terms.ToJsonString());
+            stream.Dispose();
+            stream.Dispose();
+            Assert.Equal((0, 0), (wire.B.Taken, wire.B.Attached));
+            Assert.True(back.Say("the talk goes on"));
+            Assert.Null(back.OpenStream(255));
+
+            // The talk's end takes a stream along, and a talk that is over gives none.
+            talk = wire.A.Talks.Open();
+            back = null;
+            talk.Say("x");
+            wire.Turn(0.1);
+            Assert.NotNull(back.OpenStream(3));
+            back.End();
+            Assert.Equal((0, 0), (wire.B.Taken, wire.B.Attached));
+            Assert.Null(back.OpenStream(3));
+            Assert.Equal(0, wire.B.Taken);
+            for (int i = 0; i < 256; i++) wire.B.TakeNumber();
+            back = null;
+            wire.A.Talks.Open().Say("x");
+            wire.Turn(0.1);
+            Assert.Null(back.OpenStream(3));                           // every number is taken
+        }
+
+        // ─────────────────────────────────────────────
+        //  The watching side
+        // ─────────────────────────────────────────────
+
+        /// <summary>A program that watches: it turns the watching side every 5 ms and notes what it hears.</summary>
+        private sealed class Watcher
+        {
+            private readonly Wire _wire;
+            public readonly Pc Pc;
+            public readonly LinkWatch Watch;
+            public bool Linked, Knows = true;
+            public readonly List<(double At, LinkWatchState State)> States = new();
+            public readonly List<string> Messages = new();
+            public readonly List<(double At, bool Key)> Pictures = new();
+            public readonly List<LinkSound> Sounds = new();
+
+            public Watcher(Wire wire, Pc pc, bool linked = true)
+            {
+                Linked = linked;
+                _wire = wire;
+                Pc = pc;
+                Watch = new LinkWatch((out LinkTalks talks) => { talks = Knows ? pc.Talks : null; return Linked; }, 1920, 1080, 60)
+                {
+                    Ask = () => new JsonObject { ["name"] = "Desk" },
+                    StateChanged = s => { States.Add((wire.Time, s)); Assert.Equal(s, Watch.State); },
+                    MessageArrived = Messages.Add,
+                    SoundReady = Sounds.Add,
+                };
+                Watch.PictureReady = p => { using (p) Pictures.Add((wire.Time, p.IsKeyFrame)); };
+                Step();
+            }
+
+            private void Step()
+            {
+                Watch.Tick(Pc.Now);
+                _wire.Later(0.005, Step);
+            }
+
+            public LinkWatchState[] Names => States.Select(s => s.State).ToArray();
+        }
+
+        private static (Wire, Watcher, Screen) Both()
+        {
+            var wire = new Wire();
+            var screen = new Screen(wire, wire.B);
+            return (wire, new Watcher(wire, wire.A), screen);
+        }
+
+        private static string Type(string json) => JsonDocument.Parse(json).RootElement.GetProperty("type").GetString();
+
+        [Fact]
+        public void AskAllowWatchAndLeave()
+        {
+            var (wire, watcher, screen) = Both();
+            screen.Instead = _ => "{\"type\":\"waiting\",\"seconds\":60}";
+            wire.Turn(30);                                             // the user takes his time
+            Assert.Equal([LinkWatchState.Asking, LinkWatchState.Waiting], watcher.Names);
+            var ask = Assert.Single(screen.Asks);
+            Assert.Equal("Desk", ask.GetProperty("name").GetString());
+            Assert.False(ask.TryGetProperty("resume", out _));
+            Assert.Equal(new LinkStreamWish(ask.GetProperty("stream").GetProperty("slot").GetInt32(), 1920, 1080, 60), LinkStreamWish.Read(ask));
+            screen.Allow();
+            wire.Turn(3);
+            Assert.Equal([LinkWatchState.Asking, LinkWatchState.Waiting, LinkWatchState.Starting, LinkWatchState.Watching], watcher.Names);
+            Assert.InRange(watcher.Pictures.Count, 58, 60);
+            Assert.True(watcher.Pictures[0].Key);
+            // The sound comes along, and each packet has the number after the last one's.
+            Assert.InRange(watcher.Sounds.Count, 58, 60);
+            Assert.Equal(Enumerable.Range(0, watcher.Sounds.Count), watcher.Sounds.Select(s => (int)s.Opus[1]));
+            Assert.All(watcher.Sounds, s => Assert.Equal(s.Opus[1], (ushort)(s.Sequence - watcher.Sounds[0].Sequence)));
+            // The program gets the message whole.
+            Assert.Equal(["waiting", "allowed"], watcher.Messages.Select(Type));
+            var allowed = JsonDocument.Parse(watcher.Messages[1]).RootElement;
+            Assert.Equal(["type", "pc", "resume", "pad", "displays", "stream"], allowed.EnumerateObject().Select(p => p.Name));
+            Assert.Equal(0, screen.KeyFramesWanted);
+            Assert.InRange(watcher.Watch.Numbers.RoundTrip, 9 * Ms, 11 * Ms);
+            Assert.True(watcher.Watch.Say("{\"type\":\"rest\",\"on\":true}"));
+
+            watcher.Watch.Dispose();
+            watcher.Watch.Dispose();
+            wire.Turn(1);
+            Assert.Equal(["ask", "rest", "leave"], screen.Heard[..3].Select(Type));
+            Assert.Equal("Ended", Assert.Single(screen.Heard[3..]));
+            Assert.Equal((0, 0), (wire.A.Taken, wire.A.Attached));
+            Assert.False(watcher.Watch.Say("{}"));
+            Assert.Equal((0, 0, 0), (screen.Running, wire.B.Taken, wire.B.Attached));
+            Assert.Equal(4, watcher.States.Count);                     // no word after it was let go
+        }
+
+        /// <summary>A no is a no. The reason is the other PC's word, whichever it is.</summary>
+        [Theory]
+        [InlineData("{\"type\":\"ended\",\"why\":\"refused\",\"seconds\":60}", "refused", 60)]
+        [InlineData("{\"type\":\"ended\",\"why\":\"noScreen\"}", "noScreen", 0)]
+        [InlineData("{\"type\":\"ended\",\"why\":\"tooSoon\",\"seconds\":12.5}", "tooSoon", 0)]
+        [InlineData("{\"type\":\"ended\",\"why\":\"somethingNew\",\"seconds\":\"9\"}", "somethingNew", 0)]
+        [InlineData("{\"type\":\"ended\",\"why\":7}", "failed", 0)]
+        public void ANo_EndsIt(string said, string why, int seconds)
+        {
+            var (wire, watcher, screen) = Both();
+            screen.Instead = _ => said;
+            wire.Turn(300);
+            Assert.Equal([LinkWatchState.Asking, LinkWatchState.Ended], watcher.Names);
+            Assert.Equal((why, seconds), (watcher.Watch.Why, watcher.Watch.Seconds));
+            Assert.Equal([said], watcher.Messages);
+            Assert.Single(screen.Asks);
+            Assert.Equal(0, wire.A.Taken);
+            Assert.False(watcher.Watch.Say("{}"));
+            watcher.Watch.NeedKeyFrame();
+            watcher.Watch.Dispose();
+        }
+
+        [Fact]
+        public void AnEndInTheMiddle_SaysWhy()
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(2);
+            screen.Talk.End("{\"type\":\"ended\",\"why\":\"stopped\"}");
+            wire.Turn(5);
+            Assert.Equal([LinkWatchState.Asking, LinkWatchState.Starting, LinkWatchState.Watching, LinkWatchState.Ended], watcher.Names);
+            Assert.Equal("stopped", watcher.Watch.Why);
+            Assert.Equal((0, 0, 0, 0), (wire.A.Taken, wire.A.Attached, wire.B.Taken, wire.B.Attached));
+        }
+
+        [Fact]
+        public void APcThatIsNotLinkedOrTooOld_IsWaitedFor()
+        {
+            var wire = new Wire();
+            _ = new Screen(wire, wire.B);
+            var watcher = new Watcher(wire, wire.A, linked: false);
+            wire.Turn(5);
+            Assert.Empty(watcher.States);                              // it begins as this
+            Assert.Equal(LinkWatchState.Unlinked, watcher.Watch.State);
+            (watcher.Linked, watcher.Knows) = (true, false);
+            wire.Turn(5);
+            watcher.Knows = true;                                      // it was updated in the meantime
+            wire.Turn(1);
+            Assert.Equal([LinkWatchState.Unsupported, LinkWatchState.Asking, LinkWatchState.Starting, LinkWatchState.Watching], watcher.Names);
+        }
+
+        /// <summary>The picture never goes through a relay. A direct way is asked for, and waited for.</summary>
+        [Fact]
+        public void ARelay_IsNotEnough()
+        {
+            var wire = new Wire();
+            wire.A.IsDirect = false;
+            var screen = new Screen(wire, wire.B);
+            var watcher = new Watcher(wire, wire.A);
+            wire.Turn(20);
+            Assert.Equal([LinkWatchState.Searching, LinkWatchState.NoPath], watcher.Names);
+            Assert.InRange(watcher.States[1].At, 10, 10.2);
+            Assert.Empty(screen.Asks);
+            Assert.Equal(1, wire.A.Offers);
+            wire.A.IsDirect = true;
+            wire.Turn(1);
+            Assert.Equal([LinkWatchState.Searching, LinkWatchState.NoPath, LinkWatchState.Asking, LinkWatchState.Starting, LinkWatchState.Watching], watcher.Names);
+        }
+
+        /// <summary>The other PC does not see a direct way yet. It is asked again every two seconds, and the user of this one sees a search.</summary>
+        [Fact]
+        public void Unreachable_IsNoEnd()
+        {
+            var (wire, watcher, screen) = Both();
+            screen.Instead = n => n < 4 ? "{\"type\":\"ended\",\"why\":\"unreachable\"}" : null;
+            wire.Turn(5.9);
+            Assert.Equal(3, screen.Asks.Count);
+            Assert.Equal(LinkWatchState.Searching, watcher.Watch.State);
+            Assert.Null(watcher.Watch.Why);
+            Assert.Equal(1, wire.A.Offers);
+            wire.Turn(1);
+            Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
+            Assert.Equal([LinkWatchState.Asking, LinkWatchState.Searching, LinkWatchState.Starting, LinkWatchState.Watching], watcher.Names);
+            Assert.Equal(1, wire.A.Taken);
+        }
+
+        /// <summary>The way breaks. After a second it says so, after two it asks again with the token, and the picture goes on.</summary>
+        [Fact]
+        public void ABrokenWay_IsPickedUpAgain()
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(5);
+            double broke = wire.Time;
+            wire.LosesStream = _ => true;
+            wire.LosesTalk = (_, _) => true;
+            wire.Turn(12);
+            Assert.Equal(LinkWatchState.Interrupted, watcher.Watch.State);
+            Assert.InRange(watcher.States[^1].At - broke, 0.9, 1.1);
+            Assert.Equal(0, screen.Running);                           // the streaming side gave up after two seconds
+            Assert.Equal((0, 0), (wire.B.Taken, wire.B.Attached));
+            wire.LosesStream = _ => false;
+            wire.LosesTalk = (_, _) => false;
+            wire.Turn(11);
+            Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
+            Assert.Equal(2, screen.Asks.Count);
+            Assert.Equal("token 1", screen.Asks[1].GetProperty("resume").GetString());
+            Assert.Equal((1, 1, 1, 1), (wire.A.Taken, wire.A.Attached, wire.B.Taken, wire.B.Attached));
+            Assert.Equal(1, screen.Running);
+        }
+
+        /// <summary>This PC gives a request up while the other one still hears its reports. What was said into the broken way in between is void, and does not turn up later.</summary>
+        [Fact]
+        public void AWordIntoABrokenWay_IsNotSaidLater()
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(2);
+            wire.LosesStream = from => from == wire.B;
+            wire.LosesTalk = (_, _) => true;
+            Assert.True(watcher.Watch.Say("{\"type\":\"rest\",\"on\":true}"));
+            wire.Turn(2.3);
+            Assert.Equal(1, screen.Running);
+            wire.LosesStream = _ => false;
+            wire.LosesTalk = (_, _) => false;
+            wire.Turn(5);
+            Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
+            Assert.Equal(["ask", "Lost", "ask"], screen.Heard.Select(h => h[0] == '{' ? Type(h) : h));
+            Assert.Equal(1, screen.Running);
+        }
+
+        /// <summary>A connection that drops takes the talk along at once. The new one is used as soon as it is there.</summary>
+        [Fact]
+        public void ANewConnection_IsUsedAtOnce()
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(5);
+            watcher.Linked = false;
+            wire.Drop();
+            wire.Turn(3);
+            Assert.Equal(LinkWatchState.Unlinked, watcher.Watch.State);
+            Assert.Equal((0, 0, 0, 0), (wire.A.Taken, wire.A.Attached, wire.B.Taken, wire.B.Attached));
+            wire.Connect();
+            watcher.Linked = true;
+            double back = wire.Time;
+            wire.Turn(1);
+            Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
+            Assert.InRange(watcher.Pictures.First(p => p.At > back).At - back, 0, 0.2);
+            Assert.Equal("token 1", screen.Asks[1].GetProperty("resume").GetString());
+        }
+
+        /// <summary>The other PC keeps its permission for two minutes. Then it is over here as well.</summary>
+        [Fact]
+        public void TwoMinutesOfTrouble_AreTheEnd()
+        {
+            foreach (int how in new[] { 0, 1, 2 })
+            {
+                var (wire, watcher, screen) = Both();
+                wire.Turn(5);
+                if (how == 0) { watcher.Linked = false; wire.Drop(); }
+                else if (how == 1) wire.LosesTalk = (_, _) => true;
+                wire.LosesStream = _ => true;
+                wire.Turn(118);
+                Assert.NotEqual(LinkWatchState.Ended, watcher.Watch.State);
+                wire.Turn(16);
+                Assert.Equal((LinkWatchState.Ended, "lost"), (watcher.Watch.State, watcher.Watch.Why));
+                wire.Turn(10);
+                Assert.Equal((0, 0, 0, 0), (wire.A.Taken, wire.A.Attached, wire.B.Taken, wire.B.Attached));
+                Assert.Equal(0, screen.Running);
+            }
+        }
+
+        /// <summary>The way breaks for a minute, and three minutes later again. Each time has two minutes of its own.</summary>
+        [Fact]
+        public void EachTrouble_HasItsTwoMinutes()
+        {
+            var (wire, watcher, _) = Both();
+            wire.Turn(5);
+            for (int i = 0; i < 2; i++)
+            {
+                wire.LosesStream = _ => true;
+                wire.Turn(60);
+                Assert.NotEqual(LinkWatchState.Watching, watcher.Watch.State);
+                wire.LosesStream = _ => false;
+                wire.Turn(150);
+                Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
+            }
+        }
+
+        /// <summary>A request that nobody answers is made again, and leaves nothing behind.</summary>
+        [Fact]
+        public void ARequestWithoutAnAnswer_IsMadeAgain()
+        {
+            var (wire, watcher, screen) = Both();
+            screen.Instead = n => n < 4 ? "" : null;
+            wire.Turn(29);
+            Assert.Equal(3, screen.Asks.Count);
+            Assert.Equal([LinkWatchState.Asking], watcher.Names);
+            Assert.Equal(1, wire.A.Taken);
+            wire.Turn(3);
+            Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
+        }
+
+        [Fact]
+        public void AnAllowedStreamThatNobodyCanShow_IsGivenUp()
+        {
+            var (wire, watcher, screen) = Both();
+            screen.Instead = _ => "{\"type\":\"allowed\",\"stream\":{\"slot\":1}}";
+            wire.Turn(1);
+            Assert.Equal((LinkWatchState.Ended, "failed"), (watcher.Watch.State, watcher.Watch.Why));
+            Assert.Equal("leave", Type(screen.Heard[1]));
+            Assert.Equal(0, wire.A.Taken);
+        }
+
+        /// <summary>The other PC says "allowed" again when a permission or a view changed. The stream that runs goes on.</summary>
+        [Fact]
+        public void AllowedTwice_IsOneStream()
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(1);
+            screen.Talk.Say("{\"type\":\"allowed\",\"resume\":\"newer\",\"pad\":\"p\"}");
+            screen.Talk.Say("no JSON");
+            screen.Talk.Say("[1]");
+            wire.Turn(1);
+            Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
+            Assert.Equal((1, 1), (wire.A.Taken, screen.Running));
+            Assert.Equal("no JSON", watcher.Messages[2]);              // the program decides about what this class does not know
+            wire.LosesStream = _ => true;
+            wire.Turn(3);
+            wire.LosesStream = _ => false;
+            wire.Turn(1);
+            Assert.Equal("newer", screen.Asks[1].GetProperty("resume").GetString());
+        }
+
+        [Fact]
+        public void ANewSize_IsSaidOnceItStandsStill()
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(1);
+            for (int i = 0; i < 20; i++) { watcher.Watch.Resize(1000 + i, 700); wire.Turn(0.1); }
+            Assert.Equal(["ask"], screen.Heard.Select(Type));
+            wire.Turn(0.6);
+            Assert.Equal(["ask", "view"], screen.Heard.Select(Type));
+            var view = JsonDocument.Parse(screen.Heard[1]).RootElement;
+            Assert.Equal(new LinkStreamWish(0, 1019, 700, 0), LinkStreamWish.Read(view));
+            wire.LosesStream = _ => true;
+            wire.Turn(3);
+            Assert.Equal(1019, LinkStreamWish.Read(screen.Asks[1]).Value.Width);
+            wire.LosesStream = _ => false;
+            watcher.Watch.Resize(0, 1_000_000);                        // a window rolled up, or nonsense
+            wire.Turn(8);
+            Assert.Equal(new LinkStreamWish(0, 1, 16384, 0), LinkStreamWish.Read(JsonDocument.Parse(screen.Heard.Last(h => h[0] == '{')).RootElement));
+        }
+
+        /// <summary>The window changed its size before there was anybody to tell. The request has the new one.</summary>
+        [Fact]
+        public void ANewSizeBeforeTheRequest_IsInIt()
+        {
+            var wire = new Wire();
+            var screen = new Screen(wire, wire.B);
+            var watcher = new Watcher(wire, wire.A, linked: false);
+            watcher.Watch.Resize(640, 480);
+            wire.Turn(2);
+            watcher.Linked = true;
+            wire.Turn(2);
+            Assert.Equal(["ask"], screen.Heard.Select(Type));
+            var wish = LinkStreamWish.Read(screen.Asks[0]).Value;
+            Assert.Equal((640, 480), (wish.Width, wish.Height));
+        }
+
+        /// <summary>No number for a stream is free, or too many talks run. Nothing is asked and nothing is kept, and it goes on when there is room.</summary>
+        [Fact]
+        public void WithoutRoom_ItWaits()
+        {
+            var wire = new Wire();
+            var screen = new Screen(wire, wire.B);
+            for (int i = 0; i < 256; i++) Assert.Equal(i, wire.A.TakeNumber());
+            var watcher = new Watcher(wire, wire.A);
+            wire.Turn(5);
+            Assert.Equal([LinkWatchState.Asking], watcher.Names);
+            for (int i = 0; i < 256; i++) wire.A.GiveBack(i);
+            var others = Enumerable.Range(0, 16).Select(_ => wire.A.Talks.Open()).ToArray();
+            Assert.Null(wire.A.Talks.Open());
+            wire.Turn(5);
+            Assert.Empty(screen.Asks);
+            Assert.Equal(0, wire.A.Taken);
+            others[3].End();
+            wire.Turn(1);
+            Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
+        }
+
+        /// <summary>The program lets go, or the connection drops, just while the program writes its part of the request.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AnEndWhileItAsks_LeavesNothingBehind(bool letsGo)
+        {
+            var wire = new Wire();
+            var screen = new Screen(wire, wire.B);
+            var watcher = new Watcher(wire, wire.A, linked: false);
+            int asked = 0;
+            watcher.Watch.Ask = () =>
+            {
+                asked++;
+                if (letsGo) watcher.Watch.Dispose();
+                else wire.Drop();
+                return new JsonObject();
+            };
+            watcher.Linked = true;
+            wire.Turn(1);
+            Assert.InRange(asked, 1, 10);
+            Assert.Empty(screen.Heard);
+            Assert.Empty(wire.Talk);
+            Assert.Equal((0, 0), (wire.A.Taken, wire.A.Attached));
+        }
+
+        /// <summary>A program that wants the state alone gives no handlers.</summary>
+        [Fact]
+        public void WithoutHandlers_ItWatches()
+        {
+            var wire = new Wire();
+            var screen = new Screen(wire, wire.B);
+            using var watch = new LinkWatch((out LinkTalks talks) => { talks = wire.A.Talks; return true; }, 800, 600, double.NaN);
+            Assert.Equal(new LinkWatchNumbers(-1, 0, 0, 0, 0, 0, 0), watch.Numbers);
+            Assert.Equal((null, 0), (watch.Why, watch.Seconds));
+            watch.NeedKeyFrame();
+            for (int i = 0; i < 400; i++) { watch.Tick(wire.A.Now); wire.Turn(0.005); }
+            Assert.Equal(LinkWatchState.Watching, watch.State);
+            Assert.InRange(watch.Numbers.Pictures, 35, 40);
+            Assert.Equal(new LinkStreamWish(LinkStreamWish.Read(screen.Asks[0]).Value.Slot, 800, 600, 0), LinkStreamWish.Read(screen.Asks[0]));
+        }
+
+        /// <summary>No link server runs yet.</summary>
+        [Fact]
+        public void WithoutALink_ItWaits()
+        {
+            using var watch = new LinkWatch(() => null, "aa", 800, 600, 60);
+            for (int i = 0; i < 100; i++) watch.Tick(MediaClock.Now + i * Second);
+            Assert.Equal(LinkWatchState.Unlinked, watch.State);
+        }
+
+        /// <summary>The user of the other PC says yes just when nothing gets through. That PC gives up after five seconds, and says so
+        /// when it can. The question has no limit here, so without that word this one would wait on until the connection is gone.</summary>
+        [Fact]
+        public void AnAnswerThatNeverArrives_IsAskedForAgain()
+        {
+            var (wire, watcher, screen) = Both();
+            screen.Instead = n => n == 1 ? "{\"type\":\"waiting\",\"seconds\":60}" : null;
+            wire.Turn(5);
+            wire.LosesTalk = (_, _) => true;
+            screen.Allow();
+            wire.Turn(10);
+            Assert.Equal("Lost", screen.Heard[^1]);
+            Assert.Equal(0, wire.B.Taken);
+            Assert.Equal(LinkWatchState.Waiting, watcher.Watch.State);
+            wire.LosesTalk = (_, _) => false;
+            wire.Turn(3);
+            Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
+            Assert.Equal(2, screen.Asks.Count);
+        }
+
+        /// <summary>The other program does nothing with "leave", or fails over it. Its side of the talk is over all the same.</summary>
+        [Fact]
+        public void LeaveIsTheEnd_WhateverTheProgramDoes()
+        {
+            var (wire, watcher, screen) = Both();
+            screen.Forgets = true;
+            wire.Turn(2);
+            watcher.Watch.Dispose();
+            wire.Turn(0.1);
+            Assert.Equal(["ask", "leave"], screen.Heard[..2].Select(Type));
+            Assert.Equal("Lost", Assert.Single(screen.Heard[2..]));
+            Assert.Equal((0, 0, 0), (screen.Running, wire.B.Taken, wire.B.Attached));
+        }
+
+        /// <summary>Letting go while the request is still on its way.</summary>
+        [Fact]
+        public void LeavingEarly_StopsTheQuestion()
+        {
+            var (wire, watcher, screen) = Both();
+            screen.Instead = _ => "{\"type\":\"waiting\"}";
+            wire.Turn(0.002);
+            watcher.Watch.Dispose();
+            wire.Turn(1);
+            Assert.Equal(["ask", "leave"], screen.Heard[..2].Select(Type));
+            Assert.Equal("Ended", Assert.Single(screen.Heard[2..]));
+            Assert.Empty(watcher.Messages);
+            Assert.Equal(0, wire.A.Taken);
+        }
+
+        /// <summary>A still screen sends reports and nothing else, and that is no fault.</summary>
+        [Fact]
+        public void AStillScreen_IsStillWatched()
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(2);
+            screen.Still = true;
+            wire.Turn(60);
+            Assert.Equal([LinkWatchState.Asking, LinkWatchState.Starting, LinkWatchState.Watching], watcher.Names);
+            Assert.Equal(1, screen.Running);
+        }
+    }
+}

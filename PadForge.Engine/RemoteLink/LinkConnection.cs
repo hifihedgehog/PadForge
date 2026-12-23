@@ -52,6 +52,10 @@ namespace PadForge.Engine.RemoteLink
         /// UDP limit (LinkConnection.MaxListPayload). An older peer reads
         /// into 4 KB and parses the basic records only.</summary>
         internal bool PeerReadsFullLists { get; init; }
+
+        /// <summary>What the peer's PadForge can do beyond the first version,
+        /// one byte for each thing (LinkServer.StreamCapability).</summary>
+        internal byte[] PeerCapabilities { get; init; }
     }
 
     /// <summary>Raised to abort a connection that failed authentication, approval, or framing.</summary>
@@ -226,6 +230,7 @@ namespace PadForge.Engine.RemoteLink
                 PeerFingerprintHex = peerFpHex,
                 RemoteDevices = remoteDevices,
                 PeerReadsFullLists = peerReadsFullLists,
+                PeerCapabilities = result.PeerCapabilities,
             };
             }
             finally { if (!transferred) admission?.Dispose(); }

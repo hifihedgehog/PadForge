@@ -1,0 +1,181 @@
+using System.Buffers.Binary;
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using PadForge.Engine.RemotePlay.Media;
+
+namespace PadForge.Engine.RemotePlay.Link;
+
+/// <summary>What the watching PC wants, in the field "stream" of its "ask" and "view".</summary>
+/// <param name="Slot">The number it wants in front of each datagram. Only "ask" has it.</param>
+/// <param name="Width">The room for the picture in its window, in pixels.</param>
+/// <param name="Rate">Its display's refresh rate in hertz, or 0. Only "ask" has it.</param>
+public readonly record struct LinkStreamWish(int Slot, int Width, int Height, double Rate)
+{
+    private const int MostPixels = 16384;
+
+    /// <summary>Reads the field, or gives null for a message without one, as a browser's is, and for one that makes no sense.</summary>
+    public static LinkStreamWish? Read(JsonElement message)
+    {
+        if (message.ValueKind != JsonValueKind.Object || !message.TryGetProperty("stream", out var stream) || stream.ValueKind != JsonValueKind.Object) return null;
+        int slot = LinkTerms.Int(stream, "slot", 0), width = LinkTerms.Int(stream, "width", 0), height = LinkTerms.Int(stream, "height", 0);
+        double rate = stream.TryGetProperty("rate", out var r) && r.ValueKind == JsonValueKind.Number && r.TryGetDouble(out double hertz) && hertz is > 0 and < 10_000 ? hertz : 0;
+        return slot is < 0 or > 255 || width is < 1 or > MostPixels || height is < 1 or > MostPixels ? null : new(slot, width, height, rate);
+    }
+}
+
+/// <summary>
+/// What the streaming PC says about its stream, in the field "stream" of
+/// "allowed". The rest is fixed, where a browser's offer would decide it:
+/// H.264 as type 96, its repairs as 97, Opus as 98, and one header extension,
+/// the number that counts the packets of all streams. The types 64 to 95 are
+/// RTCP's (RFC 5761 4). The playout delay and the stream's name are for browsers.
+/// </summary>
+internal readonly record struct LinkTerms(int Slot, byte[] Salt, uint Video, uint Repair, uint Audio)
+{
+    /// <summary>The half of the key's salt that the streaming PC chooses. The other half is the talk's number.</summary>
+    public const int SaltSize = LinkCarrier.SaltSize / 2;
+
+    public static LinkTerms New(int slot)
+    {
+        uint video = RtpStream.RandomSsrc(), repair, audio;
+        do repair = RtpStream.RandomSsrc(); while (repair == video);
+        do audio = RtpStream.RandomSsrc(); while (audio == video || audio == repair);
+        return new(slot, RandomNumberGenerator.GetBytes(SaltSize), video, repair, audio);
+    }
+
+    public MediaPlan Plan() => new()
+    {
+        Video = 96, Repair = 97, Audio = 98,
+        VideoSsrc = Video, RepairSsrc = Repair, AudioSsrc = Audio,
+        VideoExtensions = new RtpExtensions(1, 0, 0, null), AudioExtensions = new RtpExtensions(1, 0, 0, null),
+    };
+
+    /// <summary>The salt of the stream's key.</summary>
+    public byte[] KeySalt(UInt128 talk)
+    {
+        var salt = new byte[LinkCarrier.SaltSize];
+        BinaryPrimitives.WriteUInt128BigEndian(salt, talk);
+        Salt.CopyTo(salt, LinkCarrier.SaltSize - SaltSize);
+        return salt;
+    }
+
+    public JsonObject Write() => new()
+    {
+        ["slot"] = Slot, ["salt"] = Convert.ToBase64String(Salt),
+        ["video"] = Video, ["repair"] = Repair, ["audio"] = Audio,
+    };
+
+    /// <summary>Null when a part is missing or makes no sense.</summary>
+    public static LinkTerms? Read(JsonElement message)
+    {
+        if (!message.TryGetProperty("stream", out var s) || s.ValueKind != JsonValueKind.Object) return null;
+        var salt = new byte[SaltSize];
+        int slot = Int(s, "slot", -1);
+        if (slot is < 0 or > 255 || !s.TryGetProperty("salt", out var text) || text.ValueKind != JsonValueKind.String
+            || !Convert.TryFromBase64String(text.GetString(), salt, out int length) || length != SaltSize) return null;
+        uint video = Ssrc(s, "video"), repair = Ssrc(s, "repair"), audio = Ssrc(s, "audio");
+        if (video == 0 || repair == 0 || audio == 0 || video == repair || video == audio || repair == audio) return null;
+        return new(slot, salt, video, repair, audio);
+    }
+
+    internal static int Int(JsonElement o, string name, int otherwise)
+        => o.TryGetProperty(name, out var v) ? v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out int n) ? n : -1 : otherwise;
+
+    private static uint Ssrc(JsonElement o, string name)
+        => o.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetUInt32(out uint n) ? n : 0;
+}
+
+/// <summary>
+/// The streaming PC's way to one watching PC: what a <see cref="MediaSender"/>
+/// writes goes out in Remote Link's sealed datagrams, over the direct path or
+/// not at all. Two seconds without a sign of the watching PC end its talk.
+/// </summary>
+public sealed class LinkStream : IRtpPath, IDisposable
+{
+    private static readonly TimeSpan Beat = TimeSpan.FromMilliseconds(100);
+    /// <summary>In beats: how long the watching PC may be silent, and how long until its first sign after the first packet went out.</summary>
+    private const int MostSilent = 20, MostUntilTheFirst = 50;
+
+    private readonly LinkTalk _talk;
+    private readonly LinkTerms _terms;
+    private readonly LinkCarrier _carrier;
+    private readonly ITimer _timer;
+    private volatile bool _sent, _heard, _closed;
+    private int _silent, _givenBack;
+
+    private LinkStream(LinkTalk talk, byte watching, int number)
+    {
+        _talk = talk;
+        _terms = LinkTerms.New(number);
+        Plan = _terms.Plan();
+        _carrier = new LinkCarrier(talk.Host.DataKey, _terms.KeySalt(talk.Number), true, watching, talk.Host.SendStream);
+        talk.Host.Attach(number, _carrier, OnPacket, false);
+        _timer = talk.Host.Timers.CreateTimer(_ => OnBeat(), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+        _timer.Change(Beat, Timeout.InfiniteTimeSpan);                 // each beat sets the next one, so the field has to be there first
+    }
+
+    /// <param name="watching">The stream's number at the watching PC.</param>
+    internal static LinkStream Open(LinkTalk talk, byte watching)
+    {
+        int number = talk.Host.TakeNumber();
+        return number < 0 ? null : new LinkStream(talk, watching, number);
+    }
+
+    /// <summary>What the <see cref="MediaSender"/> of this stream is made with.</summary>
+    public MediaPlan Plan { get; }
+
+    /// <summary>The field "stream" of "allowed", from which the watching PC opens its half. A new object each time, because a JSON node has one parent.</summary>
+    public JsonObject Terms => _terms.Write();
+
+    /// <summary>A plain compound RTCP packet from the watching PC, on the network thread.</summary>
+    public Action<byte[]> RtcpArrived;
+
+    public int MaxPacket => LinkCarrier.MaxPacket;
+
+    public void SendRtp(byte[] packet, int length) => Send(packet, length);
+
+    public void SendRtcp(byte[] packet, int length) => Send(packet, length);
+
+    private void Send(byte[] packet, int length)
+    {
+        _sent = true;
+        _carrier.Send(packet.AsSpan(0, length));
+    }
+
+    private void OnPacket(ReadOnlySpan<byte> packet)
+    {
+        if (_closed) return;
+        _heard = true;
+        Volatile.Write(ref _silent, 0);
+        if (packet.Length >= 8 && packet[0] >> 6 == 2 && (packet[1] & 0x7F) is >= 64 and <= 95) RtcpArrived?.Invoke(packet.ToArray());
+    }
+
+    /// <summary>
+    /// Counts the beats since the last sign of the watching PC. A PC that
+    /// was busy for a second misses beats as it misses datagrams, so a count
+    /// does not take that for silence, as a comparison of times would.
+    /// </summary>
+    private void OnBeat()
+    {
+        try
+        {
+            if (_closed) return;
+            int silent = _heard || _sent ? Interlocked.Increment(ref _silent) : 0;
+            if (silent >= (_heard ? MostSilent : MostUntilTheFirst) || _carrier.IsUsedUp) _talk.Lose();
+            else _timer.Change(Beat, Timeout.InfiniteTimeSpan);
+        }
+        catch (ObjectDisposedException) { }                            // it was closed just now
+        catch (Exception e) { SdlDiagLog.WriteLine("REMOTE PLAY stream: " + e); }
+    }
+
+    /// <summary>Ends the stream and leaves the talk open.</summary>
+    public void Dispose()
+    {
+        _closed = true;
+        if (Interlocked.Exchange(ref _givenBack, 1) != 0) return;
+        _carrier.Close();
+        _timer.Dispose();
+        _talk.Host.GiveBack(_terms.Slot);
+    }
+}

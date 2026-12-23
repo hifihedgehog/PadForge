@@ -1,0 +1,967 @@
+using System;
+using System.Buffers.Binary;
+using System.Collections.Generic;
+using System.Linq;
+using PadForge.Engine.RemotePlay.Link;
+using PadForge.Engine.RemotePlay.Media;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// The receiving half of Remote Play between two PCs against the sender
+    /// a browser session uses, over simulated networks and on simulated time.
+    /// </summary>
+    public class RemotePlayLinkReceiverTests
+    {
+        private const long Ms = MediaClock.Millisecond, Second = MediaClock.Second;
+
+        // ─────────────────────────────────────────────
+        //  The network
+        // ─────────────────────────────────────────────
+
+        private sealed record Sent(byte[] Bytes, bool Key, long At);
+
+        /// <summary>One picture as it came out.</summary>
+        private sealed record Shown(int Index, bool Key, uint Timestamp, long At);
+
+        /// <summary>
+        /// One stream: pictures into the sender, its packets sealed, over a
+        /// network that loses, delays, doubles and reorders them, opened, and
+        /// into the receiver. The reports go back the same way.
+        /// </summary>
+        private sealed class Net : IRtpPath
+        {
+            /// <summary>Shares of the datagrams, both ways.</summary>
+            public double Loss, Twice;
+            /// <summary>The way there and back, and how much longer a datagram may take by chance.</summary>
+            public long Trip = 20 * Ms, Jitter;
+            /// <summary>Bytes a second.</summary>
+            public double Speed = 1e9 / 8;
+            /// <summary>Loses this datagram. It gets the time and the plain packet.</summary>
+            public Func<long, byte[], bool> Drops = (_, _) => false;
+            public int PicturesPerSecond = 60;
+            /// <summary>Bytes of a picture by its number, for a key picture and for another.</summary>
+            public Func<int, bool, int> Size = (_, key) => key ? 150_000 : 40_000;
+            /// <summary>Pictures that begin anew by themselves, as after a change of the size.</summary>
+            public Func<int, bool> StartsAnew = _ => false;
+            /// <summary>The encoder may skip a picture, as on a still screen.</summary>
+            public Func<int, bool> Still = _ => false;
+            /// <summary>Without the link's datagrams, so the receiver sees the copies too.</summary>
+            public bool Bare;
+
+            public long Now = MediaClock.Now + 3600 * Second;          // ahead of the real clock, which the sender reads for some of its reports
+            public readonly long Start;
+            public readonly List<Sent> Pictures = new();
+            public readonly List<Shown> Out = new();
+            public readonly List<RtcpFeedback> Said = new();
+            public readonly List<(long At, int Length)> SaidAt = new();
+            public readonly List<LinkSound> Sounds = new();
+            public readonly StreamReceiver Receiver;
+            public readonly MediaSender Sender;
+            public readonly MediaPlan Plan;
+            public int KeyFramesWanted, Requests, VideoPackets, Lost, Numbered;
+
+            private readonly PriorityQueue<Action, (long, long)> _events = new();
+            private readonly Random _random;
+            private readonly LinkCarrier _streaming, _watching;
+            private long _order, _free, _lastKey = long.MinValue / 2, _pumpAt = long.MaxValue;
+            private bool _wantsKey = true;
+            private int _index;
+
+            public Net(int seed)
+            {
+                _random = new Random(seed);
+                Start = Now;
+                var terms = LinkTerms.New(3);
+                Plan = terms.Plan();
+                byte[] key = new byte[32];
+                _random.NextBytes(key);
+                _streaming = new LinkCarrier(key, terms.KeySalt(77), true, 5, d => Send(d.ToArray(), false));
+                _watching = new LinkCarrier(key, terms.KeySalt(77), false, 3, d => Send(d.ToArray(), true));
+                Sender = new MediaSender(this, terms.Plan(), new RateControl(50_000_000, 50_000_000));
+                Receiver = new StreamReceiver(Plan, (packet, length) => FromReceiver(packet[..length]), Now)
+                {
+                    PictureReady = OnPicture,
+                    SoundReady = Sounds.Add,
+                };
+            }
+
+            public int MaxPacket => LinkCarrier.MaxPacket;
+
+            public void At(long time, Action what) => _events.Enqueue(what, (time, _order++));
+
+            public Net Run(double seconds)
+            {
+                long end = Start + (long)(seconds * Second);
+                At(Now, Picture);
+                At(Now + _random.Next((int)(5 * Ms)), Tick);
+                Pump();
+                while (_events.TryPeek(out _, out var next) && next.Item1 <= end)
+                {
+                    var what = _events.Dequeue();
+                    Now = Math.Max(Now, next.Item1);
+                    what();
+                }
+                Now = end;
+                Check();
+                return this;
+            }
+
+            private void Tick()
+            {
+                Receiver.Tick(Now);
+                At(Now + 5 * Ms, Tick);
+            }
+
+            private void Pump()
+            {
+                long next = Sender.Pump(Now);
+                if (next >= _pumpAt && _pumpAt > Now) return;
+                _pumpAt = next;
+                At(next, () => { if (_pumpAt <= Now) { _pumpAt = long.MaxValue; Pump(); } });
+            }
+
+            private void Picture()
+            {
+                At(Now + Second / PicturesPerSecond, Picture);
+                if (Still(_index)) { _index++; return; }
+                bool key = _wantsKey || StartsAnew(_index);
+                _wantsKey = false;
+                byte[] picture = Encoded(Pictures.Count, key, Size(_index++, key), _random);
+                Pictures.Add(new Sent(picture, key, Now));
+                Sender.SendVideo(picture, Now);
+                Pump();
+            }
+
+            // ── there ──
+
+            public void SendRtp(byte[] packet, int length)
+            {
+                if (BinaryPrimitives.ReadUInt32BigEndian(packet.AsSpan(8)) == Plan.VideoSsrc) VideoPackets++;
+                Numbered++;
+                Leaves(packet[..length], false);
+            }
+
+            public void SendRtcp(byte[] packet, int length) => Leaves(packet[..length], false);
+
+            private void FromReceiver(byte[] packet) => Leaves(packet, true);
+
+            private byte[] _plain;
+
+            private void Leaves(byte[] packet, bool back)
+            {
+                _plain = packet;
+                if (Bare) Send(packet, back);
+                else Assert.True((back ? _watching : _streaming).Send(packet));
+            }
+
+            private bool Send(byte[] datagram, bool back)
+            {
+                long leaves = Now;
+                if (!back) leaves = _free = Math.Max(_free, Now) + (long)((datagram.Length + 28) * Second / Speed);
+                if (_random.NextDouble() < Loss || Drops(Now, _plain)) { Lost++; return true; }
+                for (int copies = _random.NextDouble() < Twice ? 2 : 1; copies > 0; copies--)
+                    At(leaves + Trip / 2 + (Jitter > 0 ? _random.NextInt64(Jitter) : 0), () => Arrive(datagram, back));
+                return true;
+            }
+
+            private void Arrive(byte[] datagram, bool back)
+            {
+                ReadOnlySpan<byte> packet = datagram;
+                if (!Bare && !(back ? _streaming : _watching).Open(datagram, out packet)) return;
+                if (back) OnFeedback(packet.ToArray());
+                else Receiver.OnPacket(packet, Now);
+            }
+
+            // ── back ──
+
+            /// <summary>What the sender does with a report, on this clock. It
+            /// reads the real one for the times in it, which mean nothing here.</summary>
+            private void OnFeedback(byte[] compound)
+            {
+                var said = RtcpReader.Read(compound, Now);
+                Said.Add(said);
+                SaidAt.Add((Now, compound.Length));
+                Assert.Equal(201, compound[1]);                        // each compound packet begins with a report (RFC 3550 6.1)
+                if (said.Lost.Count > 0)
+                {
+                    Requests++;
+                    Assert.All(said.Lost, l => Assert.Equal(Plan.VideoSsrc, l.Ssrc));
+                    Sender.OnRtcp(compound);
+                    Pump();
+                }
+                foreach (var (receiver, clock) in said.Clocks)
+                {
+                    var echo = new byte[64];
+                    Leaves(echo[..RtcpWriter.ClockEcho(echo, Plan.VideoSsrc, receiver, clock)], false);
+                }
+                if (!said.KeyFrame || Now - _lastKey < 300 * Ms) return;
+                _lastKey = Now;
+                KeyFramesWanted++;
+                _wantsKey = true;
+            }
+
+            // ── out ──
+
+            private void OnPicture(LinkPicture picture)
+            {
+                int index = IndexOf(picture.Data.Span);
+                Assert.InRange(index, 0, Pictures.Count - 1);
+                Assert.True(picture.Data.Span.SequenceEqual(Pictures[index].Bytes), "picture " + index + " is not the one that was sent");
+                Assert.Equal(Pictures[index].Key, picture.IsKeyFrame);
+                Assert.Equal(Now, picture.Arrived);
+                Out.Add(new Shown(index, picture.IsKeyFrame, picture.Timestamp, Now));
+                picture.Dispose();
+            }
+
+            /// <summary>In order, and none whose predecessor is missing, unless a decoder can start with it.</summary>
+            private void Check()
+            {
+                for (int i = 0; i < Out.Count; i++)
+                {
+                    if (i == 0) Assert.True(Out[0].Key);
+                    else if (Out[i].Key) Assert.True(Out[i].Index > Out[i - 1].Index);
+                    else Assert.Equal(Out[i - 1].Index + 1, Out[i].Index);
+                    long since = Pictures[Out[i].Index].At - Pictures[Out[0].Index].At;
+                    Assert.InRange((int)(Out[i].Timestamp - Out[0].Timestamp) - since * 9 / 1000, -1, 1);
+                }
+            }
+
+            /// <summary>Pictures that were sent this long before the end and never came out.</summary>
+            public int Missed(long before = 200 * Ms)
+            {
+                var shown = Out.Select(o => o.Index).ToHashSet();
+                return Enumerable.Range(0, Pictures.Count).Count(i => Pictures[i].At < Now - before && !shown.Contains(i));
+            }
+
+            /// <summary>Milliseconds from the encoder to the decoder, at this share of the pictures.</summary>
+            public double Took(double share)
+            {
+                var all = Out.Select(o => (o.At - Pictures[o.Index].At) / (double)Ms).Order().ToList();
+                return all[Math.Min(all.Count - 1, (int)(share * all.Count))];
+            }
+        }
+
+        /// <summary>An encoded picture: a key picture with its parameter sets, or one slice. The number of the picture is in it.</summary>
+        private static byte[] Encoded(int index, bool key, int size, Random random)
+        {
+            var b = new byte[size];
+            random.NextBytes(b);
+            for (int i = 0; i < b.Length; i++) b[i] |= 1;              // no start code inside, and no zero at the end
+            int at = 0;
+            void Unit(byte header, int length)
+            {
+                b.AsSpan(at, 3).Clear();
+                b[at + 3] = 1;
+                b[at + 4] = header;
+                for (int i = 0; i < 4 && length > 9; i++) b[at + 5 + i] = (byte)(0x80 | index >> 7 * i & 0x7F);
+                at += length;
+            }
+            if (key)
+            {
+                Unit(0x67, 30);
+                Unit(0x68, 10);
+            }
+            // Now and then a picture in several slices.
+            int slices = random.Next(4) == 0 ? 4 : 1, rest = size - at;
+            for (int i = 0; i < slices; i++) Unit(key ? (byte)0x65 : (byte)0x41, i < slices - 1 ? rest / slices : size - at);
+            return b;
+        }
+
+        private static int IndexOf(ReadOnlySpan<byte> picture)
+        {
+            int index = 0;
+            for (int i = 0; i < 4; i++) index |= (picture[5 + i] & 0x7F) << 7 * i;
+            return index;
+        }
+
+        private static IEnumerable<Net> Runs(double seconds, Func<int, Net> net) => Enumerable.Range(1, 3).Select(seed => net(seed).Run(seconds));
+
+        // ─────────────────────────────────────────────
+        //  Pictures
+        // ─────────────────────────────────────────────
+
+        [Fact]
+        public void AGoodNetwork_BringsEveryPictureAtOnce()
+        {
+            foreach (var net in Runs(5, seed => new Net(seed)))
+            {
+                Assert.Equal(0, net.Missed());
+                Assert.InRange(net.Out.Count, 298, 301);
+                Assert.Equal((0, 0), (net.Requests, net.KeyFramesWanted));
+                var n = net.Receiver.Numbers;
+                Assert.Equal((net.Out.Count, 0L, 0L, 0L), ((int)n.Pictures, n.Lost, n.Repaired, n.KeyFramesAsked));
+                Assert.InRange(n.RoundTrip, 19 * Ms, 22 * Ms);
+                Assert.InRange(net.Took(1), 10, 12);                   // half the trip, and what the bytes take
+            }
+        }
+
+        [Theory]
+        [InlineData(0.01, 0.0, 0)]
+        [InlineData(0.01, 0.02, 3)]
+        [InlineData(0.05, 0.05, 1)]
+        [InlineData(0.2, 0.1, 2)]
+        [InlineData(0.0, 0.3, 1)]
+        public void LossAndDisorder_CostNoPicture(double loss, double twice, int jitter)
+        {
+            foreach (bool bare in new[] { false, true })
+                foreach (var net in Runs(6, seed => new Net(seed) { Loss = loss, Twice = twice, Jitter = jitter * Ms, Bare = bare }))
+                {
+                    Assert.Equal(0, net.Missed(250 * Ms));
+                    Assert.Equal(0, net.KeyFramesWanted);
+                    // What the receiver counts is what the network lost, but for the packets on their way.
+                    if (loss == 0) Assert.InRange(net.Receiver.Numbers.Lost, -5, 5);
+                    else Assert.InRange(net.Receiver.Numbers.Lost, 0.8 * loss * net.VideoPackets, 1.2 * loss * net.VideoPackets);
+                }
+        }
+
+        /// <summary>The way stands still for less than a quarter of a second. What was lost comes again, and no key frame is needed.</summary>
+        [Fact]
+        public void AShortGap_IsFilled()
+        {
+            foreach (var net in Runs(4, seed => { var n = new Net(seed); n.Drops = (at, _) => at - n.Start - 2 * Second is >= 0 and < 100 * Ms; return n; }))
+            {
+                Assert.Equal((0, 0), (net.Missed(), net.KeyFramesWanted));
+                Assert.InRange(net.Receiver.Numbers.Repaired, 150, 400);
+                Assert.InRange(net.Took(1), 100, 160);
+            }
+        }
+
+        /// <summary>It stands still for longer. The picture goes on with a new key frame, one trip and one picture after the way is back.</summary>
+        [Theory]
+        [InlineData(400)]
+        [InlineData(1000)]
+        [InlineData(2500)]
+        public void ALongGap_EndsWithAKeyFrame(int gap)
+        {
+            foreach (var net in Runs(6, seed => { var n = new Net(seed); n.Drops = (at, _) => at - n.Start - 2 * Second is >= 0 && at - n.Start - 2 * Second < gap * Ms; return n; }))
+            {
+                var after = net.Out.First(o => o.At > net.Start + (2000 + gap) * Ms);
+                Assert.True(after.Key);
+                Assert.InRange((after.At - net.Start) / Ms - 2000 - gap, 0, 75);
+                Assert.Equal(1, net.KeyFramesWanted);
+                Assert.InRange(net.Missed(), gap * 60 / 1000, gap * 60 / 1000 + 5);
+                Assert.Equal(net.Out.Count - 1 - net.Out.IndexOf(after), net.Out[^1].Index - after.Index);
+            }
+        }
+
+        /// <summary>A packet that is lost each time it is sent holds the picture for a quarter of a second, and no longer.</summary>
+        [Fact]
+        public void APacketThatNeverComes_CostsAKeyFrame()
+        {
+            foreach (var net in Runs(4, seed =>
+            {
+                var n = new Net(seed);
+                int bad = -1;
+                n.Drops = (at, p) =>
+                {
+                    if (p[0] >> 6 != 2 || (p[1] & 0x7F) is not (96 or 97)) return false;
+                    int number = BinaryPrimitives.ReadUInt16BigEndian(p.AsSpan((p[1] & 0x7F) == 96 ? 2 : 20));
+                    if (bad < 0 && at > n.Start + 2 * Second && (p[1] & 0x80) == 0) bad = number;
+                    return number == bad;
+                };
+                return n;
+            }))
+            {
+                Assert.Equal(1, net.KeyFramesWanted);
+                var after = net.Out.First(o => o.At > net.Start + 2 * Second && o.Key);
+                Assert.InRange((after.At - net.Start) / Ms, 2250, 2320);
+                // Asked for each round trip and a little more, not each time a packet came.
+                Assert.InRange(net.Requests, 7, 16);
+                Assert.Equal(net.Out[^1].Index - after.Index, net.Out.Count - 1 - net.Out.IndexOf(after));
+            }
+        }
+
+        /// <summary>A new size begins with a key picture, larger than those before. It does not wait for an old one that has a hole.</summary>
+        [Fact]
+        public void ANewSize_GoesOnWithoutWaitingForWhatIsMissing()
+        {
+            foreach (var net in Runs(4, seed =>
+            {
+                var n = new Net(seed) { StartsAnew = i => i == 120, Size = (i, key) => i < 120 ? (key ? 40_000 : 9_000) : key ? 400_000 : 90_000 };
+                int bad = -1;
+                n.Drops = (at, p) =>
+                {
+                    if (p[0] >> 6 != 2 || (p[1] & 0x7F) is not (96 or 97)) return false;
+                    int number = BinaryPrimitives.ReadUInt16BigEndian(p.AsSpan((p[1] & 0x7F) == 96 ? 2 : 20));
+                    if (bad < 0 && n.Pictures.Count == 119) bad = number;            // the picture two before the new size
+                    return number == bad;
+                };
+                return n;
+            }))
+            {
+                Assert.Equal(0, net.KeyFramesWanted);
+                var fresh = net.Out.Single(o => o.Index == 120);
+                Assert.True(fresh.Key);
+                Assert.InRange((fresh.At - net.Pictures[120].At) / Ms, 10, 16);
+                Assert.Equal(118, net.Out[net.Out.IndexOf(fresh) - 1].Index + 1);
+                Assert.Equal(2, net.Missed());
+            }
+        }
+
+        [Theory]
+        [InlineData(1)]
+        [InlineData(5)]
+        [InlineData(16)]
+        public void ALostStart_IsAskedFor(int lost)
+        {
+            foreach (var net in Runs(1, seed => { var n = new Net(seed); int left = lost; n.Drops = (_, p) => (p[1] & 0x7F) == 96 && left-- > 0; return n; }))
+            {
+                Assert.Equal((0, 0), (net.Missed(), net.KeyFramesWanted));
+                Assert.InRange(net.Out[0].At - net.Start, 30 * Ms, 40 * Ms);
+            }
+        }
+
+        /// <summary>More than sixteen packets of the first picture are gone, or all of them. The watching side cannot know how many, so it asks for a new one.</summary>
+        [Theory]
+        [InlineData(17)]
+        [InlineData(1000)]
+        public void ALostFirstPicture_IsAskedForAnew(int lost)
+        {
+            foreach (var net in Runs(3, seed => { var n = new Net(seed); int left = lost; n.Drops = (_, p) => (p[1] & 0x7F) == 96 && left-- > 0; return n; }))
+            {
+                Assert.True(net.Out[0].Key);
+                Assert.Equal(1, net.KeyFramesWanted);
+                Assert.InRange((net.Out[0].At - net.Start) / Ms, 300, lost < 100 ? 360 : 800);
+            }
+        }
+
+        /// <summary>On a screen that stands still after a change, no later packet shows that the end of the last picture is missing.</summary>
+        [Fact]
+        public void TheLostEndOfTheLastPicture_IsAskedFor()
+        {
+            for (int kept = 28; kept < 35; kept++)
+                for (int seed = 1; seed <= 2; seed++)
+                {
+                    var net = new Net(seed) { Still = i => i > 300 };
+                    int packets = 0;
+                    net.Drops = (_, p) => (p[1] & 0x7F) == 96 && net.Pictures.Count == 301 && ++packets > kept;
+                    net.Run(6);
+                    Assert.Equal((0, 0), (net.Missed(), net.KeyFramesWanted));
+                    Assert.Equal(300, net.Out[^1].Index);
+                    // Half a trip, a wait of 5 to 10 ms, and a trip for each three packets.
+                    int turns = (packets - kept - 1) / 3;
+                    Assert.InRange((net.Out[^1].At - net.Pictures[300].At) / Ms, 35, 42 + turns * 32);
+                }
+        }
+
+        /// <summary>Nothing comes any more, in the middle of a picture. The requests stop, and key frames are asked for every 300 ms.</summary>
+        [Fact]
+        public void ADeadWay_IsNotFlooded()
+        {
+            var net = new Net(1);
+            int count = 0;
+            net.Drops = (at, p) => (p[1] & 0x7F) is 96 or 97 && at >= net.Start + Second && ++count % 40 != 0;
+            net.Run(5);
+            Assert.InRange(net.SaidAt.Sum(s => s.Length) / 5, 1000, 40_000);          // bytes a second
+            var dead = new Net(1);
+            int left = 1000;
+            dead.Drops = (_, p) => p[0] >> 6 == 2 && (p[1] & 0x7F) is 96 or 97 && left-- <= 0;
+            dead.Run(5);
+            Assert.InRange(dead.Receiver.Numbers.KeyFramesAsked, 13, 17);
+            Assert.InRange(dead.Requests, 0, 20);
+        }
+
+        /// <summary>The encoder lost its place, so the picture stops until a key frame, which is asked for at once.</summary>
+        [Fact]
+        public void ADecoderThatStartsAnew_GetsAKeyFrame()
+        {
+            foreach (var net in Runs(3, seed =>
+            {
+                var n = new Net(seed);
+                n.At(n.Start + Second, () => { n.Receiver.NeedKeyFrame(n.Now); n.Receiver.NeedKeyFrame(n.Now); });
+                return n;
+            }))
+            {
+                Assert.Equal(1, net.KeyFramesWanted);
+                var next = net.Out.First(o => o.At > net.Start + Second);
+                Assert.True(next.Key);
+                Assert.InRange((next.At - net.Start) / Ms, 1020, 1050);
+            }
+        }
+
+        [Fact]
+        public void APictureThatIsTooLarge_IsLeftOut()
+        {
+            foreach (int size in new[] { 4_300_000, 5_500_000 })
+            {
+                var net = new Net(1) { Size = (i, key) => i == 60 ? size : key ? 150_000 : 40_000, Speed = 1e10, StartsAnew = i => i == 60 };
+                net.Run(3);
+                Assert.Equal(1, net.KeyFramesWanted);
+                Assert.DoesNotContain(net.Out, o => o.Index == 60);
+                Assert.InRange(net.Missed(), 1, 25);
+                Assert.True(net.Out[^1].Index > 170);
+            }
+        }
+
+        /// <summary>Both numbers wrap, the picture's and the one that all streams share.</summary>
+        [Fact]
+        public void NumbersThatWrap_ChangeNothing()
+        {
+            var net = new Net(3) { Loss = 0.01, Twice = 0.01, Jitter = Ms }.Run(80);
+            Assert.True(net.VideoPackets > 2 * 65536);
+            Assert.Equal((0, 0), (net.Missed(250 * Ms), net.KeyFramesWanted));
+        }
+
+        // ─────────────────────────────────────────────
+        //  Reports
+        // ─────────────────────────────────────────────
+
+        /// <summary>The rate control lives on these lists: each packet once, came or not, and when.</summary>
+        [Fact]
+        public void TheLists_NameEveryPacket()
+        {
+            foreach (var net in Runs(5, seed => new Net(seed) { Loss = 0.02, Jitter = Ms }))
+            {
+                var lists = net.Said.Where(s => s.Arrivals.Count > 0).Select(s => s.Arrivals).ToList();
+                // A list may get lost itself. Within each one the numbers go up by one.
+                foreach (var list in lists)
+                    for (int i = 1; i < list.Count; i++) Assert.Equal((ushort)(list[i - 1].Sequence + 1), list[i].Sequence);
+                var all = lists.SelectMany(l => l).ToList();
+                Assert.InRange(all.Count, 0.9 * net.Numbered, net.Numbered);
+                Assert.Equal(all.Count, all.Select(a => a.Sequence).Distinct().Count());
+                Assert.InRange(all.Count(a => !a.Received) / (double)all.Count, 0.01, 0.04);
+                Assert.All(lists, l => Assert.InRange(l.Count, 1, 400));
+                Assert.InRange(net.SaidAt.Max(s => s.Length), 100, LinkCarrier.MaxPacket);
+                // The times are the receiver's own, in steps of 250 microseconds.
+                long first = lists[0].First(a => a.Received).Time, last = lists[^1].Last(a => a.Received).Time;
+                Assert.InRange((last - first) / 4000.0, 4.8, 5);
+            }
+        }
+
+        [Fact]
+        public void AStillScreen_StillGetsReports()
+        {
+            var net = new Net(1) { Still = i => i > 60 }.Run(11);
+            var after = Enumerable.Range(0, net.Said.Count).Where(i => net.SaidAt[i].At > net.Start + Second + 100 * Ms).ToList();
+            Assert.InRange(after.Count, 38, 41);                       // every 250 ms
+            Assert.All(after, i => Assert.Empty(net.Said[i].Arrivals));
+            Assert.All(after, i => Assert.Single(net.Said[i].Clocks));
+            Assert.All(after, i => Assert.Equal(52, net.SaidAt[i].Length));
+            // The sender learns the round trip from them, which it needs to tell a second request from the first.
+            Assert.All(after, i => Assert.InRange(net.Said[i].Reports.Single().RoundTrip, 19 * Ms, 22 * Ms));
+            Assert.All(after, i => Assert.Equal(0, net.Said[i].Reports.Single().Loss));
+            Assert.Equal(0, net.Receiver.Numbers.KeyFramesAsked);
+        }
+
+        [Fact]
+        public void TheReport_SaysHowMuchWasLost()
+        {
+            var net = new Net(2) { Loss = 0.1 }.Run(10);
+            var shares = net.Said.SelectMany(s => s.Reports).Where(r => r.Ssrc == net.Plan.VideoSsrc).Select(r => r.Loss).ToList();
+            Assert.InRange(shares.Average(), 0.07, 0.13);
+            Assert.All(shares, s => Assert.InRange(s, 0, 0.6));
+        }
+
+        /// <summary>Before the first packet somebody has to say that this side is there.</summary>
+        [Fact]
+        public void BeforeTheFirstPicture_ItSpeaksAndAsks()
+        {
+            var said = new List<(long At, byte[] Packet)>();
+            long now = 1000 * Second;
+            var receiver = new StreamReceiver(LinkTerms.New(0).Plan(), (p, length) => said.Add((now, p[..length])), now);
+            for (; now < 1003 * Second; now += 5 * Ms) receiver.Tick(now);
+            Assert.Equal(1000 * Second, said[0].At);
+            var keys = said.Where(s => RtcpReader.Read(s.Packet, s.At).KeyFrame).Select(s => (s.At - 1000 * Second) / Ms).ToList();
+            Assert.Equal(new long[] { 1000, 2000 }, keys);
+            Assert.Equal(12, said.Count - keys.Count);                 // every 250 ms
+        }
+
+        // ─────────────────────────────────────────────
+        //  Sound
+        // ─────────────────────────────────────────────
+
+        [Fact]
+        public void Sound_GoesThroughAsItCame()
+        {
+            var net = new Net(4) { Loss = 0.05 };
+            var random = new Random(4);
+            var opus = Enumerable.Range(0, 300).Select(i => { var b = new byte[random.Next(3, 400)]; random.NextBytes(b); return b; }).ToList();
+            for (int i = 0; i < opus.Count; i++) { int n = i; net.At(net.Start + 10 * n * Ms, () => net.Sender.SendAudio(opus[n], net.Now)); }
+            net.Run(3.2);
+            Assert.InRange(net.Sounds.Count, 265, 299);
+            ushort first = net.Sounds[0].Sequence;
+            uint time = net.Sounds[0].Timestamp;
+            int from = opus.FindIndex(o => o.SequenceEqual(net.Sounds[0].Opus));
+            foreach (var sound in net.Sounds)
+            {
+                int n = (ushort)(sound.Sequence - first);
+                Assert.Equal(opus[from + n], sound.Opus);
+                Assert.Equal(480 * n, (int)(sound.Timestamp - time));
+            }
+            Assert.Equal(0, net.Missed());
+        }
+
+        // ─────────────────────────────────────────────
+        //  Bytes that make no sense
+        // ─────────────────────────────────────────────
+
+        /// <summary>One RTP packet, with what the shared sender never uses.</summary>
+        private static byte[] Rtp(uint ssrc, ushort sequence, uint timestamp, bool marker, byte[] payload, int sources = 0, byte[] extension = null, int padding = 0)
+        {
+            var b = new List<byte> { (byte)(0x80 | (padding > 0 ? 0x20 : 0) | (extension != null ? 0x10 : 0) | sources), (byte)(96 | (marker ? 0x80 : 0)) };
+            void Add(uint value, int bytes) { for (int i = bytes - 1; i >= 0; i--) b.Add((byte)(value >> 8 * i)); }
+            Add(sequence, 2);
+            Add(timestamp, 4);
+            Add(ssrc, 4);
+            for (int i = 0; i < sources; i++) Add(0xFFFFFFFF, 4);
+            if (extension != null) b.AddRange(extension);
+            b.AddRange(payload);
+            for (int i = 1; i <= padding; i++) b.Add((byte)(i == padding ? padding : 0));
+            return b.ToArray();
+        }
+
+        private static readonly LinkTerms s_terms = LinkTerms.New(0);
+
+        private static (StreamReceiver, List<byte[]>, List<byte[]>) Alone()
+        {
+            List<byte[]> pictures = new(), said = new();
+            var receiver = new StreamReceiver(s_terms.Plan(), (p, length) => said.Add(p[..length]), 0)
+            {
+                PictureReady = p => { using (p) pictures.Add(p.Data.ToArray()); },
+            };
+            return (receiver, pictures, said);
+        }
+
+        private static readonly byte[] s_sps = [0x67, 1, 2, 3], s_pps = [0x68, 4], s_slice = [0x65, 9, 9, 9, 9];
+
+        [Fact]
+        public void EveryFormOfAPacket_IsRead()
+        {
+            var (receiver, pictures, _) = Alone();
+            uint video = s_terms.Video;
+            receiver.OnPacket(Rtp(video, 10, 1, false, s_sps, sources: 15), 1);
+            receiver.OnPacket(Rtp(video, 11, 1, false, s_pps, padding: 200), 1);
+            receiver.OnPacket(Rtp(video, 12, 1, false, [], padding: 1), 1);                              // nothing but padding
+            receiver.OnPacket(Rtp(video, 13, 1, true, s_slice, extension: [0x10, 0, 0, 2, 9, 9, 9, 9, 9, 9, 9, 9]), 1);      // extensions of the other form
+            Assert.Equal(new byte[] { 0, 0, 0, 1, 0x67, 1, 2, 3, 0, 0, 0, 1, 0x68, 4, 0, 0, 0, 1, 0x65, 9, 9, 9, 9 }, Assert.Single(pictures));
+
+            // The same as one STAP-A, and a slice in three pieces.
+            receiver.OnPacket(Rtp(video, 14, 2, false, [0x78, 0, 4, .. s_sps, 0, 2, .. s_pps]), 1);
+            receiver.OnPacket(Rtp(video, 15, 2, false, [0x7C, 0x85, 9, 9]), 1);
+            receiver.OnPacket(Rtp(video, 16, 2, false, [0x7C, 0x05, 9]), 1);
+            receiver.OnPacket(Rtp(video, 17, 2, true, [0x7C, 0x45, 9]), 1);
+            Assert.Equal(pictures[0], pictures[1]);
+
+            // A second unit after it in the same picture, and the smallest pieces.
+            receiver.OnPacket(Rtp(video, 18, 3, false, [0x5C, 0x81]), 1);
+            receiver.OnPacket(Rtp(video, 19, 3, false, [0x5C, 0x41, 7]), 1);
+            receiver.OnPacket(Rtp(video, 20, 3, true, [0x41, 8]), 1);
+            Assert.Equal(new byte[] { 0, 0, 0, 1, 0x41, 7, 0, 0, 0, 1, 0x41, 8 }, pictures[2]);
+        }
+
+        public static TheoryData<string> Nonsense => new()
+        {
+            "7C05,7C45",                 // the first piece of a unit is not there
+            "7C8509,7C8509",             // it begins twice
+            "7C8509",                    // it does not end
+            "7C8509,6509",               // another unit in the middle
+            "78",                        // a STAP-A without units: nothing comes out
+            "780000",                    // a unit without a byte
+            "78000565",                  // a unit longer than the packet
+            "7800",                      // half a length
+            "7C",                        // a piece without its second byte
+            "79AAAA6501",                // STAP-B, MTAP and FU-B need another mode
+            "7AAAAA6501", "7BAAAA6501", "7D85AAAA01", "7E01", "7F01", "6001",
+        };
+
+        /// <summary>A picture that does not fit together is left out, and the next key picture is shown.</summary>
+        [Theory]
+        [MemberData(nameof(Nonsense))]
+        public void APictureThatDoesNotFitTogether_IsLeftOut(string packets)
+        {
+            var (receiver, pictures, said) = Alone();
+            ushort n = 65530;
+            void Key(uint timestamp)
+            {
+                receiver.OnPacket(Rtp(s_terms.Video, n++, timestamp, false, s_sps), Second);
+                receiver.OnPacket(Rtp(s_terms.Video, n++, timestamp, false, s_pps), Second);
+                receiver.OnPacket(Rtp(s_terms.Video, n++, timestamp, true, s_slice), Second);
+            }
+            Key(1);
+            Assert.Single(pictures);
+            Assert.Empty(said);
+            var parts = packets.Split(',');
+            for (int i = 0; i < parts.Length; i++) receiver.OnPacket(Rtp(s_terms.Video, n++, 2, i == parts.Length - 1, Convert.FromHexString(parts[i])), 2 * Second);
+            Assert.Single(pictures);
+            Assert.True(RtcpReader.Read(Assert.Single(said), 0).KeyFrame);        // a decoder that got half of it would show rubbish
+            receiver.OnPacket(Rtp(s_terms.Video, n++, 3, true, [0x41, 1]), 2 * Second);
+            Assert.Single(pictures);
+            Key(4);
+            Assert.Equal(2, pictures.Count);
+        }
+
+        /// <summary>Whatever comes, nothing is thrown, nothing is read beyond a packet, and the next key picture is shown.</summary>
+        [Fact]
+        public void InventedPackets_DoNoHarm()
+        {
+            for (int seed = 0; seed < 30; seed++)
+            {
+                var random = new Random(seed);
+                var (receiver, pictures, said) = Alone();
+                receiver.SoundReady = _ => { };
+                long now = Second;
+                int number = random.Next(65536);
+                for (int i = 0; i < 4000; i++)
+                {
+                    now += random.Next((int)(2 * Ms));
+                    byte[] payload = new byte[random.Next(0, 60)];
+                    random.NextBytes(payload);
+                    if (payload.Length > 0) payload[0] = (byte)(payload[0] & 0xE0 | new[] { 1, 5, 7, 24, 28, 28, 28, random.Next(32) }[random.Next(8)]);
+                    number += random.Next(100) switch { 0 => random.Next(-40000, 40000), < 10 => random.Next(-20, 20), _ => 1 };
+                    byte[] p = Rtp(random.Next(10) switch { 0 => s_terms.Repair, 1 => s_terms.Audio, _ => s_terms.Video }, (ushort)number, (uint)i, random.Next(4) == 0, payload,
+                        random.Next(20) == 0 ? random.Next(16) : 0, random.Next(5) == 0 ? [0xBE, 0xDE, 0, (byte)random.Next(3), (byte)random.Next(256), (byte)random.Next(256), (byte)random.Next(256), 0] : null, random.Next(9) == 0 ? random.Next(256) : 0);
+                    for (int flips = random.Next(3) == 0 ? random.Next(1, 6) : 0; flips > 0; flips--) p[random.Next(p.Length)] = (byte)random.Next(256);
+                    receiver.OnPacket(random.Next(10) == 0 ? p.AsSpan(0, random.Next(p.Length)) : p, now);
+                    if (random.Next(3) == 0) receiver.Tick(now);
+                }
+                Assert.All(said, s => Assert.InRange(s.Length, 8, LinkCarrier.MaxPacket));
+                // The stream that follows is a sound one, a little ahead of anything that came.
+                int before = pictures.Count;
+                now += 100 * Second;
+                said.Clear();
+                receiver.Tick(now);
+                ushort highest = BinaryPrimitives.ReadUInt16BigEndian(said.First(s => s.Length >= 32 && s[0] == 0x81).AsSpan(18));
+                receiver.OnPacket(Rtp(s_terms.Video, (ushort)(highest + 1), 1, false, s_sps), now);
+                receiver.OnPacket(Rtp(s_terms.Video, (ushort)(highest + 2), 1, false, s_pps), now);
+                receiver.OnPacket(Rtp(s_terms.Video, (ushort)(highest + 3), 1, true, s_slice), now);
+                Assert.True(pictures.Count > before, "seed " + seed);
+                Assert.Equal(23, pictures[^1].Length);
+            }
+        }
+
+        /// <summary>Pictures come for a long time and none of them can be the first. What is kept does not grow, a key frame is asked for again and again, and it is shown.</summary>
+        [Fact]
+        public void WithoutAKeyPicture_ItGoesOnAsking()
+        {
+            var (receiver, pictures, said) = Alone();
+            long now = Second;
+            ushort n = 60_000;
+            for (int i = 0; i < 20_000; i++, now += Ms)
+            {
+                receiver.OnPacket(Rtp(s_terms.Video, n++, (uint)i, i % 5 == 4, [0x41, 1, 2]), now);
+                if (i % 5 == 0) receiver.Tick(now);
+            }
+            Assert.Empty(pictures);
+            Assert.InRange(said.Count(s => RtcpReader.Read(s, 0).KeyFrame), 65, 67);
+            Assert.InRange(said.Count(s => RtcpReader.Read(s, 0).Lost.Count > 0), 1, 10);      // the packets before the first one, until they were given up
+            receiver.OnPacket(Rtp(s_terms.Video, n++, 20_000, false, s_sps), now);
+            receiver.OnPacket(Rtp(s_terms.Video, n++, 20_000, true, s_slice), now);
+            receiver.OnPacket(Rtp(s_terms.Video, n++, 20_001, true, [0x41, 1]), now);
+            Assert.Equal(2, pictures.Count);
+        }
+
+        /// <summary>A packet is given up while a newer key picture is on its way. That one is waited for, and no other is asked for.</summary>
+        [Fact]
+        public void AKeyPictureOnItsWay_IsNotAskedForAgain()
+        {
+            var (receiver, pictures, said) = Alone();
+            void Packet(long ms, ushort n, bool marker, byte[] payload) => receiver.OnPacket(Rtp(s_terms.Video, n, 1, marker, payload), Second + ms * Ms);
+            Packet(0, 1, false, s_sps);
+            Packet(0, 2, true, s_slice);
+            for (long ms = 1000; ms < 1400; ms += 5)
+            {
+                if (ms == 1000) Packet(ms, 4, true, [0x41, 1]);        // 3 is lost for good
+                if (ms == 1240) { Packet(ms, 5, false, s_sps); Packet(ms, 7, true, s_slice); }
+                receiver.Tick(Second + ms * Ms);
+            }
+            Assert.Single(pictures);
+            Assert.DoesNotContain(said, s => RtcpReader.Read(s, 0).KeyFrame);
+            Packet(1400, 6, false, s_pps);
+            Assert.Equal(2, pictures.Count);
+        }
+
+        /// <summary>One packet is missing, and more come behind it than are remembered. A key frame is asked for at once and not after a quarter of a second.</summary>
+        [Fact]
+        public void MorePacketsThanAreRemembered_EndTheWait()
+        {
+            var (receiver, pictures, said) = Alone();
+            receiver.OnPacket(Rtp(s_terms.Video, 1, 1, false, s_sps), Second);
+            receiver.OnPacket(Rtp(s_terms.Video, 2, 1, true, s_slice), Second);
+            ushort n = 4;                                              // 3 is missing
+            for (; n < 3 + 4096; n++) receiver.OnPacket(Rtp(s_terms.Video, n, 2, true, [0x41, 1]), 2 * Second);
+            Assert.DoesNotContain(said, s => RtcpReader.Read(s, 0).KeyFrame);
+            receiver.OnPacket(Rtp(s_terms.Video, n++, 2, true, [0x41, 1]), 2 * Second);
+            Assert.True(RtcpReader.Read(said[^1], 0).KeyFrame);
+            Assert.Single(pictures);
+            receiver.OnPacket(Rtp(s_terms.Video, n++, 3, false, s_sps), 2 * Second);
+            receiver.OnPacket(Rtp(s_terms.Video, n++, 3, true, s_slice), 2 * Second);
+            Assert.Equal(2, pictures.Count);
+        }
+
+        /// <summary>The number that all packets share jumps. The lists tell of the last 4,096 and are not sent by the hundred.</summary>
+        [Fact]
+        public void AJumpOfTheSharedNumber_IsToldInPart()
+        {
+            var (receiver, _, said) = Alone();
+            byte[] Numbered(ushort shared) => [0xBE, 0xDE, 0, 1, 0x11, (byte)(shared >> 8), (byte)shared, 0];
+            receiver.OnPacket(Rtp(s_terms.Video, 1, 1, true, s_slice, extension: Numbered(10)), Second);
+            receiver.OnPacket(Rtp(s_terms.Video, 2, 1, true, s_slice, extension: Numbered(30_010)), Second);
+            receiver.Tick(2 * Second);
+            var lists = said.Select(s => RtcpReader.Read(s, 0).Arrivals).Where(a => a.Count > 0).ToList();
+            Assert.Equal(11, lists.Count);
+            Assert.Equal(4096, lists.Sum(l => l.Count));
+            Assert.Equal((30_010, true), (lists[^1][^1].Sequence, lists[^1][^1].Received));
+        }
+
+        /// <summary>A packet the link would never carry has no room here.</summary>
+        [Fact]
+        public void APacketOfAnImpossibleLength_IsDropped()
+        {
+            var (receiver, pictures, _) = Alone();
+            receiver.OnPacket(Rtp(s_terms.Video, 1, 1, true, [0x67, .. new byte[1188]]), Second);       // 1,201 bytes
+            receiver.OnPacket(Rtp(s_terms.Video, 1, 1, true, s_sps).AsSpan(0, 7), Second);
+            receiver.OnPacket(default, Second);
+            Assert.Equal(0, receiver.Numbers.Packets);
+            receiver.OnPacket(Rtp(s_terms.Video, 1, 1, true, [0x67, .. new byte[1187]]), Second);       // the largest there is
+            Assert.Equal(1192, Assert.Single(pictures).Length);
+        }
+
+        [Fact]
+        public void InventedReports_DoNoHarm()
+        {
+            var (receiver, pictures, _) = Alone();
+            var random = new Random(5);
+            for (int i = 0; i < 20_000; i++)
+            {
+                var b = new byte[random.Next(0, 120)];
+                random.NextBytes(b);
+                if (b.Length > 3) (b[0], b[1], b[2], b[3]) = ((byte)(0x80 | b[0] & 0x3F), (byte)(200 + random.Next(8)), 0, (byte)random.Next(12));
+                receiver.OnPacket(b, i * Ms);
+                receiver.Tick(i * Ms);
+            }
+            Assert.Empty(pictures);
+            receiver.OnPacket(Rtp(s_terms.Video, 5, 1, false, s_sps), 20_000 * Ms);
+            receiver.OnPacket(Rtp(s_terms.Video, 6, 1, true, s_slice), 20_000 * Ms);
+            Assert.Single(pictures);
+        }
+
+        /// <summary>A program without room for a picture asks for a key frame in the handler itself. What was ready behind that picture is not shown.</summary>
+        [Fact]
+        public void TheHandler_MayAskForAKeyFrame()
+        {
+            var (receiver, pictures, said) = Alone();
+            receiver.PictureReady = p =>
+            {
+                using (p) pictures.Add(p.Data.ToArray());
+                if (pictures.Count == 2) receiver.NeedKeyFrame(2 * Second);
+            };
+            void Packet(ushort n, bool marker, byte[] payload) => receiver.OnPacket(Rtp(s_terms.Video, n, 1, marker, payload), n < 3 ? Second : 2 * Second);
+            Packet(1, false, s_sps);
+            Packet(2, true, s_slice);
+            Packet(4, true, [0x41, 4]);
+            Packet(5, true, [0x41, 5]);
+            Packet(3, true, [0x41, 3]);                                // three pictures are whole at once
+            Assert.Equal(2, pictures.Count);
+            Assert.True(RtcpReader.Read(said[^1], 0).KeyFrame);
+            Packet(6, true, [0x41, 6]);
+            Assert.Equal(2, pictures.Count);
+            Packet(7, false, s_sps);
+            Packet(8, true, s_slice);
+            Packet(9, true, [0x41, 9]);
+            Assert.Equal(4, pictures.Count);
+        }
+
+        [Fact]
+        public void AClosedReceiver_SaysNothing()
+        {
+            var (receiver, pictures, said) = Alone();
+            receiver.OnPacket(Rtp(s_terms.Video, 5, 1, false, s_sps), 1);
+            said.Clear();
+            receiver.Close();
+            receiver.OnPacket(Rtp(s_terms.Video, 6, 1, true, s_slice), 1);
+            receiver.Tick(100 * Second);
+            receiver.NeedKeyFrame(200 * Second);
+            Assert.Empty(pictures);
+            Assert.Empty(said);
+        }
+
+        /// <summary>The memory of a picture goes back once, whoever disposes of it twice.</summary>
+        [Fact]
+        public void APicture_GivesItsMemoryBackOnce()
+        {
+            var a = new LinkPicture(System.Buffers.ArrayPool<byte>.Shared.Rent(5000), 5000, 1, true, 2);
+            Assert.Equal(5000, a.Data.Length);
+            a.Dispose();
+            a.Dispose();
+            Assert.Equal(0, a.Data.Length);
+            byte[] one = System.Buffers.ArrayPool<byte>.Shared.Rent(5000), two = System.Buffers.ArrayPool<byte>.Shared.Rent(5000);
+            Assert.NotSame(one, two);
+        }
+
+        // ─────────────────────────────────────────────
+        //  What is agreed in the talk
+        // ─────────────────────────────────────────────
+
+        private static System.Text.Json.JsonElement Json(string text) => System.Text.Json.JsonDocument.Parse(text).RootElement;
+
+        [Fact]
+        public void TheTerms_ReachTheOtherSide()
+        {
+            var terms = LinkTerms.New(200);
+            Assert.NotEqual(terms.Salt, LinkTerms.New(200).Salt);
+            Assert.Equal(3, new[] { terms.Video, terms.Repair, terms.Audio }.Distinct().Count());
+            var message = new System.Text.Json.Nodes.JsonObject { ["type"] = "allowed", ["pc"] = "Living Room", ["stream"] = terms.Write() };
+            var read = LinkTerms.Read(Json(message.ToJsonString())).Value;
+            Assert.Equal((terms.Slot, terms.Video, terms.Repair, terms.Audio), (read.Slot, read.Video, read.Repair, read.Audio));
+            Assert.Equal(terms.KeySalt(5), read.KeySalt(5));
+            Assert.NotEqual(terms.KeySalt(5), read.KeySalt(6));
+            // The talk's number in front, as it stands in the talk, then the streaming PC's bytes.
+            var number = (UInt128)0x0102030405060708 << 64 | 0x090A0B0C0D0E0F10;
+            Assert.Equal(Enumerable.Range(1, 16).Select(i => (byte)i).Concat(terms.Salt), terms.KeySalt(number));
+            var plan = read.Plan();
+            Assert.Equal((96, 97, 98), (plan.Video, plan.Repair, plan.Audio));
+            Assert.Equal((terms.Video, terms.Repair, terms.Audio), (plan.VideoSsrc, plan.RepairSsrc, plan.AudioSsrc));
+            Assert.Equal((new RtpExtensions(1, 0, 0, null), new RtpExtensions(1, 0, 0, null)), (plan.VideoExtensions, plan.AudioExtensions));
+        }
+
+        [Theory]
+        [InlineData("{}")]
+        [InlineData("{'stream':1}")]
+        [InlineData("{'stream':{}}")]
+        [InlineData("{'stream':{'slot':256,'salt':'AAAAAAAAAAAAAAAAAAAAAA==','video':1,'repair':2,'audio':3}}")]
+        [InlineData("{'stream':{'slot':'1','salt':'AAAAAAAAAAAAAAAAAAAAAA==','video':1,'repair':2,'audio':3}}")]
+        [InlineData("{'stream':{'slot':1,'salt':'AAAAAAAAAAAAAAAAAAAA','video':1,'repair':2,'audio':3}}")]
+        [InlineData("{'stream':{'slot':1,'salt':'AAAAAAAAAAAAAAAAAAAAAAAAAAAA','video':1,'repair':2,'audio':3}}")]
+        [InlineData("{'stream':{'slot':1,'salt':'*','video':1,'repair':2,'audio':3}}")]
+        [InlineData("{'stream':{'slot':1,'salt':7,'video':1,'repair':2,'audio':3}}")]
+        [InlineData("{'stream':{'slot':1,'salt':'AAAAAAAAAAAAAAAAAAAAAA==','video':1,'repair':1,'audio':3}}")]
+        [InlineData("{'stream':{'slot':1,'salt':'AAAAAAAAAAAAAAAAAAAAAA==','video':0,'repair':2,'audio':3}}")]
+        [InlineData("{'stream':{'slot':1,'salt':'AAAAAAAAAAAAAAAAAAAAAA==','video':-1,'repair':2,'audio':3}}")]
+        [InlineData("{'stream':{'slot':1,'salt':'AAAAAAAAAAAAAAAAAAAAAA==','video':4294967296,'repair':2,'audio':3}}")]
+        [InlineData("{'stream':{'slot':1,'salt':'AAAAAAAAAAAAAAAAAAAAAA==','video':1.5,'repair':2,'audio':3}}")]
+        [InlineData("{'stream':{'slot':1,'salt':'AAAAAAAAAAAAAAAAAAAAAA==','video':1,'repair':2}}")]
+        public void TermsThatMakeNoSense_AreNone(string message) => Assert.Null(LinkTerms.Read(Json(message.Replace('\'', '"'))));
+
+        [Fact]
+        public void AWish_IsReadWithCare()
+        {
+            LinkStreamWish? Read(string message) => LinkStreamWish.Read(Json(message.Replace('\'', '"')));
+            Assert.Equal(new LinkStreamWish(5, 1920, 1080, 59.94), Read("{'type':'ask','stream':{'slot':5,'width':1920,'height':1080,'rate':59.94}}"));
+            Assert.Equal(new LinkStreamWish(0, 800, 600, 0), Read("{'type':'view','stream':{'width':800,'height':600}}"));
+            Assert.Equal(new LinkStreamWish(0, 800, 600, 0), Read("{'stream':{'width':800,'height':600,'rate':'60'}}"));
+            Assert.Equal(new LinkStreamWish(0, 800, 600, 0), Read("{'stream':{'width':800,'height':600,'rate':-60}}"));
+            foreach (string bad in new[]
+            {
+                "{}", "[]", "1", "{'type':'ask'}", "{'stream':null}", "{'stream':{}}", "{'stream':{'width':800}}", "{'stream':{'width':0,'height':600}}",
+                "{'stream':{'width':800,'height':16385}}", "{'stream':{'width':800,'height':1e99}}", "{'stream':{'slot':-1,'width':800,'height':600}}",
+                "{'stream':{'slot':256,'width':800,'height':600}}", "{'stream':{'slot':1.5,'width':800,'height':600}}", "{'stream':{'width':'800','height':600}}",
+            }) Assert.Null(Read(bad));
+        }
+
+        /// <summary>The report of the watching side, read back by the sender's reader and by hand.</summary>
+        [Fact]
+        public void AReceiversReport_IsLaidOutByTheStandard()
+        {
+            var b = new byte[40];
+            Assert.Equal(8, RtcpWriter.ReceiverReport(b, 0x01020304));
+            Assert.Equal(Convert.FromHexString("80C9000101020304"), b[..8]);
+            Assert.Equal(32, RtcpWriter.ReceiverReport(b, 1, new ReceptionReport(0x0A0B0C0D, 128, -2, 0x00010203, 0x11223344, 0x55667788)));
+            Assert.Equal(Convert.FromHexString("81C90007" + "00000001" + "0A0B0C0D" + "80FFFFFE" + "00010203" + "00000000" + "11223344" + "55667788"), b[..32]);
+            var read = Assert.Single(RtcpReader.Read(b.AsSpan(0, 32), 0).Reports);
+            Assert.Equal((0x0A0B0C0Du, 0.5), (read.Ssrc, read.Loss));
+            RtcpWriter.ReceiverReport(b, 1, new ReceptionReport(1, 255, int.MaxValue, 0, 0, 0));
+            Assert.Equal(0xFF7FFFFF, BinaryPrimitives.ReadUInt32BigEndian(b.AsSpan(12)));
+        }
+    }
+}

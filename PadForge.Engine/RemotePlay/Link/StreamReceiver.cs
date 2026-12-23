@@ -1,0 +1,571 @@
+using System.Buffers;
+using System.Buffers.Binary;
+using PadForge.Engine.RemotePlay.Media;
+
+namespace PadForge.Engine.RemotePlay.Link;
+
+/// <summary>
+/// The receiving half of a stream: plain RTP in, whole pictures and Opus
+/// packets out, RTCP back. It does what a browser's receiver does for the
+/// same sender (<see cref="MediaSender"/>).
+///
+/// <para>It has no thread and no socket. The network thread gives it the
+/// packets, and whoever shows the picture calls <see cref="Tick"/> every
+/// 5 ms. One lock covers both, and the handlers are called under it, so they
+/// put what they get into a queue and return.</para>
+///
+/// <para>No picture waits here for an even pace. Each one goes out as soon as
+/// it and all before it are whole. The bytes come from another PC, so every
+/// length is checked before anything is copied.</para>
+/// </summary>
+internal sealed class StreamReceiver
+{
+    /// <summary>Packets that are remembered: 5 MB, or 0.8 s at 50 Mbit/s. A power of two.</summary>
+    private const int Slots = 4096;
+    private const int MostMissing = 512;
+    private const int MostPicture = 4 << 20;
+    /// <summary>How many packets may have gone out before the first one that came. Asking for them costs one request, and a new key frame a third of a second.</summary>
+    private const int BeforeTheFirst = 16;
+
+    /// <summary>A round trip nobody has measured yet (libwebrtc's nack_requester.cc begins with 100 ms).</summary>
+    private const long UnknownTrip = 50 * MediaClock.Millisecond;
+    private const long LeastPatience = 5 * MediaClock.Millisecond;
+    /// <summary>A packet that is missing for so long is given up. The pictures after it build on it, so none is shown before a key frame.</summary>
+    private const long GiveUpAfter = 250 * MediaClock.Millisecond;
+    /// <summary>The sender takes two requests within this time for one.</summary>
+    private const long KeyFrameInterval = 300 * MediaClock.Millisecond;
+    /// <summary>A browser sends its arrival list every 50 to 250 ms (libwebrtc transport_sequence_number_feedback_generator.cc).</summary>
+    private const long ListInterval = 50 * MediaClock.Millisecond;
+    /// <summary>While nothing comes, a report still tells the streaming PC that somebody watches.</summary>
+    private const long QuietInterval = 250 * MediaClock.Millisecond;
+
+    private const int MostInOneList = 400;                             // 116 bytes of marks and 800 of times at most
+    private const int MostInOneRequest = 199;
+    private const uint Self = 1;                                       // the number of this side in RTCP. It sends no stream, so any will do.
+    private const byte RtpFeedback = 205, PayloadFeedback = 206;
+
+    private struct Slot { public long Number; public int Length; public uint Timestamp; public bool Marker; }
+    private struct Miss { public long Number, Since, Next, Asked; public int Times; }
+
+    private readonly object _gate = new();
+    private readonly uint _video, _repair, _audio;
+    private readonly byte _runningId;
+    private readonly Action<byte[], int> _sendRtcp;
+    private readonly byte[] _out = new byte[LinkCarrier.MaxPacket + IRtpPath.Tail];
+    private bool _closed;
+
+    // The picture's packets, by sequence number.
+    private readonly Slot[] _slots = new Slot[Slots];
+    private readonly byte[] _bytes = new byte[Slots * LinkCarrier.MaxPacket];
+    private long _first, _highest = -1;
+    /// <summary>Where the next picture begins, and the first packet from there on that is not known to be there.</summary>
+    private long _next, _upTo;
+    /// <summary>The same for the newest key picture, or -1.</summary>
+    private long _key = -1, _keyUpTo;
+    private bool _needKey = true;
+    private long _highestAt, _endAsked, _keyAsked;
+
+    // The packets that are missing, in the order of their numbers.
+    private readonly Miss[] _missing = new Miss[MostMissing];
+    private int _missingCount;
+    private double _trip = -1, _tripVariation;
+
+    // When packets came, by the number that all streams share.
+    private readonly (long Number, uint Time)[] _arrivals = new (long, uint)[Slots];
+    private readonly PacketArrival[] _list = new PacketArrival[MostInOneList];
+    private long _runNext, _runHighest = -1;
+    private byte _listNumber;
+
+    private long _nextList, _nextQuiet;
+    private long _came, _reportedExpected, _reportedCame, _lastReportAt;
+    private uint _lastReport;
+
+    private long _packets, _byteCount, _pictures, _lost, _repaired, _keyFramesAsked;
+
+    /// <summary>One whole picture, in order.</summary>
+    public Action<LinkPicture> PictureReady;
+    /// <summary>One packet of sound, as it came.</summary>
+    public Action<LinkSound> SoundReady;
+
+    /// <param name="sendRtcp">Sends one compound RTCP packet to the streaming PC. It may change the bytes.</param>
+    public StreamReceiver(MediaPlan plan, Action<byte[], int> sendRtcp, long now)
+    {
+        _video = plan.VideoSsrc;
+        _repair = plan.RepairSsrc;
+        _audio = plan.AudioSsrc;
+        _runningId = plan.VideoExtensions.Sequence;
+        _sendRtcp = sendRtcp;
+        _keyAsked = now;
+        for (int i = 0; i < Slots; i++) _slots[i].Number = _arrivals[i].Number = -1;
+    }
+
+    public LinkWatchNumbers Numbers
+    {
+        get { lock (_gate) return new(_trip < 0 ? -1 : (long)_trip, _packets, _byteCount, _pictures, _lost, _repaired, _keyFramesAsked); }
+    }
+
+    /// <summary>Takes one plain RTP packet or compound RTCP packet.</summary>
+    public void OnPacket(ReadOnlySpan<byte> p, long now)
+    {
+        if (p.Length is < 8 or > LinkCarrier.MaxPacket || p[0] >> 6 != 2) return;
+        lock (_gate)
+        {
+            if (_closed) return;
+            _packets++;
+            _byteCount += p.Length;
+            if ((p[1] & 0x7F) is >= 64 and <= 95) OnRtcp(p, now);      // RFC 5761 4
+            else OnRtp(p, now);
+        }
+    }
+
+    /// <summary>Every 5 ms: asks again for what is still missing, and reports what came.</summary>
+    public void Tick(long now)
+    {
+        lock (_gate)
+        {
+            if (_closed) return;
+            GiveUp(now);
+            AskForMissing(now);
+            AskForTheEnd(now);
+            if (_needKey) AskForKey(now);
+            Report(now);
+        }
+    }
+
+    /// <summary>The decoder has to start anew. Nothing goes out before the next key frame.</summary>
+    public void NeedKeyFrame(long now)
+    {
+        lock (_gate)
+        {
+            if (_closed) return;
+            _needKey = true;
+            AskForKey(now);
+        }
+    }
+
+    /// <summary>No handler is called once this has returned.</summary>
+    public void Close()
+    {
+        lock (_gate)
+        {
+            _closed = true;
+            PictureReady = null;
+            SoundReady = null;
+        }
+    }
+
+    private void OnRtp(ReadOnlySpan<byte> p, long now)
+    {
+        if (p.Length < 12) return;
+        int header = 12 + 4 * (p[0] & 15), end = p.Length;
+        if ((p[0] & 0x20) != 0) end -= p[^1];                          // padding, and its last byte says how much (RFC 3550 5.1)
+        if ((p[0] & 0x10) != 0)
+        {
+            if (end < header + 4) return;
+            int body = header + 4, length = 4 * BinaryPrimitives.ReadUInt16BigEndian(p[(header + 2)..]);
+            if (end < body + length) return;
+            if (BinaryPrimitives.ReadUInt16BigEndian(p[header..]) == 0xBEDE) NoteArrival(p.Slice(body, length), now);
+            header = body + length;
+        }
+        if (end < header) return;
+        var payload = p[header..end];
+        ushort sequence = BinaryPrimitives.ReadUInt16BigEndian(p[2..]);
+        uint timestamp = BinaryPrimitives.ReadUInt32BigEndian(p[4..]), ssrc = BinaryPrimitives.ReadUInt32BigEndian(p[8..]);
+        bool marker = (p[1] & 0x80) != 0;
+        if (ssrc == _video) OnVideo(payload, sequence, timestamp, marker, false, now);
+        // A repair has the lost packet's number in front of its payload (RFC 4588 4).
+        else if (ssrc == _repair && payload.Length >= 2) OnVideo(payload[2..], BinaryPrimitives.ReadUInt16BigEndian(payload), timestamp, marker, true, now);
+        else if (ssrc == _audio && payload.Length > 0) SoundReady?.Invoke(new LinkSound(sequence, timestamp, payload.ToArray()));
+    }
+
+    /// <summary>Notes when the packet with this running number came (one-byte extensions, RFC 8285 4.2).</summary>
+    private void NoteArrival(ReadOnlySpan<byte> extensions, long now)
+    {
+        for (int at = 0; at < extensions.Length;)
+        {
+            if (extensions[at] == 0) { at++; continue; }
+            int id = extensions[at] >> 4, length = (extensions[at] & 15) + 1;
+            if (id == _runningId && length == 2 && at + 3 <= extensions.Length)
+            {
+                long n = Extend(_runHighest, BinaryPrimitives.ReadUInt16BigEndian(extensions[(at + 1)..]));
+                if (_runHighest < 0) _runNext = n;
+                _runHighest = Math.Max(_runHighest, n);
+                _arrivals[n & Slots - 1] = (n, (uint)(now / 2500));    // in units of 250 microseconds
+                return;
+            }
+            at += 1 + length;
+        }
+    }
+
+    /// <summary>A sequence number with the count of its wraps in front of its 16 bits. The count begins at 1, so nothing falls below 0.</summary>
+    private static long Extend(long highest, ushort number)
+    {
+        if (highest < 0) return 0x10000 + number;
+        long n = highest & ~0xFFFFL | number;
+        return n - highest > 0x8000 ? n - 0x10000 : highest - n > 0x8000 ? n + 0x10000 : n;
+    }
+
+    private ref Slot SlotOf(long n) => ref _slots[n & Slots - 1];
+    private Span<byte> BytesOf(long n) => _bytes.AsSpan((int)(n & Slots - 1) * LinkCarrier.MaxPacket, SlotOf(n).Length);
+
+    private void OnVideo(ReadOnlySpan<byte> payload, ushort sequence, uint timestamp, bool marker, bool repair, long now)
+    {
+        long n = Extend(_highest, sequence);
+        bool startsKey = StartsKey(payload);
+        if (_highest < 0)
+        {
+            _first = _next = _upTo = n;
+            _highest = n - 1;
+            _keyAsked = now;                                           // a stream begins with a key frame, so the first request can wait
+            if (!startsKey)
+            {
+                _next = _upTo = n - BeforeTheFirst;
+                for (long before = _next; before < n; before++) AddMissing(before, now);
+            }
+        }
+        if (!repair && n >= _first) _came++;
+        if (n < _next || SlotOf(n).Number == n) return;                // too late, or the second copy
+
+        int at = FindMissing(n);
+        if (at >= 0)
+        {
+            if (n < _first) _lost += repair ? 1 : 0;
+            else if (!repair) _lost--;                                 // it was only overtaken
+            if (repair)
+            {
+                _repaired++;
+                if (_missing[at].Times == 1) Learn(now - _missing[at].Asked);     // asked for once, so this answers that request
+            }
+            RemoveMissing(at);
+        }
+        else if (n > _highest)
+        {
+            long gap = n - _highest - 1;
+            _lost += gap;
+            if (_missingCount + gap > MostMissing || n - _next >= Slots)
+            {
+                // More is missing than can be asked for. It goes on with the next key frame.
+                _needKey = true;
+                MoveTo(n);
+            }
+            else for (long lost = n - gap; lost < n; lost++) AddMissing(lost, now);
+            _highest = n;
+            _highestAt = now;
+            _endAsked = 0;
+        }
+
+        SlotOf(n) = new Slot { Number = n, Length = payload.Length, Timestamp = timestamp, Marker = marker };
+        payload.CopyTo(BytesOf(n));
+        if (startsKey && n > _key) _key = _keyUpTo = n;
+        if (_needKey && !KeyStartsAt(_next))
+        {
+            // Without a key frame nothing in front of the next one is of use.
+            if (_key > _next) MoveTo(_key);
+            else if (_highest - _next >= Slots / 2) MoveTo(_highest - Slots / 4);
+        }
+
+        Deliver(now);
+        GiveUp(now);
+        AskForMissing(now);
+        if (_needKey) AskForKey(now);
+    }
+
+    /// <summary>A key picture begins with its sequence parameter set, alone or first in a STAP-A.</summary>
+    private static bool StartsKey(ReadOnlySpan<byte> payload)
+        => payload.Length > 0 && ((payload[0] & 31) == 7 || (payload[0] & 31) == 24 && payload.Length > 3 && (payload[3] & 31) == 7);
+
+    private bool KeyStartsAt(long n) => SlotOf(n).Number == n && StartsKey(BytesOf(n));
+
+    /// <summary>Forgets everything in front of this packet.</summary>
+    private void MoveTo(long n)
+    {
+        _next = n;
+        _upTo = Math.Max(_upTo, n);
+        int gone = 0;
+        while (gone < _missingCount && _missing[gone].Number < n) gone++;
+        _missingCount -= gone;
+        if (gone > 0) Array.Copy(_missing, gone, _missing, 0, _missingCount);
+    }
+
+    /// <summary>Goes on over the packets that are there, up to the end of the picture. False when one is missing.</summary>
+    private bool IsWhole(ref long upTo)
+    {
+        for (; ; upTo++)
+        {
+            ref var s = ref SlotOf(upTo);
+            if (s.Number != upTo) return false;
+            if (s.Marker) return true;
+        }
+    }
+
+    private void Deliver(long now)
+    {
+        while (true)
+        {
+            if (!IsWhole(ref _upTo))
+            {
+                // A newer key picture that is whole ends the wait for an older one that is not.
+                if (_key <= _next || !IsWhole(ref _keyUpTo)) return;
+                MoveTo(_key);
+                _upTo = _keyUpTo;
+            }
+            long from = _next, to = _upTo;
+            _next = _upTo = to + 1;
+            bool key = KeyStartsAt(from);
+            if (_needKey && !key) continue;
+            var picture = Join(from, to, key, now);
+            _needKey = picture == null;
+            if (picture == null) continue;
+            _pictures++;
+            if (PictureReady is { } ready) ready(picture);
+            else picture.Dispose();
+        }
+    }
+
+    /// <summary>Puts the packets of one picture together. Null when they do not fit together, which no loss can cause.</summary>
+    private LinkPicture Join(long from, long to, bool key, long now)
+    {
+        var count = new Units(default);
+        if (!Join(from, to, ref count) || count.Length is 0 or > MostPicture) return null;
+        byte[] data = ArrayPool<byte>.Shared.Rent(count.Length);
+        var units = new Units(data);
+        Join(from, to, ref units);
+        return new LinkPicture(data, units.Length, SlotOf(from).Timestamp, key, now);
+    }
+
+    private bool Join(long from, long to, ref Units units)
+    {
+        bool open = false;                                             // a unit that came in pieces is not finished
+        for (long n = from; n <= to; n++)
+        {
+            ReadOnlySpan<byte> p = BytesOf(n);
+            if (p.Length == 0) continue;
+            int type = p[0] & 31;
+            bool piece = type == 28 && p.Length >= 2;                  // FU-A, RFC 6184 5.8
+            if (open != (piece && (p[1] & 0x80) == 0)) return false;
+            if (type is >= 1 and <= 23) units.Add(p);                  // a single NAL unit, 5.6
+            else if (piece)
+            {
+                if (!open) units.Add([(byte)(p[0] & 0xE0 | p[1] & 31)]);
+                units.Continue(p[2..]);
+                open = (p[1] & 0x40) == 0;
+            }
+            else if (type == 24)                                       // STAP-A, 5.7.1
+            {
+                for (int at = 1; at < p.Length;)
+                {
+                    int length = at + 2 <= p.Length ? BinaryPrimitives.ReadUInt16BigEndian(p[at..]) : 0;
+                    at += 2;
+                    if (length == 0 || at + length > p.Length) return false;
+                    units.Add(p.Slice(at, length));
+                    at += length;
+                }
+            }
+            else return false;
+        }
+        return !open;
+    }
+
+    /// <summary>NAL units one behind the other, each with a start code of four bytes. Without a place to put them it only counts.</summary>
+    private ref struct Units(Span<byte> into)
+    {
+        private readonly Span<byte> _into = into;
+        public int Length;
+
+        public void Add(scoped ReadOnlySpan<byte> unit)
+        {
+            Continue([0, 0, 0, 1]);
+            Continue(unit);
+        }
+
+        public void Continue(scoped ReadOnlySpan<byte> bytes)
+        {
+            if (_into.Length > 0) bytes.CopyTo(_into[Length..]);
+            Length += bytes.Length;
+        }
+    }
+
+    private void AddMissing(long n, long now) => _missing[_missingCount++] = new Miss { Number = n, Since = now, Next = now };
+
+    private int FindMissing(long n)
+    {
+        int low = 0, high = _missingCount - 1;
+        while (low <= high)
+        {
+            int middle = low + high >> 1;
+            long number = _missing[middle].Number;
+            if (number == n) return middle;
+            if (number < n) low = middle + 1; else high = middle - 1;
+        }
+        return -1;
+    }
+
+    private void RemoveMissing(int at) => Array.Copy(_missing, at + 1, _missing, at, --_missingCount - at);
+
+    /// <summary>How long an answer may take before the question goes out again: the round trip and four times its variation (RFC 6298 2.3).</summary>
+    private long Patience => _trip < 0 ? UnknownTrip : (long)(_trip + Math.Max(4 * _tripVariation, LeastPatience));
+
+    private void Learn(long trip)
+    {
+        if (_trip < 0) { _trip = trip; _tripVariation = trip / 2.0; return; }
+        _tripVariation += (Math.Abs(trip - _trip) - _tripVariation) / 4;
+        _trip += (trip - _trip) / 8;
+    }
+
+    /// <summary>Stops waiting for what has been missing for too long, and for everything that builds on it.</summary>
+    private void GiveUp(long now)
+    {
+        while (_missingCount > 0 && now - _missing[0].Since > GiveUpAfter)
+        {
+            long lost = _missing[0].Number;
+            _needKey = true;
+            MoveTo(_key > lost ? _key : lost + 1);
+        }
+        if (_highest < _next || SlotOf(_highest).Marker || now - _highestAt <= GiveUpAfter) return;
+        _needKey = true;                                               // the end of a picture never came
+        MoveTo(_highest + 1);
+    }
+
+    /// <summary>Asks for the packets that are missing (generic NACK, RFC 4585 6.2.1): at once when a later one shows the gap, and again when no answer came.</summary>
+    private void AskForMissing(long now)
+    {
+        var body = _out.AsSpan(20);
+        int entries = 0;
+        long first = 0;
+        int more = 0;
+        for (int i = 0; i < _missingCount; i++)
+        {
+            ref var miss = ref _missing[i];
+            if (now < miss.Next) continue;
+            if (entries > 0 && miss.Number - first <= 16) more |= 1 << (int)(miss.Number - first - 1);
+            else
+            {
+                if (entries == MostInOneRequest) break;                // the others are due at the next tick
+                entries++;
+                first = miss.Number;
+                more = 0;
+            }
+            BinaryPrimitives.WriteUInt16BigEndian(body[(4 * entries - 4)..], (ushort)first);
+            BinaryPrimitives.WriteUInt16BigEndian(body[(4 * entries - 2)..], (ushort)more);
+            miss.Asked = now;
+            miss.Next = now + Patience;
+            miss.Times++;
+        }
+        if (entries > 0) Request(RtpFeedback, 1, 4 * entries);
+    }
+
+    /// <summary>
+    /// A picture stopped before its last packet. The next picture would show
+    /// the gap, and that is 17 ms away. So this asks for the next three
+    /// packets as soon as nothing came for 5 ms. The sender leaves out
+    /// numbers it has not sent yet.
+    /// </summary>
+    private void AskForTheEnd(long now)
+    {
+        if (_highest < _next || SlotOf(_highest).Marker || _needKey && !KeyStartsAt(_next)) return;
+        if (now - _highestAt < LeastPatience + (long)(2 * _tripVariation) || _endAsked != 0 && now - _endAsked < Patience) return;
+        _endAsked = now;
+        BinaryPrimitives.WriteUInt16BigEndian(_out.AsSpan(20), (ushort)(_highest + 1));
+        BinaryPrimitives.WriteUInt16BigEndian(_out.AsSpan(22), 3);
+        Request(RtpFeedback, 1, 4);
+    }
+
+    /// <summary>Asks for a key frame (picture loss indication, RFC 4585 6.3.1), again after a while in case the request or the picture got lost.</summary>
+    private void AskForKey(long now)
+    {
+        if (KeyStartsAt(_next)) return;                                // one is on its way, and its gaps are asked for
+        long wait = _highest < 0 ? MediaClock.Second : Math.Max(KeyFrameInterval, (long)(2 * _trip));
+        if (now - _keyAsked < wait) return;
+        _keyAsked = now;
+        _keyFramesAsked++;
+        Request(PayloadFeedback, 1, 0);
+    }
+
+    /// <summary>Sends one feedback message about the picture (RFC 4585 6.1). Its body is in the buffer already, behind the 20 bytes written here.</summary>
+    private void Request(byte type, int format, int body)
+    {
+        var b = _out.AsSpan(RtcpWriter.ReceiverReport(_out, Self));
+        b[0] = (byte)(0x80 | format);
+        b[1] = type;
+        BinaryPrimitives.WriteUInt16BigEndian(b[2..], (ushort)(2 + body / 4));
+        BinaryPrimitives.WriteUInt32BigEndian(b[4..], Self);
+        BinaryPrimitives.WriteUInt32BigEndian(b[8..], _video);
+        _sendRtcp(_out, 20 + body);
+    }
+
+    /// <summary>What came, every 50 ms while packets arrive, and a sign of life four times a second while none do.</summary>
+    private void Report(long now)
+    {
+        bool arrived = _runNext <= _runHighest;
+        if (now < (arrived ? _nextList : _nextQuiet)) return;
+        _nextList = now + ListInterval;
+        _nextQuiet = now + QuietInterval;
+        _runNext = Math.Max(_runNext, _runHighest - Slots + 1);        // what is older is not remembered
+        do
+        {
+            int o = _highest < 0 ? RtcpWriter.ReceiverReport(_out, Self) : RtcpWriter.ReceiverReport(_out, Self, AboutThePicture(now));
+            o += WriteClock(_out.AsSpan(o), now);
+            if (arrived)
+            {
+                int n = 0;
+                for (; n < MostInOneList && _runNext <= _runHighest; n++, _runNext++)
+                {
+                    var (number, time) = _arrivals[_runNext & Slots - 1];
+                    _list[n] = new PacketArrival((ushort)_runNext, number == _runNext, time);
+                }
+                o += TransportFeedback.Write(_out.AsSpan(o), Self, _video, _listNumber++, _list.AsSpan(0, n));
+            }
+            _sendRtcp(_out, o);
+        }
+        while (_runNext <= _runHighest);
+    }
+
+    private ReceptionReport AboutThePicture(long now)
+    {
+        long expected = _highest - _first + 1;
+        long newly = expected - _reportedExpected, lost = newly - (_came - _reportedCame);
+        _reportedExpected = expected;
+        _reportedCame = _came;
+        return new ReceptionReport(_video, (byte)(lost <= 0 ? 0 : Math.Min(255, lost * 256 / newly)), (int)(expected - _came), (uint)(_highest - 0x10000),
+            _lastReport, _lastReport == 0 ? 0 : (uint)((now - _lastReportAt) * 65536 / MediaClock.Second));
+    }
+
+    /// <summary>This side's clock (receiver reference time, RFC 3611 4.4). The sender gives it back at once, so the round trip is known before the first packet is lost.</summary>
+    private static int WriteClock(Span<byte> b, long now)
+    {
+        BinaryPrimitives.WriteUInt32BigEndian(b, 0x80CF0004);
+        BinaryPrimitives.WriteUInt32BigEndian(b[4..], Self);
+        BinaryPrimitives.WriteUInt32BigEndian(b[8..], 0x04000002);
+        BinaryPrimitives.WriteUInt64BigEndian(b[12..], MediaClock.Ntp(now));
+        return 20;
+    }
+
+    private void OnRtcp(ReadOnlySpan<byte> compound, long now)
+    {
+        while (compound.Length >= 8)
+        {
+            int length = 4 + 4 * BinaryPrimitives.ReadUInt16BigEndian(compound[2..]);
+            if (compound[0] >> 6 != 2 || length > compound.Length) return;
+            var p = compound[..length];
+            if (p[1] == 200 && length >= 28 && BinaryPrimitives.ReadUInt32BigEndian(p[4..]) == _video)
+            {
+                _lastReport = BinaryPrimitives.ReadUInt32BigEndian(p[10..]);         // the middle of the NTP time, for the next report (RFC 3550 6.4.1)
+                _lastReportAt = now;
+            }
+            else if (p[1] == 207) ReadClock(p, now);
+            compound = compound[length..];
+        }
+    }
+
+    /// <summary>This side's own clock on its way back (DLRR, RFC 3611 4.5).</summary>
+    private void ReadClock(ReadOnlySpan<byte> p, long now)
+    {
+        for (int o = 8; o + 16 <= p.Length; o += 4 + 4 * BinaryPrimitives.ReadUInt16BigEndian(p[(o + 2)..]))
+        {
+            if (p[o] != 5 || BinaryPrimitives.ReadUInt32BigEndian(p[(o + 4)..]) != Self) continue;
+            uint sent = BinaryPrimitives.ReadUInt32BigEndian(p[(o + 8)..]), held = BinaryPrimitives.ReadUInt32BigEndian(p[(o + 12)..]);
+            long trip = (int)(MediaClock.NtpMiddle(now) - sent - held) * MediaClock.Second / 65536;
+            if (trip >= 0 && trip < 10 * MediaClock.Second) Learn(trip);
+        }
+    }
+}

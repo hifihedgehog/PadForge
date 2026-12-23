@@ -31,6 +31,12 @@ namespace PadForge.Engine.RemoteLink
                        // must perform simultaneously is trivially synchronized.
                        // Payload: [0] count, then per candidate: [len][addr][port BE].
         Assignments = 9, // consent-gated assignment queries and edits for a paired PC
+        RemotePlay = 10, // the talk about watching this PC: ask, allow, end (LinkTalks). Goes
+                       // only to a peer whose capability bytes name Remote Play.
+        // 12 must stay unused. With epoch 1 its first byte is 0xC1, which the receive loop
+        // takes for a handshake's acknowledgement, as 0xC0 to 0xC5 belong to the control lanes.
+        Stream = 13,   // one packet of picture, sound or feedback. LinkCarrier seals it under a
+                       // key of its own, so this class never opens one.
     }
 
     /// <summary>

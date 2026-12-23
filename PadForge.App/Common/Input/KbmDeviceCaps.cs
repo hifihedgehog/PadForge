@@ -80,6 +80,17 @@ namespace PadForge.Common.Input
         /// (Consumer AC Pan, usage 0x238).</summary>
         public bool HasPan { get; private set; }
 
+        /// <summary>What one mouse report carries of a value: its field's
+        /// range, and whether the field reports a change.</summary>
+        internal sealed record MotionField(int Min, int Max, bool Relative);
+
+        /// <summary>The fields of the pointer's X and Y, the wheel and the
+        /// tilt, each null where the mouse collection has none.</summary>
+        public MotionField X { get; private set; }
+        public MotionField Y { get; private set; }
+        public MotionField Wheel { get; private set; }
+        public MotionField Pan { get; private set; }
+
         /// <summary>The highest Windows mouse button the device reaches, 0 to
         /// 5.</summary>
         public int MouseButtonCount
@@ -157,12 +168,27 @@ namespace PadForge.Common.Input
                                 caps._mouseButtons[id - 1] = true;
                                 caps.HasMouse = true;
                             }
-                            else if (page == PageGenericDesktop && (id == 0x30 || id == 0x31))
+                            // The packer writes the first field of each value.
+                            else if (page == PageGenericDesktop && id == 0x30)
+                            {
+                                caps.X ??= f.Motion;
                                 caps.HasMouse = true;
+                            }
+                            else if (page == PageGenericDesktop && id == 0x31)
+                            {
+                                caps.Y ??= f.Motion;
+                                caps.HasMouse = true;
+                            }
                             else if (page == PageGenericDesktop && id == 0x38)
+                            {
+                                caps.Wheel ??= f.Motion;
                                 caps.HasWheel = caps.HasMouse = true;
+                            }
                             else if (page == PageConsumer && id == 0x238)
+                            {
+                                caps.Pan ??= f.Motion;
                                 caps.HasPan = caps.HasMouse = true;
+                            }
                         }
                     }
                 }
@@ -289,9 +315,11 @@ namespace PadForge.Common.Input
             public Kind Kind;
             public int Count;
             public int LogicalMin, LogicalMax;
-            public bool Constant, Variable;
+            public bool Constant, Variable, Relative;
             public int Collection = -1;
             public UsageRange[] Usages = Array.Empty<UsageRange>();
+
+            public MotionField Motion => new(LogicalMin, LogicalMax, Relative);
 
             /// <summary>Element <paramref name="i"/>'s usage. Elements past the
             /// list take its last usage (HID 1.11, 6.2.2.8).</summary>
@@ -525,6 +553,7 @@ namespace PadForge.Common.Input
                     LogicalMax = logicalMax,
                     Constant = (flags & 0x01) != 0,
                     Variable = (flags & 0x02) != 0,
+                    Relative = (flags & 0x04) != 0,
                     Collection = tlc,
                     Usages = usages,
                 });

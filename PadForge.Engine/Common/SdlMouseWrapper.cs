@@ -186,6 +186,10 @@ namespace PadForge.Engine
             RawInputListener.GetMouseButtons(_rawInputHandle, _mouseButtonBuffer);
             // The buttons the low-level mouse hook holds back.
             InputHookManager.MergeHookedMouseState(_mouseButtonBuffer, 5);
+            // The hook sees no mouse PadForge reads without Windows, so what
+            // those hold goes in again on the merged row, as on a keyboard's.
+            if (_rawInputHandle == RawInputListener.AggregateMouseHandle)
+                MergedInput.AddButtons(_mouseButtonBuffer, 5);
             state.Buttons[0] = _mouseButtonBuffer[0]; // Left
             state.Buttons[1] = _mouseButtonBuffer[1]; // Middle
             state.Buttons[2] = _mouseButtonBuffer[2]; // Right

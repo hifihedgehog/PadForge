@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using PadForge.Engine;
 using PadForge.Engine.Common;
 using Xunit;
@@ -67,6 +69,63 @@ namespace PadForge.Tests
                 two.Leave();
             }
             Assert.DoesNotContain(true, AllMice.Read().Buttons);
+        }
+
+        /// <summary>A key or button the hook holds back is read from the
+        /// hook, which sees no device PadForge reads without Windows. What
+        /// those hold stays down on "All Keyboards" and "All Mice" once the
+        /// hook has eaten one of another device's. Before, it read released
+        /// from then on.</summary>
+        [Fact]
+        public void WhatAMemberHolds_StaysDown_OnceTheHookHasEatenOne()
+        {
+            const int VkA = 0x41, VkB = 0x42, Left = 0, Right = 2;
+            var allKeyboards = new SdlKeyboardWrapper();
+            allKeyboards.Open(new RawInputListener.DeviceInfo
+            {
+                Handle = RawInputListener.AggregateKeyboardHandle, Name = "All Keyboards (Merged)", DevicePath = "aggregate://keyboards",
+            });
+            var allMice = new SdlMouseWrapper();
+            allMice.UpdateHandle(RawInputListener.AggregateMouseHandle);
+            var keys = new bool[256];
+            var keyboard = MergedInput.Keyboard(keys);
+            var mouse = MergedInput.Mouse();
+
+            using var hook = new InputHookManager();         // no hook starts in the test host
+            bool paused = InputHookManager.ConsumePaused;
+            InputHookManager.ConsumePaused = false;          // as while the engine evaluates
+            hook.SetSuppressedKeys(new HashSet<int> { VkA, VkB });
+            hook.SetSuppressedMouseButtons(new HashSet<int> { Left, Right });
+            keyboard.Join();
+            mouse.Join();
+            try
+            {
+                keys[VkA] = true;
+                mouse.Report(0, 0, 0, 0, 0x01);
+                foreach (bool down in new[] { true, false })
+                {
+                    Assert.True(InputHookManager.HandleKeyboardEvent(VkB, 0x30, 0, IntPtr.Zero, down));
+                    Assert.True(InputHookManager.HandleMouseButton(Right, down, IntPtr.Zero, 0));
+                }
+                Assert.True(allKeyboards.GetCurrentState().Buttons[VkA]);
+                Assert.False(allKeyboards.GetCurrentState().Buttons[VkB]);
+                Assert.True(allMice.GetCurrentState().Buttons[Left]);
+                Assert.False(allMice.GetCurrentState().Buttons[Right]);
+
+                // Let go, they read released.
+                keys[VkA] = false;
+                mouse.Report(0, 0, 0, 0, 0);
+                Assert.False(allKeyboards.GetCurrentState().Buttons[VkA]);
+                Assert.False(allMice.GetCurrentState().Buttons[Left]);
+            }
+            finally
+            {
+                keyboard.Leave();
+                mouse.Leave();
+                hook.SetSuppressedKeys(new HashSet<int>());
+                hook.SetSuppressedMouseButtons(new HashSet<int>());
+                InputHookManager.ConsumePaused = paused;
+            }
         }
     }
 }

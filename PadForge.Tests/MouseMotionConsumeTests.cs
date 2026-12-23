@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using PadForge.Common;
 using PadForge.Common.Input;
 using PadForge.Engine;
@@ -429,21 +430,28 @@ namespace PadForge.Tests
         }
 
         /// <summary>A controller switched off sends nothing, so its keys, its
-        /// buttons and the mouse are given back. Before, they stayed held
-        /// while any other controller was on.</summary>
+        /// buttons and the mouse are given back, and so is what a macro with
+        /// no actions held for it, as an import makes one for each input its
+        /// file unmaps. Its other macros go on running and keep their
+        /// triggers.</summary>
         [Fact]
-        public void ASwitchedOffController_HoldsNothing()
+        public void ASwitchedOffController_HoldsOnlyWhatItsMacrosActOn()
         {
             MapMovement();
             Row("ButtonA", "Button 0");
+            Macro(null, e => e.RawButton = 3);
+            Macro(null, e => { e.SourceDescriptor = "Axis 2"; e.HalfAxis = true; e.Invert = true; });
+            foreach (var act in new Action<MacroItem.TriggerInputEntry>[]
+                     { e => e.RawButton = 4, e => { e.SourceDescriptor = "Axis 2"; e.HalfAxis = true; } })
+                Macro(null, act).Actions.Add(new MacroAction { Type = MacroActionType.Delay });
             var (buttons, mouse) = Collect(_mouse);
-            Assert.Contains(0, buttons);
-            Assert.Equal(MouseParts.Movement, mouse.Always);
+            Assert.Equal(new[] { 0, 3, 4 }, buttons.Order());
+            Assert.Equal(MouseParts.Movement | MouseParts.UprightWheel, mouse.Always);
 
             SettingsManager.SlotEnabled[Slot] = false;
             (buttons, mouse) = Collect(_mouse);
-            Assert.Empty(buttons);
-            Assert.Equal(MouseParts.None, mouse.Always);
+            Assert.Equal(new[] { 4 }, buttons);
+            Assert.Equal(MouseParts.WheelUp, mouse.Always);
         }
 
         /// <summary>A Mouse Position mapping reads the pointer, so the
@@ -649,6 +657,46 @@ namespace PadForge.Tests
             Assert.False(late);
         }
 
+        /// <summary>A turn just after a held one finds that one's record
+        /// still fresh and its own on the way. It is judged by its own, the
+        /// other way or another mouse's.</summary>
+        [Theory]
+        [InlineData(false, -120)]
+        [InlineData(true, 120)]
+        public void ATurnJustAfterAHeldOne_IsJudgedByItsOwnRecord(bool otherMouse, int delta)
+        {
+            Row("ButtonA", "Axis 2");
+            Apply();
+            Assert.True(Turn(Handle, 120));
+            _now += 30;
+            bool late = true;
+            MouseMotionConsume.Clock = () =>
+            {
+                if (late)
+                {
+                    late = false;
+                    RawInputListener.ApplyMouseRecord(otherMouse ? OtherHandle : Handle, 0, 0x0400, (ushort)(short)delta, 0, 0, 0);
+                }
+                return _now;
+            };
+            Assert.False(Message(delta));
+            Assert.False(late);
+        }
+
+        /// <summary>With no record of its own in time, a turn goes by the last
+        /// one while that is fresh.</summary>
+        [Fact]
+        public void ATurnWithNoRecordOfItsOwn_GoesByTheLast()
+        {
+            Row("ButtonA", "Axis 2");
+            Apply();
+            Assert.False(Turn(OtherHandle, 120));
+            _now += 30;
+            Assert.False(Message(120));
+            _now += 1000;
+            Assert.True(Message(120));
+        }
+
         /// <summary>With no record in time, a mapped turn is held on every
         /// mouse, as a mapped button is. Another program's turn is not.</summary>
         [Fact]
@@ -802,21 +850,65 @@ namespace PadForge.Tests
             Assert.Equal(MouseParts.None, Apply().Always);
         }
 
-        // ── The hook itself ─────────────────────────────────────────────
+        // ── The apply ───────────────────────────────────────────────────
+
+        /// <summary>The app's own apply on a mouse with its movement mapped,
+        /// and what stands after it and after the teardown. No hook starts in
+        /// the test host.</summary>
+        private void ApplyTheApp(Action<ConsumedMouse[], bool> applied)
+        {
+            Assert.True(InputHookManager.DesktopInputOffLimits);
+            Assert.True(HidHideController.SeamsOnlyForTest);
+            var vm = new MainViewModel();
+            vm.Settings.EnableInputHiding = true;
+            var service = new InputService(vm);
+            var manager = typeof(InputService).GetField("_hookManager", BindingFlags.Instance | BindingFlags.NonPublic);
+            try
+            {
+                service.ApplyDeviceHiding();
+                applied(MouseMotionConsume.Mice, manager.GetValue(service) != null);
+            }
+            finally { service.RemoveDeviceHiding(keepCloaks: true); }
+            Assert.Empty(MouseMotionConsume.Mice);
+            Assert.Null(manager.GetValue(service));
+        }
 
         /// <summary>A mouse with only its movement mapped needs the hooks as
-        /// much as one with a mapped button, and the teardown gives the mouse
-        /// back.</summary>
-        [Fact]
-        public void MappedMovementAlone_InstallsTheHooks()
+        /// much as one with a mapped button, on a layer too, and the teardown
+        /// gives the mouse back.</summary>
+        [Theory]
+        [InlineData("Base")]
+        [InlineData("Shift")]
+        public void MappedMovementAlone_InstallsTheHooks(string layer)
         {
-            string service = ExtrasPageTests.RepoText("PadForge.App", "Services/InputService.cs");
-            string apply = FenceSource.Body(service.Replace("\r\n", "\n"),
-                "private void ApplyInputHooks(HashSet<int> suppressedKeys, HashSet<int> suppressedMouse,\n"
-                + "            List<InputManager.HookTriggerKey> layerGated = null, List<InputManager.HookRowKey> rowGated = null,\n"
-                + "            List<ConsumedMouse> consumedMice = null)");
-            Assert.Contains("MouseMotionConsume.Mice.Length > 0", apply, StringComparison.Ordinal);
-            Assert.Equal(2, service.Split("MouseMotionConsume.Mice = ").Length - 1);
+            Layer(inheritUnmapped: true);
+            MapMovement(layer);
+            _mouse.ConsumeInputEnabled = true;
+            ApplyTheApp((mice, hooks) =>
+            {
+                var mouse = Assert.Single(mice);
+                Assert.Equal(MouseParts.Movement, layer == "Base" ? mouse.Always : mouse.OnLayers);
+                Assert.True(hooks);
+            });
+        }
+
+        /// <summary>A mouse with the switch off keeps its movement. One that
+        /// PadForge reads over its own driver sends the hook nothing, and
+        /// holding its movement there would hold another mouse's.</summary>
+        [Theory]
+        [InlineData(false, null)]
+        [InlineData(true, @"\\?\usb#vid_046d&pid_c54d&mi_01#8&340f50e3&0&0001#{fd826c66-3556-4845-9436-0fe7580ded02}")]
+        public void AMouseTheHookIsNotFor_InstallsNone(bool consume, string path)
+        {
+            MapMovement();
+            _mouse.ConsumeInputEnabled = consume;
+            _mouse.DevicePath = path;
+            Assert.Equal(path != null, InputService.ServedByPadForgeDriver(_mouse));
+            ApplyTheApp((mice, hooks) =>
+            {
+                Assert.Empty(mice);
+                Assert.False(hooks);
+            });
         }
     }
 }

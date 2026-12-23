@@ -1116,6 +1116,223 @@ namespace PadForge.Tests
             Assert.Equal(ushort.MaxValue, Frame(set, 1.0, a, b).LeftTrigger);
         }
 
+        // ── Whose press it is ───────────────────────────────────────────
+
+        private const string M = "c6c6c6c6-0000-0000-0000-0000000000c6";
+        private const string N = "d6d6d6d6-0000-0000-0000-0000000000d6";
+
+        /// <summary>What an import makes of an input its file unmaps: a macro
+        /// with nothing to do, which holds its trigger back.</summary>
+        private static MacroItem Block(string trigger) => new()
+        {
+            Name = "Block", IsEnabled = true, PadIndex = Slot, TriggerMode = MacroTriggerMode.OnPress,
+            RepeatMode = MacroRepeatMode.Once, ConsumeTriggerButtons = true, TriggerInputs = trigger,
+        };
+
+        /// <summary>One pass of the engine's consume with these macros on the
+        /// slot, and with none once the test is done.</summary>
+        private sealed class Consume : IDisposable
+        {
+            private readonly InputManager _im = new();
+
+            public Consume(params MacroItem[] macros) => Set(macros);
+
+            public void Set(params MacroItem[] macros)
+            {
+                _im.MacroSnapshots[Slot] = macros;
+                _im.RebuildConsumedTriggerSources();
+            }
+
+            public void Dispose() => Set(null);
+        }
+
+        private static MappingSet Rows(params (string Target, MappingSource Source)[] rows)
+        {
+            var set = new MappingSet();
+            foreach (var (target, source) in rows)
+                set.Rows.Add(new MappingRow { Target = target, LayerMask = "Base", Sources = { source } });
+            SettingsManager.SlotMappingSets[Slot] = set;
+            return set;
+        }
+
+        /// <summary>A mouse's left button and a controller's A are both
+        /// Button 0. A press of the mouse's holds back the rows that read the
+        /// mouse: its own, and the any-device row that names the number. The
+        /// controller's own row and the row on its A go on.</summary>
+        [Fact]
+        public void AnEatenMouseButton_LeavesTheControllersButtonOfItsNumber()
+        {
+            var pad = Device(A);
+            var mouse = Device(M, InputDeviceType.Mouse);
+            var set = Rows(
+                ("ButtonA", Direct("Gamepad ButtonA", device: "")),
+                ("ButtonB", Direct(Button(0), device: A)),
+                ("ButtonX", Direct(Button(0), device: M)),
+                ("ButtonY", Direct(Button(0), device: "")));
+            Hold(pad, 0);
+            Hold(mouse, 0);
+            using var consume = new Consume();
+            Assert.Equal(Gamepad.A | Gamepad.B | Gamepad.X | Gamepad.Y, Frame(set, 1.0, pad, mouse).Buttons);
+
+            consume.Set(Block("in:" + M + ":btn:0"));
+            Assert.Equal(Gamepad.A | Gamepad.B, Frame(set, 1.0, pad, mouse).Buttons);
+
+            // The controller's own press, eaten, holds back all but the
+            // mouse's row.
+            consume.Set(Block("in:" + A + ":btn:0"));
+            Assert.Equal(Gamepad.X, Frame(set, 1.0, pad, mouse).Buttons);
+        }
+
+        /// <summary>A press is on its own device's row and on the merged one
+        /// of its kind, so a macro on either holds back the rows of both. A
+        /// second device of the kind keeps its rows.</summary>
+        [Theory]
+        [InlineData(InputDeviceType.Mouse)]
+        [InlineData(InputDeviceType.Keyboard)]
+        [InlineData(InputDeviceType.Touchpad)]
+        [InlineData(InputDeviceType.ConsumerControl)]
+        public void AnEatenPress_IsHeldBackOnItsDeviceAndTheMergedRow(int kind)
+        {
+            var all = Device(A, kind);
+            var one = Device(M, kind);
+            var other = Device(N, kind);
+            InputManager.MergedRowForTest = ud => ud == all;
+            using var consume = new Consume();
+            try
+            {
+                bool Held(UserDevice ud) => InputManager.IsSourceSuppressedPostpone(Slot, ud.InstanceGuidString, Button(0));
+
+                Hold(all, 0);
+                Hold(one, 0);
+                consume.Set(Block("in:" + M + ":btn:0"));
+                Assert.Equal((true, true, false), (Held(all), Held(one), Held(other)));
+
+                consume.Set(Block("in:" + A + ":btn:0"));
+                Assert.Equal((true, true, true), (Held(all), Held(one), Held(other)));
+
+                Hold(all);
+                Hold(one);
+                consume.Set(Block("in:" + M + ":btn:0"));
+                Assert.Equal((false, false, false), (Held(all), Held(one), Held(other)));
+            }
+            finally { InputManager.MergedRowForTest = null; }
+        }
+
+        /// <summary>A volume knob's and a chat's inputs feed no any-device
+        /// row, so eating one holds none back. A phone's menu cell feeds
+        /// them, and an any-device row that names a gamepad control reads no
+        /// phone's menu.</summary>
+        [Theory]
+        [InlineData(InputDeviceType.ConsumerControl, false)]
+        [InlineData(InputDeviceType.TwitchChat, false)]
+        [InlineData(InputDeviceType.WebMenus, true)]
+        [InlineData(InputDeviceType.Keyboard, true)]
+        public void AnEatenPress_ReachesTheAnyDeviceRowsThatReadIt(int kind, bool numbered)
+        {
+            var ud = Device(M, kind);
+            Hold(ud, 0);
+            using var consume = new Consume(Block("in:" + M + ":btn:0"));
+            Assert.True(InputManager.IsSourceSuppressedPostpone(Slot, M, Button(0)));
+            Assert.Equal(numbered, InputManager.IsSourceSuppressedPostpone(Slot, "", Button(0)));
+            Assert.False(InputManager.IsSourceSuppressedPostpone(Slot, "", "Gamepad ButtonA"));
+        }
+
+        /// <summary>A layer button is held back by the same rule. X1 of a
+        /// mouse and a controller's Y are both Button 3: X1 as the layer
+        /// button held Y back.</summary>
+        [Fact]
+        public void ALayerButtonOnAMouse_LeavesTheControllersButtonOfItsNumber()
+        {
+            var pad = Device(A);
+            var mouse = Device(M, InputDeviceType.Mouse);
+            var set = Rows(
+                ("ButtonA", Direct(Button(3), device: A)),
+                ("ButtonB", Direct(Button(3), device: "")),
+                ("ButtonX", Direct(Button(3), device: M)),
+                ("ButtonY", Direct("Gamepad ButtonY", device: "")));
+            set.ShiftActivators.Add(Activator(3, M));
+            Hold(pad, 3);
+            Hold(mouse, 3);
+            // A layer button acts from its own device's pass on, so the
+            // second frame has it in every pass.
+            Frame(set, 1.0, pad, mouse);
+            Assert.Equal(Gamepad.A | Gamepad.Y, Frame(set, 1.0, pad, mouse).Buttons);
+
+            // On the controller it holds back all but the mouse's row.
+            InputManager.ClearAllShiftRuntime();
+            set.ShiftActivators[0] = Activator(3, A);
+            Frame(set, 1.0, pad, mouse);
+            Assert.Equal(Gamepad.X, Frame(set, 1.0, pad, mouse).Buttons);
+        }
+
+        /// <summary>The other way round: any controller's left shoulder as the
+        /// layer button is Button 4, and so is a mouse's X2, whose row goes
+        /// on. A layer button by number is any device's.</summary>
+        [Fact]
+        public void ALayerButtonOnAnyControllersShoulder_LeavesTheMousesButtonOfItsNumber()
+        {
+            var pad = Device(A);
+            var mouse = Device(M, InputDeviceType.Mouse);
+            var set = Rows(
+                ("ButtonA", Direct(Button(4), device: A)),
+                ("ButtonB", Direct(Button(4), device: M)),
+                ("ButtonY", Direct("Gamepad LeftShoulder", device: "")));
+            var shoulder = Activator(4, "");
+            shoulder.Descriptor = "Gamepad LeftShoulder";
+            set.ShiftActivators.Add(shoulder);
+            Hold(pad, 4);
+            Hold(mouse, 4);
+            Assert.Equal(Gamepad.B, Frame(set, 1.0, pad, mouse).Buttons);
+
+            InputManager.ClearAllShiftRuntime();
+            set.ShiftActivators[0] = Activator(4, "");
+            Assert.Equal(0, Frame(set, 1.0, pad, mouse).Buttons);
+        }
+
+        /// <summary>A reWASD file that unmaps part of the mouse imports as a
+        /// block of it beside the controller's own rows. The mouse's X is
+        /// Axis 0, as the left stick's is, its wheel is the left trigger's
+        /// Axis 2 and its left button is A's Button 0. The stick let go while
+        /// the mouse moved to the right.</summary>
+        [Theory]
+        [InlineData("x", "Block Mouse X", "Axis 0")]
+        [InlineData("y", "Block Mouse Y", "Axis 1")]
+        [InlineData("171", "Block Wheel Up", "Axis 2")]
+        [InlineData("1", "Block Mouse Left", "Button 0")]
+        public void AnImportedBlockOfTheMouse_LeavesTheController(string unmapped, string name, string input)
+        {
+            var file = RewasdImportTests.Import(RewasdImportTests.File(mappings: "["
+                + (unmapped is "x" or "y" ? RewasdImportTests.UnmapMovement(unmapped)
+                    : RewasdImportTests.UnmapMouse(int.Parse(unmapped))) + "]"));
+            var block = Assert.Single(file.Profile.Macros);
+            Assert.Equal(name, block.Name);
+            var set = SettingsManager.SlotMappingSets[Slot] = file.Profile.SlotMappingSets[block.PadIndex];
+
+            string mice = PadForge.Common.ConfigImport.ImportBuilder.AllMiceGuid;
+            var pad = Device(A);
+            var mouse = Device(mice, InputDeviceType.Mouse);
+            Array.Fill(mouse.InputState.Axis, 32767);
+            pad.InputState.Axis[0] = pad.InputState.Axis[1] = pad.InputState.Axis[2] = 65535;
+            Hold(pad, 0);
+            using var consume = new Consume();
+            var before = Frame(set, 1.0, pad, mouse);
+            Assert.Equal((32767, 65535, true), ((int)before.ThumbLX, (int)before.LeftTrigger, (before.Buttons & Gamepad.A) != 0));
+
+            Hold(mouse, 0);
+            mouse.InputState.Axis[0] = mouse.InputState.Axis[1] = 40000;
+            mouse.InputState.Axis[2] = 32767 + 2 * 15360;    // two notches
+            var macro = SettingsService.LoadMacroFromData(block, VirtualControllerType.Xbox, null);
+            macro.PadIndex = Slot;
+            consume.Set(macro);
+            Assert.True(InputManager.IsSourceSuppressedPostpone(Slot, mice, input), "the block holds nothing back");
+            BeginFrame.Invoke(null, null);
+            object[] args = { pad.InputState, set, pad.InstanceGuidString, 50, Slot, new Gamepad() };
+            Apply.Invoke(null, args);
+            var after = (Gamepad)args[5];
+            Assert.Equal((before.ThumbLX, before.LeftTrigger, before.Buttons), (after.ThumbLX, after.LeftTrigger, after.Buttons));
+            Assert.True(Math.Abs((int)after.ThumbLY) > 32000, "the left stick's Y let go");
+        }
+
         /// <summary>A trigger a consuming macro eats is held back from the
         /// rows by the same test, and an Up key on it reads released while
         /// the macro holds it, as a Direct source on it does.</summary>

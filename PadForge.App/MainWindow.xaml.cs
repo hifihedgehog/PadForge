@@ -500,6 +500,9 @@ namespace PadForge
                 // reloaded ones. Same clear the reset path performs.
                 _viewModel.Settings.ProfileShortcuts.Clear();
                 LoadProfileShortcuts();
+                // The mappings came from the file, so what Input Hiding holds
+                // back is worked out anew, as after a save and a reset.
+                _inputService.ApplyDeviceHiding();
             };
             _viewModel.Settings.ResetRequested += (s, e) =>
             {
@@ -4840,8 +4843,9 @@ namespace PadForge
         /// refreshes the summaries after a slot is created for the same
         /// reason. The mappings of a slot that is off read nothing, so the
         /// keys and mouse they held go back to Windows here, ahead of the
-        /// automatic save (InputService.CollectSuppressedInputs). Its macros
-        /// go on running and keep their trigger keys.</summary>
+        /// automatic save (InputService.CollectSuppressedInputs), and so does
+        /// what its macros with no actions held. Its other macros go on
+        /// running and keep their triggers.</summary>
         private void AfterSlotPowerChange()
         {
             _viewModel.RefreshNavControllerItems();

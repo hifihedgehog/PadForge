@@ -847,9 +847,9 @@ namespace PadForge.Common.Input
                         taken |= (byte)(1 << bit);
                 _sentButtons = buttons;
             }
-            OwnHidOutput.NoteMotion(dx, dy, wheel, pan);
             try
             {
+                NoteReports(dx, dy, wheel, pan);
                 _sink.SubmitMouse(new HMMouseState
                 {
                     Buttons = (HMMouseButtons)buttons,
@@ -882,6 +882,37 @@ namespace PadForge.Common.Input
         // Sender-thread state: the last submit threw, so the next failure
         // in the row goes unlogged.
         private bool _refusing;
+
+        /// <summary>Tells the hook of each report one submit becomes.
+        /// HIDMaestro sends a movement past a field's range as several
+        /// reports, and Windows makes an event of each. Noted as one, a fast
+        /// movement on a mouse with 8-bit X and Y lost all but its first 127
+        /// counts while a consumed mouse was mapped.</summary>
+        private void NoteReports(int dx, int dy, int wheel, int pan)
+        {
+            do
+                OwnHidOutput.NoteMotion(Carried(_caps.X, ref dx), Carried(_caps.Y, ref dy),
+                    Carried(_caps.Wheel, ref wheel), Carried(_caps.Pan, ref pan));
+            while (dx != 0 || dy != 0 || wheel != 0 || pan != 0);
+        }
+
+        /// <summary>What the next report carries of <paramref name="owed"/>,
+        /// which keeps the rest. The packer's own rule (HIDMaestro
+        /// KeyboardMousePacker.Put): a change past the field's range goes on
+        /// in the next report, one the field cannot carry is dropped, and a
+        /// position is sent once.</summary>
+        private static int Carried(KbmDeviceCaps.MotionField field, ref int owed)
+        {
+            int value = owed;
+            owed = 0;
+            if (field == null) return 0;
+            int carried = Math.Clamp(value, field.Min, field.Max);
+            if (!field.Relative) return carried;
+            if (Math.Sign(carried) != Math.Sign(value)) return 0;
+            int rest = value - carried;
+            if (Math.Sign(rest) == Math.Sign(value)) owed = rest;
+            return carried;
+        }
 
         public void Dispose()
         {

@@ -17022,7 +17022,8 @@ namespace PadForge.Services
         /// <summary>
         /// Idempotent: create + start the keyboard / mouse hook manager if it
         /// is not yet running. Called by ApplyInputHooks when a suppressed
-        /// input, a layer-gated input or a learned chord needs the hooks.
+        /// input, a layer-gated input, a mouse with movement or a wheel to
+        /// hold or a learned chord needs the hooks.
         /// </summary>
         private void EnsureHookManager()
         {
@@ -17271,7 +17272,12 @@ namespace PadForge.Services
         /// <paramref name="layerGated"/> instead, and the poll thread has the
         /// hook eat it only while the gate is open. Before, a macro on a
         /// layer ate its key on every layer, and the key typed nowhere where
-        /// the macro could not fire.</para></summary>
+        /// the macro could not fire.</para>
+        ///
+        /// <para>The macros of a slot switched off go on running and keep
+        /// their triggers. One with no actions only holds its input back for
+        /// the slot, as an import makes one for each input its file unmaps,
+        /// and a slot that is off holds nothing back.</para></summary>
         internal static void CollectMacroTriggerKeys(UserDevice ud, Func<int, IEnumerable<MacroItem>> macrosOfSlot,
             HashSet<int> keys, HashSet<int> mouseButtons, List<InputManager.HookTriggerKey> layerGated,
             ConsumedMouse mouse = null)
@@ -17283,8 +17289,10 @@ namespace PadForge.Services
             {
                 var macros = macrosOfSlot(slot);
                 if (macros == null) continue;
+                bool off = !SlotIsOn(slot);
                 foreach (var macro in macros)
                 {
+                    if (off && macro?.Actions.Count == 0) continue;
                     var parts = mouse != null ? MacroTriggerMouse(macro, ud.InstanceGuid) : MouseParts.None;
                     if (parts != MouseParts.None)
                     {
@@ -17358,6 +17366,9 @@ namespace PadForge.Services
             return e.DeviceGuid == device && string.IsNullOrEmpty(e.Pov) ? e : null;
         }
 
+        private static bool SlotIsOn(int slot)
+            => (uint)slot < (uint)SettingsManager.SlotEnabled.Length && SettingsManager.SlotEnabled[slot];
+
         /// <summary>
         /// Checks whether a device is assigned to any virtual controller slot.
         /// </summary>
@@ -17385,8 +17396,8 @@ namespace PadForge.Services
         /// <paramref name="mouse"/> by the same rule, where the hook decides
         /// them for that mouse alone (MouseMotionConsume).</para>
         ///
-        /// <para>A slot switched off sends nothing, so nothing is held back
-        /// for it.</para>
+        /// <para>A slot switched off sends nothing, so nothing its rows read
+        /// is held back for it.</para>
         /// </summary>
         internal static void CollectSuppressedInputs(UserDevice ud, HashSet<int> keys, HashSet<int> mouseButtons,
             List<InputManager.HookRowKey> layerGated, ConsumedMouse mouse = null)
@@ -17460,7 +17471,7 @@ namespace PadForge.Services
 
             foreach (int slotIndex in assignedSlots)
             {
-                if ((uint)slotIndex >= (uint)SettingsManager.SlotEnabled.Length || !SettingsManager.SlotEnabled[slotIndex]) continue;
+                if (!SlotIsOn(slotIndex)) continue;
 
                 // Authoritative per-slot MappingSet: every source on every row.
                 // The legacy PadSetting cannot encode Ramp/Incremental up/down
@@ -22586,6 +22597,12 @@ namespace PadForge.Services
                 // already placed, which no port change would complete until
                 // the next one.
                 _dispatcher?.BeginInvoke(new Action(CompleteOwedBlissBoxMappings));
+
+                // Consume Mapped Inputs holds what this profile maps. A
+                // switch saves nothing by itself, so the keys and the mouse
+                // the profile before mapped stayed held in the next one, and
+                // this one's reached Windows, until something else was saved.
+                ApplyAutomaticDeviceHiding();
             }
         }
 
@@ -22944,6 +22961,9 @@ namespace PadForge.Services
             // rebuilt sets, so the snapshot's own push has nothing stale left
             // to write and must be allowed to flush.
             SettingsManager.PendingDefaultSnapshot = SnapshotCurrentProfile();
+
+            // As at the end of ApplyProfile.
+            ApplyAutomaticDeviceHiding();
         }
 
         /// <summary>

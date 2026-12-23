@@ -125,6 +125,12 @@ namespace PadForge.Engine
             // in the RIT before WM_INPUT is generated, so suppressed keys never
             // reach RawInputListener. The hook records their state separately.
             InputHookManager.MergeHookedKeyState(state.Buttons, state.Buttons.Length);
+            // That sets a held-back key to what the hook saw, and the hook sees
+            // no keyboard PadForge reads without Windows. On the merged row
+            // what those hold goes in again, or a mapped key of theirs read
+            // released from the first key the hook ate.
+            if (_rawInputHandle == RawInputListener.AggregateKeyboardHandle)
+                MergedInput.AddKeys(state.Buttons, Math.Min(state.Buttons.Length, 256));
             return state;
         }
 

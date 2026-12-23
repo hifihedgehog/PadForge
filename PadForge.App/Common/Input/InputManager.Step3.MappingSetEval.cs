@@ -906,9 +906,10 @@ namespace PadForge.Common.Input
                 // multi-device slot, not a corner.
                 //
                 // 1. Pinned activator reaching an "(Any device)" ROW.
-                if (guid.Length == 0 && set.Contains((AnyRowTwinGuid, canon))) return true;
+                if (guid.Length == 0 && (set.Contains((AnyRowTwinGuid, canon)) || HeldByNumber(set, canon, descriptor)))
+                    return true;
                 // 2. Any-device activator reaching a device-pinned row.
-                if (guid.Length != 0 && set.Contains(("", canon))) return true;
+                if (guid.Length != 0 && (set.Contains(("", canon)) || HeldByName(set, canon, guid))) return true;
             }
             // Consume-armed macro triggers (2026-07-25) ride the same
             // seam: a raw-button / descriptor trigger source that a
@@ -919,10 +920,28 @@ namespace PadForge.Common.Input
             {
                 canon ??= CanonicalPostponeDescriptor(descriptor);
                 if (consumed.Contains((guid, canon))) return true;
-                if (guid.Length != 0 && consumed.Contains(("", canon))) return true;
+                if (guid.Length == 0 && HeldByNumber(consumed, canon, descriptor)) return true;
             }
             return false;
         }
+
+        /// <summary>Whether an "(Any device)" row is held back by an input of
+        /// a device outside the gamepad layout. A row that names the input by
+        /// number reads that device, and a "Gamepad ..." row does not, though
+        /// both key by one number: the left mouse button and a controller's A
+        /// are both Button 0.</summary>
+        private static bool HeldByNumber(System.Collections.Generic.HashSet<(string Guid, string Desc)> set,
+            string canon, string descriptor)
+            => set.Contains((NumberedRowTwinGuid, canon))
+               && !SourceCoercion.IsGamepadAliasDescriptor(BoundedReads.InnerOf(descriptor));
+
+        /// <summary>Whether a row pinned to a device is held back by an
+        /// "(Any device)" activator that names a gamepad control. It reads
+        /// devices in the gamepad layout alone.</summary>
+        private static bool HeldByName(System.Collections.Generic.HashSet<(string Guid, string Desc)> set,
+            string canon, string deviceGuid)
+            => set.Contains((GamepadNameGuid, canon))
+               && (LookupUserDevice(deviceGuid) is not { } device || SpeaksGamepadLayout(device));
 
         /// <summary>The hold-back test of one source on a lane:
         /// <see cref="IsSourceSuppressedPostpone(int, string, string)"/> on its
@@ -995,20 +1014,44 @@ namespace PadForge.Common.Input
         /// dashes only.</summary>
         internal const string AnyRowTwinGuid = "(any-row-twin)";
 
-        /// <summary>Adds an activator's suppression key in BOTH shapes,
-        /// mirroring the consume set's population (2026-07-25 audit): the
-        /// authored key, plus the <see cref="AnyRowTwinGuid"/> twin when the
-        /// activator pins a device, so an any-device row spelling the same
-        /// control is suppressed too. The inverse direction (any-device
-        /// activator vs a device-pinned row) is covered at lookup, which
-        /// falls back to the empty key.</summary>
+        /// <summary>The twin of an input on a device outside the gamepad
+        /// layout, such as a mouse button: it reaches the "(Any device)" rows
+        /// that name the input by number and none that names a gamepad
+        /// control (<see cref="HeldByNumber"/>).</summary>
+        internal const string NumberedRowTwinGuid = "(numbered-row-twin)";
+
+        /// <summary>The key of an "(Any device)" activator that names a
+        /// gamepad control, for the rows pinned to a device
+        /// (<see cref="HeldByName"/>).</summary>
+        internal const string GamepadNameGuid = "(gamepad-name)";
+
+        /// <summary>Adds an activator's suppression key in BOTH shapes
+        /// (2026-07-25 audit). One that pins a device adds its own key and a
+        /// twin for the "(Any device)" rows that read that device:
+        /// <see cref="AnyRowTwinGuid"/> when the device is in the gamepad
+        /// layout, else <see cref="NumberedRowTwinGuid"/>. One that pins none
+        /// adds the empty key, which the lookup also tries for a row pinned
+        /// to a device, or for a gamepad name <see cref="GamepadNameGuid"/>
+        /// beside the twin. Before, a layer button on a mouse held back the
+        /// controller's button of the same number: X1 as the layer button
+        /// stopped Y.</summary>
         internal static void AddPostponeKey(
             System.Collections.Generic.HashSet<(string Guid, string Desc)> set,
             string deviceGuid, string descriptor)
         {
             string canon = CanonicalPostponeDescriptor(descriptor);
-            set.Add((deviceGuid ?? "", canon));
-            if (!string.IsNullOrEmpty(deviceGuid)) set.Add((AnyRowTwinGuid, canon));
+            if (!string.IsNullOrEmpty(deviceGuid))
+            {
+                set.Add((deviceGuid, canon));
+                set.Add((LookupUserDevice(deviceGuid) is { } device && !SpeaksGamepadLayout(device)
+                    ? NumberedRowTwinGuid : AnyRowTwinGuid, canon));
+            }
+            else if (SourceCoercion.IsGamepadAliasDescriptor(BoundedReads.InnerOf(descriptor)))
+            {
+                set.Add((AnyRowTwinGuid, canon));
+                set.Add((GamepadNameGuid, canon));
+            }
+            else set.Add(("", canon));
         }
 
         // ── Consume for raw-button / descriptor macro triggers ──
@@ -1029,11 +1072,13 @@ namespace PadForge.Common.Input
         // combine modes, and curves all see an ordinary released
         // control. The macro's own trigger read is unaffected:
         // CheckRawButtonTrigger / CheckDescriptorTrigger read the
-        // device's raw InputState, not the mapping rows. The empty-guid
-        // key is added alongside the concrete one so "(Any device)" rows
-        // are eaten too. The cost on a multi-device slot: the same
-        // control's any-device row pauses for the OTHER pads while the
-        // trigger is held. Consume-means-consume beats leaking the
+        // device's raw InputState, not the mapping rows. The rows held
+        // back are those that read the same press (AddConsumedInput): the
+        // device's own, those of the merged row of its kind, and the
+        // "(Any device)" rows that read the device. A row pinned to
+        // another device goes on. The cost on a multi-device slot: the
+        // same control's any-device row pauses for the OTHER pads while
+        // the trigger is held. Consume-means-consume beats leaking the
         // mapped output. Axis-threshold, POV, and gesture triggers stay
         // unconsumed
         // (the option is named for buttons; the virtual path never
@@ -1179,19 +1224,14 @@ namespace PadForge.Common.Input
                     var ud = _slotTriggerDeviceScratch[d];
                     var btns = ud?.InputState?.Buttons;
                     if (btns == null || rawButton >= btns.Length || !btns[rawButton]) continue;
-                    AddConsumedKey(slot, ud.InstanceGuidString, desc);
-                    AddConsumedKey(slot, "", desc);
+                    AddConsumedInput(slot, ud, desc);
                 }
                 return;
             }
             var udc = FindSlotDeviceByInstanceGuid(deviceGuid, slot);
             var b = udc?.InputState?.Buttons;
             if (udc == null || !udc.IsOnline || b == null) return;
-            if (rawButton < b.Length && b[rawButton])
-            {
-                AddConsumedKey(slot, udc.InstanceGuidString, desc);
-                AddConsumedKey(slot, "", desc);
-            }
+            if (rawButton < b.Length && b[rawButton]) AddConsumedInput(slot, udc, desc);
         }
 
         private void AddConsumedDescriptor(int slot, System.Guid deviceGuid, PadForge.Engine.Data.MappingSource src)
@@ -1214,8 +1254,7 @@ namespace PadForge.Common.Input
                             ud.InputState, src, DescriptorTriggerThresholdPercent,
                             slot, ud.InstanceGuidString))
                         continue;
-                    AddConsumedKey(slot, ud.InstanceGuidString, desc);
-                    AddConsumedKey(slot, "", desc);
+                    AddConsumedInput(slot, ud, desc);
                 }
                 // (#471) A Web Menus phone alone on the slot reads a menu cell
                 // trigger under its own identity, as the trigger check does.
@@ -1230,8 +1269,7 @@ namespace PadForge.Common.Input
                                 ud.InputState, src, DescriptorTriggerThresholdPercent,
                                 slot, ud.InstanceGuidString))
                             continue;
-                        AddConsumedKey(slot, ud.InstanceGuidString, desc);
-                        AddConsumedKey(slot, "", desc);
+                        AddConsumedInput(slot, ud, desc);
                     }
                 }
                 return;
@@ -1241,9 +1279,38 @@ namespace PadForge.Common.Input
             if (SourceCoercion.EvaluateForButtonTarget(
                     udc.InputState, src, DescriptorTriggerThresholdPercent,
                     slot, udc.InstanceGuidString))
+                AddConsumedInput(slot, udc, desc);
+        }
+
+        /// <summary>Holds back every row of the slot that reads one consumed
+        /// input: the device's own rows, those of the merged row of its kind
+        /// and back, and the "(Any device)" rows that read the device. An
+        /// any-device row that names a gamepad control reads a device in the
+        /// gamepad layout alone, and one of the kinds
+        /// InputDeviceType.AnswersAnyDeviceSources leaves out feeds none, a
+        /// phone's menus apart (<see cref="PhoneStandsIn"/>).
+        ///
+        /// <para>Before, the key of the any-device rows held back every row
+        /// that names the same number, on any device. A reWASD file that
+        /// unmaps the mouse's X (Axis 0) stopped the controller's left stick
+        /// while the mouse moved, one that unmaps its left button (Button 0)
+        /// released A, and one that unmaps the wheel (Axis 2) let go of the
+        /// left trigger.</para></summary>
+        private void AddConsumedInput(int slot, UserDevice ud, string desc)
+        {
+            AddConsumedKey(slot, ud.InstanceGuidString, desc);
+            if (SpeaksGamepadLayout(ud)) AddConsumedKey(slot, "", desc);
+            else if (InputDeviceType.AnswersAnyDeviceSources(ud.CapType) || ud.CapType == InputDeviceType.WebMenus)
+                AddConsumedKey(slot, NumberedRowTwinGuid, desc);
+
+            if (!ud.IsKeyboard && !ud.IsMouse && !ud.IsTouchpad && ud.CapType != InputDeviceType.ConsumerControl) return;
+            bool merged = IsMergedRow(ud);
+            EnsureSlotTriggerDevices(slot);
+            for (int i = 0; i < _slotTriggerGuidCount; i++)
             {
-                AddConsumedKey(slot, udc.InstanceGuidString, desc);
-                AddConsumedKey(slot, "", desc);
+                var other = FindFirstDeviceByInstanceGuid(_slotTriggerGuidScratch[i]);
+                if (other != null && other != ud && other.CapType == ud.CapType && (merged || IsMergedRow(other)))
+                    AddConsumedKey(slot, other.InstanceGuidString, desc);
             }
         }
 

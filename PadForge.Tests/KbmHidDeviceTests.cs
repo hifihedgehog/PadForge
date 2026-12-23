@@ -159,10 +159,35 @@ namespace PadForge.Tests
                     Assert.True(buttons.Contains(b) == caps.CanSendMouseButton(b - 1), $"{p.Id} button {b}");
                 Assert.True((Get<object>(packer, "_wheel") != null) == caps.HasWheel, p.Id + " wheel");
                 Assert.True((Get<object>(packer, "_pan") != null) == caps.HasPan, p.Id + " pan");
+                foreach (var (name, field) in new[] { ("_x", caps.X), ("_y", caps.Y), ("_wheel", caps.Wheel), ("_pan", caps.Pan) })
+                    SplitsAsThePackerDoes(p.Id + " " + name, Get<object>(packer, name), field);
                 if (string.Equals(p.Type, "keyboard", StringComparison.OrdinalIgnoreCase))
                     Assert.True(caps.HasKeyboard, p.Id + " is a keyboard with no keys");
                 else
                     Assert.True(caps.HasMouse, p.Id + " is a mouse with no mouse");
+            }
+        }
+
+        /// <summary>What one report carries of a movement, and what it leaves
+        /// for the next, as HIDMaestro's own packer writes it.</summary>
+        private static void SplitsAsThePackerDoes(string what, object at, KbmDeviceCaps.MotionField field)
+        {
+            Assert.True(at != null == (field != null), what + " is declared in one of the two");
+            if (at == null) return;
+            object f = at.GetType().GetField("Item1").GetValue(at);
+            object Of(string name) => f.GetType().GetField(name).GetValue(f);
+            Assert.Equal((what, Of("LogicalMin"), Of("LogicalMax"), Of("Relative")),
+                (what, (object)field.Min, (object)field.Max, (object)field.Relative));
+
+            var put = Sdk.GetType("HIDMaestro.Internal.KeyboardMousePacker", true)
+                .GetMethod("Put", BindingFlags.Static | BindingFlags.NonPublic);
+            var carried = typeof(KbmHidMouse).GetMethod("Carried", BindingFlags.Static | BindingFlags.NonPublic);
+            foreach (int movement in new[] { 0, 1, -1, 127, 128, 300, -300, 32768, -40000 })
+            {
+                int left = (int)put.Invoke(null, new[] { new byte[256], at, movement });
+                object[] args = { field, movement };
+                carried.Invoke(null, args);
+                Assert.Equal((what, movement, left), (what, movement, (int)args[1]));
             }
         }
 
@@ -271,6 +296,8 @@ namespace PadForge.Tests
             // How many submits of each kind throw before one goes through,
             // as a sink that refuses a report would.
             public int KeyboardThrows, MouseThrows;
+            // Runs as a mouse report reaches the device.
+            public Action MouseReports;
 
             private static void MaybeThrow(ref int throws)
             {
@@ -292,6 +319,7 @@ namespace PadForge.Tests
             public void SubmitMouse(in HMMouseState s)
             {
                 MaybeThrow(ref MouseThrows);
+                MouseReports?.Invoke();
                 lock (_gate) _log.Add($"M {(uint)s.Buttons:X} {s.X} {s.Y} {s.Wheel} {s.Pan}");
             }
 
@@ -1078,7 +1106,8 @@ namespace PadForge.Tests
             OwnHidOutput.ResetForTests();
             MouseMotionConsume.ResetForTests();
             MouseMotionConsume.Mice = new[] { new ConsumedMouse(null) };
-            var sink = new FakeSink();
+            var known = new List<bool>();
+            var sink = new FakeSink { MouseReports = () => known.Add(OwnHidOutput.AwaitsMotion) };
             var mouse = new KbmHidMouse(sink, KbmDeviceCaps.For(Profile("logitech-g502-hero")), "g502", 0);
             // The records wait for their events however long this host takes.
             OwnHidOutput.Clock = () => 0;
@@ -1087,6 +1116,7 @@ namespace PadForge.Tests
                 Assert.False(OwnHidOutput.IsOwnMove(3, 4));
                 mouse.AddMotion(3, 4, OutputCause.Own);
                 sink.WaitFor(1);
+                Assert.Equal(new[] { true }, known);
                 Assert.False(OwnHidOutput.IsOwnMove(-3, -4));
                 Assert.True(OwnHidOutput.IsOwnMove(3, 4));
                 Assert.False(OwnHidOutput.IsOwnMove(3, 4));
@@ -1094,6 +1124,38 @@ namespace PadForge.Tests
                 sink.WaitFor(2);
                 Assert.False(OwnHidOutput.IsOwnWheel(sideways: true));
                 Assert.True(OwnHidOutput.IsOwnWheel(sideways: false));
+                Assert.False(OwnHidOutput.AwaitsMotion);
+            }
+            finally
+            {
+                mouse.Dispose();
+                MouseMotionConsume.ResetForTests();
+                OwnHidOutput.ResetForTests();
+            }
+        }
+
+        /// <summary>HIDMaestro sends a movement past the range of a mouse's
+        /// field as several reports, and Windows makes an event of each. The
+        /// hook knows them all. Before, it knew one, and held back the rest
+        /// of a fast movement on a mouse with 8-bit X and Y.</summary>
+        [Fact]
+        public void AMovementPastAReportsRange_IsKnownReportByReport()
+        {
+            OwnHidOutput.ResetForTests();
+            MouseMotionConsume.ResetForTests();
+            MouseMotionConsume.Mice = new[] { new ConsumedMouse(null) };
+            var caps = KbmDeviceCaps.For(Profile("apple-pro-mouse"));
+            Assert.Equal((-127, 127, true), (caps.X.Min, caps.X.Max, caps.X.Relative));
+            var sink = new FakeSink();
+            var mouse = new KbmHidMouse(sink, caps, "pro", 0);
+            OwnHidOutput.Clock = () => 0;
+            try
+            {
+                mouse.AddMotion(300, -200, OutputCause.Own);
+                Assert.Equal("M 0 300 -200 0 0", Assert.Single(sink.WaitFor(1)));
+                Assert.True(OwnHidOutput.IsOwnMove(127, -127));
+                Assert.True(OwnHidOutput.IsOwnMove(127, -73));
+                Assert.True(OwnHidOutput.IsOwnMove(46, 0));
                 Assert.False(OwnHidOutput.AwaitsMotion);
             }
             finally

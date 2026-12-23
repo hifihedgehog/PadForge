@@ -416,7 +416,9 @@ namespace PadForge.Common.ConfigImport
         public bool KeepsWhatItHolds;
 
         /// <summary>True for a block: an empty macro whose trigger is the
-        /// one key or button it holds back from Windows.</summary>
+        /// one input it holds back from Windows, a key, a mouse button, one
+        /// direction of the wheel or one axis of the mouse's
+        /// movement.</summary>
         public bool ConsumesTrigger;
 
         /// <summary>True for a macro the file keeps but triggers from nothing
@@ -1138,8 +1140,13 @@ namespace PadForge.Common.ConfigImport
                 // map itself, and a control it maps or does not inherit works
                 // without it (reWASD help, Shift mode). Base's block runs on
                 // every layer that inherits, so a layer that owns a control
-                // Base unmaps has to replace Base.
-                if (_blocks.Any(b => b.Layer == BaseLayer && own.Contains(b.Input.Control)))
+                // Base unmaps has to replace Base. So does a layer that reads
+                // the block's input through another control, as Mouse Right
+                // reads the axis Base unmaps: beside that row the block could
+                // not ship at all (ReadWhereBlockRuns).
+                if (_blocks.Any(b => b.Layer == BaseLayer
+                        && (own.Contains(b.Input.Control)
+                            || _bindings.Any(x => x.Layer == layer.Mask && Takes(x.Source, b.Input)))))
                     layer.Expand = true;
                 // A solid color writes every frame and ends the frame on top
                 // of Base's. A pattern writes between waits, and Base's color
@@ -1541,8 +1548,8 @@ namespace PadForge.Common.ConfigImport
                 TriggerButtons = 0,
                 TriggerAxisTargets = null,
                 // Never consume, but for a block: a pair's legs read one
-                // trigger, and a row may read it too. A block's key is one no
-                // row reads.
+                // trigger, and a row may read it too. A block's input is one
+                // no row reads where the block runs.
                 ConsumeTriggerButtons = m.ConsumesTrigger,
                 TriggerMode = m.Mode,
                 TriggerHoldMs = Math.Clamp(m.HoldMs, 50, 10000),

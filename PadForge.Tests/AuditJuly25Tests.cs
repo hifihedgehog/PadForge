@@ -155,14 +155,18 @@ namespace PadForge.Tests
                 _state, set, DevGuidStr, 0, "TouchpadX1", 0, out _));
         }
 
+        /// <summary>A consumed press holds back the rows that read it, and a
+        /// row pinned to another device reads another press. Before, the key
+        /// that reaches the "(Any device)" rows reached every row that names
+        /// the same number, so an unmapped mouse button released a
+        /// controller's.</summary>
         [Fact]
-        public void Lookup_FallsBackToEmptyKey_ForPinnedRowOnAnotherDevice()
+        public void Lookup_LeavesARowPinnedToAnotherDevice()
         {
-            // The consume set carries the concrete key plus the empty-guid
-            // twin. A row PINNED to a different device guid must still be
-            // suppressed via the empty key (consume-means-consume).
             ArmConsume();
-            Assert.True(InputManager.IsSourceSuppressedPostpone(
+            Assert.True(InputManager.IsSourceSuppressedPostpone(0, DevGuidStr, "Button 0"));
+            Assert.True(InputManager.IsSourceSuppressedPostpone(0, "", "Button 0"));
+            Assert.False(InputManager.IsSourceSuppressedPostpone(
                 0, "99999999-9999-9999-9999-999999999999", "Button 0"));
         }
 

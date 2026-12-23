@@ -77,10 +77,11 @@ namespace PadForge.Engine.Common
     /// (MSLLHOOKSTRUCT names none), and holding every mouse's movement would
     /// leave a PC with no pointer. Raw Input names the mouse. Measured on
     /// Windows 11 26200: Windows posts a wheel's record just before the hook
-    /// call and a move's just after it. So a wheel turn is its own record's,
-    /// which the hook waits a moment for, and a move belongs to the mouse
-    /// that moved last. When two mice move at once and one of them is not
-    /// held, both pass.</para>
+    /// call and a move's just after it, and each event has a record of its
+    /// own. So a wheel turn is judged by its own record, which the hook waits
+    /// up to 3 ms for, and by the one before it when none comes and that one
+    /// is fresh. A move belongs to the mouse that moved last. When two mice
+    /// move at once and one of them is not held, both pass.</para>
     ///
     /// <para>What the hook holds back reaches no window message and leaves
     /// the pointer where it is. A program that reads Raw Input still gets it,
@@ -137,6 +138,9 @@ namespace PadForge.Engine.Common
         private sealed record WheelTurn(IntPtr Device, MouseParts Direction, long At);
 
         private static volatile WheelTurn s_wheel;
+
+        // The record the last turn was judged by. Hook thread only.
+        private static WheelTurn s_judgedBy;
 
         // ── Raw Input thread ──
 
@@ -213,14 +217,7 @@ namespace PadForge.Engine.Common
             if (held == MouseParts.None) return false;
 
             bool injected = Injected(flags);
-            var turn = FreshTurn(wheel);
-            if (turn == null && !injected)
-            {
-                var spin = new SpinWait();
-                long until = Stopwatch.GetTimestamp() + Stopwatch.Frequency * RecordWaitMs / 1000;
-                while ((turn = FreshTurn(wheel)) == null && Stopwatch.GetTimestamp() < until)
-                    spin.SpinOnce(sleep1Threshold: -1);
-            }
+            var turn = injected ? FreshTurn(wheel) : NextTurn(wheel);
             if (turn != null)
                 return !(injected && turn.Device != 0)
                        && (HeldBy(mice, turn.Device) & turn.Direction) != 0;
@@ -231,6 +228,26 @@ namespace PadForge.Engine.Common
                 ? (delta > 0 ? MouseParts.WheelRight : MouseParts.WheelLeft)
                 : (delta > 0 ? MouseParts.WheelUp : MouseParts.WheelDown);
             return !injected && (held & direction) != 0;
+        }
+
+        /// <summary>The record of the turn in hand. One that a turn before
+        /// was judged by is not this one's, though it can still be fresh, so
+        /// the hook waits for the next: without it a turn the other way, or
+        /// another mouse's, was taken for the held one's. When none comes in
+        /// time the turn goes by the last record.</summary>
+        private static WheelTurn NextTurn(MouseParts wheel)
+        {
+            var spin = new SpinWait();
+            long until = Stopwatch.GetTimestamp() + Stopwatch.Frequency * RecordWaitMs / 1000;
+            while (true)
+            {
+                // The time is read first, so a thread Windows kept waiting
+                // still sees the record that came meanwhile.
+                bool last = Stopwatch.GetTimestamp() >= until;
+                var turn = FreshTurn(wheel);
+                if (last || (turn != null && !ReferenceEquals(turn, s_judgedBy))) return s_judgedBy = turn;
+                spin.SpinOnce(sleep1Threshold: -1);
+            }
         }
 
         private static WheelTurn FreshTurn(MouseParts wheel)
@@ -368,7 +385,7 @@ namespace PadForge.Engine.Common
             PointerRead = false;
             s_mover = s_moverBefore = NoMouse;
             s_movedAt = s_movedBeforeAt = 0;
-            s_wheel = null;
+            s_wheel = s_judgedBy = null;
             Clock = () => Environment.TickCount64;
             CursorPos = ReadCursor;
             MoveCursor = SetCursorPos;

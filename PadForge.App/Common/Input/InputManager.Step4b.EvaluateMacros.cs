@@ -2522,6 +2522,7 @@ namespace PadForge.Common.Input
         // before UserSettings, never nested the other way.
 
         private Guid[] _slotTriggerGuidScratch = new Guid[8];
+        private int _slotTriggerGuidCount;
         private Engine.Data.UserDevice[] _slotTriggerDeviceScratch = new Engine.Data.UserDevice[8];
         private int _slotTriggerDeviceCount;
         private int _slotTriggerDeviceSlot = -1;
@@ -2541,24 +2542,24 @@ namespace PadForge.Common.Input
         {
             if (_slotTriggerDeviceSlot == slotIndex) return _slotTriggerDeviceCount;
             _slotTriggerDeviceSlot = slotIndex;
+            _slotTriggerGuidCount = 0;
             _slotTriggerDeviceCount = 0;
             _slotTriggerPhoneCount = 0;
 
             var settings = SettingsManager.UserSettings;
             if (settings == null) return 0;
-            int guidCount = 0;
             lock (settings.SyncRoot)
             {
                 foreach (var us in settings.Items)
                 {
                     if (us.MapTo != slotIndex) continue;
-                    if (guidCount == _slotTriggerGuidScratch.Length)
+                    if (_slotTriggerGuidCount == _slotTriggerGuidScratch.Length)
                         Array.Resize(ref _slotTriggerGuidScratch, _slotTriggerGuidScratch.Length * 2);
-                    _slotTriggerGuidScratch[guidCount++] = us.InstanceGuid;
+                    _slotTriggerGuidScratch[_slotTriggerGuidCount++] = us.InstanceGuid;
                 }
             }
 
-            for (int i = 0; i < guidCount; i++)
+            for (int i = 0; i < _slotTriggerGuidCount; i++)
             {
                 var ud = FindFirstDeviceByInstanceGuid(_slotTriggerGuidScratch[i]);
                 if (ud == null || !ud.IsOnline || ud.InputState == null) continue;

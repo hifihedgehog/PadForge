@@ -317,11 +317,11 @@ namespace PadForge.Tests
             Assert.DoesNotContain(r.Report.Entries, e => e.ReasonKey == "Import_Tr_MappedKeyHeldBack");
         }
 
-        private static string UnmapMouse(int button, int shift = 0)
+        internal static string UnmapMouse(int button, int shift = 0)
             => "{\"condition\":{" + (shift > 0 ? "\"shiftId\":" + shift + "," : "")
              + "\"hardware\":{\"deviceId\":23,\"buttonId\":" + button + "}},\"hardware\":{\"unmap\":true}}";
 
-        private static string UnmapMovement(string axis, int shift = 0)
+        internal static string UnmapMovement(string axis, int shift = 0)
             => "{\"condition\":{" + (shift > 0 ? "\"shiftId\":" + shift + "," : "")
              + "\"hardware\":{\"deviceId\":23,\"stick\":\"mouse\",\"axis\":\"" + axis + "\"}},\"hardware\":{\"unmap\":true}}";
 
@@ -2680,6 +2680,24 @@ namespace PadForge.Tests
             Assert.False(p.SlotMappingSets[0].ShiftActivators.Single().InheritUnmapped);
             var block = Assert.Single(p.Macros, m => m.ConsumeTriggerButtons);
             Assert.Equal("Base", block.LayerMask);
+        }
+
+        /// <summary>Mouse Right on a layer reads the whole axis that Base
+        /// unmaps, and Base's block of it cannot run beside that row. The
+        /// layer inherits the rest, so it replaces Base, takes its own block
+        /// of the other axis, and Base keeps both. Before, Base lost the
+        /// block of that axis, and the pointer moved sideways with no layer
+        /// engaged.</summary>
+        [Fact]
+        public void ALayerThatMapsAMouseDirection_LeavesBasesBlocks()
+        {
+            var p = Profile(File(shifts: OneLayer, masks: "[" + Mask(3, 1, 5) + "," + Mask(4, 23, 67) + "]",
+                mappings: "[" + Jump(3, 1) + "," + UnmapMovement("x") + "," + UnmapMovement("y") + ","
+                    + Map(4, PadOut(50), shift: 1) + "]"));
+            Assert.Contains(Row(p, "RightThumbAxisX", "Shift1").Sources, s => s.Descriptor == "Axis 0" && s.DeviceGuid == AllMice);
+            Assert.False(p.SlotMappingSets[0].ShiftActivators.Single().InheritUnmapped);
+            Assert.Equal(new[] { ("Base", MouseParts.MoveX), ("Base", MouseParts.MoveY), ("Shift1", MouseParts.MoveY) },
+                p.Macros.Where(m => m.ConsumeTriggerButtons).Select(m => (m.LayerMask, Held(m))));
         }
 
         /// <summary>The hook eats a row's key only on the layers where the

@@ -171,7 +171,7 @@ namespace PadForge.Services
         private LinkServer _linkServer;
         private LinkDiscovery _linkDiscovery;
         private bool _remoteLinkConnectWired;
-        private System.Threading.Timer _remoteLinkStreamTimer;
+        private LinkStreamTimer _remoteLinkStream;
         private System.Threading.Timer _remoteLinkSyncTimer;
         // #294 internet lane: presence loop + arming state. All null/inert when
         // the lane never starts (STUN unanswered, DHT blocked).
@@ -327,11 +327,9 @@ namespace PadForge.Services
                 }
             }
 
-            /// <summary>Zero-peer stream tick: reset the sums without the
-            /// clone/encode DrainInto path needs. Keeps the accumulator
-            /// from growing unbounded while nobody receives, so the first
-            /// frame after a peer connects carries fresh motion, not a
-            /// backlog jump.</summary>
+            /// <summary>The stream starts: drop what the last one left
+            /// unsent, so the first frame after a peer connects carries
+            /// fresh motion.</summary>
             public void Discard()
             {
                 lock (_sync)
@@ -13344,9 +13342,9 @@ namespace PadForge.Services
             _linkDiscovery.PeersChanged += OnLinkPeersChanged;
             _linkDiscovery.Start(port, Environment.MachineName, identity.FingerprintHex);
 
-            // Stream exposed devices at ~125 Hz off the hot path.
-            _remoteLinkStreamTimer?.Dispose();
-            _remoteLinkStreamTimer = new System.Threading.Timer(RemoteLinkStreamTick, null, 8, 8);
+            // Stream exposed devices at ~125 Hz off the hot path, while a PC is connected.
+            _remoteLinkStream?.Dispose();
+            _remoteLinkStream = LinkStreamTimer.For(origin, RemoteLinkStreamBegins, RemoteLinkStreamTick);
 
             // Live device sync (#138): every 2s re-publish OUR current shareable set to peers
             // so a controller plugged in after connect appears (and one unplugged disappears)
@@ -13861,8 +13859,8 @@ namespace PadForge.Services
 
         private void StopRemoteLink()
         {
-            _remoteLinkStreamTimer?.Dispose();
-            _remoteLinkStreamTimer = null;
+            _remoteLinkStream?.Dispose();
+            _remoteLinkStream = null;
             _remoteLinkSyncTimer?.Dispose();
             _remoteLinkSyncTimer = null;
             // #294 internet lane teardown: stop the presence loop, the armed
@@ -14407,8 +14405,6 @@ namespace PadForge.Services
             return !path.StartsWith("peer://", StringComparison.Ordinal);
         }
 
-        private int _streamTickGuard;
-
         /// <summary>Whether a shared device publishes a mouse's per-poll
         /// counts, which the delta bridge sums between two frames: a Raw
         /// Input mouse, or a TouchSense mouse bound to WinUSB (#494), whose
@@ -14422,9 +14418,11 @@ namespace PadForge.Services
         /// right after Step 2 publishes fresh snapshots. Folds each exposed
         /// device's per-poll delta fields into its accumulator; the stream
         /// tick below drains them. Lock-free walk over the exposed snapshot
-        /// array (the accumulator serializes internally).</summary>
+        /// array (the accumulator serializes internally). With no PC connected
+        /// nothing drains them, so nothing is folded in.</summary>
         private void RemoteLinkPollAccumulate()
         {
+            if (_remoteLinkStream is not { Runs: true }) return;
             var exposed = _remoteLinkExposedSnapshot;
             for (int i = 0; i < exposed.Length; i++)
             {
@@ -14436,48 +14434,37 @@ namespace PadForge.Services
             }
         }
 
-        private void RemoteLinkStreamTick(object state)
+        private void RemoteLinkStreamBegins()
         {
-            // Non-reentrant: a tick slower than the 8 ms period must not overlap the
-            // next one, or two concurrent Seal calls could race the send counter.
-            if (System.Threading.Interlocked.Exchange(ref _streamTickGuard, 1) == 1) return;
-            try
+            foreach (var e in _remoteLinkExposedSnapshot) e.acc.Discard();
+        }
+
+        private void RemoteLinkStreamTick()
+        {
+            var server = _linkServer;
+            if (server == null) return;
+            var exposed = _remoteLinkExposedSnapshot;
+            if (exposed.Length == 0) return;
+
+            var recipients = server.CaptureInputTargets();
+            ulong ts = (ulong)(System.Diagnostics.Stopwatch.GetTimestamp() * (1_000_000.0 / System.Diagnostics.Stopwatch.Frequency));
+            foreach (var e in exposed)
             {
-                var server = _linkServer;
-                if (server == null) return;
-                var exposed = _remoteLinkExposedSnapshot;
-                if (exposed.Length == 0) return;
-
-                // Zero peers: skip the per-device Clone (7+ arrays) +
-                // encode churn at 125 Hz. Discard keeps the delta sums
-                // bounded so a later connect starts clean.
-                if (!server.HasConnections)
-                {
-                    foreach (var e in exposed) e.acc.Discard();
-                    return;
-                }
-
-                var recipients = server.CaptureInputTargets();
-                ulong ts = (ulong)(System.Diagnostics.Stopwatch.GetTimestamp() * (1_000_000.0 / System.Diagnostics.Stopwatch.Frequency));
-                foreach (var e in exposed)
-                {
-                    // Ship the poll thread's published snapshot, NEVER
-                    // source.GetCurrentState(): the mouse wrapper's
-                    // consume-and-zero delta read and the Joy-Con 2 baseline
-                    // advance are destructive, so a second caller here split
-                    // the motion between local mapping and the peer. Clone
-                    // before touching the delta fields: the published
-                    // instance is read by the UI and Step 3 and must not be
-                    // mutated (Step 2's swap contract).
-                    var snap = e.ud?.InputState;
-                    if (snap == null || !e.ud.IsOnline) continue;
-                    var s = snap.Clone();
-                    e.acc.DrainInto(s, ReadsAsMouse(e.source));
-                    var caps = new CustomInputStateCodec.Caps(e.source.HasGyro, e.source.HasAccel, e.source.HasAccelAux, e.source.HasGyroAux);
-                    server.PushLocalFrame(recipients, e.info.PeerLocalDeviceId, s, caps, ts);
-                }
+                // Ship the poll thread's published snapshot, NEVER
+                // source.GetCurrentState(): the mouse wrapper's
+                // consume-and-zero delta read and the Joy-Con 2 baseline
+                // advance are destructive, so a second caller here split
+                // the motion between local mapping and the peer. Clone
+                // before touching the delta fields: the published
+                // instance is read by the UI and Step 3 and must not be
+                // mutated (Step 2's swap contract).
+                var snap = e.ud?.InputState;
+                if (snap == null || !e.ud.IsOnline) continue;
+                var s = snap.Clone();
+                e.acc.DrainInto(s, ReadsAsMouse(e.source));
+                var caps = new CustomInputStateCodec.Caps(e.source.HasGyro, e.source.HasAccel, e.source.HasAccelAux, e.source.HasGyroAux);
+                server.PushLocalFrame(recipients, e.info.PeerLocalDeviceId, s, caps, ts);
             }
-            finally { System.Threading.Volatile.Write(ref _streamTickGuard, 0); }
         }
 
         // Owner-side neutral PadSetting for replaying a relayed Vibration: the consumer

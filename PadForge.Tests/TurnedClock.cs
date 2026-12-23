@@ -44,23 +44,24 @@ namespace PadForge.Tests
                 lock (_timers) next = _timers.Where(t => t.At <= until).MinBy(t => t.At);
                 if (next == null) break;
                 if (next.At > _passed) _passed = next.At.Value;
-                next.At = null;
+                next.At = next.Every is { } every ? next.At + every : null;
                 next.Run();
             }
-            _passed = until;
+            // What ran may have turned it further.
+            if (until > _passed) _passed = until;
         }
 
         internal void Turn(double seconds) => Turn(TimeSpan.FromSeconds(seconds));
 
         private sealed class TurnedTimer(TurnedClock clock, Action run) : ITimer
         {
-            internal TimeSpan? At;
+            internal TimeSpan? At, Every;
             internal void Run() => run();
 
             public bool Change(TimeSpan dueTime, TimeSpan period)
             {
-                Assert.Equal(Timeout.InfiniteTimeSpan, period);
                 At = dueTime == Timeout.InfiniteTimeSpan ? null : clock._passed + dueTime;
+                Every = period == Timeout.InfiniteTimeSpan ? null : period;
                 return true;
             }
 

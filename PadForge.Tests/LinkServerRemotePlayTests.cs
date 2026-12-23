@@ -40,6 +40,31 @@ namespace PadForge.Tests
                 Traffic(("dialer", dialer), ("listener", listener)));
         }
 
+        /// <summary>The stream's timer starts with the first linked PC, also
+        /// one that shares no device, and rests once the last one is
+        /// gone.</summary>
+        [Fact]
+        public async Task TheStreamsTimer_FollowsTheLinkedPcs()
+        {
+            using var listener = PlayServer();
+            int begun = 0, sent = 0;
+            using var timer = PadForge.Services.LinkStreamTimer.For(listener, () => Interlocked.Increment(ref begun), () => Interlocked.Increment(ref sent));
+            Assert.False(timer.Runs);
+            using (var dialer = PlayServer())
+            {
+                int port = StartOnFreePort(listener);
+                StartOnFreePort(dialer, port);
+                Assert.True(await dialer.ConnectAsync("127.0.0.1", port, Array.Empty<RemotePeerDeviceInfo>()), dialer.DiagLastError);
+                Assert.True(await WaitUntil(() => Volatile.Read(ref sent) > 3, 5000), $"runs={timer.Runs} connected={listener.HasConnections}");
+                Assert.True(timer.Runs);
+            }
+            listener.Stop();
+            Assert.True(await WaitUntil(() => !timer.Runs, 5000));
+            int then = Volatile.Read(ref sent);
+            await Task.Delay(100);
+            Assert.Equal((1, then), (begun, Volatile.Read(ref sent)));
+        }
+
         /// <summary>Stands between two linked servers. Each sends to it in
         /// place of the other, so a test sees what goes over their sockets,
         /// and loses or doubles it.</summary>

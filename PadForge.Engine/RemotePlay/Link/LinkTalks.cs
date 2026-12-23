@@ -16,10 +16,10 @@ namespace PadForge.Engine.RemotePlay.Link;
 ///
 /// Message kind 10:
 ///   [0]      version, 1
-///   [1]      1 = a message, 2 = heard, 3 = this end of the talk is gone
+///   [1]      1 = a message, 2 = heard, 3 = this end of the talk is gone, 4 = touch, mouse and keyboard
 ///   [2..17]  the talk's number, 16 random bytes of the PC that began it
-///   [18..21] the message's number in this direction (u32 LE), from 1
-///   [22..]   the message, JSON in UTF-8, 32 KB at most. Nothing for 2 and 3.
+///   [18..21] the message's number in this direction (u32 LE), from 1. 0 for 4.
+///   [22..]   the message, JSON in UTF-8, 32 KB at most. Nothing for 2 and 3, and one packet of <see cref="PlayInputWire"/> for 4.
 /// </summary>
 internal sealed class LinkTalks
 {
@@ -28,7 +28,7 @@ internal sealed class LinkTalks
     /// <summary>Where the text begins.</summary>
     public const int Header = 22;
 
-    private const byte Version = 1, IsMessage = 1, IsHeard = 2, IsGone = 3;
+    private const byte Version = 1, IsMessage = 1, IsHeard = 2, IsGone = 3, IsInput = 4;
     /// <summary>What another PC can make this one keep: the talks that run, those together with the ones whose end was not heard yet, and
     /// the numbers of the last ones that are over. A late copy of the first message must not begin such a talk again.</summary>
     private const int MostTalks = 16, MostKept = 64, MostOver = 64;
@@ -79,6 +79,12 @@ internal sealed class LinkTalks
             talk?.OnHeard(n);
             return;
         }
+        if (m[1] == IsInput)
+        {
+            lock (Gate) _talks.TryGetValue(number, out talk);
+            talk?.OnInput(m.AsSpan(Header));
+            return;
+        }
         if (m[1] is not (IsMessage or IsGone) || n == 0) return;
         bool answer;
         lock (Gate)
@@ -113,14 +119,16 @@ internal sealed class LinkTalks
 
     internal static byte[] WriteGone(UInt128 talk, uint n) => Write(IsGone, talk, n, []);
 
-    private static byte[] Write(byte kind, UInt128 talk, uint n, byte[] text)
+    internal static byte[] WriteInput(UInt128 talk, ReadOnlySpan<byte> packet) => Write(IsInput, talk, 0, packet);
+
+    private static byte[] Write(byte kind, UInt128 talk, uint n, ReadOnlySpan<byte> text)
     {
         var m = new byte[Header + text.Length];
         m[0] = Version;
         m[1] = kind;
         BinaryPrimitives.WriteUInt128BigEndian(m.AsSpan(2), talk);
         BinaryPrimitives.WriteUInt32LittleEndian(m.AsSpan(18), n);
-        text.CopyTo(m, Header);
+        text.CopyTo(m.AsSpan(Header));
         return m;
     }
 

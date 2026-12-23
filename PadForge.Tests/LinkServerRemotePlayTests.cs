@@ -12,6 +12,7 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using PadForge.Engine.RemoteLink;
+using PadForge.Engine.RemotePlay;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 
@@ -486,7 +487,12 @@ namespace PadForge.Tests
             public int Count => _events.Count;
             public (ushort Code, int X)[] Events => _events.ToArray();
             public void Move(int x, int y) => _x += x;
+            public void Point(int x, int y) { }
             public void Apply(in PlayInputEvent input) => _events.Enqueue((input.Code, _x));
+            public void Touch(ReadOnlySpan<PlayTouch> touches)
+            {
+                foreach (var touch in touches) _events.Enqueue(((ushort)touch.Phase, touch.X));
+            }
         }
 
         /// <summary>The watching PC's keys and mouse go to the other PC in the stream's own datagrams, while one of a hundred is thrown away each way.</summary>

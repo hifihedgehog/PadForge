@@ -33,6 +33,8 @@ public sealed class LinkTalk
     internal const int EndSends = 40;
     internal static readonly TimeSpan Again = TimeSpan.FromMilliseconds(500);
     internal const int MostWaiting = 32;
+    /// <summary>How often a silence of the input is looked for, as in a stream.</summary>
+    private static readonly TimeSpan InputBeat = TimeSpan.FromMilliseconds(100);
 
     private readonly LinkTalks _talks;
     internal readonly UInt128 Number;
@@ -53,6 +55,10 @@ public sealed class LinkTalk
     private IDisposable _stream;
     private readonly Queue<Action> _calls = new();
     private bool _calling;
+    private LinkTalkInput _inputWay;
+    private ITimer _inputTimer;
+
+    private readonly PlayInputReceiver _input = new();                 // it has a lock of its own
 
     internal LinkTalk(LinkTalks talks, UInt128 number)
     {
@@ -77,6 +83,28 @@ public sealed class LinkTalk
 
     /// <summary>The talk is over. Called once, after everything else, whoever ended it.</summary>
     public Action<LinkTalkEnd> Closed;
+
+    /// <summary>Takes the touch, the mouse and the keyboard of somebody who watches through the other PC, as a browser on its page
+    /// does. That is a talk without a stream. One with a stream has <see cref="LinkStream.Input"/>. Null until the user has allowed
+    /// it, and then they meet nothing. What is held goes up when this changes and when the talk ends, and after that nothing comes
+    /// to the old one.</summary>
+    public IPlayInputOutput Input { get => _input.Output; set => _input.Output = value; }
+
+    /// <summary>The other end of that way, on the PC that somebody watches through: what is put in here comes out of
+    /// <see cref="Input"/> over there. It takes calls from any thread and never makes them wait. Nothing needs to be repeated for it
+    /// while something is held. It ends with the talk, and then it takes everything and does nothing.</summary>
+    public IPlayInputOutput InputWay
+    {
+        get
+        {
+            lock (_talks.Gate)
+            {
+                _inputWay ??= new LinkTalkInput(this);
+                if (_ended || _over) _inputWay.Close();
+                return _inputWay;
+            }
+        }
+    }
 
     /// <summary>Says one message. False when the talk is over, when 32 messages wait, or when it is over 32 KB of UTF-8.</summary>
     /// <param name="heard">Called when the other PC's handler has returned, unless the talk is over by then.</param>
@@ -127,8 +155,39 @@ public sealed class LinkTalk
             else next = Next();
         }
         stream?.Dispose();
+        CloseInput();
         TellClosed(why);
         if (next != null) Host.SendTalk(next);
+    }
+
+    private void CloseInput()
+    {
+        LinkTalkInput way;
+        lock (_talks.Gate)
+        {
+            _inputTimer?.Dispose();
+            _inputTimer = null;
+            way = _inputWay;
+        }
+        way?.Close();
+        _input.Close();
+    }
+
+    /// <summary>One packet of the way for touch, mouse and keyboard, or the answer to one. On the network thread.</summary>
+    internal void OnInput(ReadOnlySpan<byte> packet)
+    {
+        if (packet.Length == 0) return;
+        lock (_talks.Gate)
+        {
+            if (_ended || _over) return;
+            if (packet[0] == PlayInputWire.Message) _inputTimer ??= Host.Timers.CreateTimer(_ => _input.Tick(Host.Now), null, InputBeat, InputBeat);
+        }
+        if (packet[0] == PlayInputWire.Answer) Volatile.Read(ref _inputWay)?.OnAnswer(packet);
+        else if (packet[0] == PlayInputWire.Message)
+        {
+            Span<byte> answer = stackalloc byte[PlayInputWire.AnswerSize];
+            if (_input.OnMessage(packet, Host.Now, answer)) Host.SendTalk(LinkTalks.WriteInput(Number, answer));
+        }
     }
 
     /// <summary>The streaming PC's half of a stream, for the number the watching PC named in "ask". Null when the talk is
@@ -167,6 +226,7 @@ public sealed class LinkTalk
             told = _ended;
         }
         stream?.Dispose();
+        CloseInput();
         if (!told) TellClosed(why);
     }
 

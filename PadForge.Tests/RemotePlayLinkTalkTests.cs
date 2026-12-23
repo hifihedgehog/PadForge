@@ -9,6 +9,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
+using PadForge.Engine.RemotePlay;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 
@@ -1601,12 +1602,17 @@ namespace PadForge.Tests
         //  The keyboard and mouse beside the picture
         // ─────────────────────────────────────────────
 
-        /// <summary>A program that notes what the other PC's keyboard and mouse do.</summary>
+        /// <summary>A program that notes what the other PC's touch, mouse and keyboard do.</summary>
         private sealed class Typed : IPlayInputOutput
         {
             public readonly List<string> Said = new();
             public void Move(int x, int y) => Said.Add(x + "," + y);
+            public void Point(int x, int y) => Said.Add("@" + x + "," + y);
             public void Apply(in PlayInputEvent input) => Said.Add(input.Kind + " " + (char)input.Code);
+            public void Touch(ReadOnlySpan<PlayTouch> touches)
+            {
+                foreach (var (finger, phase, x, y) in touches) Said.Add(finger + " " + phase + " " + x + "," + y);
+            }
         }
 
         private static PlayInputEvent Key(char key, bool down) => new(down ? PlayInputKind.KeyDown : PlayInputKind.KeyUp, false, key, 0x11);
@@ -1696,6 +1702,141 @@ namespace PadForge.Tests
             Assert.Equal(8, typed.Said.Count);
         }
 
+        // ─────────────────────────────────────────────
+        //  The input of somebody who watches through a PC
+        // ─────────────────────────────────────────────
+
+        /// <summary>A talk without a stream, as one for a browser on A's page, and what comes out of it on B.</summary>
+        private static (Wire Wire, LinkTalk There, LinkTalk Here, Typed Typed) Through(bool allowed = true)
+        {
+            var wire = new Wire();
+            LinkTalk here = null;
+            wire.B.Listens((talk, _) => here = talk);
+            var there = wire.A.Notes(wire.A.Talks.Open());
+            there.Say("ask");
+            wire.Turn(0.1);
+            var typed = new Typed();
+            if (allowed) here.Input = typed;
+            return (wire, there, here, typed);
+        }
+
+        [Fact]
+        public void InputThroughAPc_ComesOutOnTheOtherOne()
+        {
+            var (wire, there, here, typed) = Through();
+            var way = there.InputWay;
+            Assert.Same(way, there.InputWay);
+            way.Touch(1, PlayTouchPhase.Down, 10, 20);
+            wire.Turn(0.02);
+            way.Touch(1, PlayTouchPhase.Move, 30, 40);
+            wire.Turn(0.02);
+            way.Touch(1, PlayTouchPhase.Up, 50, 60);
+            way.Touch(12, PlayTouchPhase.Down, 1, 1);                       // no such finger
+            way.Point(70, 80);
+            way.Apply(new PlayInputEvent(PlayInputKind.Wheel, false, 'w', 0));
+            wire.Turn(0.02);
+            Assert.Equal(["1 Down 10,20", "1 Move 30,40", "1 Up 50,60", "@70,80", "Wheel w"], typed.Said);
+            way.Move(3, -4);
+            wire.Turn(0.02);
+            way.Move(1, 1);
+            way.Apply(Key('W', true));
+            wire.Turn(5);
+            Assert.Equal(["3,-4", "1,1", "KeyDown W"], typed.Said.Skip(5));                                       // and it is still down
+            Assert.Null(there.Input);
+            // Nothing of it counts as a message of the talk, and a message goes beside it.
+            there.Say("more");
+            wire.Turn(0.1);
+            Assert.Equal(["ask", "more"], wire.B.Log);
+            way.Apply(Key('W', false));
+            wire.Turn(1);
+            int sent = wire.Talk.Count;
+            wire.Turn(20);
+            Assert.Equal((sent, "KeyUp W"), (wire.Talk.Count, typed.Said[^1]));                                   // nothing is held, so nothing is said
+            Assert.Equal(1, wire.Clock.Timers);                        // the one that looks for a silence
+        }
+
+        /// <summary>A phone's keyboard gives 500 letters at once, and then a finger taps. A third of everything is lost. The letters come
+        /// out in order, once each, and the tap behind them.</summary>
+        [Theory]
+        [InlineData(0.0, 0.3)]
+        [InlineData(0.33, 3.0)]
+        public void ALongText_ArrivesWhole(double loss, double within)
+        {
+            var (wire, there, _, typed) = Through();
+            var random = new Random(4);
+            wire.LosesTalk = (_, _) => random.NextDouble() < loss;
+            string text = string.Concat(Enumerable.Range(0, 500).Select(i => (char)('a' + i % 26)));
+            foreach (char c in text) there.InputWay.Apply(new PlayInputEvent(PlayInputKind.Character, false, c, 0));
+            there.InputWay.Touch(0, PlayTouchPhase.Down, 5, 5);
+            there.InputWay.Touch(0, PlayTouchPhase.Up, 5, 5);
+            wire.Turn(within);
+            Assert.Equal(text, string.Concat(typed.Said.Take(500).Select(s => s[^1])));
+            Assert.Equal(["0 Down 5,5", "0 Up 5,5"], typed.Said.Skip(500));
+            Assert.All(wire.Talk, m => Assert.InRange(m.Message.Length, 1, 22 + 18 + 32 * 14 + 5));
+        }
+
+        /// <summary>A finger is down and W is held. Both end with the way, with the permission and with the talk, whichever PC ends it.</summary>
+        [Theory]
+        [InlineData("way")]
+        [InlineData("permission")]
+        [InlineData("here")]
+        [InlineData("there")]
+        [InlineData("connection")]
+        public void InputThroughAPc_EndsWithTheTalk(string end)
+        {
+            var (wire, there, here, typed) = Through(allowed: false);
+            var way = there.InputWay;
+            way.Touch(2, PlayTouchPhase.Down, 1, 1);
+            wire.Turn(0.1);
+            way.Touch(2, PlayTouchPhase.Up, 1, 1);
+            wire.Turn(0.1);
+            here.Input = typed;
+            wire.Turn(0.5);
+            Assert.Empty(typed.Said);                                  // what was done without permission does not come out later
+            way.Touch(0, PlayTouchPhase.Down, 7, 8);
+            way.Apply(Key('W', true));
+            wire.Turn(1);
+            Assert.Equal(["0 Down 7,8", "KeyDown W"], typed.Said);
+            if (end == "way") wire.LosesTalk = (_, _) => true;
+            else if (end == "permission") here.Input = null;
+            else if (end == "here") here.End();
+            else if (end == "there") there.End();
+            else wire.Drop();
+            wire.Turn(0.8);
+            Assert.Equal(["0 Cancel 7,8", "KeyUp W"], typed.Said.Skip(2));
+            if (end == "way") return;
+            way.Touch(1, PlayTouchPhase.Down, 1, 1);
+            way.Apply(Key('W', false));
+            wire.Turn(30);
+            Assert.Equal(4, typed.Said.Count);
+            if (end == "permission") return;
+            Assert.Equal((0, 0, 0), wire.Left);                        // no timer runs on for a talk that is over
+            there.InputWay.Touch(1, PlayTouchPhase.Down, 1, 1);
+            here.InputWay.Apply(Key('X', true));
+            wire.Turn(1);
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        /// <summary>The bytes come from another PC: packets of no kind, of another length and for no talk.</summary>
+        [Fact]
+        public void InventedInput_DoesNoHarm()
+        {
+            var (wire, there, here, typed) = Through();
+            var random = new Random(9);
+            for (int i = 0; i < 20_000; i++)
+            {
+                var packet = new byte[random.Next(0, 60)];
+                random.NextBytes(packet);
+                if (packet.Length > 0 && random.Next(3) != 0) packet[0] = (byte)random.Next(1, 3);
+                var m = LinkTalks.WriteInput(random.Next(10) == 0 ? 5 : there.Number, packet);
+                (random.Next(2) == 0 ? wire.A : wire.B).Talks.Receive(m);
+            }
+            there.InputWay.Apply(Key('W', true));
+            there.End();
+            wire.Turn(30);
+            Assert.Equal((0, 0, 0), wire.Left);
+        }
+
         /// <summary>The program that takes the keys fails at letting go of them. The talk ends all the same, and its end is told.</summary>
         [Fact]
         public void AFaultWhileLettingGo_DoesNotStopTheEnd()
@@ -1718,6 +1859,8 @@ namespace PadForge.Tests
         {
             public bool Down;
             public void Move(int x, int y) { }
+            public void Point(int x, int y) { }
+            public void Touch(ReadOnlySpan<PlayTouch> touches) { }
             public void Apply(in PlayInputEvent input)
             {
                 if (input.Kind == PlayInputKind.KeyUp) throw new InvalidOperationException("a fault of the program");

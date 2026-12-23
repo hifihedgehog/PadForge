@@ -2,15 +2,23 @@ using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Linq;
+using PadForge.Engine.RemotePlay;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 
 namespace PadForge.Tests
 {
+    /// <summary>What one finger does alone, which is most of what the tests of the input say.</summary>
+    internal static class OneFinger
+    {
+        public static bool Touch(this PlayInputSender to, int finger, PlayTouchPhase phase, int x, int y, long now) => to.Touch([new PlayTouch(finger, phase, x, y)], now);
+        public static void Touch(this IPlayInputOutput to, int finger, PlayTouchPhase phase, int x, int y) => to.Touch([new PlayTouch(finger, phase, x, y)]);
+    }
+
     /// <summary>
-    /// The watching PC's keyboard and mouse on their way to the streaming PC:
-    /// both halves over networks that lose, delay and stand still, on a clock
-    /// the test turns. No key is read and none is pressed.
+    /// The watching PC's touch, mouse and keyboard on their way to the streaming
+    /// PC: both halves over networks that lose, delay and stand still, on a
+    /// clock the test turns. No key is read and none is pressed.
     /// </summary>
     public class RemotePlayLinkInputTests
     {
@@ -30,11 +38,40 @@ namespace PadForge.Tests
             public int X, Y, UpsWithoutADown, MovesToNowhere;
             public long Now;
             /// <summary>The next move, or the next event of this kind, is one the program fails at.</summary>
-            public bool FailsToMove;
+            public bool FailsToMove, FailsToTouch;
             public PlayInputKind FailsAt;
+            /// <summary>Where the pointer was put, or null after a motion.</summary>
+            public (int X, int Y)? At;
+            public readonly Dictionary<int, (int X, int Y)> Fingers = new();
+            public readonly List<(int Finger, PlayTouchPhase Phase, int X, int Y, long At)> Touches = new();
+            public int Points, TouchesOfNoFinger;
+            /// <summary>How many fingers each call was about.</summary>
+            public readonly List<int> Moments = new();
+
+            public void Point(int x, int y)
+            {
+                At = (x, y);
+                Points++;
+            }
+
+            public void Touch(ReadOnlySpan<PlayTouch> touches)
+            {
+                if (FailsToTouch) { FailsToTouch = false; throw new InvalidOperationException("a fault of the program"); }
+                Moments.Add(touches.Length);
+                foreach (var (finger, phase, x, y) in touches)
+                {
+                    Touches.Add((finger, phase, x, y, Now));
+                    if (Fingers.ContainsKey(finger) == (phase == PlayTouchPhase.Down)) TouchesOfNoFinger++;
+                    if (phase is PlayTouchPhase.Down or PlayTouchPhase.Move) Fingers[finger] = (x, y);
+                    else Fingers.Remove(finger);
+                }
+            }
+
+            public string Touched => string.Join(" ", Touches.Select(t => t.Finger + "" + "+>-x"[(int)t.Phase] + t.X + "," + t.Y));
 
             public void Move(int x, int y)
             {
+                At = null;
                 if (x == 0 && y == 0) MovesToNowhere++;
                 if (FailsToMove) { FailsToMove = false; throw new InvalidOperationException("a fault of the program"); }
                 X += x;
@@ -46,9 +83,19 @@ namespace PadForge.Tests
                 if (input.Kind == FailsAt) { FailsAt = 0; throw new InvalidOperationException("a fault of the program"); }
                 Events.Add((input, X, Y, Now));
                 var what = (input.Kind is PlayInputKind.ButtonDown or PlayInputKind.ButtonUp, input.Extended, input.Code);
-                if (input.Kind is PlayInputKind.KeyDown or PlayInputKind.ButtonDown) Down.Add(what);
-                if (input.Kind is PlayInputKind.KeyUp or PlayInputKind.ButtonUp && !Down.Remove(what)) UpsWithoutADown++;
+                if (input.Kind is PlayInputKind.KeyDown or PlayInputKind.ButtonDown)
+                {
+                    Down.Add(what);
+                    _keys.Add(input.Identity);
+                }
+                else if (input.Kind is PlayInputKind.KeyUp or PlayInputKind.ButtonUp)
+                {
+                    Down.Remove(what);
+                    if (!_keys.Remove(input.Identity)) UpsWithoutADown++;
+                }
             }
+            /// <summary>The number pad's 5 and another key may have one virtual key and are two keys.</summary>
+            private readonly HashSet<int> _keys = new();
 
             public string Said => string.Join(" ", Events.Select(e => e.Input.Kind switch
             {
@@ -119,6 +166,306 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>The places stand at the end: the fingers that are down, and the pointer. An event of a pointer that has a place carries it.</summary>
+        [Fact]
+        public void APlace_IsLaidOutAsTheTwoPcsReadIt()
+        {
+            var pair = new Pair { Dead = true };
+            Assert.True(pair.Sender.Touch(3, PlayTouchPhase.Down, 0x0102, 0xFFFF, pair.Now));
+            pair.Sender.Point(0x0304, 5, pair.Now += 5 * Ms);
+            Assert.True(pair.Event(Button(1, true), 9, 9));
+            Assert.Equal([
+                1, 2, 3, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                9, 0, 3, 0, 0, 0, 2, 1, 0, 0, 0xFF, 0xFF, 0, 0,
+                3, 2, 1, 0, 0, 0, 4, 3, 0, 0, 5, 0, 0, 0,
+                3, 2, 1, 0xFF, 0xFF, 255, 4, 3, 5, 0], pair.Messages[2]);
+            var answer = new byte[6];
+            Assert.True(pair.Receiver.OnMessage(pair.Messages[2], 0, answer));
+            Assert.Equal(new byte[] { 2, 0, 3, 0, 0, 0 }, answer);
+            Assert.Equal(("3+258,65535", (0x0304, 5), 1), (pair.Notes.Touched, pair.Notes.At, pair.Notes.Points));
+            Assert.False(pair.Receiver.OnMessage(pair.Messages[1].AsSpan(0, 18 + 14 + 9), 0, answer));             // half a place
+            // With all fingers down and a full list it still goes in one datagram.
+            for (int i = 0; i < 10; i++) pair.Sender.Touch(i, PlayTouchPhase.Down, i, i, pair.Now);
+            while (pair.Event(KeyDown('A'), 9, 9)) { }
+            Assert.InRange(pair.Messages.Max(m => m.Length), 18 + 63 * 14 + 11 * 5, LinkCarrier.MaxPacket);
+        }
+
+        /// <summary>Up to three fingers and a pointer that is put at places, over five networks. Every finger goes down and up once and
+        /// in order, where it did, and is seen on its way. Every click hits the place it was made at.</summary>
+        [Theory]
+        [InlineData(0.3, 0.2, 0.0, 0, 0, 2)]
+        [InlineData(0.3, 0.2, 0.01, 0, 0, 30)]
+        [InlineData(2, 5, 0.03, 0, 0, 80)]
+        [InlineData(2, 1, 0.0, 5000, 60, 70)]
+        [InlineData(40, 4, 0.1, 0, 0, 120)]
+        public void EveryTouch_ArrivesWhereItWasMade(double oneWay, double jitter, double loss, double standsEvery, double standsFor, double mostDelay)
+        {
+            var random = new Random(11);
+            var there = new PriorityQueue<byte[], double>();
+            var back = new PriorityQueue<byte[], double>();
+            double now = 0;
+            long Clock() => (long)(now * Ms) + Second;
+            double Arrives()
+            {
+                double at = now + oneWay + random.NextDouble() * jitter;
+                return standsEvery > 0 && now % standsEvery < standsFor ? at + standsFor - now % standsEvery : at;
+            }
+            var sender = new PlayInputSender(m => { if (random.NextDouble() >= loss) there.Enqueue(m.ToArray(), Arrives()); });
+            var notes = new Notes();
+            var receiver = new PlayInputReceiver { Output = notes };
+            var made = new List<(int Finger, PlayTouchPhase Phase, int X, int Y, long At)>();
+            var clicks = new List<(int X, int Y)>();
+            var fingers = new (int X, int Y, double Until)?[3];
+            var pointer = (X: 100, Y: 100);
+            int moves = 0;
+            var seen = new List<(int X, int Y)>();
+            const double Length = 60_000;
+            var answer = new byte[PlayInputWire.AnswerSize];
+            double nextClick = 500;
+            for (long step = 0; now < Length + 2000; step++)
+            {
+                now = step * 0.25;
+                for (int i = 0; i < 3 && step % 32 == 0; i++)          // a screen that reports 125 times a second
+                {
+                    int x = random.Next(65536), y = random.Next(65536);
+                    if (fingers[i] is not { } f)
+                    {
+                        if (now >= Length || random.Next(40) != 0) continue;
+                        fingers[i] = (x, y, now + random.Next(8, 900));
+                        made.Add((i, PlayTouchPhase.Down, x, y, Clock()));
+                        Assert.True(sender.Touch(i, PlayTouchPhase.Down, x, y, Clock()));
+                    }
+                    else if (now < f.Until)
+                    {
+                        fingers[i] = f with { X = x, Y = y };
+                        moves++;
+                        Assert.True(sender.Touch(i, PlayTouchPhase.Move, x, y, Clock()));
+                    }
+                    else
+                    {
+                        fingers[i] = null;
+                        var phase = random.Next(5) == 0 ? PlayTouchPhase.Cancel : PlayTouchPhase.Up;
+                        made.Add((i, phase, x, y, Clock()));
+                        Assert.True(sender.Touch(i, phase, x, y, Clock()));
+                    }
+                }
+                if (step % 28 == 0 && now < Length) sender.Point((pointer = (random.Next(65536), random.Next(65536))).X, pointer.Y, Clock());
+                if (now >= nextClick && now < Length)
+                {
+                    nextClick = now + 50 + random.Next(300);
+                    clicks.Add(pointer);
+                    Assert.True(sender.Event(Button(1, true), 0, 0, Clock()));
+                    Assert.True(sender.Event(Button(1, false), 0, 0, Clock()));
+                }
+                if (step % 20 == 0) { sender.Tick(Clock()); receiver.Tick(Clock()); }
+                notes.Now = Clock();
+                while (there.TryPeek(out _, out double at) && at <= now)
+                {
+                    int events = notes.Events.Count;
+                    if (receiver.OnMessage(there.Dequeue(), Clock(), answer) && random.NextDouble() >= loss) back.Enqueue([.. answer], Arrives());
+                    Assert.True(notes.Events.Count == events || notes.At != null);
+                }
+                while (back.TryPeek(out _, out double at) && at <= now) sender.OnAnswer(back.Dequeue());
+            }
+            var arrived = notes.Touches.Where(t => t.Phase != PlayTouchPhase.Move).ToList();
+            Assert.InRange(made.Count, 200, 2000);
+            Assert.Equal(made.Select(m => (m.Finger, m.Phase, m.X, m.Y)), arrived.Select(t => (t.Finger, t.Phase, t.X, t.Y)));
+            Assert.InRange(made.Zip(arrived, (m, t) => (t.At - m.At) / (double)Ms).Max() - oneWay, 0, mostDelay);
+            Assert.InRange((notes.Touches.Count - arrived.Count) / (double)moves, 1 - 2 * loss - (standsEvery > 0 || jitter > 1 ? 0.35 : 0.05), 1);
+            Assert.Equal((0, 0, 0, 0), (notes.Fingers.Count, notes.TouchesOfNoFinger, notes.X, notes.Y));
+            Assert.Equal(pointer, notes.At);
+            Assert.InRange(clicks.Count, 200, 400);
+            Assert.Equal(2 * clicks.Count, notes.Events.Count);
+        }
+
+        /// <summary>The message with the pointer's new place got lost, and the button goes down. The place comes in front of the button,
+        /// also when it is the one from before: somebody at the other PC may have moved the pointer.</summary>
+        [Fact]
+        public void AClick_HitsThePlaceItWasMadeAt()
+        {
+            var pair = new Pair();
+            pair.Sender.Point(1000, 2000, pair.Now);
+            pair.Dead = true;
+            pair.Sender.Point(3000, 4000, pair.Now += 5 * Ms);
+            pair.Dead = false;
+            Assert.Equal((1000, 2000), pair.Notes.At);
+            pair.Event(Button(1, true));
+            Assert.Equal(((3000, 4000), 2, "1+"), (pair.Notes.At, pair.Notes.Points, pair.Notes.Said));
+            pair.Event(Button(1, false));
+            pair.Turn(Second);
+            Assert.Equal(2, pair.Notes.Points);                        // what stands still is not put there again
+            pair.Event(Button(1, true));
+            Assert.Equal(3, pair.Notes.Points);
+            // A key finds it at its place too, and a wheel.
+            pair.Dead = true;
+            pair.Sender.Point(7, 8, pair.Now += 5 * Ms);
+            pair.Dead = false;
+            pair.Event(KeyDown('E'));
+            Assert.Equal((7, 8), pair.Notes.At);
+        }
+
+        /// <summary>A program captures the mouse, gives it back, and captures it again. The motion counts from the pointer's place on, and
+        /// the place holds against a motion that was made before it.</summary>
+        [Fact]
+        public void PlaceAndMotion_FollowEachOther()
+        {
+            var pair = new Pair();
+            void Motion(int x) => pair.Sender.Motion(x, 0, pair.Now += 5 * Ms);
+            Motion(0);
+            Motion(40);
+            Assert.Equal((40, (((int, int)?)null)), (pair.Notes.X, pair.Notes.At));
+            pair.Dead = true;
+            Motion(50);
+            pair.Dead = false;
+            pair.Sender.Point(500, 600, pair.Now += 5 * Ms);
+            Assert.Equal((40, (500, 600)), (pair.Notes.X, pair.Notes.At));     // the pointer is where it belongs without the ten
+            Motion(50);                                                // the totals stand still
+            Assert.Equal((500, 600), pair.Notes.At);
+            Motion(53);
+            Assert.Equal((43, (((int, int)?)null)), (pair.Notes.X, pair.Notes.At));
+            pair.Sender.Point(500, 600, pair.Now += 5 * Ms);           // the same place again, after the mouse has left it
+            Assert.Equal((500, 600), pair.Notes.At);
+            Assert.Equal(2, pair.Notes.Points);
+            pair.Event(s_releaseAll, 53);
+            pair.Turn(Second);
+            pair.Messages.Clear();
+            pair.Turn(Second);
+            Assert.Empty(pair.Messages);
+        }
+
+        /// <summary>Two fingers are down when the way dies. They are canceled after half a second, and neither comes back: not by a move, not
+        /// by the up. A new down is a new finger.</summary>
+        [Fact]
+        public void AfterASilence_AFingerIsGone()
+        {
+            var pair = new Pair();
+            pair.Sender.Touch(0, PlayTouchPhase.Down, 10, 10, pair.Now);
+            pair.Sender.Touch(1, PlayTouchPhase.Down, 20, 20, pair.Now);
+            pair.Sender.Touch(0, PlayTouchPhase.Move, 11, 12, pair.Now += 5 * Ms);
+            pair.Turn(3 * Second);                                     // fingers that lie still stay down
+            Assert.Equal("0+10,10 1+20,20 0>11,12", pair.Notes.Touched);
+            pair.Dead = true;
+            pair.Turn(400 * Ms);
+            Assert.Equal(2, pair.Notes.Fingers.Count);
+            pair.Turn(200 * Ms);
+            Assert.Equal("0+10,10 1+20,20 0>11,12 0x11,12 1x20,20", pair.Notes.Touched);
+            pair.Dead = false;
+            pair.Sender.Touch(0, PlayTouchPhase.Move, 30, 30, pair.Now);
+            pair.Turn(Second);
+            pair.Sender.Touch(0, PlayTouchPhase.Up, 31, 31, pair.Now);
+            pair.Sender.Touch(1, PlayTouchPhase.Up, 20, 20, pair.Now);
+            Assert.Equal(5, pair.Notes.Touches.Count);
+            pair.Sender.Touch(1, PlayTouchPhase.Down, 40, 40, pair.Now);
+            pair.Sender.Touch(1, PlayTouchPhase.Up, 41, 41, pair.Now);
+            Assert.Equal("1+40,40 1-41,41", string.Join(" ", pair.Notes.Touched.Split(' ')[5..]));
+            Assert.Equal((0, 0), (pair.Notes.Fingers.Count, pair.Notes.TouchesOfNoFinger));
+            pair.HoldsNothing();
+        }
+
+        /// <summary>A finger that went up and down again while the network stood still is two touches, and neither move goes to the wrong one.</summary>
+        [Fact]
+        public void ALateMove_FindsNoFinger()
+        {
+            var pair = new Pair { Dead = true };
+            pair.Sender.Touch(0, PlayTouchPhase.Down, 1, 1, pair.Now);
+            pair.Sender.Touch(0, PlayTouchPhase.Move, 2, 2, pair.Now += 5 * Ms);
+            pair.Sender.Touch(0, PlayTouchPhase.Up, 3, 3, pair.Now);
+            pair.Sender.Touch(0, PlayTouchPhase.Down, 9, 9, pair.Now);
+            Assert.Equal(4, pair.Messages.Count);
+            foreach (int i in new[] { 2, 1, 0, 3, 1 }) pair.Arrive(pair.Messages[i]);
+            Assert.Equal("0+1,1 0-3,3 0+9,9", pair.Notes.Touched);
+        }
+
+        /// <summary>What lets go of a key cancels a finger. One whose down came without permission does nothing when that is given.</summary>
+        [Theory]
+        [InlineData("permission")]
+        [InlineData("capture")]
+        [InlineData("nobody hears")]
+        [InlineData("stream")]
+        public void TheEnd_CancelsAFinger(string end)
+        {
+            var pair = new Pair(allowed: false);
+            pair.Sender.Touch(4, PlayTouchPhase.Down, 1, 1, pair.Now);
+            pair.Receiver.Output = pair.Notes;
+            pair.Sender.Touch(4, PlayTouchPhase.Move, 2, 2, pair.Now += 5 * Ms);
+            pair.Turn(100 * Ms);
+            pair.Sender.Touch(4, PlayTouchPhase.Up, 2, 2, pair.Now);
+            Assert.Empty(pair.Notes.Touches);
+            pair.Sender.Touch(4, PlayTouchPhase.Down, 5, 5, pair.Now);
+            pair.Sender.Touch(5, PlayTouchPhase.Down, 6, 6, pair.Now);
+            if (end == "permission") pair.Receiver.Output = null;
+            else if (end == "capture") pair.Event(s_releaseAll);
+            else if (end == "stream") pair.Receiver.Close();
+            else
+            {
+                pair.Dead = true;
+                while (pair.Event(KeyDown('A'))) { }
+                pair.Dead = false;
+                pair.Turn(20 * Ms);
+            }
+            Assert.Equal("4+5,5 5+6,6 4x5,5 5x6,6", pair.Notes.Touched);
+            pair.Sender.Touch(4, PlayTouchPhase.Move, 7, 7, pair.Now += 5 * Ms);
+            pair.Sender.Touch(5, PlayTouchPhase.Up, 7, 7, pair.Now += 5 * Ms);
+            pair.Turn(Second);
+            Assert.Equal(4, pair.Notes.Touches.Count);
+        }
+
+        /// <summary>A screen tells of all its fingers at one moment. That is one message, and what moved comes out in one call, since a
+        /// pinch that comes out finger by finger is a zigzag. A fault of the program costs the call it was in.</summary>
+        [Fact]
+        public void FingersOfOneMoment_ComeTogether()
+        {
+            var pair = new Pair();
+            Assert.True(pair.Sender.Touch([new(0, PlayTouchPhase.Down, 1, 1), new(1, PlayTouchPhase.Down, 2, 2)], pair.Now));
+            Assert.Single(pair.Messages);
+            Assert.True(pair.Sender.Touch([new(0, PlayTouchPhase.Move, 3, 3), new(1, PlayTouchPhase.Move, 4, 4)], pair.Now += 5 * Ms));
+            Assert.Equal(2, pair.Messages.Count);
+            Assert.True(pair.Sender.Touch([new(0, PlayTouchPhase.Move, 5, 5), new(1, PlayTouchPhase.Up, 4, 4), new(2, PlayTouchPhase.Down, 9, 9)], pair.Now));
+            Assert.Equal(3, pair.Messages.Count);
+            Assert.Equal("0+1,1 1+2,2 0>3,3 1>4,4 1-4,4 2+9,9 0>5,5", pair.Notes.Touched);
+            Assert.Equal([1, 1, 2, 1, 1, 1], pair.Notes.Moments);
+            pair.Notes.FailsToTouch = true;
+            pair.Sender.Touch([new(0, PlayTouchPhase.Move, 6, 6), new(2, PlayTouchPhase.Move, 8, 8)], pair.Now += 5 * Ms);
+            pair.Sender.Touch([new(0, PlayTouchPhase.Up, 6, 6), new(2, PlayTouchPhase.Cancel, 8, 8)], pair.Now);
+            Assert.Equal((0, 0), (pair.Notes.Fingers.Count, pair.Notes.TouchesOfNoFinger));
+            pair.HoldsNothing();
+        }
+
+        /// <summary>A program that says more than there is: a move or an up of no finger, a second down, a place outside the picture.</summary>
+        [Fact]
+        public void WhatNoFingerDoes_CountsForNothing()
+        {
+            var pair = new Pair();
+            foreach (var phase in new[] { PlayTouchPhase.Move, PlayTouchPhase.Up, PlayTouchPhase.Cancel }) Assert.True(pair.Sender.Touch(2, phase, 1, 1, pair.Now));
+            Assert.Empty(pair.Messages);
+            pair.Sender.Touch(2, PlayTouchPhase.Down, -5, 70000, pair.Now);
+            pair.Sender.Touch(2, PlayTouchPhase.Down, 3, 3, pair.Now += 5 * Ms);
+            pair.Sender.Point(-1, 70000, pair.Now += 5 * Ms);
+            pair.Sender.Touch(2, PlayTouchPhase.Up, 70000, -5, pair.Now);
+            Assert.Equal("2+0,65535 2>3,3 2-65535,0", pair.Notes.Touched);
+            Assert.Equal((0, 65535), pair.Notes.At);
+            int said = pair.Messages.Count;
+            foreach (int finger in new[] { -1, 10, int.MaxValue }) Assert.True(pair.Sender.Touch(finger, PlayTouchPhase.Down, 1, 1, pair.Now += 5 * Ms));
+            Assert.Equal(said, pair.Messages.Count);
+            pair.HoldsNothing();
+            pair.Sender.Close();
+            Assert.False(pair.Sender.Touch(2, PlayTouchPhase.Down, 1, 1, pair.Now));
+        }
+
+        /// <summary>Shift is held when the network stands still, and then a finger goes down. Shift is down in front of it, as with a click.</summary>
+        [Fact]
+        public void AfterAStandstill_ShiftIsDownBeforeAFinger()
+        {
+            var pair = new Pair();
+            pair.Event(Key(true, 0xA0, 0x2A));
+            pair.Still = true;
+            pair.Turn(600 * Ms);
+            Assert.Empty(pair.Notes.Down);
+            pair.Sender.Touch(0, PlayTouchPhase.Down, 1, 1, pair.Now);
+            pair.Still = false;
+            Assert.Equal((1, 1), (pair.Notes.Down.Count, pair.Notes.Fingers.Count));
+        }
+
         [Fact]
         public void AMessage_IsLaidOutAsTheTwoPcsReadIt()
         {
@@ -135,9 +482,9 @@ namespace PadForge.Tests
             Assert.Equal((258, -2), (pair.Notes.X, pair.Notes.Y));
             Assert.Equal((PlayInputKind.KeyDown, true, (ushort)0x25, (ushort)0x4B), (pair.Notes.Events[0].Input.Kind, pair.Notes.Events[0].Input.Extended, pair.Notes.Events[0].Input.Code, pair.Notes.Events[0].Input.Scan));
             Assert.False(pair.Receiver.OnMessage(pair.Messages[1].AsSpan(0, 18), 0, answer));                      // motion alone needs no answer
-            // The other seven bits of the flags are for a later version, and mean nothing yet.
+            // The other six bits of the flags are for a later version, and mean nothing yet.
             var later = pair.Messages[0].ToArray();
-            (later[6], later[19]) = (3, 0xFE);
+            (later[6], later[19]) = (3, 0xFC);
             Assert.True(pair.Receiver.OnMessage(later, 0, answer));
             Assert.False(pair.Notes.Events[^1].Input.Extended);
         }
@@ -724,15 +1071,24 @@ namespace PadForge.Tests
                 var m = new byte[random.Next(0, 1000)];
                 random.NextBytes(m);
                 if (m.Length > 0 && random.Next(4) != 0) m[0] = PlayInputWire.Message;
-                if (m.Length >= 18 && random.Next(4) != 0) m = m[..(18 + (m.Length - 18) / 14 * 14)];
+                if (m.Length > 1 && random.Next(4) != 0) m[1] = (byte)random.Next(0, 13);
+                if (m.Length >= 18 && m.Length >= 18 + 5 * m[1] && random.Next(4) != 0) m = m[..(18 + 5 * m[1] + (m.Length - 18 - 5 * m[1]) / 14 * 14)];
                 if (m.Length >= 18 && random.Next(4) != 0) BinaryPrimitives.WriteUInt32LittleEndian(m.AsSpan(6), next - (uint)random.Next(3));
+                for (int e = 18; e + 14 <= m.Length; e += 14)
+                {
+                    if (random.Next(4) != 0) m[e] = (byte)random.Next(0, 13);
+                    if (random.Next(4) != 0) (m[e + 2], m[e + 3]) = ((byte)random.Next(0, 12), 0);           // a finger, a button or a key
+                }
                 if (receiver.OnMessage(m, i * Ms, answer)) { taken++; next = BinaryPrimitives.ReadUInt32LittleEndian(answer.AsSpan(2)); }
                 if (i % 1000 == 0) receiver.Tick(i * Ms + Second);
             }
             Assert.InRange(taken, 10_000, 100_000);
             receiver.Close();
             Assert.Empty(notes.Down);
-            Assert.Equal(0, notes.UpsWithoutADown);
+            Assert.Empty(notes.Fingers);
+            Assert.Equal((0, 0), (notes.UpsWithoutADown, notes.TouchesOfNoFinger));
+            Assert.True(notes.Points > 1000 && notes.Touches.Count > 1000, notes.Points + " places and " + notes.Touches.Count + " touches");
+            Assert.All(notes.Touches, t => Assert.True(t.Finger is >= 0 and <= 9 && t.X is >= 0 and <= 65535 && t.Y is >= 0 and <= 65535, t.ToString()));
             Assert.All(notes.Events, e => Assert.True(e.Input.Kind switch
             {
                 PlayInputKind.KeyDown or PlayInputKind.KeyUp => e.Input.Code is >= 1 and <= 254,

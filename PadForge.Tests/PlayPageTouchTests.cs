@@ -1,0 +1,224 @@
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// What fingers do on the picture of Remote Play's page,
+    /// js/play_input.js by itself: one finger touches the PC, two zoom the
+    /// picture on the phone, and nothing stays down when the page is left.
+    /// </summary>
+    public class PlayPageTouchTests
+    {
+        /// <summary>A stage of the given size at the given height of the page,
+        /// with a video of 1600 by 900 on it.</summary>
+        private static PageScript Stage(int width = 800, int height = 450, int top = 0) => new PageScript("play_input.js").Run($$"""
+            var stage = document.body.appendChild(new Node({ left: 0, top: {{top}}, width: {{width}}, height: {{height}} }));
+            var video = stage.appendChild(new Node()), plays = true, fills = false, counts = true, missed = false, vain = 0;
+            video.videoWidth = 1600; video.videoHeight = 900;
+            var input = PlayInput(stage, video, {
+                plays: function () { return plays; }, fills: function () { return fills; }, counts: function () { return counts; },
+                missed: function () { return missed; }, vain: function () { vain++; }, say: function (m) { said.push(m); }
+            });
+            // Where the video element's own picture ends up on the stage.
+            function shown() {
+                var t = /translate\((.*)px, (.*)px\) scale\((.*)\)/.exec(video.style.transform) || [0, 0, 0, 1];
+                var whole = Math.min(stage.clientWidth / 1600, stage.clientHeight / 900), s = +t[3];
+                return [+t[1] + (stage.clientWidth - 1600 * whole) / 2 * s, +t[2] + (stage.clientHeight - 900 * whole) / 2 * s,
+                    1600 * whole * s, 900 * whole * s].map(Math.round);
+            }
+            """);
+
+        private const string HoldOnly = """[{"type":"hold"}]""";
+
+        private static string Said(PageScript page) => page.Json("news()");
+
+        private static string At(int phase, int x, int y) => $$"""[{"type":"touch","at":[[0,{{phase}},{{x}},{{y}}]]}]""";
+
+        // ─────────────────────────────────────────────
+        //  One finger
+        // ─────────────────────────────────────────────
+
+        /// <summary>The PC is touched where the finger is in the picture. While
+        /// it rests the page says four times a second that it is still down.
+        /// Afterward it says nothing.</summary>
+        [Fact]
+        public void AFinger_TouchesThePc()
+        {
+            var page = Stage();
+            Assert.True(page.Is("touch(stage, 'touchstart', [[7, 400, 225]]).defaultPrevented"));
+            Assert.Equal(At(0, 32768, 32768), Said(page));
+            page.Run("advance(240)");
+            Assert.Equal("[]", Said(page));
+            page.Run("advance(20)");
+            Assert.Equal(HoldOnly, Said(page));
+            Assert.True(page.Is("touch(stage, 'touchmove', [[7, 200, 45]]).defaultPrevented"));
+            Assert.Equal(At(1, 16384, 6554), Said(page));
+            page.Run("touch(stage, 'touchend', [[7, 200, 45]])");
+            Assert.Equal(At(2, 16384, 6554), Said(page));
+            page.Run("advance(5000)");
+            Assert.Equal("[]", Said(page));
+
+            // The phone takes the finger away, as for a call.
+            page.Run("touch(stage, 'touchstart', [[8, 0, 0]]); news(); touch(stage, 'touchcancel', [[8, 0, 0]])");
+            Assert.Equal(At(3, 0, 0), Said(page));
+        }
+
+        /// <summary>A phone held upright has the picture in a part of the
+        /// screen, with black above and under it. The corners of the PC's
+        /// screen are easy to miss, so a finger right beside the picture
+        /// touches its edge. One further off, or on the page's card, touches
+        /// nothing.</summary>
+        [Fact]
+        public void BesideThePicture_ItsEdgeIsTouched()
+        {
+            // The picture is 400 by 225, from 137.5 down.
+            var page = Stage(400, 275, top: 112);
+            page.Run("touch(stage, 'touchstart', [[1, 0, 130]])");
+            Assert.Equal(At(0, 0, 0), Said(page));
+            page.Run("touch(stage, 'touchmove', [[1, 399, 700]]); touch(stage, 'touchend', [[1, 399, 700]])");
+            Assert.Equal("[[0,1,65371,65535]]", page.Json("said[0].at"));
+            Assert.Equal("[[0,2,65371,65535]]", page.Json("said[1].at"));
+
+            page.Run("news(); touch(stage, 'touchstart', [[2, 200, 120]]); touch(stage, 'touchmove', [[2, 200, 250]]); touch(stage, 'touchend', [[2, 200, 250]])");
+            Assert.Equal("[]", Said(page));
+            Assert.Equal(0, page.Number("vain"));
+            Assert.False(page.Is("plays = false; touch(stage, 'touchstart', [[3, 200, 250]]).defaultPrevented"));
+            Assert.Equal("[]", Said(page));
+        }
+
+        /// <summary>With Fill Screen on, what does not fit is cut off, and a
+        /// finger touches what it sees.</summary>
+        [Fact]
+        public void AFilledScreen_IsTouchedWhereItIsSeen()
+        {
+            var page = Stage(900, 450).Run("fills = true; input.fit()");
+            // 900 by 506, with 28 cut off above and below.
+            Assert.Equal("[0,-28,900,506]", page.Json("shown()"));
+            page.Run("touch(stage, 'touchstart', [[1, 450, 0]])");
+            Assert.Equal(At(0, 32768, 3641), Said(page));
+            page.Run("touch(stage, 'touchmove', [[1, 450, 225]])");
+            Assert.Equal(At(1, 32768, 32768), Said(page));
+        }
+
+        /// <summary>A thumb that misses a control of the pad does not click on
+        /// the PC, and is none of the two fingers that zoom.</summary>
+        [Fact]
+        public void AFingerForThePad_IsNone()
+        {
+            var page = Stage().Run("missed = true; touch(stage, 'touchstart', [[1, 60, 60]]); touch(stage, 'touchmove', [[1, 90, 60]])");
+            page.Run("missed = false; touch(stage, 'touchstart', [[2, 400, 225]])");
+            Assert.Equal(At(0, 32768, 32768), Said(page));
+            page.Run("touch(stage, 'touchend', [[1, 90, 60]])");
+            Assert.Equal("[]", Said(page));
+        }
+
+        // ─────────────────────────────────────────────
+        //  Two fingers
+        // ─────────────────────────────────────────────
+
+        /// <summary>A second finger takes back what the first one did on the
+        /// PC. The two zoom the picture around the place between them, and move
+        /// it. Nothing goes over until all of them are up. The next tap touches
+        /// what is under it then.</summary>
+        [Fact]
+        public void TwoFingers_ZoomThePictureHere()
+        {
+            var page = Stage().Run("touch(stage, 'touchstart', [[1, 300, 100]])");
+            Assert.Equal(At(0, 24576, 14563), Said(page));
+            page.Run("touch(stage, 'touchstart', [[2, 500, 100]])");
+            Assert.Equal(At(3, 24576, 14563), Said(page));
+            // Twice as far apart, around the same place.
+            page.Run("touch(stage, 'touchmove', [[1, 200, 100], [2, 600, 100]])");
+            Assert.Equal("[-400,-100,1600,900]", page.Json("shown()"));
+            // Both move left and up by 100.
+            page.Run("touch(stage, 'touchmove', [[1, 100, 0], [2, 500, 0]])");
+            Assert.Equal("[-500,-200,1600,900]", page.Json("shown()"));
+            page.Run("touch(stage, 'touchend', [[1, 100, 0]]); touch(stage, 'touchmove', [[2, 300, 200]]); advance(1000)");
+            Assert.Equal("[-500,-200,1600,900]", page.Json("shown()"));
+            // A third one before the second is up counts for nothing either.
+            page.Run("touch(stage, 'touchstart', [[3, 700, 400]]); touch(stage, 'touchend', [[3, 700, 400]]); touch(stage, 'touchend', [[2, 300, 200]])");
+            Assert.Equal("[]", Said(page));
+            Assert.Equal(0, page.Number("vain"));
+
+            page.Run("touch(stage, 'touchstart', [[4, 300, 250]])");
+            Assert.Equal(At(0, 32768, 32768), Said(page));
+        }
+
+        /// <summary>The zoom goes from none to five times. The picture's edge
+        /// stays at the screen's edge. One that is left with hardly any zoom has
+        /// none, and "whole" takes it away.</summary>
+        [Fact]
+        public void TheZoom_HasItsLimits()
+        {
+            var page = Stage().Run("touch(stage, 'touchstart', [[1, 380, 225]]); touch(stage, 'touchstart', [[2, 420, 225]]); news()");
+            page.Run("touch(stage, 'touchmove', [[1, 0, 225], [2, 800, 225]])");
+            Assert.Equal("[-1600,-900,4000,2250]", page.Json("shown()"));
+            page.Run("touch(stage, 'touchmove', [[1, 2400, 1400], [2, 3200, 1400]])");
+            Assert.Equal("[0,0,4000,2250]", page.Json("shown()"));
+            page.Run("touch(stage, 'touchmove', [[1, 380, 225], [2, 423, 225]])");
+            Assert.NotEqual("[0,0,800,450]", page.Json("shown()"));
+            page.Run("touch(stage, 'touchend', [[2, 423, 225]]); touch(stage, 'touchend', [[1, 380, 225]])");
+            Assert.Equal("[0,0,800,450]", page.Json("shown()"));
+            Assert.Equal("", page.Text("video.style.transform"));
+
+            page.Run("touch(stage, 'touchstart', [[3, 380, 225]]); touch(stage, 'touchstart', [[4, 420, 225]]); touch(stage, 'touchmove', [[3, 300, 225], [4, 500, 225]])");
+            page.Run("touch(stage, 'touchend', [[3, 300, 225]]); touch(stage, 'touchend', [[4, 500, 225]])");
+            Assert.Equal("[4000,2250]", page.Json("shown().slice(2)"));
+            Assert.Equal("[0,0,800,450]", page.Run("input.whole()").Json("shown()"));
+        }
+
+        // ─────────────────────────────────────────────
+        //  What counts
+        // ─────────────────────────────────────────────
+
+        /// <summary>A device that may not control the PC still zooms. A tap
+        /// says why nothing happens. A long press and two fingers want
+        /// something else.</summary>
+        [Fact]
+        public void WithoutTheRight_ATapSaysWhy()
+        {
+            var page = Stage().Run("counts = false; touch(stage, 'touchstart', [[1, 400, 225]]); advance(100); touch(stage, 'touchend', [[1, 400, 225]])");
+            Assert.Equal(1, page.Number("vain"));
+            page.Run("touch(stage, 'touchstart', [[1, 400, 225]]); advance(600); touch(stage, 'touchend', [[1, 400, 225]])");
+            page.Run("touch(stage, 'touchstart', [[1, 300, 225]]); touch(stage, 'touchstart', [[2, 500, 225]]); touch(stage, 'touchmove', [[1, 200, 225], [2, 600, 225]])");
+            page.Run("touch(stage, 'touchend', [[1, 200, 225]]); touch(stage, 'touchend', [[2, 600, 225]])");
+            Assert.Equal(1, page.Number("vain"));
+            Assert.Equal("[-400,-225,1600,900]", page.Json("shown()"));
+            Assert.Equal("[]", Said(page));
+        }
+
+        /// <summary>The menu opens, the page is hidden, or the picture stops
+        /// while a finger is down. The PC lets go at once and hears nothing more
+        /// of that finger. A page without a finger down says nothing.</summary>
+        [Fact]
+        public void LettingGo_EndsTheFinger()
+        {
+            var page = Stage().Run("input.letGo()");
+            Assert.Equal("[]", Said(page));
+            page.Run("touch(stage, 'touchstart', [[1, 400, 225]]); news(); input.letGo(); input.letGo()");
+            Assert.Equal("""[{"type":"letGo"}]""", Said(page));
+            page.Run("touch(stage, 'touchmove', [[1, 420, 225]]); advance(2000); touch(stage, 'touchend', [[1, 420, 225]])");
+            Assert.Equal("[]", Said(page));
+            page.Run("touch(stage, 'touchstart', [[2, 400, 225]])");
+            Assert.Equal(At(0, 32768, 32768), Said(page));
+        }
+
+        /// <summary>Some browsers never say that a finger is gone, as when the
+        /// page was hidden meanwhile. The next touch shows that it is, and
+        /// counts.</summary>
+        [Fact]
+        public void AFingerTheBrowserLost_IsForgotten()
+        {
+            var page = Stage().Run("touch(stage, 'touchstart', [[1, 200, 225]]); news(); fingers = []; touch(stage, 'touchstart', [[2, 400, 225]])");
+            Assert.Equal("""[{"type":"touch","at":[[0,3,16384,32768]]},{"type":"touch","at":[[0,0,32768,32768]]}]""", Said(page));
+        }
+
+        /// <summary>The page puts its bar where the picture leaves
+        /// room.</summary>
+        [Fact]
+        public void TheRoomBesideThePicture_IsKnown()
+        {
+            Assert.Equal("""{"beside":50,"under":0}""", Stage(900, 450).Json("input.room()"));
+            Assert.Equal("""{"beside":0,"under":25}""", Stage(400, 275).Json("input.room()"));
+            Assert.Equal("""{"beside":0,"under":0}""", Stage(900, 450).Run("fills = true").Json("input.room()"));
+        }
+    }
+}

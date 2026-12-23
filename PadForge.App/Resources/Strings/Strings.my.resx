@@ -6482,7 +6482,6 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ဖွင့်သည့်အခါ ၎င်းသည် ဤပရိုဂရမ်ကို စတင်သည်: {0}။</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD သည် ဤကွန်ထရိုလာကို ဂိမ်းများမှ ဝှက်ခဲ့သည်။ “စက်ပစ္စည်းများ” စာမျက်နှာတွင် ၎င်းအတွက် “ဂိမ်းများမှ ဝှက်ရန်” ကို ဖွင့်ပါ။</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge တွင် ဤဆက်တင် မရှိပါ: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD သည် မောက်စ် ရွေ့လျားမှုကို Windows သို့ မရောက်အောင် တားခဲ့သည်။ PadForge သည် ကီးများနှင့် မောက်စ်ခလုတ်များကို တားသော်လည်း ရွေ့လျားမှုကို မတားသောကြောင့် ကာဆာ ရွေ့နေဆဲ ဖြစ်သည်။</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox ဗာချွယ်ကွန်ထရိုလာတွင် လှုပ်ရှားမှု မရှိပါ။ လှုပ်ရှားမှု ပို့ရန် PlayStation သို့မဟုတ် Nintendo ကွန်ထရိုလာ အမျိုးအစားကို ရွေးပါ။</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows သည် ခလုတ်တစ်ခုဖြင့် {0} မှ ဤပရိုဖိုင်သို့ ပြန်လာခဲ့သည်။ PadForge တွင် ထိုသို့ လုပ်ရန် “ပရိုဖိုင်များ” စာမျက်နှာတွင် ဤပရိုဖိုင်အတွက် “ပရိုဖိုင် ဖြတ်လမ်း” တစ်ခု ထည့်ပါ။</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>ဇယားကွက်</value></data>

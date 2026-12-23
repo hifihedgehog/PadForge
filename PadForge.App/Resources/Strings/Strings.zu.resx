@@ -6276,7 +6276,6 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Iqala lolu hlelo uma ilayisha: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>I-reWASD ifihle lesi silawuli emidlalweni. Vula okuthi Fihla emidlalweni kwaso ekhasini elithi Amadivayisi.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>I-PadForge ayinaso isilungiselelo esinjalo: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>I-reWASD ivimbele ukuhamba kwegundane ukuthi kufinyelele ku-Windows. I-PadForge ivimba okhiye nezinkinobho zegundane kodwa hhayi ukuhamba, ngakho isikhombi sisahamba.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Isilawuli esibonakalayo se-Xbox asinakho ukunyakaza. Khetha uhlobo lwesilawuli lwe-PlayStation noma lwe-Nintendo ukuze uthumele ukunyakaza.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>I-DS4Windows ibibuyela kule phrofayela isuka ku-{0} ngenkinobho. Ukuze wenze lokho ku-PadForge, engeza Isinqamuleli sephrofayela sale phrofayela ekhasini elithi Amaphrofayela.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Igridi</value></data>

@@ -6602,7 +6602,6 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>It starts this program when it loads: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD hid this controller from games. Turn on Hide from Games for it on the Devices page.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge has no such setting: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD stopped mouse movement reaching Windows. PadForge holds back keys and mouse buttons but not movement, so the pointer still moves.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>An Xbox virtual controller has no motion. Pick a PlayStation or Nintendo controller type to send motion.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows came back to this profile from {0} on a button. To do that in PadForge, add a Profile Shortcut for this profile on the Profiles page.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

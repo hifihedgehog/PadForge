@@ -6529,7 +6529,6 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Pornește acest program la încărcare: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD a ascuns acest controller față de jocuri. Activați Ascundere față de jocuri pentru el în pagina Dispozitive.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge nu are o astfel de setare: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD a împiedicat mișcarea mouse-ului să ajungă în Windows. PadForge blochează tastele și butoanele mouse-ului, dar nu și mișcarea, deci cursorul se mișcă în continuare.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Un controller virtual Xbox nu are mișcare. Alegeți un tip de controller PlayStation sau Nintendo pentru a trimite mișcarea.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows revenea la acest profil din {0} la apăsarea unui buton. Pentru a face acest lucru în PadForge, adăugați o comandă rapidă pentru profiluri pentru acest profil în pagina Profiluri.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

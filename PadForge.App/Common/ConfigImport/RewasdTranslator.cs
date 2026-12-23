@@ -92,7 +92,6 @@ namespace PadForge.Common.ConfigImport
         // ask for Consume Mapped Inputs too.
         private int _keyboardRemaps;
         private int _mouseRemaps;
-        private int _mouseMoves;
         private readonly List<(JsonElement Pad, int Id)> _virtualPads = new();
         private int _firstVirtualId = 1;
         private bool _noted;
@@ -1109,26 +1108,19 @@ namespace PadForge.Common.ConfigImport
 
                 if (cls != "gamepad")
                 {
+                    if (Has(from, "stick", out _))
+                    {
+                        LowerStickHardware(from, to, unmap, shift);
+                        continue;
+                    }
                     if (unmap)
                     {
-                        // Mouse movement has no key or button for the hook to
-                        // hold back.
-                        if (Has(from, "stick", out _))
-                        {
-                            _mouseMoves++;
-                            continue;
-                        }
                         if (cls == "keyboard") _keyboardUnmaps++;
                         else _mouseUnmaps++;
                         var blocked = Has(from, "buttonId", out _)
                             ? ResolveInput(device, Int(from, "buttonId"), description, shift)
                             : null;
-                        if (blocked != null) _b.Block(blocked, "Block " + blocked.Label, layer);
-                        continue;
-                    }
-                    if (Has(from, "stick", out _))
-                    {
-                        LowerStickHardware(from, to, false, shift);
+                        if (blocked != null) _b.Block(blocked, layer);
                         continue;
                     }
                     var input = Has(from, "buttonId", out _)
@@ -1222,9 +1214,6 @@ namespace PadForge.Common.ConfigImport
                 _b.Partial(ImportReasons.ConsumeKeys, "Mouse", HardwareCount(_mouseUnmaps, _mouseRemaps), "",
                     Strings.Instance.Devices_AllMiceMerged);
             }
-            if (_mouseMoves > 0)
-                _b.Partial(ImportReasons.MouseMovement, "Mouse",
-                    string.Format(CultureInfo.InvariantCulture, "{0} x Unmap", _mouseMoves), "");
         }
 
         /// <summary>The binding column of the Consume Mapped Inputs line:
@@ -1270,10 +1259,21 @@ namespace PadForge.Common.ConfigImport
             string axis = Str(from, "axis") ?? "x";
             string layer = LayerOf(shift);
             string label = stick + " " + axis;
+            string control = "gp:stick:" + stick + ":" + axis;
 
             if (stick == "mouse" && unmap)
             {
-                _mouseMoves++;
+                _mouseUnmaps++;
+                _b.ReadsMouse = true;
+                _b.Block(new ImportInput
+                {
+                    Control = control,
+                    Label = "Mouse " + axis.ToUpperInvariant(),
+                    Descriptor = axis == "x" ? "Axis 0" : "Axis 1",
+                    DeviceGuid = ImportBuilder.AllMiceGuid,
+                    IsMouse = true,
+                    IsAnalog = true,
+                }, layer);
                 return;
             }
             if (stick == "additional")
@@ -1282,7 +1282,6 @@ namespace PadForge.Common.ConfigImport
                 return;
             }
 
-            string control = "gp:stick:" + stick + ":" + axis;
             _b.Remove(layer, control);
             if (unmap)
             {
@@ -1374,6 +1373,7 @@ namespace PadForge.Common.ConfigImport
                 _b.Skipped(ImportReasons.ThirdStick, PathOf(shift, label), toStick);
                 return;
             }
+            if (stick == "mouse") _mouseRemaps++;
             _b.Clean(PathOf(shift, label), toStick + " " + toAxis, "");
         }
 

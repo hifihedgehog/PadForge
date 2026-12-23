@@ -6602,7 +6602,6 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Iesta i guru hen ir edra: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD toblant i vaethas hen o thelias. Echuido Toblo o thelias an hon bo i balt Cerf.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ú cen i cilith hen: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD bostant mîn nigol tolo na Windows. PadForge heb ledil a sairn nigol, ú mîn, sí i dill glenna eno.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Maethas nem Xbox pen mîn. Cilo nûr maethas PlayStation egor Nintendo an menna mîn.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows dammen na i phanu hen o {0} bo sarn. An car hen mi PadForge, goianno Ledil ferui panu an i phanu hen bo i balt Panui.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

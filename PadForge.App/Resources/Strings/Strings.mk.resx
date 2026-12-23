@@ -6529,7 +6529,6 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>При вчитување ја стартува оваа програма: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD го криеше овој контролер од игрите. Вклучете Скриј од игрите за него на страницата Уреди.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge нема таква поставка: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD спречуваше движењето на глувчето да стигне до Windows. PadForge ги блокира тастите и копчињата на глувчето, но не и движењето, па покажувачот сè уште се движи.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Виртуелен контролер Xbox нема движење. Изберете тип на контролер PlayStation или Nintendo за да испраќате движење.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows се врати на овој профил од {0} со копче. За да го направите тоа во PadForge, додајте Кратенка за профил за овој профил на страницата Профили.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

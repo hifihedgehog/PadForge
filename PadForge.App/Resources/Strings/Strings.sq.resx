@@ -6457,7 +6457,6 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Nis këtë program kur ngarkohet: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD e fshehu këtë kontrollues nga lojërat. Aktivizoni Fshih nga lojërat për të te faqja Pajisjet.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge nuk ka një cilësim të tillë: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD e ndaloi lëvizjen e mausit të arrinte Windows. PadForge i mban pas tastet dhe butonat e mausit por jo lëvizjen, ndaj kursori lëviz ende.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Një kontrollues virtual Xbox nuk ka lëvizje. Zgjidhni një lloj kontrolluesi PlayStation ose Nintendo për të dërguar lëvizje.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows kthehej te ky profil nga {0} me një buton. Për ta bërë këtë në PadForge, shtoni një Shkurtore profili për këtë profil te faqja Profilet.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Rrjetë</value></data>

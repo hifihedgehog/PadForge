@@ -6488,7 +6488,6 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Het start dit programma zodra het wordt geladen: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD verborg deze controller voor games. Zet Verbergen voor games aan voor deze controller op de pagina Apparaten.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge kent deze instelling niet: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD hield muisbeweging tegen voordat die Windows bereikte. PadForge houdt toetsen en muisknoppen tegen, maar geen beweging, dus de aanwijzer beweegt nog steeds.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Een virtuele Xbox-controller heeft geen beweging. Kies een PlayStation- of Nintendo-controllertype om beweging te sturen.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows schakelde met een knop vanuit {0} terug naar dit profiel. Om dat in PadForge te doen, voeg je op de pagina Profielen een Profiel-snelkoppeling voor dit profiel toe.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

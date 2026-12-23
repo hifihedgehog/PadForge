@@ -6499,7 +6499,6 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Pri učitavanju pokreće ovaj program: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD je sakrio ovaj kontroler od igara. Uključite Sakrij od igara za njega na stranici Uređaji.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge nema takvu postavku: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD je sprječavao da kretanje miša stigne do sustava Windows. PadForge zadržava tipke i gumbe miša, ali ne i kretanje pa se pokazivač i dalje pomiče.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Virtualni Xbox kontroler nema pokret. Za slanje pokreta odaberite vrstu kontrolera PlayStation ili Nintendo.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows se vratio na ovaj profil iz {0} pritiskom na gumb. Da biste to učinili u programu PadForge, dodajte Prečac profila za ovaj profil na stranici Profili.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Mreža</value></data>

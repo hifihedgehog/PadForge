@@ -764,16 +764,33 @@ namespace PadForge.Tests
             Assert.False(Turn(Handle, 120));
         }
 
-        /// <summary>A macro that fires on movement watches the pointer, and a
-        /// trigger of several inputs is left alone as a chord of keys
-        /// is.</summary>
+        /// <summary>A macro with nothing to do holds its trigger back and
+        /// does no more, which is how an import keeps movement its file unmaps
+        /// from Windows. An axis is held whole.</summary>
+        [Fact]
+        public void AnEmptyMacroOnMovement_HoldsTheAxis()
+        {
+            var macro = Macro(null, e => e.SourceDescriptor = "Axis 0");
+            Assert.Equal(MouseParts.MoveX, Apply().Always);
+            macro.Actions.Add(new MacroAction { Type = MacroActionType.Delay });
+            Assert.Equal(MouseParts.None, Apply().Always);
+
+            _macros.Clear();
+            Macro(null, e => { e.AxisTarget = MacroAxisTarget.LeftStickY; e.HalfAxis = true; });
+            Assert.Equal(MouseParts.MoveY, Apply().Always);
+        }
+
+        /// <summary>A macro that does something on movement watches the
+        /// pointer, and a trigger of several inputs is left alone as a chord
+        /// of keys is.</summary>
         [Fact]
         public void TheseMacroTriggers_HoldNothing()
         {
             static void Wheel(MacroItem.TriggerInputEntry e) { e.AxisTarget = MacroAxisTarget.LeftTrigger; e.HalfAxis = true; }
+            static void Acts(MacroItem macro) => macro.Actions.Add(new MacroAction { Type = MacroActionType.Delay });
 
-            Macro(null, e => { e.AxisTarget = MacroAxisTarget.LeftStickX; e.HalfAxis = true; });
-            Macro(null, e => e.SourceDescriptor = "Axis 1");
+            Acts(Macro(null, e => { e.AxisTarget = MacroAxisTarget.LeftStickX; e.HalfAxis = true; }));
+            Acts(Macro(null, e => e.SourceDescriptor = "Axis 1"));
             Macro(null, e => e.SourceDescriptor = SourceCoercion.WheelTravelDescriptor);
             Macro(null, e => { Wheel(e); e.DeviceGuid = Guid.NewGuid(); });
             Macro(null, Wheel).ConsumeTriggerButtons = false;

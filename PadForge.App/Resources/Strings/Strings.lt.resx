@@ -6481,7 +6481,6 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Įkeliant ji paleidžia šią programą: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD paslėpė šį valdiklį nuo žaidimų. Puslapyje „Įrenginiai“ įjunkite jam „Slėpti nuo žaidimų“.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>„PadForge“ neturi tokio nustatymo: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD neleido pelės judėjimui pasiekti „Windows“. „PadForge“ sulaiko klavišus ir pelės mygtukus, bet ne judėjimą, todėl žymeklis vis tiek juda.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>„Xbox“ virtualus valdiklis neturi judesio. Pasirinkite „PlayStation“ arba „Nintendo“ valdiklio tipą, kad siųstumėte judesį.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows į šį profilį grįždavo iš {0} paspaudus mygtuką. Norėdami taip daryti programoje „PadForge“, puslapyje „Profiliai“ pridėkite šiam profiliui „Profilio nuoroda“.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Tinklelis</value></data>

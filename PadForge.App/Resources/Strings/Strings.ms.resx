@@ -6497,7 +6497,6 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ia memulakan program ini apabila dimuatkan: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD menyembunyikan pengawal ini daripada permainan. Hidupkan Hide from Games untuknya pada halaman Peranti.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge tiada tetapan sedemikian: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD menghalang pergerakan tetikus sampai ke Windows. PadForge menahan kekunci dan butang tetikus tetapi bukan pergerakan, jadi penuding masih bergerak.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Pengawal maya Xbox tiada gerakan. Pilih jenis pengawal PlayStation atau Nintendo untuk menghantar gerakan.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows kembali ke profil ini daripada {0} pada satu butang. Untuk melakukannya dalam PadForge, tambah Pintasan Profil untuk profil ini pada halaman Profil.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Grid</value></data>

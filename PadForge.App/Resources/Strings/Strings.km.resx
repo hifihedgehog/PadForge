@@ -6491,7 +6491,6 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>វាចាប់ផ្ដើមកម្មវិធីនេះនៅពេលវាផ្ទុក៖ {0}។</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD បានលាក់ឧបករណ៍បញ្ជានេះពីហ្គេម។ បើក «លាក់ពីហ្គេម» សម្រាប់វានៅលើទំព័រ «ឧបករណ៍»។</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge គ្មានការកំណត់បែបនេះទេ៖ {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD បានរារាំងចលនាកណ្ដុរមិនឱ្យទៅដល់ Windows។ PadForge រារាំងគ្រាប់ចុច និងប៊ូតុងកណ្ដុរ ប៉ុន្តែមិនរារាំងចលនាទេ ដូច្នេះទ្រនិចនៅតែផ្លាស់ទី។</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>ឧបករណ៍បញ្ជានិម្មិត Xbox គ្មានចលនាទេ។ ជ្រើសរើសប្រភេទឧបករណ៍បញ្ជា PlayStation ឬ Nintendo ដើម្បីផ្ញើចលនា។</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows បានត្រឡប់មកប្រូហ្វាល់នេះវិញពី {0} តាមប៊ូតុងមួយ។ ដើម្បីធ្វើដូច្នេះក្នុង PadForge បន្ថែម «ផ្លូវកាត់ប្រូហ្វាល់» សម្រាប់ប្រូហ្វាល់នេះនៅលើទំព័រ «ប្រូហ្វាល់»។</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>ក្រឡា</value></data>

@@ -5975,7 +5975,6 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ginsusugdan hini ini nga programa kun nag-load ini: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>Gintago han reWASD ini nga controller tikang ha mga dula. Bukasa an Itago tikang ha mga dula para hini ha pahina han Mga device.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>Waray sugad nga setting an PadForge: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>Ginpugngan han reWASD an paglihok han mouse nga makaabot ha Windows. Ginpupugngan han PadForge an mga key ngan button han mouse pero diri an paglihok, salit nalihok pa gihapon an pointer.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Waray motion an Xbox nga virtual controller. Pilia an PlayStation o Nintendo nga klase han controller para magpadara hin motion.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Nabalik an DS4Windows hini nga profile tikang ha {0} ha usa nga button. Para buhaton ini ha PadForge, idugang an Shortcut han profile para hini nga profile ha pahina han Profiles.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Grid</value></data>

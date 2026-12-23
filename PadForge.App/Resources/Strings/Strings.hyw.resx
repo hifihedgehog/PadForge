@@ -6455,7 +6455,6 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ան այս ծրագիրը կը գործարկէ, երբ բեռնուի՝ {0}։</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD-ը այս կառավարիչը կը թաքցնէր խաղերէն։ Միացուցէք «Թաքցնել խաղերէն» անոր համար «Սարքեր» էջին վրայ։</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-ը այսպիսի կարգաւորում չունի՝ {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD-ը կ'արգիլէր, որ մուկին շարժումը հասնի Windows-ին։ PadForge-ը ետ կը պահէ ստեղները եւ մուկին կոճակները, բայց ոչ շարժումը, ուստի նշորդը տակաւին կը շարժի։</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox վիրթուալ կառավարիչը շարժում չունի։ Ընտրեցէք PlayStation կամ Nintendo կառավարիչի տեսակ մը՝ շարժում ղրկելու համար։</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows-ը կոճակով մը {0}-էն ետ կու գար այս փրոֆիլին։ PadForge-ի մէջ ատիկա ընելու համար աւելցուցէք «Փրոֆիլի դիւրանցում» մը այս փրոֆիլին համար «Փրոֆիլներ» էջին վրայ։</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Ցանց</value></data>

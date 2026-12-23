@@ -6471,7 +6471,6 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Beim Lueden start en dëse Programm: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD huet dëse Controller virun de Spiller verstoppt. Schalt fir en op der Säit Apparater „Hide from Games“ un.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge kennt dës Astellung net: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD huet verhënnert, datt Mausbeweegungen Windows erreechen. PadForge hält Tasten a Mausknäppercher zréck, awer keng Beweegung, dofir beweegt sech de Mauszeiger weider.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>E virtuellen Xbox-Controller huet keng Beweegung. Wielt e PlayStation- oder Nintendo-Controllertyp, fir Beweegung ze schécken.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ass vun {0} op e Knäppchen zréck op dëse Profil gaangen. Fir dat am PadForge ze maachen, setzt op der Säit Profiler eng Profil-Ofkierzung fir dëse Profil derbäi.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Gitter</value></data>

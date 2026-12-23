@@ -5606,7 +5606,6 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>E ta kuminsá e programa aki ora e karga: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD a skonde e kontrol aki for di wega. Sende Hide from Games pa e riba e página Aparatonan.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge no tin un konfigurashon asina: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD a impedí movementu di mouse di yega na Windows. PadForge ta tene teklanan i botonnan di mouse atras, pero no movementu, p'esei e puntero ta move ainda.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Un kontrol virtual di Xbox no tin movementu. Skohe un tipo di kontrol PlayStation òf Nintendo pa manda movementu.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows a bolbe na e perfil aki for di {0} riba un boton. Pa hasi esei den PadForge, agregá un Profile Shortcut pa e perfil aki riba e página Perfilnan.</value></data>
   <data name="Osk_Style_Split" xml:space="preserve"><value>Partí</value></data>

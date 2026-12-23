@@ -5309,7 +5309,6 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Pinapapuon kaini ining program kun naglo-load ini: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>Itinago kan reWASD an controller na ini sa mga game. Bukasan an Itago sa mga game para kaini sa pahina na Mga device.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>Mayong arog kaining setting an PadForge: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>Pinugolan kan reWASD na makaabot sa Windows an hiro kan mouse. Pinupugolan kan PadForge an mga key asin button kan mouse pero bako an hiro, kaya naghihiro pa man an pointer.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Mayong motion an Xbox na virtual na controller. Pumili nin PlayStation o Nintendo na klase nin controller tanganing makapadara nin motion.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Nagbalik an DS4Windows sa profile na ini hale sa {0} paagi sa button. Tanganing gibohon ini sa PadForge, magdugang nin Shortcut kan profile para sa profile na ini sa pahina kan Profiles.</value></data>
   <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Isara an keyboard</value></data>

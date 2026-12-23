@@ -6484,7 +6484,6 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>読み込み時に、次のプログラムを起動します: {0}。</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASDはこのコントローラーをゲームから隠していました。デバイスページで、このコントローラーのゲームから隠すをオンにしてください。</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForgeにそのような設定はありません: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASDはマウスの動きがWindowsに届かないようにしていました。PadForgeはキーとマウスボタンは届かないようにしますが、動きは対象外のため、ポインターは引き続き動きます。</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox の仮想コントローラーにはモーションがありません。モーションを送るには、PlayStation または Nintendo のコントローラータイプを選んでください。</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windowsは、ボタンの操作で{0}からこのプロファイルに戻っていました。PadForgeで同じことをするには、プロファイルページでこのプロファイル用のプロファイルショートカットを追加してください。</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

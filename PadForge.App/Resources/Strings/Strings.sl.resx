@@ -6529,7 +6529,6 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ob nalaganju zažene ta program: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD je ta krmilnik skril pred igrami. Na strani Naprave zanj vklopite Skrij pred igrami.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge nima take nastavitve: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD je preprečil, da bi gibanje miške doseglo Windows. PadForge zadrži tipke in gumbe miške, ne pa gibanja, zato se kazalec še vedno premika.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Virtualni krmilnik Xbox nima gibanja. Za pošiljanje gibanja izberite vrsto krmilnika PlayStation ali Nintendo.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows se je s profila {0} na gumb vrnil na ta profil. Če želite isto narediti v PadForge-u, dodajte Bližnjico za profil za ta profil na strani Profili.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

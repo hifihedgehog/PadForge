@@ -17255,9 +17255,9 @@ namespace PadForge.Services
             => ud != null && ud.HidHideEnabled && !string.IsNullOrEmpty(ud.DevicePath)
                && !ServedByPadForgeDriver(ud) && !ud.IsTouchpad && !IsTouchpadMouseRow(ud);
 
-        /// <summary>Adds the keys, buttons and wheel turns of this device that
-        /// alone trigger a macro on one of its slots
-        /// (<see cref="MacroTriggerConsumesKey"/>, <see cref="MacroTriggerWheel"/>).
+        /// <summary>Adds the keys, buttons, wheel turns and movement of this
+        /// device that alone trigger a macro on one of its slots
+        /// (<see cref="MacroTriggerConsumesKey"/>, <see cref="MacroTriggerMouse"/>).
         /// Consume Trigger Buttons promises the trigger input is eaten, and a
         /// keyboard key reaches programs through Windows, so only the hook
         /// eats it. Before, a macro pad key typed itself and then ran its
@@ -17285,14 +17285,14 @@ namespace PadForge.Services
                 if (macros == null) continue;
                 foreach (var macro in macros)
                 {
-                    var wheel = mouse != null ? MacroTriggerWheel(macro, ud.InstanceGuid) : MouseParts.None;
-                    if (wheel != MouseParts.None)
+                    var parts = mouse != null ? MacroTriggerMouse(macro, ud.InstanceGuid) : MouseParts.None;
+                    if (parts != MouseParts.None)
                     {
-                        if (string.IsNullOrEmpty(macro.LayerMask)) mouse.Always |= wheel;
+                        if (string.IsNullOrEmpty(macro.LayerMask)) mouse.Always |= parts;
                         else
                         {
-                            mouse.OnLayers |= wheel;
-                            layerGated.Add(new InputManager.HookTriggerKey(macro, -1, Mouse: true, mouse, wheel));
+                            mouse.OnLayers |= parts;
+                            layerGated.Add(new InputManager.HookTriggerKey(macro, -1, Mouse: true, mouse, parts));
                         }
                         continue;
                     }
@@ -17322,22 +17322,26 @@ namespace PadForge.Services
             return true;
         }
 
-        /// <summary>The wheel turns of the mouse <paramref name="device"/>
-        /// that alone trigger a macro, by the rules of
-        /// <see cref="MacroTriggerConsumesKey"/>. The editor saves a wheel
+        /// <summary>The wheel turns or the movement of the mouse
+        /// <paramref name="device"/> that alone trigger a macro, by the rules
+        /// of <see cref="MacroTriggerConsumesKey"/>. The editor saves a wheel
         /// trigger as the axis in the wheel's place (InputManager
-        /// AxisTargetToDeviceIndex), an import as "Axis 2". Movement is left
-        /// to the pointer: a macro that fires on it watches the mouse, as a
-        /// mouse gesture does, and holding it would stop the mouse for one
-        /// press. The travel names read at rest in a macro.</summary>
-        internal static MouseParts MacroTriggerWheel(MacroItem macro, Guid device)
+        /// AxisTargetToDeviceIndex), an import as "Axis 2". A macro that does
+        /// something on movement watches the mouse, as a mouse gesture does,
+        /// and leaves it to the pointer: holding it would stop the mouse for
+        /// one press. A macro with no actions is there to hold its trigger
+        /// back, as an import makes one for movement its file unmaps
+        /// (ImportBuilder.Block), so it holds the movement too. The travel
+        /// names read at rest in a macro.</summary>
+        internal static MouseParts MacroTriggerMouse(MacroItem macro, Guid device)
         {
             var e = OnlyTriggerEntry(macro, device);
             if (e == null || e.RawButton >= 0) return MouseParts.None;
             string input = e.AxisTarget == MacroAxisTarget.None ? e.SourceDescriptor
                 : "Axis " + InputManager.AxisTargetToDeviceIndex(e.AxisTarget);
             if (PadForge.Engine.Common.Mapping.SourceCoercion.IsMouseTravelDescriptor(input)) return MouseParts.None;
-            return MouseMotionConsume.PartsRead(input, press: true, e.HalfAxis, e.Invert, e.Bidirectional) & MouseParts.Wheels;
+            var parts = MouseMotionConsume.PartsRead(input, press: true, e.HalfAxis, e.Invert, e.Bidirectional);
+            return macro.Actions.Count > 0 ? parts & MouseParts.Wheels : parts;
         }
 
         /// <summary>The one input of <paramref name="device"/> that is a

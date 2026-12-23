@@ -6529,7 +6529,6 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ielādējot tas pats palaiž šo programmu: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD paslēpa šo kontrolieri no spēlēm. Ieslēdziet tam Paslēpt no spēlēm lapā Ierīces.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge nepazīst šādu iestatījumu: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD neļāva peles kustībai nonākt līdz Windows. PadForge aptur taustiņus un peles pogas, bet ne kustību, tāpēc kursors joprojām kustas.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox virtuālajam kontrolierim nav kustības. Lai sūtītu kustību, izvēlieties PlayStation vai Nintendo kontroliera tipu.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ar pogu atgriezās šajā profilā no profila {0}. Lai to izdarītu programmā PadForge, lapā Profili pievienojiet šim profilam profila īsinājumu.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

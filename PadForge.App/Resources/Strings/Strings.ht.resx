@@ -6416,7 +6416,6 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Li lanse pwogram sa a lè li chaje: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD te kache kontwolè sa a devan jwèt yo. Aktive Kache devan jwèt yo pou li sou paj Aparèy yo.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge pa gen paramèt sa a: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD te anpeche mouvman sourit rive nan Windows. PadForge kenbe touch ak bouton sourit men li pa kenbe mouvman, kidonk kisè a toujou deplase.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Yon kontwolè vityèl Xbox pa gen mouvman. Chwazi yon kalite kontwolè PlayStation oswa Nintendo pou voye mouvman.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows te retounen nan pwofil sa a soti nan {0} sou yon bouton. Pou fè sa nan PadForge, ajoute yon Rakousi pwofil pou pwofil sa a sou paj Pwofil yo.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Kadriyaj</value></data>

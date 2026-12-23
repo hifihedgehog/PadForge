@@ -8,6 +8,7 @@ using PadForge.Common;
 using PadForge.Common.ConfigImport;
 using PadForge.Common.Input;
 using PadForge.Engine;
+using PadForge.Engine.Common;
 using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.Engine.Menus;
@@ -316,14 +317,74 @@ namespace PadForge.Tests
             Assert.DoesNotContain(r.Report.Entries, e => e.ReasonKey == "Import_Tr_MappedKeyHeldBack");
         }
 
-        [Fact]
-        public void UnmappedMouseMovement_HasItsOwnLine()
+        private static string UnmapMouse(int button, int shift = 0)
+            => "{\"condition\":{" + (shift > 0 ? "\"shiftId\":" + shift + "," : "")
+             + "\"hardware\":{\"deviceId\":23,\"buttonId\":" + button + "}},\"hardware\":{\"unmap\":true}}";
+
+        private static string UnmapMovement(string axis, int shift = 0)
+            => "{\"condition\":{" + (shift > 0 ? "\"shiftId\":" + shift + "," : "")
+             + "\"hardware\":{\"deviceId\":23,\"stick\":\"mouse\",\"axis\":\"" + axis + "\"}},\"hardware\":{\"unmap\":true}}";
+
+        /// <summary>What the mouse hook holds back for a block the import
+        /// made.</summary>
+        private static MouseParts Held(MacroData block)
         {
-            // The hook holds back keys and mouse buttons, never movement.
-            var r = Import(File(mappings: """[{"condition":{"hardware":{"deviceId":23,"stick":"mouse","axis":"x"}},"hardware":{"unmap":true}}]"""));
-            Assert.Contains(r.Report.Entries, e => e.ReasonKey == ImportReasons.MouseMovement);
-            Assert.DoesNotContain(r.Report.Entries, e => e.ReasonKey == ImportReasons.ConsumeKeys);
-            Assert.DoesNotContain(r.Profile.Macros, m => m.ConsumeTriggerButtons);
+            Assert.True(block.ConsumeTriggerButtons);
+            Assert.Empty(block.Actions);
+            return InputService.MacroTriggerMouse(
+                SettingsService.LoadMacroFromData(block, VirtualControllerType.Xbox, null), Guid.Parse(AllMice));
+        }
+
+        /// <summary>Mouse movement the file unmaps and no row reads takes a
+        /// block, as a key does.</summary>
+        [Theory]
+        [InlineData("x", "Block Mouse X", MouseParts.MoveX)]
+        [InlineData("y", "Block Mouse Y", MouseParts.MoveY)]
+        public void UnmappedMouseMovement_TakesABlockTheHookHoldsBack(string axis, string name, MouseParts held)
+        {
+            var r = Import(File(mappings: "[" + UnmapMovement(axis) + "]"));
+            var line = Assert.Single(r.Report.Entries, e => e.ReasonKey == ImportReasons.ConsumeKeys);
+            Assert.Equal(("Mouse", "1 x Unmap"), (line.SourcePath, line.Binding));
+            var block = Assert.Single(r.Profile.Macros);
+            Assert.Equal(name, block.Name);
+            Assert.Equal(held, Held(block));
+            Assert.Contains(r.Profile.Entries, e => e.InstanceGuid == Guid.Parse(AllMice) && e.MapTo == block.PadIndex);
+        }
+
+        /// <summary>The wheel is held by direction, so each unmapped one takes
+        /// its own block, and a row on Wheel Up covers no unmapped Wheel Down.
+        /// Rows on the mouse's directions cover its unmapped
+        /// movement.</summary>
+        [Fact]
+        public void AnUnmappedMouse_TakesABlockForWhatNoRowTakes()
+        {
+            var both = Profile(File(mappings: "[" + UnmapMouse(171) + "," + UnmapMouse(172) + "]"));
+            Assert.Equal(new[] { ("Block Wheel Up", MouseParts.WheelUp), ("Block Wheel Down", MouseParts.WheelDown) },
+                both.Macros.Select(m => (m.Name, Held(m))));
+
+            var r = Import(File(
+                masks: "[" + Mask(1, 23, 66) + "," + Mask(2, 23, 67) + "," + Mask(3, 23, 171) + "]",
+                mappings: "[" + Map(1, PadOut(49)) + "," + Map(2, PadOut(50)) + "," + Map(3, PadOut(1)) + ","
+                    + UnmapMovement("x") + "," + UnmapMouse(171) + "," + UnmapMouse(172) + "]"));
+            Assert.Equal(2, Row(r.Profile, "RightThumbAxisX").Sources.Count(s => s.Descriptor == "Axis 0"));
+            var block = Assert.Single(r.Profile.Macros);
+            Assert.Equal(("Block Wheel Down", MouseParts.WheelDown), (block.Name, Held(block)));
+            Assert.DoesNotContain(r.Report.Entries, e => e.ReasonKey == ImportReasons.MappedKeyHeldBack);
+        }
+
+        /// <summary>Movement and a wheel turn that the file maps without an
+        /// unmap reach Windows in reWASD, and the switch holds them back. Each
+        /// axis gets one line, whichever of its directions rows read, and each
+        /// direction of the wheel its own.</summary>
+        [Fact]
+        public void AMouseMappedWithoutAnUnmap_SaysTheSwitchHoldsItBack()
+        {
+            var r = Import(File(
+                masks: "[" + Mask(1, 23, 66) + "," + Mask(2, 23, 67) + "," + Mask(3, 23, 65) + "," + Mask(4, 23, 171) + "]",
+                mappings: "[" + Map(1, PadOut(49)) + "," + Map(2, PadOut(50)) + "," + Map(3, PadOut(48)) + "," + Map(4, PadOut(1)) + ","
+                    + UnmapMovement("y") + "," + UnmapMouse(172) + "]"));
+            Assert.Equal(new[] { "Mouse X", "Wheel Up" }, r.Report.Entries
+                .Where(e => e.ReasonKey == ImportReasons.MappedKeyHeldBack).Select(e => Assert.Single(e.ReasonArgs)));
         }
 
         [Fact]
@@ -1859,11 +1920,17 @@ namespace PadForge.Tests
             Assert.True(r.ReadsMouse);
         }
 
+        /// <summary>A remap replaces what the mouse does in Windows, so its
+        /// movement asks for the switch as a remapped button does, with no
+        /// held-back line.</summary>
         [Fact]
-        public void MouseStickUnmap_SaysMovementIsNotHeldBack()
+        public void AMouseStickRemapAlone_AsksForConsumeMappedInputs()
         {
-            var r = Import(File(mappings: """[{"condition":{"hardware":{"deviceId":23,"stick":"mouse","axis":"x"}},"hardware":{"unmap":true}}]"""));
-            Assert.Contains(r.Report.Entries, e => e.ReasonKey == ImportReasons.MouseMovement);
+            var r = Import(File(mappings: """[{"condition":{"hardware":{"deviceId":23,"stick":"mouse","axis":"x"}},"hardware":{"stick":"right","axis":"x"}}]"""));
+            var line = Assert.Single(r.Report.Entries, e => e.ReasonKey == ImportReasons.ConsumeKeys);
+            Assert.Equal(("Mouse", "1 x Remap"), (line.SourcePath, line.Binding));
+            Assert.DoesNotContain(r.Report.Entries, e => e.ReasonKey == ImportReasons.MappedKeyHeldBack);
+            Assert.Empty(r.Profile.Macros);
         }
 
         [Fact]
@@ -1968,7 +2035,8 @@ namespace PadForge.Tests
         public void MouseStickUnmap_WithNoDeviceNamed_IsStillTheMouse()
         {
             var r = Import(File(mappings: """[{"condition":{"hardware":{"stick":"mouse","axis":"x"}},"hardware":{"unmap":true}}]"""));
-            Assert.Contains(r.Report.Entries, e => e.ReasonKey == ImportReasons.MouseMovement);
+            Assert.Contains(r.Report.Entries, e => e.ReasonKey == ImportReasons.ConsumeKeys && e.SourcePath == "Mouse");
+            Assert.Equal(MouseParts.MoveX, Held(Assert.Single(r.Profile.Macros)));
         }
 
         [Fact]
@@ -2564,6 +2632,12 @@ namespace PadForge.Tests
                 mappings: "[" + Jump(3, 1) + "," + """{"condition":{"shiftId":1,"hardware":{"deviceId":11,"buttonId":17,"description":"DIK_W"}},"hardware":{"unmap":true}}]"""));
             var block = Assert.Single(r.Profile.Macros, m => m.ConsumeTriggerButtons);
             Assert.Equal("Shift1", block.LayerMask);
+
+            r = Import(File(shifts: OneLayer, masks: "[" + Mask(3, 1, 5) + "]",
+                mappings: "[" + Jump(3, 1) + "," + UnmapMovement("x", 1) + "," + UnmapMouse(171, 1) + "]"));
+            var blocks = r.Profile.Macros.Where(m => m.ConsumeTriggerButtons).ToList();
+            Assert.Equal(new[] { ("Shift1", MouseParts.MoveX), ("Shift1", MouseParts.WheelUp) },
+                blocks.Select(m => (m.LayerMask, Held(m))));
         }
 
         /// <summary>A shift inherits Main's Unmap for every control it does

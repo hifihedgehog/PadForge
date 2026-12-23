@@ -4921,7 +4921,6 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ginasugdan sini ini nga programa kon ma-load ini: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>Gintago sang reWASD ini nga controller sa mga dula. I-on ang Itago sa mga game para sini sa pahina nga Mga device.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>Wala sing amo nga setting ang PadForge: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>Ginpugngan sang reWASD ang hulag sang mouse nga makaabot sa Windows. Ginapugngan sang PadForge ang mga key kag mouse button pero indi ang hulag, gani nagahulag gihapon ang pointer.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Wala sing motion ang Xbox nga virtual controller. Pilia ang PlayStation ukon Nintendo nga tipo sang controller agod magpadala sang motion.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Nagbalik ang DS4Windows sa sini nga profile halin sa {0} sa isa ka button. Agod himuon ina sa PadForge, magdugang sang Shortcut sang profile para sa sini nga profile sa pahina sang Profiles.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Grid</value></data>

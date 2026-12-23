@@ -6491,7 +6491,6 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ачаалагдахдаа энэ програмыг эхлүүлнэ: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD энэ контроллерыг тоглоомоос нуусан. Төхөөрөмжүүд хуудсан дээр үүнд «Тоглоомоос нуух» тохиргоог асаана уу.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-д ийм тохиргоо байхгүй: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD хулганы хөдөлгөөнийг Windows-д хүрэхээс сэргийлсэн. PadForge товчлуур ба хулганы товчийг саатуулдаг боловч хөдөлгөөнийг саатуулдаггүй тул заагч хөдөлсөөр байна.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox виртуал контроллерт хөдөлгөөний мэдрэгч байхгүй. Хөдөлгөөн илгээхийн тулд PlayStation эсвэл Nintendo контроллерын төрөл сонгоно уу.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows товчоор {0} профайлаас энэ профайл руу буцдаг байсан. PadForge-д үүнийг хийхийн тулд Профайлууд хуудсан дээр энэ профайлд «Профайлын товчлол» нэмнэ үү.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Тор</value></data>

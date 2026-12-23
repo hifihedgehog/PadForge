@@ -5127,7 +5127,6 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Rugianna daytoy a programa no maikarga: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>Inlemmeng ti reWASD daytoy a controller kadagiti ay-ayam. Isindim ti Ilemmeng kadagiti ay-ayam para iti daytoy iti panid a Dagiti device.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>Awan ti kasta a setting ti PadForge: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>Linapdan ti reWASD ti garaw ti mouse a dumanon iti Windows. Lapdan ti PadForge dagiti key ken butones ti mouse ngem saan a ti garaw, isu nga aggaraw pay laeng ti pointer.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Awan ti motion ti Xbox a virtual a controller. Pilim ti kita ti controller a PlayStation wenno Nintendo tapno makaipatulod iti motion.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Nagsubli ti DS4Windows iti daytoy a profile manipud iti {0} babaen ti butones. Tapno aramidem dayta iti PadForge, inayon ti Shortcut ti profile para iti daytoy a profile iti panid a Dagiti profile.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Grid</value></data>

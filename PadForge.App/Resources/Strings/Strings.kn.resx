@@ -6487,7 +6487,6 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ಇದು ಲೋಡ್ ಆದಾಗ ಈ ಪ್ರೋಗ್ರಾಂ ಅನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ಈ ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಆಟಗಳಿಂದ ಅಡಗಿಸಿತ್ತು. ಸಾಧನಗಳ ಪುಟದಲ್ಲಿ ಅದಕ್ಕೆ ಆಟಗಳಿಂದ ಮರೆಮಾಡಿ ಆನ್ ಮಾಡಿ.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ನಲ್ಲಿ ಅಂತಹ ಸೆಟ್ಟಿಂಗ್ ಇಲ್ಲ: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD ಮೌಸ್ ಚಲನೆ Windows ಗೆ ತಲುಪುವುದನ್ನು ನಿಲ್ಲಿಸಿತು. PadForge ಕೀಗಳು ಮತ್ತು ಮೌಸ್ ಬಟನ್‌ಗಳನ್ನು ತಡೆಹಿಡಿಯುತ್ತದೆ ಆದರೆ ಚಲನೆಯನ್ನಲ್ಲ, ಆದ್ದರಿಂದ ಪಾಯಿಂಟರ್ ಇನ್ನೂ ಚಲಿಸುತ್ತದೆ.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗೆ ಚಲನೆ ಇಲ್ಲ. ಚಲನೆಯನ್ನು ಕಳುಹಿಸಲು PlayStation ಅಥವಾ Nintendo ಕಂಟ್ರೋಲರ್ ಪ್ರಕಾರವನ್ನು ಆರಿಸಿ.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ಬಟನ್ ಮೇಲೆ {0} ನಿಂದ ಈ ಪ್ರೊಫೈಲ್‌ಗೆ ಮರಳುತ್ತಿತ್ತು. PadForge ನಲ್ಲಿ ಹಾಗೆ ಮಾಡಲು, ಪ್ರೊಫೈಲ್‌ಗಳ ಪುಟದಲ್ಲಿ ಈ ಪ್ರೊಫೈಲ್‌ಗೆ ಪ್ರೊಫೈಲ್ ಶಾರ್ಟ್‌ಕಟ್ ಸೇರಿಸಿ.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>ಗ್ರಿಡ್</value></data>

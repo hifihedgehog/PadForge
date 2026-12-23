@@ -6458,7 +6458,6 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Jibda dan il-programm meta jitgħabba: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ħeba dan il-kontrollur mil-logħob. Attiva Aħbi mil-logħob għalih fuq il-paġna Apparati.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge m'għandu l-ebda issettjar bħal dan: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD waqqaf il-moviment tal-maws milli jilħaq Windows. PadForge iżomm lura tasti u buttuni tal-maws iżda mhux il-moviment, għalhekk il-pointer xorta jiċċaqlaq.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Kontrollur virtwali Xbox m'għandu l-ebda moviment. Agħżel tip ta' kontrollur PlayStation jew Nintendo biex tibgħat moviment.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows kien jirritorna għal dan il-profil minn {0} fuq buttuna. Biex tagħmel dan f'PadForge, żid Shortcut tal-profil għal dan il-profil fuq il-paġna Profili.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Grilja</value></data>

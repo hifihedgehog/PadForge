@@ -6529,7 +6529,6 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Hồ sơ tự khởi chạy chương trình này khi được tải: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD đã ẩn tay cầm này khỏi trò chơi. Hãy bật Ẩn khỏi trò chơi cho tay cầm này trên trang Thiết bị.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge không có thiết lập như vậy: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD đã chặn chuyển động chuột không đến được Windows. PadForge chặn phím và nút chuột nhưng không chặn chuyển động, nên con trỏ vẫn di chuyển.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Tay cầm ảo Xbox không có chuyển động. Hãy chọn loại tay cầm PlayStation hoặc Nintendo để gửi chuyển động.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows đã quay lại hồ sơ này từ {0} bằng một nút. Để làm điều đó trong PadForge, hãy thêm một Lối tắt hồ sơ cho hồ sơ này trên trang Hồ sơ.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

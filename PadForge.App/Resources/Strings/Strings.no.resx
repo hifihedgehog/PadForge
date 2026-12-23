@@ -6529,7 +6529,6 @@ Vil du at PadForge skal avinstallere dem nå? Dette krever administratorrettighe
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Den starter dette programmet når den lastes: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD skjulte denne kontrolleren for spill. Slå på Skjul for spill for den på Enheter-siden.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge har ingen slik innstilling: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD hindret musebevegelse i å nå Windows. PadForge blokkerer taster og museknapper, men ikke bevegelse, så pekeren beveger seg fortsatt.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>En virtuell Xbox-kontroller har ingen bevegelse. Velg en PlayStation- eller Nintendo-kontrollertype for å sende bevegelse.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows byttet tilbake til denne profilen fra {0} med en knapp. For å gjøre det i PadForge, legg til en profilsnarvei for denne profilen på Profiler-siden.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

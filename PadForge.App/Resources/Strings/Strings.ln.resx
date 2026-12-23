@@ -5679,7 +5679,6 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ebandisaka programme oyo ntango efungwami: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ezalaki kobomba manette oyo na masano. Pelisa Hide from Games mpo na yango na lokasa Ba appareil.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ezali na paramètre ya boye te: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD ezalaki kopekisa mouvement ya souris ekoma na Windows. PadForge esimbaka ba touche mpe ba bouton ya souris kasi mouvement te, yango wana pointeur ekobaka kotambola.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Manette virtuelle Xbox ezali na mouvement te. Pona type ya manette PlayStation to Nintendo mpo na kotinda mouvement.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ezalaki kozonga na profil oyo uta na {0} na bouton moko. Mpo na kosala yango na PadForge, bakisa Profile Shortcut mpo na profil oyo na lokasa Ba profil.</value></data>
   <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Kokanga clavier</value></data>

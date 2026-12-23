@@ -4639,7 +4639,6 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ọ na-amalite mmemme a mgbe ọ na-ebulite: {0}.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge enweghị setting dị otu a: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD kwụsịrị mmegharị mouse iru Windows. PadForge na-egbochi key na bọtịn mouse ma ọ bụghị mmegharị, ya mere pointer ka na-emegharị.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Controller virtual Xbox enweghị mmegharị. Họrọ ụdị controller PlayStation ma ọ bụ Nintendo iji zipu mmegharị.</value></data>
   <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Mechie keyboard</value></data>
   <data name="Osk_Drag" xml:space="preserve"><value>Dọrọ ka ịkwaga keyboard</value></data>

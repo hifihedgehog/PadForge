@@ -6484,7 +6484,6 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Inicia este programa al cargarse: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ocultaba este mando de los juegos. Activa Ocultar de los juegos para él en la página Dispositivos.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge no tiene ese ajuste: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD impedía que el movimiento del ratón llegara a Windows. PadForge bloquea las teclas y los botones del ratón, pero no el movimiento, así que el puntero se sigue moviendo.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Un mando virtual Xbox no tiene movimiento. Elige un tipo de mando PlayStation o Nintendo para enviar movimiento.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows volvía a este perfil desde {0} con un botón. Para hacerlo en PadForge, añade un atajo de perfil para este perfil en la página Perfiles.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

@@ -5568,7 +5568,6 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Mapping_Stage_Full" xml:space="preserve"><value>Puxa tudu</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>E ta inisia es programa kantu e ta karega: {0}.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ka ten es konfigurason: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD ta inpidi muvimentu di mouse di txiga Windows. PadForge ta trava teklas i botons di mouse, ma ka muvimentu, pur isu ponteru inda ta muve.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Un komandu virtual Xbox ka ten muvimentu. Skodje un tipu di komandu PlayStation o Nintendo pa manda muvimentu.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ta volta pa es perfil di {0} ku un boton. Pa faze kel-la na PadForge, djunta un Atalhu di perfil pa es perfil na página Perfis.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Grelha</value></data>

@@ -6529,7 +6529,6 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>লোড হওয়ার সময় এটি এই প্রোগ্রামটি চালু করে: {0}।</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD এই কন্ট্রোলারটিকে গেম থেকে লুকিয়ে রেখেছিল। ডিভাইস পেজে এটির জন্য গেম থেকে লুকান চালু করুন।</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-এ এমন কোনো সেটিং নেই: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD মাউসের নড়াচড়া Windows-এ পৌঁছাতে দিত না। PadForge কী এবং মাউস বোতাম আটকে রাখে, কিন্তু নড়াচড়া আটকায় না, তাই পয়েন্টার আগের মতোই নড়ে।</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox ভার্চুয়াল কন্ট্রোলারে মোশন নেই। মোশন পাঠাতে PlayStation বা Nintendo কন্ট্রোলার টাইপ বেছে নিন।</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows একটি বোতামের মাধ্যমে {0} থেকে এই প্রোফাইলে ফিরে আসত। PadForge-এ এটি করতে প্রোফাইল পেজে এই প্রোফাইলের জন্য একটি প্রোফাইল শর্টকাট যোগ করুন।</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

@@ -6496,7 +6496,6 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ते लोड होताना हा प्रोग्राम सुरू करते: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ने हा कंट्रोलर गेमपासून लपवला. डिव्हाइस पृष्ठावर त्याच्यासाठी गेमपासून लपवा चालू करा.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge मध्ये अशी सेटिंग नाही: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD ने माउसची हालचाल Windows पर्यंत पोहोचण्यापासून थांबवली. PadForge की आणि माउस बटणे रोखते पण हालचाल नाही, म्हणून पॉइंटर अजूनही हलतो.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox व्हर्च्युअल कंट्रोलरला मोशन नाही. मोशन पाठवण्यासाठी PlayStation किंवा Nintendo कंट्रोलर प्रकार निवडा.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows बटण दाबल्यावर {0} वरून या प्रोफाइलवर परत आले. PadForge मध्ये तसे करण्यासाठी प्रोफाइल पृष्ठावर या प्रोफाइलसाठी प्रोफाइल शॉर्टकट जोडा.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>ग्रिड</value></data>

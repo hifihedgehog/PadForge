@@ -6417,7 +6417,6 @@ public class Strings : INotifyPropertyChanged
     public string Import_NoteStarts_Format => Get("Import_NoteStarts_Format");
     public string Import_Tr_HideController => Get("Import_Tr_HideController");
     public string Import_Tr_NoSuchSetting => Get("Import_Tr_NoSuchSetting");
-    public string Import_Tr_MouseMovement => Get("Import_Tr_MouseMovement");
     public string Import_Tr_MotionOutput => Get("Import_Tr_MotionOutput");
     public string Import_Tr_UnloadTrigger => Get("Import_Tr_UnloadTrigger");
     public string Import_NoteRuns_Format => Get("Import_NoteRuns_Format");

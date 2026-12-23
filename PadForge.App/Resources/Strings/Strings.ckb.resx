@@ -6474,7 +6474,6 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>کاتێک بار دەکرێت ئەم بەرنامەیە دەست پێدەکات: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ئەم کۆنترۆڵەرەی لە یارییەکان شاردبووەوە. «شاردنەوە لە یارییەکان» ی بۆ لە پەڕەی ئامێرەکان هەڵبکە.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge هیچ ڕێکخستنێکی وای نییە: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD ڕێگەی لە جووڵەی ماوس دەگرت بگاتە Windows. PadForge کلیل و دوگمەکانی ماوس ڕادەگرێت بەڵام جووڵە نا، بۆیە نیشاندەر هەر دەجووڵێت.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>کۆنترۆڵەرێکی مەجازیی Xbox هیچ جووڵەیەکی نییە. جۆرێکی کۆنترۆڵەری PlayStation یان Nintendo هەڵبژێرە بۆ ناردنی جووڵە.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows لە {0} ەوە بە دوگمەیەک دەگەڕایەوە بۆ ئەم پرۆفایلە. بۆ ئەوەی لە PadForge دا ئەوە بکەیت، «کورتەڕێی پرۆفایل» ێک بۆ ئەم پرۆفایلە لە پەڕەی پرۆفایلەکان زیاد بکە.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>تۆڕ</value></data>

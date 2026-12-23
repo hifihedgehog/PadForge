@@ -6484,7 +6484,6 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>加载时会自动启动此程序：{0}。</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD 对游戏隐藏了此控制器。请在设备页面为它开启对游戏隐藏。</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge 没有这个设置：{0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD 阻止了鼠标移动传到 Windows。PadForge 会拦截按键和鼠标按钮，但不拦截移动，因此指针仍会移动。</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox 虚拟控制器没有体感。请选择 PlayStation 或 Nintendo 控制器类型来发送体感。</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows 曾通过一个按钮从 {0} 切换回此配置文件。要在 PadForge 中实现这一点，请在配置文件页面为此配置文件添加一个配置文件快捷键。</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

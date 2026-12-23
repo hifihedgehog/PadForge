@@ -6529,7 +6529,6 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>โปรไฟล์จะเริ่มโปรแกรมนี้เมื่อโหลด: {0}</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD เคยซ่อนคอนโทรลเลอร์นี้จากเกม เปิด ซ่อนจากเกม สำหรับคอนโทรลเลอร์นี้ในหน้าอุปกรณ์</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ไม่มีการตั้งค่านี้: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD เคยกันการเคลื่อนที่ของเมาส์ไม่ให้ไปถึง Windows PadForge กันได้เฉพาะปุ่มคีย์บอร์ดและปุ่มเมาส์ แต่กันการเคลื่อนที่ไม่ได้ ตัวชี้จึงยังเคลื่อนที่อยู่</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>คอนโทรลเลอร์เสมือน Xbox ไม่มีการเคลื่อนไหว เลือกประเภทคอนโทรลเลอร์ PlayStation หรือ Nintendo เพื่อส่งการเคลื่อนไหว</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows เคยสลับกลับมาที่โปรไฟล์นี้จาก {0} ด้วยปุ่มหนึ่ง หากต้องการทำแบบนี้ใน PadForge ให้เพิ่มทางลัดโปรไฟล์สำหรับโปรไฟล์นี้ในหน้าโปรไฟล์</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

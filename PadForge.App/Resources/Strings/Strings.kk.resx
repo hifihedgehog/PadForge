@@ -6496,7 +6496,6 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ол жүктелгенде бұл бағдарламаны іске қосады: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD бұл контроллерді ойындардан жасырды. Құрылғылар бетінде оған «Ойындардан жасыру» қосыңыз.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-та мұндай параметр жоқ: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD тінтуір қозғалысының Windows жүйесіне жетуін тоқтатты. PadForge пернелер мен тінтуір түймелерін ұстап қалады, бірақ қозғалысты емес, сондықтан меңзер әлі қозғалады.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox виртуалды контроллерінде қозғалыс жоқ. Қозғалыс жіберу үшін PlayStation немесе Nintendo контроллер түрін таңдаңыз.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows түйме арқылы мына профильден осы профильге қайтатын: {0}. PadForge-та мұны істеу үшін Профильдер бетінде осы профиль үшін «Профиль төте жолы» қосыңыз.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Тор</value></data>

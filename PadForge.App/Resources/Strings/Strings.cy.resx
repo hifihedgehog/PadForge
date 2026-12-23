@@ -6489,7 +6489,6 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Mae'n cychwyn y rhaglen hon pan fydd yn llwytho: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>Cuddiodd reWASD y rheolydd hwn rhag gemau. Trowch Cuddio rhag Gemau ymlaen ar ei gyfer ar y dudalen Dyfeisiau.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>Nid oes gan PadForge osodiad o'r fath: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>Rhwystrodd reWASD symudiad y llygoden rhag cyrraedd Windows. Mae PadForge yn dal bysellau a botymau'r llygoden yn ôl ond nid symudiad, felly mae'r pwyntydd yn dal i symud.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Nid oes gan reolydd Xbox rhithwir unrhyw symudiad. Dewiswch fath rheolydd PlayStation neu Nintendo i anfon symudiad.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Daeth DS4Windows yn ôl i'r proffil hwn o {0} ar fotwm. I wneud hynny yn PadForge, ychwanegwch Llwybr byr proffil ar gyfer y proffil hwn ar y dudalen Proffiliau.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Grid</value></data>

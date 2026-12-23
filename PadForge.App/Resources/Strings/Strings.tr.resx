@@ -6529,7 +6529,6 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Yüklendiğinde şu programı başlatır: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD bu denetleyiciyi oyunlardan gizledi. Cihazlar sayfasında bunun için Oyunlardan gizle ayarını açın.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge'da böyle bir ayar yok: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD fare hareketinin Windows'a ulaşmasını engelledi. PadForge tuşları ve fare düğmelerini engeller ama hareketi engellemez, bu yüzden imleç yine de hareket eder.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox sanal denetleyicisinde hareket yoktur. Hareket göndermek için bir PlayStation veya Nintendo denetleyici türü seçin.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows bir düğmeyle {0} profilinden bu profile geri döndü. PadForge'da bunu yapmak için Profiller sayfasında bu profil için bir Profil kısayolu ekleyin.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

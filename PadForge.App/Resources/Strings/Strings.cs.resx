@@ -6529,7 +6529,6 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Při načtení spustí tento program: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD skryl tento ovladač před hrami. Zapněte pro něj na stránce Zařízení volbu Skrýt před hrami.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>Program PadForge takové nastavení nemá: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD bránil pohybu myši v dosažení Windows. PadForge blokuje klávesy a tlačítka myši, ale ne pohyb, takže se ukazatel stále hýbe.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Virtuální ovladač Xbox nemá žádný pohyb. Chcete-li pohyb odesílat, vyberte typ ovladače PlayStation nebo Nintendo.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows se z profilu {0} vrátil k tomuto profilu tlačítkem. Chcete-li totéž v PadForge, přidejte pro tento profil Zkratku profilu na stránce Profily.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

@@ -4724,7 +4724,6 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Iqalisa le nkqubo xa ilayishwa: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>I-reWASD ifihle esi silawuli kwimidlalo. Vula Fihla kwimidlalo kuso kwiphepha leZixhobo.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>I-PadForge ayinayo isetingi enjalo: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>I-reWASD imisile intshukumo yempuku ukuba ifike kwi-Windows. I-PadForge ibamba amaqhosha namaqhosha empuku kodwa hayi intshukumo, ngoko isalathisi sisahamba.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Isilawuli esibonakalayo se-Xbox asinantshukumo. Khetha uhlobo lwesilawuli se-PlayStation okanye se-Nintendo ukuze uthumele intshukumo.</value></data>
   <data name="Osk_Style_Wheel" xml:space="preserve"><value>Ivili</value></data>
   <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Vala ikhibhodi</value></data>

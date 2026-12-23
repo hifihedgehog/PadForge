@@ -6529,7 +6529,6 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>लोड होने पर यह इस प्रोग्राम को शुरू करती है: {0}।</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ने इस कंट्रोलर को गेम से छिपा रखा था। डिवाइस पेज पर इसके लिए गेम से छिपाएँ चालू करें।</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge में ऐसी कोई सेटिंग नहीं है: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD ने माउस की गति को Windows तक पहुँचने से रोका था। PadForge कीबोर्ड की कुंजियाँ और माउस बटन रोकता है, गति नहीं, इसलिए पॉइंटर अब भी चलता है।</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox वर्चुअल कंट्रोलर में मोशन नहीं होता। मोशन भेजने के लिए PlayStation या Nintendo कंट्रोलर प्रकार चुनें।</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows एक बटन दबाने पर {0} से इस प्रोफ़ाइल में लौट आता था। PadForge में ऐसा करने के लिए प्रोफ़ाइल पेज पर इस प्रोफ़ाइल के लिए एक प्रोफ़ाइल शॉर्टकट जोड़ें।</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

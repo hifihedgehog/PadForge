@@ -6490,7 +6490,6 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Під час завантаження він запускає цю програму: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD приховував цей контролер від ігор. Увімкніть для нього «Приховувати від ігор» на сторінці пристроїв.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>У PadForge немає такого налаштування: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD не пускав рух миші до Windows. PadForge утримує клавіші й кнопки миші, але не рух, тому вказівник усе одно рухається.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Віртуальний контролер Xbox не має руху. Виберіть тип контролера PlayStation або Nintendo, щоб надсилати рух.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows повертався до цього профілю з {0} за кнопкою. Щоб зробити це в PadForge, додайте «Ярлик профілю» для цього профілю на сторінці профілів.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Сітка</value></data>

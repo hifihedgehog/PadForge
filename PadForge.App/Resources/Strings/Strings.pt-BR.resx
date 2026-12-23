@@ -6478,7 +6478,6 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ele inicia este programa ao carregar: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>O reWASD ocultou este controle dos jogos. Ative Ocultar dos Jogos para ele na página Dispositivos.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>O PadForge não tem esta configuração: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>O reWASD impedia que o movimento do mouse chegasse ao Windows. O PadForge bloqueia teclas e botões do mouse, mas não o movimento, então o ponteiro continua se movendo.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Um controle virtual Xbox não tem movimento. Escolha um tipo de controle PlayStation ou Nintendo para enviar movimento.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>O DS4Windows voltava a este perfil a partir de {0} por meio de um botão. Para fazer isso no PadForge, adicione um Atalho de Perfil para este perfil na página Perfis.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

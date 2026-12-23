@@ -6529,7 +6529,6 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Se käynnistää tämän ohjelman latautuessaan: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD piilotti tämän ohjaimen peleiltä. Ota Piilota peleiltä käyttöön sille Laitteet-sivulla.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-ssa ei ole tällaista asetusta: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD esti hiiren liikkeen pääsemästä Windowsiin. PadForge estää näppäimet ja hiiren painikkeet mutta ei liikettä, joten osoitin liikkuu silti.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox-virtuaaliohjaimessa ei ole liikettä. Valitse PlayStation- tai Nintendo-ohjaintyyppi, jotta liike lähetetään.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows palasi tähän profiiliin profiilista {0} painikkeella. Voit tehdä saman PadForge-ssa lisäämällä tälle profiilille profiilin pikavalinnan Profiilit-sivulla.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

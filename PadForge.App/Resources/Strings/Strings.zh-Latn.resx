@@ -6470,7 +6470,6 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Jiāzài shí, tā huì qǐdòng cǐ chéngxù: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD xiàng yóuxì yǐncáng le cǐ kòngzhìqì. Qǐng zài “Shèbèi” yèmiàn wèi tā kāiqǐ “Duì yóuxì yǐncáng”.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge méiyǒu zhège shèzhì: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD zǔzhǐ shǔbiāo yídòng dàodá Windows. PadForge huì lánjié ànjiàn hé shǔbiāo ànniǔ, dàn bù lánjié yídòng, yīncǐ zhǐzhēn réng huì yídòng.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox xūnǐ kòngzhìqì méiyǒu tǐgǎn. Qǐng xuǎnzé PlayStation huò Nintendo kòngzhìqì lèixíng lái fāsòng tǐgǎn shùjù.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows tōngguò ànniǔ shàng de {0} fǎnhuí cǐ pèizhì wénjiàn. Yào zài PadForge zhōng shíxiàn zhè yìdiǎn, qǐng zài “Pèizhì wénjiàn” yèmiàn wèi cǐ pèizhì wénjiàn tiānjiā “Pèizhì wénjiàn kuàijié fāngshì”.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Wǎnggé</value></data>

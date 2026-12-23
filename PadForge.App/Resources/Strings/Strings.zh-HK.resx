@@ -6529,7 +6529,6 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>載入時，它會自動啟動此程式：{0}。</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD 曾對遊戲隱藏此控制器。請在裝置頁面為它開啟對遊戲隱藏。</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge 沒有此設定：{0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD 曾阻止滑鼠移動傳到 Windows。PadForge 會攔截按鍵和滑鼠按鈕，但不會攔截移動，因此指標仍會移動。</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox 虛擬控制器沒有動作。請選擇 PlayStation 或 Nintendo 控制器類型來傳送動作。</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows 曾透過按鈕從 {0} 切換回此設定檔。若要在 PadForge 中做到這一點，請在設定檔頁面為此設定檔加入設定檔快捷鍵。</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

@@ -6498,7 +6498,6 @@
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>يبدأ هذا البرنامج عند تحميله: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>أخفى reWASD وحدة التحكم هذه عن الألعاب. فعّل الإخفاء عن الألعاب لها في صفحة الأجهزة.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>لا يوجد في PadForge إعداد كهذا: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>أوقف reWASD وصول حركة الماوس إلى Windows. يحجب PadForge المفاتيح وأزرار الماوس لا الحركة، لذا يظل المؤشر يتحرك.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>وحدة تحكم Xbox الافتراضية بلا حركة. اختر نوع وحدة تحكم PlayStation أو Nintendo لإرسال الحركة.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>عاد DS4Windows إلى ملف التعريف هذا من {0} بزر. لفعل ذلك في PadForge، أضف «اختصار ملف التعريف» لهذا الملف في صفحة ملفات التعريف.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>شبكة</value></data>

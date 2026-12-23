@@ -6464,7 +6464,6 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ሲጫን ይህን ፕሮግራም ያስጀምራል፦ {0}።</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ይህን መቆጣጠሪያ ከጨዋታዎች ደብቆታል። በመሣሪያዎች ገጽ ላይ ለእሱ «ከጨዋታዎች ደብቅ»ን ያብሩ።</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge እንደዚህ ያለ ቅንብር የለውም፦ {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD የመዳፊት እንቅስቃሴ Windows ላይ እንዳይደርስ አግዷል። PadForge ቁልፎችን እና የመዳፊት አዝራሮችን ይይዛል እንጂ እንቅስቃሴን አይደለም፣ ስለዚህ ጠቋሚው አሁንም ይንቀሳቀሳል።</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>የXbox ምናባዊ መቆጣጠሪያ እንቅስቃሴ የለውም። እንቅስቃሴ ለመላክ የPlayStation ወይም የNintendo መቆጣጠሪያ ዓይነት ይምረጡ።</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ከ{0} በአዝራር ወደዚህ መገለጫ ይመለስ ነበር። ይህን በPadForge ውስጥ ለማድረግ በ«መገለጫዎች» ገጽ ላይ ለዚህ መገለጫ «የመገለጫ አቋራጭ» ያክሉ።</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>ፍርግርግ</value></data>

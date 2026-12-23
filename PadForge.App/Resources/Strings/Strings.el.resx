@@ -6529,7 +6529,6 @@
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Εκκινεί αυτό το πρόγραμμα όταν φορτωθεί: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>Το reWASD απέκρυπτε αυτό το χειριστήριο από τα παιχνίδια. Ενεργοποιήστε την Απόκρυψη από τα παιχνίδια για αυτό στη σελίδα Συσκευές.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>Το PadForge δεν έχει τέτοια ρύθμιση: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>Το reWASD εμπόδιζε την κίνηση του ποντικιού να φτάνει στα Windows. Το PadForge κατακρατά πλήκτρα και κουμπιά του ποντικιού, όχι όμως την κίνηση, οπότε ο δείκτης εξακολουθεί να κινείται.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Ένα εικονικό χειριστήριο Xbox δεν έχει κίνηση. Επιλέξτε τύπο χειριστηρίου PlayStation ή Nintendo για να στείλετε κίνηση.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Το DS4Windows επέστρεφε σε αυτό το προφίλ από το {0} με ένα κουμπί. Για να γίνει αυτό στο PadForge, προσθέστε μια Συντόμευση προφίλ για αυτό το προφίλ στη σελίδα Προφίλ.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

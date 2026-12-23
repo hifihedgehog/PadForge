@@ -6529,7 +6529,6 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>लोड हुँदा यसले यो प्रोग्राम सुरु गर्छ: {0}।</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ले यो कन्ट्रोलरलाई गेमहरूबाट लुकाएको थियो। यन्त्रहरू पृष्ठमा यसका लागि गेमहरूबाट लुकाउनुहोस् सक्रिय गर्नुहोस्।</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge मा यस्तो सेटिङ छैन: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD ले माउसको चाललाई Windows सम्म पुग्न रोकेको थियो। PadForge ले कुञ्जीहरू र माउस बटनहरू रोक्छ तर चाल रोक्दैन, त्यसैले पोइन्टर अझै सर्छ।</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox भर्चुअल कन्ट्रोलरमा मोसन हुँदैन। मोसन पठाउन PlayStation वा Nintendo कन्ट्रोलर प्रकार छान्नुहोस्।</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows एउटा बटनबाट {0} बाट यो प्रोफाइलमा फर्किन्थ्यो। PadForge मा त्यसो गर्न, प्रोफाइलहरू पृष्ठमा यो प्रोफाइलका लागि एउटा प्रोफाइल सर्टकट थप्नुहोस्।</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

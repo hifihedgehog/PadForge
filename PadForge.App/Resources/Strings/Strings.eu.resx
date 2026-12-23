@@ -6482,7 +6482,6 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Kargatzean programa hau abiarazten du: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD aplikazioak kontrolagailu hau jokoetatik ezkutatu zuen. Aktibatu Ezkutatu jokoetatik gailu honetarako Gailuak orrian.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-k ez dauka halako ezarpenik: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD aplikazioak saguaren mugimendua Windowsera iristea eragotzi zuen. PadForge-k teklak eta sagu-botoiak atxikitzen ditu, baina ez mugimendua, beraz erakuslea mugitzen da oraindik.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox kontrolagailu birtual batek ez dauka mugimendurik. Aukeratu PlayStation edo Nintendo kontrolagailu mota bat mugimendua bidaltzeko.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows aplikazioak profil honetara itzultzen zen {0} profiletik botoi batekin. PadForge-n hori egiteko, gehitu Profilaren lasterbidea profil honetarako Profilak orrian.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Koadrikula</value></data>

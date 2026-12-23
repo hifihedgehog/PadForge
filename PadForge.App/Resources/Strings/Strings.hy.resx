@@ -6456,7 +6456,6 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Բեռնվելիս սկսում է այս ծրագիրը՝ {0}։</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD-ը այս կառավարիչը թաքցրել էր խաղերից։ Միացրեք դրա համար «Թաքցնել խաղերից»-ը «Սարքեր» էջում։</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-ը այդպիսի կարգավորում չունի՝ {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD-ը մկնիկի շարժումը չէր թողնում հասնել Windows-ին։ PadForge-ը զսպում է ստեղներն ու մկնիկի կոճակները, բայց ոչ շարժումը, ուստի ցուցիչը դարձյալ շարժվում է։</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox վիրտուալ կառավարիչը շարժում չունի։ Շարժում ուղարկելու համար ընտրեք PlayStation կամ Nintendo կառավարչի տեսակ։</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows-ը վերադառնում էր այս պրոֆիլին {0}-ից կոճակով։ PadForge-ում դա անելու համար «Պրոֆիլներ» էջում ավելացրեք այս պրոֆիլի «Պրոֆիլի դյուրանցում»։</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Ցանց</value></data>

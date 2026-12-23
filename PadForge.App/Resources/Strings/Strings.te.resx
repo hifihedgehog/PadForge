@@ -6529,7 +6529,6 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ఇది లోడ్ అయినప్పుడు ఈ ప్రోగ్రామ్‌ను ప్రారంభిస్తుంది: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ఈ కంట్రోలర్‌ను గేమ్‌ల నుండి దాచింది. పరికరాలు పేజీలో దీని కోసం గేమ్‌ల నుండి దాచు ను ఆన్ చేయండి.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-లో అలాంటి సెట్టింగ్ లేదు: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD మౌస్ కదలిక Windowsకు చేరకుండా ఆపింది. PadForge కీలు మరియు మౌస్ బటన్లను ఆపుతుంది కానీ కదలికను ఆపదు, కాబట్టి పాయింటర్ ఇంకా కదులుతుంది.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox వర్చువల్ కంట్రోలర్‌కు మోషన్ ఉండదు. మోషన్ పంపడానికి PlayStation లేదా Nintendo కంట్రోలర్ రకాన్ని ఎంచుకోండి.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ఒక బటన్ ద్వారా {0} నుండి ఈ ప్రొఫైల్‌కు తిరిగి వచ్చింది. PadForge-లో అలా చేయడానికి, ప్రొఫైళ్లు పేజీలో ఈ ప్రొఫైల్ కోసం ఒక ప్రొఫైల్ షార్ట్కట్ జోడించండి.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

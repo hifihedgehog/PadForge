@@ -4699,7 +4699,6 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Imayambitsa pulogalamu iyi ikatsegulidwa: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD inabisa kontrola iyi ku masewera. Yatsani Bisani ku masewera ya kontrolayo pa tsamba la Zipangizo.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ilibe zokonda zotere: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD inaletsa kusuntha kwa mbewa kufika pa Windows. PadForge imaletsa makiyi ndi mabatani a mbewa koma osati kusuntha, choncho cholozera chimasunthabe.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Kontrola ya pakompyuta ya Xbox ilibe motion. Sankhani mtundu wa kontrola wa PlayStation kapena Nintendo kuti mutumize motion.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows inabwerera ku mbiri iyi kuchokera ku {0} pa batani. Kuti muchite zimenezo mu PadForge, onjezani Njira yachidule ya mbiri ya mbiri iyi pa tsamba la Mbiri.</value></data>
   <data name="Osk_Style_Split" xml:space="preserve"><value>Yogawanika</value></data>

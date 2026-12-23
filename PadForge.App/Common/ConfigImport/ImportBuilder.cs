@@ -51,6 +51,17 @@ namespace PadForge.Common.ConfigImport
             return this;
         }
 
+        /// <summary>What of a keyboard or mouse the input takes, as Consume
+        /// Mapped Inputs holds it back, and its name: a key or button, a whole
+        /// axis of the mouse's movement, or one direction of its wheel.</summary>
+        public (string Id, string Label) Native => !IsMouse ? (Descriptor, Label) : Descriptor switch
+        {
+            "Axis 0" => (Descriptor, "Mouse X"),
+            "Axis 1" => (Descriptor, "Mouse Y"),
+            "Axis 2" => (Invert ? "Axis 2 down" : "Axis 2 up", Label),
+            _ => (Descriptor, Label),
+        };
+
         /// <summary>Set on an input that is one moment and not a state, the
         /// start or the end of a touch. It fires on that edge and has nothing
         /// a row could hold.</summary>
@@ -460,8 +471,9 @@ namespace PadForge.Common.ConfigImport
             public int PadId;
             public MappingSource Source;
 
-            /// <summary>The inputs the binding reads, with their labels.</summary>
-            public List<(string Descriptor, string Label)> Reads;
+            /// <summary>What the binding's inputs take
+            /// (<see cref="ImportInput.Native"/>).</summary>
+            public List<(string Id, string Label)> Reads;
 
             /// <summary>A hardware remap: reWASD replaces the input's native
             /// key, so holding it back matches.</summary>
@@ -496,7 +508,7 @@ namespace PadForge.Common.ConfigImport
         private readonly List<MenuDefinitionEntry> _menus = new();
         private readonly List<PadSlot> _pads = new();
         private readonly HashSet<string> _sumRows = new(StringComparer.Ordinal);
-        private readonly List<(ImportInput Input, string Name, string Layer)> _blocks = new();
+        private readonly List<(ImportInput Input, string Layer)> _blocks = new();
         private readonly HashSet<string> _consumeAdvised = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<(string Layer, string Target), (double Floor, double Scale, int PadId)> _stickShapes = new();
         private int _pairSeq;
@@ -686,12 +698,12 @@ namespace PadForge.Common.ConfigImport
             var src = input.ToSource();
             if (output.Kind is ImportOutputKind.PadStick or ImportOutputKind.MouseAxis or ImportOutputKind.Wheel)
                 SetOutputDirection(src, output.Negative);
-            var reads = new List<(string, string)> { (input.Descriptor, input.Label) };
+            var reads = new List<(string, string)> { input.Native };
             if (gates != null)
             {
                 if (gates.Count > 0) src.GateDescriptor = gates[0].Descriptor;
                 if (gates.Count > 1) src.Gate2Descriptor = gates[1].Descriptor;
-                for (int i = 0; i < gates.Count && i < 2; i++) reads.Add((gates[i].Descriptor, gates[i].Label));
+                for (int i = 0; i < gates.Count && i < 2; i++) reads.Add(gates[i].Native);
             }
             Bind(layer, input.Control, output.Target, src, output.IsKbm ? 0 : output.PadId);
             _bindings[^1].Reads = reads;
@@ -815,13 +827,13 @@ namespace PadForge.Common.ConfigImport
             }
         }
 
-        /// <summary>A key or button the file stops reaching Windows on a
-        /// layer. Consume Mapped Inputs holds back one a row running on that
-        /// layer reads already.
+        /// <summary>A key, a button, the wheel or the mouse's movement that
+        /// the file stops reaching Windows on a layer. Consume Mapped Inputs
+        /// holds back one a row running on that layer reads already.
         /// One no row reads takes an empty macro on that layer that consumes
         /// its trigger, which the hook holds back the same way
-        /// (InputService.MacroTriggerConsumesKey).</summary>
-        public void Block(ImportInput input, string name, string layer = BaseLayer) => _blocks.Add((input, name, layer));
+        /// (InputService.CollectMacroTriggerKeys).</summary>
+        public void Block(ImportInput input, string layer = BaseLayer) => _blocks.Add((input, layer));
 
         /// <summary>A virtual stick axis's output range on a layer, reWASD's
         /// initial and maximum deflection: any movement starts at the floor
@@ -992,12 +1004,13 @@ namespace PadForge.Common.ConfigImport
         /// unmaps it (reWASD blog, How to reassign keyboard keys: "we suggest
         /// using Unmaps for keyboard keys, so the native action did not
         /// bother the mapping you have added"). Consume Mapped Inputs, which
-        /// the import asks for on a device the file unmaps keys of, holds
-        /// back every key a row reads. So each key or button of such a device
-        /// that a running row reads on a layer where the file does not unmap
-        /// it gets a line, once. A hardware remap replaces the native key in
-        /// reWASD, so it gets none.</summary>
-        private void ReportKeysTheSwitchHoldsBack(Dictionary<LayerInfo, HashSet<string>> ownByLayer)
+        /// the import asks for on a device the file unmaps inputs of, holds
+        /// back every one a row reads. So each key, button, wheel direction
+        /// or axis of movement of such a device that a running row reads on a
+        /// layer where the file does not unmap it gets a line, once. A
+        /// hardware remap replaces the native input in reWASD, so it gets
+        /// none.</summary>
+        private void ReportInputsTheSwitchHoldsBack(Dictionary<LayerInfo, HashSet<string>> ownByLayer)
         {
             if (_consumeAdvised.Count == 0) return;
             var reported = new HashSet<(string, string)>();
@@ -1015,12 +1028,12 @@ namespace PadForge.Common.ConfigImport
                     if (!runs || b.ReplacesNative || b.Reads == null) continue;
                     string device = b.Source.DeviceGuid ?? "";
                     if (!_consumeAdvised.Contains(device)) continue;
-                    foreach (var (descriptor, label) in b.Reads)
+                    foreach (var (id, label) in b.Reads)
                     {
-                        if (string.IsNullOrEmpty(descriptor) || !descriptor.StartsWith("Button ", StringComparison.Ordinal)) continue;
-                        bool unmapped = _blocks.Any(x => x.Input.Descriptor == descriptor && Same(x.Input.DeviceGuid, device)
+                        if (!id.StartsWith("Button ", StringComparison.Ordinal) && !id.StartsWith("Axis ", StringComparison.Ordinal)) continue;
+                        bool unmapped = _blocks.Any(x => x.Input.Native.Id == id && Same(x.Input.DeviceGuid, device)
                             && (x.Layer == mask || (x.Layer == BaseLayer && own != null && !own.Contains(x.Input.Control))));
-                        if (unmapped || !reported.Add((device.ToLowerInvariant(), descriptor))) continue;
+                        if (unmapped || !reported.Add((device.ToLowerInvariant(), id))) continue;
                         Partial(ImportReasons.MappedKeyHeldBack,
                             layer == null ? label : LayerName(mask) + " / " + label, label, "", label);
                     }
@@ -1328,10 +1341,10 @@ namespace PadForge.Common.ConfigImport
                 }
             }
 
-            // Each block sits on the layer that unmaps the key, so a key one
-            // layer unmaps still reaches Windows on the others. A block is
-            // only for a key no row reads where the block runs: the hook
-            // eats a row's key only while the row runs
+            // Each block sits on the layer that unmaps the input, so a key
+            // one layer unmaps still reaches Windows on the others. A block
+            // is only for an input no row reads where the block runs: the
+            // hook eats a row's key only while the row runs
             // (InputManager.RowReadsUnder), and a block beside such a row
             // would also stop it while the key is down (the engine's
             // consume). A layer's block runs on that layer, where Base's
@@ -1342,7 +1355,7 @@ namespace PadForge.Common.ConfigImport
             {
                 var own = ownByLayer[layer];
                 return _bindings.Any(b => (b.Layer == layer.Mask || (b.Layer == BaseLayer && !own.Contains(b.Control)))
-                                          && b.Source.Descriptor == input.Descriptor && Same(b.Source.DeviceGuid, input.DeviceGuid));
+                                          && Takes(b.Source, input));
             }
             bool ReadWhereBlockRuns(ImportInput input, string blockLayer)
             {
@@ -1351,35 +1364,36 @@ namespace PadForge.Common.ConfigImport
                     var layer = _layers.FirstOrDefault(l => l.Mask == blockLayer);
                     return layer != null && ReadOnLayer(layer, input);
                 }
-                return _bindings.Any(b => b.Layer == BaseLayer && b.Source.Descriptor == input.Descriptor && Same(b.Source.DeviceGuid, input.DeviceGuid))
+                return _bindings.Any(b => b.Layer == BaseLayer && Takes(b.Source, input))
                        || _layers.Any(l => !l.Expand && ReadOnLayer(l, input));
             }
             // A layer that replaces Base closes Base's blocks, so it takes
             // its own copy of each one for a control it does not own, as it
             // takes Base's macros above.
-            var blocks = new List<(ImportInput Input, string Name, string Layer)>(_blocks);
+            var blocks = new List<(ImportInput Input, string Layer)>(_blocks);
             foreach (var layer in _layers.Where(l => l.Expand))
             {
                 var own = ownByLayer[layer];
                 foreach (var b in _blocks)
                     if (b.Layer == BaseLayer && !own.Contains(b.Input.Control))
-                        blocks.Add((b.Input, b.Name, layer.Mask));
+                        blocks.Add((b.Input, layer.Mask));
             }
-            var blockedReads = new HashSet<(string, string, string)>();
-            foreach (var (input, blockName, blockLayer) in blocks)
+            var blocked = new HashSet<(string, string, string)>();
+            foreach (var (input, blockLayer) in blocks)
             {
                 if (ReadWhereBlockRuns(input, blockLayer)) continue;
-                if (!blockedReads.Add((input.Descriptor, (input.DeviceGuid ?? "").ToLowerInvariant(), blockLayer))) continue;
+                var (id, label) = input.Native;
+                if (!blocked.Add((id, (input.DeviceGuid ?? "").ToLowerInvariant(), blockLayer))) continue;
                 var data = ToMacroData(new ImportMacro
                 {
-                    Name = blockName,
+                    Name = "Block " + label,
                     Inputs = new[] { input },
                     ConsumesTrigger = true,
                 }, blockLayer, 0, firstPadSlot);
                 if (data != null) macros.Add(data);
             }
 
-            ReportKeysTheSwitchHoldsBack(ownByLayer);
+            ReportInputsTheSwitchHoldsBack(ownByLayer);
 
             var (entries, padSettings) = AssignMergedDevices(sets, created, macros);
             ReadsController = _bindings.Any(b => string.IsNullOrEmpty(b.Source.DeviceGuid)
@@ -1457,6 +1471,13 @@ namespace PadForge.Common.ConfigImport
         }
 
         private static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>Whether a row's source takes what the input does
+        /// (<see cref="ImportInput.Native"/>). The two directions of a mouse's
+        /// wheel are one axis, and a row on one leaves the other alone.</summary>
+        private static bool Takes(MappingSource source, ImportInput input)
+            => source.Descriptor == input.Descriptor && Same(source.DeviceGuid, input.DeviceGuid)
+               && (!input.IsMouse || input.Descriptor != "Axis 2" || source.Invert == input.Invert);
 
         /// <summary>A row's sources with what repeats taken out. Abstract
         /// sources make a file's two controllers one input, and a file can map

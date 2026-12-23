@@ -6529,7 +6529,6 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>هنگام بارگذاری، این برنامه را اجرا می‌کند: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD این کنترلر را از بازی‌ها پنهان کرده بود. پنهان کردن از بازی‌ها را برای آن در صفحه دستگاه‌ها روشن کنید.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge چنین تنظیمی ندارد: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD جلوی رسیدن حرکت ماوس به Windows را می‌گرفت. PadForge کلیدها و دکمه‌های ماوس را مسدود می‌کند اما حرکت را نه، بنابراین اشاره‌گر همچنان حرکت می‌کند.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>کنترلر مجازی Xbox حرکت ندارد. برای ارسال حرکت، نوع کنترلر PlayStation یا Nintendo را انتخاب کنید.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows با یک دکمه از {0} به این پروفایل برمی‌گشت. برای انجام همین کار در PadForge، یک میانبر پروفایل برای این پروفایل در صفحه پروفایل‌ها اضافه کنید.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

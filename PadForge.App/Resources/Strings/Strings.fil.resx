@@ -6327,7 +6327,6 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Sinisimulan nito ang program na ito kapag na-load: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>Itinago ng reWASD ang controller na ito sa mga laro. I-on ang Hide from Games para dito sa pahina ng Mga Device.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>Walang ganoong setting ang PadForge: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>Pinigilan ng reWASD ang paggalaw ng mouse na umabot sa Windows. Pinipigilan ng PadForge ang mga key at mouse button pero hindi ang paggalaw, kaya gumagalaw pa rin ang pointer.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Walang motion ang Xbox virtual controller. Pumili ng uri ng PlayStation o Nintendo controller para magpadala ng motion.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Bumalik ang DS4Windows sa profile na ito mula sa {0} sa isang button. Para magawa iyon sa PadForge, magdagdag ng Shortcut ng Profile para sa profile na ito sa pahina ng Mga Profile.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Grid</value></data>

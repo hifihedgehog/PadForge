@@ -6602,7 +6602,6 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>lI'lu'DI', nIqHomvam tagh: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>QujmeyvaD SeHjanvam So' reWASD. janmey tenwalDaq Qujmeyvo' yISo' 'oHvaD yIchu'.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>DuHvam ghajbe' PadForge: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>Windows paw 'eQway' vIHtaHghach 'e' bot reWASD. nItlh leQmey 'eQway' leQmey je bot PadForge, 'ach vIHtaHghach botbe', vaj vIHtaH ghaSwI'.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>vIHtaHghach ghajbe' Xbox SeHjan velqa'. vIHtaHghach DangeHmeH, PlayStation Nintendo joq SeHjan Segh yIwIv.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>leQDaq {0}vo' tu'qomvamDaq chegh DS4Windows. PadForge nIqHomDaq Dochvetlh Data'meH, tu'qommey tenwalDaq tu'qomvamvaD tu'qom qIgh yIchel.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

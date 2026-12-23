@@ -38,7 +38,6 @@ namespace PadForge.Common.ConfigImport
         public const string ConsumeKeys = "Import_Tr_ConsumeKeys";
         public const string MappedKeyHeldBack = "Import_Tr_MappedKeyHeldBack";
         public const string HideController = "Import_Tr_HideController";
-        public const string MouseMovement = "Import_Tr_MouseMovement";
         public const string MotionOutput = "Import_Tr_MotionOutput";
         public const string UnloadTrigger = "Import_Tr_UnloadTrigger";
         public const string RadialFlattened = "Import_Tr_RadialFlattened";

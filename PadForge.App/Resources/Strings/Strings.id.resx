@@ -6529,7 +6529,6 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Profil ini menjalankan program ini sendiri saat dimuat: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD menyembunyikan kontroler ini dari game. Aktifkan Sembunyikan dari game untuk kontroler ini di halaman Perangkat.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge tidak memiliki pengaturan seperti itu: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD mencegah gerakan mouse mencapai Windows. PadForge menahan tombol keyboard dan tombol mouse, tetapi tidak gerakannya, jadi penunjuk tetap bergerak.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Kontroler virtual Xbox tidak punya gerakan. Pilih tipe kontroler PlayStation atau Nintendo untuk mengirim gerakan.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows kembali ke profil ini dari {0} lewat sebuah tombol. Untuk melakukannya di PadForge, tambahkan Pintasan profil untuk profil ini di halaman Profil.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

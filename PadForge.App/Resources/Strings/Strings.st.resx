@@ -4661,7 +4661,6 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>E qala lenaneo lena ha e bulwa: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD e ne e pata controller ena dipapading. Bulela Hide from Games bakeng sa yona leqepheng la Disebediswa.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ha e na setting e jwalo: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD e ne e thibela motsamao wa mouse ho fihla ho Windows. PadForge e thibela dinotlolo le dikonopo tsa mouse empa eseng motsamao, kahoo pointer e ntse e tsamaya.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Taolo ya sebele ya Xbox ha e na motsamao. Kgetha mofuta wa controller wa PlayStation kapa Nintendo ho romela motsamao.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows e ne e kgutlela profaeleng ena ho tswa ho {0} ka konopo. Ho etsa jwalo ho PadForge, eketsa Tsela e kgutshwane ya profaele bakeng sa profaele ena leqepheng la Diprofaele.</value></data>
   <data name="Osk_Style_Wheel" xml:space="preserve"><value>Lebidi</value></data>

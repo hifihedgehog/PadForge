@@ -6475,7 +6475,6 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>එය පූරණය වන විට මෙම වැඩසටහන ආරම්භ කරයි: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD මෙම පාලකය ක්‍රීඩාවලින් සැඟවීය. උපාංග පිටුවේ එය සඳහා “ක්‍රීඩාවලින් සඟවන්න” සක්‍රිය කරන්න.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge හට එවැනි සැකසුමක් නැත: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD මූසික චලනය Windows වෙත ළඟා වීම නැවැත්වීය. PadForge යතුරු සහ මූසික බොත්තම් රඳවා ගන්නා නමුත් චලනය රඳවා නොගනී, එබැවින් දර්ශකය තවමත් චලනය වේ.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox අතථ්‍ය පාලකයකට චලනයක් නැත. චලනය යැවීමට PlayStation හෝ Nintendo පාලක වර්ගයක් තෝරන්න.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows බොත්තමක් මත {0} සිට මෙම පැතිකඩට ආපසු පැමිණියේය. PadForge තුළ එය කිරීමට, පැතිකඩ පිටුවේ මෙම පැතිකඩ සඳහා “පැතිකඩ කෙටිමඟ” එකක් එක් කරන්න.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>ජාලකය</value></data>

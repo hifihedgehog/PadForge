@@ -3705,7 +3705,6 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>E amata e ia lenei polokalame pe a utaina: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>Na nana e reWASD lenei masini taʻalo mai taʻaloga. Ki le Hide from Games mo ia i le itulau Masini.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>E leai se faʻatulagaga faʻapea a PadForge: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>Na taofi e reWASD le gaioi o le mouse mai le oʻo atu i Windows. E taofi e PadForge ki ma faʻamau o le mouse ae le o le gaioi, o lea e gaioi pea le faʻasino.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>E leai se gaioiga i se masini taʻalo faʻafoliga Xbox. Filifili se ituaiga masini taʻalo PlayStation po o Nintendo e auina atu ai gaioiga.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Na toe foʻi DS4Windows i lenei profile mai {0} i se faʻamau. Ina ia fai lena mea i PadForge, faʻaopoopo se Profile Shortcut mo lenei profile i le itulau Profile.</value></data>
   <data name="Osk_Style_Wheel" xml:space="preserve"><value>Uili</value></data>

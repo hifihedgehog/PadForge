@@ -6491,7 +6491,6 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>See käivitab laadimisel selle programmi: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD peitis selle kontrolleri mängude eest. Lülitage lehel Seadmed selle jaoks sisse Peida mängude eest.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge'il pole sellist sätet: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD takistas hiireliikumise jõudmist Windowsi. PadForge hoiab tagasi klahve ja hiirenuppe, kuid mitte liikumist, seega osuti ikka liigub.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xboxi virtuaalsel kontrolleril pole liikumist. Liikumise saatmiseks valige PlayStation või Nintendo kontrolleri tüüp.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows pöördus sellele profiilile tagasi profiililt {0} nupu abil. Sama saavutamiseks PadForge'is lisage sellele profiilile lehel Profiilid Profiili otsetee.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Ruudustik</value></data>

@@ -6488,7 +6488,6 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Huanzisha programu hii inapopakiwa: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ilificha kidhibiti hiki kutoka kwa michezo. Washa Ficha kutoka kwa Michezo kwa ajili yake kwenye ukurasa wa Vifaa.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge haina mpangilio kama huo: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD ilizuia mwendo wa kipanya kufika Windows. PadForge huzuia vitufe na vibonye vya kipanya lakini si mwendo, kwa hivyo kielekezi bado husogea.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Kidhibiti pepe cha Xbox hakina mwendo. Chagua aina ya kidhibiti cha PlayStation au Nintendo ili kutuma mwendo.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ilirudi kwenye wasifu huu kutoka {0} kwa kitufe. Ili kufanya hivyo katika PadForge, ongeza Njia ya Mkato ya Wasifu kwa wasifu huu kwenye ukurasa wa Wasifu.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Gridi</value></data>

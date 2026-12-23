@@ -5459,7 +5459,6 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Manomboka ity programa ity izy rehefa mandeha: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>Nafenin'ny reWASD tamin'ny lalao ity controller ity. Alefaso ny Hide from Games ho azy ao amin'ny pejy Fitaovana.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>Tsy manana fikirakirana toy izany ny PadForge: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>Nosakanan'ny reWASD tsy hahatratra ny Windows ny fihetsiky ny totozy. Tazonin'ny PadForge ny fitendry sy ny bokotry ny totozy fa tsy ny fihetsika, ka mbola mihetsika ny tondro.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Tsy manana fihetsika ny controller virtoaly Xbox. Fidio karazana controller PlayStation na Nintendo raha handefa fihetsika.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Niverina tamin'ity profil ity avy amin'ny {0} tamin'ny bokotra iray ny DS4Windows. Raha hanao izany ao amin'ny PadForge, ampio Profile Shortcut ho an'ity profil ity ao amin'ny pejy Profil.</value></data>
   <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Akatony ny fitendry</value></data>

@@ -6488,7 +6488,6 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ലോഡ് ചെയ്യുമ്പോൾ അത് ഈ പ്രോഗ്രാം ആരംഭിക്കുന്നു: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ഈ കൺട്രോളറിനെ ഗെയിമുകളിൽ നിന്ന് മറച്ചു. ഉപകരണങ്ങൾ പേജിൽ അതിനായി ഗെയിമുകളിൽ നിന്ന് മറയ്ക്കുക ഓണാക്കുക.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-ൽ അങ്ങനെയൊരു ക്രമീകരണം ഇല്ല: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD മൗസ് ചലനം Windows-ൽ എത്തുന്നത് തടഞ്ഞു. PadForge കീകളെയും മൗസ് ബട്ടണുകളെയും തടയുന്നു, ചലനത്തെ തടയുന്നില്ല, അതിനാൽ പോയിന്റർ ഇപ്പോഴും നീങ്ങുന്നു.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>ഒരു Xbox വെർച്വൽ കൺട്രോളറിന് ചലനമില്ല. ചലനം അയയ്ക്കാൻ ഒരു PlayStation അല്ലെങ്കിൽ Nintendo കൺട്രോളർ തരം തിരഞ്ഞെടുക്കുക.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ഒരു ബട്ടണിലെ {0}-ൽ നിന്ന് ഈ പ്രൊഫൈലിലേക്ക് തിരികെ വന്നു. PadForge-ൽ അത് ചെയ്യാൻ, പ്രൊഫൈലുകൾ പേജിൽ ഈ പ്രൊഫൈലിനായി ഒരു പ്രൊഫൈൽ കുറുക്കുവഴി ചേർക്കുക.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>ഗ്രിഡ്</value></data>

@@ -6484,7 +6484,6 @@ Voulez-vous que PadForge les désinstalle maintenant ? Cette opération nécessi
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Il lance ce programme au chargement : {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD masquait cette manette aux jeux. Activez Masquer des jeux pour elle dans la page Appareils.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge n'a pas de réglage de ce nom : {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD empêchait les mouvements de la souris d'atteindre Windows. PadForge bloque les touches et les boutons de la souris, mais pas les mouvements : le pointeur bouge donc toujours.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Une manette virtuelle Xbox n'a pas de mouvement. Choisissez un type de manette PlayStation ou Nintendo pour envoyer le mouvement.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows revenait à ce profil depuis {0} via un bouton. Pour reproduire cela dans PadForge, ajoutez un raccourci de profil pour ce profil dans la page Profils.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

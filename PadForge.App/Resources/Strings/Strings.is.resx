@@ -6529,7 +6529,6 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Það ræsir þetta forrit þegar það hleðst: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD faldi þennan stýripinna fyrir leikjum. Kveiktu á Fela fyrir leikjum fyrir hann á Tækjasíðunni.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge hefur enga slíka stillingu: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD kom í veg fyrir að hreyfing músar næði til Windows. PadForge heldur lyklum og músarhnöppum til baka en ekki hreyfingu, svo bendillinn hreyfist áfram.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox-sýndarstýripinni hefur enga hreyfingu. Veldu PlayStation- eða Nintendo-gerð stýripinna til að senda hreyfingu.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows sneri aftur í þetta snið úr {0} með hnappi. Til að gera það í PadForge skaltu bæta við flýtileið sniðs fyrir þetta snið á síðunni Snið.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

@@ -6489,7 +6489,6 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ჩატვირთვისას ის ამ პროგრამას უშვებს: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD-მა ეს კონტროლერი თამაშებისგან დამალა. ჩართეთ მისთვის „თამაშებისგან დამალვა“ მოწყობილობების გვერდზე.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-ს ასეთი პარამეტრი არ აქვს: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD მაუსის მოძრაობას Windows-ამდე არ უშვებდა. PadForge კლავიშებსა და მაუსის ღილაკებს აჩერებს, მოძრაობას კი არა, ამიტომ მაჩვენებელი მაინც მოძრაობს.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox-ის ვირტუალურ კონტროლერს მოძრაობა არ აქვს. მოძრაობის გასაგზავნად აირჩიეთ PlayStation-ის ან Nintendo-ს კონტროლერის ტიპი.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ამ პროფილს ღილაკზე პროფილიდან {0} უბრუნდებოდა. PadForge-ში ამისთვის დაამატეთ პროფილის მალსახმობი ამ პროფილისთვის პროფილების გვერდზე.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>ბადე</value></data>

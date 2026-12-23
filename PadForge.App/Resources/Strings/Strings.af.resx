@@ -6303,7 +6303,6 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Dit begin hierdie program wanneer dit laai: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD het hierdie controller vir speletjies versteek. Skakel Versteek vir speletjies daarvoor aan op die Toestelle-bladsy.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge het geen sodanige instelling nie: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD het muisbeweging gestop om Windows te bereik. PadForge hou sleutels en muisknoppies terug maar nie beweging nie, so die wyser beweeg steeds.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>’n Xbox-virtuele controller het geen beweging nie. Kies ’n PlayStation- of Nintendo-controllertipe om beweging te stuur.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows het met ’n knoppie van {0} na hierdie profiel teruggekeer. Om dit in PadForge te doen, voeg ’n Profielkortpad vir hierdie profiel op die Profiele-bladsy by.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Rooster</value></data>

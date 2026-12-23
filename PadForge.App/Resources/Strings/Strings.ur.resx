@@ -6529,7 +6529,6 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>یہ لوڈ ہونے پر یہ پروگرام شروع کرتی ہے: {0}۔</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD نے اس کنٹرولر کو گیمز سے چھپایا تھا۔ آلات کے صفحے پر اس کے لیے گیمز سے چھپائیں آن کریں۔</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge میں ایسی کوئی سیٹنگ نہیں: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD نے ماؤس کی حرکت کو Windows تک پہنچنے سے روکا تھا۔ PadForge کیز اور ماؤس بٹن روک لیتا ہے لیکن حرکت نہیں روکتا، اس لیے پوائنٹر پھر بھی حرکت کرتا ہے۔</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox ورچوئل کنٹرولر میں موشن نہیں ہوتا۔ موشن بھیجنے کے لیے PlayStation یا Nintendo کنٹرولر کی قسم چنیں۔</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ایک بٹن دبانے پر {0} سے اس پروفائل پر واپس آتا تھا۔ PadForge میں ایسا کرنے کے لیے پروفائلز کے صفحے پر اس پروفائل کے لیے پروفائل شارٹ کٹ شامل کریں۔</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

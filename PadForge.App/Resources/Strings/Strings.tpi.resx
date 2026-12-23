@@ -5772,7 +5772,6 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Em i statim dispela program taim em i lod: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD i haitim dispela kontrola long ol gem. Tanim i on Hide from Games bilong en long pes Ol masin.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge i no gat kain seting olsem: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD i stopim muvmen bilong maus long kamap long Windows. PadForge i holim bek ol ki na baten bilong maus tasol i no muvmen, olsem na pointa i muv yet.</value></data>
   <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Pasim kibod</value></data>
   <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Ol ki</value></data>
   <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>

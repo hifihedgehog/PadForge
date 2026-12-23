@@ -6529,7 +6529,6 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Betöltéskor elindítja ezt a programot: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>A reWASD elrejtette ezt a vezérlőt a játékok elől. Kapcsolja be hozzá az Elrejtés a játékok elől beállítást az Eszközök oldalon.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>A PadForge-ban nincs ilyen beállítás: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>A reWASD megakadályozta, hogy az egérmozgás eljusson a Windowsig. A PadForge a billentyűket és az egérgombokat elnyeli, a mozgást nem, ezért a mutató továbbra is mozog.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Az Xbox virtuális vezérlőnek nincs mozgása. Mozgás küldéséhez válasszon PlayStation vagy Nintendo vezérlőtípust.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>A DS4Windows egy gombnyomásra visszatért ehhez a profilhoz a(z) {0} profilból. Ennek PadForge-ban történő megvalósításához adjon hozzá egy Profil-gyorsparancsot ehhez a profilhoz a Profilok oldalon.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">

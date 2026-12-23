@@ -6465,7 +6465,6 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ມັນຈະເລີ່ມໂປຣແກຣມນີ້ເມື່ອໂຫຼດ: {0}.</value></data>
   <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ເຊື່ອງຕົວຄວບຄຸມນີ້ຈາກເກມ. ເປີດ “ເຊື່ອງຈາກເກມ” ສຳລັບມັນໃນໜ້າອຸປະກອນ.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ບໍ່ມີການຕັ້ງຄ່ານີ້: {0}</value></data>
-  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD ຢຸດບໍ່ໃຫ້ການເລື່ອນເມົ້າໄປເຖິງ Windows. PadForge ກັນປຸ່ມແປ້ນພິມ ແລະ ປຸ່ມເມົ້າໄວ້ ແຕ່ບໍ່ກັນການເລື່ອນ ສະນັ້ນຕົວຊີ້ຍັງເລື່ອນຢູ່.</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນ Xbox ບໍ່ມີການເຄື່ອນໄຫວ. ເລືອກປະເພດຕົວຄວບຄຸມ PlayStation ຫຼື Nintendo ເພື່ອສົ່ງການເຄື່ອນໄຫວ.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ກັບມາໃຊ້ໂປຣໄຟລ໌ນີ້ຈາກ {0} ດ້ວຍປຸ່ມໜຶ່ງ. ເພື່ອເຮັດແບບນັ້ນໃນ PadForge ໃຫ້ເພີ່ມ “ທາງລັດໂປຣໄຟລ໌” ສຳລັບໂປຣໄຟລ໌ນີ້ໃນໜ້າໂປຣໄຟລ໌.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>ຕາລາງ</value></data>

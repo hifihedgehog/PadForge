@@ -202,8 +202,13 @@ namespace PadForge.Services.RemotePlay
         internal string Pad { get; set; }
 
         /// <summary>A device kept from an earlier answer has its pad while
-        /// its card waits. A new one gets it with the picture.</summary>
-        internal bool MayHavePad => State != RemotePlayState.Waiting || DeviceId != null;
+        /// its card waits, unless the last answer was a no. A new one gets it
+        /// with the picture.</summary>
+        internal bool MayHavePad => State != RemotePlayState.Waiting || DeviceId != null && !PadShut;
+
+        /// <summary>The user said no to its device since the last
+        /// yes.</summary>
+        internal bool PadShut { get; init; }
 
         /// <summary>Whether its controllers play here, as it last
         /// said.</summary>
@@ -330,6 +335,9 @@ namespace PadForge.Services.RemotePlay
         private readonly Dictionary<string, Noes> _noes = new(StringComparer.OrdinalIgnoreCase);
         /// <summary>The tokens of the sessions the user stopped.</summary>
         private readonly Queue<string> _stopped = new();
+        /// <summary>The kept devices whose pad stays shut after the user's no,
+        /// or a stop on this PC, until the next yes.</summary>
+        private readonly HashSet<string> _shut = new();
         private readonly RemotePlayStore _store;
         private readonly TimeProvider _time;
         private readonly long _made;
@@ -346,6 +354,7 @@ namespace PadForge.Services.RemotePlay
             _store = store ?? throw new ArgumentNullException(nameof(store));
             _time = time ?? TimeProvider.System;
             _made = _time.GetTimestamp();
+            _store.Loaded += (_, _) => FollowList();
         }
 
         /// <summary>How long this has been here. Every wait is measured with
@@ -581,6 +590,29 @@ namespace PadForge.Services.RemotePlay
             if (changed) Changed?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>The list was read anew. A device that watches goes on, with
+        /// the control the list gives it now, or none where the list does not
+        /// have it. One that the list blocks is stopped.</summary>
+        private void FollowList()
+        {
+            bool changed = false;
+            var blocked = new List<string>();
+            lock (_sync)
+            {
+                var list = _store.Devices.ToDictionary(d => d.Id);
+                foreach (string id in _sessions.Select(s => s.DeviceId).Where(id => id != null).Distinct().ToArray())
+                {
+                    var device = list.GetValueOrDefault(id);
+                    if (device?.Permission == RemotePlayPermission.Never) blocked.Add(id);
+                    else changed |= LetDevice(id, device?.Input ?? false);
+                }
+                // A pad with no session is a kept device's.
+                EndPads(p => !_sessions.Exists(s => s.Pad == p.Id) && list.GetValueOrDefault(p.Id) is not { Permission: not RemotePlayPermission.Never });
+            }
+            foreach (string id in blocked) EndDevice(id, RemotePlayEnd.Blocked);
+            if (changed) Changed?.Invoke(this, EventArgs.Empty);
+        }
+
         /// <summary>Every place of that device follows the user's word at once.
         /// False when there was none to change.</summary>
         private bool LetDevice(string deviceId, bool on)
@@ -611,7 +643,7 @@ namespace PadForge.Services.RemotePlay
         /// <summary>A connection for the pad a device was told of, or null
         /// when it may not have it. A device with a key needs the key too. One
         /// the user kept, and did not block, has its pad also while it neither
-        /// asks nor watches.</summary>
+        /// asks nor watches, unless the user's last word was a no.</summary>
         internal RemotePlayPad OpenPad(string id, string key)
         {
             if (string.IsNullOrEmpty(id)) return null;
@@ -623,7 +655,7 @@ namespace PadForge.Services.RemotePlay
                 {
                     if (session.MayHavePad && (session.Key == null || Same(key, session.Key))) name = session.Name;
                 }
-                else if (_store.Find(key, null) is { } device && device.Id == id && device.Permission != RemotePlayPermission.Never)
+                else if (_store.Find(key, null) is { } device && device.Id == id && device.Permission != RemotePlayPermission.Never && !_shut.Contains(id))
                     name = device.Name;
                 if (name == null) return null;
                 var pad = new RemotePlayPad { Id = id, Name = name };
@@ -669,39 +701,51 @@ namespace PadForge.Services.RemotePlay
             RemotePlayDevice kept = null;
             if (allow || remember)
                 kept = Keep(session, !remember ? null : allow ? RemotePlayPermission.Always : RemotePlayPermission.Never, allow ? input : null);
-            bool started = false;
+            bool here, started = false, changed = false;
             lock (_sync)
             {
-                // Its time ran out, or its page went, since.
-                if (Card() == null) return false;
-                var now = Now;
-                string address = AddressOf(session.Peer, session.Address);
-                if (!allow)
+                // The list has it by now, so it holds for every place of the device, whatever comes of this card.
+                if (allow && kept != null)
                 {
-                    CountNo(address, now, answered: true);
-                    Finish(session, RemotePlayEnd.Refused, WaitLeft(address, now) ?? default);
+                    foreach (var s in _sessions)
+                    {
+                        if (s != session && (s.DeviceId != null || !SamePc(s, session))) continue;
+                        s.DeviceId = kept.Id;
+                        if (s.Viewer == null) (s.Pad, s.View) = (kept.Id, kept.View.Clone());
+                    }
+                    changed = LetDevice(kept.Id, input);
                 }
-                else if (Watching >= MostWatching) Finish(session, RemotePlayEnd.Full);
-                else
-                {
-                    if (kept != null)
-                        foreach (var s in _sessions)
-                        {
-                            if (s != session && (s.DeviceId != null || !SamePc(s, session))) continue;
-                            s.DeviceId = kept.Id;
-                            if (s.Viewer == null) (s.Pad, s.View) = (kept.Id, kept.View.Clone());
-                        }
-                    session.Input = input;
-                    if (kept != null) LetDevice(kept.Id, input);
-                    _noes.Remove(address);
-                    Start(session, now);
-                    if (remember) StartCards(kept?.Id, now);
-                    started = true;
-                }
+                // Its time may have run out, or its page gone, since.
+                here = Card() != null;
+                if (here) started = Decide(session, allow, input);
+                if (allow && remember) started |= StartCards(kept?.Id, Now);
             }
             if (started && kept != null) _store.Watched(kept.Id);
             if (!allow && remember) End(s => SamePc(s, session), RemotePlayEnd.Blocked);
-            Changed?.Invoke(this, EventArgs.Empty);
+            if (here || started || changed) Changed?.Invoke(this, EventArgs.Empty);
+            return here;
+        }
+
+        /// <summary>Acts on the answer to a card. True when its device starts to
+        /// watch.</summary>
+        private bool Decide(RemotePlaySession session, bool allow, bool input)
+        {
+            var now = Now;
+            string address = AddressOf(session.Peer, session.Address);
+            if (!allow)
+            {
+                CountNo(address, now, answered: true);
+                Finish(session, RemotePlayEnd.Refused, WaitLeft(address, now) ?? default);
+                return false;
+            }
+            if (Watching >= MostWatching)
+            {
+                Finish(session, RemotePlayEnd.Full);
+                return false;
+            }
+            session.Input = input;
+            _noes.Remove(address);
+            Start(session, now);
             return true;
         }
 
@@ -721,7 +765,11 @@ namespace PadForge.Services.RemotePlay
         /// away.</summary>
         internal void StopAll(RemotePlayEnd why = RemotePlayEnd.Stopped, TimeSpan left = default)
         {
-            lock (_sync) EndPads(_ => true);
+            lock (_sync)
+            {
+                if (why == RemotePlayEnd.Stopped) _shut.UnionWith(_pads.Select(p => p.Id));
+                EndPads(_ => true);
+            }
             End(_ => true, why, left);
         }
 
@@ -736,6 +784,7 @@ namespace PadForge.Services.RemotePlay
         internal void SetPermission(string deviceId, RemotePlayPermission permission)
         {
             if (!_store.SetPermission(deviceId, permission)) return;
+            lock (_sync) _shut.Remove(deviceId);
             if (permission == RemotePlayPermission.Never) EndDevice(deviceId, RemotePlayEnd.Blocked);
             if (permission != RemotePlayPermission.Always) return;
             bool started;
@@ -925,6 +974,7 @@ namespace PadForge.Services.RemotePlay
                 Address = ask.Address,
                 DeviceId = device?.Id,
                 Pad = (ask.Viewer == null ? device?.Id : null) ?? (IsMadeName(ask.Pad) ? ask.Pad : ask.Viewer ?? WebSecrets.New(9)),
+                PadShut = device != null && _shut.Contains(device.Id),
                 View = ((ask.Viewer == null ? device?.View : null) ?? ask.View ?? new RemotePlayView()).Clone().Normalize(),
                 State = RemotePlayState.Waiting,
                 Resume = WebSecrets.New(),
@@ -950,6 +1000,7 @@ namespace PadForge.Services.RemotePlay
         {
             session.Started = _time.GetUtcNow();
             session.State = session.Line != null ? RemotePlayState.Allowed : RemotePlayState.Interrupted;
+            _shut.Remove(session.DeviceId);
             SetClock(session, session.Line != null ? null : now + Grace);
             session.Line?.Tell();
         }
@@ -991,8 +1042,12 @@ namespace PadForge.Services.RemotePlay
                 _stopped.Enqueue(session.Resume);
                 if (_stopped.Count > MostStopped) _stopped.Dequeue();
             }
-            // The user's no to a device is one to its pad.
-            if (why is RemotePlayEnd.Refused or RemotePlayEnd.Stopped or RemotePlayEnd.Blocked) EndPads(p => p.Id == session.Pad);
+            // The user's no to a device is one to its pad. A linked PC has its places' pads itself.
+            if (why is RemotePlayEnd.Refused or RemotePlayEnd.Stopped or RemotePlayEnd.Blocked)
+            {
+                EndPads(p => p.Id == session.Pad);
+                if (session.DeviceId != null && !string.IsNullOrEmpty(session.Key)) _shut.Add(session.DeviceId);
+            }
             session.Stream?.End();
             session.Stream = null;
             var line = session.Line;

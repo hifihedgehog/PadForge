@@ -36,8 +36,8 @@ namespace PadForge.ViewModels
 
         public string Name { get; }
 
-        /// <summary>Where it watches from and since when, and that its
-        /// connection dropped.</summary>
+        /// <summary>Where it watches from and since when, that its connection
+        /// dropped, and that it may control this PC.</summary>
         public string Line
         {
             get => _line;
@@ -255,8 +255,9 @@ namespace PadForge.ViewModels
         private string WatchLine(RemotePlayEntry e)
         {
             var s = Strings.Instance;
-            return Format(e.State == RemotePlayState.Interrupted ? s.Extras_RemotePlay_Dropped_Format : s.Extras_RemotePlay_Watch_Format,
+            string line = Format(e.State == RemotePlayState.Interrupted ? s.Extras_RemotePlay_Dropped_Format : s.Extras_RemotePlay_Watch_Format,
                 ShownText.Clean(e.Address ?? string.Empty), Moment(e.Started ?? e.Asked));
+            return e.Input ? line + " " + s.Extras_RemotePlay_Watch_Control : line;
         }
 
         private string DeviceLine(RemotePlayDevice d, RemotePlayEntry[] watching)
@@ -371,6 +372,10 @@ namespace PadForge.ViewModels
         /// PadForge could know it by.</summary>
         public bool IsWithoutHttps => HasAddress && !_https;
 
+        /// <summary>The address comes with the certificate PadForge made, which
+        /// no browser knows.</summary>
+        public bool BrowserWarns => HasAddress && _https;
+
         /// <summary>The address as the web listener serves it now, or why it
         /// serves none.</summary>
         internal void ShowAddress(string url, string why, bool https)
@@ -387,6 +392,7 @@ namespace PadForge.ViewModels
                 OnPropertyChanged(nameof(HasQr));
             }
             OnPropertyChanged(nameof(IsWithoutHttps));
+            OnPropertyChanged(nameof(BrowserWarns));
             RaiseStatus();
         }
 

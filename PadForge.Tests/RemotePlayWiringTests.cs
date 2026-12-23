@@ -334,7 +334,7 @@ namespace PadForge.Tests
                 rig.Refuses = () => held;
                 rig.Service.WebPortProbe = _ => !held;
                 rig.Turn(play: true);
-                string why = string.Format(Strings.Instance.Server_PortInUse_Format, Port);
+                string why = string.Format(Strings.Instance.Extras_RemotePlay_Status_PagePortHeld_Format, Port);
                 rig.Until(() => page.StatusLine == why);
                 Assert.False(page.IsReady);
                 page.ShowAddress(null, null, https: false);
@@ -450,8 +450,9 @@ namespace PadForge.Tests
 
         /// <summary>The address the phones know stays while Remote Play is on:
         /// a profile that names another port does not move it, at a switch or
-        /// at the start. With Remote Play off the profile's port counts, as it
-        /// always did.</summary>
+        /// at the start. The profile is saved with its own port all the same,
+        /// or with one the user sets. With Remote Play off the profile's port
+        /// counts, as it always did.</summary>
         [Theory]
         [InlineData(true, 18099)]
         [InlineData(false, 18098)]
@@ -463,7 +464,10 @@ namespace PadForge.Tests
             var game = new ProfileData { Id = "game", Name = "Game", EnableWebController = true, WebControllerPort = 18098 };
 
             using (var service = new InputService(vm) { SettingsService = settings })
+            {
                 service.ApplyProfile(game);
+                Assert.Equal(18098, service.SnapshotCurrentProfile().WebControllerPort);
+            }
             Assert.Equal((true, port), (vm.Dashboard.EnableWebController, vm.Dashboard.WebControllerPort));
 
             // The profile was in use when PadForge closed.
@@ -478,11 +482,32 @@ namespace PadForge.Tests
             settings2.LoadFromFile(path);
             Assert.Equal("game", SettingsManager.ActiveProfileId);
             Assert.Equal((on, true, port), (vm2.Dashboard.EnableRemotePlay, vm2.Dashboard.EnableWebController, vm2.Dashboard.WebControllerPort));
+
+            Assert.Equal(18098, Read(Saved(settings2)).Profiles.Single().WebControllerPort);
+            vm2.Dashboard.WebControllerPort = 18096;
+            Assert.Equal(18096, Read(Saved(settings2)).Profiles.Single().WebControllerPort);
+        }
+
+        /// <summary>An undo puts the profile's own port back beside the address
+        /// that Remote Play keeps.</summary>
+        [Fact]
+        public void AnUndo_KeepsTheProfilesOwnPort()
+        {
+            var (vm, settings) = Arrange();
+            using var input = new InputService(vm) { SettingsService = settings };
+            vm.Dashboard.WebControllerPort = 18099;
+            vm.Dashboard.EnableRemotePlay = true;
+            input.ApplyProfile(new ProfileData { Id = "game", Name = "Game", WebControllerPort = 18098 });
+            var state = AssistantUndoStore.Take(input, settings);
+            vm.Dashboard.WebControllerPort = 18096;
+            Assert.Equal(18096, vm.Dashboard.ProfileWebPort);
+            AssistantUndoStore.Restore(state, input, settings, vm, null);
+            Assert.Equal((18099, 18098), (vm.Dashboard.WebControllerPort, vm.Dashboard.ProfileWebPort));
         }
 
         /// <summary>Putting back a setup that had Remote Play on would let
-        /// devices watch again, so a program's undo has to ask, by its name.
-        /// While it is on, nothing would start.</summary>
+        /// devices watch again, so a program's undo refuses and names it. While
+        /// it is on, nothing would start.</summary>
         [Fact]
         public void AnUndoThatWouldTurnItOn_NamesIt()
         {

@@ -132,6 +132,9 @@ namespace PadForge.Services.Automation
             SettingsManager.ActiveProfileId = state.ActiveProfileId;
             input.ApplyProfile(PadForge.Common.ProfileTransfer.Clone(profile));
             settings.LoadAppSettings(app);
+            // The app settings hold the port in use. The profile's own can be
+            // another one while Remote Play keeps its address.
+            vm.Dashboard.ProfileWebPort = profile?.WebControllerPort ?? 0;
 
             // The list the Profiles page shows, as a load builds it.
             var items = vm.Settings.ProfileItems;

@@ -31,6 +31,16 @@
             -webkit-touch-callout: none;
         }
         body[data-state="playing"] { background: #000; }
+        /* What the pad and the bar are made of. A browser older than
+           color-mix, as an iPhone's on iOS 15, has the solid colors. */
+        body { --glass: var(--raised); --rim: var(--text-2); --rim-soft: var(--field-edge); }
+        @supports (color: color-mix(in srgb, red, blue)) {
+            body {
+                --glass: color-mix(in srgb, var(--raised) 62%, transparent);
+                --rim: color-mix(in srgb, var(--text-1) 45%, transparent);
+                --rim-soft: color-mix(in srgb, var(--text-1) 30%, transparent);
+            }
+        }
         button, select, input { margin: 0; font: inherit; color: inherit; }
         button { cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
         :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -58,17 +68,10 @@
             transition: opacity 0.25s;
         }
         #pad .widget { pointer-events: auto; }
-        #pad .w-button, #pad .w-stick, #pad .w-slider {
-            background: color-mix(in srgb, var(--raised) 62%, transparent);
-            border: 1.5px solid color-mix(in srgb, var(--text-1) 45%, transparent);
-        }
+        #pad .w-button, #pad .w-stick, #pad .w-slider { background: var(--glass); border: 1.5px solid var(--rim); }
         #pad .w-slider { border-radius: 14px; }
         #pad .w-slider .tag { top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--text-1); }
-        #pad .w-dpad .face {
-            fill: color-mix(in srgb, var(--raised) 62%, transparent);
-            stroke: color-mix(in srgb, var(--text-1) 45%, transparent);
-            stroke-width: 1.5;
-        }
+        #pad .w-dpad .face { fill: var(--glass); stroke: var(--rim); stroke-width: 1.5; }
         #pad .w-dpad .tip { fill: var(--text-1); }
         #pad .w-button.pressed { background: var(--ember); border-color: var(--ember); }
         /* The pad's line to the PC is down: it is there and does nothing. */
@@ -119,7 +122,10 @@
         #mark::after {
             content: "";
             position: absolute;
-            inset: 0;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
             border: 2px solid var(--line-soft);
         }
@@ -165,7 +171,7 @@
             width: 46px;
             height: 26px;
             border-radius: 13px;
-            border: 1px solid color-mix(in srgb, var(--text-1) 30%, transparent);
+            border: 1px solid var(--rim-soft);
             background: var(--veil);
             color: var(--text-1);
             opacity: 0.75;
@@ -175,7 +181,7 @@
 
         /* The menu: beside the picture on a screen held sideways, under it on
            one held upright, so what it changes is seen as it changes. */
-        #scrim { position: fixed; z-index: 2; inset: 0; }
+        #scrim { position: fixed; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; }
         #menu {
             position: fixed;
             z-index: 2;

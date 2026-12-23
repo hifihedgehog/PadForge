@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using PadForge.Engine;
 using static PadForge.Common.Input.ScreenColor.ScreenDxgi;
@@ -71,6 +72,10 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>The rate for the next picture, and the one the encoder has
         /// been told.</summary>
         private int _rate, _told;
+        /// <summary>When it began to open, until its first picture is out. And
+        /// how long opening took.</summary>
+        private long _began = Stopwatch.GetTimestamp();
+        private TimeSpan _opening;
 
         public EncoderPlan Plan { get; }
         public string Fault => _feed?.Fault;
@@ -126,6 +131,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 Com.Check(Message(_transform, Flush), "FLUSH");
                 Com.Check(Message(_transform, BeginStreaming), "BEGIN_STREAMING");
                 Com.Check(Message(_transform, StartOfStream), "START_OF_STREAM");
+                _opening = Stopwatch.GetElapsedTime(_began);
             }
             catch
             {
@@ -285,6 +291,9 @@ namespace PadForge.Services.RemotePlay.Picture
                 Release(ref buffer);
                 Release(ref output.Sample);
             }
+            if (_began == 0) return;
+            SdlDiagLog.WriteLine($"REMOTE PLAY encoder: first picture after {Stopwatch.GetElapsedTime(_began).TotalMilliseconds:0} ms, {_opening.TotalMilliseconds:0} of them to open it");
+            _began = 0;
         }
 
         /// <summary>The parameter sets as the output's type holds
@@ -309,6 +318,7 @@ namespace PadForge.Services.RemotePlay.Picture
         private void Close()
         {
             const int LongestClose = 6000;
+            long began = Stopwatch.GetTimestamp();
             for (int waited = 0; waited < 500 && Fault == null && _feed is { Pending: true }; waited += 5) Thread.Sleep(5);
             _feed?.End(500);
             if (_transform != 0)
@@ -330,6 +340,8 @@ namespace PadForge.Services.RemotePlay.Picture
             Release(ref _manager);
             for (int i = 0; i < _textures.Length; i++) Release(ref _textures[i]);
             _gpu.Dispose();
+            var took = Stopwatch.GetElapsedTime(began);
+            if (took.TotalSeconds > 1) SdlDiagLog.WriteLine($"REMOTE PLAY encoder: took {took.TotalMilliseconds:0} ms to close");
         }
     }
 }

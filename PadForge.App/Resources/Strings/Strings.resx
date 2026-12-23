@@ -517,6 +517,7 @@
   <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Paused until {0}.</value></data>
   <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Watching now: {0}.</value></data>
   <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Ready. Nobody is watching.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Another program or Windows holds port {0}, so no device can open the page. Choose another port under More.</value></data>
   <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Another program or Windows holds UDP port {0}, so no picture can be sent. Choose another port under More.</value></data>
   <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pause</value></data>
   <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 Hour</value></data>
@@ -529,6 +530,7 @@
   <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Connect a Phone, Tablet or PC</value></data>
   <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Put the device on the same network as this PC.</value></data>
   <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Scan the code with its camera, or open the address in its browser.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>The browser warns that it does not know PadForge’s certificate. Open the details of the warning and go on to the page.</value></data>
   <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Press Allow on this PC when it asks.</value></data>
   <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS could not be set up, so PadForge cannot recognize a device and asks about it every time.</value></data>
   <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Devices</value></data>
@@ -541,6 +543,7 @@
   <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Remember for This Device</value></data>
   <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>From {0} since {1}.</value></data>
   <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>From {0} since {1}. The connection dropped. It has two minutes to come back.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>It can control this PC.</value></data>
   <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Watching now.</value></data>
   <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Last watched {0}.</value></data>
   <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Has not watched yet.</value></data>

@@ -69,6 +69,17 @@ namespace PadForge.Tests
             Assert.Equal(status, RemotePlayWeb.Judge(new RemotePlayRequest(method, path, host, origin, null, socket, Secure: !plain, plain)));
         }
 
+        /// <summary>A name of more than 15 letters has two forms, the one
+        /// Windows cuts and the whole one a router or a phone knows.</summary>
+        [Theory]
+        [InlineData("gaming-computer:8080", true)]
+        [InlineData("gaming-computer-upstairs:8080", true)]
+        [InlineData("Gaming-Computer-Upstairs.local", true)]
+        [InlineData("gaming-computer-up.local", false)]
+        [InlineData("upstairs.gaming-computer", false)]
+        public void ALongName_CountsWholeAndCut(string host, bool ours)
+            => Assert.Equal(ours, RemotePlayWeb.NamesThisPc(host, "GAMING-COMPUTER", "gaming-computer-upstairs"));
+
         /// <summary>The page gives a browser with no key a new one, sends a
         /// good one back so it lasts, and replaces what PadForge cannot have
         /// made. Over plain HTTP there is none.</summary>
@@ -124,12 +135,14 @@ namespace PadForge.Tests
                         Assert.True(file.StatusCode == HttpStatusCode.OK, link + " answered " + (int)file.StatusCode);
                     }
             }
-            // The bare address leads to it.
-            using (var bare = await run.Get("/"))
-            {
-                Assert.Equal(HttpStatusCode.OK, bare.StatusCode);
-                Assert.Equal("/play", bare.RequestMessage.RequestUri.AbsolutePath);
-            }
+            // The bare address leads to it, and so does one typed with a
+            // slash at its end.
+            foreach (string near in new[] { "/", "/play/" })
+                using (var page = await run.Get(near))
+                {
+                    Assert.Equal(HttpStatusCode.OK, page.StatusCode);
+                    Assert.Equal("/play", page.RequestMessage.RequestUri.AbsolutePath);
+                }
             foreach (string path in new[] { "/index.html", "/play.html", "//play.html", "/controller.html", "//controller.html", "/custom.html", "/js/custom_client.js", "/api/info", "/api/custom-layouts", "/ws" })
                 using (var refused = await run.Get(path))
                     Assert.True(refused.StatusCode == HttpStatusCode.NotFound, path + " answered " + (int)refused.StatusCode);

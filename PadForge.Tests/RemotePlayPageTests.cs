@@ -89,6 +89,7 @@ namespace PadForge.Tests
         [InlineData(Phone, "Pixel 8", null, "Pixel 8")]
         [InlineData(Phone, "Pixel 8", "Ann", "Ann (Pixel 8)")]
         [InlineData(Phone, "", "Ann", "Ann (Android phone)")]
+        [InlineData("Mozilla/5.0 (Linux; Android 16; SM-X710) Safari/537.36", null, null, "Android tablet")]
         [InlineData("Mozilla/5.0 (X11; Linux x86_64)", null, "Ann", "Ann")]
         [InlineData("Mozilla/5.0 (X11; Linux x86_64)", null, null, "")]
         public void ThePhonesName(string agent, string model, string typed, string name)
@@ -338,7 +339,7 @@ namespace PadForge.Tests
 
             page = Playing().Run("ends(0)").Hear("""{"type":"ended","why":"stopped","seconds":0}""");
             page.Run("advance(60000)");
-            Assert.Equal((1, "Stopped on the PC"), (page.Number("peers.length"), page.Card.Title));
+            Assert.Equal((1, "Stopped on the PC", "PadForge on STUDY ended the picture here."), (page.Number("peers.length"), page.Card.Title, page.Card.Line));
         }
 
         /// <summary>A browser without WebRTC, or without H.264 in it, says so
@@ -359,10 +360,13 @@ namespace PadForge.Tests
         public void APhoneThatWaitsForATap()
         {
             var page = Allowed().Run("refuses = 'all'; advance(400); reply(0, 1); nodes.picture.frame()");
-            Assert.Equal(("tap", "Tap to Play", "This phone plays nothing before a tap.", "Play"), page.Card);
+            Assert.Equal(("tap", "Tap to Play", "This browser plays nothing before a tap.", "Play"), page.Card);
             page.Run("refuses = ''; fire(document, 'click')").Click("act");
             Assert.Equal("playing", page.Card.State);
             Assert.False(page.Is("nodes.picture.muted"));
+
+            page = Allow(new Page(before: "navigator.maxTouchPoints = 0")).Run("refuses = 'all'; advance(400); reply(0, 1); nodes.picture.frame()");
+            Assert.Equal(("tap", "Click to Play", "This browser plays nothing before a click.", "Play"), page.Card);
         }
 
         /// <summary>The sound comes with the first touch and follows the menu's
@@ -392,10 +396,17 @@ namespace PadForge.Tests
             page = Playing();
             Assert.Equal("", page.Note);
             page.Run(Press);
-            Assert.Equal((true, "Tap the screen for sound"), (page.Is("nodes.picture.muted"), page.Note));
+            Assert.Equal((true, "Tap the picture for sound"), (page.Is("nodes.picture.muted"), page.Note));
             page.Run("fire(document, 'touchend')");
             Assert.Equal((false, ""), (page.Is("nodes.picture.muted"), page.Note));
             Assert.False(Playing().Run("navigator.userActivation = { isActive: true };" + Press).Is("nodes.picture.muted"));
+
+            // With no pad on the screen nothing else invites a touch, or a click.
+            const string NoPad = "nodes.padPick.value = 'none'; fire(nodes.padPick, 'change')";
+            Assert.Equal("Tap the picture for sound", Playing().Run(NoPad).Note);
+            page = Playing(new Page(before: "navigator.maxTouchPoints = 0")).Run(NoPad);
+            Assert.Equal("Click the picture for sound", page.Note);
+            Assert.Equal("", page.Click("sound").Note);
         }
 
         /// <summary>A page nobody sees tells the PC, which sends nothing

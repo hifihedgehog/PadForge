@@ -1237,11 +1237,37 @@ namespace PadForge.ViewModels
 
         private int _webControllerPort = 8080;
 
-        /// <summary>HTTP/WebSocket port for the web controller server (default 8080).</summary>
+        /// <summary>HTTP/WebSocket port for the web controller server (default
+        /// 8080). One the user sets is the profile's too.</summary>
         public int WebControllerPort
         {
             get => _webControllerPort;
-            set => SetProperty(ref _webControllerPort, Math.Clamp(value, 1024, 65535));
+            set
+            {
+                _profileWebPort = 0;
+                SetProperty(ref _webControllerPort, Math.Clamp(value, 1024, 65535));
+            }
+        }
+
+        private int _profileWebPort;
+
+        /// <summary>The port the profile in use is saved with. It is another
+        /// one than <see cref="WebControllerPort"/> while Remote Play keeps its
+        /// address and the profile brought a port of its own.</summary>
+        internal int ProfileWebPort
+        {
+            get => _profileWebPort != 0 ? _profileWebPort : _webControllerPort;
+            set => _profileWebPort = value;
+        }
+
+        /// <summary>A profile brings its port. Remote Play's address stays the
+        /// same whatever profile a game brings, so while that is on, the port
+        /// waits for the next time the profile is applied without it.</summary>
+        internal void TakeProfileWebPort(int port)
+        {
+            if (port is < 1024 or > 65535) port = _webControllerPort;
+            if (!EnableRemotePlay) WebControllerPort = port;
+            ProfileWebPort = port;
         }
 
         private RelayCommand _resetWebPortCommand;

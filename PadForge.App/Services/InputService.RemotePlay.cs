@@ -2,6 +2,7 @@ using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
 using PadForge.Engine.RemoteLink;
+using PadForge.Resources.Strings;
 using PadForge.Services.RemotePlay;
 
 namespace PadForge.Services
@@ -83,6 +84,15 @@ namespace PadForge.Services
         {
             bool served = server is { IsRunning: true } && server.Pages.HasFlag(ServedPages.Play);
             _mainVm.Dashboard.RemotePlay.ShowAddress(served ? server.Url + RemotePlayWeb.RoutePath : null, why, served && server.IsHttps);
+        }
+
+        /// <summary>Remote Play is wanted and nothing serves its page, so a
+        /// start failed.</summary>
+        private void ShowWhyNoPlayPage()
+        {
+            if (_webServer != null || !RemotePlayWanted) return;
+            var s = Strings.Instance;
+            ShowPlayAddress(null, _webPortInUse ? string.Format(s.Extras_RemotePlay_Status_PagePortHeld_Format, _webFailedPort) : s.Server_FailedToStart);
         }
 
         /// <summary>Lets linked PCs ask to watch this one. While Remote Play is

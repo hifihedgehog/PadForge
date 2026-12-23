@@ -13,7 +13,8 @@
 // One finger touches the PC's screen where it is in the picture. A second one
 // takes that back, and the two zoom and move the picture here, so that a
 // small button can be hit. After that nothing counts until every finger is
-// up.
+// up. A thumb that rests beside the picture, where it holds the phone, is
+// neither.
 var PlayInput = function (stage, video, on) {
     "use strict";
     var MOST_ZOOM = 5;
@@ -21,6 +22,8 @@ var PlayInput = function (stage, video, on) {
     var EDGE = 16;               // a finger this near the picture touches its edge, where the PC's corners are
     var HOLD_MS = 250;           // the PC lets go after a second without a word
     var TAP_MS = 400;
+    var TOGETHER_MS = 300;       // two fingers land this soon after each other, or one of them only holds the phone
+    var GONE_MS = 10000;         // one that has not moved for this long may be gone, whatever the browser says
     var DOWN = 0, MOVE = 1, UP = 2, CANCEL = 3;      // as the PC's PlayTouchPhase counts them
 
     function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
@@ -56,7 +59,6 @@ var PlayInput = function (stage, video, on) {
     var fingers = {};            // those on the picture, by the browser's number
     var touching = null;         // the one that is down on the PC
     var pinch = null;            // the two that zoom, and what was between them
-    var spent = false;
     var holding = null;
 
     function count() { return Object.keys(fingers).length; }
@@ -68,9 +70,22 @@ var PlayInput = function (stage, video, on) {
         on.say({ type: "touch", at: [[0, phase, share(touching.x - b.x, b.w), share(touching.y - b.y, b.h)]] });
     }
 
+    function lands(t) {
+        var b = box(zoom), x = t.clientX - stage.offsetLeft, y = t.clientY - stage.offsetTop, now = Date.now();
+        return { x: x, y: y, since: now, moved: now,
+                 beside: x < b.x - EDGE || x > b.x + b.w + EDGE || y < b.y - EDGE || y > b.y + b.h + EDGE };
+    }
+
+    function landedLately(finger) { return Date.now() - finger.since <= TOGETHER_MS; }
+
+    // Not down on the PC: a thumb that holds the phone, or a finger that may be gone.
+    function rests(id) {
+        var finger = fingers[id];
+        return finger !== touching && (finger.beside && !pinch ? !landedLately(finger) : Date.now() - finger.moved > GONE_MS);
+    }
+
     function down(finger) {
-        var b = box(zoom);
-        if (finger.x < b.x - EDGE || finger.x > b.x + b.w + EDGE || finger.y < b.y - EDGE || finger.y > b.y + b.h + EDGE) return;
+        if (finger.beside) return;
         if (!on.counts()) { finger.vain = true; return; }
         touching = finger;
         tell(DOWN);
@@ -88,26 +103,27 @@ var PlayInput = function (stage, video, on) {
         var finger = fingers[id];
         delete fingers[id];
         if (finger === touching) lift(phase);
-        else if (finger.vain && !spent && phase === UP && Date.now() - finger.since < TAP_MS) on.vain();
+        else if (finger.vain && phase === UP && Date.now() - finger.since < TAP_MS) on.vain();
         if (pinch && (finger === pinch.a || finger === pinch.b)) {
             pinch = null;
             if (zoom < WHOLE_AGAIN) { zoom = 1; fit(); }
         }
-        if (!count()) spent = false;
     }
 
     function onStart(e) {
         if (!on.plays()) return;
         e.preventDefault();
-        // A browser may not say that a finger is gone, as when the page was hidden meanwhile.
-        for (var id in fingers) if (![].some.call(e.touches, function (t) { return String(t.identifier) === id; })) lose(id, CANCEL);
+        // A browser may not say that a finger is gone, as when the page was hidden meanwhile. The next one can have its number.
+        for (var id in fingers) if (rests(id) || ![].some.call(e.touches, function (t) { return String(t.identifier) === id; })) lose(id, CANCEL);
         each(e.changedTouches, function (t) {
+            if (fingers[t.identifier]) lose(t.identifier, CANCEL);
             if (on.missed(t, e.touches)) return;
-            var finger = fingers[t.identifier] = { x: t.clientX - stage.offsetLeft, y: t.clientY - stage.offsetTop, since: Date.now() };
-            if (count() === 1 && !spent) down(finger);
+            var finger = lands(t);
+            if (finger.beside && touching && !landedLately(touching)) return;
+            fingers[t.identifier] = finger;
+            if (count() === 1) down(finger);
             else if (count() === 2) {
                 lift(CANCEL);
-                spent = true;
                 begin();
             }
         });
@@ -120,6 +136,7 @@ var PlayInput = function (stage, video, on) {
             e.preventDefault();
             finger.x = t.clientX - stage.offsetLeft;
             finger.y = t.clientY - stage.offsetTop;
+            finger.moved = Date.now();
             if (finger === touching) tell(MOVE);
         });
         if (pinch) follow();
@@ -137,11 +154,14 @@ var PlayInput = function (stage, video, on) {
     function begin() {
         var two = Object.keys(fingers).map(function (id) { return fingers[id]; }), now = between(two[0], two[1]), b = box(zoom);
         pinch = { a: two[0], b: two[1], apart: now.apart, zoom: zoom, x: (now.x - b.x) / b.w, y: (now.y - b.y) / b.h };
+        two[0].vain = two[1].vain = false;               // no taps any more
     }
 
     // The place that was between the two fingers stays between them.
     function follow() {
         var now = between(pinch.a, pinch.b);
+        // Two that zoom hold no phone, so the one that stays waits for the next stroke.
+        if (Math.abs(now.apart - pinch.apart) > EDGE) pinch.a.beside = pinch.b.beside = false;
         zoom = clamp(pinch.zoom * now.apart / pinch.apart, 1, MOST_ZOOM);
         var b = box(zoom);
         midX = pinch.x + (stage.clientWidth / 2 - now.x) / b.w;
@@ -168,7 +188,6 @@ var PlayInput = function (stage, video, on) {
         },
         /// Everything goes up on the PC, and the fingers that are still down count for nothing.
         letGo: function () {
-            spent = count() > 0;
             if (!touching) return;
             clearInterval(holding);
             touching = null;

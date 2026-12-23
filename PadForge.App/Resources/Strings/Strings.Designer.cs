@@ -699,6 +699,7 @@ public class Strings : INotifyPropertyChanged
     public string Extras_RemotePlay_Status_Watching_Format => Get("Extras_RemotePlay_Status_Watching_Format");
     public string Extras_RemotePlay_Status_Ready => Get("Extras_RemotePlay_Status_Ready");
     public string Extras_RemotePlay_Status_PortHeld_Format => Get("Extras_RemotePlay_Status_PortHeld_Format");
+    public string Extras_RemotePlay_Status_PagePortHeld_Format => Get("Extras_RemotePlay_Status_PagePortHeld_Format");
     public string Extras_RemotePlay_Pause => Get("Extras_RemotePlay_Pause");
     public string Extras_RemotePlay_Pause_Hour => Get("Extras_RemotePlay_Pause_Hour");
     public string Extras_RemotePlay_Pause_FourHours => Get("Extras_RemotePlay_Pause_FourHours");
@@ -710,6 +711,7 @@ public class Strings : INotifyPropertyChanged
     public string Extras_RemotePlay_ConnectTitle => Get("Extras_RemotePlay_ConnectTitle");
     public string Extras_RemotePlay_Step1 => Get("Extras_RemotePlay_Step1");
     public string Extras_RemotePlay_Step2 => Get("Extras_RemotePlay_Step2");
+    public string Extras_RemotePlay_Step2_Warning => Get("Extras_RemotePlay_Step2_Warning");
     public string Extras_RemotePlay_Step3 => Get("Extras_RemotePlay_Step3");
     public string Extras_RemotePlay_NoHttps => Get("Extras_RemotePlay_NoHttps");
     public string Extras_RemotePlay_Card_Devices => Get("Extras_RemotePlay_Card_Devices");
@@ -722,6 +724,7 @@ public class Strings : INotifyPropertyChanged
     public string Extras_RemotePlay_Ask_Remember => Get("Extras_RemotePlay_Ask_Remember");
     public string Extras_RemotePlay_Watch_Format => Get("Extras_RemotePlay_Watch_Format");
     public string Extras_RemotePlay_Dropped_Format => Get("Extras_RemotePlay_Dropped_Format");
+    public string Extras_RemotePlay_Watch_Control => Get("Extras_RemotePlay_Watch_Control");
     public string Extras_RemotePlay_Device_Watching => Get("Extras_RemotePlay_Device_Watching");
     public string Extras_RemotePlay_Device_Last_Format => Get("Extras_RemotePlay_Device_Last_Format");
     public string Extras_RemotePlay_Device_Never => Get("Extras_RemotePlay_Device_Never");

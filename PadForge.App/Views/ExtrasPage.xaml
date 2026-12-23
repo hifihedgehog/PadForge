@@ -1014,7 +1014,11 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Text="2." Style="{StaticResource ExtraStatusText}" TextAlignment="Right" Margin="0,0,5,0"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding Extras_RemotePlay_Step2, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraStatusText}"/>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Extras_RemotePlay_Step2, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraStatusText}"/>
+                                        <TextBlock Text="{Binding Extras_RemotePlay_Step2_Warning, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraSmall}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                                   Visibility="{Binding RemotePlay.BrowserWarns, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                    </StackPanel>
                                 </Grid>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -1064,11 +1068,23 @@
                                                 <TextBlock Text="{Binding Line}" FontSize="13" TextWrapping="Wrap"
                                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                 <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                                                    <CheckBox Style="{StaticResource SwitchCheckBox}" common:OwnOutputGuard.Refuses="True"
-                                                              IsChecked="{Binding Control}"
+                                                    <!-- Off gives no right. So a finger here turns it off also
+                                                         while the device's own touches come. -->
+                                                    <CheckBox IsChecked="{Binding Control}"
                                                               Content="{Binding Extras_RemotePlay_Control, Source={x:Static strings:Strings.Instance}}"
                                                               AutomationProperties.AutomationId="{Binding ControlId}"
-                                                              AutomationProperties.HelpText="{Binding Name}"/>
+                                                              AutomationProperties.HelpText="{Binding Name}">
+                                                        <CheckBox.Style>
+                                                            <Style TargetType="CheckBox" BasedOn="{StaticResource SwitchCheckBox}">
+                                                                <Setter Property="common:OwnOutputGuard.Refuses" Value="True"/>
+                                                                <Style.Triggers>
+                                                                    <Trigger Property="IsChecked" Value="True">
+                                                                        <Setter Property="common:OwnOutputGuard.Refuses" Value="False"/>
+                                                                    </Trigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </CheckBox.Style>
+                                                    </CheckBox>
                                                     <TextBlock Text="{Binding Extras_RemotePlay_Control, Source={x:Static strings:Strings.Instance}}" FontSize="13" VerticalAlignment="Center" Margin="10,0,0,0"
                                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                 </StackPanel>

@@ -1011,7 +1011,8 @@ namespace PadForge.Services
                 var request = new RemotePlay.RemotePlayRequest(asked.HttpMethod, asked.Url?.AbsolutePath, asked.Headers["Host"],
                     asked.Headers["Origin"], asked.Headers["Cookie"], asked.IsWebSocketRequest, Secure: _https && !viaPlain, viaPlain);
                 int status = play == null ? 404 : RemotePlay.RemotePlayWeb.Judge(request);
-                if (status != 200) Refuse(ctx, status);
+                if (request.Path == RemotePlay.RemotePlayWeb.RoutePath + "/") SendTo(ctx, RemotePlay.RemotePlayWeb.RoutePath);
+                else if (status != 200) Refuse(ctx, status);
                 else if (request.Path == RemotePlay.RemotePlayWeb.RoutePath)
                     WriteOwnPage(ctx, "play.html", RemotePlay.RemotePlayWeb.PageCookie(request));
                 else if (request.Path == RemotePlay.RemotePlayWeb.PadPath)
@@ -2586,7 +2587,7 @@ namespace PadForge.Services
                         }
                     }
                     if (fired)
-                        PadForge.Engine.SdlDiagLog.WriteLine($"WEBGP deadline {session.Device.Name} idle={now - session.Freshness.FreshTicks}ms neutralized");
+                        PadForge.Engine.SdlDiagLog.WriteLine($"WEBGP deadline {(session.Device.LayoutKey == PlayLayout ? "Remote Play" : session.Device.Name)} idle={now - session.Freshness.FreshTicks}ms neutralized");
                     // Never await a send here: a stalled send must not stall the
                     // next check. The ping carries the slot's current rumble.
                     if (session.Socket.State == WebSocketState.Open)

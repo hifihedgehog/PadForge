@@ -314,15 +314,37 @@ namespace PadForge.Tests
             Assert.Equal(new[] { "CheckBox ControlBox", "CheckBox RememberBox", "Button DenyButton", "Button AllowButton" },
                 Guarded(OffLimitsSource.Read("PadForge.App/Views/RequestCard.xaml")));
             // Remote Play's page: the end of a pause, the answers and their
-            // boxes, what a device may do, and Remove, after which it may ask
+            // boxes, a device's permission, and Remove, after which it may ask
             // again. Then Automation's answers.
             Assert.Equal(new[]
             {
                 "Button RemotePlay_Resume", "CheckBox {Binding ControlId}", "CheckBox {Binding RememberId}", "Button {Binding DenyId}", "Button {Binding AllowId}",
-                "CheckBox {Binding ControlId}", "ComboBox {Binding PermissionId}", "Button {Binding RemoveId}",
+                "ComboBox {Binding PermissionId}", "Button {Binding RemoveId}",
                 "Button {Binding DenyId}", "Button {Binding AllowId}",
             }, Guarded(OffLimitsSource.Read("PadForge.App/Views/ExtrasPage.xaml")));
         }
+
+        /// <summary>A device that controls this PC touches its screen, and for
+        /// three seconds the user's own finger counts for the device's. So the
+        /// switch that lets a device control this PC takes nothing of that kind
+        /// while it is off, and turns off for anybody.</summary>
+        [Fact]
+        public void TheSwitchForControl_IsGuardedOnlyWhileItIsOff() => OnSta(() =>
+        {
+            var box = XDocument.Parse(OffLimitsSource.Read("PadForge.App/Views/ExtrasPage.xaml")).Descendants()
+                .Single(e => e.Name.LocalName == "CheckBox" && (string)e.Attribute("AutomationProperties.AutomationId") == "{Binding ControlId}"
+                    && e.Parent.Descendants().All(d => (string)d.Attribute("AutomationProperties.AutomationId") != "{Binding AllowId}")
+                    && e.Descendants().Any(d => d.Name.LocalName == "Style"));
+            var style = box.Descendants().Single(e => e.Name.LocalName == "Style");
+            style.SetAttributeValue("BasedOn", null);
+            style.SetAttributeValue(XNamespace.Xmlns + "common", "clr-namespace:PadForge.Common;assembly=PadForge");
+            var shown = new CheckBox { Style = (System.Windows.Style)System.Windows.Markup.XamlReader.Parse(style.ToString()), IsChecked = false };
+            Assert.True(OwnOutputGuard.GetRefuses(shown));
+            shown.IsChecked = true;
+            Assert.False(OwnOutputGuard.GetRefuses(shown));
+            shown.IsChecked = false;
+            Assert.True(OwnOutputGuard.GetRefuses(shown));
+        });
 
         // ── 3. Standing in for PadForge ──
 

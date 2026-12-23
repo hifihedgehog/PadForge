@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Net;
+using System.Net.NetworkInformation;
 using System.Net.WebSockets;
 using System.Text.Json;
 using System.Threading;
@@ -93,20 +94,23 @@ namespace PadForge.Services.RemotePlay
             if (request.Method != "GET") return 405;
             if (socket != request.Socket) return 400;
             if (request.Plain) return 200;
-            if (!NamesThisPc(request.Host)) return 403;
+            // Windows cuts the first of the two after 15 letters.
+            if (!NamesThisPc(request.Host, Environment.MachineName, IPGlobalProperties.GetIPGlobalProperties().HostName)) return 403;
             return !socket || OwnOrigin(request) ? 200 : 403;
         }
 
         /// <summary>Whether a Host is this PC's: any address, localhost, or
-        /// its name, alone or in a domain. A page on another site's name that
-        /// a rebound DNS answer points here has none of these.</summary>
-        private static bool NamesThisPc(string host)
+        /// one of its names, alone or in a domain. A page on another site's
+        /// name that a rebound DNS answer points here has none of
+        /// these.</summary>
+        internal static bool NamesThisPc(string host, params ReadOnlySpan<string> names)
         {
             if (string.IsNullOrEmpty(host) || !Uri.TryCreate("https://" + host, UriKind.Absolute, out var uri)) return false;
-            if (uri.HostNameType is UriHostNameType.IPv4 or UriHostNameType.IPv6) return true;
+            if (uri.HostNameType is UriHostNameType.IPv4 or UriHostNameType.IPv6 || uri.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase)) return true;
             string first = uri.Host.Split('.')[0];
-            return string.Equals(first, Environment.MachineName, StringComparison.OrdinalIgnoreCase)
-                   || string.Equals(uri.Host, "localhost", StringComparison.OrdinalIgnoreCase);
+            foreach (string name in names)
+                if (first.Equals(name, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
         }
 
         /// <summary>Whether a socket was opened by the page itself. Browsers

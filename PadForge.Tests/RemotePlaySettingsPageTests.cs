@@ -363,6 +363,46 @@ namespace PadForge.Tests
             Assert.False(Assert.Single(rig.Page.Watching).CanBlock);
         }
 
+        /// <summary>The row of a device that may control this PC says so. One on
+        /// the plain address has no row in the Devices list, so nothing else
+        /// would.</summary>
+        [Fact]
+        public void AWatchersRow_SaysThatItMayControlThisPc()
+        {
+            var rig = new Rig();
+            var line = rig.Ask(from: Tablet);
+            Assert.True(rig.Sessions.Answer(rig.Sessions.Entries.Single().Id, allow: true, remember: false, input: true));
+            var row = Assert.Single(rig.Page.Watching);
+            string since = rig.Time(rig.Clock.Now);
+            Assert.False(rig.Page.HasDevices);
+            Assert.Equal(string.Format(S.Extras_RemotePlay_Watch_Format, Tablet, since) + " " + S.Extras_RemotePlay_Watch_Control, row.Line);
+            rig.Sessions.Lost(line);
+            Assert.Equal(string.Format(S.Extras_RemotePlay_Dropped_Format, Tablet, since) + " " + S.Extras_RemotePlay_Watch_Control, row.Line);
+
+            rig.Watch(rig.Key);
+            rig.Page.Devices.Single().Control = true;
+            Assert.EndsWith(S.Extras_RemotePlay_Watch_Control, rig.Page.Watching[1].Line);
+            rig.Page.Devices.Single().Control = false;
+            Assert.Equal(string.Format(S.Extras_RemotePlay_Watch_Format, Phone, since), rig.Page.Watching[1].Line);
+        }
+
+        /// <summary>A browser does not know the certificate PadForge made, and
+        /// says so before it shows the page. The steps tell the user while the
+        /// address is served with it.</summary>
+        [Fact]
+        public void TheSteps_NameTheBrowsersWarning_WhereThereIsOne()
+        {
+            var page = new Rig().Page;
+            Assert.True(page.BrowserWarns);
+            var raised = new List<string>();
+            ((INotifyPropertyChanged)page).PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            page.ShowAddress("http://192.168.1.20:8080/play", null, https: false);
+            Assert.False(page.BrowserWarns);
+            Assert.Contains(nameof(page.BrowserWarns), raised);
+            page.ShowAddress(null, null, https: true);
+            Assert.False(page.BrowserWarns);
+        }
+
         // ─────────────────────────────────────────────
         //  What the user decided
         // ─────────────────────────────────────────────

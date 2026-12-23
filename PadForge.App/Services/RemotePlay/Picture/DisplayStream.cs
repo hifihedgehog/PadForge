@@ -173,14 +173,16 @@ namespace PadForge.Services.RemotePlay.Picture
         // ─────────────────────────────────────────────
 
         /// <summary>The display goes on and stays on. Windows draws nothing
-        /// for one that is off. The second part counts for this thread and ends
-        /// with it.</summary>
+        /// for one that is off. Windows 10 can put the PC to sleep all the
+        /// same, so the PC is held awake too (Chromium,
+        /// power_save_blocker_win.cc). The second part counts for this thread
+        /// and ends with it.</summary>
         private void KeepAwake(bool on)
         {
-            const uint Continuous = 0x80000000, DisplayRequired = 2;
+            const uint Continuous = 0x80000000, SystemRequired = 1, DisplayRequired = 2;
             if (on == _awake) return;
             _awake = on;
-            SetThreadExecutionState(on ? Continuous | DisplayRequired : Continuous);
+            SetThreadExecutionState(on ? Continuous | SystemRequired | DisplayRequired : Continuous);
             if (on) InputHookManager.WakeDisplay();
         }
 

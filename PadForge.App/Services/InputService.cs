@@ -13050,6 +13050,7 @@ namespace PadForge.Services
                         _webServer = null;
                         _mainVm.Dashboard.IsWebControllerRunning = false;
                     }
+                    if (_webPortInUse) ShowWhyNoPlayPage();
                 });
             });
         }
@@ -15411,10 +15412,7 @@ namespace PadForge.Services
                     : string.Format(Strings.Instance.Server_RunningOn_Format, _webServer.Url ?? "");
             }
             RefreshWebControllerAddresses(WebControllerServed ? _webServer : null);
-            // With Remote Play wanted and no server, a start failed.
-            if (_webServer == null && RemotePlayWanted)
-                ShowPlayAddress(null, _webPortInUse ? string.Format(Strings.Instance.Server_PortInUse_Format, _webFailedPort)
-                    : Strings.Instance.Server_FailedToStart);
+            ShowWhyNoPlayPage();
         }
 
         // ─────────────────────────────────────────────
@@ -21433,7 +21431,7 @@ namespace PadForge.Services
                 GameTelemetryForwardPort = _mainVm.Dashboard.GameTelemetryForwardPort,
                 GameTelemetryFullSpeed = _mainVm.Dashboard.GameTelemetryFullSpeed,
                 EnableWebController = _mainVm.Dashboard.EnableWebController,
-                WebControllerPort = _mainVm.Dashboard.WebControllerPort,
+                WebControllerPort = _mainVm.Dashboard.ProfileWebPort,
                 EnableTouchpadOverlay = _mainVm.Dashboard.EnableTouchpadOverlay,
                 EnableTouchController = _mainVm.Dashboard.EnableTouchController,
                 TouchControllerPadId = _mainVm.Dashboard.TouchControllerPadId,
@@ -22498,10 +22496,7 @@ namespace PadForge.Services
 
             // ── Apply web controller server settings ──
             _mainVm.Dashboard.EnableWebController = profile.EnableWebController;
-            // Remote Play's address stays the same whatever profile a game
-            // brings.
-            if (!_mainVm.Dashboard.EnableRemotePlay && profile.WebControllerPort >= 1024 && profile.WebControllerPort <= 65535)
-                _mainVm.Dashboard.WebControllerPort = profile.WebControllerPort;
+            _mainVm.Dashboard.TakeProfileWebPort(profile.WebControllerPort);
 
             // ── Apply touchpad overlay settings ──
             _mainVm.Dashboard.EnableTouchpadOverlay = profile.EnableTouchpadOverlay;

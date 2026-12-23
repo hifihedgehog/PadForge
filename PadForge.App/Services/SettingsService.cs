@@ -4793,8 +4793,7 @@ namespace PadForge.Services
                     active.GameTelemetryPort, active.GameTelemetryForwardPort, active.GameTelemetryFullSpeed);
                 _mainVm.Dashboard.EnableGameTelemetry = active.EnableGameTelemetry;
                 _mainVm.Dashboard.EnableWebController = active.EnableWebController;
-                if (!_mainVm.Dashboard.EnableRemotePlay && active.WebControllerPort >= 1024 && active.WebControllerPort <= 65535)
-                    _mainVm.Dashboard.WebControllerPort = active.WebControllerPort;
+                _mainVm.Dashboard.TakeProfileWebPort(active.WebControllerPort);
                 _mainVm.Dashboard.EnableTouchpadOverlay = active.EnableTouchpadOverlay;
                 _mainVm.Dashboard.EnableTouchController = active.EnableTouchController;
                 _mainVm.Dashboard.TouchControllerPadId = active.TouchControllerPadId;
@@ -4987,7 +4986,7 @@ namespace PadForge.Services
             profile.GameTelemetryForwardPort = _mainVm.Dashboard.GameTelemetryForwardPort;
             profile.GameTelemetryFullSpeed = _mainVm.Dashboard.GameTelemetryFullSpeed;
             profile.EnableWebController = _mainVm.Dashboard.EnableWebController;
-            profile.WebControllerPort = _mainVm.Dashboard.WebControllerPort;
+            profile.WebControllerPort = _mainVm.Dashboard.ProfileWebPort;
             profile.EnableTouchpadOverlay = _mainVm.Dashboard.EnableTouchpadOverlay;
             profile.EnableTouchController = _mainVm.Dashboard.EnableTouchController;
             profile.TouchControllerPadId = _mainVm.Dashboard.TouchControllerPadId;

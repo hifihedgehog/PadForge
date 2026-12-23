@@ -924,6 +924,78 @@ namespace PadForge.Tests
             Assert.False(Assert.Single(rig.Store.Devices).Input);
         }
 
+        /// <summary>The answer is the user's word on that PC also where it
+        /// starts nothing: its page went at that moment, or four devices watch by
+        /// then. A place that watches loses control with it, and the list says
+        /// the same.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AnAnswerThatStartsNothing_StillCountsForControl(bool gone)
+        {
+            var rig = new Rig();
+            RemotePlayLine Place(string viewer) => rig.Sessions.Ask(new RemotePlayAsk("Living Room", "Living Room", Peer: "AB12", Viewer: viewer));
+            RemotePlayLine tv = Place("tv"), phone;
+            Assert.True(rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false, input: true));
+            var picture = new Stream();
+            Assert.True(rig.Sessions.Show(tv, picture));
+            phone = Place("phone");
+            int card = rig.Sessions.Entries[1].Id;
+            Assert.Equal((true, true), (News(tv).Input, News(phone).State == RemotePlayState.Waiting));
+            if (gone) rig.Store.Changed += (_, _) => rig.Sessions.Leave(phone);
+            else
+                for (int i = 0; i < 3; i++)
+                {
+                    rig.Ask(WebSecrets.New(), from: "192.168.1." + (100 + i));
+                    Assert.True(rig.Sessions.Answer(rig.Sessions.Entries.Last().Id, allow: true, remember: false));
+                }
+
+            bool? told = null;
+            rig.Sessions.Changed += (_, _) => told = rig.Sessions.AnyInput;
+            Assert.Equal(!gone, rig.Sessions.Answer(card, allow: true, remember: false, input: false));
+            Assert.Equal((false, false, false), (told, News(tv).Input, picture.Input.On));
+            Assert.False(rig.Store.Devices[0].Input);
+            Ended(phone, gone ? RemotePlayEnd.Left : RemotePlayEnd.Full);
+        }
+
+        /// <summary>PadForge.xml read again counts at once for the devices that
+        /// watch, as the list shows it: one may control this PC no longer, one it
+        /// does not know may not either, and one it blocks is stopped.</summary>
+        [Fact]
+        public void AListReadAgain_CountsForWhoWatches()
+        {
+            var rig = new Rig();
+            string[] keys = { WebSecrets.New(), WebSecrets.New(), WebSecrets.New(), WebSecrets.New() };
+            var lines = new List<RemotePlayLine>();
+            var pictures = new List<Stream>();
+            foreach (string key in keys)
+            {
+                lines.Add(rig.Ask(key, from: "192.168.1." + (100 + lines.Count)));
+                Assert.True(rig.Sessions.Answer(rig.Sessions.Entries.Last().Id, allow: true, remember: false, input: true));
+                pictures.Add(new Stream());
+                Assert.True(rig.Sessions.Show(lines[^1], pictures[^1]));
+                Assert.True(News(lines[^1]).Input);
+            }
+            var pad = rig.Sessions.OpenPad(rig.Store.Devices[2].Id, keys[2]);
+            var data = rig.Store.Save();
+            data[0].Input = false;
+            data[2].Permission = RemotePlayPermission.Never;
+            int changes = rig.Changes;
+            rig.Store.Load(new[] { data[0], data[2], data[3] });
+
+            Assert.Equal((false, false), (News(lines[0]).Input, pictures[0].Input.On));
+            Assert.Equal((false, false), (News(lines[1]).Input, pictures[1].Input.On));
+            Ended(lines[2], RemotePlayEnd.Blocked);
+            Assert.True(pad.Ended.IsCancellationRequested);
+            Assert.True(Quiet(lines[3]));
+            Assert.True(pictures[3].Input.On);
+            Assert.Equal(new[] { false, false, true }, rig.Sessions.Entries.Select(e => e.Input));
+            Assert.True(rig.Changes > changes);
+            changes = rig.Changes;
+            rig.Store.Load(rig.Store.Save());
+            Assert.Equal(changes, rig.Changes);
+        }
+
         /// <summary>A page that is left while its card waits is a page nobody
         /// looks at when the user allows it. Its picture rests from the start,
         /// and goes on when the page is seen again. The next page has not been
@@ -1090,8 +1162,7 @@ namespace PadForge.Tests
             Assert.Null(rig.Sessions.OpenPad(null, rig.Key));
             Assert.Null(rig.Sessions.OpenPad("nobody", rig.Key));
             // A card waits for a phone with a key, then for one with none.
-            rig.Ask(rig.Key);
-            rig.Ask(from: Other, pad: "ptablet");
+            RemotePlayLine kept = rig.Ask(rig.Key), other = rig.Ask(from: Other, pad: "ptablet");
             Assert.Null(rig.Sessions.OpenPad("ptablet", null));
             foreach (var card in rig.Sessions.Entries) rig.Sessions.Answer(card.Id, allow: true, remember: false);
 
@@ -1100,9 +1171,10 @@ namespace PadForge.Tests
             foreach (string wrong in new[] { null, "", WebSecrets.New() }) Assert.Null(rig.Sessions.OpenPad(id, wrong));
             Assert.Equal(("ptablet", "Pixel 8"), Of(rig.Sessions.OpenPad("ptablet", null)));
 
-            // The pictures end. The kept phone's pad stays its own, and the
+            // The phones stop. The kept phone's pad stays its own, and the
             // other's went with its page.
-            foreach (var s in rig.Sessions.Entries) rig.Sessions.Stop(s.Id);
+            rig.Sessions.Leave(kept);
+            rig.Sessions.Leave(other);
             Assert.Equal((id, "Pixel 8"), Of(rig.Sessions.OpenPad(id, rig.Key)));
             foreach (string wrong in new[] { null, "", WebSecrets.New() }) Assert.Null(rig.Sessions.OpenPad(id, wrong));
             Assert.Null(rig.Sessions.OpenPad("ptablet", null));
@@ -1130,6 +1202,45 @@ namespace PadForge.Tests
             rig.Ask(rig.Key);
             rig.Sessions.Answer(rig.Entry.Id, allow: false, remember: false);
             Assert.True(pad.Ended.IsCancellationRequested);
+        }
+
+        /// <summary>A kept phone has its pad before it asks. Not after the
+        /// user's no, or a stop on this PC: a page that is loaded again would
+        /// have it back at once. The next yes brings it back.</summary>
+        [Theory]
+        [InlineData("no", true)]
+        [InlineData("stop", true)]
+        [InlineData("stop all", false)]
+        public void AfterTheUsersNo_APadStaysShut(string no, bool card)
+        {
+            var rig = new Rig();
+            var line = rig.Allowed();
+            string id = rig.Store.Devices.Single().Id;
+            Assert.NotNull(rig.Sessions.OpenPad(id, rig.Key));
+            if (no == "stop") rig.Sessions.Stop(rig.Entry.Id);
+            else
+            {
+                rig.Sessions.Leave(line);
+                if (no == "stop all") rig.Sessions.StopAll();
+                else
+                {
+                    rig.Ask(rig.Key);
+                    Assert.NotNull(rig.Sessions.OpenPad(id, rig.Key));
+                    rig.Sessions.Answer(rig.Entry.Id, allow: false, remember: false);
+                }
+            }
+            Assert.Null(rig.Sessions.OpenPad(id, rig.Key));
+            rig.Clock.Turn(RemotePlaySessions.FirstWait);
+            if (card)
+            {
+                rig.Ask(rig.Key);
+                Assert.Null(rig.Sessions.OpenPad(id, rig.Key));
+                rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false);
+                Assert.NotNull(rig.Sessions.OpenPad(id, rig.Key));
+                rig.Sessions.Leave(rig.Ask(rig.Key));
+            }
+            else rig.Sessions.SetPermission(id, RemotePlayPermission.Always);
+            Assert.NotNull(rig.Sessions.OpenPad(id, rig.Key));
         }
 
         /// <summary>Stopping everything also ends the pad of a phone that shows

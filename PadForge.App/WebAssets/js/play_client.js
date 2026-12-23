@@ -71,6 +71,9 @@
         return (location.protocol === "https:" ? "wss://" : "ws://") + location.host + path;
     }
 
+    // What a person does with this device where the page wants a press.
+    var PRESS = navigator.maxTouchPoints ? "Tap" : "Click";
+
     // ── What the page says ──
     // asking, waiting, starting, playing, held, lost, idle (stopped here) and ended.
     var state = "asking", why = "", until = 0, ticker = null;
@@ -80,14 +83,14 @@
         refused:  ["Not Allowed", "The answer on {pc} was Don’t Allow.", "Ask Again"],
         noAnswer: ["No Answer", "Nobody answered the card on {pc}.", "Ask Again"],
         blocked:  ["Not Allowed", "{pc} does not show its screen to this device. Its Remote Play page can change that.", "Try Again"],
-        tooSoon:  ["Not Yet", "{pc} said no a moment ago.", "Ask Again"],
+        tooSoon:  ["Not Yet", "{pc} did not allow this device a moment ago.", "Ask Again"],
         unreachable: ["No Picture", "The picture does not get here from {pc}. Its firewall may hold it back, or this device is on another network.", "Try Again"],
         noBrowser: ["This Browser Cannot Show It", "The picture needs WebRTC with H.264 video, which this browser does not have. On an iPhone, Lockdown Mode turns it off.", "Try Again"],
         noScreen: ["No Display", "{pc} has no display attached.", "Try Again"],
         paused:   ["Remote Play Is Paused", "It is back {when}.", "Try Again"],
         full:     ["Four Devices Are Watching", "{pc} shows its screen to four devices at most.", "Try Again"],
         busy:     ["Other Devices Are Asking", "Answer the cards on {pc} first.", "Ask Again"],
-        stopped:  ["Stopped on the PC", "", "Play Again"],
+        stopped:  ["Stopped on the PC", "PadForge on {pc} ended the picture here.", "Play Again"],
         lost:     ["Connection Lost", "{pc} did not come back.", "Try Again"],
         replaced: ["Playing on Another Page", "This device shows {pc} on another page.", "Play Here"],
         off:      ["Remote Play Is Off", "Turn it on in PadForge on {pc}.", "Try Again"],
@@ -145,7 +148,7 @@
                 return { busy: true, title: "Waiting for Windows", act: "Cancel",
                          line: named("{pc} shows a security prompt or its lock screen, and Windows keeps those private. The picture comes back afterward.") };
             case "tap":
-                return { title: "Tap to Play", line: "This phone plays nothing before a tap.", act: "Play", go: true };
+                return { title: PRESS + " to Play", line: "This browser plays nothing before a " + PRESS.toLowerCase() + ".", act: "Play", go: true };
             case "lost":
                 return { busy: true, title: "Reconnecting", line: named("The connection to {pc} dropped."), act: "Cancel" };
             case "idle":
@@ -159,7 +162,7 @@
     }
 
     // The same in the menu, in a word or two.
-    var IN_SHORT = { asking: "Connecting", waiting: "Waiting for an answer", starting: "Starting", tap: "Waiting for a tap",
+    var IN_SHORT = { asking: "Connecting", waiting: "Waiting for an answer", starting: "Starting", tap: "Waiting for a " + PRESS.toLowerCase(),
                      playing: "Playing", held: "Waiting for Windows", lost: "Reconnecting" };
 
     function say() {
@@ -400,11 +403,12 @@
         hint();
     }
 
-    // One line over the picture. On an iPhone an attached controller does not
-    // turn the sound on, a touch does.
+    // One line over the picture. The sound waits for a press, and with no pad
+    // on the screen nothing else asks for one. An attached controller's button
+    // does not count on an iPhone.
     function hint() {
         var text = state !== "playing" ? "" : !given && Date.now() < notedUntil ? aboutTouch()
-            : aside && picture.quiet() ? "Tap the screen for sound" : "";
+            : !padShown() && picture.quiet() ? PRESS + " the picture for sound" : "";
         $("note").textContent = text;
         $("note").hidden = !text;
     }
@@ -452,6 +456,7 @@
         drawPad(shown);
         fit();
         followPad();
+        hint();
     }
 
     // Fills a list of the menu with pairs of a value and its name. A picked
@@ -862,7 +867,7 @@
         try { person = localStorage.getItem(VIEWER) || ""; } catch (e) { }
         var guess = /iPhone/.test(ua) ? "iPhone"
             : /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iPad"
-            : /Android/.test(ua) ? "Android phone" : /Windows/.test(ua) ? "Windows PC" : /Macintosh/.test(ua) ? "Mac" : "";
+            : /Android/.test(ua) ? (/Mobile/.test(ua) ? "Android phone" : "Android tablet") : /Windows/.test(ua) ? "Windows PC" : /Macintosh/.test(ua) ? "Mac" : "";
         var whole = function (model) { return person && model ? person + " (" + model + ")" : person || model; };
         var data = navigator.userAgentData;
         if (!data || !data.getHighEntropyValues) return Promise.resolve(whole(guess));

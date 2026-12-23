@@ -384,7 +384,14 @@ namespace PadForge.Services.TouchController
         internal static extern bool EnumDisplaySettings(string device, int mode, ref DEVMODE devMode);
 
         [DllImport("shell32.dll")]
-        internal static extern int SHQueryUserNotificationState(out int state);
+        private static extern int SHQueryUserNotificationState(out int state);
+
+        /// <summary>Whether a Direct3D program runs in exclusive full screen
+        /// (QUNS_RUNNING_D3D_FULL_SCREEN: "A full-screen (exclusive mode)
+        /// Direct3D application is running"). The state is the whole
+        /// session's, on whichever display.</summary>
+        internal static bool InExclusiveFullScreen()
+            => SHQueryUserNotificationState(out int state) == 0 && state == QUNS_RUNNING_D3D_FULL_SCREEN;
 
         [DllImport("gdi32.dll")]
         internal static extern IntPtr CreateCompatibleDC(IntPtr hdc);

@@ -3,6 +3,7 @@
   "Controls/TriggerTravelArc.xaml \u003CCanvas\u003E name:ArcCanvas = host",
   "MainWindow.xaml \u003CFluentWindow\u003E Title:Title = Free",
   "MainWindow.xaml \u003CButton\u003E id:Main_ConnectedMark = UsersOwn",
+  "MainWindow.xaml \u003CButton\u003E id:Main_WatchedMark = Free",
   "MainWindow.xaml \u003CTextBlock\u003E id:EngineFootState = Free",
   "MainWindow.xaml \u003CTextBlock\u003E name:EngineFootLine = Free",
   "MainWindow.xaml \u003CTextBlock\u003E name:EngineFootRate = Free",

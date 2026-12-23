@@ -50,6 +50,7 @@ namespace PadForge
                 {
                     if (key == "Exit") ExitFromTray();
                     else if (key == "Mark") Services.ProblemRecorder.Instance.Mark();
+                    else if (key == "StopRemotePlay") _viewModel.Dashboard.RemotePlay.StopAllCommand.Execute(null);
                 },
                 MainWindow = () => this,
                 Pointer = _pointer,

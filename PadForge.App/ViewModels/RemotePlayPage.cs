@@ -193,6 +193,15 @@ namespace PadForge.ViewModels
         public ObservableCollection<RemotePlayWatcherItem> Watching { get; } = new();
         public bool IsWatched => Watching.Count > 0;
 
+        /// <summary>The names of the devices that watch, in the order they
+        /// came.</summary>
+        internal List<string> Watchers => Watching.Select(w => w.Name).ToList();
+
+        /// <summary>Devices started to watch, by their names. One that comes
+        /// back after its connection dropped did not stop, so it is not said
+        /// again.</summary>
+        internal event Action<IReadOnlyList<string>> StartedWatching;
+
         public ObservableCollection<RemotePlayDeviceItem> Devices { get; } = new();
         public bool HasDevices => Devices.Count > 0;
 
@@ -211,6 +220,7 @@ namespace PadForge.ViewModels
                 if (i >= Waiting.Count || !Waiting[i].Asks(asking[i])) Waiting.Insert(i, new RequestItem(asking[i], _sessions.Answer));
 
             var watching = entries.Where(e => e.State != RemotePlayState.Waiting).ToArray();
+            var before = Watching.Select(w => w.Id).ToHashSet();
             RowSync.Sync(Watching, watching, row => row.StopId, e => "RemotePlay_Stop_" + e.Id.ToString(CultureInfo.InvariantCulture),
                 (e, _) => new RemotePlayWatcherItem(e, WatchLine(e), _sessions), (row, e, _) => row.Line = WatchLine(e));
 
@@ -221,6 +231,9 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(IsWatched));
             OnPropertyChanged(nameof(HasDevices));
             RaiseStatus();
+
+            var started = Watching.Where(w => !before.Contains(w.Id)).Select(w => w.Name).ToList();
+            if (started.Count > 0) StartedWatching?.Invoke(started);
         }
 
         private string WatchLine(RemotePlayEntry e)
@@ -267,7 +280,7 @@ namespace PadForge.ViewModels
                 if (!HasAddress) return _why ?? s.Extras_RemotePlay_Status_Starting;
                 if (_sessions?.PausedUntil is { } until) return Format(s.Extras_RemotePlay_Status_Paused_Format, Moment(until));
                 if (IsPortHeld) return Format(s.Extras_RemotePlay_Status_PortHeld_Format, _heldPort);
-                if (IsWatched) return Format(s.Extras_RemotePlay_Status_Watching_Format, MainWindow.JoinNames(Watching.Select(w => w.Name).ToList()));
+                if (IsWatched) return Format(s.Extras_RemotePlay_Status_Watching_Format, MainWindow.JoinNames(Watchers));
                 return s.Extras_RemotePlay_Status_Ready;
             }
         }

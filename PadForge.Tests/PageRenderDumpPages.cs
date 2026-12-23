@@ -401,6 +401,41 @@ namespace PadForge.Tests
             public void ForgetAssistant(string hostKey, string program) { }
         }
 
+        /// <summary>Pictures what the flyout shows, out of its window and in
+        /// its place at the end of its slide.</summary>
+        private static void FlyoutLine(Drawing drawing, string file, Action<ProfileSwitchOverlay> show)
+        {
+            var flyout = new ProfileSwitchOverlay();
+            show(flyout);
+            flyout.Left = -32000;
+            flyout.Top = -32000;
+            flyout.StopTimers();
+            flyout.FlyoutPanel.RenderTransform = null;
+            var content = (FrameworkElement)flyout.Content;
+            flyout.Content = null;
+            flyout.Close();
+            drawing.PictureControl(content, file);
+        }
+
+        /// <summary>The whole title bar, read from the main window's own
+        /// markup without its handlers, in a window of its own.</summary>
+        private static Window TitleBarWindow(double width, Action<FrameworkElement> show)
+        {
+            string window = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml");
+            int from = window.IndexOf("<ui:TitleBar x:Name=\"AppTitleBar\"", StringComparison.Ordinal);
+            int to = window.IndexOf("</ui:TitleBar>", from, StringComparison.Ordinal) + "</ui:TitleBar>".Length;
+            string markup = System.Text.RegularExpressions.Regex.Replace(window.Substring(from, to - from),
+                "\\s(Click|CloseClicked|MaximizeClicked|MouseLeftButtonDown)=\"\\w+\"", string.Empty)
+                .Replace("Source=\"/Resources/", "Source=\"pack://application:,,,/PadForge;component/Resources/");
+            string head = window.Substring(0, window.IndexOf('>'));
+            var spaces = System.Text.RegularExpressions.Regex.Matches(head, "xmlns(:\\w+)?=\"[^\"]+\"")
+                .Select(m => m.Value.Contains("clr-namespace") ? m.Value.Insert(m.Value.Length - 1, ";assembly=PadForge") : m.Value);
+            var bar = (FrameworkElement)System.Windows.Markup.XamlReader.Parse(
+                markup.Replace("<ui:TitleBar x:Name=\"AppTitleBar\"", "<ui:TitleBar " + string.Join(" ", spaces) + " x:Name=\"AppTitleBar\""));
+            show(bar);
+            return new Wpf.Ui.Controls.FluentWindow { ExtendsContentIntoTitleBar = true, Width = width, Height = 100, Content = new Border { Child = bar, VerticalAlignment = VerticalAlignment.Top } };
+        }
+
         /// <summary>The title bar's connected mark, read from the main
         /// window's own markup, so the picture is of what the window
         /// draws.</summary>
@@ -808,6 +843,46 @@ namespace PadForge.Tests
                 drawing.Picture(ground, "remoteplay-watched.png", Board, 1320);
                 drawing.Picture(ground, "remoteplay-watched-1100.png", Usual, 1320);
                 drawing.Picture(ground, "remoteplay-watched-900.png", Least, 1500);
+
+                // The signs outside the page: the title bar with both its
+                // marks at the window's least width and its usual one, the
+                // note on the screen, and the tray icon at the sizes Windows
+                // draws it, on a dark and on a light taskbar.
+                var words = PadForge.Resources.Strings.Strings.Instance;
+                void Marks(FrameworkElement bar)
+                {
+                    void Show(string mark, string count, int number)
+                    {
+                        ((Button)bar.FindName(mark)).Visibility = Visibility.Visible;
+                        ((TextBlock)bar.FindName(count)).Text = number.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                    }
+                    Show("ConnectedMark", "ConnectedMarkCount", 2);
+                    Show("WatchedMark", "WatchedMarkCount", 1);
+                    ((TextBlock)bar.FindName("TitleSearchShortcut")).Text = words.Key_Control + " K";
+                    var pill = (PadForge.Views.Controls.ProfilePill)bar.FindName("TitleProfilePill");
+                    ((FrameworkElement)pill.FindName("PillBorder")).DataContext = new SettingsViewModel { ActiveProfileInfo = "Forza Horizon 5, both wheels and the shifter" };
+                }
+                drawing.PictureWindow(TitleBarWindow(900, Marks), "remoteplay-titlebar-900.png");
+                drawing.PictureWindow(TitleBarWindow(1100, Marks), "remoteplay-titlebar-1100.png");
+                FlyoutLine(drawing, "remoteplay-note.png", f => f.ShowWatched(string.Format(words.Main_Watched_Format, "Sam (Pixel 8)")));
+                var bars = new StackPanel();
+                using (var own = System.Drawing.Icon.ExtractAssociatedIcon(Path.Combine(AppContext.BaseDirectory, "PadForge.exe")))
+                using (var watched = MainWindow.WatchedIcon(own))
+                {
+                    foreach (var taskbar in new[] { Color.FromRgb(0x1C, 0x1C, 0x1C), Color.FromRgb(0xEE, 0xEE, 0xEE) })
+                    {
+                        var row = new StackPanel { Orientation = Orientation.Horizontal, Background = new SolidColorBrush(taskbar) };
+                        foreach (int size in new[] { 16, 20, 24, 32, 64 })
+                            foreach (var icon in new[] { own, watched })
+                                row.Children.Add(new Image
+                                {
+                                    Width = size, Height = size, Margin = new Thickness(8), VerticalAlignment = VerticalAlignment.Center,
+                                    Source = System.Windows.Interop.Imaging.CreateBitmapSourceFromHIcon(icon.Handle, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions()),
+                                });
+                        bars.Children.Add(row);
+                    }
+                    drawing.PictureControl(bars, "remoteplay-tray.png");
+                }
 
                 drawing.Picture(ground, "remoteplay-catalog.png", Board, 1180, () => page.Show(null));
                 // Home lists the extras in use once there is a controller.
@@ -2419,19 +2494,7 @@ namespace PadForge.Tests
                     // ground: a burst, and one pad's drop, its turn in place
                     // to the return and its count (#600 item 42).
                     var words = PadForge.Resources.Strings.Strings.Instance;
-                    void Line(string file, Action<ProfileSwitchOverlay> show)
-                    {
-                        var flyout = new ProfileSwitchOverlay();
-                        show(flyout);
-                        flyout.Left = -32000;
-                        flyout.Top = -32000;
-                        flyout.StopTimers();
-                        flyout.FlyoutPanel.RenderTransform = null;
-                        var content = (FrameworkElement)flyout.Content;
-                        flyout.Content = null;
-                        flyout.Close();
-                        drawing.PictureControl(content, file);
-                    }
+                    void Line(string file, Action<ProfileSwitchOverlay> show) => FlyoutLine(drawing, file, show);
                     Line("overlays-flyout-burst.png", f => f.ShowDeviceOverlay(string.Format(words.Main_DevicesDisconnectedNamed_Format, 2, "DualSense, T.16000M"), connected: false));
                     Line("overlays-flyout-drop.png", f => f.ShowDeviceOverlay(string.Format(words.Main_DeviceDisconnected_Format, "DualSense"), connected: false));
                     Line("overlays-flyout-back.png", f =>

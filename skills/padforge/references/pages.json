@@ -10989,6 +10989,17 @@
     "under_more": false
   },
   {
+    "id": "window.menuitem/Tray/Tray_StopRemotePlay",
+    "page": "The window",
+    "place": "Tray menu",
+    "card": null,
+    "words": "Stop Remote Play",
+    "kind": "menu item",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
     "id": "window.menuitem/Tray/Tray_MarkRecording",
     "page": "The window",
     "place": "Tray menu",

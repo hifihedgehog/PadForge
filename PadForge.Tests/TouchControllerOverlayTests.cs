@@ -1240,7 +1240,7 @@ namespace PadForge.Tests
                 });
                 const int Looks = 1000;
                 var look = System.Diagnostics.Stopwatch.StartNew();
-                for (int k = 0; k < Looks; k++) SHQueryUserNotificationState(out _);
+                for (int k = 0; k < Looks; k++) InExclusiveFullScreen();
                 double lookUs = look.Elapsed.TotalMilliseconds * 1000 / Looks;
                 System.IO.File.WriteAllText(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "PadForgeTouchControllerOverlayBench.txt"), string.Join("; ",
                     FormattableString.Invariant($"a stick's move through the window procedure: {moveMs:F3} ms"),

@@ -91,6 +91,23 @@
         </Style.Triggers>
     </Style>
 
+    <!-- A mark of the title bar: a small ember box around a glyph and a
+         count, for what the user should know of on every page. -->
+    <ControlTemplate x:Key="TitleMarkTemplate" TargetType="Button">
+        <Border x:Name="MarkBorder" CornerRadius="8" BorderThickness="1" Padding="{TemplateBinding Padding}"
+                Background="{DynamicResource EmberWellBrush}" BorderBrush="{DynamicResource EmberEdgeBrush}">
+            <ContentPresenter VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="MarkBorder" Property="BorderBrush" Value="{DynamicResource EmberHotBrush}"/>
+            </Trigger>
+            <Trigger Property="common:KeyboardFocusCue.Shown" Value="True">
+                <Setter TargetName="MarkBorder" Property="BorderBrush" Value="{DynamicResource EmberHotBrush}"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
     <!-- One entry of the sidebar: a rounded row with its icon and its
          words. The selected one takes the raised fill, an ember icon and a
          short ember bar at its leading edge, and its words come forward

@@ -407,10 +407,10 @@ namespace PadForge.Services
     /// <summary>
     /// The one RivaTuner entry PadForge's two overlay windows share (#623):
     /// the profile window's line (a profile, the controllers turned on or
-    /// off, a device) and the shift layer's, which a layer set to stay can
-    /// keep up beside it. Each window hands its line here, and the entry
-    /// holds both, the layer's under the other, and is cleared once both are
-    /// gone. Lives on the interface's thread.
+    /// off, a device, who watches this PC) and the shift layer's, which a
+    /// layer set to stay can keep up beside it. Each window hands its line
+    /// here, and the entry holds both, the layer's under the other, and is
+    /// cleared once both are gone. Lives on the interface's thread.
     /// </summary>
     internal sealed class RtssLines
     {

@@ -1915,7 +1915,7 @@ namespace PadForge.Tests
             string follow = Body(code, "        private void FollowWindow(Window window)\n");
             Assert.Contains("_window.Activated -= OnWindowActivated;", follow, StringComparison.Ordinal);
             Assert.Contains("window.Activated += OnWindowActivated;", follow, StringComparison.Ordinal);
-            Assert.Contains("private void OnWindowActivated(object sender, EventArgs e) => FollowOverlays();", code, StringComparison.Ordinal);
+            Assert.Contains("FollowOverlays();", Body(code, "        private void OnWindowActivated(object sender, EventArgs e)\n"), StringComparison.Ordinal);
         }
 
         /// <summary>The diagnostics line and the UI meter's lap name the
@@ -2717,8 +2717,8 @@ namespace PadForge.Tests
             int layer = tick.IndexOf("UpdateShiftLayerFlyout();", StringComparison.Ordinal);
             Assert.True(walk > 0 && layer > walk, "the overlays do not run ahead of the layer flyout");
             string flyout = Body(service, "        private void UpdateShiftLayerFlyout()\n");
-            Assert.Contains("if (!_mainVm.Dashboard.EnableShiftLayerFlyout || sets == null || DeviceOverlayIsUp)", flyout);
-            Assert.Contains("private bool DeviceOverlayIsUp => _switchOverlay != null && _switchOverlay.IsShowingDeviceOverlay;", notes);
+            Assert.Contains("if (!_mainVm.Dashboard.EnableShiftLayerFlyout || sets == null || LayerFlyoutGivesWay)", flyout);
+            Assert.Contains("private bool LayerFlyoutGivesWay => _switchOverlay != null && _switchOverlay.LayerGivesWay;", notes);
 
             // The walk itself: four times a second, a port PadForge cycled
             // and its other settling work marked before the rows are read,

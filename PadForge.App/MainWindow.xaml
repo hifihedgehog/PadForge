@@ -132,37 +132,40 @@
                     <!-- The connected mark (#600 item 13): while a program is
                          connected through Automation, its count, and a globe
                          while one came from the web. Hover names the programs,
-                         a click opens Automation. It hides on Home and on
-                         Automation's page, where a card names them already.
+                         a click opens Automation. It hides where a card
+                         names them already: on Automation's page and on
+                         Home, but for Home's first page, which has none.
                          Its words and its state are set in code-behind
                          (MainWindow.Automation.cs), for the reason the full
                          screen button's foreground is. It names other
                          programs, so it is the user's alone. -->
                     <Button x:Name="ConnectedMark" Visibility="Collapsed" Height="32" MinHeight="0" Padding="9,0" Margin="0,0,8,0"
                             VerticalAlignment="Center" Cursor="Hand" Click="ConnectedMark_Click"
+                            Template="{StaticResource TitleMarkTemplate}"
                             common:Reach.Class="UsersOwn"
                             AutomationProperties.AutomationId="Main_ConnectedMark"
                             WindowChrome.IsHitTestVisibleInChrome="True">
-                        <Button.Template>
-                            <ControlTemplate TargetType="Button">
-                                <Border x:Name="MarkBorder" CornerRadius="8" BorderThickness="1" Padding="{TemplateBinding Padding}"
-                                        Background="{DynamicResource EmberWellBrush}" BorderBrush="{DynamicResource EmberEdgeBrush}">
-                                    <ContentPresenter VerticalAlignment="Center"/>
-                                </Border>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter TargetName="MarkBorder" Property="BorderBrush" Value="{DynamicResource EmberHotBrush}"/>
-                                    </Trigger>
-                                    <Trigger Property="common:KeyboardFocusCue.Shown" Value="True">
-                                        <Setter TargetName="MarkBorder" Property="BorderBrush" Value="{DynamicResource EmberHotBrush}"/>
-                                    </Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Button.Template>
                         <StackPanel Orientation="Horizontal">
                             <controls:GlyphText x:Name="ConnectedMarkGlyph" Text="&#xE839;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14"
                                                 VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{DynamicResource EmberTextBrush}"/>
                             <TextBlock x:Name="ConnectedMarkCount" FontSize="13" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular"
+                                       Foreground="{DynamicResource EmberTextBrush}"/>
+                        </StackPanel>
+                    </Button>
+                    <!-- The watched mark: while a device watches this PC
+                         through Remote Play, how many do. Hover names them, a
+                         click opens Remote Play. It hides by the connected
+                         mark's rule, for Remote Play's page, and its words
+                         and its state are set in code-behind beside it. -->
+                    <Button x:Name="WatchedMark" Visibility="Collapsed" Height="32" MinHeight="0" Padding="9,0" Margin="0,0,8,0"
+                            VerticalAlignment="Center" Cursor="Hand" Click="WatchedMark_Click"
+                            Template="{StaticResource TitleMarkTemplate}"
+                            AutomationProperties.AutomationId="Main_WatchedMark"
+                            WindowChrome.IsHitTestVisibleInChrome="True">
+                        <StackPanel Orientation="Horizontal">
+                            <controls:GlyphText Text="&#xEA6C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14"
+                                                VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{DynamicResource EmberTextBrush}"/>
+                            <TextBlock x:Name="WatchedMarkCount" FontSize="13" VerticalAlignment="Center" Typography.NumeralAlignment="Tabular"
                                        Foreground="{DynamicResource EmberTextBrush}"/>
                         </StackPanel>
                     </Button>

@@ -261,7 +261,8 @@ namespace PadForge.Services.Automation
                 if (!shown.Contains(entry)) list.Add(new Place { Entry = entry, Id = _service.IdOf(entry), Showing = false });
             AddCatalogMarkup(list);
             // The tray's items as its menu shows them now: Mark the Recording
-            // while a recording is captured.
+            // while a recording is captured, Stop Remote Play while somebody
+            // watches.
             foreach (var entry in _tray)
                 list.Add(new Place { Entry = entry, Id = _trayIds[entry], Showing = TrayMenu.Shows(TrayKey(entry)) });
             foreach (var live in LiveCatalog.Entries(_vm))

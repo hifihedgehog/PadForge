@@ -1761,6 +1761,7 @@ public class Strings : INotifyPropertyChanged
     public string Home_RecordingWaiting_Format => Get("Home_RecordingWaiting_Format");
     public string Home_RecordingWaiting_Review => Get("Home_RecordingWaiting_Review");
     public string Tray_MarkRecording => Get("Tray_MarkRecording");
+    public string Tray_StopRemotePlay => Get("Tray_StopRemotePlay");
     public string Settings_AppVersion => Get("Settings_AppVersion");
     public string Settings_DotNetRuntime => Get("Settings_DotNetRuntime");
     public string Settings_SdlVersion => Get("Settings_SdlVersion");
@@ -6710,6 +6711,8 @@ public class Strings : INotifyPropertyChanged
     public string Main_ConnectedMark_Format => Get("Main_ConnectedMark_Format");
     public string Main_ConnectedMark_Web_Format => Get("Main_ConnectedMark_Web_Format");
     public string Main_ConnectedMark_WebOnly_Format => Get("Main_ConnectedMark_WebOnly_Format");
+    public string Main_WatchedMark_Format => Get("Main_WatchedMark_Format");
+    public string Main_Watched_Format => Get("Main_Watched_Format");
     public string SdlMapping_Title => Get("SdlMapping_Title");
     public string SdlMapping_ReadAs => Get("SdlMapping_ReadAs");
     public string SdlMapping_From => Get("SdlMapping_From");

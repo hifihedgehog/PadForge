@@ -61,12 +61,13 @@ namespace PadForge
             // The status line and the title bar's mark name the programs
             // connected.
             _automation.Clients.Changed += (s, e) => Dispatcher.BeginInvoke(new Action(ShowAutomationState));
-            // The mark hides on Home and on Automation's page (#600 item 13).
+            // The title bar's marks hide on a page that names the same (#600
+            // item 13).
             _viewModel.PropertyChanged += (s, e) =>
             {
-                if (e.PropertyName == nameof(MainViewModel.SelectedNavTag)) ShowConnectedMark();
+                if (e.PropertyName == nameof(MainViewModel.SelectedNavTag)) ShowMarks();
             };
-            ExtrasPageView.ExtraShown += (s, e) => ShowConnectedMark();
+            ExtrasPageView.ExtraShown += (s, e) => ShowMarks();
             // An assistant row and its menu join the catalog through the one
             // seam for live rows (#600 items 1 and 9).
             PadForge.Services.Catalog.LiveCatalog.AddProvider(_viewModel.Dashboard.AssistantCatalogItems);
@@ -100,6 +101,7 @@ namespace PadForge
                 if (e.PropertyName is nameof(DashboardViewModel.EnableAutomation)
                     or nameof(DashboardViewModel.AutomationLevel))
                     ApplyAutomationSettings();
+                else if (e.PropertyName == nameof(DashboardViewModel.IsFirstRun)) ShowMarks();
             };
             // The status line is the host's own words, in the language in
             // use now.
@@ -124,7 +126,7 @@ namespace PadForge
             var dash = _viewModel.Dashboard;
             dash.IsAutomationRunning = _automation.IsServing;
             dash.AutomationStatus = AutomationStatusLine(_automation.ControlPipe, _automation.AutomationPipeState, _automation.Clients.Snapshot());
-            ShowConnectedMark();
+            ShowMarks();
         }
 
         /// <summary>The host's line for where both its pipes stand: off, on
@@ -200,23 +202,31 @@ namespace PadForge
         }
 
         // ─────────────────────────────────────────────
-        //  The connected mark (#600 item 13)
+        //  The title bar's marks: programs connected (#600 item 13), and
+        //  devices that watch this PC
         // ─────────────────────────────────────────────
 
         /// <summary>Whether a connected program came from the web: a web
         /// assistant through the web helper (#600 item 11).</summary>
         internal static Func<AutomationClient, bool> ClientIsFromWeb = client => client.Kind == AutomationClientKind.Web;
 
-        /// <summary>What the title bar's mark shows: whether it shows, the
+        /// <summary>What a mark of the title bar shows: whether it shows, the
         /// count, whether the globe shows, and its words for hover and a
         /// screen reader, and whether the network mark shows.</summary>
         internal readonly record struct MarkState(bool Shows, int Count, bool Web, string Words, bool Network = false);
 
+        /// <summary>Whether the page shown names on a card what the mark of
+        /// <paramref name="extra"/> counts: that extra's own page, and Home,
+        /// whose tiles say who is there, but not Home's first page, which has
+        /// no tiles.</summary>
+        private static bool PageNames(string extra, string navTag, string extraShown, bool homeCards)
+            => (navTag == "Home" && homeCards) || (navTag == "Extras" && extraShown == extra);
+
         /// <summary>The mark shows while a program other than a plugin is
-        /// connected, on every page but Home and Automation's, which name the
-        /// programs on a card.</summary>
+        /// connected, on every page but those that name the programs on a
+        /// card.</summary>
         internal static MarkState ConnectedMarkState(IReadOnlyList<AutomationClient> clients, Func<AutomationClient, bool> fromWeb,
-            string navTag, string extra)
+            string navTag, string extra, bool homeCards = true)
         {
             var s = Strings.Instance;
             var local = ConnectedNames(clients, fromWeb);
@@ -225,7 +235,7 @@ namespace PadForge
             // two, and the words name each once.
             int count = (clients ?? Array.Empty<AutomationClient>()).Count(c => c.Kind != AutomationClientKind.Plugin);
             if (count == 0) return new MarkState(false, 0, false, null);
-            bool named = navTag == "Home" || (navTag == "Extras" && extra == "Automation");
+            bool named = PageNames("Automation", navTag, extra, homeCards);
             string words = web.Count == 0 ? string.Format(s.Main_ConnectedMark_Format, JoinNames(local))
                 : local.Count == 0 ? string.Format(s.Main_ConnectedMark_WebOnly_Format, JoinNames(web))
                 : string.Format(s.Main_ConnectedMark_Web_Format, JoinNames(local), JoinNames(web));
@@ -236,25 +246,45 @@ namespace PadForge
             return new MarkState(!named, count, web.Count > 0, words, network);
         }
 
-        /// <summary>Puts the mark in step with the programs connected and the
-        /// page shown.</summary>
-        private void ShowConnectedMark()
+        /// <summary>The mark shows while a device watches this PC, on every
+        /// page but those that name the devices on a card.</summary>
+        internal static MarkState WatchedMarkState(IReadOnlyList<string> names, string navTag, string extra, bool homeCards = true)
         {
-            if (_automation == null) return;
-            var state = ConnectedMarkState(_automation.Clients.Snapshot(), ClientIsFromWeb, _viewModel.SelectedNavTag,
-                ExtrasPageView.Visibility == Visibility.Visible ? ExtrasPageView.CurrentExtra : null);
-            ConnectedMark.Visibility = state.Shows ? Visibility.Visible : Visibility.Collapsed;
-            if (state.Count == 0) return;
-            // E839 is the board's mark for programs on this PC, E774 the
-            // globe, EC27 the network's PCs.
-            ConnectedMarkGlyph.Text = state.Web ? "" : state.Network ? "" : "";
-            ConnectedMarkCount.Text = state.Count.ToString(System.Globalization.CultureInfo.CurrentCulture);
-            ConnectedMark.ToolTip = state.Words;
-            System.Windows.Automation.AutomationProperties.SetName(ConnectedMark, state.Words);
+            if (names == null || names.Count == 0) return new MarkState(false, 0, false, null);
+            return new MarkState(!PageNames("RemotePlay", navTag, extra, homeCards), names.Count, false,
+                string.Format(Strings.Instance.Main_WatchedMark_Format, JoinNames(names)));
         }
 
-        /// <summary>The mark's click opens Automation's page.</summary>
+        /// <summary>Puts the marks in step with the programs connected, the
+        /// devices that watch and the page shown.</summary>
+        private void ShowMarks()
+        {
+            if (_automation == null) return;
+            string navTag = _viewModel.SelectedNavTag;
+            string extra = ExtrasPageView.Visibility == Visibility.Visible ? ExtrasPageView.CurrentExtra : null;
+            bool homeCards = !_viewModel.Dashboard.IsFirstRun;
+            var connected = ConnectedMarkState(_automation.Clients.Snapshot(), ClientIsFromWeb, navTag, extra, homeCards);
+            // E839 is the board's mark for programs on this PC, E774 the
+            // globe, EC27 the network's PCs.
+            ConnectedMarkGlyph.Text = connected.Web ? "" : connected.Network ? "" : "";
+            ShowMark(ConnectedMark, ConnectedMarkCount, connected);
+            ShowMark(WatchedMark, WatchedMarkCount, WatchedMarkState(_viewModel.Dashboard.RemotePlay.Watchers, navTag, extra, homeCards));
+        }
+
+        private static void ShowMark(Button mark, TextBlock count, MarkState state)
+        {
+            mark.Visibility = state.Shows ? Visibility.Visible : Visibility.Collapsed;
+            if (state.Count == 0) return;
+            count.Text = state.Count.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            mark.ToolTip = state.Words;
+            System.Windows.Automation.AutomationProperties.SetName(mark, state.Words);
+        }
+
+        /// <summary>The connected mark's click opens Automation's page.</summary>
         private void ConnectedMark_Click(object sender, RoutedEventArgs e) => OpenExtra("Automation");
+
+        /// <summary>The watched mark's click opens Remote Play's page.</summary>
+        private void WatchedMark_Click(object sender, RoutedEventArgs e) => OpenExtra("RemotePlay");
 
         /// <summary>Runs the steps of this copy's own command line that
         /// belong to <paramref name="phase"/>, in the order given. They are

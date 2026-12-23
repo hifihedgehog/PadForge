@@ -31,6 +31,7 @@ namespace PadForge.Views
         private const string OfflineIcon = "\uE7BA";
         private const string VCsEnabledIcon = "\uE73E";   // the checkmark ActiveIcon draws
         private const string VCsDisabledIcon = "\uE7E8";  // Cancel glyph
+        private const string WatchedIcon = "\uEA6C";      // Remote Play's own glyph
 
         // The slide's travel, which takes the flyout below the clip boundary.
         private const double SlideTravel = 80;
@@ -83,7 +84,7 @@ namespace PadForge.Views
         /// the window has slid away and is hidden, or until its time ends
         /// with RivaTuner alone. A profile switch keeps its state through
         /// Initializing, Forging and the offline line.</summary>
-        private enum Showing { Nothing, Profile, VirtualControllers, DeviceOverlay }
+        private enum Showing { Nothing, Profile, VirtualControllers, DeviceOverlay, Watched }
 
         private Showing _showing;
 
@@ -100,6 +101,11 @@ namespace PadForge.Views
 
         /// <summary>Whether what it shows is a device overlay (#600).</summary>
         public bool IsShowingDeviceOverlay => _showing == Showing.DeviceOverlay;
+
+        /// <summary>Whether the shift-layer flyout, which stands in the same
+        /// place, gives way to what it shows: a device overlay, or who
+        /// started to watch this PC.</summary>
+        public bool LayerGivesWay => _showing is Showing.DeviceOverlay or Showing.Watched;
 
         public Func<(bool anyInitializing, bool allReady)> CheckInitState { get; set; }
         public Func<bool> CheckAnyOffline { get; set; }
@@ -258,6 +264,33 @@ namespace PadForge.Views
             _dismissTimer.Tick -= OnDismissThenCheckOffline;
             _dismissTimer.Tick += OnDismissThenClose;
             _dismissTimer.Interval = Duration;
+            _dismissTimer.Start();
+        }
+
+        /// <summary>Says who started to watch this PC, under Remote Play's
+        /// glyph, for twice the Duration, as a disconnect stays.</summary>
+        public void ShowWatched(string text)
+        {
+            _dismissTimer.Stop();
+            _initMonitorTimer.Stop();
+            _showingInitializing = false;
+            _showing = Showing.Watched;
+
+            ApplyTheme();
+            ShowGlyph();
+            StatusIcon.BeginAnimation(OpacityProperty, null);
+            StatusIcon.Opacity = 1;
+            StatusIcon.Text = WatchedIcon;
+            StatusText.Text = text;
+            Mirror(text, null);
+
+            ShowFlyout();
+
+            _dismissTimer.Tick -= OnDismissThenClose;
+            _dismissTimer.Tick -= OnDismissThenMonitorInit;
+            _dismissTimer.Tick -= OnDismissThenCheckOffline;
+            _dismissTimer.Tick += OnDismissThenClose;
+            _dismissTimer.Interval = Duration + Duration;
             _dismissTimer.Start();
         }
 

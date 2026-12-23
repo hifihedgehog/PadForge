@@ -502,6 +502,8 @@ namespace PadForge.Tests
             Assert.True(MainWindow.ConnectedMarkState(clients, _ => false, "Extras", "Plugins").Shows);
             Assert.True(MainWindow.ConnectedMarkState(clients, _ => false, "Extras", null).Shows);
             Assert.True(MainWindow.ConnectedMarkState(clients, _ => false, "Pad1", null).Shows);
+            // Home's first page has no tile that names them.
+            Assert.True(MainWindow.ConnectedMarkState(clients, _ => false, "Home", null, homeCards: false).Shows);
 
             var web = MainWindow.ConnectedMarkState(clients, c => c.Id == 2, "Settings", null);
             Assert.True(web.Web);
@@ -533,8 +535,8 @@ namespace PadForge.Tests
             Assert.Contains("Visibility=\"Collapsed\"", markup);
             Assert.DoesNotContain("{Binding", markup);
             string code = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.Automation.cs");
-            Assert.Contains("ConnectedMark.ToolTip = state.Words;", code);
-            Assert.Contains("AutomationProperties.SetName(ConnectedMark, state.Words);", code);
+            Assert.Contains("mark.ToolTip = state.Words;", code);
+            Assert.Contains("AutomationProperties.SetName(mark, state.Words);", code);
             Assert.Contains("private void ConnectedMark_Click(object sender, RoutedEventArgs e) => OpenExtra(\"Automation\");", code);
         }
     }

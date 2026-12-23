@@ -8,6 +8,7 @@ using PadForge.Common;
 using PadForge.Common.Input;
 using PadForge.Search;
 using PadForge.Services.Automation;
+using PadForge.Services.RemotePlay;
 using PadForge.ViewModels;
 
 namespace PadForge.Services.Catalog
@@ -227,6 +228,9 @@ namespace PadForge.Services.Catalog
             // Brings PadForge's window forward, which only the user does
             // (#438): the user's alone, on the menu and in the catalog.
             new TrayItem("Show", "Main_ShowPadForge", ReachClass.UsersOwn, Bold: true, SeparatorBefore: false),
+            // Ends every picture, as Stop All on Remote Play's page. Shown
+            // while somebody watches this PC.
+            new TrayItem("StopRemotePlay", "Tray_StopRemotePlay", ReachClass.Free, Bold: false, SeparatorBefore: true),
             // Puts a mark into the problem recording that runs, or the last
             // minute kept (#600). Shown while one is being captured.
             new TrayItem("Mark", "Tray_MarkRecording", ReachClass.Free, Bold: false, SeparatorBefore: true),
@@ -234,11 +238,20 @@ namespace PadForge.Services.Catalog
         };
 
         /// <summary>Whether the tray menu shows an item now: Mark the
-        /// Recording while a problem recording is captured.</summary>
-        internal static bool Shows(string key) => key != "Mark" || MarkShows();
+        /// Recording while a problem recording is captured, and Stop Remote
+        /// Play while somebody watches.</summary>
+        internal static bool Shows(string key) => key switch
+        {
+            "Mark" => MarkShows(),
+            "StopRemotePlay" => StopShows(),
+            _ => true,
+        };
 
         /// <summary>Whether a recording is captured, which a test gives.</summary>
         internal static Func<bool> MarkShows = () => PadForge.Services.ProblemRecorder.Instance.IsCapturing;
+
+        /// <summary>Whether somebody watches this PC, which a test gives.</summary>
+        internal static Func<bool> StopShows = () => RemotePlaySessions.Shared.Entries.Any(e => e.State != RemotePlayState.Waiting);
 
         /// <summary>The items as catalog entries of the window, with stable
         /// IDs such as <c>window.menuitem/Tray/Tray_Exit</c>.</summary>

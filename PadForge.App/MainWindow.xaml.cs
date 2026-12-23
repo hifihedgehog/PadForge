@@ -8150,7 +8150,8 @@ namespace PadForge
             foreach (var item in PadForge.Services.Catalog.TrayMenu.Items)
             {
                 // Mark the Recording shows only while a problem recording
-                // runs or the last minute is kept (#600).
+                // runs or the last minute is kept (#600), and Stop Remote
+                // Play while somebody watches.
                 if (!PadForge.Services.Catalog.TrayMenu.Shows(item.Key)) continue;
                 if (item.SeparatorBefore) menu.Items.Add(new System.Windows.Controls.Separator());
                 var menuItem = new System.Windows.Controls.MenuItem
@@ -8165,6 +8166,7 @@ namespace PadForge
                     "Show" => (s, e) => RestoreFromTray(),
                     "Exit" => (s, e) => ExitFromTray(),
                     "Mark" => (s, e) => Services.ProblemRecorder.Instance.Mark(),
+                    "StopRemotePlay" => (s, e) => _viewModel.Dashboard.RemotePlay.StopAllCommand.Execute(null),
                     _ => throw new InvalidOperationException("The tray menu has no work for " + item.Key + "."),
                 };
                 menu.Items.Add(menuItem);

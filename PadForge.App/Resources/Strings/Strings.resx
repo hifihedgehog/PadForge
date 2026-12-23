@@ -1461,6 +1461,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>A problem recording from {0} is waiting for you to read it.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Review</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Mark the Recording</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Stop Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>App Version</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET Runtime</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL Version</value></data>
@@ -6955,6 +6956,8 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Connected: {0}. Click to open Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>On this PC: {0}. From the web: {1}. Click to open Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Connected from the web: {0}. Click to open Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Watching this PC: {0}. Click to open Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Watching this PC: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL Mapping</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Read as</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>From</value></data>

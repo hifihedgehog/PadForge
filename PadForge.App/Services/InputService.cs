@@ -14986,13 +14986,14 @@ namespace PadForge.Services
             // having no mapping sets. Display only, so the engaged layer and
             // every row that resolves against it are unaffected.
             //
-            // A device overlay (#600) takes the flyout down the same way for
-            // as long as it is up. The two windows stand in one place, and
-            // the one shown last would lie over the other (seen 2026-11-23
-            // with two topmost windows that take no focus). The director
-            // forgets, so a layer still on when the note has left reads as
-            // one that just turned on and shows again.
-            if (!_mainVm.Dashboard.EnableShiftLayerFlyout || sets == null || DeviceOverlayIsUp)
+            // A device overlay (#600), and the note of who started to watch,
+            // take the flyout down the same way for as long as they are up.
+            // The two windows stand in one place, and the one shown last
+            // would lie over the other (seen 2026-11-23 with two topmost
+            // windows that take no focus). The director forgets, so a layer
+            // still on when the note has left reads as one that just turned
+            // on and shows again.
+            if (!_mainVm.Dashboard.EnableShiftLayerFlyout || sets == null || LayerFlyoutGivesWay)
             {
                 if (_layerFlyoutDirector.Reset()) _shiftLayerFlyout?.HideFlyout();
                 return;
@@ -15204,8 +15205,9 @@ namespace PadForge.Services
 
         /// <summary>The flyout's window, made the first time anything
         /// shows on it: a profile switch, the controllers turned on or off,
-        /// or a device overlay (#600). Each show takes the Duration and the
-        /// Output of the moment (#623).</summary>
+        /// a device overlay (#600), or who started to watch this PC. Each
+        /// show takes the Duration and the Output of the moment
+        /// (#623).</summary>
         private Views.ProfileSwitchOverlay SwitchOverlay()
         {
             if (_switchOverlay == null)
@@ -15242,6 +15244,22 @@ namespace PadForge.Services
 
         private void ShowVCsToggleOverlay(bool enabled)
             => SwitchOverlay().ShowVCsToggle(enabled);
+
+        /// <summary>Says on the flyout who started to watch this PC. It is how
+        /// somebody at the PC learns of it, so no switch turns it off. With
+        /// RivaTuner alone chosen the window shows too, since RivaTuner draws
+        /// inside a game only, except over a game in exclusive fullscreen,
+        /// where the window cannot show.</summary>
+        internal void ShowWatchedOverlay(IReadOnlyList<string> names)
+        {
+            var overlay = SwitchOverlay();
+            if (overlay.Output == OverlayOutput.RivaTuner && !PadForge.Services.TouchController.OverlayNative.InExclusiveFullScreen())
+                overlay.Output = OverlayOutput.Both;
+            overlay.ShowWatched(string.Format(Strings.Instance.Main_Watched_Format, MainWindow.JoinNames(names)));
+            // The layer's flyout gives way on the next pass, which a parked
+            // timer makes up to a second late.
+            RequestUiPass();
+        }
 
         private (bool anyInitializing, bool allReady) CheckAllSlotsInitState()
         {

@@ -18,8 +18,8 @@ namespace PadForge.Tests
     /// What the window gives an assistant's tools: the system read's rows as
     /// the Drivers card reads them, a profile export with no file in the
     /// user's temp folder, a recording's summary read within the recording
-    /// reader's limits, and the tray's Mark the Recording only while a
-    /// recording is captured.
+    /// reader's limits, and the tray's passing items only while its menu
+    /// shows them.
     /// </summary>
     [Collection("SettingsManagerStatics")]
     public class WindowAssistantReadTests
@@ -124,28 +124,37 @@ namespace PadForge.Tests
         public class CatalogTests
         {
             /// <summary>Mark the Recording is in the catalog only while a
-            /// recording is captured, and a press of it with none is refused. A
-            /// press goes to the recorder's own Mark, as the tray's item does.</summary>
+            /// recording is captured, and Stop Remote Play only while somebody
+            /// watches. A press of either at another time is refused. A press
+            /// of the mark goes to the recorder's own Mark, as the tray's item
+            /// does.</summary>
             [Fact]
-            public void MarkTheRecording_ShowsOnlyWhileARecordingIsCaptured()
+            public void TheTraysPassingItems_AreInTheCatalogOnlyWhileItsMenuShowsThem()
             {
-                var shows = TrayMenu.MarkShows;
+                var (mark, stop) = (TrayMenu.MarkShows, TrayMenu.StopShows);
                 try
                 {
                     AutomationAssistantCatalogTests.WithPages(p =>
                     {
-                        TrayMenu.MarkShows = () => false;
-                        var menus = p.Catalog.Find(null, "menu_item", 400).Places;
-                        Assert.DoesNotContain(menus, m => m.Id.EndsWith("/Tray_MarkRecording", StringComparison.Ordinal));
-                        Assert.Contains(menus, m => m.Id.EndsWith("/Tray_Exit", StringComparison.Ordinal));
-                        Assert.Equal("not-available", Assert.Throws<AssistantRefusal>(() => p.Catalog.PlanPress("window.menuitem/Tray/Tray_MarkRecording")).Code);
-                        TrayMenu.MarkShows = () => true;
-                        Assert.Contains(p.Catalog.Find(null, "menu_item", 400).Places, m => m.Id.EndsWith("/Tray_MarkRecording", StringComparison.Ordinal));
+                        string[] Tray() => p.Catalog.Find(null, "menu_item", 400).Places.Select(m => m.Id)
+                            .Where(id => id.StartsWith("window.menuitem/Tray/", StringComparison.Ordinal)).Select(id => id[(id.LastIndexOf('/') + 1)..]).ToArray();
+                        foreach (var (item, show) in new (string, Action<bool>)[]
+                        {
+                            ("Tray_MarkRecording", on => TrayMenu.MarkShows = () => on),
+                            ("Tray_StopRemotePlay", on => TrayMenu.StopShows = () => on),
+                        })
+                        {
+                            TrayMenu.MarkShows = TrayMenu.StopShows = () => false;
+                            Assert.Equal(new[] { "Main_ShowPadForge", "Tray_Exit" }, Tray());
+                            Assert.Equal("not-available", Assert.Throws<AssistantRefusal>(() => p.Catalog.PlanPress("window.menuitem/Tray/" + item)).Code);
+                            show(true);
+                            Assert.Equal(new[] { "Main_ShowPadForge", item, "Tray_Exit" }, Tray());
+                        }
                     });
                 }
                 finally
                 {
-                    TrayMenu.MarkShows = shows;
+                    (TrayMenu.MarkShows, TrayMenu.StopShows) = (mark, stop);
                 }
                 string assistant = File.ReadAllText(Path.Combine(ReachMarkup.AppRoot, "MainWindow.Assistant.cs"));
                 int start = assistant.IndexOf("PressTray = key =>", StringComparison.Ordinal);

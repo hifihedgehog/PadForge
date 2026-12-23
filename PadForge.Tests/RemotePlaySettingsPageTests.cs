@@ -442,6 +442,59 @@ namespace PadForge.Tests
             Assert.False(rig.Page.IsWatched);
         }
 
+        /// <summary>A device that starts to watch is said once, by its name,
+        /// whether the user or its permission let it. A question is not said,
+        /// nor a device whose connection dropped and came back, nor another
+        /// language, nor an end.</summary>
+        [Fact]
+        public void ADeviceThatStartsToWatch_IsSaidOnce()
+        {
+            var before = CultureInfo.CurrentUICulture;
+            try
+            {
+                var rig = new Rig();
+                var said = new List<string>();
+                rig.Page.StartedWatching += names => said.Add(string.Join("|", names));
+
+                var line = rig.Ask(rig.Key);
+                string word = null;
+                while (line.News.TryRead(out var news)) word = news.Resume ?? word;
+                Assert.Empty(said);
+                Assert.True(rig.Sessions.Answer(Assert.Single(rig.Sessions.Entries).Id, allow: true, remember: true));
+                Assert.Equal(new[] { "Pixel 9" }, said);
+
+                rig.Sessions.Lost(line);
+                Assert.Equal(RemotePlayState.Interrupted, Assert.Single(rig.Sessions.Entries).State);
+                Assert.Equal(new[] { "Pixel 9" }, rig.Page.Watchers);
+                rig.Ask(rig.Key, resume: word);
+                Assert.Equal(RemotePlayState.Allowed, Assert.Single(rig.Sessions.Entries).State);
+                Strings.ChangeCulture(CultureInfo.GetCultureInfo("es"));
+                rig.Page.StopAllCommand.Execute(null);
+                Assert.Empty(rig.Page.Watchers);
+                Assert.Single(said);
+
+                // The next time its permission lets it watch, and it is said.
+                rig.Ask(rig.Key);
+                Assert.Equal(new[] { "Pixel 9", "Pixel 9" }, said);
+            }
+            finally { Strings.ChangeCulture(before); }
+        }
+
+        /// <summary>Devices that start within one pass are said together, so
+        /// one note names them all.</summary>
+        [Fact]
+        public void DevicesThatStartTogether_AreSaidTogether()
+        {
+            var rig = new Rig { Hold = true };
+            var said = new List<string>();
+            rig.Page.StartedWatching += names => said.Add(string.Join("|", names));
+            rig.Watch(rig.Key);
+            rig.Watch(WebSecrets.New(), "iPad", Tablet);
+            Assert.Empty(said);
+            Assert.Single(rig.Posted).Invoke();
+            Assert.Equal(new[] { "Pixel 9|iPad" }, said);
+        }
+
         /// <summary>Another language: the rows' times and the box's choices are
         /// given again, and each row stays the same object with its
         /// permission.</summary>

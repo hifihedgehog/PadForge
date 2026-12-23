@@ -1206,6 +1206,7 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 ### Tray menu
 
 - Show PadForge: menu item, yours-alone. `window.menuitem/Tray/Main_ShowPadForge`
+- Stop Remote Play: menu item, free. `window.menuitem/Tray/Tray_StopRemotePlay`
 - Mark the Recording: menu item, free. `window.menuitem/Tray/Tray_MarkRecording`
 - Exit: menu item, free. `window.menuitem/Tray/Tray_Exit`
 

@@ -1371,15 +1371,13 @@ namespace PadForge.Services.TouchController
         }
 
         /// <summary>Whether a Direct3D program runs in exclusive full screen
-        /// (QUNS_RUNNING_D3D_FULL_SCREEN: "A full-screen (exclusive mode)
-        /// Direct3D application is running") with its window on the pad's
-        /// display. The state is the whole session's, so a game on another
-        /// display hides nothing.</summary>
+        /// with its window on the pad's display. The state is the whole
+        /// session's, so a game on another display hides nothing.</summary>
         private bool CoveredNow()
         {
             if (CoveredForTest != null) return CoveredForTest();
             if (OffLimitsForTest) return false;
-            if (SHQueryUserNotificationState(out int state) != 0 || state != QUNS_RUNNING_D3D_FULL_SCREEN) return false;
+            if (!InExclusiveFullScreen()) return false;
             var foreground = GetForegroundWindow();
             if (foreground == IntPtr.Zero) return false;
             var monitor = MonitorFromWindow(foreground, MONITOR_DEFAULTTONEAREST);

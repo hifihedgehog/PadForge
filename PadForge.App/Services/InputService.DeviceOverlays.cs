@@ -433,10 +433,10 @@ namespace PadForge.Services
             return DeviceOverlayDirector.Text(line, device, controller, battery, drives: drives);
         }
 
-        /// <summary>Whether a device overlay is on screen. The shift-layer
-        /// flyout stands in the same place and gives way to it
-        /// (<see cref="UpdateShiftLayerFlyout"/>).</summary>
-        private bool DeviceOverlayIsUp => _switchOverlay != null && _switchOverlay.IsShowingDeviceOverlay;
+        /// <summary>Whether a device overlay is on screen, or who started to
+        /// watch this PC. The shift-layer flyout stands in the same place and
+        /// gives way to either (<see cref="UpdateShiftLayerFlyout"/>).</summary>
+        private bool LayerFlyoutGivesWay => _switchOverlay != null && _switchOverlay.LayerGivesWay;
 
         /// <summary>An engine start: the rows of the new run say nothing
         /// until they have settled, so a device that was connected all along

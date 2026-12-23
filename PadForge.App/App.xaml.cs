@@ -885,10 +885,12 @@ namespace PadForge
             // WPF shuts down after an accepted session-ending request, and does
             // not wait for the async close that request starts (wpf
             // Application.cs:2125-2127, Window.cs:4408-4412). So a taken touchpad
-            // gets its hide off here, before this returns.
+            // gets its hide off here, and a mute PC its sound, before this
+            // returns.
             if (!e.Cancel)
             {
                 (MainWindow as PadForge.MainWindow)?.ReleaseTouchpadsForSessionEnd();
+                (MainWindow as PadForge.MainWindow)?.EndMuteForSessionEnd();
                 (MainWindow as PadForge.MainWindow)?.PrepareForExit();
             }
         }

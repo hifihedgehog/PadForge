@@ -153,6 +153,7 @@ namespace PadForge.Services
         public SettingsService(MainViewModel mainVm)
         {
             _mainVm = mainVm ?? throw new ArgumentNullException(nameof(mainVm));
+            MutedOutputs = new RemotePlay.Sound.MutedOutputs(MarkDirty);
 
             // Wire the post-MergeMappingSetsFromLegacy hook so device-
             // assignment changes (DeviceService) trigger the motion-rows
@@ -165,6 +166,11 @@ namespace PadForge.Services
             // See OnDashboardServiceToggleChanged.
             _mainVm.Dashboard.PropertyChanged += OnDashboardServiceToggleChanged;
         }
+
+        /// <summary>The outputs that are mute because somebody watches this PC,
+        /// or because a crash left them so. Reset to Defaults leaves the record
+        /// alone: an output comes off it once its sound is on.</summary>
+        internal RemotePlay.Sound.MutedOutputs MutedOutputs { get; }
 
         // ─────────────────────────────────────────────
         //  Initialize
@@ -521,6 +527,7 @@ namespace PadForge.Services
                 // watch is refused from the first moment on.
                 RemotePlay.RemotePlaySessions.Shared.Store.Load(data.AppSettings?.RemotePlayDevices);
                 RemotePlay.RemotePlaySessions.Shared.SavedPause = data.AppSettings?.RemotePlayPausedUntil ?? default;
+                MutedOutputs.Add(data.AppSettings?.RemotePlayMutedOutputs);
 
                 // Load app settings into ViewModel.
                 if (data.AppSettings != null)
@@ -2949,6 +2956,7 @@ namespace PadForge.Services
             if (storedAccessCode != null)
                 _protectedAccessCode = (storedAccessCode, appSettings.WebControllerAccessCodeProtected);
             _mainVm.Dashboard.RemotePlayNewController = appSettings.RemotePlayNewController;
+            _mainVm.Dashboard.RemotePlayMute = appSettings.RemotePlayMute;
             _mainVm.Dashboard.EnableRemotePlay = appSettings.EnableRemotePlay;
             _mainVm.Dashboard.EnableRemoteLink = appSettings.EnableRemoteLink;
             _mainVm.Dashboard.AutoReconnect = appSettings.RemoteLinkAutoReconnect;
@@ -5543,6 +5551,7 @@ namespace PadForge.Services
                 AnswerDevices = WebAnswer.Shared.Save(),
                 RemotePlayDevices = RemotePlay.RemotePlaySessions.Shared.Store.Save(),
                 RemotePlayPausedUntil = RemotePlay.RemotePlaySessions.Shared.SavedPause,
+                RemotePlayMutedOutputs = MutedOutputs.Ids,
                 TestControllerOn = _mainVm.Dashboard.TestControllerOn,
                 TestControllerValues = _mainVm.Dashboard.TestControllerValues is { Length: > 0 } testValues ? testValues : null,
                 ReplayOn = _mainVm.Dashboard.ReplayOn,
@@ -5604,6 +5613,7 @@ namespace PadForge.Services
                 WebCustomLayoutsJson = PadForge.Services.WebCustomLayoutStore.Json,
                 EnableRemotePlay = _mainVm.Dashboard.EnableRemotePlay,
                 RemotePlayNewController = _mainVm.Dashboard.RemotePlayNewController,
+                RemotePlayMute = _mainVm.Dashboard.RemotePlayMute,
                 EnableRemoteLink = _mainVm.Dashboard.EnableRemoteLink,
                 RemoteLinkAutoReconnect = _mainVm.Dashboard.AutoReconnect,
                 RemoteLinkPort = _mainVm.Dashboard.RemoteLinkPort,
@@ -8185,6 +8195,19 @@ namespace PadForge.Services
         /// controller of its own. On in a file that does not say.</summary>
         [XmlElement]
         public bool RemotePlayNewController { get; set; } = true;
+
+        /// <summary>Whether this PC is mute while a device watches
+        /// it.</summary>
+        [XmlElement]
+        public bool RemotePlayMute { get; set; }
+
+        /// <summary>The Windows IDs of the outputs PadForge muted for that, on
+        /// the disk before they are mute, so that the next start turns them on
+        /// after a crash. There are two when a mute one was unplugged and
+        /// another took its place. Written only while there is one.</summary>
+        [XmlElement("RemotePlayMutedOutput")]
+        public string[] RemotePlayMutedOutputs { get; set; }
+        public bool ShouldSerializeRemotePlayMutedOutputs() => RemotePlayMutedOutputs is { Length: > 0 };
 
         /// <summary>The devices the user answered for in Remote Play, a
         /// browser with its key as a SHA-256 hash only and a linked PC with its

@@ -12323,6 +12323,10 @@ namespace PadForge.Services
             {
                 GiveWatchersControllers(again: true);
             }
+            else if (e.PropertyName == nameof(DashboardViewModel.RemotePlayMute))
+            {
+                Mute.Follow();
+            }
             else if (e.PropertyName is nameof(DashboardViewModel.WebControllerPort)
                      or nameof(DashboardViewModel.EnableWebControllerPlainHttp)
                      or nameof(DashboardViewModel.WebControllerPlainHttpPort)
@@ -15961,7 +15965,8 @@ namespace PadForge.Services
         /// tones. Wired into the crash handler and ProcessExit so an
         /// abnormal exit cannot leave a Steam Deck (or any pad) buzzing
         /// on the last command it received (discussion #179). A taken touchpad
-        /// goes back to Windows here too, within its own budget.</summary>
+        /// goes back to Windows here too, and a PC that is mute for Remote Play
+        /// has its sound again, each within its own budget.</summary>
         public void PanicQuiesceOutputs()
         {
             try { _inputManager?.QuiesceOutputs(); } catch { }
@@ -15975,6 +15980,7 @@ namespace PadForge.Services
             // #236: quiesce is an explicit silence edge; the shaker tone
             // must die with the other outputs.
             try { PadForge.Common.Input.RumbleAudioService.SilenceAll(); } catch { }
+            try { _mute?.End(); } catch { }
             try { ReleaseTouchpadsNow(); } catch { }
         }
 

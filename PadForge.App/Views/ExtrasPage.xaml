@@ -1121,6 +1121,14 @@
                                 <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="RemotePlayNewController" SettingLabel="{Binding Extras_RemotePlay_NewController, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_RemotePlayNewController_62403"/>
                             </controls:SettingRow>
                             <TextBlock Text="{Binding Extras_RemotePlay_NewControllerNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
+                            <controls:SettingRow MinHeight="44">
+                                <TextBlock Text="{Binding Extras_RemotePlay_Mute, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                <CheckBox Style="{StaticResource SwitchCheckBox}" AutomationProperties.AutomationId="RemotePlay_Mute"
+                                          Content="{Binding Extras_RemotePlay_Mute, Source={x:Static strings:Strings.Instance}}"
+                                          IsChecked="{Binding RemotePlayMute}"/>
+                                <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="RemotePlayMute" SettingLabel="{Binding Extras_RemotePlay_Mute, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_RemotePlayMute_62404"/>
+                            </controls:SettingRow>
+                            <TextBlock Text="{Binding Extras_RemotePlay_MuteNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
                             <StackPanel common:Reach.Class="Asks" common:Reach.Why="Network">
                                 <controls:SettingRow MinHeight="44">
                                     <TextBlock Text="{Binding Dashboard_WebControllerPort, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>

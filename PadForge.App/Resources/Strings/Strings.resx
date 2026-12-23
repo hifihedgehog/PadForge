@@ -556,6 +556,8 @@
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play uses the web controller’s port: TCP for the page, UDP for the picture.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatic Virtual Controller</value></data>
   <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>A device that starts to watch gets a new Xbox 360 controller, unless one of your virtual controllers uses it already.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Mute This PC While Streaming</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>This PC is silent while a device watches, and the device still hears everything. When nobody watches anymore, the sound is back as it was. On Windows 10 before version 2004, HDMI and many USB outputs keep playing.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Your channel</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Words Viewers Can Type</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>A viewer types a word like !a, and PadForge presses what !a is mapped to on the Twitch Chat row of the Devices page. Assign that row to a controller like any device.</value></data>

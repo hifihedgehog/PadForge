@@ -1515,6 +1515,16 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _remotePlayNewController, value);
         }
 
+        private bool _remotePlayMute;
+
+        /// <summary>Whether this PC is mute while a device watches it. The
+        /// device goes on hearing everything.</summary>
+        public bool RemotePlayMute
+        {
+            get => _remotePlayMute;
+            set => SetProperty(ref _remotePlayMute, value);
+        }
+
         // ─────────────────────────────────────────────
         //  Remote Link (issue #138)
         // ─────────────────────────────────────────────

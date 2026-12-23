@@ -151,6 +151,7 @@ namespace PadForge.Tests
                 new[] { "{Binding RemotePlay.StatusLine}", "{Binding RemotePlay.Waiting}", "{Binding RemotePlay.Watching}", "{Binding RemotePlay.Qr}",
                         "{Binding Extras_RemotePlay_Step3,", "{Binding RemotePlay.IsWithoutHttps,", "{Binding RemotePlay.Devices}" },
                 new[] { "{Binding RemotePlayNewController}", "{Binding Extras_RemotePlay_NewControllerNote,",
+                        "{Binding RemotePlayMute}", "{Binding Extras_RemotePlay_MuteNote,",
                         "{Binding WebControllerPort,", "{Binding Extras_RemotePlay_PortNote," } },
             new object[] { "RemoteLink", "Extras_More_RemoteLink",
                 new[] { "{Binding RemoteLinkStatus}", "{Binding RemoteLink.TrustedPeers}", "{Binding RemoteLink.NearbyUnpaired}",

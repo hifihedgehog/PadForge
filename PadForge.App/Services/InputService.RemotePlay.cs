@@ -4,14 +4,15 @@ using PadForge.Engine.Data;
 using PadForge.Engine.RemoteLink;
 using PadForge.Resources.Strings;
 using PadForge.Services.RemotePlay;
+using PadForge.Services.RemotePlay.Sound;
 
 namespace PadForge.Services
 {
     /// <summary>
     /// Remote Play's part of the service: when it is on, the pages the web
     /// controller's listener serves for it, the firewall's opening for its
-    /// picture, the linked PCs that ask to watch, and the virtual controller of
-    /// a device that watches.
+    /// picture, the linked PCs that ask to watch, the virtual controller of a
+    /// device that watches, and the PC's mute while one does.
     /// </summary>
     public partial class InputService
     {
@@ -26,7 +27,12 @@ namespace PadForge.Services
         /// own.</summary>
         internal Action<int> PlayFirewall { get; set; } = port => WebControllerServer.EnsureInboundFirewallRule("PadForge Remote Play", "UDP", port);
 
+        /// <summary>Opens the PC's outputs to mute one. A test gives its
+        /// own.</summary>
+        internal Func<Action, IPcOutputs> PlayOutputs { get; set; } = PcOutputs.Open;
+
         private RemotePlayWeb _play;
+        private PcMute _mute;
         private Task _playFirewallRun = Task.CompletedTask;
 
         /// <summary>Remote Play's page, picture and sound. Making them opens
@@ -42,6 +48,15 @@ namespace PadForge.Services
             }
         }
 
+        /// <summary>Mute This PC While Streaming. Making it opens
+        /// nothing.</summary>
+        internal PcMute Mute => LazyInitializer.EnsureInitialized(ref _mute, () => new PcMute(
+            () => _mainVm.Dashboard.RemotePlayMute && PlaySessions.Entries.Any(e => e.State != RemotePlayState.Waiting),
+            _settingsService?.MutedOutputs ?? new MutedOutputs(() => { }),
+            () => _dispatcher.Invoke(() => _settingsService?.SaveNow() == true),
+            () => Play.Host.PassMute(),
+            news => PlayOutputs(news)));
+
         /// <summary>Whether Remote Play runs: its switch is on and the engine
         /// runs, whose devices its pads are.</summary>
         private bool RemotePlayWanted => _mainVm.Dashboard.EnableRemotePlay && _inputManager != null;
@@ -53,6 +68,7 @@ namespace PadForge.Services
             PlaySessions.Changed -= OnPlaySessionsChanged;
             if (on) PlaySessions.Changed += OnPlaySessionsChanged;
             PlaySessions.On = on;
+            Mute.Follow();
         }
 
         /// <summary>Its switch was turned. Off ends every picture and every
@@ -115,6 +131,7 @@ namespace PadForge.Services
         /// follows.</summary>
         private void OnPlaySessionsChanged(object sender, EventArgs e)
         {
+            Mute.Follow();
             if (Interlocked.Exchange(ref _playControllersQueued, 1) != 0) return;
             _dispatcher.BeginInvoke(new Action(() =>
             {

@@ -697,6 +697,7 @@ namespace PadForge
                      or nameof(DashboardViewModel.WebControllerAccessCode)
                      or nameof(DashboardViewModel.EnableRemotePlay)
                      or nameof(DashboardViewModel.RemotePlayNewController)
+                     or nameof(DashboardViewModel.RemotePlayMute)
                      or nameof(DashboardViewModel.EnableRemoteLink)
                      or nameof(DashboardViewModel.AutoReconnect)
                      or nameof(DashboardViewModel.RemoteLinkPort)
@@ -2709,6 +2710,8 @@ namespace PadForge
 
             // Before any engine takes a touchpad nobody kept again.
             _inputService.GiveBackTouchpadsNobodyKept(startEngine);
+            // What a crash left mute has its sound again, engine or no engine.
+            _inputService.Mute.Follow();
 
             if (startEngine)
             {
@@ -3652,6 +3655,10 @@ namespace PadForge
         /// go back to Windows before the session ends.</summary>
         internal void ReleaseTouchpadsForSessionEnd() => _inputService?.ReleaseTouchpadsNow();
 
+        /// <summary>The same for a PC that is mute because somebody watches
+        /// it.</summary>
+        internal void EndMuteForSessionEnd() => _inputService?.Mute.End();
+
         private async void OnClosing(object sender, System.ComponentModel.CancelEventArgs e)
         {
             if (_shutdownComplete)
@@ -3720,6 +3727,10 @@ namespace PadForge
                 // DevicesPage.IdleDisconnect_LostFocus force-commit pattern).
                 if (System.Windows.Input.Keyboard.FocusedElement is TextBox focusedTb)
                     focusedTb.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+
+                // A PC that is mute for Remote Play has its sound again, before
+                // the save that forgets it.
+                _inputService?.Mute.End();
 
                 // Save settings synchronously (fast, UI-bound data).
                 if (_settingsService.IsDirty)

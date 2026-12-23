@@ -286,10 +286,11 @@ namespace PadForge.Tests
             // The network extras ask, for turning them on.
             Assert.Contains(pages, e => e.ExtraKey == "WebController" && e.Reach == ReachClass.Asks && e.Why == ReachReason.Network);
             // Every setting of Remote Play's page asks or is the user's own. The one
-            // that only adds a virtual controller is as free as Add Controller.
+            // that only adds a virtual controller is as free as Add Controller, and
+            // so is the one that only turns this PC's sound off.
             var play = pages.Where(e => e.Kind == SearchKind.Setting && e.ExtraKey == "RemotePlay").ToList();
             Assert.Contains(play, e => e.Reach == ReachClass.Asks && e.Why == ReachReason.Network);
-            Assert.Equal("Extras_RemotePlay_NewController", Assert.Single(play, e => e.Reach == ReachClass.Free).Label.Key);
+            Assert.Equal(new[] { "Extras_RemotePlay_NewController", "Extras_RemotePlay_Mute" }, play.Where(e => e.Reach == ReachClass.Free).Select(e => e.Label.Key));
         }
 
         [Fact]

@@ -332,6 +332,7 @@ namespace PadForge.ViewModels
             nameof(EnableWebController) or
             nameof(EnableRemotePlay) or
             nameof(RemotePlayNewController) or
+            nameof(RemotePlayMute) or
             nameof(EnableWebControllerPlainHttp) or
             nameof(WebControllerPlainHttpLocalOnly) or
             nameof(EnableRemoteLink) or
@@ -417,6 +418,11 @@ namespace PadForge.ViewModels
                 case nameof(RemotePlayNewController):
                 {
                     RemotePlayNewController = true;
+                    break;
+                }
+                case nameof(RemotePlayMute):
+                {
+                    RemotePlayMute = false;
                     break;
                 }
                 case nameof(EnableWebControllerPlainHttp):

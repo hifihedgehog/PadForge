@@ -19,6 +19,12 @@
   },
   {
     "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_RemotePlayMute_62404",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "RemotePlayMute"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
     "Id": "Reset_DashboardViewModel_EnableWebControllerPlainHttp_1608",
     "Owner": "PadForge.ViewModels.DashboardViewModel",
     "Property": "EnableWebControllerPlainHttp"

@@ -33,8 +33,6 @@ public sealed class LinkTalk
     internal const int EndSends = 40;
     internal static readonly TimeSpan Again = TimeSpan.FromMilliseconds(500);
     internal const int MostWaiting = 32;
-    /// <summary>How often a silence of the input is looked for, as in a stream.</summary>
-    private static readonly TimeSpan InputBeat = TimeSpan.FromMilliseconds(100);
 
     private readonly LinkTalks _talks;
     internal readonly UInt128 Number;
@@ -92,7 +90,9 @@ public sealed class LinkTalk
 
     /// <summary>The other end of that way, on the PC that somebody watches through: what is put in here comes out of
     /// <see cref="Input"/> over there. It takes calls from any thread and never makes them wait. Nothing needs to be repeated for it
-    /// while something is held. It ends with the talk, and then it takes everything and does nothing.</summary>
+    /// while something is held. <see cref="PlayInputKind.ReleaseAll"/> ends what is held at once, and what waits behind a text with it.
+    /// So does the other PC when nobody takes the input there, also when somebody does again by the time it is heard. Of a text
+    /// 32,768 units may wait, and it loses its end beyond that. It ends with the talk, and then it takes everything and does nothing.</summary>
     public IPlayInputOutput InputWay
     {
         get
@@ -126,7 +126,9 @@ public sealed class LinkTalk
     /// Ends the talk and its stream at once. As with a socket, what was said
     /// before still arrives. Behind it the other PC hears that this end is
     /// gone, and closes its own (<see cref="LinkTalkEnd.Lost"/>) unless it
-    /// has done so by then.
+    /// has done so by then. Input that waits in <see cref="InputWay"/> is
+    /// dropped. What was held is up when this returns, also when another
+    /// thread has ended the talk just before.
     /// </summary>
     /// <param name="last">One last message.</param>
     public void End(string last = null)
@@ -143,34 +145,46 @@ public sealed class LinkTalk
     private void Leave(LinkTalkEnd why, byte[] last)
     {
         byte[] next = null;
-        IDisposable stream;
+        bool isFirst;
         lock (_talks.Gate)
         {
-            if (_ended || _over) return;
-            _ended = true;
-            stream = _stream;
-            if (why == LinkTalkEnd.Lost) Forget();
-            if (last != null) _waiting.Enqueue((last, null));
-            if (_gone) Stop();                                         // nobody is there to hear it
-            else next = Next();
+            isFirst = !_ended && !_over;
+            if (isFirst)
+            {
+                _ended = true;
+                if (why == LinkTalkEnd.Lost) Forget();
+                if (last != null) _waiting.Enqueue((last, null));
+                if (_gone) Stop();                                     // nobody is there to hear it
+                else next = Next();
+            }
         }
-        stream?.Dispose();
-        CloseInput();
+        LetGo();
+        if (!isFirst) return;
         TellClosed(why);
         if (next != null) Host.SendTalk(next);
     }
 
-    private void CloseInput()
+    /// <summary>Ends the stream and the input. When this returns, everything that was held is up, whichever thread was first.</summary>
+    private void LetGo()
     {
+        IDisposable stream;
         LinkTalkInput way;
         lock (_talks.Gate)
         {
             _inputTimer?.Dispose();
             _inputTimer = null;
-            way = _inputWay;
+            (stream, way) = (_stream, _inputWay);
         }
+        stream?.Dispose();
         way?.Close();
         _input.Close();
+    }
+
+    /// <summary>Each beat sets the next one. So an output that takes its time holds one thread, and not one more every 100 ms.</summary>
+    private void OnInputBeat()
+    {
+        _input.Tick(Host.Now);
+        lock (_talks.Gate) _inputTimer?.Change(PlayInputReceiver.Beat, Timeout.InfiniteTimeSpan);
     }
 
     /// <summary>One packet of the way for touch, mouse and keyboard, or the answer to one. On the network thread.</summary>
@@ -180,7 +194,7 @@ public sealed class LinkTalk
         lock (_talks.Gate)
         {
             if (_ended || _over) return;
-            if (packet[0] == PlayInputWire.Message) _inputTimer ??= Host.Timers.CreateTimer(_ => _input.Tick(Host.Now), null, InputBeat, InputBeat);
+            if (packet[0] == PlayInputWire.Message) _inputTimer ??= Host.Timers.CreateTimer(_ => OnInputBeat(), null, PlayInputReceiver.Beat, Timeout.InfiniteTimeSpan);
         }
         if (packet[0] == PlayInputWire.Answer) Volatile.Read(ref _inputWay)?.OnAnswer(packet);
         else if (packet[0] == PlayInputWire.Message)
@@ -216,17 +230,13 @@ public sealed class LinkTalk
     /// <summary>The connection or the other PC's end is gone, so nothing more is said. Does nothing when the talk was over.</summary>
     internal void Finish(LinkTalkEnd why)
     {
-        IDisposable stream;
         bool told;
         lock (_talks.Gate)
         {
-            if (_over) return;
-            Stop();
-            stream = _stream;
-            told = _ended;
+            told = _ended || _over;
+            if (!_over) Stop();
         }
-        stream?.Dispose();
-        CloseInput();
+        LetGo();
         if (!told) TellClosed(why);
     }
 

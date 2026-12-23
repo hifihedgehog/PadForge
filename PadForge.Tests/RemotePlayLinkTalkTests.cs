@@ -1,6 +1,7 @@
 using System;
 using System.Buffers.Binary;
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -100,7 +101,7 @@ namespace PadForge.Tests
             public byte[] DataKey => [.. wire.Key];
             public bool IsDirect { get; set; } = true;
             public long Now => wire.Clock.Now.Ticks;
-            public TimeProvider Timers => wire.Clock;
+            public TimeProvider Timers { get; set; } = wire.Clock;
             public int Taken => _taken.Count(t => t);
             public int Attached => _streams.Count(s => s != null);
             public int Kept => Count(Talks, "_talks");
@@ -1815,6 +1816,357 @@ namespace PadForge.Tests
             here.InputWay.Apply(Key('X', true));
             wire.Turn(1);
             Assert.Equal((0, 0, 0), wire.Left);
+        }
+
+        /// <summary>A text is typed while nobody may, or the permission is taken back in the middle of it. A key, a tap and a click wait
+        /// behind it. Nothing of that comes out when the user allows it again, however much later, and what is new does. The answers can
+        /// get lost until then. A tap alone is not repeated for as long as nobody may.</summary>
+        [Theory]
+        [InlineData(false, 40, false)]
+        [InlineData(false, 500, false)]
+        [InlineData(true, 500, false)]
+        [InlineData(false, 500, true)]
+        [InlineData(true, 500, true)]
+        public void WhatWaits_DoesNotOutliveThePermission(bool wasAllowed, int letters, bool losesTheAnswers)
+        {
+            var (wire, there, here, typed) = Through(wasAllowed);
+            var way = there.InputWay;
+            for (int i = 0; i < letters; i++) way.Apply(new PlayInputEvent(PlayInputKind.Character, false, (ushort)('a' + i % 26), 0));
+            way.Apply(Key('W', true));
+            way.Apply(Key('W', false));
+            way.Touch(0, PlayTouchPhase.Down, 5, 5);
+            way.Point(5, 6);
+            way.Apply(new PlayInputEvent(PlayInputKind.ButtonDown, false, 1, 0));
+            wire.Turn(0.052);
+            Assert.InRange(typed.Said.Count, wasAllowed ? 33 : 0, wasAllowed ? 400 : 0);
+            here.Input = null;
+            wire.LosesTalk = (from, m) => losesTheAnswers && from == wire.B;
+            wire.Turn(wasAllowed ? 60 : 1);
+            typed.Said.Clear();
+            here.Input = typed;
+            wire.Turn(0.1);
+            wire.LosesTalk = (_, _) => false;
+            wire.Turn(5);
+            Assert.Empty(typed.Said);
+            int sent = wire.Talk.Count;
+            wire.Turn(60);
+            Assert.Equal(sent, wire.Talk.Count);
+            // The finger that went down meanwhile is none. A new one is.
+            way.Touch(0, PlayTouchPhase.Up, 5, 5);
+            way.Touch(0, PlayTouchPhase.Down, 7, 7);
+            way.Apply(Key('A', true));
+            wire.Turn(0.1);
+            Assert.Equal(["0 Down 7,7", "KeyDown A"], typed.Said);
+
+            here.Input = null;
+            way.Touch(0, PlayTouchPhase.Up, 7, 7);
+            way.Apply(Key('A', false));
+            wire.Turn(1);
+            sent = wire.Talk.Count;
+            wire.Turn(60);
+            Assert.Equal(sent, wire.Talk.Count);
+        }
+
+        /// <summary>The permission is taken away while a long text runs, and given again before anything of the text has met nobody: at
+        /// once, or while the network stands still. The rest of the text and the click behind it do not come out. What is said after
+        /// that does, also a word whose first letter brings the first answer since then.</summary>
+        [Theory]
+        [InlineData(0.04, 0.001, false)]
+        [InlineData(0.1, 0.05, false)]
+        [InlineData(0.005, 2, true)]
+        [InlineData(0.1, 2, true)]
+        public void APermissionGivenAgain_IsNotForTheOldText(double oneWay, double off, bool still)
+        {
+            for (int i = 0; i < 20; i++)
+            {
+                var (wire, there, here, typed) = Through();
+                wire.Seconds = () => oneWay;
+                var way = there.InputWay;
+                for (int n = 0; n < 5000; n++) way.Apply(new PlayInputEvent(PlayInputKind.Character, false, 'a', 0));
+                way.Apply(new PlayInputEvent(PlayInputKind.ButtonDown, false, 1, 0));
+                wire.Turn(0.5 + i * 0.0137);
+                Assert.NotEmpty(typed.Said);
+                here.Input = null;
+                wire.LosesTalk = (_, _) => still;
+                wire.Turn(off);
+                here.Input = typed;
+                typed.Said.Clear();
+                wire.Turn(0.02);
+                wire.LosesTalk = (_, _) => false;
+                wire.Turn(30);
+                Assert.InRange(typed.Said.Count, 0, 64);               // what was on its way
+                Assert.DoesNotContain(typed.Said, s => s.StartsWith("ButtonDown"));
+
+                foreach (int times in new[] { 1, 0, 2 })
+                {
+                    for (int t = 0; t < times; t++) { here.Input = null; here.Input = typed; }
+                    typed.Said.Clear();
+                    foreach (char c in "a word") way.Apply(new PlayInputEvent(PlayInputKind.Character, false, c, 0));
+                    wire.Turn(1);
+                    Assert.Equal("a word", string.Concat(typed.Said.Select(s => s[^1])));
+                }
+            }
+        }
+
+        /// <summary>A character of two units is typed whole or not at all, where a long text is cut and where a capture ends in one.</summary>
+        [Fact]
+        public void NoEndOfAText_CutsACharacterInTwo()
+        {
+            foreach (bool cut in new[] { true, false })
+            {
+                var (wire, there, here, _) = Through(allowed: false);
+                var numbers = new Numbers();
+                here.Input = numbers;
+                wire.Seconds = () => 0.02;
+                for (int i = 0; i < 40_000; i++) there.InputWay.Apply(new PlayInputEvent(PlayInputKind.Character, false, i % 2 == 0 ? (ushort)0xD83D : (ushort)0xDE00, 0));
+                wire.Turn(cut ? 60 : 0.5);
+                there.InputWay.Apply(new PlayInputEvent(PlayInputKind.ReleaseAll, false, 0, 0));
+                wire.Turn(1);
+                Assert.InRange(numbers.Said.Count, cut ? 32_768 : 100, cut ? 32_768 : 1000);
+                Assert.Equal(0xDE00, numbers.Said[^1]);
+            }
+        }
+
+        /// <summary>The page is left while a long text is on its way, W is held, and a tap waits behind the text. W goes up at once, and
+        /// what waited is gone.</summary>
+        [Fact]
+        public void TheEndOfACapture_DoesNotWaitBehindAText()
+        {
+            var (wire, there, _, typed) = Through();
+            wire.Seconds = () => 0.04;
+            var way = there.InputWay;
+            way.Apply(Key('W', true));
+            wire.Turn(0.2);
+            for (int i = 0; i < 5000; i++) way.Apply(new PlayInputEvent(PlayInputKind.Character, false, 'a', 0));
+            way.Apply(Key('W', false));
+            way.Touch(0, PlayTouchPhase.Down, 5, 5);
+            way.Touch(0, PlayTouchPhase.Up, 5, 5);
+            wire.Turn(0.3);
+            Assert.DoesNotContain("KeyUp W", typed.Said);
+            way.Apply(new PlayInputEvent(PlayInputKind.ReleaseAll, false, 0, 0));
+            wire.Turn(0.1);
+            Assert.Equal("KeyUp W", typed.Said[^1]);
+            Assert.InRange(typed.Said.Count, 40, 200);
+            int said = typed.Said.Count;
+            wire.Turn(5);
+            Assert.Equal(said, typed.Said.Count);
+            way.Apply(Key('A', true));
+            wire.Turn(0.1);
+            Assert.Equal("KeyDown A", typed.Said[^1]);
+        }
+
+        /// <summary>A text that is longer than may wait loses its end and has no hole. Enter behind it and the next text arrive.</summary>
+        [Fact]
+        public void TooLongAText_LosesItsEnd()
+        {
+            var (wire, there, here, _) = Through(allowed: false);
+            var numbers = new Numbers();
+            here.Input = numbers;
+            var way = there.InputWay;
+            void Say(int from, int to) { for (int i = from; i < to; i++) way.Apply(new PlayInputEvent(PlayInputKind.Character, false, (ushort)i, 0)); }
+            Say(1, 40_000);
+            for (int i = 0; i < 100; i++) { wire.Turn(0.02); Say(40_000 + i, 40_001 + i); }                       // there is room again
+            way.Apply(Key('W', true));
+            wire.Turn(30);
+            int came = numbers.Said.Count - 1;
+            Assert.InRange(came, 32_768, 32_769);
+            Assert.Equal(Enumerable.Range(1, came).Append('W'), numbers.Said);
+            Say(50_000, 50_010);
+            wire.Turn(1);
+            Assert.Equal(Enumerable.Range(50_000, 10), numbers.Said.Skip(came + 1));
+        }
+
+        /// <summary>It notes the code of each event.</summary>
+        private sealed class Numbers : IPlayInputOutput
+        {
+            public readonly List<int> Said = new();
+            public void Move(int x, int y) { }
+            public void Point(int x, int y) { }
+            public void Touch(ReadOnlySpan<PlayTouch> touches) { }
+            public void Apply(in PlayInputEvent input) => Said.Add(input.Code);
+        }
+
+        /// <summary>The way stands still, and behind a text the mouse goes on. What waits has a limit, and at it the capture is over: W goes
+        /// up over there although its up was among what waited.</summary>
+        [Fact]
+        public void WhatWaitsBehindAText_HasALimit()
+        {
+            var (wire, there, _, typed) = Through();
+            var way = there.InputWay;
+            way.Apply(Key('W', true));
+            wire.Turn(0.2);
+            wire.LosesTalk = (_, _) => true;
+            for (int i = 0; i < 40; i++) way.Apply(new PlayInputEvent(PlayInputKind.Character, false, 'a', 0));
+            way.Apply(Key('W', false));
+            int most = 0;
+            for (int i = 0; i < 200_000; i++)
+            {
+                way.Move(1, 0);
+                most = Math.Max(most, Count(way, "_later"));
+            }
+            Assert.InRange(most, 32_768, 65_536);
+            wire.LosesTalk = (_, _) => false;
+            wire.Turn(1);
+            Assert.Contains("KeyUp W", typed.Said);
+            Assert.InRange(typed.Said.Count(s => s == "Character a"), 0, 33);
+            int sent = wire.Talk.Count;
+            wire.Turn(60);
+            Assert.Equal(sent, wire.Talk.Count);                       // nothing is held any more
+        }
+
+        /// <summary>1,000 letters go in parts of up to 32, and not in 1,000 messages. Letters that are typed one by one go one by one.</summary>
+        [Theory]
+        [InlineData(0.005, 160)]
+        [InlineData(0.04, 330)]
+        public void AText_CostsAMessageForEachPart(double oneWay, int most)
+        {
+            var (wire, there, _, typed) = Through();
+            wire.Seconds = () => oneWay;
+            int sent = wire.Talk.Count;
+            for (int i = 0; i < 1000; i++) there.InputWay.Apply(new PlayInputEvent(PlayInputKind.Character, false, (ushort)('a' + i % 26), 0));
+            wire.Turn(4);
+            Assert.Equal(string.Concat(Enumerable.Range(0, 1000).Select(i => (char)('a' + i % 26))), string.Concat(typed.Said.Select(s => s[^1])));
+            Assert.InRange(wire.Talk.Count - sent, 2 * 1000 / 32, most);
+            for (int i = 0; i < 5; i++)
+            {
+                there.InputWay.Apply(new PlayInputEvent(PlayInputKind.Character, false, 'z', 0));
+                wire.Turn(oneWay + 0.001);
+                Assert.Equal(1001 + i, typed.Said.Count);
+                wire.Turn(0.5);
+            }
+        }
+
+        /// <summary>Each capture's first motion is one, also after an end by the page and after one because nobody heard.</summary>
+        [Fact]
+        public void TheFirstMotionOfACapture_Arrives()
+        {
+            var (wire, there, _, typed) = Through();
+            var way = there.InputWay;
+            void Move(int x, int y) { way.Move(x, y); wire.Turn(0.05); }
+            Move(1, 1);
+            way.Apply(new PlayInputEvent(PlayInputKind.ReleaseAll, false, 0, 0));
+            wire.Turn(0.05);
+            Move(300, -200);
+            Move(5, 5);
+            Assert.Equal(["1,1", "300,-200", "5,5"], typed.Said);
+            wire.LosesTalk = (_, _) => true;
+            for (int i = 0; i < 70; i++) way.Apply(Key('W', true));
+            way.Move(1000, 0);                                         // the capture is over, and this is a part of it
+            wire.LosesTalk = (_, _) => false;
+            wire.Turn(0.5);
+            typed.Said.Clear();
+            Move(7, 0);
+            Assert.Equal(["7,0"], typed.Said);
+        }
+
+        // ─────────────────────────────────────────────
+        //  An output that takes its time
+        // ─────────────────────────────────────────────
+
+        /// <summary>An output whose calls wait until the test lets them go on.</summary>
+        private sealed class Slow(PlayInputKind at) : IPlayInputOutput
+        {
+            public readonly ManualResetEventSlim Reached = new(), GoesOn = new();
+            public readonly ConcurrentQueue<PlayInputKind> Done = new();
+            public void Move(int x, int y) { }
+            public void Point(int x, int y) { }
+            public void Touch(ReadOnlySpan<PlayTouch> touches) { }
+            public void Apply(in PlayInputEvent input)
+            {
+                if (input.Kind == at)
+                {
+                    Reached.Set();
+                    Assert.True(GoesOn.Wait(20_000));
+                }
+                Done.Enqueue(input.Kind);
+            }
+        }
+
+        /// <summary>Real timers, and how many of their calls ran at once at most.</summary>
+        private sealed class Counted : TimeProvider
+        {
+            private int _running;
+            public int Most, Calls;
+            public override ITimer CreateTimer(TimerCallback callback, object state, TimeSpan dueTime, TimeSpan period) => System.CreateTimer(s =>
+            {
+                Interlocked.Increment(ref Calls);
+                int running = Interlocked.Increment(ref _running);
+                for (int most = Volatile.Read(ref Most); running > most;) most = Interlocked.CompareExchange(ref Most, running, most);
+                try { callback(s); }
+                finally { Interlocked.Decrement(ref _running); }
+            }, state, dueTime, period);
+        }
+
+        /// <summary>One call of the output takes a second. The timer that looks for a silence waits for it with one thread, and not with
+        /// one more for each beat. Afterward it beats on.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task ASlowOutput_HoldsOneThread(bool stream)
+        {
+            var timers = new Counted();
+            var slow = new Slow(PlayInputKind.KeyDown);
+            Wire wire;
+            Action press;
+            if (stream)
+            {
+                (wire, var watcher, var screen) = Both();
+                screen.Instead = _ => "{\"type\":\"waiting\"}";
+                wire.Turn(0.5);
+                wire.B.Timers = timers;
+                screen.Allow();
+                wire.Turn(0.2);
+                screen.Stream.Input = slow;
+                press = () => watcher.Watch.Input.Event(Key('W', true), 0, 0, wire.A.Now);
+            }
+            else
+            {
+                (wire, var there, var here, _) = Through(allowed: false);
+                wire.B.Timers = timers;
+                here.Input = slow;
+                press = () => there.InputWay.Apply(Key('W', true));
+            }
+            press();
+            var network = Task.Run(() => wire.Turn(0.02));
+            Assert.True(slow.Reached.Wait(20_000));
+            await Task.Delay(1000);
+            Assert.Equal(1, Volatile.Read(ref timers.Most));
+            int calls = Volatile.Read(ref timers.Calls);
+            slow.GoesOn.Set();
+            await network.WaitAsync(TimeSpan.FromSeconds(20));
+            for (int i = 0; i < 200 && Volatile.Read(ref timers.Calls) < calls + 3; i++) await Task.Delay(50);
+            Assert.InRange(Volatile.Read(ref timers.Calls), calls + 3, int.MaxValue);
+            wire.Drop();
+        }
+
+        /// <summary>Two threads end the same thing at once, as a user who stops the picture while the talk ends. Whichever returns
+        /// first, everything that was held is up by then.</summary>
+        [Theory]
+        [InlineData("the stream twice")]
+        [InlineData("the talk twice")]
+        [InlineData("the stream and the talk")]
+        [InlineData("the talk and the connection")]
+        public async Task ASecondEnd_WaitsForTheFirst(string what)
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(0.5);
+            var slow = new Slow(PlayInputKind.KeyUp);
+            screen.Stream.Input = slow;
+            foreach (char key in "WAD") watcher.Watch.Input.Event(Key(key, true), 0, 0, wire.A.Now);
+            wire.Turn(0.1);
+            Assert.Equal(3, slow.Done.Count);
+            var (stream, talk) = (screen.Stream, screen.Talk);
+            Action first = what.StartsWith("the stream") ? stream.Dispose : () => talk.End();
+            Action second = what switch { "the stream twice" => stream.Dispose, "the talk and the connection" => wire.B.Talks.Close, _ => () => talk.End() };
+            var one = Task.Run(first);
+            Assert.True(slow.Reached.Wait(20_000));
+            int doneAtTheSecond = 0;
+            var two = Task.Run(() => { second(); doneAtTheSecond = slow.Done.Count; });
+            await Task.WhenAny(two, Task.Delay(300));
+            Assert.False(two.IsCompleted);
+            slow.GoesOn.Set();
+            await Task.WhenAll(one, two).WaitAsync(TimeSpan.FromSeconds(20));
+            Assert.Equal(6, doneAtTheSecond);
         }
 
         /// <summary>The bytes come from another PC: packets of no kind, of another length and for no talk.</summary>

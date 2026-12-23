@@ -294,7 +294,6 @@ namespace PadForge.Tests
             Assert.Equal((1000, 2000), pair.Notes.At);
             pair.Event(Button(1, true));
             Assert.Equal(((3000, 4000), 2, "1+"), (pair.Notes.At, pair.Notes.Points, pair.Notes.Said));
-            pair.Event(Button(1, false));
             pair.Turn(Second);
             Assert.Equal(2, pair.Notes.Points);                        // what stands still is not put there again
             pair.Event(Button(1, true));
@@ -305,6 +304,222 @@ namespace PadForge.Tests
             pair.Dead = false;
             pair.Event(KeyDown('E'));
             Assert.Equal((7, 8), pair.Notes.At);
+        }
+
+        /// <summary>A button that goes up and a wheel happen at the pointer's place too, also when somebody at the other PC has moved the
+        /// pointer since. A key and a character go where the keyboard's focus is, and leave the pointer alone.</summary>
+        [Fact]
+        public void AWheelAndAnUp_HitTheirPlace()
+        {
+            var pair = new Pair();
+            pair.Sender.Point(1000, 2000, pair.Now);
+            pair.Event(Button(1, true));
+            foreach (var input in new[] { Button(1, false), new PlayInputEvent(PlayInputKind.Wheel, false, 120, 0), new PlayInputEvent(PlayInputKind.WheelSideways, false, 120, 0) })
+            {
+                pair.Notes.Move(50, 60);                               // the user of the other PC
+                pair.Event(input);
+                Assert.Equal((1000, 2000), pair.Notes.At);
+            }
+            foreach (var input in new[] { KeyDown('W'), KeyDown('W'), KeyUp('W'), new PlayInputEvent(PlayInputKind.Character, false, 'a', 0) })
+            {
+                pair.Notes.Move(50, 60);
+                pair.Event(input);
+                Assert.Null(pair.Notes.At);
+            }
+        }
+
+        /// <summary>A program gives its own pointer, and its raw mouse totals go on meanwhile. The place holds until the program says
+        /// that the mouse moved the pointer, and what the mouse did before that moves nothing.</summary>
+        [Fact]
+        public void APlace_HoldsAgainstTheTotalsOfAnEvent()
+        {
+            var pair = new Pair();
+            pair.Event(KeyDown('W'), 100, 100);
+            pair.Sender.Point(50000, 1000, pair.Now += 5 * Ms);
+            pair.Event(Button(1, true), 500, 300);
+            pair.Event(Button(1, false), 600, 300);
+            pair.Turn(100 * Ms);
+            Assert.Equal((0, 0, (50000, 1000)), (pair.Notes.X, pair.Notes.Y, pair.Notes.At));
+            pair.Sender.Motion(603, 304, pair.Now += 5 * Ms);
+            Assert.Equal((3, 4, ((int, int)?)null), (pair.Notes.X, pair.Notes.Y, pair.Notes.At));
+        }
+
+        /// <summary>The pointer is put at a place and the mouse moves it on from there. The place waits for its turn to be sent, or the
+        /// message with it gets lost. The motion counts from it all the same.</summary>
+        [Theory]
+        [InlineData(1, false)]
+        [InlineData(5, true)]
+        public void APlaceTheOtherPcNeverGot_IsNotLost(int after, bool lost)
+        {
+            var pair = new Pair();
+            pair.Sender.Motion(0, 0, pair.Now);
+            pair.Sender.Point(100, 100, pair.Now += 5 * Ms);
+            Assert.Equal((100, 100), pair.Notes.At);
+            pair.Dead = lost;
+            pair.Sender.Point(5000, 6000, pair.Now += Ms);
+            pair.Turn(lost ? 5 * Ms : 0);
+            pair.Dead = false;
+            pair.Notes.Points = 0;
+            var before = (pair.Notes.X, pair.Notes.Y);
+            pair.Sender.Motion(3, 0, pair.Now += after * Ms);
+            pair.Turn(100 * Ms);
+            Assert.Equal((1, before.X + 3, before.Y), (pair.Notes.Points, pair.Notes.X, pair.Notes.Y));
+            pair.Turn(Second);
+            pair.Messages.Clear();
+            pair.Turn(Second);
+            Assert.Empty(pair.Messages);
+        }
+
+        /// <summary>The list is full when the mouse leaves a place. The end of the capture has the place with it, and lets go of W.</summary>
+        [Fact]
+        public void AFullList_KeepsThePlace()
+        {
+            var pair = new Pair();
+            pair.Event(KeyDown('W'));
+            pair.Dead = true;
+            pair.Sender.Point(5000, 6000, pair.Now += Ms);
+            for (int i = 0; i < 63; i++) Assert.True(pair.Event(KeyDown('W')));
+            pair.Sender.Motion(3, 0, pair.Now += Ms);
+            pair.Dead = false;
+            pair.Turn(100 * Ms);
+            Assert.Equal((0, (5000, 6000)), (pair.Notes.X, pair.Notes.At));
+            Assert.Empty(pair.Notes.Down);
+            Assert.True(pair.Event(KeyDown('W'), 9, 9));               // the next capture
+        }
+
+        /// <summary>The mouse moves and then the pointer is put at a place. The motion got lost, or is still waiting. It does not come
+        /// after the place.</summary>
+        [Fact]
+        public void MotionBeforeAPlace_IsNotMadeAfterIt()
+        {
+            foreach (string then in new[] { "a click and a motion", "the end of the capture" })
+            {
+                var pair = new Pair();
+                pair.Sender.Motion(0, 0, pair.Now);
+                pair.Sender.Motion(40, 0, pair.Now += 5 * Ms);
+                pair.Dead = true;
+                pair.Sender.Motion(50, 0, pair.Now += 5 * Ms);
+                pair.Sender.Point(500, 600, pair.Now += 5 * Ms);
+                if (then == "the end of the capture")
+                {
+                    pair.Dead = false;
+                    pair.Event(s_releaseAll, 50);
+                    pair.Turn(100 * Ms);
+                    Assert.Equal((40, (500, 600)), (pair.Notes.X, pair.Notes.At));
+                    continue;
+                }
+                pair.Event(Button(1, true), 50);
+                pair.Dead = false;
+                pair.Sender.Motion(53, 0, pair.Now += 5 * Ms);
+                pair.Turn(100 * Ms);
+                Assert.Equal(("1+", 43), (pair.Notes.Said, pair.Notes.X));
+            }
+        }
+
+        /// <summary>The PC that plays was busy for longer than a silence may last, and the other PC spoke all the time. Its timer runs
+        /// before the messages that wait are read. The finger and W stay down. When the other PC is really gone, they go up.</summary>
+        [Theory]
+        [InlineData(450)]
+        [InlineData(600)]
+        [InlineData(5000)]
+        public void APcThatWasBusy_LetsGoOfNothing(int busy)
+        {
+            var pair = new Pair();
+            pair.Sender.Touch(0, PlayTouchPhase.Down, 7, 8, pair.Now);
+            pair.Event(KeyDown('W'));
+            pair.Turn(190 * Ms);
+            pair.Still = true;
+            for (int i = 0; i < busy; i += 5) pair.Sender.Tick(pair.Now += 5 * Ms);
+            pair.Receiver.Tick(pair.Now);
+            pair.Still = false;
+            pair.Turn(Second);
+            Assert.Equal(("0+7,8", "W+"), (pair.Notes.Touched, pair.Notes.Said));
+            pair.Dead = true;
+            pair.Turn(700 * Ms);
+            Assert.Equal(("0+7,8 0x7,8", "W+ W-"), (pair.Notes.Touched, pair.Notes.Said));
+        }
+
+        /// <summary>A is held on a keyboard, and a program on the same PC types A and gives every key one scan code. A program that knows
+        /// keys by their place would keep the first one down.</summary>
+        [Fact]
+        public void AnotherScanCode_LetsGoOfTheFirstOne()
+        {
+            PlayInputEvent keys = Key(true, 'A', 0x1E), program = Key(true, 'A', 0x45);
+            var pair = new Pair();
+            foreach (var input in new[] { keys, keys, program, program, program with { Kind = PlayInputKind.KeyUp }, keys with { Kind = PlayInputKind.KeyUp } }) pair.Event(input);
+            Assert.Equal([keys, keys, keys with { Kind = PlayInputKind.KeyUp }, program, program, program with { Kind = PlayInputKind.KeyUp }], pair.Notes.Events.Select(e => e.Input));
+            pair.HoldsNothing();
+        }
+
+        /// <summary>One program holds the number pad's 8, which it knows by its place alone. The up of another one's arrow comes without the
+        /// E0 flag of its down, or its down came before the capture. The 8 stays down.</summary>
+        [Theory]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        [InlineData(false, false)]
+        public void AnArrowsUp_LeavesTheNumberPadAlone(bool wasDown, bool upExtended)
+        {
+            var eight = Key(true, 0, 0x48);
+            var pair = new Pair();
+            if (wasDown) pair.Event(Key(true, 0x26, 0x48, true));
+            pair.Event(eight);
+            pair.Event(Key(false, 0x26, 0x48, upExtended));
+            Assert.Equal(Notes.Listed(eight), Assert.Single(pair.Notes.Down));
+            pair.Event(eight with { Kind = PlayInputKind.KeyUp });
+            Assert.Empty(pair.Notes.Down);
+            pair.HoldsNothing();
+        }
+
+        /// <summary>The numbers of an event whose kind this version does not know can be anything. The pointer stays where it is.</summary>
+        [Theory]
+        [InlineData(0)]
+        [InlineData(13)]
+        [InlineData(200)]
+        public void AKindOfALaterVersion_MovesNothing(int kind)
+        {
+            var pair = new Pair();
+            pair.Sender.Point(10, 20, pair.Now);
+            pair.Dead = true;
+            pair.Event(Button(1, true));
+            pair.Event(KeyDown('W'));
+            pair.Dead = false;
+            foreach (int flags in new[] { 0, 2 })
+            {
+                var m = pair.Messages[^1].ToArray();
+                (m[18], m[19]) = ((byte)kind, (byte)flags);
+                BinaryPrimitives.WriteInt32LittleEndian(m.AsSpan(24), 777);
+                m[6] = (byte)(1 + flags);                              // the second time its two events are the next ones
+                pair.Notes.Points = 0;
+                Assert.True(pair.Receiver.OnMessage(m, pair.Now, new byte[PlayInputWire.AnswerSize]));
+                Assert.Equal((0, 0), (pair.Notes.X, pair.Notes.Points));
+            }
+            Assert.Equal("W+ W+", pair.Notes.Said);
+        }
+
+        /// <summary>Events that nobody takes are answered with a mark. It stays until the other PC has heard it, also when somebody
+        /// takes the events by then. A sender at a stream does not count the first kind, and its capture ends (<see cref="WithoutPermission_TheCaptureEnds"/>).</summary>
+        [Fact]
+        public void WithoutPermission_TheAnswerSaysSo()
+        {
+            var pair = new Pair(allowed: false) { Dead = true };
+            var answer = new byte[PlayInputWire.AnswerSize];
+            pair.Event(KeyDown('A'));
+            pair.Event(KeyUp('A'));
+            Assert.True(pair.Receiver.OnMessage(pair.Messages[^1], pair.Now, answer));
+            Assert.Equal(new byte[] { 2, 1, 3, 0, 0, 0 }, answer);
+            pair.Receiver.Output = pair.Notes;
+            pair.Event(KeyDown('B'));
+            Assert.True(pair.Receiver.OnMessage(pair.Messages[^1], pair.Now, answer));
+            Assert.Equal(new byte[] { 2, 2, 4, 0, 0, 0 }, answer);
+            pair.Dead = false;
+            pair.Turn(100 * Ms);
+            Assert.Equal((0, "B+"), (pair.Sender.Unheard, pair.Notes.Said));
+            pair.Dead = true;
+            pair.Event(KeyUp('B'));
+            Assert.True(pair.Receiver.OnMessage(pair.Messages[^1], pair.Now, answer));
+            Assert.Equal(new byte[] { 2, 0, 5, 0, 0, 0 }, answer);
+            pair.Receiver.Output = null;
+            Assert.False(pair.Receiver.OnMessage(pair.Messages[0].AsSpan(0, 18), pair.Now, answer));                // no event, no answer
         }
 
         /// <summary>A program captures the mouse, gives it back, and captures it again. The motion counts from the pointer's place on, and
@@ -769,6 +984,9 @@ namespace PadForge.Tests
         [InlineData(0, 0x35, false, 0, 0x35, true)]                    // the slash, and the one of the number pad
         [InlineData(0, 0x1E, false, 0, 0x1F, false)]                   // A and S
         [InlineData(0, 0x1E, false, 0x1E, 0x1E, false)]                // and a virtual key with the number of a place
+        [InlineData(0, 0x48, false, 0x68, 0x48, false)]                // the number pad's 8 of two programs: one knows its place alone
+        [InlineData(0, 0x48, false, 0x26, 0x48, false)]                // the same without NumLock
+        [InlineData(0, 0x48, false, 0x26, 0x48, true)]                 // the number pad's 8 of the one, and the arrow of the other
         public void TwoKeysThatShareACode_AreTwo(int code, int scan, bool extended, int otherCode, int otherScan, bool otherExtended)
         {
             foreach (bool firstGoesFirst in new[] { true, false })

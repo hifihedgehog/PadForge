@@ -16,6 +16,8 @@ public enum PlayInputKind : byte
     /// <summary>Between the two halves alone. A program says them with <see cref="PlayInputSender.Touch"/> and hears them in
     /// <see cref="IPlayInputOutput.Touch"/>.</summary>
     TouchDown = 9, TouchUp = 10, TouchCancel = 11,
+    /// <summary>Between the two halves alone: the pointer changes from a place to motion, or back.</summary>
+    Turns = 12,
 }
 
 /// <param name="Extended">The key's E0 flag.</param>
@@ -24,12 +26,13 @@ public enum PlayInputKind : byte
 /// <param name="Scan">A key's scan code, which is its place. 0 for a key that has a virtual key alone.</param>
 public readonly record struct PlayInputEvent(PlayInputKind Kind, bool Extended, ushort Code, ushort Scan)
 {
-    /// <summary>One number for a key or a button, for the lists of what is held. A key of the number pad is known by its place: with NumLock on
-    /// it goes down as 8, and comes up as an arrow when Shift was pressed meanwhile. The other keys are known by their virtual key,
-    /// because a program that types may give all of them one scan code. Ctrl makes Pause of NumLock and Break of ScrollLock. A key
-    /// without a virtual key has its place alone, with the E0 flag as a part of it.</summary>
+    /// <summary>One number for a key or a button, for the lists of what is held. A key of the number pad that has a virtual key is known by
+    /// its place: with NumLock on it goes down as 8, and comes up as an arrow when Shift was pressed meanwhile. The other keys are known
+    /// by their virtual key, because a program that types may give all of them one scan code. Ctrl makes Pause of NumLock and Break of
+    /// ScrollLock. A key without a virtual key has its place alone, with the E0 flag as a part of it. It is never the same key as one
+    /// with a virtual key, on the number pad either: two programs say them, and the up of the one is not the up of the other.</summary>
     internal int Identity => Kind is PlayInputKind.ButtonDown or PlayInputKind.ButtonUp ? 0x10000 | Code
-        : !Extended && (Scan & 0x7F) is >= 0x47 and <= 0x53 ? 0x20000 | Scan & 0x7F
+        : !Extended && Code != 0 && (Scan & 0x7F) is >= 0x47 and <= 0x53 ? 0x20000 | Scan & 0x7F
         : (Extended ? 0x40000 : 0) | (Code == 0 ? 0x80000 | Scan & 0x7F : Code switch { 0x13 => 0x90, 0x03 => 0x91, _ => Code });
 
     /// <summary>The number an up's key has in such a list. Its E0 flag may be another one than the down's: Print Screen has none while
@@ -51,7 +54,8 @@ public interface IPlayInputOutput
 {
     /// <summary>Moves the pointer by that many counts of the mouse.</summary>
     void Move(int x, int y);
-    /// <summary>Puts the pointer at a place. It comes in front of a button or a key that was pressed there.</summary>
+    /// <summary>Puts the pointer at a place. It comes in front of every button and wheel that was used there, also when the pointer was
+    /// put there before, and in front of a key when the place is new.</summary>
     void Point(int x, int y);
     /// <summary>One event. An up has the codes its down had, whatever they are on the other PC by then. A key with the code 0 is the
     /// one that this PC's keyboard layout has at that place.</summary>
@@ -78,7 +82,14 @@ public interface IPlayInputOutput
 /// The flags of an event: 1 for a key with the E0 flag, and 2 when its x and y are the pointer's place. Without the 2 they are the
 /// motion so far. The x and y of a finger are its own place, and its number is the code.
 ///
-/// The answer: 2, 0, and u32 the number of the event the streaming PC waits for.
+/// The event <see cref="PlayInputKind.Turns"/> with the 2 has the place that the mouse leaves. Without the 2 a place comes after it, and
+/// the motion up to its x and y moves nothing any more.
+///
+/// The answer:
+///   [0]       2
+///   [1]       its two low bits: 0, or 1 when nobody takes the events, or 2 when somebody does by now and some of these came before that.
+///             Above them, how often the permission was taken away, modulo 64
+///   [2..5]    u32 the number of the event the streaming PC waits for
 ///
 /// Every message carries all events that were not heard yet. So the next one
 /// that arrives makes up for all that were lost, and nothing waits for order.
@@ -94,6 +105,7 @@ internal static class PlayInputWire
     public const int MostPlaces = PlayTouch.MostFingers + 1;
     public const byte Pointer = 255;
     public const byte IsExtended = 1, IsAtAPlace = 2;
+    public const byte NobodyTakes = 1, NobodyTook = 2, Mark = 3;
 }
 
 /// <summary>
@@ -124,8 +136,11 @@ public sealed class PlayInputSender
     /// <summary>Where the fingers are that are down.</summary>
     private readonly (int X, int Y)?[] _fingers = new (int, int)?[PlayTouch.MostFingers];
     private bool _moved;                                               // something has, since the last message
+    private bool _untold;                                              // the mouse has, since the last event that says how far
+    private bool _together, _waits;                                    // see Together
     private int _again = s_again.Length;
     private long _sentAt = long.MinValue / 2;
+    private int? _takenAway;                                           // how often, as the last answer said
     private bool _closed;
 
     /// <param name="send">Sends one plain packet in the stream.</param>
@@ -143,8 +158,13 @@ public sealed class PlayInputSender
         lock (_gate)
         {
             if (IsOver) return false;
+            if (_pointer is { } at)
+            {
+                _zero = (unchecked(x - _x), unchecked(y - _y));        // the place holds until Motion says otherwise
+                return Say(input, true, at.X, at.Y, now);
+            }
             Stands(x, y);
-            return _pointer is { } at ? Say(input, true, at.X, at.Y, now) : Say(input, false, _x, _y, now);
+            return Say(input, false, _x, _y, now);
         }
     }
 
@@ -184,7 +204,8 @@ public sealed class PlayInputSender
     }
 
     /// <summary>The pointer is at a place in the picture, for a program that shows its own and does not capture the mouse. It stays the
-    /// place until <see cref="Motion"/> has moved the pointer from there. Goes out as a motion does.</summary>
+    /// place until <see cref="Motion"/> has moved the pointer from there. The totals of an <see cref="Event"/> meanwhile say where they
+    /// stand and move nothing. Goes out as a motion does.</summary>
     /// <param name="x">0 to 65535 from the picture's left edge to its right one.</param>
     /// <param name="y">The same from the top down.</param>
     /// <param name="now">The media clock's time.</param>
@@ -194,6 +215,9 @@ public sealed class PlayInputSender
         lock (_gate)
         {
             if (IsOver || _pointer == at) return;
+            // An event at a place does not say how far the mouse had come. What the other PC has not heard of that would move the pointer
+            // from the new place later on.
+            if (_untold && !Add(new PlayInputEvent(PlayInputKind.Turns, false, 0, 0), false, _x, _y)) { Send(now); return; }
             _pointer = at;
             _moved = true;
             SendMotion(now);
@@ -202,6 +226,18 @@ public sealed class PlayInputSender
 
     /// <summary>How many events the other PC has not heard yet. At 64 the capture is over.</summary>
     public int Unheard { get { lock (_gate) return _unheard.Count; } }
+
+    /// <summary>What these calls say goes out in one message.</summary>
+    internal void Together(Action calls, long now)
+    {
+        lock (_gate)
+        {
+            _together = true;
+            try { calls(); }
+            finally { _together = false; }
+            if (_waits) Send(now);
+        }
+    }
 
     /// <summary>With a full list the capture is over. What still comes from it would count for the next one.</summary>
     private bool IsOver => _closed || _unheard.Count == PlayInputWire.MostEvents;
@@ -224,10 +260,11 @@ public sealed class PlayInputSender
         {
             _held.Clear();
             Array.Clear(_fingers);
+            if (!fits) (isAtAPlace, x, y) = _pointer is { } at ? (true, at.X, at.Y) : (false, _x, _y);
             (_zero, _pointer) = (null, null);                          // what the mouse does until the next capture stays here
-            if (!fits) (isAtAPlace, x, y) = (false, _x, _y);
         }
         _unheard.Add((said, isAtAPlace, x, y));
+        if (!isAtAPlace && said.Kind is not (PlayInputKind.TouchDown or PlayInputKind.TouchUp or PlayInputKind.TouchCancel)) _untold = false;
         _again = 0;
         return fits;
     }
@@ -241,8 +278,8 @@ public sealed class PlayInputSender
         lock (_gate)
         {
             if (IsOver) return;
-            Stands(x, y);
-            SendMotion(now);
+            if (Stands(x, y)) SendMotion(now);
+            else Send(now);
         }
     }
 
@@ -267,31 +304,44 @@ public sealed class PlayInputSender
         }
     }
 
-    /// <summary>The other PC's answer: it has every event before this number.</summary>
-    internal void OnAnswer(ReadOnlySpan<byte> m)
+    /// <summary>The other PC's answer: it has every event before this number. True when some of those that were not heard before met
+    /// nobody who takes them.</summary>
+    /// <param name="alsoNotTaken">Events that nobody takes count as heard. Otherwise they stay unheard, and end the capture.</param>
+    /// <param name="goesOn">What comes next was said before the last answer came. Then it is true as well when the permission was taken
+    /// away since that answer, also when somebody has it again.</param>
+    internal bool OnAnswer(ReadOnlySpan<byte> m, bool alsoNotTaken = false, bool goesOn = false)
     {
-        if (m.Length != PlayInputWire.AnswerSize) return;
+        if (m.Length != PlayInputWire.AnswerSize) return false;
+        int mark = m[1] & PlayInputWire.Mark, takenAway = m[1] & ~PlayInputWire.Mark;
+        if (mark == PlayInputWire.NobodyTakes && !alsoNotTaken) return false;
         uint next = BinaryPrimitives.ReadUInt32LittleEndian(m[2..]);
         lock (_gate)
         {
             int heard = (int)(next - _first);
-            if (heard <= 0 || heard > _unheard.Count) return;
+            if (heard <= 0 || heard > _unheard.Count) return false;
             _unheard.RemoveRange(0, heard);
             _first = next;
+            bool isAnother = _takenAway is { } before && before != takenAway;
+            _takenAway = takenAway;
+            return mark != 0 || goesOn && isAnother;
         }
     }
 
     /// <summary>Nothing is sent once this has returned.</summary>
     internal void Close() { lock (_gate) _closed = true; }
 
-    private void Stands(int x, int y)
+    /// <summary>The mouse has come so far. False when that found the list full, so that the capture is over.</summary>
+    private bool Stands(int x, int y)
     {
         var (zeroX, zeroY) = _zero ??= (unchecked(x - _x), unchecked(y - _y));
         (x, y) = (unchecked(x - zeroX), unchecked(y - zeroY));
-        if (x == _x && y == _y) return;
+        if (x == _x && y == _y) return true;
+        // The motion counts from the place that the mouse leaves. The message that had the place may be lost.
+        if (_pointer is { } left && !Add(new PlayInputEvent(PlayInputKind.Turns, false, 0, 0), true, left.X, left.Y)) return false;
         (_x, _y) = (x, y);
         _pointer = null;
-        _moved = true;
+        _moved = _untold = true;
+        return true;
     }
 
     private bool SendMotion(long now)
@@ -304,6 +354,8 @@ public sealed class PlayInputSender
 
     private void Send(long now)
     {
+        _waits = _together;
+        if (_together) return;
         var b = _message.AsSpan();
         b[0] = PlayInputWire.Message;
         b[1] = 0;
@@ -346,6 +398,9 @@ internal sealed class PlayInputReceiver
 {
     /// <summary>After so long without a message, nothing stays held: the way is gone, and the user cannot let go of a key any more.</summary>
     private const long MostSilent = 500 * MediaClock.Millisecond;
+    /// <summary>How often <see cref="Tick"/> is called, and the most that one call counts for. A PC that was busy misses calls as it
+    /// misses messages. A comparison of times would take that for silence, before the messages that wait are read.</summary>
+    internal static readonly TimeSpan Beat = TimeSpan.FromMilliseconds(100);
     /// <summary>What a network kept while it stood still has arrived so long after the first of it.</summary>
     private const long Settles = 50 * MediaClock.Millisecond;
 
@@ -357,13 +412,15 @@ internal sealed class PlayInputReceiver
     private uint _next = 1, _newest;
     private int _x, _y;
     private (int X, int Y)? _pointer;                                  // where this side has put it, until a motion took it from there
-    private long _cameAt, _backAt;                                     // the last message, and the first one after a silence
+    private byte _takenAway;                                           // how often the output was taken away
+    private uint? _nobodyTook;                                         // the last event that came while there was no output
+    private long _silent, _seenAt, _backAt;                            // how long, up to when, and the first message after a silence
     private bool _closed;
 
     /// <summary>
     /// Null while the other PC may not type here. Its events are then counted
-    /// and forgotten, so none of them comes out later, and they are not
-    /// answered, so its capture ends. What is held goes up when this changes.
+    /// and forgotten, so none of them comes out later, and the answer says
+    /// that nobody takes them. What is held goes up when this changes.
     /// No call goes to the old one once the setter has returned.
     /// </summary>
     public IPlayInputOutput Output
@@ -378,6 +435,7 @@ internal sealed class PlayInputReceiver
                 _held.Clear();
                 _pointer = null;                                       // the new one has put it nowhere
                 _output = value;
+                if (value == null) _takenAway++;
             }
         }
     }
@@ -392,12 +450,14 @@ internal sealed class PlayInputReceiver
         lock (_gate)
         {
             if (_closed) return false;
-            if (now - _cameAt >= MostSilent) _backAt = now;
-            _cameAt = now;
+            if (_silent >= MostSilent) _backAt = now;
+            (_silent, _seenAt) = (0, now);
+            uint first = n;
             for (var e = m.Slice(PlayInputWire.Head, events); e.Length > 0; e = e[PlayInputWire.EventSize..], n++)
             {
                 if (n != _next) continue;                              // it came before
                 _next++;
+                if (_output == null) _nobodyTook = n;
                 var kind = (PlayInputKind)e[0];
                 ushort code = BinaryPrimitives.ReadUInt16LittleEndian(e[2..]);
                 int x = BinaryPrimitives.ReadInt32LittleEndian(e[6..]), y = BinaryPrimitives.ReadInt32LittleEndian(e[10..]);
@@ -406,8 +466,12 @@ internal sealed class PlayInputReceiver
                     Finger(kind, code, Math.Clamp(x, 0, 65535), Math.Clamp(y, 0, 65535));
                     continue;
                 }
+                if (kind is 0 or > PlayInputKind.Turns) continue;      // a kind of a later version, whose x and y can be anything
+                bool isAtAPlace = (e[1] & PlayInputWire.IsAtAPlace) != 0;
                 // A click hits what the user saw under the pointer, also when somebody else has moved it over here.
-                if ((e[1] & PlayInputWire.IsAtAPlace) != 0) PointTo(Math.Clamp(x, 0, 65535), Math.Clamp(y, 0, 65535), kind == PlayInputKind.ButtonDown);
+                if (isAtAPlace) PointTo(Math.Clamp(x, 0, 65535), Math.Clamp(y, 0, 65535),
+                    kind is PlayInputKind.ButtonDown or PlayInputKind.ButtonUp or PlayInputKind.Wheel or PlayInputKind.WheelSideways);
+                else if (kind == PlayInputKind.Turns) (_x, _y) = (x, y);
                 else MoveTo(x, y);
                 // Seven bits of the scan code are the key's. Windows puts marks of its own in the bits above.
                 bool isExtended = kind is PlayInputKind.KeyDown or PlayInputKind.KeyUp && (e[1] & PlayInputWire.IsExtended) != 0;
@@ -419,15 +483,17 @@ internal sealed class PlayInputReceiver
                 _newest = number;
                 Now(BinaryPrimitives.ReadInt32LittleEndian(m[10..]), BinaryPrimitives.ReadInt32LittleEndian(m[14..]), m[(PlayInputWire.Head + events)..]);
             }
-            if (_output == null || events == 0) return false;
+            if (events == 0) return false;
+            if (_nobodyTook is { } last && (int)(last - first) < 0) _nobodyTook = null;                              // the other PC knows of it
             answer[0] = PlayInputWire.Answer;
-            answer[1] = 0;
+            answer[1] = (byte)(_takenAway * (PlayInputWire.Mark + 1) | (_output == null ? PlayInputWire.NobodyTakes : _nobodyTook != null ? PlayInputWire.NobodyTook : 0));
             BinaryPrimitives.WriteUInt32LittleEndian(answer[2..], _next);
             return true;
         }
     }
 
     /// <summary>
+    /// Every 100 ms (<see cref="Beat"/>), and never while another call runs.
     /// Lets go of everything after half a second of silence. What is still
     /// held after it goes down again, once everything the network kept has
     /// arrived: the key may have gone up meanwhile, and nobody pressed it a
@@ -440,7 +506,9 @@ internal sealed class PlayInputReceiver
         lock (_gate)
         {
             if (_closed) return;
-            if (now - _cameAt >= MostSilent) LetGo();
+            _silent += Math.Clamp(now - _seenAt, 0, Beat.Ticks);
+            _seenAt = now;
+            if (_silent >= MostSilent) LetGo();
             else if (now - _backAt >= Settles)
                 foreach (var (key, input) in _held)
                     if (_down.Add(key)) Apply(input);
@@ -468,9 +536,9 @@ internal sealed class PlayInputReceiver
             case PlayInputKind.ButtonDown when input.Code is 0 or > 5:
                 break;
             case PlayInputKind.KeyDown or PlayInputKind.ButtonDown:
-                // Its repeat may come as another virtual key. The one that is down would stay down beside it.
+                // Its repeat may come as another virtual key or with another scan code. The one that is down would stay down beside it.
                 bool isDown = _down.Contains(key), again = _held.TryGetValue(key, out var before);
-                if (isDown && before.Code != input.Code) GoesUp(before);
+                if (isDown && before != input) GoesUp(before);
                 if (!again) HoldModifiers();
                 _held[key] = input;
                 if (again && !isDown) break;                           // a repeat after a silence says that it is held, and Tick presses it
@@ -490,7 +558,6 @@ internal sealed class PlayInputReceiver
                 HoldModifiers();
                 Apply(input);
                 break;
-            // A kind of a later version is counted and left out.
         }
     }
 

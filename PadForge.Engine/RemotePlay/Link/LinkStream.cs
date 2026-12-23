@@ -93,7 +93,7 @@ internal readonly record struct LinkTerms(int Slot, byte[] Salt, uint Video, uin
 /// </summary>
 public sealed class LinkStream : IRtpPath, IDisposable
 {
-    private static readonly TimeSpan Beat = TimeSpan.FromMilliseconds(100);
+    private static readonly TimeSpan Beat = PlayInputReceiver.Beat;
     /// <summary>In beats: how long the watching PC may be silent, and how long until its first sign after the first packet went out.</summary>
     private const int MostSilent = 20, MostUntilTheFirst = 50;
 
@@ -164,7 +164,9 @@ public sealed class LinkStream : IRtpPath, IDisposable
     /// <summary>
     /// Counts the beats since the last sign of the watching PC. A PC that
     /// was busy for a second misses beats as it misses datagrams, so a count
-    /// does not take that for silence, as a comparison of times would.
+    /// does not take that for silence, as a comparison of times would. The
+    /// next beat is set behind everything else, so an output that takes its
+    /// time holds one thread.
     /// </summary>
     private void OnBeat()
     {
@@ -172,22 +174,24 @@ public sealed class LinkStream : IRtpPath, IDisposable
         {
             if (_closed) return;
             int silent = _heard || _sent ? Interlocked.Increment(ref _silent) : 0;
-            if (silent >= (_heard ? MostSilent : MostUntilTheFirst) || _carrier.IsUsedUp) _talk.Lose();
-            else _timer.Change(Beat, Timeout.InfiniteTimeSpan);
+            if (silent >= (_heard ? MostSilent : MostUntilTheFirst) || _carrier.IsUsedUp) { _talk.Lose(); return; }
             _input.Tick(_talk.Host.Now);
+            _timer.Change(Beat, Timeout.InfiniteTimeSpan);
         }
         catch (ObjectDisposedException) { }                            // it was closed just now
         catch (Exception e) { SdlDiagLog.WriteLine("REMOTE PLAY stream: " + e); }
     }
 
-    /// <summary>Ends the stream and leaves the talk open.</summary>
+    /// <summary>Ends the stream and leaves the talk open. What was held is up when this returns, also when another thread was here first.</summary>
     public void Dispose()
     {
         _closed = true;
-        if (Interlocked.Exchange(ref _givenBack, 1) != 0) return;
-        _carrier.Close();
-        _timer.Dispose();
-        _talk.Host.GiveBack(_terms.Slot);
+        if (Interlocked.Exchange(ref _givenBack, 1) == 0)
+        {
+            _carrier.Close();
+            _timer.Dispose();
+            _talk.Host.GiveBack(_terms.Slot);
+        }
         _input.Close();
     }
 }

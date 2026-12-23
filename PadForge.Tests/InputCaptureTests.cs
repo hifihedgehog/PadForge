@@ -18,22 +18,34 @@ namespace PadForge.Tests
     public sealed class InputCaptureTests
     {
         /// <summary>A key as the keyboard hook names it.</summary>
-        internal readonly record struct Key(string Name, int Vk, uint Scan, bool E0 = false);
+        internal readonly record struct Key(string Name, int Vk, uint Scan, bool E0 = false)
+        {
+            internal int Index => RawInputListener.KeyIndex(Vk, (int)Scan, E0);
+            /// <summary>Where it is on the keyboard. The Ctrl that Windows makes
+            /// up is at a place of its own.</summary>
+            internal int Place => (int)(Scan == 0x21D ? Scan : Scan & 0xFF) | (E0 ? 0x100 : 0);
+            internal int Identity => new PlayInputEvent(PlayInputKind.KeyDown, E0, (ushort)Vk, (ushort)Scan).Identity;
+        }
 
         private static readonly Key
             LeftCtrl = new("Ctrl", 0xA2, 0x1D), RightCtrl = new("RightCtrl", 0xA3, 0x1D, true),
             LeftAlt = new("Alt", 0xA4, 0x38), RightAlt = new("AltGr", 0xA5, 0x38, true),
             LeftShift = new("Shift", 0xA0, 0x2A), RightShift = new("RightShift", 0xA1, 0x36, true),
-            Z = new("Z", 0x5A, 0x2C), A = new("A", 0x41, 0x1E), Q = new("Q", 0x51, 0x10),
+            Z = new("Z", 0x5A, 0x2C), Y = new("Y", 0x59, 0x15), A = new("A", 0x41, 0x1E), Q = new("Q", 0x51, 0x10),
             Windows = new("Windows", 0x5B, 0x5B, true), Tab = new("Tab", 0x09, 0x0F), Esc = new("Esc", 0x1B, 0x01), F4 = new("F4", 0x73, 0x3E),
             Enter = new("Enter", 0x0D, 0x1C), PadEnter = new("PadEnter", 0x0D, 0x1C, true), NumLock = new("NumLock", 0x90, 0x45, true),
             Pad8 = new("Pad8", 0x68, 0x48), PadUp = new("PadUp", 0x26, 0x48), Up = new("Up", 0x26, 0x48, true),
+            // The same key while Ctrl or Alt is held.
+            ScrollLock = new("ScrollLock", 0x91, 0x46), Break = new("Break", 0x03, 0x46),
+            PrintScreen = new("PrintScreen", 0x2C, 0x37, true), SysRq = new("SysRq", 0x2C, 0x54),
+            // The two keys with a German layout.
+            YInGerman = new("Y in German", 0x5A, 0x15), ZInGerman = new("Z in German", 0x59, 0x2C),
             // What Windows makes up: AltGr's Ctrl on a German keyboard, and the
             // Shift around a key of the number pad.
             MadeUpCtrl = new("made-up Ctrl", 0xA2, 0x21D), MadeUpShift = new("made-up Shift", 0xA0, 0x22A);
 
         private static readonly Key[] s_keys =
-            [LeftCtrl, RightCtrl, LeftAlt, RightAlt, LeftShift, RightShift, Z, A, Q, Windows, Tab, Esc, F4, Enter, PadEnter, NumLock, Pad8, PadUp, Up];
+            [LeftCtrl, RightCtrl, LeftAlt, RightAlt, LeftShift, RightShift, Z, Y, A, Q, Windows, Tab, Esc, F4, Enter, PadEnter, NumLock, Pad8, PadUp, Up, ScrollLock, PrintScreen];
 
         private static readonly Key[] s_shortcut = [LeftCtrl, LeftAlt, LeftShift, Z];
 
@@ -45,6 +57,7 @@ namespace PadForge.Tests
             internal readonly HashSet<int> Held = new();
             internal int Room = int.MaxValue, X, Y;
             internal Action AtTheRelease;
+            private readonly Dictionary<int, PlayInputEvent> _downs = new();
             private bool _isOver;
 
             public bool Say(in PlayInputEvent input)
@@ -52,8 +65,17 @@ namespace PadForge.Tests
                 Assert.False(_isOver, "something came after the end");
                 if (input.Kind == PlayInputKind.ReleaseAll) { AtTheRelease?.Invoke(); Held.Clear(); _isOver = true; }
                 else if (Room-- <= 0) return false;
-                else if (input.Kind is PlayInputKind.KeyDown or PlayInputKind.ButtonDown) Held.Add(input.Identity);
-                else if (input.Kind is PlayInputKind.KeyUp or PlayInputKind.ButtonUp) Assert.True(Held.Remove(input.IdentityIn(Held)), "an up without its press");
+                else if (input.Kind is PlayInputKind.KeyDown or PlayInputKind.ButtonDown)
+                {
+                    if (!Held.Add(input.Identity)) Assert.Equal(_downs[input.Identity], input);
+                    _downs[input.Identity] = input;
+                }
+                else if (input.Kind is PlayInputKind.KeyUp or PlayInputKind.ButtonUp)
+                {
+                    // It can only let go of what it pressed itself.
+                    Assert.True(Held.Remove(input.Identity), Describe(input) + " without its press");
+                    Assert.Equal(_downs[input.Identity], input with { Kind = _downs[input.Identity].Kind });
+                }
                 Heard.Add(Describe(input));
                 return true;
             }
@@ -87,11 +109,11 @@ namespace PadForge.Tests
             };
 
             private static string NameOf(PlayInputEvent input)
-                => s_keys.Append(MadeUpShift).First(k => k.Vk == input.Code && k.Scan == input.Scan && k.E0 == input.Extended).Name;
+                => s_keys.FirstOrDefault(k => k.Vk == input.Code && k.Scan == input.Scan && k.E0 == input.Extended).Name ?? $"{input.Code:X} at {input.Scan:X}";
         }
 
-        /// <summary>This PC: its hooks, what is down on it, and which window is
-        /// in front.</summary>
+        /// <summary>This PC: its hooks, the places of the keys and buttons that
+        /// are down on it, and which window is in front.</summary>
         private sealed class ThisPc
         {
             internal readonly TurnedClock Clock = new();
@@ -99,11 +121,10 @@ namespace PadForge.Tests
             internal readonly HashSet<int> Held = new();
             internal bool IsInFront = true, Listens;
             internal int Freed;
-            private readonly bool[] _passed = new bool[256];
 
             internal ThisPc()
             {
-                Capture = new InputCapture(index => _passed[index], on => Listens = on, Clock);
+                Capture = new InputCapture(on => Listens = on, Clock);
                 Capture.HooksFree += () => Freed++;
             }
 
@@ -122,10 +143,8 @@ namespace PadForge.Tests
             internal bool Say(Key key, bool isDown)
             {
                 if (Capture.Shortcut(key.Vk, key.Scan, key.E0, isDown, Time)) return false;
-                var verdict = Capture.Key(key.Vk, key.Scan, key.E0, isDown, Time);
-                if (verdict == CaptureVerdict.Swallow) return false;
-                if (verdict == CaptureVerdict.NotMine) _passed[RawInputListener.KeyIndex(key.Vk, (int)key.Scan, key.E0)] = isDown;
-                Got(new PlayInputEvent(PlayInputKind.KeyDown, key.E0, (ushort)key.Vk, (ushort)key.Scan).Identity, isDown);
+                if (Capture.Key(key.Vk, key.Scan, key.E0, isDown, Time) == CaptureVerdict.Swallow) return false;
+                Got(key.Place, isDown);
                 return true;
             }
 
@@ -149,14 +168,9 @@ namespace PadForge.Tests
             internal void LockAndUnlock(params Key[] held)
             {
                 Capture.Lose(WatchCaptureEnd.OtherDesktop);
-                Array.Clear(_passed);
                 Held.Clear();
-                foreach (var key in held)
-                {
-                    _passed[RawInputListener.KeyIndex(key.Vk, (int)key.Scan, key.E0)] = true;
-                    Held.Add(new PlayInputEvent(PlayInputKind.KeyDown, key.E0, (ushort)key.Vk, (ushort)key.Scan).Identity);
-                }
-                Capture.NoteHeld(index => _passed[index]);
+                foreach (var key in held) Held.Add(key.Place);
+                Capture.NoteHeld(index => held.Any(k => k.Index == index));
             }
 
             /// <summary>Everything works on this PC as if it had never been
@@ -214,6 +228,24 @@ namespace PadForge.Tests
 
             Assert.False(_pc.Press(A) || _pc.Button(2, true));
             Assert.Equal(["A down", "button 3 down"], other.Take());
+        }
+
+        /// <summary>With Shift the number pad's 8 repeats and comes up as an
+        /// arrow, and a German layout makes a Z of the Y. Held at the start,
+        /// both are this PC's under any name. Taken for new keys, they would
+        /// never come up here.</summary>
+        [Fact]
+        public void AKeyHeldAtTheStart_ComesUpHereUnderAnotherName()
+        {
+            _pc.Press(Pad8);
+            _pc.Press(Y);
+            var other = _pc.Watch();
+            _pc.Press(LeftShift);
+            Assert.True(_pc.Press(PadUp) && _pc.Press(YInGerman));
+            Assert.True(_pc.Release(PadUp) && _pc.Release(YInGerman));
+            Assert.Empty(_pc.Held);
+            Assert.False(_pc.Press(Pad8) || _pc.Press(Y));
+            Assert.Equal(["Shift down", "Pad8 down", "Y down"], other.Take());
         }
 
         /// <summary>The two Enter keys have one name in Windows. The one held
@@ -476,8 +508,8 @@ namespace PadForge.Tests
 
         /// <summary>With Num Lock on, Shift makes an arrow of the 8, and Windows
         /// lets Shift go for as long as the arrow is down. The 8 that was
-        /// pressed before Shift comes up as an arrow. Both PCs end with nothing
-        /// held.</summary>
+        /// pressed before Shift comes up as an arrow. The other PC hears the up
+        /// of what it pressed, and both PCs end with nothing held.</summary>
         [Fact]
         public void TheNumberPadWithShift_LeavesNothingDown()
         {
@@ -488,17 +520,130 @@ namespace PadForge.Tests
             _pc.Release(PadUp);
             _pc.Press(LeftShift);
             _pc.Release(LeftShift);
-            Assert.Equal(["Shift down", "made-up Shift up", "PadUp down", "PadUp up", "Shift down", "Shift up"], other.Take());
+            Assert.Equal(["Shift down", "Shift up", "PadUp down", "PadUp up", "Shift down", "Shift up"], other.Take());
             Assert.Empty(other.Held);
 
             _pc.Press(Pad8);
             _pc.Press(LeftShift);
             Assert.False(_pc.Release(PadUp));
             _pc.Release(LeftShift);
-            Assert.Equal(["Pad8 down", "Shift down", "PadUp up", "Shift up"], other.Take());
+            Assert.Equal(["Pad8 down", "Shift down", "Pad8 up", "Shift up"], other.Take());
+            Assert.Empty(other.Held);
+
+            // Another key while the arrow is held: Windows makes up the Shift's
+            // down as well.
+            _pc.Press(LeftShift);
+            _pc.Release(MadeUpShift);
+            _pc.Press(PadUp);
+            _pc.Press(MadeUpShift);
+            _pc.Press(Esc);
+            _pc.Release(Esc);
+            _pc.Release(LeftShift);
+            _pc.Release(Pad8);
             Assert.Empty(other.Held);
             _pc.Capture.End(other, WatchCaptureEnd.Asked);
             _pc.IsItsOwnAgain();
+        }
+
+        /// <summary>Shift is held at the start, and Windows lets it go for an
+        /// arrow of the number pad. It goes up here, where it went down, and
+        /// nothing hangs on either PC.</summary>
+        [Fact]
+        public void AShiftHeldAtTheStart_GivesWayToTheNumberPad()
+        {
+            _pc.Press(LeftShift);
+            var other = _pc.Watch();
+            Assert.True(_pc.Release(MadeUpShift));
+            Assert.False(_pc.Press(PadUp) || _pc.Release(PadUp));
+            _pc.Press(LeftShift);
+            _pc.Release(LeftShift);
+            Assert.Empty(_pc.Held);
+            Assert.Empty(other.Held);
+        }
+
+        /// <summary>Another program switches this PC from English to German
+        /// while Y and Z are held, and Windows gives each of the two the other
+        /// one's name. The other PC hears them repeat and come up as what went
+        /// down there, so neither stays down, and this PC sees none of
+        /// it.</summary>
+        [Fact]
+        public void KeysHeldWhileTheLayoutChanges_ComeUpAsTheyWentDown()
+        {
+            var other = _pc.Watch();
+            Assert.False(_pc.Press(Y) || _pc.Press(Z));
+            Assert.False(_pc.Press(ZInGerman));
+            Assert.False(_pc.Release(YInGerman) || _pc.Release(ZInGerman));
+            Assert.Equal(["Y down", "Z down", "Z down", "Y up", "Z up"], other.Take());
+
+            _pc.Press(YInGerman);
+            Assert.False(_pc.Press(Y) || _pc.Release(Y));
+            Assert.Equal(["5A at 15 down", "5A at 15 down", "5A at 15 up"], other.Take());
+
+            _pc.Press(Y);
+            _pc.Capture.End(other, WatchCaptureEnd.Asked);
+            Assert.False(_pc.Press(YInGerman) || _pc.Release(YInGerman));
+            _pc.IsItsOwnAgain();
+        }
+
+        /// <summary>The up of a key that was held for a long time under another
+        /// name never came. Its next press is a new one with the name it has by
+        /// now, and the old one does not stay down over there.</summary>
+        [Fact]
+        public void AnUpThatNeverCame_LeavesNoOldNameDown()
+        {
+            var other = _pc.Watch();
+            _pc.Press(Y);
+            _pc.Clock.Turn(3.001);
+            _pc.Press(YInGerman);
+            Assert.Equal(["Y down", "Y up", "5A at 15 down"], other.Take());
+            _pc.Release(YInGerman);
+            Assert.Empty(other.Held);
+            _pc.Capture.End(other, WatchCaptureEnd.Asked);
+            _pc.IsItsOwnAgain();
+        }
+
+        /// <summary>Ctrl makes Break of Scroll Lock, and Alt gives Print Screen
+        /// another scan code, also between its press and its up.</summary>
+        [Fact]
+        public void AKeyWithTwoNames_ComesUpAsItWentDown()
+        {
+            var other = _pc.Watch();
+            foreach (var (down, up) in ((Key, Key)[])[(ScrollLock, Break), (PrintScreen, SysRq)])
+            {
+                Assert.False(_pc.Press(down) || _pc.Release(up));
+                Assert.Equal([down.Name + " down", down.Name + " up"], other.Take());
+            }
+        }
+
+        /// <summary>AltGr is held on a German keyboard while a window with an
+        /// English layout comes to the front. Windows makes up no Ctrl for its
+        /// up then, and no hook stays in for one.</summary>
+        [Fact]
+        public void AltGrThatComesUpInAnotherLayout_LeavesNothingBehind()
+        {
+            var other = _pc.Watch();
+            _pc.Press(MadeUpCtrl);
+            _pc.Press(RightAlt);
+            _pc.IsInFront = false;
+            Assert.False(_pc.Release(RightAlt));
+            Assert.Equal(["AltGr down", "all up", "OtherWindow"], other.Take());
+            _pc.IsItsOwnAgain();
+        }
+
+        /// <summary>Ctrl is held at the start, and AltGr on a German keyboard is
+        /// pressed after it. AltGr is the other PC's with the Ctrl that Windows
+        /// makes up for it, and does not let go of the one that is held
+        /// here.</summary>
+        [Fact]
+        public void AltGr_LeavesACtrlAloneThatIsHeldHere()
+        {
+            _pc.Press(LeftCtrl);
+            var other = _pc.Watch();
+            Assert.False(_pc.Press(MadeUpCtrl) || _pc.Press(RightAlt));
+            Assert.False(_pc.Release(MadeUpCtrl) || _pc.Release(RightAlt));
+            Assert.Single(_pc.Held);
+            Assert.True(_pc.Release(LeftCtrl));
+            Assert.Equal(["AltGr down", "AltGr up"], other.Take());
         }
 
         /// <summary>The number pad's 8 and the arrow key are two keys, also
@@ -550,8 +695,72 @@ namespace PadForge.Tests
             for (int i = 0; i < 5; i++) Assert.False(_pc.Button(i, true) || _pc.Button(i, false));
             Assert.Equal(["button 1 down", "button 1 up", "button 2 down", "button 2 up", "button 3 down", "button 3 up",
                 "button 4 down", "button 4 up", "button 5 down", "button 5 up"], other.Take());
-            Assert.True(_pc.Capture.Wheel(120, false) && _pc.Capture.Wheel(-7, false) && _pc.Capture.Wheel(-120, true));
-            Assert.Equal(["wheel 120", "wheel -7", "sideways -120"], other.Take());
+            Assert.True(_pc.Capture.Wheel(120, false) && _pc.Capture.Wheel(-120, true));
+            _pc.Clock.Turn(1);
+            Assert.True(_pc.Capture.Wheel(-7, false));
+            Assert.Equal(["wheel 120", "sideways -120", "wheel -7"], other.Take());
+        }
+
+        /// <summary>A wheel with fine steps turns a thousand times a second, and
+        /// 63 words that were not heard end a capture. So its steps go over
+        /// added up, 125 times a second at most. The first one goes at once, the
+        /// last ones do not stay behind, and none is lost.</summary>
+        [Fact]
+        public void AFastWheel_IsAddedUp()
+        {
+            var other = _pc.Watch();
+            Assert.True(_pc.Capture.Wheel(15, false));
+            Assert.Equal(["wheel 15"], other.Take());
+            for (int i = 0; i < 400; i++)
+            {
+                _pc.Clock.Turn(0.001);
+                Assert.True(_pc.Capture.Wheel(-15, false));
+            }
+            var turns = Turns();
+            Assert.InRange(turns.Length, 45, 51);
+            Assert.Equal(-15 * 400, turns.Sum());
+
+            // Down and up again at once is no turn.
+            _pc.Capture.Wheel(-15, false);
+            _pc.Capture.Wheel(-15, false);
+            _pc.Capture.Wheel(15, false);
+            Assert.Equal([-15], Turns());
+
+            // The 500 notches of a script do not fit into one word.
+            for (int i = 0; i < 500; i++) _pc.Capture.Wheel(120, false);
+            Assert.Equal(120 * 500, Turns().Sum());
+
+            int[] Turns()
+            {
+                _pc.Clock.Turn(1);
+                return [.. other.Take().Select(w => int.Parse(w["wheel ".Length..]))];
+            }
+        }
+
+        /// <summary>The steps that wait come before the key, the click or the
+        /// other wheel that follows them, and do not hurry a Z on that waits for
+        /// the rest of Ctrl+Alt+Shift+Z.</summary>
+        [Fact]
+        public void AWheelThatWaits_KeepsItsPlace()
+        {
+            var other = _pc.Watch();
+            _pc.Capture.Wheel(1, false);
+            _pc.Capture.Wheel(2, false);
+            _pc.Press(A);
+            _pc.Capture.Wheel(3, false);
+            _pc.Button(0, true);
+            _pc.Capture.Wheel(4, false);
+            _pc.Capture.Wheel(5, true);
+            _pc.Release(A);
+            Assert.Equal(["wheel 1", "wheel 2", "A down", "wheel 3", "button 1 down", "wheel 4", "sideways 5", "A up"], other.Take());
+
+            _pc.Press(LeftCtrl);
+            _pc.Press(LeftAlt);
+            _pc.Capture.Wheel(6, false);
+            _pc.Press(Z);
+            _pc.Clock.Turn(0.01);
+            _pc.Press(LeftShift);
+            Assert.Equal(["Ctrl down", "Alt down", "wheel 6", "all up", "Shortcut"], other.Take());
         }
 
         /// <summary>This PC's pointer stays where it is, and the other PC gets
@@ -625,6 +834,17 @@ namespace PadForge.Tests
             Assert.Equal(["A down", "A up", "all up", "NotHeard"], other.Take());
             Assert.False(_pc.Release(Q));
             _pc.IsItsOwnAgain();
+
+            // The wheel in front of a click does not fit. The click is not left
+            // to this PC, where it would hit the window.
+            other = _pc.Watch();
+            _pc.Capture.Wheel(1, false);
+            _pc.Capture.Wheel(2, false);
+            other.Room = 0;
+            Assert.False(_pc.Button(0, true));
+            Assert.Equal(["wheel 1", "all up", "NotHeard"], other.Take());
+            Assert.False(_pc.Button(0, false));
+            _pc.IsItsOwnAgain();
         }
 
         /// <summary>Two windows that watch: the second one takes the keyboard
@@ -697,7 +917,7 @@ namespace PadForge.Tests
             _pc.Press(Q);
             _pc.Clock.Turn(3.001);
             _pc.Press(A);
-            Assert.Equal(["A down", "Q down", "A down"], other.Take());
+            Assert.Equal(["A down", "Q down", "A up", "A down"], other.Take());
             _pc.Capture.End(other, WatchCaptureEnd.Asked);
             _pc.Clock.Turn(2);
             Assert.False(_pc.Press(A));
@@ -717,6 +937,11 @@ namespace PadForge.Tests
             Assert.True(_pc.Button(0, true));
             Assert.True(_pc.Button(0, false));
             _pc.IsItsOwnAgain();
+
+            other = _pc.Watch();
+            _pc.Button(0, true);
+            _pc.Button(0, true);
+            Assert.Equal(["button 1 down", "button 1 up", "button 1 down"], other.Take());
         }
 
         /// <summary>This PC's Num Lock decides whether its number pad sends
@@ -781,10 +1006,16 @@ namespace PadForge.Tests
             var random = new Random(seed);
             // The keys under the user's fingers. A key repeats with the name it
             // has at that moment.
-            Key[] keys = [LeftCtrl, RightCtrl, LeftAlt, RightAlt, LeftShift, RightShift, Z, A, Enter, PadEnter, Pad8, Tab, Windows];
+            Key[] keys = [LeftCtrl, RightCtrl, LeftAlt, RightAlt, LeftShift, RightShift, Z, Y, A, Enter, PadEnter, Pad8, Tab, Windows];
             var held = new List<Key>();
+            // What Windows has called each of them since it went down.
+            var names = new Dictionary<Key, HashSet<int>>();
+            // The keys that the hooks know by their index alone, because they
+            // were held on the lock screen.
+            var noted = new HashSet<int>();
             var buttons = new HashSet<int>();
             OtherPc other = null;
+            bool isGerman = false;
 
             for (int step = 0; step < 6_000; step++)
             {
@@ -798,8 +1029,7 @@ namespace PadForge.Tests
                         break;
                     case < 14 when held.Count > 0:
                         key = held[random.Next(held.Count)];
-                        if (key == RightAlt) _pc.Release(MadeUpCtrl);
-                        _pc.Release(Now(key));
+                        Up(key);
                         held.Remove(key);
                         break;
                     case 14 when held.Count > 0:
@@ -826,29 +1056,32 @@ namespace PadForge.Tests
                         if (random.Next(2) == 0) _pc.IsInFront = false;
                         else if (other != null) other.Room = random.Next(4);
                         break;
+                    case 18:
+                        isGerman = !isGerman;
+                        _pc.Capture.Wheel(random.Next(3) - 1, random.Next(2) == 0);
+                        break;
                     case 19 when random.Next(6) == 0:
                         // Some of the keys come up on the lock screen.
                         held.RemoveAll(_ => random.Next(2) == 0);
                         buttons.Clear();
-                        _pc.LockAndUnlock([.. held.Select(Now)]);
+                        var still = held.Select(Now).ToList();
+                        if (held.Contains(RightAlt)) still.Add(MadeUpCtrl);
+                        _pc.LockAndUnlock([.. still]);
+                        noted = still.Select(k => k.Index).ToHashSet();
                         break;
                 }
-                var down = held.Select(k => Id(Now(k))).Concat(buttons.Select(b => ~b)).ToHashSet();
-                if (held.Contains(RightAlt)) down.Add(Id(LeftCtrl));
+                var down = held.Select(k => k.Place).Concat(buttons.Select(b => ~b)).ToHashSet();
+                if (held.Contains(RightAlt)) down.Add(MadeUpCtrl.Place);
                 Assert.Subset(down, _pc.Held);
                 if (other != null)
                 {
-                    Assert.Subset(down.Select(id => id < 0 ? 0x10000 | ~id + 1 : id).ToHashSet(), other.Held);
+                    Assert.Subset(held.SelectMany(k => names[k]).Concat(buttons.Select(b => 0x10000 | b + 1)).ToHashSet(), other.Held);
                     if (!_pc.Capture.Runs) Assert.Empty(other.Held);
                 }
             }
 
             if (other != null) _pc.Capture.End(other, WatchCaptureEnd.Asked);
-            foreach (var key in held)
-            {
-                if (key == RightAlt) _pc.Release(MadeUpCtrl);
-                _pc.Release(Now(key));
-            }
+            foreach (var key in held) Up(key);
             foreach (int button in buttons) _pc.Button(button, false);
             _pc.Clock.Turn(4);
             _pc.IsItsOwnAgain();
@@ -856,18 +1089,32 @@ namespace PadForge.Tests
             void Down(Key key, bool isNew)
             {
                 bool runs = _pc.Capture.Runs && _pc.IsInFront;
-                if (key == RightAlt) _pc.Press(MadeUpCtrl);
-                bool isHere = _pc.Press(Now(key));
-                // An 8 that came up here as an arrow counts as held here until
-                // its next up, and AltGr's made-up Ctrl counts as the left one.
-                // Windows takes them so too.
-                if (isNew && runs && key != Pad8 && !(key == LeftCtrl && held.Contains(RightAlt))) Assert.False(isHere, key.Name);
-                if (isNew && !runs && !_pc.Capture.Runs) Assert.True(isHere, key.Name);
+                if (isNew) names[key] = new();
+                names[key].Add(Now(key).Identity);
+                bool isNoted = noted.Contains(Now(key).Index);
+                if (key == RightAlt) Say(MadeUpCtrl, true);
+                bool isHere = Say(Now(key), true);
+                if (isNew && runs && !isNoted) Assert.False(isHere, key.Name);
+                // The Z that a German layout makes of a Y counts as the Z that
+                // is held already.
+                if (isNew && !runs && !_pc.Capture.Runs && !held.Any(k => names[k].Contains(Now(key).Identity))) Assert.True(isHere, key.Name);
+            }
+
+            void Up(Key key)
+            {
+                if (key == RightAlt) Say(MadeUpCtrl, false);
+                Say(Now(key), false);
+            }
+
+            bool Say(Key key, bool isDown)
+            {
+                noted.Remove(key.Index);
+                return _pc.Say(key, isDown);
             }
 
             // Shift makes an arrow of the number pad's 8.
-            Key Now(Key key) => key == Pad8 && (held.Contains(LeftShift) || held.Contains(RightShift)) ? PadUp : key;
-            static int Id(Key key) => new PlayInputEvent(PlayInputKind.KeyDown, key.E0, (ushort)key.Vk, (ushort)key.Scan).Identity;
+            Key Now(Key key) => key == Pad8 && (held.Contains(LeftShift) || held.Contains(RightShift)) ? PadUp
+                : isGerman && key == Y ? YInGerman : isGerman && key == Z ? ZInGerman : key;
         }
     }
 }

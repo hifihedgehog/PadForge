@@ -70,12 +70,17 @@ namespace PadForge.Engine.Common
     /// recorded sequence runs through it like a real one.
     ///
     /// <para>A key belongs to the PC that got its press. One that was held when
-    /// the capture began comes up here, as it went down, and the other PC hears
-    /// nothing of it. One that the capture took stays away from this PC until
-    /// it is up, also when the capture ends meanwhile, and the hooks stay for
-    /// that (<see cref="NeedsHooks"/>). An up whose press the capture did not
-    /// take always passes: a key that stays down does harm, and an up too many
-    /// does none.</para>
+    /// the capture began comes up here, and the other PC hears nothing of it.
+    /// One that the capture took stays away from this PC until it is up, also
+    /// when the capture ends meanwhile, and the hooks stay for that
+    /// (<see cref="NeedsHooks"/>). An up whose press the capture did not take
+    /// always passes: a key that stays down does harm, and an up too many does
+    /// none.</para>
+    ///
+    /// <para>Windows may call a key something else by the time it repeats or
+    /// comes up. Another keyboard layout has another virtual key for it, and so
+    /// has Shift on the number pad. So a key is known by its place, and the
+    /// other PC hears its repeats and its up as what went down there.</para>
     ///
     /// <para>Everything happens under one lock, and nothing that can wait runs
     /// under it.</para>
@@ -94,6 +99,11 @@ namespace PadForge.Engine.Common
         /// A game draws two pictures meanwhile.</summary>
         internal const int LateMs = 40;
 
+        /// <summary>How often the other PC hears of a wheel that turns. Some
+        /// send a thousand fine steps a second, and 63 words that were not
+        /// heard end a capture. Added up, they last for half a second.</summary>
+        internal const int WheelMs = 8;
+
         /// <summary>Text that another program types without a key
         /// (VK_PACKET). The scan code is the UTF-16 unit.</summary>
         private const int Packet = 0xE7;
@@ -106,6 +116,10 @@ namespace PadForge.Engine.Common
         /// <summary>Its number in <see cref="_taken"/>, which no real key
         /// has.</summary>
         private const int MadeUpCtrlKey = -1;
+
+        /// <summary>The number of a key whose press went to this PC, which is
+        /// never in <see cref="_taken"/>.</summary>
+        private const int Here = 0;
 
         /// <summary>This PC's Num Lock decides what the keys of its number pad
         /// are, for the other PC too. So it goes on working here.</summary>
@@ -122,36 +136,42 @@ namespace PadForge.Engine.Common
         }
 
         private readonly object _gate = new();
-        private readonly Func<int, bool> _heldHere;
         private readonly Action<bool> _listen;
-        private readonly ITimer _clock;
+        private readonly ITimer _lateClock, _wheelClock;
 
         // Null while no capture runs.
         private volatile IInputCaptureSink _sink;
         private Func<bool> _inFront;
 
-        // The keys and buttons whose press the capture took, each with the time
-        // of its last down. They outlive the capture.
-        private readonly Dictionary<int, uint> _taken = new(32);
+        // The keys whose press went to this PC, by their place. Those that were
+        // held before the hooks were in, and those of a program, are known by
+        // their index alone (RawInputListener.KeyIndex).
+        private readonly bool[] _hereAt = new bool[0x201], _hereAs = new bool[0x100];
+        // The keys and buttons whose press the capture took: what went down, its
+        // place, and the time of its last down. They outlive the capture.
+        private readonly Dictionary<int, (PlayInputEvent Down, int Place, uint Time)> _taken = new(32);
         // Those of them that are down on the other PC.
         private readonly HashSet<int> _said = new(32);
         // What waits for the rest of the shortcut: a Z, and the keys of the
         // shortcut that came after it.
         private readonly PlayInputEvent[] _late = new PlayInputEvent[6];
         private int _lateCount;
+        // How far the wheels have turned since the other PC heard of it, and
+        // whether that waits for the clock.
+        private int _turned, _turnedSideways;
+        private bool _turnsWait;
         // What of the shortcut is held, whoever got it.
         private Part _parts;
 
-        /// <param name="heldHere">Whether this PC got the press of the key with
-        /// that index (<see cref="RawInputListener.KeyIndex"/>) and not its up
-        /// yet.</param>
         /// <param name="listen">Told when the mouse's motion is needed, and
         /// when it is not any more.</param>
-        internal InputCapture(Func<int, bool> heldHere, Action<bool> listen, TimeProvider time = null)
+        internal InputCapture(Action<bool> listen, TimeProvider time = null)
         {
-            _heldHere = heldHere;
             _listen = listen;
-            _clock = (time ?? TimeProvider.System).CreateTimer(_ => { lock (_gate) SayLate(); }, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+            _lateClock = Clock(SayLate);
+            _wheelClock = Clock(Turn);
+
+            ITimer Clock(Action says) => (time ?? TimeProvider.System).CreateTimer(_ => { lock (_gate) says(); }, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
         }
 
         /// <summary>Whether the keyboard and the mouse work on another PC
@@ -180,6 +200,10 @@ namespace PadForge.Engine.Common
             lock (_gate)
             {
                 Finish(WatchCaptureEnd.OtherCapture);
+                // Nothing of an earlier one is down over there or waits.
+                _said.Clear();
+                _lateCount = _turned = _turnedSideways = 0;
+                _turnsWait = false;
                 _inFront = inFront;
                 _sink = sink;
                 _listen(true);
@@ -214,15 +238,17 @@ namespace PadForge.Engine.Common
             }
         }
 
-        /// <summary>The hooks see everything from now on. Tells what of the
-        /// shortcut is held already.</summary>
+        /// <summary>The hooks see everything from now on. Tells which keys are
+        /// held already, by their index. They are this PC's, and those of the
+        /// shortcut count for it.</summary>
         internal void NoteHeld(Func<int, bool> isHeld)
         {
             lock (_gate)
             {
+                Array.Clear(_hereAt);
                 _parts = Part.None;
-                for (int key = 0xA0; key <= 0xA5; key++) if (isHeld(key)) _parts |= PartOf(key);
-                if (isHeld(0x5A)) _parts |= Part.Z;
+                for (int key = 0; key < _hereAs.Length; key++)
+                    if (_hereAs[key] = isHeld(key)) _parts |= PartOf(key);
             }
         }
 
@@ -245,7 +271,8 @@ namespace PadForge.Engine.Common
                 if (!isNew || (_parts & Part.Z) == 0 || (_parts & Part.Shift) == 0 || (_parts & Part.Ctrl) == 0 || (_parts & Part.Alt) == 0) return false;
                 Look();
                 if (_sink == null) return false;
-                _taken[new PlayInputEvent(PlayInputKind.KeyDown, e0, (ushort)vk, (ushort)scan).Identity] = time;
+                var key = new PlayInputEvent(PlayInputKind.KeyDown, e0, (ushort)vk, (ushort)scan);
+                _taken[key.Identity] = (key, PlaceOf(scan, e0), time);
                 Finish(WatchCaptureEnd.Shortcut);
                 return true;
             }
@@ -253,7 +280,8 @@ namespace PadForge.Engine.Common
 
         /// <summary>One event of the keyboard hook.</summary>
         /// <param name="time">The event's own time in milliseconds.</param>
-        public CaptureVerdict Key(int vk, uint scan, bool e0, bool isDown, uint time)
+        /// <param name="isInjected">Whether another program sent it.</param>
+        public CaptureVerdict Key(int vk, uint scan, bool e0, bool isDown, uint time, bool isInjected = false)
         {
             // Windows calls a key that it does not know 0xFF.
             if (vk is <= 0 or >= 0xFF) return CaptureVerdict.NotMine;
@@ -269,35 +297,15 @@ namespace PadForge.Engine.Common
 
                 var key = new PlayInputEvent(isDown ? PlayInputKind.KeyDown : PlayInputKind.KeyUp, e0, (ushort)vk, (ushort)scan);
                 int index = RawInputListener.KeyIndex(vk, (int)scan, e0);
-                bool isHeldHere = _heldHere(index);
-                int id = scan == MadeUpCtrl ? MadeUpCtrlKey : isDown || isHeldHere ? key.Identity : key.IdentityIn(_taken.Keys);
-                if (!isDown) return Up(key, id);
-
-                if (_taken.TryGetValue(id, out uint before))
-                {
-                    if (unchecked((int)(time - before)) <= LongestRepeatMs)
-                    {
-                        _taken[id] = time;
-                        if (_said.Contains(id)) SayNow(key);
-                        return Verdict(id);
-                    }
-                    _taken.Remove(id);
-                    Freed();
-                }
-
-                if (_sink == null || isHeldHere) return CaptureVerdict.NotMine;
-                _taken[id] = time;
-                if (id == MadeUpCtrlKey) return CaptureVerdict.Swallow;
-
-                var part = PartOf(index);
-                bool waits = _lateCount > 0 ? part is not (Part.None or Part.Z) : part == Part.Z && (_parts & (Part.Ctrl | Part.Alt)) != 0;
-                if (!waits || _lateCount == _late.Length) SayNow(key);
-                else
-                {
-                    _late[_lateCount++] = key;
-                    if (_lateCount == 1) _clock.Change(TimeSpan.FromMilliseconds(LateMs), Timeout.InfiniteTimeSpan);
-                }
-                return Verdict(id);
+                // A program may give one scan code to everything it types, so
+                // its keys have no place.
+                int place = isInjected && scan != MadeUpCtrl ? 0 : PlaceOf(scan, e0);
+                // The made-up Ctrl comes up before AltGr. It does not come at
+                // all when the layout has changed to one that makes none.
+                if (!isDown && index == 0xA5) Up(MadeUpCtrlKey);
+                var verdict = isDown ? Down(key, place, index, time) : Up(IdOf(key, place, index));
+                if (verdict == CaptureVerdict.NotMine) (_hereAt[place], _hereAs[index]) = (isDown && place != 0, isDown && place == 0);
+                return verdict;
             }
         }
 
@@ -308,15 +316,14 @@ namespace PadForge.Engine.Common
             lock (_gate)
             {
                 Look();
-                var input = new PlayInputEvent(isDown ? PlayInputKind.ButtonDown : PlayInputKind.ButtonUp, false, (ushort)(button + 1), 0);
-                int id = input.Identity;
-                if (!isDown) return Up(input, id);
+                var down = new PlayInputEvent(PlayInputKind.ButtonDown, false, (ushort)(button + 1), 0);
                 // A button does not repeat, so an up is missing when this one is
                 // still down.
-                if (_taken.Remove(id)) Freed();
+                var verdict = Up(down.Identity);
+                if (!isDown) return verdict;
                 if (_sink == null) return CaptureVerdict.NotMine;
-                _taken[id] = 0;
-                SayNow(input);
+                _taken[down.Identity] = (down, 0, 0);
+                SayNow(down);
                 return CaptureVerdict.Swallow;
             }
         }
@@ -330,7 +337,12 @@ namespace PadForge.Engine.Common
             {
                 Look();
                 if (_sink == null) return false;
-                SayNow(new PlayInputEvent(sideways ? PlayInputKind.WheelSideways : PlayInputKind.Wheel, false, (ushort)units, 0));
+                SayLate();
+                ref int turned = ref (sideways ? ref _turnedSideways : ref _turned);
+                // A script can turn it by more than one word holds.
+                if (turned + units is < short.MinValue or > short.MaxValue) SayTurns();
+                turned += units;
+                if (!_turnsWait) Turn();
                 return true;
             }
         }
@@ -352,11 +364,64 @@ namespace PadForge.Engine.Common
         //  Called under the lock
         // ─────────────────────────────────────────────
 
-        private CaptureVerdict Up(in PlayInputEvent input, int id)
+        /// <summary>A key's place on the keyboard, or 0 without a scan code. A
+        /// made-up Shift is the Shift that is held. The made-up Ctrl is a key of
+        /// its own, so that it does not let go of a real one.</summary>
+        private static int PlaceOf(uint scan, bool e0)
+            => scan == MadeUpCtrl ? 0x200 : scan == 0 ? 0 : (int)(scan & 0xFF) | (e0 ? 0x100 : 0);
+
+        /// <summary><see cref="Here"/>, or the number of the taken key that this
+        /// one is, or its own. What is at its place comes first. What it is
+        /// called counts when the place says nothing.</summary>
+        private int IdOf(in PlayInputEvent key, int place, int index)
         {
-            SayLate();
-            if (_said.Remove(id)) SayNow(input);
-            if (!_taken.Remove(id)) return CaptureVerdict.NotMine;
+            if (_hereAt[place]) return Here;
+            if (place != 0)
+                foreach (var (id, taken) in _taken)
+                    if (taken.Place == place) return id;
+            if (_hereAs[index]) return Here;
+            if (key.Scan == MadeUpCtrl) return MadeUpCtrlKey;
+            return key.Kind == PlayInputKind.KeyDown ? key.Identity : key.IdentityIn(_taken.Keys);
+        }
+
+        private CaptureVerdict Down(in PlayInputEvent key, int place, int index, uint time)
+        {
+            int id;
+            while (_taken.TryGetValue(id = IdOf(key, place, index), out var taken))
+            {
+                if (unchecked((int)(time - taken.Time)) <= LongestRepeatMs)
+                {
+                    _taken[id] = taken with { Time = time };
+                    if (_said.Contains(id)) SayNow(taken.Down);
+                    return Verdict(id);
+                }
+                Up(id);
+            }
+
+            if (_sink == null || id == Here) return CaptureVerdict.NotMine;
+            _taken[id] = (key, place, time);
+            if (id == MadeUpCtrlKey) return CaptureVerdict.Swallow;
+
+            var part = PartOf(index);
+            bool waits = _lateCount > 0 ? part is not (Part.None or Part.Z) : part == Part.Z && (_parts & (Part.Ctrl | Part.Alt)) != 0;
+            if (!waits || _lateCount == _late.Length) SayNow(key);
+            else
+            {
+                SayTurns();
+                _late[_lateCount++] = key;
+                if (_lateCount == 1) _lateClock.Change(TimeSpan.FromMilliseconds(LateMs), Timeout.InfiniteTimeSpan);
+            }
+            return Verdict(id);
+        }
+
+        /// <summary>A key or a button is up, or it has to be, because it goes
+        /// down again.</summary>
+        private CaptureVerdict Up(int id)
+        {
+            if (!_taken.TryGetValue(id, out var taken)) return CaptureVerdict.NotMine;
+            SayWaiting();
+            if (_said.Remove(id)) Say(taken.Down with { Kind = taken.Down.Kind == PlayInputKind.KeyDown ? PlayInputKind.KeyUp : PlayInputKind.ButtonUp });
+            _taken.Remove(id);
             Freed();
             return Verdict(id);
         }
@@ -365,8 +430,16 @@ namespace PadForge.Engine.Common
 
         private void SayNow(in PlayInputEvent input)
         {
-            SayLate();
+            SayWaiting();
             Say(input);
+        }
+
+        /// <summary>Only one of the two waits: a wheel does not wait behind a Z,
+        /// nor a Z behind a wheel.</summary>
+        private void SayWaiting()
+        {
+            SayTurns();
+            SayLate();
         }
 
         private void SayLate()
@@ -374,6 +447,24 @@ namespace PadForge.Engine.Common
             int count = _lateCount;
             _lateCount = 0;
             for (int i = 0; i < count; i++) Say(_late[i]);
+        }
+
+        /// <summary>For the first step of a wheel, which goes at once, and for
+        /// the clock, which says those that came after it. When none came, the
+        /// next one is a first one again.</summary>
+        private void Turn()
+        {
+            _turnsWait = SayTurns();
+            if (_turnsWait) _wheelClock.Change(TimeSpan.FromMilliseconds(WheelMs), Timeout.InfiniteTimeSpan);
+        }
+
+        private bool SayTurns()
+        {
+            var (turned, sideways) = (_turned, _turnedSideways);
+            _turned = _turnedSideways = 0;
+            if (turned != 0) Say(new PlayInputEvent(PlayInputKind.Wheel, false, (ushort)turned, 0));
+            if (sideways != 0) Say(new PlayInputEvent(PlayInputKind.WheelSideways, false, (ushort)sideways, 0));
+            return turned != 0 || sideways != 0;
         }
 
         private void Say(in PlayInputEvent input)
@@ -390,8 +481,8 @@ namespace PadForge.Engine.Common
             // No motion comes from here on. One that came after the release
             // would count for the next capture.
             _sink = null;
-            _lateCount = 0;
-            _said.Clear();
+            // Holds the window, which may close now.
+            _inFront = null;
             sink.Say(new PlayInputEvent(PlayInputKind.ReleaseAll, false, 0, 0));
             sink.Ended(why);
             _listen(false);

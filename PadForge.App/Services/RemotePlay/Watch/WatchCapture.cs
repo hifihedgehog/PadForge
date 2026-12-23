@@ -162,7 +162,7 @@ namespace PadForge.Services.RemotePlay.Watch
                     to = word.To;
                     // Said at the start, so that the first move counts.
                     if (word.Input.Kind == 0) to.Motion(word.X, word.Y, MediaClock.Now);
-                    else if (!to.Event(word.Input, word.X, word.Y, MediaClock.Now)) End(WatchCaptureEnd.NotHeard);
+                    else if (!to.Event(word.Input, word.X, word.Y, MediaClock.Now)) End(_to() == to ? WatchCaptureEnd.NotHeard : WatchCaptureEnd.StreamOver);
                     if (word.Input.Kind == PlayInputKind.ReleaseAll) to = null;
                 }
                 if (to == null) continue;

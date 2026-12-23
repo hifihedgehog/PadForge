@@ -272,7 +272,7 @@ namespace PadForge.Engine.Common
         /// <summary>Gives the keyboard and the mouse to another PC while that
         /// one is watched in PadForge's window. One for the process, as the
         /// rest of what the hooks know.</summary>
-        public static InputCapture Capture { get; } = new(key => _hookedKeyState[key] || _passedKeyDown[key], OnCapture);
+        public static InputCapture Capture { get; } = new(OnCapture);
 
         // When each hook saw an event last while a capture runs, in the time of
         // Windows' messages, and whether an event went past them (Reached).
@@ -302,6 +302,7 @@ namespace PadForge.Engine.Common
             Array.Clear(_hookedMouseState, 0, 5);
             Array.Clear(_passedMouseDown, 0, 5);
             _hasHookedMouse = false;
+            Capture.NoteHeld(_ => false);
         }
 
         // ─────────────────────────────────────────────
@@ -866,7 +867,7 @@ namespace PadForge.Engine.Common
             // another program sends counts as the user's too: a remote control
             // program, an on-screen keyboard. Passed, it would type into the
             // window that watches.
-            var verdict = Capture.Key(vk, scanCode, e0, isDown, time);
+            var verdict = Capture.Key(vk, scanCode, e0, isDown, time, (flags & LLKHF_INJECTED) != 0);
             if (verdict != CaptureVerdict.NotMine) return verdict == CaptureVerdict.Swallow;
 
             return ConsumeKey(vk, scanCode, flags, isDown);

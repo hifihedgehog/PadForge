@@ -228,10 +228,17 @@ namespace PadForge.Tests
         [Fact]
         public void AnotherProgramsInput_IsTheUsers()
         {
+            Assert.False(Key(VkB, true, flags: KeyInjected));
             Watch();
+            Assert.False(Key(VkB, true, flags: KeyInjected) || Key(VkB, false, flags: KeyInjected));
             Assert.True(Tap(VkA, flags: KeyInjected));
             Assert.True(Move(5, 5, flags: MouseInjected));
             Assert.Equal(["KeyDown 41", "KeyUp 41"], _other.Take());
+
+            // Some give all their keys one scan code. Ctrl+A stays Ctrl+A.
+            foreach (var (vk, isDown) in ((int, bool)[])[(VkCtrl, true), (VkA, true), (VkA, false), (VkCtrl, false)])
+                Assert.True(InputHookManager.HandleKeyboardEvent(vk, 0x45, KeyInjected, IntPtr.Zero, isDown));
+            Assert.Equal(["KeyDown A2", "KeyDown 41", "KeyUp 41", "KeyUp A2"], _other.Take());
         }
 
         /// <summary>A finger on this PC's screen works on this PC, also while

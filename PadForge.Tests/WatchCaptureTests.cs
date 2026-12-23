@@ -97,6 +97,7 @@ namespace PadForge.Tests
         public WatchCaptureTests()
         {
             InputHookManager.ConsumePaused = false;                    // as while the engine evaluates
+            _ = new InputHookManager();                                // no key is held
             OwnHidOutput.ResetForTests();
             RawInputListener.SetOwnVirtualDeviceForTests(Mouse, false);
             RawInputListener.SetMouseStateForTest(listening: true, registered: true);
@@ -238,7 +239,8 @@ namespace PadForge.Tests
         [InlineData("the lock screen", WatchCaptureEnd.OtherDesktop)]
         [InlineData("the stream is over", WatchCaptureEnd.StreamOver)]
         [InlineData("another stream runs", WatchCaptureEnd.StreamOver)]
-        [InlineData("the stream is closed", WatchCaptureEnd.NotHeard)]
+        [InlineData("the stream is closed", WatchCaptureEnd.StreamOver)]
+        [InlineData("nobody hears", WatchCaptureEnd.NotHeard)]
         [InlineData("nothing arrives", WatchCaptureEnd.NotHeard)]
         [InlineData("a key past the hook", WatchCaptureEnd.HookGone)]
         [InlineData("a click past the hook", WatchCaptureEnd.HookGone)]
@@ -257,7 +259,8 @@ namespace PadForge.Tests
                 case "the lock screen": InputHookManager.OnDesktopSwitch(_ => false); break;
                 case "the stream is over": _streams = null; Move(1, 1); break;
                 case "another stream runs": _streams = new OtherPc(); Move(1, 1); break;
-                case "the stream is closed": _pc.Sender.Close(); Key(VkB, true); break;
+                case "the stream is closed": _streams = null; _pc.Sender.Close(); Key(VkB, true); break;
+                case "nobody hears": _pc.Sender.Close(); Key(VkB, true); break;
                 case "nothing arrives":
                     _pc.IsCut = true;
                     for (int i = 0; i < 100 && capture.Runs; i++) { Key(VkB, true); Key(VkB, false); }
@@ -273,7 +276,7 @@ namespace PadForge.Tests
             Assert.Equal([why], _ends);
             Assert.False(_isHidden);
             _pc.IsCut = false;
-            if (what != "the stream is closed") _pc.HoldsNothing();
+            if (what is not ("the stream is closed" or "nobody hears")) _pc.HoldsNothing();
             Assert.False(Key(VkCtrl, true) || Key(VkCtrl, false));
 
             // Nothing of it listens to the window's messages any more.

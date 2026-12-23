@@ -19,11 +19,14 @@ namespace PadForge.Services.RemotePlay.Picture
     }
 
     /// <summary>
-    /// The Direct3D 11 device a display's pictures are drawn and encoded on,
-    /// on the graphics card that drives the display. The capture has a device
-    /// of its own on the same card. AcquireNextFrame holds its device's lock
-    /// while it waits, and an encoder on that device would hand its picture
-    /// over only when the wait ends.
+    /// The Direct3D 11 device a display's pictures are drawn on, on the graphics
+    /// card that drives the display. This PC's own pictures are encoded on it
+    /// for a viewer. Those of another PC are decoded on it and shown.
+    ///
+    /// <para>The capture has a device of its own on the same card.
+    /// AcquireNextFrame holds its device's lock while it waits, and an encoder
+    /// on that device would hand its picture over only when the wait
+    /// ends.</para>
     /// </summary>
     internal sealed unsafe class StreamGpu : IDisposable
     {
@@ -56,7 +59,7 @@ namespace PadForge.Services.RemotePlay.Picture
             // Windows' own software renderer, all that a PC without a graphics driver has, refuses the video flag.
             try { CreateDevice(adapter, out _device, out _context, Bgra | NoDriverThreads | Video); }
             catch (ScreenGrabberUnavailable) { CreateDevice(adapter, out _device, out _context, Bgra | NoDriverThreads); }
-            // An encoder calls the device from threads of its own.
+            // An encoder or a decoder calls the device from threads of its own.
             nint turns = Com.Query(_context, IID_ID3D11Multithread);
             if (turns != 0) ((delegate* unmanaged[Stdcall]<nint, int, int>)Slot(turns, 5))(turns, 1);
             Release(ref turns);
@@ -109,6 +112,34 @@ namespace PadForge.Services.RemotePlay.Picture
             }
             return texture;
         }
+
+        /// <summary>A texture the processor is at
+        /// (D3D11_MAPPED_SUBRESOURCE).</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        public struct Mapped
+        {
+            private byte* _data;
+            private uint _pitch, _depth;
+
+            public readonly Span<byte> Row(int y, int bytes) => new(_data + y * (nint)_pitch, bytes);
+        }
+
+        /// <summary>D3D11_MAP.</summary>
+        public const uint MapRead = 1, MapWrite = 2;
+
+        /// <summary>Lets the processor at a texture, until
+        /// <see cref="Unmap"/>.</summary>
+        /// <param name="flags">D3D11_MAP_FLAG.</param>
+        public int Map(nint texture, uint how, uint flags, out Mapped mapped)
+        {
+            fixed (Mapped* m = &mapped) return ((delegate* unmanaged[Stdcall]<nint, nint, uint, uint, uint, Mapped*, int>)Slot(_context, 14))(_context, texture, 0, how, flags, m);
+        }
+
+        public void Unmap(nint texture) => ((delegate* unmanaged[Stdcall]<nint, nint, uint, void>)Slot(_context, 15))(_context, texture, 0);
+
+        /// <summary>One texture into another of the same size and format
+        /// (CopyResource).</summary>
+        public void Copy(nint from, nint to) => ((delegate* unmanaged[Stdcall]<nint, nint, nint, void>)Slot(_context, 47))(_context, to, from);
 
         /// <summary>Hands the card everything drawn so far. NVIDIA's encoder
         /// may not see a picture otherwise.</summary>

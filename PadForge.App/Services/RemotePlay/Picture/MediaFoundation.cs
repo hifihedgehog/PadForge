@@ -15,18 +15,22 @@ namespace PadForge.Services.RemotePlay.Picture
     }
 
     /// <summary>
-    /// The parts of Media Foundation an H.264 encoder needs. The IDs and the
-    /// slot numbers are those of the Windows SDK 10.0.26100 headers (mfapi.h,
-    /// mfobjects.h, mftransform.h, icodecapi.h and codecapi.h).
+    /// The parts of Media Foundation an H.264 encoder and a decoder need. The
+    /// IDs and the slot numbers are those of the Windows SDK 10.0.26100 headers
+    /// (mfapi.h, mfobjects.h, mftransform.h, icodecapi.h, codecapi.h and
+    /// wmcodecdsp.h).
     /// </summary>
     internal static unsafe class MediaFoundation
     {
-        /// <summary>No encoder is opened in the test host.</summary>
+        /// <summary>No graphics card encodes or decodes in the test host.
+        /// Windows' own encoder and decoder, which work on the processor,
+        /// do.</summary>
         internal static bool OffLimitsForTest;
 
         public static readonly Guid
             IID_IMFTransform = new("bf94c121-5b05-4e6f-8000-ba598961414d"),
             IID_IMFMediaEventGenerator = new("2CD0BD52-BCD5-4B89-B62C-EADC0C031E7D"),
+            IID_IMFDXGIBuffer = new("e7174cfa-1c9e-48b1-8866-626226bfc258"),
             IID_ICodecAPI = new("901db4c7-31ce-41a2-85dc-8fa0bf41b8da");
 
         // What an encoder says about itself.
@@ -51,6 +55,8 @@ namespace PadForge.Services.RemotePlay.Picture
             Transfer = new("5fb0fce9-be5c-4935-a811-ec838f8eed93"),
             YuvMatrix = new("3e23d450-2c75-4d25-a00e-b91670d12327"),
             NominalRange = new("c21b8ee5-b956-4071-8daf-325edf5cab11"),
+            DisplayAperture = new("d7388766-18fe-48c6-a177-ee894867c8c4"),
+            DefaultStride = new("644b4e48-1e02-4516-b0eb-c01ca9d49ac6"),
             Video = new("73646976-0000-0010-8000-00AA00389B71"),
             H264 = new("34363248-0000-0010-8000-00AA00389B71"),
             Nv12 = new("3231564E-0000-0010-8000-00AA00389B71");
@@ -59,7 +65,7 @@ namespace PadForge.Services.RemotePlay.Picture
         /// needed.</summary>
         public static readonly Guid CleanPoint = new("9cdf01d8-a0f0-43ba-b077-eaa06cbd728a");
 
-        // What an encoder is told (codecapi.h).
+        // What an encoder is told, and the second one a decoder too (codecapi.h).
         public static readonly Guid
             RateControlMode = new("1c0608e9-370c-4710-8a58-cb6181c42423"),
             MeanBitRate = new("f7222374-2144-4815-b550-a37f8e12ee52"),
@@ -87,7 +93,6 @@ namespace PadForge.Services.RemotePlay.Picture
 
         private static bool Start()
         {
-            if (OffLimitsForTest) return false;
             const uint Version = 0x00020070, Lite = 1;
             try { return MFStartup(Version, Lite) >= 0; }
             catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException) { return false; }
@@ -102,7 +107,7 @@ namespace PadForge.Services.RemotePlay.Picture
         {
             const uint HardwareSortedAndFiltered = 0x4 | 0x40;
             Guid videoEncoder = new("f79eac7d-e545-4387-bdee-d647d7bde42a"), adapterLuid = new("1d39518c-e220-4da8-a07f-ba172552d6b1");
-            if (!IsHere) return 0;
+            if (OffLimitsForTest || !IsHere) return 0;
             Com.Check(MFCreateAttributes(out nint only, 1), "MFCreateAttributes");
             // IMFAttributes::SetBlob
             ((delegate* unmanaged[Stdcall]<nint, Guid*, void*, uint, int>)Slot(only, 26))(only, &adapterLuid, &luid, 8);
@@ -120,28 +125,63 @@ namespace PadForge.Services.RemotePlay.Picture
         }
 
         /// <summary>The H.264 encoder that comes with Windows, as an
-        /// IMFTransform. It works on the processor (CLSID_MSH264EncoderMFT,
-        /// wmcodecdsp.h).</summary>
-        public static nint OwnEncoder()
+        /// IMFTransform. It works on the processor
+        /// (CLSID_MSH264EncoderMFT).</summary>
+        public static nint OwnEncoder() => Own(new Guid("6CA50344-051A-4DED-9779-A43305165E35"), "Windows' H.264 encoder");
+
+        /// <summary>The H.264 decoder that comes with Windows. It works on the
+        /// processor until <see cref="UseCard"/>
+        /// (CLSID_CMSH264DecoderMFT).</summary>
+        public static nint OwnDecoder() => Own(new Guid("62CE7E72-4C71-4d20-B15D-452831A87D9D"), "Windows' H.264 decoder");
+
+        private static nint Own(Guid what, string name)
         {
             const uint InProcess = 1;
             if (!IsHere) throw new InvalidOperationException("this Windows has no Media Foundation");
-            Com.Check(CoCreateInstance(new Guid("6CA50344-051A-4DED-9779-A43305165E35"), 0, InProcess, IID_IMFTransform, out nint made), "Windows' H.264 encoder");
+            Com.Check(CoCreateInstance(what, 0, InProcess, IID_IMFTransform, out nint made), name);
             return made;
         }
 
-        /// <summary>A picture's type: its size, its pace and, where the encoder
-        /// takes them, its colors.</summary>
-        public static nint PictureType(Guid format, EncoderPlan plan, bool colors)
+        /// <summary>Has a transform work on a graphics card. What comes back is
+        /// kept as long as the transform (IMFDXGIDeviceManager).</summary>
+        public static nint UseCard(nint transform, StreamGpu gpu)
         {
-            const uint Progressive = 2, Bt709 = 2, Transfer709 = 5, Matrix709 = 1, Limited = 2;
+            if (OffLimitsForTest) throw new InvalidOperationException("no graphics card encodes or decodes here");
+            Com.Check(MFCreateDXGIDeviceManager(out uint token, out nint manager), "MFCreateDXGIDeviceManager");
+            try
+            {
+                Com.Check(((delegate* unmanaged[Stdcall]<nint, nint, uint, int>)Slot(manager, 7))(manager, gpu.Device, token), "ResetDevice");
+                Com.Check(Message(transform, SetD3DManager, manager), "SET_D3D_MANAGER");
+                return manager;
+            }
+            catch
+            {
+                Release(ref manager);
+                throw;
+            }
+        }
+
+        /// <summary>The type of whole pictures, one after the other, in a
+        /// format.</summary>
+        public static nint TypeOf(Guid format)
+        {
+            const uint Progressive = 2;
             Com.Check(MFCreateMediaType(out nint type), "MFCreateMediaType");
             Set(type, MajorType, Video);
             Set(type, SubType, format);
+            Set(type, Interlacing, Progressive);
+            return type;
+        }
+
+        /// <summary>A picture's type for an encoder: its size, its pace and,
+        /// where the encoder takes them, its colors.</summary>
+        public static nint PictureType(Guid format, EncoderPlan plan, bool colors)
+        {
+            const uint Bt709 = 2, Transfer709 = 5, Matrix709 = 1, Limited = 2;
+            nint type = TypeOf(format);
             Set(type, FrameSize, plan.Width, plan.Height);
             Set(type, FrameRate, plan.Fps, 1);
             Set(type, PixelAspect, 1, 1);
-            Set(type, Interlacing, Progressive);
             if (!colors) return type;
             Set(type, Primaries, Bt709);
             Set(type, Transfer, Transfer709);
@@ -165,6 +205,19 @@ namespace PadForge.Services.RemotePlay.Picture
             hr = ((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(transform, 15))(transform, input, type, 0);
             Release(ref type);
             return hr;
+        }
+
+        /// <summary>MFT_OUTPUT_STREAM_INFO.</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        public struct OutputInfo { public uint Flags, Size, Alignment; }
+
+        /// <summary>How a transform's output comes out, once its types are
+        /// set: who makes room for it, and how much it takes.</summary>
+        public static OutputInfo OutputOf(nint transform)
+        {
+            OutputInfo info;
+            Com.Check(((delegate* unmanaged[Stdcall]<nint, uint, OutputInfo*, int>)Slot(transform, 7))(transform, 0, &info), "GetOutputStreamInfo");
+            return info;
         }
 
         // MFT_MESSAGE_TYPE
@@ -229,6 +282,19 @@ namespace PadForge.Services.RemotePlay.Picture
             return ((delegate* unmanaged[Stdcall]<nint, Guid*, uint*, int>)Slot(attributes, 7))(attributes, &key, &value) < 0 ? 0 : value;
         }
 
+        public static Guid Id(nint attributes, Guid key)
+        {
+            Guid value;
+            return ((delegate* unmanaged[Stdcall]<nint, Guid*, Guid*, int>)Slot(attributes, 10))(attributes, &key, &value) < 0 ? default : value;
+        }
+
+        /// <summary>The two numbers of one value, or two times 0.</summary>
+        public static (int Upper, int Lower) Pair(nint attributes, Guid key)
+        {
+            ulong value = 0;
+            return ((delegate* unmanaged[Stdcall]<nint, Guid*, ulong*, int>)Slot(attributes, 8))(attributes, &key, &value) < 0 ? default : ((int)(value >> 32), (int)value);
+        }
+
         public static string Text(nint attributes, Guid key)
         {
             char* text = null;
@@ -274,7 +340,7 @@ namespace PadForge.Services.RemotePlay.Picture
         private static extern int MFTEnum2(Guid category, uint flags, TypeInfo* input, TypeInfo* output, nint attributes, nint** found, uint* count);
 
         [DllImport("mfplat.dll")]
-        public static extern int MFCreateDXGIDeviceManager(out uint token, out nint manager);
+        private static extern int MFCreateDXGIDeviceManager(out uint token, out nint manager);
 
         [DllImport("mfplat.dll")]
         public static extern int MFCreateDXGISurfaceBuffer(in Guid iid, nint surface, uint subresource, int bottomUp, out nint buffer);

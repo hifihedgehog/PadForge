@@ -218,7 +218,7 @@ namespace PadForge.Tests
         private const string Icue = Services + "IcueSdkNative.cs";
         private const string ScreenCapture = Input + "ScreenColor/ScreenColorSource.cs";
         private const string PlayPictures = Services + "RemotePlay/Picture/DisplayPictures.cs";
-        private const string PlayEncoder = Services + "RemotePlay/Picture/MediaFoundation.cs";
+        private const string PlayVideo = Services + "RemotePlay/Picture/MediaFoundation.cs";
         private const string PlayOutputs = Services + "RemotePlay/Sound/PcOutputs.cs";
         private const string PlayMute = Services + "RemotePlay/Sound/PcMute.cs";
         private const string KeyboardLayout = "PadForge.App/Common/ConfigImport/DirectInputKeys.cs";
@@ -282,7 +282,7 @@ namespace PadForge.Tests
             (OpenRgbPort, "OpenRgbServerPort"),
             (Icue, "IcueSdkNative"),
             (ScreenCapture, "ScreenColorSource"),
-            (PlayEncoder, "MediaFoundation"),
+            (PlayVideo, "MediaFoundation"),
             (KeyboardLayout, "DirectInputKeys"),
             (SlotIdentity, "XInputSlotIdentity"),
             (Magnifier, "MagnifierNative"),
@@ -696,9 +696,9 @@ namespace PadForge.Tests
             new object[] { RecorderReadersFile, "internal static IntPtr FindCollection(string path, out ushort usage, out ushort vendor, out ushort product)", "if (OffLimitsForTest" },
             new object[] { RecorderReadersFile, "internal static IntPtr PreparsedOf(IntPtr handle)", "if (OffLimitsForTest" },
             new object[] { RecorderReadersFile, "internal static unsafe List<DiObject> ReadObjects(string path)", "if (OffLimitsForTest) return null;" },
-            // Remote Play's picture of a display and the encoder it goes to.
+            // Remote Play's picture of a display, and the graphics card that encodes or decodes one.
             new object[] { PlayPictures, "private bool Open()", "if (ScreenColorSource.OffLimitsForTest) return false;" },
-            new object[] { PlayEncoder, "private static bool Start()", "if (OffLimitsForTest) return false;" },
+            new object[] { PlayVideo, "public static nint UseCard(nint transform, StreamGpu gpu)", "if (OffLimitsForTest) throw new InvalidOperationException(" },
         };
 
         [Theory]
@@ -772,9 +772,8 @@ namespace PadForge.Tests
             // Assetto Corsa writes (#531).
             new object[] { Telemetry, "private void BindUdp()", "if (OffLimitsForTest && IsSharedPort(_port))", "new Socket(" },
             new object[] { Kunos, "private bool TryOpen()", "if (OffLimitsForTest && (_physicsName == PhysicsName || _staticName == StaticName || _graphicsName == GraphicsName))", "MemoryMappedFile.OpenExisting(" },
-            // The graphics card's video encoder and Windows' own.
-            new object[] { PlayEncoder, "public static nint FindHardwareEncoder(long luid)", "if (!IsHere) return 0;", "MFTEnum2(" },
-            new object[] { PlayEncoder, "public static nint OwnEncoder()", "if (!IsHere) throw", "CoCreateInstance(" },
+            // The graphics card's video encoder.
+            new object[] { PlayVideo, "public static nint FindHardwareEncoder(long luid)", "if (OffLimitsForTest || !IsHere) return 0;", "MFTEnum2(" },
         };
 
         /// <summary>Where a member does other work first, its fence is

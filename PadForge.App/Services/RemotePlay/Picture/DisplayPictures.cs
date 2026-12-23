@@ -229,7 +229,7 @@ namespace PadForge.Services.RemotePlay.Picture
             ((delegate* unmanaged[Stdcall]<nint, uint*, void>)Slot(texture, 10))(texture, desc);
             if (_picture == 0 || desc[0] != _width || desc[1] != _height || desc[4] != _format) Make(desc[0], desc[1], desc[4]);
             Take(_turnsThere);
-            ((delegate* unmanaged[Stdcall]<nint, nint, nint, void>)Slot(_reader.Context, 47))(_reader.Context, _pictureThere, texture); // CopyResource
+            _reader.Copy(texture, _pictureThere);
             Give(_turnsThere);
             (_turn, _white) = (turn, sdrWhite);
             _retry = FirstRetry;

@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using PadForge.Engine;
 using PadForge.Engine.RemotePlay.Media;
 using static PadForge.Common.Input.ScreenColor.ScreenDxgi;
@@ -90,7 +89,7 @@ namespace PadForge.Services.RemotePlay.Picture
 
         public void Submit(long number, bool key, bool fresh, long now)
         {
-            ((delegate* unmanaged[Stdcall]<nint, nint, nint, void>)Slot(_gpu.Context, 47))(_gpu.Context, _readable, _texture); // CopyResource
+            _gpu.Copy(_texture, _readable);
             _gpu.Flush();
             _picture = (number, key, fresh, now, _share);
             _busy = true;
@@ -166,26 +165,21 @@ namespace PadForge.Services.RemotePlay.Picture
         /// inside the call would hold it.</summary>
         private void Read(nint buffer)
         {
-            const uint MapRead = 1, DoNotWait = 0x100000;
+            const uint DoNotWait = 0x100000;
             const int StillDrawing = unchecked((int)0x887A000A);
-            Mapped mapped;
+            StreamGpu.Mapped mapped;
             int hr;
-            while ((hr = ((delegate* unmanaged[Stdcall]<nint, nint, uint, uint, uint, Mapped*, int>)Slot(_gpu.Context, 14))(_gpu.Context, _readable, 0, MapRead, DoNotWait, &mapped)) == StillDrawing)
-                _wait.Until(MediaClock.Now + MediaClock.Millisecond / 4);
+            while ((hr = _gpu.Map(_readable, StreamGpu.MapRead, DoNotWait, out mapped)) == StillDrawing) _wait.Until(MediaClock.Now + MediaClock.Millisecond / 4);
             Com.Check(hr, "Map");
             try
             {
                 var into = Lock(buffer, room: true);
-                for (int y = 0; y < Plan.Height * 3 / 2; y++) new ReadOnlySpan<byte>(mapped.Data + y * (nint)mapped.Pitch, Plan.Width).CopyTo(into[(y * Plan.Width)..]);
+                for (int y = 0; y < Plan.Height * 3 / 2; y++) mapped.Row(y, Plan.Width).CopyTo(into[(y * Plan.Width)..]);
                 Unlock(buffer);
                 SetLength(buffer, (uint)(Plan.Width * Plan.Height * 3 / 2));
             }
-            finally { ((delegate* unmanaged[Stdcall]<nint, nint, uint, void>)Slot(_gpu.Context, 15))(_gpu.Context, _readable, 0); } // Unmap
+            finally { _gpu.Unmap(_readable); }
         }
-
-        /// <summary>D3D11_MAPPED_SUBRESOURCE.</summary>
-        [StructLayout(LayoutKind.Sequential)]
-        private struct Mapped { public byte* Data; public uint Pitch, Depth; }
 
         private void Close()
         {

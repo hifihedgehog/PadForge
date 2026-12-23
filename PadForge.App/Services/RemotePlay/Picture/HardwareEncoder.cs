@@ -110,9 +110,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 if (hr != NotImplemented) Com.Check(hr, "GetStreamIDs"); // not implemented means both are 0
                 (_inStream, _outStream) = (inId, outId);
 
-                Com.Check(MFCreateDXGIDeviceManager(out uint token, out _manager), "MFCreateDXGIDeviceManager");
-                Com.Check(((delegate* unmanaged[Stdcall]<nint, nint, uint, int>)Slot(_manager, 7))(_manager, gpu.Device, token), "ResetDevice");
-                Com.Check(Message(_transform, SetD3DManager, _manager), "SET_D3D_MANAGER");
+                _manager = UseCard(_transform, gpu);
 
                 _codec = Com.Query(_transform, IID_ICodecAPI);
                 if (_codec == 0) throw new NotSupportedException("the encoder has no ICodecAPI");

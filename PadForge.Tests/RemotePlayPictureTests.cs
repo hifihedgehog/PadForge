@@ -425,9 +425,17 @@ namespace PadForge.Tests
             }, TimeSpan.FromSeconds(20)));
         }
 
-        /// <summary>No test starts Windows' encoders.</summary>
+        /// <summary>No test has the PC's graphics card encode or decode. What
+        /// goes over the processor is Windows' own.</summary>
         [Fact]
-        public void ATestHost_HasNoEncoder() => Assert.False(MediaFoundation.IsHere);
+        public void ATestHost_HasNoGraphicsCardForVideo()
+        {
+            using var gpu = Card.Renderer();
+            Assert.Equal(0, MediaFoundation.FindHardwareEncoder(gpu.Luid));
+            nint decoder = MediaFoundation.OwnDecoder();
+            Assert.Throws<InvalidOperationException>(() => MediaFoundation.UseCard(decoder, gpu));
+            Marshal.Release(decoder);
+        }
 
         // ─────────────────────────────────────────────
         //  The drawing
@@ -667,11 +675,11 @@ namespace PadForge.Tests
         /// read back.</summary>
         internal sealed class Card : IDisposable
         {
-            private readonly StreamGpu _gpu = Renderer();
             private readonly List<nint> _made = new();
+            public readonly StreamGpu Gpu = Renderer();
             public readonly PictureWork Work;
 
-            public Card() => Work = new PictureWork(_gpu.Device, _gpu.Context);
+            public Card() => Work = new PictureWork(Gpu.Device, Gpu.Context);
 
             /// <summary>A device on that renderer.</summary>
             public static StreamGpu Renderer()
@@ -686,11 +694,11 @@ namespace PadForge.Tests
                 return gpu;
             }
 
-            public ScreenDownscaler Downscaler() => new(_gpu.Device, _gpu.Context);
+            public ScreenDownscaler Downscaler() => new(Gpu.Device, Gpu.Context);
 
             public nint Texture(int width, int height, uint[] pixels = null, uint format = ScreenDxgi.FORMAT_B8G8R8A8_UNORM)
             {
-                nint made = _gpu.Texture(width, height, format, StreamGpu.ShaderDraws | (format == StreamGpu.FormatNv12 ? 0 : StreamGpu.ShaderReads), pixels: pixels);
+                nint made = Gpu.Texture(width, height, format, StreamGpu.ShaderDraws | (format == StreamGpu.FormatNv12 ? 0 : StreamGpu.ShaderReads), pixels: pixels);
                 _made.Add(made);
                 return made;
             }
@@ -704,14 +712,13 @@ namespace PadForge.Tests
 
             private byte[] Read(nint texture, int width, int height, uint format, int row, int rows)
             {
-                const uint Staging = 3, CpuReads = 0x20000, MapRead = 1;
-                uint[] desc = [(uint)width, (uint)height, 1, 1, format, 1, 0, Staging, 0, CpuReads, 0];
-                Assert.Equal(0, Call<Create>(_gpu.Device, 5)(_gpu.Device, desc, 0, out nint staging));
-                Call<Copy>(_gpu.Context, 47)(_gpu.Context, staging, texture);
-                Assert.Equal(0, Call<Map>(_gpu.Context, 14)(_gpu.Context, staging, 0, MapRead, 0, out var mapped));
+                const uint Staging = 3, ProcessorReads = 0x20000;
+                nint staging = Gpu.Texture(width, height, format, 0, usage: Staging, access: ProcessorReads);
+                Gpu.Copy(texture, staging);
+                Assert.Equal(0, Gpu.Map(staging, StreamGpu.MapRead, 0, out var mapped));
                 var bytes = new byte[row * rows];
-                for (int y = 0; y < rows; y++) Marshal.Copy(mapped.Data + y * (nint)mapped.Pitch, bytes, y * row, row);
-                Call<Unmap>(_gpu.Context, 15)(_gpu.Context, staging, 0);
+                for (int y = 0; y < rows; y++) mapped.Row(y, row).CopyTo(bytes.AsSpan(y * row));
+                Gpu.Unmap(staging);
                 Marshal.Release(staging);
                 return bytes;
             }
@@ -720,17 +727,10 @@ namespace PadForge.Tests
             {
                 Work.Dispose();
                 foreach (nint made in _made) Marshal.Release(made);
-                _gpu.Dispose();
+                Gpu.Dispose();
             }
 
-            [StructLayout(LayoutKind.Sequential)]
-            private struct Mapped { public nint Data; public uint Pitch, Depth; }
-
             private delegate int Find(nint self, in Guid iid, out nint found);
-            private delegate int Create(nint self, uint[] desc, nint first, out nint made);
-            private delegate void Copy(nint self, nint target, nint source);
-            private delegate int Map(nint self, nint texture, uint part, uint how, uint flags, out Mapped mapped);
-            private delegate void Unmap(nint self, nint texture, uint part);
 
             private static T Call<T>(nint com, int slot) where T : Delegate => Marshal.GetDelegateForFunctionPointer<T>(ScreenDxgi.Slot(com, slot));
 

@@ -4,6 +4,17 @@ using static PadForge.Common.Input.ScreenColor.ScreenDxgi;
 
 namespace PadForge.Services.RemotePlay.Picture
 {
+    /// <summary>How the brightness and the two color differences of an NV12
+    /// picture become red, green and blue.</summary>
+    /// <param name="Red">Red's share of the brightness.</param>
+    /// <param name="Blue">Blue's share.</param>
+    /// <param name="Whole">The numbers use all of 0 to 255 and not only 16 to
+    /// 235.</param>
+    internal readonly record struct PictureColors(float Red, float Blue, bool Whole)
+    {
+        public static readonly PictureColors Bt709 = new(0.2126f, 0.0722f, false), Bt601 = new(0.299f, 0.114f, false);
+    }
+
     /// <summary>
     /// What happens to a captured picture before the encoder, in a few small
     /// shaders: it is turned if the display is turned, HDR is brought to

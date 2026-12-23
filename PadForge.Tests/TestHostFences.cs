@@ -94,8 +94,8 @@ namespace PadForge.Tests
         internal static void Set() => PadForge.Common.Input.ScreenColor.ScreenColorSource.OffLimitsForTest = true;
     }
 
-    /// <summary>No video encoder is looked for or opened.</summary>
-    internal static class VideoEncoderOffLimits
+    /// <summary>No graphics card encodes or decodes video.</summary>
+    internal static class GraphicsCardVideoOffLimits
     {
         [ModuleInitializer]
         internal static void Set() => PadForge.Services.RemotePlay.Picture.MediaFoundation.OffLimitsForTest = true;

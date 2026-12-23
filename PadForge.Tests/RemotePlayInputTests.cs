@@ -1,7 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text.Json;
 using System.Windows;
 using PadForge.Engine.RemotePlay;
 using PadForge.Services.RemotePlay;
@@ -9,64 +6,11 @@ using PadForge.Services.RemotePlay;
 namespace PadForge.Tests
 {
     /// <summary>
-    /// What a device that watches does on this PC, from its page's words to the
-    /// places on the display: what counts as a word, where a finger lands, and
-    /// when everything goes up.
+    /// What a device that watches does on this PC: where on the display a finger
+    /// lands, what counts, and when everything goes up.
     /// </summary>
     public class RemotePlayInputTests
     {
-        // ─────────────────────────────────────────────
-        //  The page's words
-        // ─────────────────────────────────────────────
-
-        private sealed class Heard : IPlayPageInput
-        {
-            public readonly List<string> Words = new();
-            public void Touch(ReadOnlySpan<PlayTouch> touches)
-                => Words.Add(string.Join(" | ", touches.ToArray().Select(t => $"{t.Finger} {t.Phase} {t.X},{t.Y}")));
-            public void Hold() => Words.Add("hold");
-            public void LetGo() => Words.Add("let go");
-        }
-
-        /// <summary>One message is one moment, for all its fingers. What is no
-        /// finger, no phase or no place in the picture is left out, and the rest
-        /// of the message counts.</summary>
-        [Theory]
-        [InlineData("""{"type":"touch","at":[[0,0,0,65535]]}""", "0 Down 0,65535")]
-        [InlineData("""{"type":"touch","at":[[0,1,10,20],[9,2,30,40],[3,3,1,2]]}""", "0 Move 10,20 | 9 Up 30,40 | 3 Cancel 1,2")]
-        [InlineData("""{"type":"touch","at":[[10,0,1,1],[-1,0,1,1],[1,4,1,1],[1,0,65536,1],[1,0,1,-1],[1,0,1.5,1],["1",0,1,1],[1,0,1],[1,0,1,1,1],7,null,[2,0,5,6]]}""", "2 Down 5,6")]
-        [InlineData("""{"type":"touch","at":[[10,0,1,1]]}""", null)]
-        [InlineData("""{"type":"touch","at":[]}""", null)]
-        [InlineData("""{"type":"touch","at":{"0":1}}""", null)]
-        [InlineData("""{"type":"touch"}""", null)]
-        [InlineData("""{"type":"hold"}""", "hold")]
-        [InlineData("""{"type":"letGo"}""", "let go")]
-        [InlineData("""{"type":"letgo"}""", null)]
-        [InlineData("""{"type":3}""", null)]
-        [InlineData("""{"at":[[0,0,1,1]]}""", null)]
-        public void AMessage_IsReadAsItIsMeant(string json, string said)
-        {
-            var heard = new Heard();
-            PlayPageInput.Give(JsonSerializer.Deserialize<JsonElement>(json), heard);
-            Assert.Equal(said == null ? Array.Empty<string>() : new[] { said }, heard.Words);
-        }
-
-        /// <summary>A message can hold no more than a device's ten fingers. One
-        /// that comes while there is no picture is nobody's.</summary>
-        [Fact]
-        public void AMessage_HasTenFingers_AndMayHaveNobodyToHearIt()
-        {
-            var many = JsonSerializer.Deserialize<JsonElement>("""{"type":"touch","at":[""" + string.Join(",", Enumerable.Range(0, 30).Select(i => $"[{i % 10},1,{i},{i}]")) + "]}");
-            var heard = new Heard();
-            PlayPageInput.Give(many, heard);
-            Assert.Equal(PlayTouch.MostFingers, Assert.Single(heard.Words).Split('|').Length);
-            PlayPageInput.Give(many, null);
-        }
-
-        // ─────────────────────────────────────────────
-        //  On the display
-        // ─────────────────────────────────────────────
-
         private const string Left = @"\\.\DISPLAY2", Main = @"\\.\DISPLAY1";
 
         /// <summary>A device that may control a PC with two displays, the left

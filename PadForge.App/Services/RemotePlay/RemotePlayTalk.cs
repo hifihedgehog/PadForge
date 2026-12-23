@@ -44,8 +44,7 @@ namespace PadForge.Services.RemotePlay
             catch (JsonException) { return null; }
         }
 
-        internal static string Text(JsonElement message, string name)
-            => message.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
+        internal static string Text(JsonElement message, string name) => PlayPageInput.Text(message, name);
 
         private static int Whole(JsonElement message, string name)
             => message.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out int n) ? n : 0;

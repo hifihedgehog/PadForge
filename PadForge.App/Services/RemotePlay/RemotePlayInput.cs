@@ -2,6 +2,7 @@ using System.Windows;
 using PadForge.Common.Crosshairs;
 using PadForge.Common.Input;
 using PadForge.Engine.RemotePlay;
+using PadForge.Engine.RemotePlay.Link;
 
 namespace PadForge.Services.RemotePlay
 {
@@ -91,6 +92,11 @@ namespace PadForge.Services.RemotePlay
                 Heard();
             }
         }
+
+        // Only fingers count so far.
+        public void Move(int dx, int dy) { }
+        public void Point(int x, int y) { }
+        public void Apply(in PlayInputEvent input) { }
 
         private static int Place(int value, int start, int length) => start + (int)((long)value * length >> 16);
 

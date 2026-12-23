@@ -1056,6 +1056,10 @@ namespace PadForge.Services
             PadForge.Common.Input.Peripherals.LearnedKeyMaps.Changed += OnLearnedKeyMapsChanged;
             PadForge.Common.Input.Peripherals.KeyboardProfileBackups.Changed += OnKeyboardProfileBackupsChanged;
             PadForge.Common.Input.HandheldButtonRegistry.ActivityChanged += OnHandheldActivityChanged;
+            // A window that watches another PC may give it this one's keyboard
+            // and mouse, with the same two hooks.
+            PadForge.Services.RemotePlay.Watch.WatchCapture.TakeHooks = HooksForCapture;
+            InputHookManager.Capture.HooksFree += OnHooksFree;
             // Analog keyboards (#468): a key list that grows rebuilds the
             // pickers and the preview's order, the handheld fan-out.
             PadForge.Common.Input.AnalogKeyboardRuntime.KeyOrdersChanged += OnAnalogKeyOrdersChanged;
@@ -2786,6 +2790,8 @@ namespace PadForge.Services
             try { PadForge.Common.Input.Peripherals.LearnedKeyMaps.Changed -= OnLearnedKeyMapsChanged; } catch { }
             try { PadForge.Common.Input.Peripherals.KeyboardProfileBackups.Changed -= OnKeyboardProfileBackupsChanged; } catch { }
             try { PadForge.Common.Input.HandheldButtonRegistry.ActivityChanged -= OnHandheldActivityChanged; } catch { }
+            PadForge.Services.RemotePlay.Watch.WatchCapture.TakeHooks = null;
+            InputHookManager.Capture.HooksFree -= OnHooksFree;
             try { PadForge.Common.Input.AnalogKeyboardRuntime.KeyOrdersChanged -= OnAnalogKeyOrdersChanged; } catch { }
             try { PadForge.Common.Input.BlissBoxRuntime.PortChanged -= OnBlissBoxPortChanged; } catch { }
             try { PadForge.Engine.SdlDeviceWrapper.RumbleFoundAfterOpen -= OnRumbleFoundAfterOpen; } catch { }
@@ -17086,33 +17092,24 @@ namespace PadForge.Services
             InputManager.SetLayerGatedHookRows(gatedRows);
             MouseMotionConsume.Mice = consumedMice?.ToArray();
 
-            if (suppressedKeys.Count > 0 || suppressedMouse.Count > 0 || gated.Length > 0
-                || gatedRows.Length > 0 || MouseMotionConsume.Mice.Length > 0 || chordHooks)
-            {
-                EnsureHookManager();
-                _hookManager.SetSuppressedKeys(suppressedKeys);
-                _hookManager.SetSuppressedMouseButtons(suppressedMouse);
-            }
-            else
-            {
-                // Nothing to suppress and no chord needs a hook. Stop the
-                // hooks if they are running.
-                if (_hookManager != null)
-                {
-                    _hookManager.Stop();
-                    _hookManager.Dispose();
-                    _hookManager = null;
-                    // The engine will see no more ups for keys it holds down.
-                    PadForge.Common.Input.HandheldChordRuntime.OnHooksDetached();
-                }
-            }
+            _hooksMapped = suppressedKeys.Count > 0 || suppressedMouse.Count > 0 || gated.Length > 0
+                || gatedRows.Length > 0 || MouseMotionConsume.Mice.Length > 0 || chordHooks;
+            if (_hooksMapped) EnsureHookManager();
+            _hookManager?.SetSuppressedKeys(suppressedKeys);
+            _hookManager?.SetSuppressedMouseButtons(suppressedMouse);
+            DropFreeHooks();
         }
+
+        /// <summary>Whether something to suppress or a chord needs the hooks
+        /// (<see cref="ApplyInputHooks"/>). A window that watches another PC
+        /// may need them too (<see cref="InputCapture.NeedsHooks"/>).</summary>
+        private bool _hooksMapped;
 
         /// <summary>
         /// Idempotent: create + start the keyboard / mouse hook manager if it
         /// is not yet running. Called by ApplyInputHooks when a suppressed
         /// input, a layer-gated input, a mouse with movement or a wheel to
-        /// hold or a learned chord needs the hooks.
+        /// hold or a learned chord needs the hooks, and for a capture.
         /// </summary>
         private void EnsureHookManager()
         {
@@ -17120,6 +17117,47 @@ namespace PadForge.Services
             _hookManager = new InputHookManager();
             _hookManager.Start();
         }
+
+        /// <summary>Stops the hooks when nothing needs them.</summary>
+        private void DropFreeHooks()
+        {
+            if (!_hooksMapped && !InputHookManager.Capture.NeedsHooks) StopHooks();
+        }
+
+        private void StopHooks()
+        {
+            var hooks = System.Threading.Interlocked.Exchange(ref _hookManager, null);
+            if (hooks == null) return;
+            hooks.Stop();
+            hooks.Dispose();
+            // The engine will see no more ups for keys it holds down.
+            PadForge.Common.Input.HandheldChordRuntime.OnHooksDetached();
+        }
+
+        /// <summary>The hooks for a window that gives this PC's keyboard and
+        /// mouse to the PC it watches. False when Windows refuses one, or when
+        /// the engine stops. Hooks that Windows took away are put in
+        /// again.</summary>
+        private bool HooksForCapture()
+        {
+            if (System.Threading.Volatile.Read(ref _stopped) != 0) return false;
+            if (_hookManager is { IsWhole: false }) StopHooks();
+            EnsureHookManager();
+            bool isWhole = _hookManager.IsWhole;
+            if (!isWhole) DropFreeHooks();
+            return isWhole;
+        }
+
+        /// <summary>No window has this PC's keyboard and mouse any more. The
+        /// hooks go when nothing else needs them. When the end came because
+        /// Windows had taken them away, the mapped keys need new ones.</summary>
+        private void OnHooksFree() => _dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (System.Threading.Volatile.Read(ref _stopped) != 0) return;
+            if (_hookManager is { IsWhole: false }) StopHooks();
+            if (_hooksMapped) EnsureHookManager();
+            DropFreeHooks();
+        }));
 
         /// <summary>
         /// Syncs the HidHide whitelist to match the desired set of application paths.
@@ -17316,13 +17354,12 @@ namespace PadForge.Services
             InputManager.SetLayerGatedHookKeys(Array.Empty<InputManager.HookTriggerKey>());
             InputManager.SetLayerGatedHookRows(Array.Empty<InputManager.HookRowKey>());
             MouseMotionConsume.Mice = null;
-            if (_hookManager != null)
-            {
-                _hookManager.Stop();
-                _hookManager.Dispose();
-                _hookManager = null;
-                PadForge.Common.Input.HandheldChordRuntime.OnHooksDetached();
-            }
+            _hooksMapped = false;
+            // The next hooks may be for a capture alone, which suppresses
+            // nothing by itself.
+            _hookManager?.SetSuppressedKeys(null);
+            _hookManager?.SetSuppressedMouseButtons(null);
+            StopHooks();
         }
 
         /// <summary>True for a device PadForge reads over its own WinUSB

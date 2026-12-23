@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Threading;
 using PadForge.Common.Input;
+using PadForge.Engine.Common;
 
 namespace PadForge.Services
 {
@@ -202,7 +203,14 @@ namespace PadForge.Services
         private void HookForegroundChanges()
         {
             if (_foregroundHook != IntPtr.Zero) return;
-            _foregroundHookProc = (hook, evt, hwnd, idObject, idChild, thread, time) => RequestUiPass();
+            _foregroundHookProc = (hook, evt, hwnd, idObject, idChild, thread, time) =>
+            {
+                // A window that has given the keyboard and the mouse to another
+                // PC gives them back when it is not in front any more, also
+                // when the user touches neither.
+                InputHookManager.Capture.Look();
+                RequestUiPass();
+            };
             Func<uint, IntPtr> hookOne = HookWinEvent ?? (evt => SetWinEventHook(evt, evt, IntPtr.Zero,
                 _foregroundHookProc, 0, 0, WinEventOutOfContext));
             _foregroundHook = hookOne(EventSystemForeground);

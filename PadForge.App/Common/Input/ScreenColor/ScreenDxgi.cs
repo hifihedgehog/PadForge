@@ -382,6 +382,7 @@ namespace PadForge.Common.Input.ScreenColor
         private readonly nint _context;
         private nint _scale, _view, _staging;
         private uint _width, _height, _format, _mip, _cols, _rows;
+        private long _began, _copied, _mipped, _staged;
 
         public ScreenDownscaler(nint device, nint context)
         {
@@ -392,28 +393,41 @@ namespace PadForge.Common.Input.ScreenColor
         /// <summary>The picture in a desktop texture, or null when the device
         /// refused a step, in which case the capture is rebuilt.</summary>
         public ScreenFrame Read(nint texture, int dxgiRotation, float sdrWhiteNits)
+            => Start(texture) ? Finish(dxgiRotation, sdrWhiteNits, wait: true) : null;
+
+        /// <summary>Has the card make the small picture, without a wait for it.
+        /// False when the device refused a step.</summary>
+        public bool Start(nint texture)
         {
             uint* desc = stackalloc uint[11];
             ((delegate* unmanaged[Stdcall]<nint, uint*, void>)ScreenDxgi.Slot(texture, 10))(texture, desc);
             if (desc[0] != _width || desc[1] != _height || desc[4] != _format)
             {
                 DisposeTextures();
-                if (!Build(desc[0], desc[1], desc[4])) return null;
+                if (!Build(desc[0], desc[1], desc[4])) return false;
             }
 
             bool bench = ScreenCaptureBench.On;
-            long start = bench ? Stopwatch.GetTimestamp() : 0;
+            _began = bench ? Stopwatch.GetTimestamp() : 0;
             var copy = (delegate* unmanaged[Stdcall]<nint, nint, uint, uint, uint, uint, nint, uint, void*, void>)ScreenDxgi.Slot(_context, 46);
             copy(_context, _scale, 0, 0, 0, 0, texture, 0, null);
-            long copied = bench ? Stopwatch.GetTimestamp() : 0;
+            _copied = bench ? Stopwatch.GetTimestamp() : 0;
             ((delegate* unmanaged[Stdcall]<nint, nint, void>)ScreenDxgi.Slot(_context, 54))(_context, _view);
-            long mipped = bench ? Stopwatch.GetTimestamp() : 0;
+            _mipped = bench ? Stopwatch.GetTimestamp() : 0;
             copy(_context, _staging, 0, 0, 0, 0, _scale, _mip, null);
-            long staged = bench ? Stopwatch.GetTimestamp() : 0;
+            _staged = bench ? Stopwatch.GetTimestamp() : 0;
+            return true;
+        }
 
-            const uint MapRead = 1;
+        /// <summary>The small picture, or null when the device refused, and
+        /// without <paramref name="wait"/> also when the card is not done with
+        /// it.</summary>
+        public ScreenFrame Finish(int dxgiRotation, float sdrWhiteNits, bool wait)
+        {
+            const uint MapRead = 1, DoNotWait = 0x100000;
+            bool bench = wait && ScreenCaptureBench.On;
             byte* mapped = stackalloc byte[16];
-            int hr = ((delegate* unmanaged[Stdcall]<nint, nint, uint, uint, uint, void*, int>)ScreenDxgi.Slot(_context, 14))(_context, _staging, 0, MapRead, 0, mapped);
+            int hr = ((delegate* unmanaged[Stdcall]<nint, nint, uint, uint, uint, void*, int>)ScreenDxgi.Slot(_context, 14))(_context, _staging, 0, MapRead, wait ? 0 : DoNotWait, mapped);
             if (hr != 0) return null;
             long read = bench ? Stopwatch.GetTimestamp() : 0;
             var cells = new int[_cols * _rows];
@@ -439,7 +453,7 @@ namespace PadForge.Common.Input.ScreenColor
             }
             ((delegate* unmanaged[Stdcall]<nint, nint, uint, void>)ScreenDxgi.Slot(_context, 15))(_context, _staging, 0);
             var frame = ScreenColorMath.Oriented((int)_cols, (int)_rows, cells, dxgiRotation);
-            if (bench) ScreenCaptureBench.Read(start, copied, mipped, staged, read, Stopwatch.GetTimestamp());
+            if (bench) ScreenCaptureBench.Read(_began, _copied, _mipped, _staged, read, Stopwatch.GetTimestamp());
             return frame;
         }
 
@@ -506,7 +520,6 @@ namespace PadForge.Common.Input.ScreenColor
             Output = info.Name;
             try
             {
-                if (ScreenColorSource.IsStreamed(Output)) throw new ScreenGrabberUnavailable("Remote Play has the duplication of " + Output);
                 ScreenDxgi.CreateDevice(adapter, out _device, out _context);
                 bool hdr = ScreenDxgi.IsHdr(output);
                 _sdrWhite = hdr ? ScreenDxgi.SdrWhiteNits(info.Name) : 80f;

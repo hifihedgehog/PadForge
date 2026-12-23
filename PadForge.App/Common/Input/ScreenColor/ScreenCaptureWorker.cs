@@ -29,10 +29,10 @@ namespace PadForge.Common.Input.ScreenColor
         /// cannot say.</summary>
         string Output { get; }
 
-        /// <summary>Whether it was made while Remote Play read the same display.
-        /// When that begins or ends, the capture is made again
-        /// (<see cref="ScreenColorSource.Streamed"/>).</summary>
-        bool BesideStream => false;
+        /// <summary>Remote Play's pictures of the display, when it takes those.
+        /// When Remote Play begins or ends to read the display, the capture is
+        /// made again (<see cref="ScreenColorSource.Streamed"/>).</summary>
+        StreamedScreen Screen => null;
 
         ScreenGrabResult Grab(int timeoutMs, out ScreenFrame frame);
     }
@@ -104,7 +104,8 @@ namespace PadForge.Common.Input.ScreenColor
         private readonly Func<string, IScreenGrabber> _factory;
         private readonly Func<long> _clock;
         private readonly Func<ScreenCaptureWorker, bool> _retire;
-        private readonly Func<string, bool> _attached, _streamed;
+        private readonly Func<string, bool> _attached;
+        private readonly Func<string, StreamedScreen> _streamed;
         private readonly Action<ScreenCaptureWorker> _published;
         private long _returnCheckAt;
         private string _lastOutput;
@@ -125,10 +126,10 @@ namespace PadForge.Common.Input.ScreenColor
         /// <param name="attached">Whether a capture built now would read a display
         /// by its GDI name, and not fall back to the primary. Null never looks.</param>
         /// <param name="published">Called on this thread after each new picture.</param>
-        /// <param name="streamed">Whether Remote Play reads a display by its GDI
-        /// name. Null never does.</param>
+        /// <param name="streamed">Remote Play's pictures of a display by its GDI
+        /// name, or null while it does not read that display.</param>
         internal ScreenCaptureWorker(string display, Func<string, IScreenGrabber> factory, Func<long> clock, Func<ScreenCaptureWorker, bool> retire,
-            Func<string, bool> attached = null, Action<ScreenCaptureWorker> published = null, Func<string, bool> streamed = null)
+            Func<string, bool> attached = null, Action<ScreenCaptureWorker> published = null, Func<string, StreamedScreen> streamed = null)
         {
             Display = display ?? string.Empty;
             _factory = factory;
@@ -234,7 +235,7 @@ namespace PadForge.Common.Input.ScreenColor
                 }
             }
 
-            if (_streamed != null && _grabber.Output != null && _streamed(_grabber.Output) != _grabber.BesideStream)
+            if (_streamed != null && _grabber.Output != null && _streamed(_grabber.Output) != _grabber.Screen)
             {
                 Drop();
                 return 0;

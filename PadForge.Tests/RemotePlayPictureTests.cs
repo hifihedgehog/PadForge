@@ -620,6 +620,25 @@ namespace PadForge.Tests
             Assert.All(card.Read(target, w, h), pixel => Assert.Equal(0xFFFFFFFF, pixel));
         }
 
+        /// <summary>The small picture for the lighting, which the card makes in
+        /// one turn and a later one takes: the same as one that is waited for,
+        /// and turned upright.</summary>
+        [Fact]
+        public void TheLightingsPicture_NeedsNoWait()
+        {
+            const int w = 256, h = 128;
+            using var card = new Card();
+            nint picture = card.Texture(w, h, Enumerable.Range(0, w * h).Select(i => i % w < w / 2 ? 0xFFFF0000 : i / w < h / 2 ? 0xFF00FF00 : 0xFF0000FF).ToArray());
+            using ScreenDownscaler waited = card.Downscaler(), later = card.Downscaler();
+            var right = waited.Read(picture, 2, 0);
+            Assert.Equal((32, 64), (right.Cols, right.Rows));
+            Assert.Equal(new[] { 0xFF0000, 0xFF0000, 0x0000FF, 0x00FF00 }, new[] { right.Cells[0], right.Cells[31], right.Cells[63 * 32], right.Cells[63 * 32 + 31] });
+            Assert.True(later.Start(picture));
+            ScreenFrame made = null;
+            Assert.True(SpinWait.SpinUntil(() => (made = later.Finish(2, 0, wait: false)) != null, TimeSpan.FromSeconds(20)));
+            Assert.Equal(right.Cells, made.Cells);
+        }
+
         /// <summary>Ten colors in the encoder's format are what BT.709 says, in
         /// the limited range the stream names.</summary>
         [Fact]
@@ -661,6 +680,8 @@ namespace PadForge.Tests
                 Marshal.Release(adapter);
                 Marshal.Release(factory);
             }
+
+            public ScreenDownscaler Downscaler() => new(_gpu.Device, _gpu.Context);
 
             public nint Texture(int width, int height, uint[] pixels = null, uint format = ScreenDxgi.FORMAT_B8G8R8A8_UNORM)
             {

@@ -225,7 +225,7 @@ namespace PadForge.Tests
         public string Kind => "Scripted";
         public long LastWorkMs { get; set; }
         public string Output { get; set; }
-        public bool BesideStream { get; init; }
+        public StreamedScreen Screen { get; init; }
 
         public void Say(ScreenGrabResult result, ScreenFrame frame = null) => Next.Enqueue(() => (result, frame));
 
@@ -434,9 +434,10 @@ namespace PadForge.Tests
 
         /// <summary>Remote Play begins to read this display, and Windows gives
         /// a program one duplication of it. The lighting lets go at its next pass
-        /// and builds its capture again beside Remote Play's, and once more when
-        /// that ends. The picture stays meanwhile, and another display's stream
-        /// changes nothing.</summary>
+        /// and takes Remote Play's pictures, those of the newest stream when two
+        /// overlap, and reads the display itself once the last has ended. Its own
+        /// picture stays meanwhile, and another display's stream changes
+        /// nothing.</summary>
         [Fact]
         public void RemotePlayOnTheSameDisplay_HasTheCaptureBuiltAgain()
         {
@@ -444,32 +445,61 @@ namespace PadForge.Tests
             var made = new List<ScriptedGrabber>();
             var worker = new ScreenCaptureWorker("", _ =>
             {
-                var grabber = new ScriptedGrabber { Output = Here, BesideStream = ScreenColorSource.IsStreamed(Here) };
+                var grabber = new ScriptedGrabber { Output = Here, Screen = ScreenColorSource.StreamOf(Here) };
                 grabber.Say(ScreenGrabResult.Frame, OneCell(made.Count + 1));
                 made.Add(grabber);
                 return grabber;
-            }, () => _now, _ => true, streamed: ScreenColorSource.IsStreamed);
+            }, () => _now, _ => true, streamed: ScreenColorSource.StreamOf);
+            StreamedScreen first = new(), second = new(), other = new();
             worker.Step();
-            ScreenColorSource.Streamed(Elsewhere, true);
+            ScreenColorSource.Streamed(Elsewhere, other, true);
             worker.Step();
             Assert.Equal((1, 0), (made.Count, made[0].Disposed));
 
-            // Two viewers, one of the main display and one of the same by its name.
-            ScreenColorSource.Streamed(Here, true);
-            ScreenColorSource.Streamed(Here, true);
+            ScreenColorSource.Streamed(Here, first, true);
+            ScreenColorSource.Streamed(Here, second, true);
             Assert.Equal(0, worker.Step());
             Assert.Equal((1, 1, 1), (made.Count, made[0].Disposed, worker.Latest.Cells[0]));
             worker.Step();
-            Assert.Equal((2, true, 2), (made.Count, made[1].BesideStream, worker.Latest.Cells[0]));
-            ScreenColorSource.Streamed(Here, false);
+            Assert.Equal((2, second, 2), (made.Count, made[1].Screen, worker.Latest.Cells[0]));
+            ScreenColorSource.Streamed(Here, first, false);
             worker.Step();
             Assert.Equal((2, 0), (made.Count, made[1].Disposed));
-            ScreenColorSource.Streamed(Here, false);
+            ScreenColorSource.Streamed(Here, second, false);
             worker.Step();
             worker.Step();
-            Assert.Equal((3, 1, false, 3), (made.Count, made[1].Disposed, made[2].BesideStream, worker.Latest.Cells[0]));
+            Assert.Equal((3, 1, null, 3), (made.Count, made[1].Disposed, made[2].Screen, worker.Latest.Cells[0]));
             Assert.Equal(ScreenCaptureState.Capturing, worker.State);
-            ScreenColorSource.Streamed(Elsewhere, false);
+            ScreenColorSource.Streamed(Elsewhere, other, false);
+        }
+
+        /// <summary>Remote Play's small pictures reach the lighting once each.
+        /// None is made while no light reads them, and while Windows keeps the
+        /// desktop the lighting waits as it does with a capture of its
+        /// own.</summary>
+        [Fact]
+        public void RemotePlaysPictures_ReachTheLighting()
+        {
+            var screen = new StreamedScreen();
+            ScreenFrame got;
+            using (var grabber = new StreamedGrabber(screen, "d"))
+            {
+                Assert.Equal(("d", screen, true), (grabber.Output, ((IScreenGrabber)grabber).Screen, screen.IsRead));
+                Assert.Equal(ScreenGrabResult.NoChange, grabber.Grab(1, out _));
+                screen.Newest = OneCell(1);
+                Assert.Equal(ScreenGrabResult.Frame, grabber.Grab(1, out got));
+                Assert.Same(screen.Newest, got);
+                Assert.Equal(ScreenGrabResult.NoChange, grabber.Grab(1, out got));
+                Assert.Null(got);
+                screen.Newest = OneCell(1);
+                Assert.Equal(ScreenGrabResult.Frame, grabber.Grab(1, out _));
+                screen.Held = true;
+                Assert.Equal(ScreenGrabResult.Lost, grabber.Grab(1, out _));
+                using var second = new StreamedGrabber(new StreamedScreen(), "d");
+            }
+            Assert.False(screen.IsRead);
+            Assert.Throws<ScreenGrabberWaiting>(() => new StreamedGrabber(screen, "d"));
+            Assert.False(screen.IsRead);
         }
 
         /// <summary>Two answers of DuplicateOutput: this program has the display

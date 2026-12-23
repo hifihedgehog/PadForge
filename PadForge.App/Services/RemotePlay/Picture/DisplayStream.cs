@@ -137,6 +137,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 viewer.Held?.Invoke(held);
                 if (pictures.HasPicture) viewer.Serve(pictures, _change);
             }
+            pictures.Shrink();
             return true;
         }
 

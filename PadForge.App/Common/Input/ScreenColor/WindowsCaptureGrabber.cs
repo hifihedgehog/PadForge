@@ -97,7 +97,6 @@ namespace PadForge.Common.Input.ScreenColor
         public string Kind => "Windows.Graphics.Capture";
         public long LastWorkMs { get; private set; }
         public string Output { get; }
-        public bool BesideStream { get; }
 
         /// <summary>The newest of the frames <paramref name="next"/> hands out,
         /// each older one disposed, or null when it has none. The pool queues its
@@ -183,7 +182,6 @@ namespace PadForge.Common.Input.ScreenColor
             NeedsThisWindows();
             ScreenDxgi.FindOutput(display, out nint adapter, out nint output, out var info, out _factory);
             Output = info.Name;
-            BesideStream = ScreenColorSource.IsStreamed(Output);
             _output = output;
             output = 0;
             try

@@ -496,7 +496,7 @@ namespace PadForge.Common.Input.ScreenColor
             if (OffLimitsForTest && GrabberSeam == null) return null;
             if (!s_workers.TryGetValue(display, out var worker))
             {
-                worker = new ScreenCaptureWorker(display, GrabberSeam ?? MakeGrabber, () => Now, Retire, CanReadAgain, Published, IsStreamed);
+                worker = new ScreenCaptureWorker(display, GrabberSeam ?? MakeGrabber, () => Now, Retire, CanReadAgain, Published, StreamOf);
                 s_workers[display] = worker;
                 if (StartSeam != null) StartSeam(worker);
                 else worker.Start();
@@ -529,34 +529,49 @@ namespace PadForge.Common.Input.ScreenColor
             => (ListedSeam ?? ScreenDxgi.IsAttached)(display) && (ResolvesSeam ?? ScreenDxgi.Resolves)(display);
 
         private static IScreenGrabber MakeGrabber(string display)
-            => FirstThatRuns(display, d => new DesktopDuplicationGrabber(d), d => new WindowsCaptureGrabber(d));
+        {
+            bool any;
+            lock (s_streamed) any = s_streamed.Count > 0;
+            if (any)
+            {
+                ScreenDxgi.FindOutput(display, out nint adapter, out nint output, out var info);
+                ScreenDxgi.Release(ref output);
+                ScreenDxgi.Release(ref adapter);
+                if (StreamOf(info.Name) is { } screen) return new StreamedGrabber(screen, info.Name);
+            }
+            return FirstThatRuns(display, d => new DesktopDuplicationGrabber(d), d => new WindowsCaptureGrabber(d));
+        }
 
-        /// <summary>The displays Remote Play reads now, by GDI name, once for
-        /// each reader. Two can have one display: one asked for it by name, the
-        /// other for the main display.</summary>
-        private static readonly List<string> s_streamed = new();
+        /// <summary>The displays Remote Play reads now, by GDI name. One may
+        /// stand here twice for a moment, when a new stream begins as the last
+        /// one ends.</summary>
+        private static readonly List<(string Output, StreamedScreen Screen)> s_streamed = new();
 
-        /// <summary>Remote Play begins or ends to read a display. Windows gives
-        /// a program one Desktop Duplication of a display, and the picture
-        /// somebody plays by needs it more than a light. So the lighting lets go
-        /// of it at once and reads the display through Windows.Graphics.Capture
-        /// until Remote Play ends.</summary>
+        /// <summary>Remote Play begins or ends to read a display. The lighting
+        /// lets go of the display at once, since the picture somebody plays by
+        /// needs Windows' one duplication of it more than a light, and takes
+        /// Remote Play's small pictures until that ends.</summary>
         /// <param name="output">The display's GDI name as
         /// <see cref="ScreenDxgi.FindOutput(string, out nint, out nint, out ScreenDxgi.OutputInfo)"/>
         /// gives it.</param>
-        internal static void Streamed(string output, bool on)
+        internal static void Streamed(string output, StreamedScreen screen, bool on)
         {
             lock (s_streamed)
             {
-                if (on) s_streamed.Add(output);
-                else s_streamed.Remove(output);
+                if (on) s_streamed.Add((output, screen));
+                else s_streamed.Remove((output, screen));
             }
         }
 
-        /// <summary>Whether Remote Play reads that display now.</summary>
-        internal static bool IsStreamed(string output)
+        /// <summary>Remote Play's small pictures of that display, or null while
+        /// it does not read it.</summary>
+        internal static StreamedScreen StreamOf(string output)
         {
-            lock (s_streamed) return s_streamed.Contains(output);
+            lock (s_streamed)
+            {
+                for (int i = s_streamed.Count - 1; i >= 0; i--) if (s_streamed[i].Output == output) return s_streamed[i].Screen;
+                return null;
+            }
         }
 
         /// <summary>The second way of reading a display, only when the first

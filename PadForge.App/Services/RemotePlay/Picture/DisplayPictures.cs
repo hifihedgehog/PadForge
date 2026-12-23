@@ -23,6 +23,10 @@ namespace PadForge.Services.RemotePlay.Picture
     {
         private const int FirstRetry = 20, LongestRetry = 1000; // ms
 
+        /// <summary>The lighting takes this many small pictures a second at
+        /// most (ScreenCaptureWorker.FrameMs).</summary>
+        private const long SmallEvery = MediaClock.Second / 30;
+
         private static readonly Guid IID_IDXGIResource = new("035f3ab4-482e-4e50-b41f-8a7f8bd8960b"),
             IID_IDXGIKeyedMutex = new("9d8e1289-d7b3-465f-8126-250e349af85d");
 
@@ -33,6 +37,12 @@ namespace PadForge.Services.RemotePlay.Picture
         /// knows that it is read here.</summary>
         private string _reads;
         private long _readsSince;
+
+        // The small pictures for the lighting, and whether the card makes one now.
+        private readonly StreamedScreen _screen = new();
+        private ScreenDownscaler _small;
+        private bool _shrinks, _fresh;
+        private long _smallAt;
         private long _retryAt;
         private int _retry = FirstRetry;
         private string _said;
@@ -91,16 +101,24 @@ namespace PadForge.Services.RemotePlay.Picture
                 return false;
             }
             var came = _capture.Look(millis, this);
-            if (came == ScreenGrabResult.Lost) Rest();
+            if (came == ScreenGrabResult.Lost) End();
             return came == ScreenGrabResult.Frame;
         }
 
-        /// <summary>Ends the capture until the next look, and keeps the
-        /// picture.</summary>
-        public void Rest()
+        private void End()
         {
             _capture?.Dispose();
             _capture = null;
+        }
+
+        /// <summary>Lets go of the display until the next look, and keeps the
+        /// picture. The lighting may read the display itself
+        /// meanwhile.</summary>
+        public void Rest()
+        {
+            End();
+            DropSmall();
+            Reads(null, 0);
         }
 
         private bool Open()
@@ -123,6 +141,7 @@ namespace PadForge.Services.RemotePlay.Picture
                     Work = new PictureWork(Gpu.Device, Gpu.Context);
                 }
                 _capture = Begin(output, factory, info, now);
+                _screen.Held = false;
                 Held = 0;
                 // A new capture names the pointer's place first of all, and says nothing of one that does not show.
                 _seen = false;
@@ -131,7 +150,8 @@ namespace PadForge.Services.RemotePlay.Picture
             catch (Exception e) when (e is ScreenGrabberWaiting or ScreenGrabberUnavailable)
             {
                 if (output == 0 && Bare == 0) Bare = now;
-                Held = e is ScreenGrabberUnavailable ? 0 : Held == 0 ? now : Held;
+                Held = e is ScreenGrabberUnavailable || e.HResult == E_INVALIDARG ? 0 : Held == 0 ? now : Held;
+                _screen.Held = Held != 0;
                 Say(e.Message);
                 return false;
             }
@@ -162,7 +182,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 if (e.HResult == E_INVALIDARG && now - _readsSince < MediaClock.Second)
                 {
                     _retry = FirstRetry;
-                    throw new ScreenGrabberWaiting(e.Message);
+                    throw new ScreenGrabberWaiting(e.Message) { HResult = E_INVALIDARG };
                 }
                 var second = new DisplayGraphicsCapture(_reader, output, factory, info);
                 Say($"reads {info.Name} through Windows.Graphics.Capture: {e.Message}");
@@ -175,8 +195,8 @@ namespace PadForge.Services.RemotePlay.Picture
         private void Reads(string name, long now)
         {
             if (name == _reads) return;
-            if (_reads != null) ScreenColorSource.Streamed(_reads, false);
-            if (name != null) ScreenColorSource.Streamed(name, true);
+            if (_reads != null) ScreenColorSource.Streamed(_reads, _screen, false);
+            if (name != null) ScreenColorSource.Streamed(name, _screen, true);
             (_reads, _readsSince) = (name, now);
         }
 
@@ -205,6 +225,7 @@ namespace PadForge.Services.RemotePlay.Picture
             Give(_turnsThere);
             (_turn, _white) = (turn, sdrWhite);
             _retry = FirstRetry;
+            _fresh = true;
         }
 
         /// <summary>The pointer's place in the display's pixels. True when the
@@ -280,6 +301,44 @@ namespace PadForge.Services.RemotePlay.Picture
                     PictureWork.PointerPlace(_x, _y, _hotX, _hotY, _shapeWidth, _shapeHeight, (float)width / Width, pointerSize));
         }
 
+        // ─────────────────────────────────────────────
+        //  To the lighting
+        // ─────────────────────────────────────────────
+
+        /// <summary>A small picture for the lighting while that takes them. The
+        /// card makes it after the viewers' pictures of this turn, and a later
+        /// turn takes it, so no viewer waits for a light.</summary>
+        public void Shrink()
+        {
+            if (!_screen.IsRead || !HasPicture)
+            {
+                DropSmall();
+                return;
+            }
+            if (_shrinks)
+            {
+                if (_small.Finish(_turn, _white, wait: false) is not { } made) return;
+                _screen.Newest = made;
+                _shrinks = false;
+            }
+            long now = MediaClock.Now;
+            if (now < _smallAt || _small != null && !_fresh) return;
+            _small ??= new ScreenDownscaler(_reader.Device, _reader.Context);
+            Take(_turnsThere);
+            try { _shrinks = _small.Start(_pictureThere); }
+            finally { Give(_turnsThere); }
+            (_fresh, _smallAt) = (false, now + SmallEvery);
+        }
+
+        private void DropSmall()
+        {
+            if (_small == null) return;
+            _small.Dispose();
+            _small = null;
+            _shrinks = false;
+            _screen.Newest = null;
+        }
+
         private void DropShape()
         {
             Work?.Forget();
@@ -298,6 +357,7 @@ namespace PadForge.Services.RemotePlay.Picture
 
         private void Drop()
         {
+            DropSmall();
             DropShape();
             DropPicture();
             Work?.Dispose();
@@ -310,7 +370,6 @@ namespace PadForge.Services.RemotePlay.Picture
         {
             Rest();
             Drop();
-            Reads(null, 0);
         }
     }
 }

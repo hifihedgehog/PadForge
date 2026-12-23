@@ -186,11 +186,17 @@ namespace PadForge.Common.Input
         /// Windows had the touch.</summary>
         private const long OwnTouchMs = 3000;
 
+        /// <summary>Whether PadForge may type for somebody else now: a program
+        /// drives it, a slot's output still carries a program's mark
+        /// (<see cref="MarksKept"/>), or a device of Remote Play has a pad here
+        /// or may control this PC, or did so a moment ago. A character has no
+        /// stamp, so what gives a right takes none then, not even the user's
+        /// (OwnOutputGuard).</summary>
+        internal static bool RefusesTextNow => InForce || MarksKept || PadForge.Services.RemotePlay.RemotePlaySessions.Shared.MayAct;
+
         /// <summary>Whether the message the interface's thread handles now
-        /// is PadForge's own output while a program drives PadForge, while
-        /// a slot's output still carries a program's mark
-        /// (<see cref="MarksKept"/>), or while a device of Remote Play has a
-        /// pad here or may control this PC. What gives a right ignores such a
+        /// is PadForge's own output while PadForge may act for somebody else
+        /// (<see cref="RefusesTextNow"/>). What gives a right ignores such a
         /// click, key or turn of the wheel (OwnOutputGuard). A phone can move
         /// the pointer, and must not answer for itself.</summary>
         /// <param name="touched">A finger or a pen made the event. PadForge's
@@ -198,8 +204,7 @@ namespace PadForge.Common.Input
         internal static bool RefusesOwnOutputNow(bool touched = false)
         {
             bool ownTouch = PadForge.Engine.Common.OwnTouch.Within(OwnTouchMs);
-            var remote = PadForge.Services.RemotePlay.RemotePlaySessions.Shared;
-            if (!InForce && !MarksKept && !ownTouch && !remote.AnyPad && !remote.AnyInput) return false;
+            if (!ownTouch && !RefusesTextNow) return false;
             var seam = ExtraInfoSeam;
             IntPtr extra = seam != null ? seam() : GetMessageExtraInfo();
             return IsOwnOutput(extra) || ownTouch && (touched || PadForge.Engine.Common.OwnTouch.IsTouch(extra));

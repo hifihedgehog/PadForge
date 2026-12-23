@@ -7559,10 +7559,13 @@ namespace PadForge.Common.Input
         private const uint MOUSEEVENTF_XUP = 0x0100;
         private const uint MOUSEEVENTF_WHEEL = 0x0800;
         private const uint MOUSEEVENTF_HWHEEL = 0x1000;
+        private const uint MOUSEEVENTF_VIRTUALDESK = 0x4000;
+        private const uint MOUSEEVENTF_ABSOLUTE = 0x8000;
 
-        // Accumulated mouse-move delta (macro actions + the KBM virtual
-        // controller's continuous lanes). Written by the poll thread
-        // every pass, drained by the dedicated mouse-injector
+        // Accumulated mouse-move delta (macro actions, the KBM virtual
+        // controller's continuous lanes and the devices that watch this PC).
+        // Written by the poll thread every pass and by the threads those
+        // devices are heard on, drained by the dedicated mouse-injector
         // thread (FlushPendingInput). Keeping SendInput OFF the poll thread is
         // what stops a mouse-move macro from collapsing the input loop:
         // injected mouse movement is processed synchronously (it traverses every
@@ -7588,15 +7591,16 @@ namespace PadForge.Common.Input
 
         // The ordered output queue. Every key and button event PadForge
         // injects (the macros, the Keyboard + Mouse virtual controller, the
-        // On-Screen Keyboard) goes in here, never to SendInput on the thread
-        // that made it. SendInput waits on every program's low-level hook
-        // for each event it injects, measured at 31 ms a key against a 30 ms
-        // hook, so a key sent on the poll thread held the poll loop for
-        // as long as the slowest hook ran. The injector thread sends the
-        // queue in order (FlushPendingInput). A ring of INPUTs, grown only
-        // when a burst outgrows it, so the steady state allocates nothing.
-        // Producers hold _injectQueueLock only to copy events in, and the
-        // drainer only to copy them out, never across a SendInput.
+        // On-Screen Keyboard, the devices that watch this PC) goes in here,
+        // never to SendInput on the thread that made it. SendInput waits on
+        // every program's low-level hook for each event it injects, measured
+        // at 31 ms a key against a 30 ms hook, so a key sent on the poll
+        // thread held the poll loop for as long as the slowest hook ran. The
+        // injector thread sends the queue in order (FlushPendingInput). A
+        // ring of INPUTs, grown only when a burst outgrows it, so the steady
+        // state allocates nothing. Producers hold _injectQueueLock only to
+        // copy events in, and the drainer only to copy them out, never across
+        // a SendInput.
         private static readonly object _injectQueueLock = new();
         private static INPUT[] _injectQueue = new INPUT[1024];
         private static int _injectQueueHead;
@@ -7627,10 +7631,9 @@ namespace PadForge.Common.Input
         private static readonly object _injectDrainLock = new();
         private static readonly INPUT[] _injectSendBuf = new INPUT[MaxEventsPerEntry];
 
-        // A batch's events (a Text Block's slice, an On-Screen Keyboard tap),
-        // built here before they are queued as one entry. Both makers run on
-        // the poll thread, and the lock keeps that an assumption no caller
-        // can break.
+        // A batch's events (a Text Block's slice, an On-Screen Keyboard tap, a
+        // character of a device that watches), built here under its lock
+        // before they are queued as one entry.
         private static readonly List<INPUT> _batchInputScratch = new();
 
         /// <summary>Poll thread: accumulate the desired mouse delta. Lock-free and
@@ -7728,9 +7731,7 @@ namespace PadForge.Common.Input
             lock (_injectQueueLock)
             {
                 wake = _injectQueueCount == 0;
-                SealMotion(ref _pendingMouseDx, ref _pendingMouseDy, ref _pendingScroll, ref _pendingScrollH, OutputCause.Own);
-                SealMotion(ref _markedMouseDx, ref _markedMouseDy, ref _markedScroll, ref _markedScrollH,
-                    OutputCause.FromRaw(Volatile.Read(ref _markedCause)));
+                SealAllMotion(cause);
                 for (int off = 0; off < events.Length; off += MaxEventsPerEntry)
                 {
                     int n = Math.Min(MaxEventsPerEntry, events.Length - off);
@@ -7739,6 +7740,88 @@ namespace PadForge.Common.Input
                 }
             }
             if (wake) MouseWorkSignal.Set();
+        }
+
+        /// <summary>Puts the pointer on a pixel of the desktop, in order with
+        /// the keys and the clicks: after the motion made before, ahead of what
+        /// follows. A place that still waits when the next one comes is left
+        /// out.</summary>
+        /// <param name="desktop">The rectangle around all displays. Windows has
+        /// 65,536 steps across it, and the one in a pixel's middle never lands
+        /// on its neighbor.</param>
+        internal static void QueueMouseMoveTo(int x, int y, System.Windows.Int32Rect desktop, OutputCause cause)
+        {
+            const uint flags = MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK;
+            static int Step(int pixel, int length) => (int)((2L * pixel + 1) * 65536 / (2L * length));
+            var e = MouseOutput(Step(x - desktop.X, desktop.Width), Step(y - desktop.Y, desktop.Height), 0, flags);
+            bool wake;
+            lock (_injectQueueLock)
+            {
+                wake = _injectQueueCount == 0;
+                SealAllMotion(cause);
+                ref var last = ref _injectQueue[(_injectQueueHead + _injectQueueCount - 1) & (_injectQueue.Length - 1)];
+                if (!wake && last.type == INPUT_MOUSE && last.u.mi.dwFlags == flags
+                    && _injectEntryCauses[(_injectEntryHead + _injectEntryCount - 1) & (_injectEntryCauses.Length - 1)] == cause.Raw)
+                    last = e;
+                else
+                {
+                    AppendQueued(e);
+                    AppendEntry(1, cause);
+                }
+            }
+            if (wake) MouseWorkSignal.Set();
+        }
+
+        /// <summary>Drops what still waits of <paramref name="cause"/>, for a
+        /// device that was stopped in the middle of a long text or of more
+        /// clicks than Windows takes. What went up meanwhile still goes up, once
+        /// for each key and button, since its down may be out already.</summary>
+        internal static void TakeBack(OutputCause cause)
+        {
+            lock (_injectQueueLock)
+            {
+                var ups = new HashSet<(uint Flags, uint What)>();
+                // Each entry leaves at the front, and those that stay join again at the end.
+                for (int entries = _injectEntryCount; entries > 0; entries--)
+                {
+                    int n = TakeEntry(out var whose);
+                    bool stays = whose.Raw != cause.Raw || n == 1 && IsUp(_injectQueue[_injectQueueHead], out var up) && ups.Add(up);
+                    for (int i = 0; i < n; i++)
+                    {
+                        var e = TakeQueued();
+                        if (stays) AppendQueued(e);
+                    }
+                    if (stays) AppendEntry(n, whose);
+                }
+            }
+        }
+
+        /// <summary>Whether an event lets a key or a button go, and
+        /// which.</summary>
+        private static bool IsUp(in INPUT e, out (uint Flags, uint What) which)
+        {
+            if (e.type == INPUT_KEYBOARD)
+            {
+                which = (e.u.ki.dwFlags, (uint)e.u.ki.wVk << 16 | e.u.ki.wScan);
+                return (which.Flags & KEYEVENTF_KEYUP) != 0;
+            }
+            which = (e.u.mi.dwFlags, e.u.mi.mouseData);
+            return (which.Flags & (MOUSEEVENTF_LEFTUP | MOUSEEVENTF_RIGHTUP | MOUSEEVENTF_MIDDLEUP | MOUSEEVENTF_XUP)) != 0;
+        }
+
+        /// <summary>How many events wait for the injector.</summary>
+        internal static int QueuedEvents => Volatile.Read(ref _injectQueueCount);
+
+        /// <summary>Under <see cref="_injectQueueLock"/>: every accumulated
+        /// delta goes in ahead of an event of <paramref name="cause"/>. The mouse
+        /// of a watching device adds to the person's own lanes, so those get the
+        /// device's cause when an event of its own seals them. What the mouse
+        /// moved between two clicks is then taken back with the clicks.</summary>
+        private static void SealAllMotion(OutputCause cause)
+        {
+            SealMotion(ref _pendingMouseDx, ref _pendingMouseDy, ref _pendingScroll, ref _pendingScrollH, cause.IsOwn ? cause : OutputCause.Own);
+            SealMotion(ref _markedMouseDx, ref _markedMouseDy, ref _markedScroll, ref _markedScrollH,
+                OutputCause.FromRaw(Volatile.Read(ref _markedCause)));
         }
 
         /// <summary>Under <see cref="_injectQueueLock"/>: one lane set's
@@ -7797,9 +7880,32 @@ namespace PadForge.Common.Input
             _injectQueueCount++;
         }
 
+        /// <summary>Under <see cref="_injectQueueLock"/>: takes the entry in
+        /// front out of its ring, and gives how many events it has. They are
+        /// taken with <see cref="TakeQueued"/>.</summary>
+        private static int TakeEntry(out OutputCause cause)
+        {
+            int at = _injectEntryHead;
+            cause = OutputCause.FromRaw(_injectEntryCauses[at]);
+            _injectEntryHead = (at + 1) & (_injectEntries.Length - 1);
+            _injectEntryCount--;
+            return _injectEntries[at];
+        }
+
+        /// <summary>Under <see cref="_injectQueueLock"/>: takes the event in
+        /// front.</summary>
+        private static INPUT TakeQueued()
+        {
+            var e = _injectQueue[_injectQueueHead];
+            _injectQueueHead = (_injectQueueHead + 1) & (_injectQueue.Length - 1);
+            _injectQueueCount--;
+            return e;
+        }
+
         /// <summary>A key event for the output queue, tagged as PadForge's
-        /// own output. The Keyboard + Mouse virtual controller and the
-        /// On-Screen Keyboard queue their keys here, after their own checks.</summary>
+        /// own output. The Keyboard + Mouse virtual controller, the On-Screen
+        /// Keyboard and the devices that watch this PC queue their keys here,
+        /// after their own checks.</summary>
         internal static void QueueKeyboardOutput(ushort vk, ushort scan, uint flags, OutputCause cause)
         {
             var e = KeyOutput(vk, scan, flags);
@@ -7872,16 +7978,8 @@ namespace PadForge.Common.Input
                         if (_injectQueueCount > 0)
                         {
                             // One entry, one producer's batch, one call.
-                            var ring = _injectQueue;
-                            var entries = _injectEntries;
-                            n = entries[_injectEntryHead];
-                            cause = OutputCause.FromRaw(_injectEntryCauses[_injectEntryHead]);
-                            _injectEntryHead = (_injectEntryHead + 1) & (entries.Length - 1);
-                            _injectEntryCount--;
-                            for (int i = 0; i < n; i++)
-                                _injectSendBuf[i] = ring[(_injectQueueHead + i) & (ring.Length - 1)];
-                            _injectQueueHead = (_injectQueueHead + n) & (ring.Length - 1);
-                            _injectQueueCount -= n;
+                            n = TakeEntry(out cause);
+                            for (int i = 0; i < n; i++) _injectSendBuf[i] = TakeQueued();
                         }
                         else if (motionSent)
                         {

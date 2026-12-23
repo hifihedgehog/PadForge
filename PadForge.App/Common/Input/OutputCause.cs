@@ -9,8 +9,9 @@ namespace PadForge.Common.Input
     /// </summary>
     internal readonly struct OutputCause
     {
-        // 0 unproven, -1 the person's own devices alone, above 0 the number
-        // of the program's session.
+        // 0 unproven, -1 the person's own devices alone, below that a device
+        // the person lets control this PC, above 0 the number of the program's
+        // session.
         private readonly int _value;
 
         private OutputCause(int value) => _value = value;
@@ -19,12 +20,18 @@ namespace PadForge.Common.Input
         /// alone.</summary>
         internal static OutputCause Own => new(-1);
 
+        /// <summary>Output of a device that watches this PC and that the person
+        /// lets control it (RemotePlayInput). It counts as the person's own. The
+        /// device's number, from 1, tells whose it is, so that the queue can
+        /// drop what waits of it (InputManager.TakeBack).</summary>
+        internal static OutputCause Watching(int device) => new(-1 - device);
+
         /// <summary>Output a program's session fed. A session number of 0
         /// or below gives a program's output with no session known, which
         /// is held as a program's.</summary>
         internal static OutputCause Program(int session) => new(session > 0 ? session : 0);
 
-        internal bool IsOwn => _value == -1;
+        internal bool IsOwn => _value < 0;
 
         /// <summary>The session that fed it, 0 when none is known.</summary>
         internal int Session => _value > 0 ? _value : 0;

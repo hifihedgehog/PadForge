@@ -899,6 +899,44 @@ namespace PadForge.Tests
             Assert.True(other.Input.On);
         }
 
+        /// <summary>A click that a device sent before the user took its control
+        /// away can still be on its way to PadForge's own window, where it could
+        /// give the control back. So for three seconds it counts as if it could
+        /// act. A card that only proposes control leaves nothing behind.</summary>
+        [Fact]
+        public void ADeviceThatLostItsControl_CountsForAMomentMore()
+        {
+            var rig = new Rig();
+            void Passes()
+            {
+                rig.Clock.Turn(RemotePlaySessions.Echo - TimeSpan.FromTicks(1));
+                Assert.True(rig.Sessions.MayAct);
+                rig.Clock.Turn(TimeSpan.FromTicks(1));
+                Assert.False(rig.Sessions.MayAct);
+            }
+            rig.Ask(rig.Key);
+            Assert.False(rig.Sessions.MayAct);
+            rig.Sessions.Answer(rig.Entry.Id, allow: false, remember: false);
+            Assert.False(rig.Sessions.MayAct);
+
+            rig.Clock.Turn(60);
+            var line = rig.Ask(rig.Key);
+            rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: true, input: true);
+            Assert.True(rig.Sessions.MayAct);
+            string id = rig.Store.Devices.Single().Id;
+            rig.Sessions.SetInput(id, false);
+            Passes();
+            rig.Sessions.SetInput(id, true);
+            Assert.True(rig.Sessions.MayAct);
+            rig.Sessions.Leave(line);
+            Passes();
+
+            var pad = rig.Sessions.OpenPad(id, rig.Key);
+            Assert.True(rig.Sessions.MayAct);
+            rig.Sessions.ClosePad(pad);
+            Passes();
+        }
+
         /// <summary>Two places watch from one linked PC. What the user says of
         /// one holds for that PC: the other's card proposes it, and a place that
         /// watches gets it or loses it.</summary>

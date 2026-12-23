@@ -345,6 +345,9 @@ namespace PadForge.Services.RemotePlay
         private DateTimeOffset? _pausedUntil;
         private ITimer _pauseClock;
         private int _lastId;
+        /// <summary>When a device last lost its pad or the control of this
+        /// PC.</summary>
+        private TimeSpan? _lastGone;
 
         /// <summary>The app's own, with the devices of PadForge.xml.</summary>
         internal static RemotePlaySessions Shared { get; } = new(new RemotePlayStore());
@@ -580,6 +583,14 @@ namespace PadForge.Services.RemotePlay
         /// PC.</summary>
         internal bool AnyInput { get { lock (_sync) return _sessions.Exists(s => s.Input && s.State != RemotePlayState.Waiting); } }
 
+        /// <summary>For so long after a device lost its pad, or the control of
+        /// this PC, what it sent before can still arrive.</summary>
+        internal static readonly TimeSpan Echo = TimeSpan.FromSeconds(3);
+
+        /// <summary>Whether a click, a key or a character that comes now can be
+        /// a device's.</summary>
+        internal bool MayAct { get { lock (_sync) return AnyPad || AnyInput || _lastGone is { } at && Now - at < Echo; } }
+
         /// <summary>Lets a kept device control this PC, or no longer. What it
         /// holds down goes up then.</summary>
         internal void SetInput(string deviceId, bool on)
@@ -622,6 +633,7 @@ namespace PadForge.Services.RemotePlay
             {
                 if (s.DeviceId != deviceId || s.Input == on) continue;
                 s.Input = on;
+                if (!on && s.State != RemotePlayState.Waiting) _lastGone = Now;
                 changed = true;
                 Reach(s);
                 if (s.State != RemotePlayState.Waiting) s.Line?.TellInput(on);
@@ -667,7 +679,11 @@ namespace PadForge.Services.RemotePlay
         /// <summary>A pad's connection is over.</summary>
         internal void ClosePad(RemotePlayPad pad)
         {
-            lock (_sync) _pads.Remove(pad);
+            lock (_sync)
+            {
+                _pads.Remove(pad);
+                _lastGone = Now;
+            }
         }
 
         /// <summary>Whether a device far from this PC has a pad on it
@@ -1036,6 +1052,7 @@ namespace PadForge.Services.RemotePlay
         private void Finish(RemotePlaySession session, RemotePlayEnd why, TimeSpan left = default)
         {
             _sessions.Remove(session);
+            if (session.Input && session.State != RemotePlayState.Waiting) _lastGone = Now;
             SetClock(session, null);
             if (why == RemotePlayEnd.Stopped)
             {

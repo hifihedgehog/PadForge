@@ -56,6 +56,7 @@ namespace PadForge.Tests
             (SettingsManager.XboxSlotOrder, SettingsManager.PlayStationSlotOrder) = (_xbox, _playStation);
             SettingsManager.ControllerDatabase = _section;
             RemotePlaySessions.Shared.On = false;
+            ForgetWhoCouldAct();
             RemotePlaySessions.Shared.Resume();
             RemotePlaySessions.Shared.Store.Load(_watchers);
             foreach (string file in _files)
@@ -526,11 +527,18 @@ namespace PadForge.Tests
         //  The card's buttons
         // ─────────────────────────────────────────────
 
-        /// <summary>A phone's pad can move the pointer and press keys here.
-        /// While one is on this PC, the buttons that answer a question refuse
-        /// PadForge's own clicks and keys, and take the user's.</summary>
+        /// <summary>The app's own sessions count a device for three seconds more.
+        /// The gate's tests ask it too.</summary>
+        private static void ForgetWhoCouldAct()
+            => typeof(RemotePlaySessions).GetField("_lastGone", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                .SetValue(RemotePlaySessions.Shared, null);
+
+        /// <summary>A phone's pad can move the pointer and press keys here, and so
+        /// can the phone itself once it may control this PC. Meanwhile the buttons
+        /// that answer a question refuse PadForge's own clicks and keys, and take
+        /// the user's.</summary>
         [Fact]
-        public void APhonesPad_CannotAnswerForItself()
+        public void APhone_CannotAnswerForItself()
         {
             var play = RemotePlaySessions.Shared;
             string key = WebSecrets.New();
@@ -541,14 +549,25 @@ namespace PadForge.Tests
                 play.On = true;
                 play.Ask(new RemotePlayAsk("Pixel 9", "192.168.1.30", key));
                 Assert.True(play.Answer(play.Entries.Single().Id, allow: true, remember: false));
+                string id = play.Store.Devices.Single().Id;
                 Assert.False(ProgramInputGate.RefusesOwnOutputNow());
-                var pad = play.OpenPad(play.Store.Devices.Single().Id, key);
-                Assert.True(ProgramInputGate.RefusesOwnOutputNow());
-                ProgramInputGate.ExtraInfoSeam = () => IntPtr.Zero;
-                Assert.False(ProgramInputGate.RefusesOwnOutputNow());
-                ProgramInputGate.ExtraInfoSeam = () => PadForge.Engine.Common.InputHookManager.OutputTag;
-                play.ClosePad(pad);
-                Assert.False(ProgramInputGate.RefusesOwnOutputNow());
+                RemotePlayPad pad = null;
+                foreach (var (starts, ends) in new (Action, Action)[]
+                         {
+                             (() => pad = play.OpenPad(id, key), () => play.ClosePad(pad)),
+                             (() => play.SetInput(id, true), () => play.SetInput(id, false)),
+                         })
+                {
+                    starts();
+                    Assert.Equal((true, true), (ProgramInputGate.RefusesOwnOutputNow(), ProgramInputGate.RefusesTextNow));
+                    ProgramInputGate.ExtraInfoSeam = () => IntPtr.Zero;
+                    Assert.False(ProgramInputGate.RefusesOwnOutputNow());
+                    ProgramInputGate.ExtraInfoSeam = () => PadForge.Engine.Common.InputHookManager.OutputTag;
+                    ends();
+                    Assert.True(ProgramInputGate.RefusesOwnOutputNow());
+                    ForgetWhoCouldAct();
+                    Assert.Equal((false, false), (ProgramInputGate.RefusesOwnOutputNow(), ProgramInputGate.RefusesTextNow));
+                }
             }
             finally
             {

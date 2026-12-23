@@ -17,6 +17,8 @@ using MouseButtonEventArgs = System.Windows.Input.MouseButtonEventArgs;
 using MouseWheelEventArgs = System.Windows.Input.MouseWheelEventArgs;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using InputEventArgs = System.Windows.Input.InputEventArgs;
+using TextComposition = System.Windows.Input.TextComposition;
+using TextCompositionEventArgs = System.Windows.Input.TextCompositionEventArgs;
 using System.Windows.Threading;
 using PadForge.Common;
 using PadForge.Common.Input;
@@ -91,15 +93,17 @@ namespace PadForge.Tests
 
         // ── 2b. Output to windows with rights ──
 
-        /// <summary>The person's own output goes out to any window, and
-        /// output a program fed, or nothing proved the person's own, keeps
-        /// its releases alone for a window with rights after the program
-        /// stops driving PadForge (#600).</summary>
+        /// <summary>The person's own output goes out to any window, and so does
+        /// that of a device the person lets control this PC. Output a program
+        /// fed, or nothing proved the person's own, keeps its releases alone
+        /// for a window with rights after the program stops driving PadForge
+        /// (#600).</summary>
         [Fact]
         public void TheGate_SendsTheOwnOutputEverywhere_AndHoldsAProgramsAfterItStopsDriving()
         {
             using var windows = new Windows { InForce = false, Front = High, UnderPointer = High };
             Assert.Equal(AClickAKeyAMoveAndATurn, InputManager.GateForTest(OutputCause.Own, AClickAKeyAMoveAndATurn));
+            Assert.Equal(AClickAKeyAMoveAndATurn, InputManager.GateForTest(OutputCause.Watching(1), AClickAKeyAMoveAndATurn));
             Assert.Equal(new[] { Key(0x41, up: true), Mouse(LeftUp), Mouse(XUp, data: 1) },
                 InputManager.GateForTest(OutputCause.Program(3), AClickAKeyAMoveAndATurn));
             Assert.Equal(new[] { Key(0x41, up: true), Mouse(LeftUp), Mouse(XUp, data: 1) },
@@ -291,6 +295,32 @@ namespace PadForge.Tests
             ProgramInputGate.ExtraInfoSeam = () => PadForge.Engine.Common.InputHookManager.OutputTag;
             Assert.True(Taken());
             ProgramInputGate.ExtraInfoSeam = () => IntPtr.Zero;
+            Assert.False(Taken());
+        });
+
+        /// <summary>A letter picks an entry of a drop-down, and a character has
+        /// no stamp. An A would pick Always Allow for whoever typed it. So while
+        /// PadForge may type for somebody else, none counts there, not even the
+        /// user's.</summary>
+        [Fact]
+        public void ADropDown_TakesNoLetter_WhileAProgramDrivesPadForge() => OnSta(() =>
+        {
+            using var windows = new Windows();
+            var box = new ComboBox();
+            bool Taken()
+            {
+                var e = new TextCompositionEventArgs(Keyboard.PrimaryDevice, new TextComposition(System.Windows.Input.InputManager.Current, box, "a"))
+                { RoutedEvent = System.Windows.UIElement.PreviewTextInputEvent };
+                box.RaiseEvent(e);
+                return e.Handled;
+            }
+            Assert.False(Taken());
+            OwnOutputGuard.SetRefuses(box, true);
+            Assert.True(Taken());
+            windows.InForce = false;
+            Assert.False(Taken());
+            windows.InForce = true;
+            OwnOutputGuard.SetRefuses(box, false);
             Assert.False(Taken());
         });
 

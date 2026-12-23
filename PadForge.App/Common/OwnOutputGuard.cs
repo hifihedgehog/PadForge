@@ -14,7 +14,8 @@ namespace PadForge.Common
     /// (GetMessageExtraInfo). WPF raises a mouse or key event while it handles
     /// that message, so the stamp read in the event is the event's own. A touch
     /// has no stamp, and WPF makes its mouse events by itself. Those carry a
-    /// stylus device.
+    /// stylus device. A character has none either, and a letter picks an entry
+    /// of a drop-down. So no character counts then, whoever typed it.
     ///
     /// <para>Set on the answers to a question, on the request card and on the
     /// pages, and on what Remote Play's page lets a device do. A press and a
@@ -38,6 +39,7 @@ namespace PadForge.Common
             element.PreviewMouseWheel -= OnInput;
             element.PreviewKeyDown -= OnInput;
             element.PreviewKeyUp -= OnInput;
+            element.PreviewTextInput -= OnText;
             if (e.NewValue is not true) return;
             element.PreviewMouseDown += OnInput;
             element.PreviewMouseUp += OnInput;
@@ -45,11 +47,17 @@ namespace PadForge.Common
             element.PreviewMouseWheel += OnInput;
             element.PreviewKeyDown += OnInput;
             element.PreviewKeyUp += OnInput;
+            element.PreviewTextInput += OnText;
         }
 
         private static void OnInput(object sender, InputEventArgs e)
         {
             if (ProgramInputGate.RefusesOwnOutputNow(touched: e is MouseEventArgs { StylusDevice: not null })) e.Handled = true;
+        }
+
+        private static void OnText(object sender, TextCompositionEventArgs e)
+        {
+            if (ProgramInputGate.RefusesTextNow) e.Handled = true;
         }
     }
 }

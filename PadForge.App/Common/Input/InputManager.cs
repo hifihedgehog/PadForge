@@ -2062,10 +2062,10 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>
-        /// Sends what the poll thread queued (keys, buttons, Text Blocks) in
-        /// order, and the mouse-move and wheel deltas it accumulated, so the
-        /// SendInput syscall never runs on the poll thread
-        /// (FlushPendingInput). SendInput is processed synchronously: it
+        /// Sends what the poll thread and the devices that watch this PC
+        /// queued (keys, buttons, Text Blocks) in order, and the mouse-move
+        /// and wheel deltas they accumulated, so the SendInput syscall never
+        /// runs on the poll thread (FlushPendingInput). It is synchronous: it
         /// traverses every process's low-level hook chain, so a 30 ms hook
         /// held one key's SendInput for 31 ms, and per-poll SendInput could
         /// collapse the poll rate to ~200 Hz. Moves batch at a ~500 Hz cap via
@@ -2076,10 +2076,10 @@ namespace PadForge.Common.Input
         /// <para>At rest it waits with no timeout. Every way in sets the
         /// signal: the first move or wheel delta after the park
         /// (SignalMouseWork), the first event queued after an empty queue
-        /// (QueueInputs), and Stop. The signal is static, so a loop of a
-        /// retired run that outlived its join can take a set meant for the
-        /// next run's loop. It sets the signal again on its way out, and the
-        /// loop it took it from wakes and looks again.</para>
+        /// (QueueInputs, QueueMouseMoveTo), and Stop. The signal is static, so
+        /// a loop of a retired run that outlived its join can take a set meant
+        /// for the next run's loop. It sets the signal again on its way out,
+        /// and the loop it took it from wakes and looks again.</para>
         ///
         /// <para>The poll loop's exit release (ReleaseLatchesOnExit) queues
         /// its ups after this loop may already have seen the stop, so the last

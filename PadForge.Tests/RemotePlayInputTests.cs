@@ -1,43 +1,155 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
+using PadForge.Common.Input;
 using PadForge.Engine.RemotePlay;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Services.RemotePlay;
 
 namespace PadForge.Tests
 {
     /// <summary>
     /// What a device that watches does on this PC: where on the display a finger
-    /// lands, what counts, and when everything goes up.
+    /// or the pointer lands, which keys, clicks and characters go to Windows and
+    /// in what order, what counts, and when everything goes up. The screen is a
+    /// stand-in, and what the output queue sends is read before it reaches
+    /// Windows, which the test host never lets it.
     /// </summary>
+    [Collection("SettingsManagerStatics")]
     public class RemotePlayInputTests
     {
         private const string Left = @"\\.\DISPLAY2", Main = @"\\.\DISPLAY1";
 
-        /// <summary>A device that may control a PC with two displays, the left
-        /// one of them above and beside the main one.</summary>
+        /// <summary>A desktop of two displays, the left one of them above and
+        /// beside the main one.</summary>
+        private sealed class Desk : RemotePlayDesktop
+        {
+            public Int32Rect MainBounds = new(0, 0, 1920, 1080);
+            public bool Swapped;
+            /// <summary>What the layout has: the key of each character, and the
+            /// keys at places.</summary>
+            public readonly Dictionary<char, short> Keys = new();
+            public readonly Dictionary<ushort, ushort> Places = new();
+            /// <summary>How often it was asked where a display is.</summary>
+            public int Looks;
+
+            internal override Int32Rect BoundsOf(string display)
+            {
+                Looks++;
+                return display == Left ? new Int32Rect(-2560, -300, 2560, 1440) : MainBounds;
+            }
+
+            internal override Int32Rect Whole => new(-2560, -300, 4480, 1440);
+            internal override bool ButtonsSwapped => Swapped;
+            internal override short KeyOf(char character) => Keys.GetValueOrDefault(character, (short)-1);
+            internal override ushort KeyAt(ushort place) => Places.GetValueOrDefault(place);
+        }
+
+        /// <summary>A PC and a device that may control it.</summary>
         private sealed class Rig : IDisposable
         {
             public readonly TouchedScreen Screen = new();
             public readonly TurnedClock Clock = new();
+            public readonly Desk Desk = new();
             public readonly RemotePlayInput Input;
-            public Int32Rect MainBounds = new(0, 0, 1920, 1080);
+            private readonly List<InputManager.InjectedEvent> _sent = new();
 
             public Rig()
             {
-                Input = new RemotePlayInput(Screen.Touches, name => name == Left ? new Int32Rect(-2560, -300, 2560, 1440) : MainBounds, Clock);
-                Input.Show(Main);
-                Input.On = true;
+                InputManager.FlushPendingInput();
+                InputManager.SentForTest = batch => { lock (_sent) _sent.AddRange(batch); };
+                Input = Another();
             }
 
-            public void Touch(int finger, PlayTouchPhase phase, int x = 0, int y = 0) => Input.Touch(new[] { new PlayTouch(finger, phase, x, y) });
+            /// <summary>One more device that sees the main display.</summary>
+            public RemotePlayInput Another()
+            {
+                var input = new RemotePlayInput(Screen.Touches, Desk, Clock);
+                input.Show(Main);
+                input.On = true;
+                return input;
+            }
+
+            /// <summary>One message of the page, as PlayPageInput hands it
+            /// on.</summary>
+            public void Touch(int finger, PlayTouchPhase phase, int x = 0, int y = 0)
+            {
+                Input.Touch(new[] { new PlayTouch(finger, phase, x, y) });
+                Input.Hold();
+            }
+
             public void Down(int x = 0, int y = 0, int finger = 0) => Touch(finger, PlayTouchPhase.Down, x, y);
+
+            public void Key(int scan, bool on, bool extended = false, int code = 0)
+                => Input.Apply(new PlayInputEvent(on ? PlayInputKind.KeyDown : PlayInputKind.KeyUp, extended, (ushort)code, (ushort)scan));
+
+            public void Tap(int scan, bool extended = false, int code = 0)
+            {
+                Key(scan, true, extended, code);
+                Key(scan, false, extended, code);
+            }
+
+            public void Button(int number, bool on)
+                => Input.Apply(new PlayInputEvent(on ? PlayInputKind.ButtonDown : PlayInputKind.ButtonUp, false, (ushort)number, 0));
+
+            public void Turn(PlayInputKind wheel, int units) => Input.Apply(new PlayInputEvent(wheel, false, (ushort)units, 0));
+
+            public void Type(string text) => Type(Input, text);
+
+            public static void Type(RemotePlayInput input, string text)
+            {
+                foreach (char c in text) input.Apply(new PlayInputEvent(PlayInputKind.Character, false, c, 0));
+            }
+
+            /// <summary>What went to Windows since it was asked last. A key by
+            /// its place is "1E" or "E048", one by its virtual key "A1/36", and a
+            /// character stands in quotes. + is down and - is up.</summary>
+            public string Sent()
+            {
+                InputManager.FlushPendingInput();
+                lock (_sent)
+                {
+                    string words = string.Join(" ", _sent.Select(Word));
+                    _sent.Clear();
+                    return words;
+                }
+            }
+
+            private string Word(InputManager.InjectedEvent e)
+            {
+                const uint ExtendedKey = 1, KeyUp = 2, Unicode = 4, ByPlace = 8;
+                if (e.Keyboard)
+                {
+                    string place = ((e.Flags & ExtendedKey) != 0 ? "E0" : "") + e.Scan.ToString("X2");
+                    string key = (e.Flags & Unicode) != 0 ? "'" + (char)e.Scan + "'" : (e.Flags & ByPlace) != 0 ? place : $"{e.Vk:X2}/{place}";
+                    return key + ((e.Flags & KeyUp) != 0 ? "-" : "+");
+                }
+                var all = Desk.Whole;
+                return e.Flags switch
+                {
+                    0x0001 => $"by {e.Dx},{e.Dy}",
+                    // Windows takes a share of the whole desktop, and drops what is left of a pixel.
+                    0xC001 => $"at {(e.Dx * all.Width >> 16) + all.X},{(e.Dy * all.Height >> 16) + all.Y}",
+                    0x0002 => "left+", 0x0004 => "left-", 0x0008 => "right+", 0x0010 => "right-", 0x0020 => "middle+", 0x0040 => "middle-",
+                    0x0080 => $"x{e.Data}+", 0x0100 => $"x{e.Data}-",
+                    0x0800 => $"wheel {(int)e.Data}", 0x1000 => $"sideways {(int)e.Data}",
+                    _ => e.ToString(),
+                };
+            }
 
             public void Dispose()
             {
                 Input.Dispose();
                 Screen.Dispose();
+                InputManager.FlushPendingInput();
+                InputManager.SentForTest = null;
             }
         }
+
+        // ─────────────────────────────────────────────
+        //  Fingers and the pointer
+        // ─────────────────────────────────────────────
 
         /// <summary>A place in the picture is that place on its display,
         /// wherever that stands, and never beside it.</summary>
@@ -54,6 +166,8 @@ namespace PadForge.Tests
             rig.Input.Show(display);
             rig.Down(x, y);
             Assert.Equal("0 down " + at, rig.Screen.Next());
+            rig.Input.Point(x, y);
+            Assert.Equal("at " + at, rig.Sent());
         }
 
         /// <summary>A game changed the display's size: the next finger lands
@@ -65,7 +179,7 @@ namespace PadForge.Tests
             using var rig = new Rig();
             rig.Down(32768, 32768);
             Assert.Equal("0 down 960,540", rig.Screen.Next());
-            rig.MainBounds = new Int32Rect(0, 0, 1280, 720);
+            rig.Desk.MainBounds = new Int32Rect(0, 0, 1280, 720);
             rig.Touch(0, PlayTouchPhase.Move, 0, 32768);
             Assert.Equal("0 move 0,540", rig.Screen.Next());
             rig.Touch(0, PlayTouchPhase.Up);
@@ -73,6 +187,274 @@ namespace PadForge.Tests
             rig.Down(32768, 32768);
             Assert.Equal("0 down 640,360", rig.Screen.Next());
         }
+
+        /// <summary>A mouse moves up to 1,000 times a second, and Windows is
+        /// asked where the display is 20 times at most. A game's new size counts
+        /// from then on, and another display at once.</summary>
+        [Fact]
+        public void ThePointer_FollowsTheDisplaysSize_AndSeldomAsks()
+        {
+            using var rig = new Rig();
+            rig.Input.Point(65535, 0);
+            rig.Desk.MainBounds = new Int32Rect(0, 0, 1280, 720);
+            for (int i = 0; i < 49; i++)
+            {
+                rig.Clock.Turn(0.001);
+                rig.Input.Point(65535, 0);
+            }
+            Assert.Equal((1, "at 1919,0"), (rig.Desk.Looks, rig.Sent()));
+            rig.Clock.Turn(0.001);
+            rig.Input.Point(65535, 0);
+            Assert.Equal((2, "at 1279,0"), (rig.Desk.Looks, rig.Sent()));
+
+            rig.Input.Show(Left);
+            rig.Input.Point(0, 0);
+            Assert.Equal((3, "at -2560,-300"), (rig.Desk.Looks, rig.Sent()));
+            // It was unplugged.
+            rig.Desk.MainBounds = default;
+            rig.Input.Show(Main);
+            rig.Input.Point(0, 0);
+            Assert.Equal("", rig.Sent());
+        }
+
+        /// <summary>A click lands where the pointer was put before it, and
+        /// motion counts from where it was then.</summary>
+        [Fact]
+        public void PlacesMotionAndClicks_KeepTheirOrder()
+        {
+            using var rig = new Rig();
+            rig.Input.Move(5, -3);
+            rig.Input.Move(1, 1);
+            rig.Input.Point(32768, 16384);
+            rig.Button(1, true);
+            rig.Input.Move(7, 7);
+            rig.Turn(PlayInputKind.Wheel, -120);
+            rig.Turn(PlayInputKind.WheelSideways, 40);
+            rig.Button(1, false);
+            rig.Input.Point(0, 0);
+            Assert.Equal("by 6,-2 at 960,270 left+ by 7,7 wheel -120 sideways 40 left- at 0,0", rig.Sent());
+        }
+
+        /// <summary>While Windows is busy only the last place counts, unless
+        /// something came between two. Another device has its own.</summary>
+        [Fact]
+        public void PlacesThatWait_BecomeTheLast()
+        {
+            using var rig = new Rig();
+            using var tablet = rig.Another();
+            rig.Input.Point(0, 0);
+            rig.Input.Point(65535, 0);
+            rig.Input.Point(65535, 65535);
+            Assert.Equal("at 1919,1079", rig.Sent());
+            rig.Input.Point(0, 0);
+            rig.Input.Move(1, 1);
+            rig.Input.Point(0, 65535);
+            tablet.Point(65535, 0);
+            tablet.Point(65535, 65535);
+            rig.Input.Point(0, 0);
+            rig.Button(1, true);
+            rig.Input.Point(0, 65535);
+            Assert.Equal("at 0,0 by 1,1 at 0,1079 at 1919,1079 at 0,0 left+ at 0,1079", rig.Sent());
+        }
+
+        /// <summary>The device says what a button is for. A user who swapped the
+        /// left and the right one has the other one pressed for it.</summary>
+        [Theory]
+        [InlineData(false, "left+ left- middle+ middle- right+ right- x1+ x1- x2+ x2-")]
+        [InlineData(true, "right+ right- middle+ middle- left+ left- x1+ x1- x2+ x2-")]
+        public void AButton_IsTheOneForWhatItDoes(bool swapped, string sent)
+        {
+            using var rig = new Rig();
+            rig.Desk.Swapped = swapped;
+            for (int number = 0; number <= 6; number++)
+            {
+                rig.Button(number, true);
+                rig.Button(number, false);
+            }
+            Assert.Equal(sent, rig.Sent());
+        }
+
+        // ─────────────────────────────────────────────
+        //  Keys
+        // ─────────────────────────────────────────────
+
+        /// <summary>A page names a key's place. It goes out as that, and Windows
+        /// finds the key in the layout of the window in front.</summary>
+        [Fact]
+        public void APagesKey_GoesByItsPlace()
+        {
+            using var rig = new Rig();
+            rig.Tap(0x1E);
+            rig.Tap(0x48);
+            rig.Tap(0x48, extended: true);
+            rig.Tap(0x72);
+            Assert.Equal("1E+ 1E- 48+ 48- E048+ E048- 72+ 72-", rig.Sent());
+        }
+
+        /// <summary>A few places are another key to Windows, or none, when a
+        /// program names them: the right Shift would be the left one, NumLock and
+        /// Pause are told apart by a flag, and a Korean or Japanese layout has
+        /// its two language keys at places of their own. Those go by the key, with
+        /// the scan code a keyboard sends, which some games read.</summary>
+        [Theory]
+        [InlineData(0x36, false, "A1/36")]
+        [InlineData(0x45, true, "90/E045")]
+        [InlineData(0x45, false, "13/45")]
+        [InlineData(0x72, false, "15/72")]
+        [InlineData(0x71, false, "19/71")]
+        public void AFewPlaces_GoByTheirKey(int scan, bool extended, string key)
+        {
+            using var rig = new Rig();
+            (rig.Desk.Places[0xE0F2], rig.Desk.Places[0xE0F1]) = (0x15, 0x19);
+            rig.Tap(scan, extended);
+            Assert.Equal($"{key}+ {key}-", rig.Sent());
+        }
+
+        /// <summary>With Ctrl the Pause key of a keyboard is Break, which ends a
+        /// program in a console.</summary>
+        [Fact]
+        public void PauseWithCtrl_IsBreak()
+        {
+            using var rig = new Rig();
+            rig.Key(0x1D, true);
+            rig.Key(0x45, true);
+            rig.Key(0x1D, false);
+            rig.Key(0x45, false);
+            Assert.Equal("1D+ E046+ 1D- E046-", rig.Sent());
+        }
+
+        /// <summary>A linked PC names the key. A keyboard hook there gives the
+        /// right Shift a flag that Windows does not take back, and a program that
+        /// types may name no place.</summary>
+        [Fact]
+        public void ALinkedPcsKey_GoesAsItCame()
+        {
+            using var rig = new Rig();
+            rig.Tap(0x1E, code: 0x41);
+            rig.Tap(0x36, extended: true, code: 0xA1);
+            rig.Tap(0, code: 0x2E);
+            Assert.Equal("41/1E+ 41/1E- A1/36+ A1/36- 2E/E053+ 2E/E053-", rig.Sent());
+        }
+
+        /// <summary>What goes up is what went down, also when the user changes
+        /// the layout or swaps the mouse's buttons meanwhile.</summary>
+        [Fact]
+        public void WhatGoesUp_IsWhatWentDown()
+        {
+            using var rig = new Rig();
+            rig.Desk.Places[0xE0F2] = 0x15;
+            rig.Key(0x72, true);
+            rig.Button(1, true);
+            rig.Desk.Places.Clear();
+            rig.Desk.Swapped = true;
+            rig.Key(0x72, false);
+            rig.Button(1, false);
+            rig.Button(1, true);
+            Assert.Equal("15/72+ left+ 15/72- left- right+", rig.Sent());
+        }
+
+        /// <summary>A key that is held repeats, a button does not, and what is
+        /// not down does not go up.</summary>
+        [Fact]
+        public void AKeyRepeats_AndAButtonDoesNot()
+        {
+            using var rig = new Rig();
+            for (int i = 0; i < 2; i++)
+            {
+                rig.Key(0x1E, false);
+                rig.Button(1, false);
+            }
+            for (int i = 0; i < 3; i++)
+            {
+                rig.Key(0x1E, true);
+                rig.Button(1, true);
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                rig.Key(0x1E, false);
+                rig.Button(1, false);
+            }
+            Assert.Equal("1E+ left+ 1E+ 1E+ 1E- left-", rig.Sent());
+        }
+
+        // ─────────────────────────────────────────────
+        //  Text
+        // ─────────────────────────────────────────────
+
+        private static string Key(ushort vk) => $"{vk:X2}/{InputManager.MacroKeyEvent(vk, false).Scan:X2}";
+
+        /// <summary>Text is typed whatever the layout has. A line break is
+        /// Enter, a tab is Tab, and no other control character is
+        /// typed.</summary>
+        [Fact]
+        public void Text_IsTypedCharacterByCharacter()
+        {
+            using var rig = new Rig();
+            rig.Desk.Keys['a'] = 0x41;
+            const string face = "\ud83d\ude00";
+            rig.Type("a\u00e9\n\t\r" + (char)8 + (char)27 + (char)127 + face);
+            Assert.Equal($"'a'+ 'a'- '\u00e9'+ '\u00e9'- 0D/1C+ 0D/1C- 09/0F+ 09/0F- 0D/1C+ 0D/1C- '{face[0]}'+ '{face[0]}'- '{face[1]}'+ '{face[1]}'-", rig.Sent());
+        }
+
+        /// <summary>A phone's keyboard has no Ctrl. The page has one, and the
+        /// letter comes as text. A program takes Ctrl+C from two keys alone, so
+        /// the letter goes as its key then, without a Shift that the phone's
+        /// keyboard began a line with. What needs AltGr stays a character: the
+        /// German @ is on Q, and Ctrl+Q closes programs. A letter no key has is
+        /// the key of that name.</summary>
+        [Fact]
+        public void WithCtrl_ALetterIsItsKey()
+        {
+            using var rig = new Rig();
+            (rig.Desk.Keys['z'], rig.Desk.Keys['C'], rig.Desk.Keys['@']) = (0x59, 0x143, 0x651);
+            rig.Key(0x1D, true);
+            rig.Type("zC@\u044fv\n");
+            rig.Key(0x1D, false);
+            rig.Type("z");
+            Assert.Equal($"1D+ {Key(0x59)}+ {Key(0x59)}- {Key(0x43)}+ {Key(0x43)}- '@'+ '@'- '\u044f'+ '\u044f'- {Key(0x56)}+ {Key(0x56)}- 0D/1C+ 0D/1C- 1D- 'z'+ 'z'-",
+                rig.Sent());
+        }
+
+        /// <summary>Which keys make a letter its key, and which open a menu when
+        /// they go up alone. Those are masked with a tap of Ctrl when they go up
+        /// because the device is gone.</summary>
+        [Theory]
+        [InlineData(0x1D, false, 0, true, false)]
+        [InlineData(0x1D, true, 0, true, false)]
+        [InlineData(0x1D, false, 0x11, true, false)]
+        [InlineData(0x1D, false, 0xA2, true, false)]
+        [InlineData(0x1D, true, 0xA3, true, false)]
+        [InlineData(0x38, false, 0, true, true)]
+        [InlineData(0x38, true, 0, true, true)]
+        [InlineData(0x38, false, 0x12, true, true)]
+        [InlineData(0x38, false, 0xA4, true, true)]
+        [InlineData(0x38, true, 0xA5, true, true)]
+        [InlineData(0x5B, true, 0, true, true)]
+        [InlineData(0x5C, true, 0, true, true)]
+        [InlineData(0x5B, true, 0x5B, true, true)]
+        [InlineData(0x5C, true, 0x5C, true, true)]
+        [InlineData(0x5B, false, 0, false, false)]
+        [InlineData(0x2A, false, 0, false, false)]
+        [InlineData(0x36, false, 0, false, false)]
+        [InlineData(0x1E, false, 0, false, false)]
+        public void CtrlAltAndTheWindowsKey(int scan, bool extended, int code, bool isCommand, bool opensAMenu)
+        {
+            using var rig = new Rig();
+            rig.Desk.Keys['c'] = 0x43;
+            rig.Key(scan, true, extended, code);
+            string key = rig.Sent().TrimEnd('+');
+            rig.Type("c");
+            rig.Input.LetGo();
+            Assert.Equal((isCommand ? $"{Key(0x43)}+ {Key(0x43)}- " : "'c'+ 'c'- ") + (opensAMenu ? "11/1D+ 11/1D- " : "") + key + "-", rig.Sent());
+
+            // Its own up is what the user wants.
+            rig.Tap(scan, extended, code);
+            Assert.Equal($"{key}+ {key}-", rig.Sent());
+        }
+
+        // ─────────────────────────────────────────────
+        //  What counts, and when everything goes up
+        // ─────────────────────────────────────────────
 
         /// <summary>Nothing counts before the user let the device control the
         /// PC, before it has a picture, or while Windows shows no display. A
@@ -87,20 +469,32 @@ namespace PadForge.Tests
             Assert.Equal("0 cancel 1919,0", rig.Screen.Next());
             rig.Touch(0, PlayTouchPhase.Move, 1);
             rig.Down();
+            All(rig.Input);
+            Assert.Equal("", rig.Sent());
             rig.Input.On = true;
             rig.Touch(0, PlayTouchPhase.Move, 1);
             rig.Touch(0, PlayTouchPhase.Up);
 
-            using var blind = new RemotePlayInput(rig.Screen.Touches, _ => new Int32Rect(0, 0, 100, 100), rig.Clock) { On = true };
+            using var blind = new RemotePlayInput(rig.Screen.Touches, rig.Desk, rig.Clock) { On = true };
             blind.Touch(new[] { new PlayTouch(0, PlayTouchPhase.Down, 0, 0) });
+            All(blind);
+            Assert.Equal("", rig.Sent());
 
-            rig.MainBounds = default;
+            rig.Desk.MainBounds = default;
             rig.Down();
-            rig.MainBounds = new Int32Rect(0, 0, 1920, 1080);
+            rig.Desk.MainBounds = new Int32Rect(0, 0, 1920, 1080);
             rig.Touch(0, PlayTouchPhase.Move, 1);
 
             rig.Down(32768);
             Assert.Equal("0 down 960,0", rig.Screen.Next());
+
+            static void All(RemotePlayInput input)
+            {
+                input.Move(1, 1);
+                input.Point(1, 1);
+                foreach (var kind in Enum.GetValues<PlayInputKind>()) input.Apply(new PlayInputEvent(kind, false, 1, 1));
+                input.Hold();
+            }
         }
 
         /// <summary>The device picked another display, or it ends: what it holds
@@ -112,27 +506,48 @@ namespace PadForge.Tests
             using var rig = new Rig();
             rig.Down();
             rig.Down(65535, 0, finger: 1);
+            rig.Key(0x1E, true);
             Assert.Equal("0 down 0,0", rig.Screen.Next());
             Assert.Equal("0 move 0,0 | 1 down 1919,0", rig.Screen.Next());
             rig.Input.Show(Main);
+            Assert.Equal("1E+", rig.Sent());
             rig.Input.Show(Left);
             Assert.Equal("0 cancel 0,0 | 1 cancel 1919,0", rig.Screen.Next());
+            Assert.Equal("1E-", rig.Sent());
             rig.Down();
             Assert.Equal("0 down -2560,-300", rig.Screen.Next());
             rig.Input.LetGo();
             Assert.Equal("0 cancel -2560,-300", rig.Screen.Next());
             rig.Down();
+            rig.Key(0x1E, true);
             Assert.Equal("0 down -2560,-300", rig.Screen.Next());
+            Assert.Equal("1E+", rig.Sent());
             rig.Input.Dispose();
             Assert.Equal("0 cancel -2560,-300", rig.Screen.Next());
+            Assert.Equal("1E-", rig.Sent());
             rig.Input.On = true;
             Assert.False(rig.Input.On);
             rig.Down();
-            Assert.Equal(0, rig.Clock.Timers);
+            rig.Key(0x1E, true);
+            Assert.Equal((0, ""), (rig.Clock.Timers, rig.Sent()));
 
             using var other = new Rig();
             other.Input.Dispose();
             Assert.Equal(0, other.Clock.Timers);
+        }
+
+        /// <summary>What was pressed last goes up first, so Ctrl does not go up
+        /// before the key that was pressed with it.</summary>
+        [Fact]
+        public void LettingGo_GoesBackwards()
+        {
+            using var rig = new Rig();
+            rig.Key(0x1D, true);
+            rig.Key(0x2A, true);
+            rig.Button(1, true);
+            rig.Key(0x01, true);
+            rig.Input.LetGo();
+            Assert.Equal("1D+ 2A+ left+ 01+ 01- left- 2A- 1D-", rig.Sent());
         }
 
         /// <summary>The phone's network is gone while a finger is down. A second
@@ -168,6 +583,97 @@ namespace PadForge.Tests
             rig.Touch(0, PlayTouchPhase.Up);
             Assert.Equal("0 up 960,0", rig.Screen.Next());
             Assert.Equal(0, rig.Clock.Timers);
+        }
+
+        /// <summary>A key that a page holds goes up the same way. What comes
+        /// over Remote Link brings no word while it is held, for as long as the
+        /// user drives a car with it, and the link lets go by itself.</summary>
+        [Fact]
+        public void AKeyIsHeld_ForAPageThatSpeaks_AndForALinkedPc()
+        {
+            using var rig = new Rig();
+            rig.Key(0x11, true);
+            rig.Button(3, true);
+            Assert.Equal(0, rig.Clock.Timers);
+            rig.Clock.Turn(600);
+            Assert.Equal("11+ right+", rig.Sent());
+
+            rig.Input.Hold();
+            rig.Clock.Turn(0.999);
+            Assert.Equal((1, ""), (rig.Clock.Timers, rig.Sent()));
+            rig.Clock.Turn(0.001);
+            Assert.Equal((0, "right- 11-"), (rig.Clock.Timers, rig.Sent()));
+
+            // The clock rests as soon as the last of them is up.
+            rig.Key(0x11, true);
+            rig.Input.Hold();
+            rig.Key(0x11, false);
+            Assert.Equal(0, rig.Clock.Timers);
+        }
+
+        /// <summary>The user stops a device in the middle of a long text or of
+        /// more clicks than Windows takes, or it falls silent: what Windows has
+        /// not got yet is taken back, and what may be down goes up. What another
+        /// device does goes on.</summary>
+        [Theory]
+        [InlineData("off")]
+        [InlineData("end")]
+        [InlineData("silence")]
+        public void AStop_TakesBackWhatWaits(string how)
+        {
+            using var rig = new Rig();
+            using var tablet = rig.Another();
+            rig.Key(0x2A, true);
+            Assert.Equal("2A+", rig.Sent());
+            rig.Input.Hold();
+            rig.Type("some text");
+            Rig.Type(tablet, "b");
+            rig.Input.Point(0, 0);
+            for (int i = 0; i < 500; i++)
+            {
+                rig.Button(1, true);
+                rig.Button(1, false);
+                rig.Input.Move(1, 1);
+                rig.Tap(0x1E);
+            }
+            Rig.Type(tablet, "c");
+            if (how == "off") rig.Input.On = false;
+            else if (how == "end") rig.Input.Dispose();
+            else rig.Clock.Turn(1);
+            Assert.Equal("'b'+ 'b'- left- 1E- 'c'+ 'c'- 2A-", rig.Sent());
+        }
+
+        /// <summary>A page that is left says what counts before that: a phone's
+        /// keyboard hands over the last word in the moment it closes.</summary>
+        [Fact]
+        public void APageThatIsLeft_TakesNothingBack()
+        {
+            using var rig = new Rig();
+            rig.Key(0x2A, true);
+            rig.Type("ok");
+            rig.Input.LetGo();
+            Assert.Equal("2A+ 'o'+ 'o'- 'k'+ 'k'- 2A-", rig.Sent());
+        }
+
+        /// <summary>A page that is not PadForge's own types faster than Windows
+        /// takes it. What waits has an end, and what is down still goes
+        /// up.</summary>
+        [Fact]
+        public void AFlood_FillsTheQueueOnlySoFar()
+        {
+            using var rig = new Rig();
+            rig.Key(0x1E, true);
+            rig.Type(new string('a', RemotePlayInput.MostQueued));
+            Assert.InRange(InputManager.QueuedEvents, RemotePlayInput.MostQueued, RemotePlayInput.MostQueued + 1);
+            int full = InputManager.QueuedEvents;
+            rig.Key(0x30, true);
+            rig.Button(1, true);
+            rig.Input.Point(0, 0);
+            Assert.Equal(full, InputManager.QueuedEvents);
+            rig.Key(0x1E, false);
+            Assert.Equal(full + 1, InputManager.QueuedEvents);
+            rig.Input.On = false;
+            Assert.Equal("1E-", rig.Sent());
         }
     }
 }

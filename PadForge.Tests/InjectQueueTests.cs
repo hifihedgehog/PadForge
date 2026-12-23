@@ -116,6 +116,26 @@ namespace PadForge.Tests
                 e => { Assert.False(e.Keyboard); Assert.Equal(MarkC, e.Dx); });
         }
 
+        /// <summary>The pointer lands on the very pixel it is put on, on a
+        /// desktop of any size. Windows takes a share of 65,536 steps, multiplies
+        /// it with the desktop's size and drops what is left of a pixel.</summary>
+        [Theory]
+        [InlineData(1366)]
+        [InlineData(4480)]
+        [InlineData(11520)]
+        [InlineData(32767)]
+        public void APixel_IsTheOneThePointerIsPutOn(int width)
+        {
+            var desktop = new System.Windows.Int32Rect(-1920, -300, width, 1440);
+            for (int x = 0; x < width; x++)
+            {
+                InputManager.QueueMouseMoveTo(x - 1920, x % 1440 - 300, desktop, OutputCause.Own);
+                InputManager.FlushPendingInput();
+            }
+            Assert.Equal(Enumerable.Range(0, width).Select(x => (x, x % 1440)),
+                _sent.Where(e => e.Flags == 0xC001).Select(e => ((int)((long)e.Dx * width >> 16), e.Dy * 1440 >> 16)));
+        }
+
         /// <summary>The poll thread's sends make no SendInput call: each one
         /// only queues.</summary>
         [Fact]

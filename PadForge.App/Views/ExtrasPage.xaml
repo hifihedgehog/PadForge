@@ -918,6 +918,12 @@
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
                                             <CheckBox common:OwnOutputGuard.Refuses="True" Margin="-11,2,0,0" HorizontalAlignment="Left"
+                                                      IsChecked="{Binding Control}"
+                                                      AutomationProperties.AutomationId="{Binding ControlId}"
+                                                      AutomationProperties.HelpText="{Binding Extras_RemotePlay_Ask_ControlNote, Source={x:Static strings:Strings.Instance}}"
+                                                      Content="{Binding Extras_RemotePlay_Ask_Control, Source={x:Static strings:Strings.Instance}}"/>
+                                            <TextBlock Text="{Binding Extras_RemotePlay_Ask_ControlNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraSmall}" TextWrapping="Wrap" Margin="28,-4,0,4"/>
+                                            <CheckBox common:OwnOutputGuard.Refuses="True" Margin="-11,2,0,0" HorizontalAlignment="Left"
                                                       IsChecked="{Binding Remember}"
                                                       Visibility="{Binding CanRemember, Converter={StaticResource BoolToVisibilityConverter}}"
                                                       AutomationProperties.AutomationId="{Binding RememberId}"
@@ -1057,6 +1063,15 @@
                                                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                                 <TextBlock Text="{Binding Line}" FontSize="13" TextWrapping="Wrap"
                                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                                    <CheckBox Style="{StaticResource SwitchCheckBox}" common:OwnOutputGuard.Refuses="True"
+                                                              IsChecked="{Binding Control}"
+                                                              Content="{Binding Extras_RemotePlay_Control, Source={x:Static strings:Strings.Instance}}"
+                                                              AutomationProperties.AutomationId="{Binding ControlId}"
+                                                              AutomationProperties.HelpText="{Binding Name}"/>
+                                                    <TextBlock Text="{Binding Extras_RemotePlay_Control, Source={x:Static strings:Strings.Instance}}" FontSize="13" VerticalAlignment="Center" Margin="10,0,0,0"
+                                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                </StackPanel>
                                             </StackPanel>
                                             <controls:SettingRow Grid.Column="1" VerticalAlignment="Center">
                                                 <ComboBox MinWidth="180" common:OwnOutputGuard.Refuses="True" ItemsSource="{Binding Choices}" SelectedIndex="{Binding Choice, Mode=TwoWay}" VerticalAlignment="Center"

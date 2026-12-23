@@ -1907,8 +1907,10 @@ namespace PadForge.Engine
 
             // PadForge's own mouse output (InputHookManager.OutputTag) is no
             // input: the merged mouse must not read it back. Nor is a report of
-            // its own virtual HID mouse, which carries no tag.
+            // its own virtual HID mouse, which carries no tag, or a click made
+            // of its own touch (OwnTouch).
             if (extraInformation == PadForge.Engine.Common.InputHookManager.OutputTagValue
+                || PadForge.Engine.Common.OwnTouch.Made(extraInformation)
                 || IsOwnVirtualDevice(hDevice))
                 return;
 

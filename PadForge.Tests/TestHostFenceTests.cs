@@ -167,6 +167,7 @@ namespace PadForge.Tests
         private const string Outbound = "PadForge.Engine/Common/OutboundNetworkGate.cs";
         private const string Macros = Input + "InputManager.Step4b.EvaluateMacros.cs";
         private const string Kbm = Input + "KeyboardMouseVirtualController.cs";
+        private const string Touches = Input + "TouchOutput.cs";
         private const string Cursor = Services + "CursorControlService.cs";
         private const string WiiPairing = Services + "WiiPairingService.cs";
         private const string Passthrough = Input + "AudioPassthroughService.cs";
@@ -514,6 +515,8 @@ namespace PadForge.Tests
             new object[] { Cursor, "private static bool SetCursorPos(int X, int Y, OutputCause cause)", "!PadForge.Engine.Common.InputHookManager.DesktopInputOffLimits && !PadForge.Common.Input.ProgramInputGate.HoldsKeys(cause) && SetCursorPosNative(X, Y);" },
 
             new object[] { MouseMotion, "private static bool SetCursorPos(int x, int y)", "!InputHookManager.DesktopInputOffLimits && SetCursorPosNative(x, y);" },
+            new object[] { Touches, "private static bool InitializeTouchInjection(uint maxCount, uint mode)", "InputHookManager.DesktopInputOffLimits || InitializeTouchInjectionNative(maxCount, mode);" },
+            new object[] { Touches, "private static bool InjectTouchInput(uint count, POINTER_TOUCH_INFO[] contacts)", "InputHookManager.DesktopInputOffLimits || InjectTouchInputNative(count, contacts);" },
 
             // The logon task.
             new object[] { Startup, "private static void DeleteLegacyRunEntry()", "if (OffLimitsForTest) return;" },
@@ -850,21 +853,21 @@ namespace PadForge.Tests
         public void TheFullScreenZoom_IsSetInOnePlace()
             => Assert.Equal(Map((Magnifier, 1)), FenceSource.Census(@"\bMagSetFullscreenTransform\(", callsOnly: true));
 
-        /// <summary>Each import that injects input, moves the cursor or
-        /// installs a hook is named Native and called once, by the wrapper
-        /// that asks first.</summary>
+        /// <summary>Each import that injects input or a touch, moves the
+        /// cursor or installs a hook is named Native and called once, by the
+        /// wrapper that asks first.</summary>
         [Fact]
         public void EveryInjectionAndHook_GoesThroughItsWrapper()
         {
             // The Keyboard + Mouse controller and the On-Screen Keyboard
             // queue their keys and buttons for the macros' wrapper to send.
-            var imports = Map((Hooks, 2), (MouseMotion, 1), (Macros, 1), (Kbm, 1), (Cursor, 1));
-            Assert.Equal(imports, FenceSource.Census(@"\bextern\b.*\b(SendInput|SetCursorPos|SetWindowsHookEx|keybd_event|mouse_event)[A-Za-z]*\("));
-            Assert.Equal(imports, FenceSource.Census(@"\bextern\b.*\b(SendInputNative|SetCursorPosNative|SetWindowsHookExNative)\("));
-            Assert.Equal(imports, FenceSource.Census(@"(=>|\?|:|&&)[^;]*\b(SendInputNative|SetCursorPosNative|SetWindowsHookExNative)\("));
+            var imports = Map((Hooks, 2), (MouseMotion, 1), (Macros, 1), (Kbm, 1), (Cursor, 1), (Touches, 2));
+            const string natives = @"\b(SendInputNative|SetCursorPosNative|SetWindowsHookExNative|InitializeTouchInjectionNative|InjectTouchInputNative)\(";
+            Assert.Equal(imports, FenceSource.Census(@"\bextern\b.*\b(SendInput|SetCursorPos|SetWindowsHookEx|keybd_event|mouse_event|InitializeTouchInjection|InjectTouchInput|InjectSyntheticPointerInput)[A-Za-z]*\("));
+            Assert.Equal(imports, FenceSource.Census(@"\bextern\b.*" + natives));
+            Assert.Equal(imports, FenceSource.Census(@"(=>|\?|:|&&)[^;]*" + natives));
             // An import and its one call: two mentions a file for each.
-            Assert.Equal(imports.ToDictionary(p => p.Key, p => p.Value * 2),
-                FenceSource.Census(@"\b(SendInputNative|SetCursorPosNative|SetWindowsHookExNative)\("));
+            Assert.Equal(imports.ToDictionary(p => p.Key, p => p.Value * 2), FenceSource.Census(natives));
         }
 
         /// <summary>A pipe is served in four places and connected to in five.

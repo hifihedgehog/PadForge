@@ -207,10 +207,11 @@ namespace PadForge.Tests
         // ─────────────────────────────────────────────
 
         /// <summary>A device that asks brings a question with its name, where
-        /// it is and what it gets, and the user's answer and box go to the
-        /// sessions. The box starts empty.</summary>
+        /// it is and what it gets, and the user's answer and boxes go to the
+        /// sessions. The box that remembers starts empty, and a no gives no
+        /// control.</summary>
         [Fact]
-        public void AQuestion_NamesTheDevice_AndItsAnswerCarriesTheBox()
+        public void AQuestion_NamesTheDevice_AndItsAnswerCarriesTheBoxes()
         {
             var rig = new Rig();
             var line = rig.Ask(rig.Key);
@@ -222,18 +223,19 @@ namespace PadForge.Tests
             Assert.Equal((ApprovalKind.Consent, rig.Clock.Now.AddMinutes(1)), (item.Kind, item.Expires));
             Assert.Equal((true, false), (item.CanRemember, item.Remember));
             Assert.Equal(("RemotePlay_Allow_" + item.Id, "RemotePlay_Deny_" + item.Id, "RemotePlay_Remember_" + item.Id), (item.AllowId, item.DenyId, item.RememberId));
+            Assert.Equal((true, true, "RemotePlay_AskControl_" + item.Id), (item.CanControl, item.Control, item.ControlId));
 
             item.Remember = true;
             item.AllowCommand.Execute(null);
             Assert.False(rig.Page.HasWaiting);
-            Assert.Equal(RemotePlayPermission.Always, rig.Sessions.Store.Devices.Single().Permission);
+            Assert.Equal((RemotePlayPermission.Always, true), (rig.Sessions.Store.Devices.Single().Permission, rig.Sessions.Store.Devices.Single().Input));
             rig.Sessions.Leave(line);
 
             rig.Ask(WebSecrets.New(), "iPad", Tablet);
             item = Assert.Single(rig.Page.Waiting);
             item.Remember = true;
             item.DenyCommand.Execute(null);
-            Assert.Equal(new[] { RemotePlayPermission.Always, RemotePlayPermission.Never }, rig.Sessions.Store.Devices.Select(d => d.Permission));
+            Assert.Equal(new[] { (RemotePlayPermission.Always, true), (RemotePlayPermission.Never, false) }, rig.Sessions.Store.Devices.Select(d => (d.Permission, d.Input)));
 
             // Without the box the answer counts once.
             rig.Ask(WebSecrets.New(), "TV", "192.168.1.32");
@@ -253,6 +255,29 @@ namespace PadForge.Tests
             var item = rig.Page.Waiting[1];
             Assert.True(item.CanRemember);
             Assert.Equal(string.Format(S.Extras_RemotePlay_Ask_FromPc_Format, "Studio PC"), item.From);
+        }
+
+        /// <summary>Two places ask from one PC. The answer for one holds for
+        /// that PC, so the box in the other's question follows it. Other news
+        /// leaves what the user ticked alone.</summary>
+        [Fact]
+        public void TheControlBox_FollowsTheUsersWordOnTheSameDevice()
+        {
+            var rig = new Rig();
+            foreach (string viewer in new[] { "tv", "phone" })
+                rig.Sessions.Ask(new RemotePlayAsk("Living Room", "Living Room", Peer: "AB12", Viewer: viewer));
+            RequestItem tv = rig.Page.Waiting[0], phone = rig.Page.Waiting[1];
+            Assert.Equal((false, false), (tv.Control, phone.Control));
+            tv.Control = true;
+            tv.AllowCommand.Execute(null);
+            Assert.Same(phone, Assert.Single(rig.Page.Waiting));
+            Assert.True(phone.Control);
+
+            phone.Control = false;
+            rig.Ask(rig.Key);
+            Assert.False(phone.Control);
+            phone.AllowCommand.Execute(null);
+            Assert.False(rig.Sessions.Store.Devices.Single().Input);
         }
 
         /// <summary>A question stays the same object while it waits, since the
@@ -405,6 +430,27 @@ namespace PadForge.Tests
             Assert.True(rig.Page.HasWaiting);
         }
 
+        /// <summary>The switch shows whether a device may control this PC,
+        /// whoever changed that, and counts at once.</summary>
+        [Fact]
+        public void TheControlSwitch_ShowsTheRight_AndSetsIt()
+        {
+            var rig = new Rig();
+            rig.Watch(rig.Key);
+            var row = Assert.Single(rig.Page.Devices);
+            Assert.Equal((false, "RemotePlay_Control_" + row.Id), (row.Control, row.ControlId));
+            row.Control = true;
+            Assert.True(rig.Sessions.Store.Devices.Single().Input);
+            Assert.True(rig.Sessions.AnyInput);
+
+            var raised = new List<string>();
+            row.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            rig.Sessions.SetInput(row.Id, false);
+            Assert.False(row.Control);
+            Assert.Contains(nameof(row.Control), raised);
+            Assert.False(rig.Sessions.AnyInput);
+        }
+
         /// <summary>PadForge.xml read again shows its devices with no other
         /// news.</summary>
         [Fact]
@@ -554,10 +600,10 @@ namespace PadForge.Tests
             Assert.Equal(new[]
             {
                 ("remoteplay/stop/" + phone, ReachClass.Free), ("remoteplay/block/" + phone, ReachClass.UsersOwn), ("remoteplay/stop/" + tv, ReachClass.Free),
-                ("remoteplay/permission/" + device, ReachClass.UsersOwn), ("remoteplay/remove/" + device, ReachClass.UsersOwn),
+                ("remoteplay/control/" + device, ReachClass.UsersOwn), ("remoteplay/permission/" + device, ReachClass.UsersOwn), ("remoteplay/remove/" + device, ReachClass.UsersOwn),
             }, items.Select(i => (i.Id, i.Reach)));
             Assert.All(items.Where(i => i.Reach == ReachClass.UsersOwn), i => Assert.True(i.Press == null && i.Write == null, i.Id));
-            Assert.Equal(S.Extras_RemotePlay_Permission_Ask, items[3].Read());
+            Assert.Equal((S.Common_Off, S.Extras_RemotePlay_Permission_Ask), (items[3].Read(), items[4].Read()));
             items[0].Press();
             Assert.Equal("TV", Assert.Single(rig.Page.Watching).Name);
         }

@@ -117,8 +117,10 @@ namespace PadForge.Services.RemotePlay
     /// <param name="Held">Whether Windows keeps the desktop to itself now, for
     /// a security prompt or the lock screen. Null says nothing about
     /// it.</param>
+    /// <param name="Input">Whether it may control this PC. Null says nothing
+    /// about it.</param>
     internal sealed record RemotePlayNews(RemotePlayState? State, RemotePlayEnd? End, TimeSpan Left,
-        string Resume = null, string Pad = null, RemotePlayView View = null, RemotePlayAnswer Answer = null, bool? Held = null);
+        string Resume = null, string Pad = null, RemotePlayView View = null, RemotePlayAnswer Answer = null, bool? Held = null, bool? Input = null);
 
     /// <summary>One connection of a device. The news comes in the order it
     /// happened, and the last of it says how it ended.</summary>
@@ -142,7 +144,7 @@ namespace PadForge.Services.RemotePlay
         /// the lock its sessions change under.</summary>
         internal void Tell(TimeSpan left = default)
             => _news.Writer.TryWrite(new RemotePlayNews(Session.State, null, left, Session.Resume,
-                Session.MayHavePad ? Session.Pad : null, Session.View.Clone()));
+                Session.MayHavePad ? Session.Pad : null, Session.View.Clone(), Input: Session.Input));
 
         internal void Tell(RemotePlayAnswer answer) => _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Answer: answer));
 
@@ -154,6 +156,10 @@ namespace PadForge.Services.RemotePlay
             _held = held;
             _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Held: held));
         }
+
+        /// <summary>Says that the user lets the device control this PC, or no
+        /// longer.</summary>
+        internal void TellInput(bool on) => _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Input: on));
 
         internal void Tell(RemotePlayEnd end, TimeSpan left = default)
         {
@@ -202,6 +208,11 @@ namespace PadForge.Services.RemotePlay
         /// <summary>Whether its controllers play here, as it last
         /// said.</summary>
         internal bool Controllers { get; set; }
+
+        /// <summary>Whether it may also control this PC, with touch, mouse and
+        /// keyboard. While its card waits, what the card
+        /// proposes.</summary>
+        internal bool Input { get; set; }
         internal RemotePlayView View { get; set; }
 
         internal RemotePlayState State { get; set; }
@@ -252,9 +263,11 @@ namespace PadForge.Services.RemotePlay
     /// address.</summary>
     /// <param name="Pad">What names its page's pad.</param>
     /// <param name="Controllers">Whether its controllers play here.</param>
+    /// <param name="Input">Whether it may control this PC, or what its card
+    /// proposes.</param>
     internal sealed record RemotePlayEntry(int Id, string DeviceId, string Name, string Address, RemotePlayState State,
         bool CanRemember, DateTimeOffset Asked, DateTimeOffset QuestionEnds, DateTimeOffset? Started, string Peer = null,
-        string Pad = null, bool Controllers = true);
+        string Pad = null, bool Controllers = true, bool Input = false);
 
     /// <summary>
     /// Who watches this PC, who waits for the user's answer, and whether
@@ -379,7 +392,7 @@ namespace PadForge.Services.RemotePlay
                 {
                     var made = _time.GetUtcNow() - Now;
                     return _sessions.Select(s => new RemotePlayEntry(s.Id, s.DeviceId, s.Name, s.Address, s.State,
-                        CanKeep(s), s.Asked, made + s.QuestionEnds, s.Started, s.Peer, s.Pad, s.Controllers)).ToArray();
+                        CanKeep(s), s.Asked, made + s.QuestionEnds, s.Started, s.Peer, s.Pad, s.Controllers, s.Input)).ToArray();
                 }
             }
         }
@@ -461,6 +474,7 @@ namespace PadForge.Services.RemotePlay
                 {
                     session.State = RemotePlayState.Interrupted;
                     SetClock(session, now + Grace);
+                    Reach(session);
                 }
             }
             Changed?.Invoke(this, EventArgs.Empty);
@@ -512,6 +526,7 @@ namespace PadForge.Services.RemotePlay
                 line.Session.Stream = stream;
                 if (line.Resting) stream.Rest(true);
                 stream.See(line.Session.View);
+                Reach(line.Session);
                 return true;
             }
         }
@@ -526,6 +541,7 @@ namespace PadForge.Services.RemotePlay
                 if (line?.Session is not { } session || !ReferenceEquals(session.Line, line)) return;
                 line.Resting = on;
                 session.Stream?.Rest(on);
+                Reach(session);
             }
         }
 
@@ -539,6 +555,54 @@ namespace PadForge.Services.RemotePlay
         /// back.</summary>
         internal void Unconnected(IRemotePlayStream stream, RemotePlayEnd why)
             => End(s => ReferenceEquals(s.Stream, stream) && s.Line is { Resting: false }, why);
+
+        // ─────────────────────────────────────────────
+        //  Control of this PC
+        // ─────────────────────────────────────────────
+
+        /// <summary>Takes what the device on that line does here, or null while
+        /// it has no picture.</summary>
+        internal RemotePlayInput InputOf(RemotePlayLine line)
+        {
+            lock (_sync) return line?.Session is { } session && ReferenceEquals(session.Line, line) ? session.Stream?.Input : null;
+        }
+
+        /// <summary>Whether a device that watches may control this
+        /// PC.</summary>
+        internal bool AnyInput { get { lock (_sync) return _sessions.Exists(s => s.Input && s.State != RemotePlayState.Waiting); } }
+
+        /// <summary>Lets a kept device control this PC, or no longer. What it
+        /// holds down goes up then.</summary>
+        internal void SetInput(string deviceId, bool on)
+        {
+            if (!_store.SetInput(deviceId, on)) return;
+            bool changed;
+            lock (_sync) changed = LetDevice(deviceId, on);
+            if (changed) Changed?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>Every place of that device follows the user's word at once.
+        /// False when there was none to change.</summary>
+        private bool LetDevice(string deviceId, bool on)
+        {
+            bool changed = false;
+            foreach (var s in _sessions)
+            {
+                if (s.DeviceId != deviceId || s.Input == on) continue;
+                s.Input = on;
+                changed = true;
+                Reach(s);
+                if (s.State != RemotePlayState.Waiting) s.Line?.TellInput(on);
+            }
+            return changed;
+        }
+
+        /// <summary>What a device does counts while the user lets it, somebody
+        /// looks at its page and its connection is there.</summary>
+        private static void Reach(RemotePlaySession s)
+        {
+            if (s.Stream != null) s.Stream.Input.On = s.Input && s.State == RemotePlayState.Allowed && s.Line is { Resting: false };
+        }
 
         // ─────────────────────────────────────────────
         //  Pads
@@ -591,7 +655,9 @@ namespace PadForge.Services.RemotePlay
         /// ID waits any more.</summary>
         /// <param name="remember">Keep the answer for this device: always, or
         /// never.</param>
-        internal bool Answer(int id, bool allow, bool remember)
+        /// <param name="input">An allowed device may also control this PC. That
+        /// is kept with the device.</param>
+        internal bool Answer(int id, bool allow, bool remember, bool input = false)
         {
             RemotePlaySession Card() => _sessions.Find(s => s.Id == id && s.State == RemotePlayState.Waiting);
 
@@ -602,7 +668,7 @@ namespace PadForge.Services.RemotePlay
             // read the sessions.
             RemotePlayDevice kept = null;
             if (allow || remember)
-                kept = Keep(session, !remember ? null : allow ? RemotePlayPermission.Always : RemotePlayPermission.Never);
+                kept = Keep(session, !remember ? null : allow ? RemotePlayPermission.Always : RemotePlayPermission.Never, allow ? input : null);
             bool started = false;
             lock (_sync)
             {
@@ -625,6 +691,8 @@ namespace PadForge.Services.RemotePlay
                             s.DeviceId = kept.Id;
                             if (s.Viewer == null) (s.Pad, s.View) = (kept.Id, kept.View.Clone());
                         }
+                    session.Input = input;
+                    if (kept != null) LetDevice(kept.Id, input);
                     _noes.Remove(address);
                     Start(session, now);
                     if (remember) StartCards(kept?.Id, now);
@@ -766,8 +834,8 @@ namespace PadForge.Services.RemotePlay
 
         private static bool CanKeep(RemotePlaySession s) => !string.IsNullOrEmpty(s.Key) || !string.IsNullOrEmpty(s.Peer);
 
-        private RemotePlayDevice Keep(RemotePlaySession s, RemotePlayPermission? permission)
-            => _store.Keep(s.Key, s.Peer, s.Name, permission, s.Viewer == null ? s.View : null);
+        private RemotePlayDevice Keep(RemotePlaySession s, RemotePlayPermission? permission, bool? input = null)
+            => _store.Keep(s.Key, s.Peer, s.Name, permission, s.Viewer == null ? s.View : null, input);
 
         private static bool SamePc(RemotePlaySession a, RemotePlaySession b)
             => !string.IsNullOrEmpty(a.Peer) && string.Equals(a.Peer, b.Peer, StringComparison.OrdinalIgnoreCase);
@@ -828,6 +896,7 @@ namespace PadForge.Services.RemotePlay
             {
                 session.State = RemotePlayState.Allowed;
                 SetClock(session, null);
+                Reach(session);
             }
             return session.Line;
         }
@@ -849,6 +918,8 @@ namespace PadForge.Services.RemotePlay
                 Peer = ask.Peer,
                 Plain = ask.Plain,
                 Controllers = ask.Controllers,
+                // The user's last word on a kept device. For a new one the card proposes it where the page came over HTTPS.
+                Input = device?.Input ?? !string.IsNullOrEmpty(ask.Key),
                 Viewer = ask.Viewer,
                 Name = device?.Name ?? WebAnswer.CleanName(ask.Name),
                 Address = ask.Address,

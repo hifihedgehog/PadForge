@@ -10,8 +10,10 @@ namespace PadForge.Services.RemotePlay
     /// browser has a key's hash, a linked PC its fingerprint. Its ID also
     /// names its pad, so a phone keeps its controller whatever page or tab it
     /// opens.</summary>
+    /// <param name="Input">Whether it may also control this PC, with touch,
+    /// mouse and keyboard.</param>
     internal sealed record RemotePlayDevice(string Id, string Name, string KeyHash, string Peer,
-        RemotePlayPermission Permission, DateTimeOffset Added, DateTimeOffset? LastWatched, RemotePlayView View);
+        RemotePlayPermission Permission, DateTimeOffset Added, DateTimeOffset? LastWatched, RemotePlayView View, bool Input = false);
 
     /// <summary>
     /// The devices that may watch this PC, may ask to, or may not, kept in
@@ -60,7 +62,7 @@ namespace PadForge.Services.RemotePlay
                     _devices.Add(new RemotePlayDevice(d.Id, WebAnswer.CleanName(d.Name), hash, peer,
                         Enum.IsDefined(d.Permission) ? d.Permission : RemotePlayPermission.Ask,
                         Utc(d.Added), d.LastWatched == default ? null : Utc(d.LastWatched),
-                        (d.View ?? new RemotePlayView()).Normalize()));
+                        (d.View ?? new RemotePlayView()).Normalize(), d.Input));
                 }
             }
             Loaded?.Invoke(this, EventArgs.Empty);
@@ -75,7 +77,7 @@ namespace PadForge.Services.RemotePlay
                 if (_devices.Count == 0) return null;
                 return _devices.Select(d => new RemotePlayDeviceData
                 {
-                    Id = d.Id, Name = d.Name, KeyHash = d.KeyHash, Peer = d.Peer, Permission = d.Permission,
+                    Id = d.Id, Name = d.Name, KeyHash = d.KeyHash, Peer = d.Peer, Permission = d.Permission, Input = d.Input,
                     Added = d.Added.UtcDateTime, LastWatched = d.LastWatched?.UtcDateTime ?? default, View = d.View.Clone(),
                 }).ToArray();
             }
@@ -100,7 +102,9 @@ namespace PadForge.Services.RemotePlay
         /// fingerprint, which cannot be known again.</summary>
         /// <param name="permission">What it may do from now on, or null to
         /// leave that as it is: a new entry then asks each time.</param>
-        internal RemotePlayDevice Keep(string key, string peer, string name, RemotePlayPermission? permission, RemotePlayView view)
+        /// <param name="input">Whether it may control this PC, or null to leave
+        /// that as it is: a new entry then may not.</param>
+        internal RemotePlayDevice Keep(string key, string peer, string name, RemotePlayPermission? permission, RemotePlayView view, bool? input = null)
         {
             if (string.IsNullOrEmpty(key) && string.IsNullOrEmpty(peer)) return null;
             RemotePlayDevice kept;
@@ -109,9 +113,10 @@ namespace PadForge.Services.RemotePlay
                 kept = Find(key, peer);
                 if (kept != null)
                 {
-                    if (permission == null || permission == kept.Permission) return kept;
-                    int i = _devices.IndexOf(kept);
-                    _devices[i] = kept = kept with { Permission = permission.Value };
+                    var next = kept with { Permission = permission ?? kept.Permission, Input = input ?? kept.Input };
+                    if (next == kept) return kept;
+                    _devices[_devices.IndexOf(kept)] = next;
+                    kept = next;
                 }
                 else
                 {
@@ -119,7 +124,7 @@ namespace PadForge.Services.RemotePlay
                     bool browser = !string.IsNullOrEmpty(key);
                     kept = new RemotePlayDevice(WebSecrets.New(9), WebAnswer.CleanName(name),
                         browser ? WebSecrets.Hash(key) : null, browser ? null : peer,
-                        permission ?? RemotePlayPermission.Ask, _time.GetUtcNow(), null, (view ?? new RemotePlayView()).Clone().Normalize());
+                        permission ?? RemotePlayPermission.Ask, _time.GetUtcNow(), null, (view ?? new RemotePlayView()).Clone().Normalize(), input ?? false);
                     _devices.Add(kept);
                 }
             }
@@ -129,6 +134,9 @@ namespace PadForge.Services.RemotePlay
 
         internal bool SetPermission(string id, RemotePlayPermission permission)
             => Set(id, d => d.Permission == permission ? d : d with { Permission = permission });
+
+        internal bool SetInput(string id, bool on)
+            => Set(id, d => d.Input == on ? d : d with { Input = on });
 
         internal bool SetView(string id, RemotePlayView view)
             => Set(id, d => d with { View = view.Clone().Normalize() });

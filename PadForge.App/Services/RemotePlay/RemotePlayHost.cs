@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Sockets;
 using PadForge.Common.Crosshairs;
+using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.RemotePlay.Media;
 using PadForge.Engine.RemotePlay.Rtc;
@@ -38,14 +39,19 @@ namespace PadForge.Services.RemotePlay
         /// <param name="watch">Test seam: what takes a viewer to a
         /// display.</param>
         /// <param name="sound">Test seam: what opens the PC's sound.</param>
+        /// <param name="touches">Test seam: what touches the PC's
+        /// screen.</param>
         internal RemotePlayHost(RemotePlaySessions sessions, Func<IReadOnlyList<RemotePlayDisplay>> displays = null, Action<string, StreamViewer> watch = null,
-            Func<ISoundCapture> sound = null)
+            Func<ISoundCapture> sound = null, TouchOutput touches = null)
         {
             _sessions = sessions ?? throw new ArgumentNullException(nameof(sessions));
             _displays = displays ?? Attached;
             _watch = watch ?? Watch;
             _sound = new PcSound(sound);
+            Touches = touches ?? TouchOutput.Shared;
         }
+
+        internal TouchOutput Touches { get; }
 
         /// <summary>Raised with the picture's port when another program or
         /// Windows holds it, and with 0 once a port opened. On the thread that

@@ -178,6 +178,7 @@ namespace PadForge.Tests
                 try
                 {
                     var box = (CheckBox)card.FindName("RememberBox");
+                    var control = (CheckBox)card.FindName("ControlBox");
                     var allow = (Button)card.FindName("AllowButton");
                     bool Pressed(System.Windows.UIElement on)
                     {
@@ -206,6 +207,7 @@ namespace PadForge.Tests
                     Assert.False(Pressed(allow));
                     clock.Turn(quiet);
                     Assert.True(Pressed(box));
+                    Assert.True(Pressed(control));
                     Assert.True(Pressed(allow));
 
                     box.IsChecked = true;
@@ -225,6 +227,63 @@ namespace PadForge.Tests
                 }
                 finally { card.Close(); }
             }, TimeSpan.FromMinutes(2), "The Remember box test timed out.");
+        }
+
+        /// <summary>The other box of a device's question gives it control of
+        /// this PC. What that means stands on the card, the box starts as the
+        /// device had it last, and the answer carries it. When the user answers
+        /// for another place at the same PC meanwhile, the box follows. A
+        /// program's question has none.</summary>
+        [Fact]
+        public void ADevicesQuestion_SaysWhatControlMeans()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var clock = new TurnedClock();
+                using var host = NewHost(() => clock.Now);
+                var sessions = new RemotePlaySessions(new RemotePlayStore(clock), clock) { On = true };
+                var vm = new DashboardViewModel();
+                vm.RemotePlay.Attach(sessions, action => action(), () => clock.Now);
+                vm.AttachAutomation(host, dispatcher);
+                var card = new RequestCard(vm.Requests, null, () => clock.Now);
+                try
+                {
+                    var box = (CheckBox)card.FindName("ControlBox");
+                    var both = (StackPanel)box.Parent;
+                    var allow = (Button)card.FindName("AllowButton");
+                    void Shows(bool ticked)
+                    {
+                        PageRenderDump.Settle(dispatcher);
+                        Assert.Equal((System.Windows.Visibility.Visible, ticked), (both.Visibility, box.IsChecked));
+                    }
+
+                    sessions.Ask(new RemotePlayAsk("Pixel 9", "192.168.1.30", WebSecrets.New()));
+                    Shows(ticked: true);
+                    Assert.Equal(Strings.Instance.Extras_RemotePlay_Ask_ControlNote, both.Children.OfType<TextBlock>().Single().Text);
+                    box.IsChecked = false;
+                    allow.Command.Execute(null);
+                    Assert.False(sessions.Store.Devices.Single().Input);
+
+                    sessions.Ask(new RemotePlayAsk("TV", "192.168.1.32", Pad: "p1"));
+                    Shows(ticked: false);
+                    box.IsChecked = true;
+                    allow.Command.Execute(null);
+                    Assert.True(sessions.Entries.Last().Input);
+
+                    sessions.Ask(new RemotePlayAsk("Living Room", "Living Room", Peer: "AB12", Viewer: "tv"));
+                    sessions.Ask(new RemotePlayAsk("Living Room", "Living Room", Peer: "AB12", Viewer: "phone"));
+                    Shows(ticked: false);
+                    sessions.Answer(sessions.Entries.Last().Id, allow: true, remember: false, input: true);
+                    Shows(ticked: true);
+                    allow.Command.Execute(null);
+
+                    _ = host.Approvals.AskAsync(new ApprovalRequest(new AutomationProgram("Playnite", 9, "Playnite.DesktopApp.exe"), "Run programs when a profile starts", new[] { "Starts step.exe" }));
+                    PageRenderDump.Settle(dispatcher);
+                    Assert.NotNull(card.Shown);
+                    Assert.Equal(System.Windows.Visibility.Collapsed, both.Visibility);
+                }
+                finally { card.Close(); }
+            }, TimeSpan.FromMinutes(2), "The Control box test timed out.");
         }
 
         /// <summary>The Activity list as drawn: a refused call's row reads

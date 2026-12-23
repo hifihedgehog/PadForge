@@ -266,9 +266,7 @@ namespace PadForge.Engine.Common
         private static bool MayHold(uint flags, IntPtr extraInfo)
             => extraInfo != InputHookManager.OutputTag
                && !InputHookManager.ConsumePaused
-               // The signature Windows puts on a pen's and a touch's mouse
-               // messages (MI_WP_SIGNATURE), the low byte apart.
-               && ((ulong)(long)extraInfo & 0xFFFFFF00) != 0xFF515700
+               && !OwnTouch.IsTouch(extraInfo)
                && !OwnWindowInFront();
 
         private static MouseParts HeldBy(ConsumedMouse[] mice, nint device)

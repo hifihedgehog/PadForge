@@ -311,15 +311,15 @@ namespace PadForge.Tests
                     ?? e.Attributes().First(a => a.Name.LocalName is "AutomationProperties.AutomationId")).Value)
                 .ToArray();
 
-            Assert.Equal(new[] { "CheckBox RememberBox", "Button DenyButton", "Button AllowButton" },
+            Assert.Equal(new[] { "CheckBox ControlBox", "CheckBox RememberBox", "Button DenyButton", "Button AllowButton" },
                 Guarded(OffLimitsSource.Read("PadForge.App/Views/RequestCard.xaml")));
             // Remote Play's page: the end of a pause, the answers and their
-            // box, what a device may do, and Remove, after which it may ask
+            // boxes, what a device may do, and Remove, after which it may ask
             // again. Then Automation's answers.
             Assert.Equal(new[]
             {
-                "Button RemotePlay_Resume", "CheckBox {Binding RememberId}", "Button {Binding DenyId}", "Button {Binding AllowId}",
-                "ComboBox {Binding PermissionId}", "Button {Binding RemoveId}",
+                "Button RemotePlay_Resume", "CheckBox {Binding ControlId}", "CheckBox {Binding RememberId}", "Button {Binding DenyId}", "Button {Binding AllowId}",
+                "CheckBox {Binding ControlId}", "ComboBox {Binding PermissionId}", "Button {Binding RemoveId}",
                 "Button {Binding DenyId}", "Button {Binding AllowId}",
             }, Guarded(OffLimitsSource.Read("PadForge.App/Views/ExtrasPage.xaml")));
         }

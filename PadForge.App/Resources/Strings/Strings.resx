@@ -536,6 +536,8 @@
   <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>From a browser at {0}</value></data>
   <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>From {0}, a paired PC</value></data>
   <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>It sees this PC’s screen, hears its sound and plays with its own controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Let It Control This PC Too</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>With touch, mouse and keyboard it can do everything you can do here.</value></data>
   <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Remember for This Device</value></data>
   <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>From {0} since {1}.</value></data>
   <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>From {0} since {1}. The connection dropped. It has two minutes to come back.</value></data>
@@ -543,6 +545,7 @@
   <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Last watched {0}.</value></data>
   <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Has not watched yet.</value></data>
   <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Paired PC.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Control This PC</value></data>
   <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Permission to Watch</value></data>
   <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Always Allow</value></data>
   <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Ask Every Time</value></data>

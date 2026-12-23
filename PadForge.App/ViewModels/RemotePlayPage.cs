@@ -59,7 +59,8 @@ namespace PadForge.ViewModels
     }
 
     /// <summary>A device the user answered for, as the Devices card lists it:
-    /// when it last watched, what it may do, and Remove.</summary>
+    /// when it last watched, whether it may control this PC, whether it may
+    /// watch, and Remove.</summary>
     public sealed class RemotePlayDeviceItem : ObservableObject
     {
         /// <summary>The permissions in the order the box shows them.</summary>
@@ -67,6 +68,7 @@ namespace PadForge.ViewModels
 
         private readonly RemotePlaySessions _sessions;
         private RemotePlayPermission _permission;
+        private bool _control;
         private string _line;
         private ReachWords.Language _language;
 
@@ -83,6 +85,7 @@ namespace PadForge.ViewModels
         internal void Show(RemotePlayDevice device, string line)
         {
             Line = line;
+            SetProperty(ref _control, device.Input, nameof(Control));
             bool newWords = _language.Follow();
             if (newWords) OnPropertyChanged(nameof(Choices));
             if (!newWords && _permission == device.Permission) return;
@@ -122,8 +125,20 @@ namespace PadForge.ViewModels
             }
         }
 
+        /// <summary>It may also control this PC with touch, mouse and keyboard.
+        /// Counts at once, also while it watches.</summary>
+        public bool Control
+        {
+            get => _control;
+            set
+            {
+                if (SetProperty(ref _control, value)) _sessions.SetInput(Id, value);
+            }
+        }
+
         public RelayCommand RemoveCommand { get; }
 
+        public string ControlId => "RemotePlay_Control_" + Id;
         public string PermissionId => "RemotePlay_Permission_" + Id;
         public string RemoveId => "RemotePlay_Remove_" + Id;
 
@@ -218,6 +233,7 @@ namespace PadForge.ViewModels
             // A question only ever joins at the end, so the ones kept are in order.
             for (int i = 0; i < asking.Length; i++)
                 if (i >= Waiting.Count || !Waiting[i].Asks(asking[i])) Waiting.Insert(i, new RequestItem(asking[i], _sessions.Answer));
+                else Waiting[i].Propose(asking[i].Input);
 
             var watching = entries.Where(e => e.State != RemotePlayState.Waiting).ToArray();
             var before = Watching.Select(w => w.Id).ToHashSet();
@@ -405,6 +421,8 @@ namespace PadForge.ViewModels
             }
             foreach (var d in Devices)
             {
+                items.Add(new LiveItem("remoteplay/control/" + d.Id, LiveKind.Setting, d.Name + ": " + s.Extras_RemotePlay_Control, ReachClass.UsersOwn)
+                { Read = () => d.Control ? s.Common_On : s.Common_Off, Where = devices });
                 items.Add(new LiveItem("remoteplay/permission/" + d.Id, LiveKind.Setting, d.Name + ": " + s.Extras_RemotePlay_Permission, ReachClass.UsersOwn)
                 { Read = () => d.Choices[d.Choice], Where = devices });
                 items.Add(new LiveItem("remoteplay/remove/" + d.Id, LiveKind.Action, d.Name + ": " + s.Common_Remove, ReachClass.UsersOwn)

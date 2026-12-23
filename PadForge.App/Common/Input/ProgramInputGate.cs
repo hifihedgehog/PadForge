@@ -181,19 +181,28 @@ namespace PadForge.Common.Input
             return System.IO.Path.GetFileNameWithoutExtension(path);
         }
 
+        /// <summary>For this long after a touch of PadForge's own, no touch
+        /// counts where a right is given: WPF can raise a click long after
+        /// Windows had the touch.</summary>
+        private const long OwnTouchMs = 3000;
+
         /// <summary>Whether the message the interface's thread handles now
         /// is PadForge's own output while a program drives PadForge, while
         /// a slot's output still carries a program's mark
         /// (<see cref="MarksKept"/>), or while a device of Remote Play has a
-        /// pad here. What gives a right ignores such a click, key or turn of the
-        /// wheel (OwnOutputGuard). A phone's pad can move the pointer, and must
-        /// not answer for itself.</summary>
-        internal static bool RefusesOwnOutputNow()
+        /// pad here or may control this PC. What gives a right ignores such a
+        /// click, key or turn of the wheel (OwnOutputGuard). A phone can move
+        /// the pointer, and must not answer for itself.</summary>
+        /// <param name="touched">A finger or a pen made the event. PadForge's
+        /// own touch looks like any other (OwnTouch).</param>
+        internal static bool RefusesOwnOutputNow(bool touched = false)
         {
-            if (!InForce && !MarksKept && !PadForge.Services.RemotePlay.RemotePlaySessions.Shared.AnyPad) return false;
+            bool ownTouch = PadForge.Engine.Common.OwnTouch.Within(OwnTouchMs);
+            var remote = PadForge.Services.RemotePlay.RemotePlaySessions.Shared;
+            if (!InForce && !MarksKept && !ownTouch && !remote.AnyPad && !remote.AnyInput) return false;
             var seam = ExtraInfoSeam;
             IntPtr extra = seam != null ? seam() : GetMessageExtraInfo();
-            return IsOwnOutput(extra);
+            return IsOwnOutput(extra) || ownTouch && (touched || PadForge.Engine.Common.OwnTouch.IsTouch(extra));
         }
 
         /// <summary>Whether an event's extra information is the stamp

@@ -24,7 +24,7 @@
         window that never activates (WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW,
         WM_MOUSEACTIVATE refused) and takes clicks, so the game in front
         keeps the focus and PadForge's window stays where it is. Its two
-        buttons and its box take no focus for the same reason: the Waiting
+        buttons and its boxes take no focus for the same reason: the Waiting
         for You card of the Automation page or the Remote Play page is where
         a keyboard answers.
 
@@ -99,6 +99,17 @@
                 <TextBlock x:Name="RestText" Text="{Binding CardDetailRest}" FontSize="12" Margin="0,1,0,0"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                            Visibility="{Binding CardDetailRest, Converter={StaticResource StringToVisibility}}"/>
+                <!-- A device that asks to watch (Remote Play) can get control
+                     of this PC with the same answer. -->
+                <StackPanel Margin="0,6,0,0" Visibility="{Binding CanControl, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <CheckBox x:Name="ControlBox" Focusable="False" IsTabStop="False" common:OwnOutputGuard.Refuses="True" Margin="-11,0,0,0"
+                              IsChecked="{Binding Control}"
+                              Content="{Binding Extras_RemotePlay_Ask_Control, Source={x:Static strings:Strings.Instance}}"
+                              AutomationProperties.HelpText="{Binding Extras_RemotePlay_Ask_ControlNote, Source={x:Static strings:Strings.Instance}}"
+                              AutomationProperties.AutomationId="RequestCard_Control"/>
+                    <TextBlock Text="{Binding Extras_RemotePlay_Ask_ControlNote, Source={x:Static strings:Strings.Instance}}" FontSize="12" TextWrapping="Wrap" Margin="28,-4,0,4"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
                 <!-- A device PadForge will know again (Remote Play): the answer
                      can be kept for it. Empty at first for every question. -->
                 <CheckBox x:Name="RememberBox" Focusable="False" IsTabStop="False" common:OwnOutputGuard.Refuses="True" Margin="-11,6,0,0"

@@ -717,6 +717,8 @@ public class Strings : INotifyPropertyChanged
     public string Extras_RemotePlay_Ask_FromBrowser_Format => Get("Extras_RemotePlay_Ask_FromBrowser_Format");
     public string Extras_RemotePlay_Ask_FromPc_Format => Get("Extras_RemotePlay_Ask_FromPc_Format");
     public string Extras_RemotePlay_Ask_Detail => Get("Extras_RemotePlay_Ask_Detail");
+    public string Extras_RemotePlay_Ask_Control => Get("Extras_RemotePlay_Ask_Control");
+    public string Extras_RemotePlay_Ask_ControlNote => Get("Extras_RemotePlay_Ask_ControlNote");
     public string Extras_RemotePlay_Ask_Remember => Get("Extras_RemotePlay_Ask_Remember");
     public string Extras_RemotePlay_Watch_Format => Get("Extras_RemotePlay_Watch_Format");
     public string Extras_RemotePlay_Dropped_Format => Get("Extras_RemotePlay_Dropped_Format");
@@ -724,6 +726,7 @@ public class Strings : INotifyPropertyChanged
     public string Extras_RemotePlay_Device_Last_Format => Get("Extras_RemotePlay_Device_Last_Format");
     public string Extras_RemotePlay_Device_Never => Get("Extras_RemotePlay_Device_Never");
     public string Extras_RemotePlay_Device_PairedPc => Get("Extras_RemotePlay_Device_PairedPc");
+    public string Extras_RemotePlay_Control => Get("Extras_RemotePlay_Control");
     public string Extras_RemotePlay_Permission => Get("Extras_RemotePlay_Permission");
     public string Extras_RemotePlay_Permission_Always => Get("Extras_RemotePlay_Permission_Always");
     public string Extras_RemotePlay_Permission_Ask => Get("Extras_RemotePlay_Permission_Ask");

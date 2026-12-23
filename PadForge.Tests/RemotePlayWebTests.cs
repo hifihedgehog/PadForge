@@ -421,6 +421,56 @@ namespace PadForge.Tests
             port.Bind(new IPEndPoint(IPAddress.Loopback, run.Port));
         }
 
+        /// <summary>A finger on the picture touches the PC, all the way from the
+        /// page's socket. The page hears whether it may, and only once the user
+        /// allowed it to watch. What it says before it has a picture is nobody's.
+        /// The user takes the right back while a finger is down: that finger
+        /// goes up, and the page is told.</summary>
+        [Fact]
+        public async Task AFingerOnThePage_TouchesThePc_WhileTheUserLetsIt()
+        {
+            using var screen = new TouchedScreen();
+            using var run = new Run(ServedPages.Play, touches: screen.Touches);
+            using var page = await run.Open("/play/socket", WebSecrets.New());
+            await Say(page, """{"type":"ask","name":"Pixel 8"}""");
+            Assert.False((await Hear(page)).GetProperty("input").GetBoolean());
+            run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: true, remember: false, input: true);
+            Assert.True((await Hear(page)).GetProperty("input").GetBoolean());
+            Assert.Equal("choices", Text(await Hear(page), "type"));
+
+            Task Touch(int phase, int x, int y) => Say(page, JsonSerializer.Serialize(new { type = "touch", at = new[] { new[] { 0, phase, x, y } } }));
+            await Touch(0, 1, 1);
+            using var browser = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            await Offer(page, 1, browser.Offer);
+            Assert.Equal("answer", Text(await Hear(page), "type"));
+            await Touch(1, 2, 2);
+
+            // The run's first display has the name of this PC's own.
+            var at = PadForge.Common.Crosshairs.DisplayBounds.Of(@"\\.\DISPLAY1");
+            string center = (at.X + at.Width / 2) + "," + (at.Y + at.Height / 2);
+            await Touch(0, 32768, 32768);
+            Assert.Equal("0 down " + center, screen.Next());
+            await Touch(2, 0, 0);
+            Assert.Equal("0 up " + center, screen.Next());
+
+            await Touch(0, 32768, 32768);
+            Assert.Equal("0 down " + center, screen.Next());
+            run.Sessions.SetInput(run.Sessions.Store.Devices.Single().Id, false);
+            Assert.Equal("0 cancel " + center, screen.Next());
+            var told = await Hear(page);
+            Assert.Equal(("input", false), (Text(told, "type"), told.GetProperty("on").GetBoolean()));
+            await Touch(1, 5, 5);
+            run.Sessions.SetInput(run.Sessions.Store.Devices.Single().Id, true);
+            told = await Hear(page);
+            Assert.Equal(("input", true), (Text(told, "type"), told.GetProperty("on").GetBoolean()));
+
+            // The page closes with a finger down.
+            await Touch(0, 0, 0);
+            Assert.Equal($"0 down {at.X},{at.Y}", screen.Next());
+            await Say(page, """{"type":"leave"}""");
+            Assert.Equal($"0 cancel {at.X},{at.Y}", screen.Next());
+        }
+
         /// <summary>A browser that closes its connection may come back with
         /// another offer, so the talk goes on. The page's line may drop and the
         /// picture plays on.</summary>
@@ -622,10 +672,10 @@ namespace PadForge.Tests
             public readonly string Main, Plain;
             public readonly int Port;
 
-            public Run(ServedPages pages, bool plain = false)
+            public Run(ServedPages pages, bool plain = false, PadForge.Common.Input.TouchOutput touches = null)
             {
                 var rng = new Random();
-                var play = new RemotePlayWeb(Sessions, new RemotePlayHost(Sessions, () => s_displays, (display, viewer) => Watched.Enqueue((display, viewer))));
+                var play = new RemotePlayWeb(Sessions, new RemotePlayHost(Sessions, () => s_displays, (display, viewer) => Watched.Enqueue((display, viewer)), touches: touches));
                 for (int attempt = 0; attempt < 10; attempt++)
                 {
                     int port = Port = 20000 + rng.Next(20000);

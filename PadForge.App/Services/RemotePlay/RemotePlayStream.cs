@@ -14,14 +14,17 @@ namespace PadForge.Services.RemotePlay
         /// <summary>Whether nobody looks at the device's page now.</summary>
         void Rest(bool on);
 
+        /// <summary>What the device does on this PC.</summary>
+        RemotePlayInput Input { get; }
+
         /// <summary>Nothing more goes there.</summary>
         void End();
     }
 
     /// <summary>
     /// One connection of a device: the sender on it, the viewer at the display
-    /// the device picked, and its share of the PC's sound. A device that comes
-    /// back gets another one.
+    /// the device picked, its share of the PC's sound, and what it does there.
+    /// A device that comes back gets another one.
     /// </summary>
     internal sealed class RemotePlayStream : IRemotePlayStream
     {
@@ -63,7 +66,10 @@ namespace PadForge.Services.RemotePlay
             (_host, _hangUp, _profile, _width, _height, _fps) = (host, hangUp, profile, width, height, fps);
             _sender = new MediaSender(path, plan, new RateControl(FirstRate, FirstRate));
             _hears = plan.Audio >= 0;
+            Input = new RemotePlayInput(host.Touches);
         }
+
+        public RemotePlayInput Input { get; }
 
         /// <summary>Takes one RTCP packet of the device's.</summary>
         internal void Hear(byte[] packet) => _sender.OnRtcp(packet);
@@ -137,6 +143,7 @@ namespace PadForge.Services.RemotePlay
             // The former one ends first, so that no picture of its comes after the new one's key frame.
             _viewer?.End();
             _display = display;
+            Input.Show(display);
             var viewer = _viewer = new StreamViewer(_sender, _profile, wish) { Resting = _resting };
             _viewer.Failed = why =>
             {
@@ -157,6 +164,7 @@ namespace PadForge.Services.RemotePlay
             {
                 if (_ended) return;
                 _ended = true;
+                Input.Dispose();
                 Listen();
                 _viewer?.End();
                 _sender.Dispose();

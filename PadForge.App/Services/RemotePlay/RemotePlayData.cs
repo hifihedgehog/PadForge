@@ -170,6 +170,11 @@ namespace PadForge.Services.RemotePlay
         [XmlAttribute] public string Peer { get; set; }
 
         [XmlAttribute] public RemotePlayPermission Permission { get; set; }
+
+        /// <summary>It may also control this PC, with touch, mouse and
+        /// keyboard.</summary>
+        [XmlAttribute] public bool Input { get; set; }
+
         [XmlAttribute] public DateTime Added { get; set; }
         [XmlAttribute] public DateTime LastWatched { get; set; }
         [XmlElement] public RemotePlayView View { get; set; }

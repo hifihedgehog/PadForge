@@ -836,6 +836,13 @@ namespace PadForge.Engine.Common
             // neither is a click of its own virtual HID mouse (OwnHidOutput).
             if (extraInfo == OutputTag) return false;
             if ((flags & LLMHF_INJECTED) == 0 && OwnHidOutput.IsOwnButton(buttonId, isDown)) return false;
+            // Nor is a touch of a device that watches this PC (OwnTouch). Its up
+            // passes as well when it comes late.
+            if ((uint)buttonId < 5 && OwnTouch.Made(extraInfo))
+            {
+                _passedMouseDown[buttonId] = isDown;
+                return false;
+            }
             if (_chordEngine != null
                 && ChordSwallows(HandheldChordDefinition.MouseCode + buttonId, isDown, extraInfo, (flags & LLMHF_INJECTED) != 0))
                 return true;

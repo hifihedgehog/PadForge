@@ -12,7 +12,9 @@ namespace PadForge.Common
     /// PadForge stamps its own output (InputHookManager.OutputTag), and Windows
     /// hands a message's stamp to the thread that handles it
     /// (GetMessageExtraInfo). WPF raises a mouse or key event while it handles
-    /// that message, so the stamp read in the event is the event's own.
+    /// that message, so the stamp read in the event is the event's own. A touch
+    /// has no stamp, and WPF makes its mouse events by itself. Those carry a
+    /// stylus device.
     ///
     /// <para>Set on the answers to a question, on the request card and on the
     /// pages, and on what Remote Play's page lets a device do. A press and a
@@ -47,7 +49,7 @@ namespace PadForge.Common
 
         private static void OnInput(object sender, InputEventArgs e)
         {
-            if (ProgramInputGate.RefusesOwnOutputNow()) e.Handled = true;
+            if (ProgramInputGate.RefusesOwnOutputNow(touched: e is MouseEventArgs { StylusDevice: not null })) e.Handled = true;
         }
     }
 }

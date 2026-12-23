@@ -182,7 +182,7 @@ namespace PadForge.Views
             var stood = now - _since;
             // A clock set back meanwhile counts as long enough.
             bool early = stood >= TimeSpan.Zero && stood < Quiet;
-            if (early || e.OriginalSource is not Visual on || !RememberBox.IsAncestorOf(on)) _since = now;
+            if (early || e.OriginalSource is not Visual on || !RememberBox.IsAncestorOf(on) && !ControlBox.IsAncestorOf(on)) _since = now;
             _pressedOn = early ? null : Shown;
             if (early) e.Handled = true;
         }

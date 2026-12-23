@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using PadForge.Engine.RemotePlay;
 
 namespace PadForge.Services.RemotePlay
 {
@@ -19,6 +20,11 @@ namespace PadForge.Services.RemotePlay
     /// then on. <c>{type:"rest", on}</c> says that nobody looks at the picture,
     /// or somebody does again. <c>{type:"held", on}</c> tells the device that
     /// Windows keeps the desktop to itself, or no longer.</para>
+    ///
+    /// <para><c>input</c> in <c>allowed</c> says whether the device may also
+    /// control this PC, and <c>{type:"input", on}</c> that the user changed
+    /// that. What it does here comes as <see cref="PlayPageInput"/> reads
+    /// it.</para>
     ///
     /// <para>A linked PC's <c>ask</c> can also name one of its places in
     /// <c>viewer</c>, and say <c>controllers: false</c> when its controllers do
@@ -64,6 +70,7 @@ namespace PadForge.Services.RemotePlay
                 case "view" when message.TryGetProperty("view", out var view): sessions.Look(line, v => v.With(view)); break;
                 case "rest": sessions.Rest(line, message.TryGetProperty("on", out var on) && on.ValueKind == JsonValueKind.True); break;
                 case "leave": sessions.Leave(line); break;
+                default: PlayPageInput.Give(message, sessions.InputOf(line)); break;
             }
         }
 
@@ -79,10 +86,11 @@ namespace PadForge.Services.RemotePlay
                 string why = end.ToString();
                 return new() { ["type"] = "ended", ["why"] = char.ToLowerInvariant(why[0]) + why.Substring(1), ["seconds"] = seconds };
             }
+            if (news.State == null) return new() { ["type"] = "input", ["on"] = news.Input };
             bool allowed = news.State != RemotePlayState.Waiting;
             return new()
             {
-                ["type"] = allowed ? "allowed" : "waiting",
+                ["type"] = allowed ? "allowed" : "waiting", ["input"] = allowed && news.Input == true,
                 ["pc"] = Environment.MachineName, ["seconds"] = seconds, ["resume"] = news.Resume, ["pad"] = news.Pad,
                 ["view"] = JsonSerializer.SerializeToNode(news.View.ForPage()),
                 ["displays"] = allowed ? JsonSerializer.SerializeToNode(host.Displays().Select(d => new { id = d.Id, width = d.Width, height = d.Height, main = d.Main })) : null,

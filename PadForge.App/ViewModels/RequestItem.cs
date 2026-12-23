@@ -24,7 +24,7 @@ namespace PadForge.ViewModels
         internal const int CardDetailLines = 6;
 
         private readonly string _ids;
-        private bool _remember;
+        private bool _remember, _control, _proposed;
 
         /// <summary>A program's question. The answer ends it in
         /// AutomationApprovals.</summary>
@@ -41,15 +41,17 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>A device's question. The answer goes to
-        /// RemotePlaySessions, with whether to keep it for the
-        /// device.</summary>
-        internal RequestItem(RemotePlayEntry entry, Func<int, bool, bool, bool> answer)
+        /// RemotePlaySessions, with whether to keep it for the device and
+        /// whether the device may control this PC.</summary>
+        internal RequestItem(RemotePlayEntry entry, Func<int, bool, bool, bool, bool> answer)
             : this("RemotePlay_", entry.Id, ApprovalKind.Consent, entry.QuestionEnds, TitleOf(entry), FromOf(entry),
                 new[] { Strings.Instance.Extras_RemotePlay_Ask_Detail })
         {
             CanRemember = entry.CanRemember;
-            AllowCommand = new RelayCommand(() => answer?.Invoke(Id, true, Remember));
-            DenyCommand = new RelayCommand(() => answer?.Invoke(Id, false, Remember));
+            CanControl = true;
+            _control = _proposed = entry.Input;
+            AllowCommand = new RelayCommand(() => answer?.Invoke(Id, true, Remember, Control));
+            DenyCommand = new RelayCommand(() => answer?.Invoke(Id, false, Remember, false));
         }
 
         private RequestItem(string ids, int id, ApprovalKind kind, DateTimeOffset expires, string title, string from, IEnumerable<string> lines)
@@ -116,6 +118,26 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _remember, value);
         }
 
+        /// <summary>Whether the answer can also give control of this PC: to a
+        /// device that asks to watch it.</summary>
+        public bool CanControl { get; }
+
+        /// <summary>The box that gives an allowed device touch, mouse and
+        /// keyboard here. It starts as the device had it last.</summary>
+        public bool Control
+        {
+            get => _control;
+            set => SetProperty(ref _control, value);
+        }
+
+        /// <summary>The user decided about the device while its question waits,
+        /// in the Devices list or for another place at the same PC. The box
+        /// follows, since the answer holds for the whole device.</summary>
+        internal void Propose(bool control)
+        {
+            if (control != _proposed) Control = _proposed = control;
+        }
+
         /// <summary>A web sign-in's code as the card shows it, two groups of
         /// three digits, or null (#600 item 11). Only the request card binds
         /// it.</summary>
@@ -153,11 +175,12 @@ namespace PadForge.ViewModels
         internal static string AllowWordsFor(ApprovalKind kind) =>
             kind == ApprovalKind.Show ? Strings.Instance.Automation_Request_Show : Strings.Instance.Automation_Request_Allow;
 
-        /// <summary>The ids of the page's two buttons and of its box for this
-        /// question.</summary>
+        /// <summary>The ids of the page's two buttons and of its boxes for
+        /// this question.</summary>
         public string AllowId => _ids + "Allow_" + Id.ToString(CultureInfo.InvariantCulture);
         public string DenyId => _ids + "Deny_" + Id.ToString(CultureInfo.InvariantCulture);
         public string RememberId => _ids + "Remember_" + Id.ToString(CultureInfo.InvariantCulture);
+        public string ControlId => _ids + "AskControl_" + Id.ToString(CultureInfo.InvariantCulture);
 
         public RelayCommand AllowCommand { get; }
         public RelayCommand DenyCommand { get; }

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Xml.Serialization;
+using PadForge.Common.Input;
 using PadForge.Engine.Privacy;
 using PadForge.Services.Automation.Web;
 using PadForge.Services.RemotePlay;
@@ -752,6 +753,7 @@ namespace PadForge.Tests
         private sealed class Stream : IRemotePlayStream
         {
             public readonly List<string> Told = new();
+            public RemotePlayInput Input { get; } = new(new TouchOutput(_ => 0));
             public void See(RemotePlayView view) => Told.Add(view.Quality.ToString());
             public void Rest(bool on) => Told.Add(on ? "rest" : "go on");
             public void End() => Told.Add("end");
@@ -795,6 +797,131 @@ namespace PadForge.Tests
             Ended(next, RemotePlayEnd.Unreachable);
             Assert.Equal(new[] { "Fastest", "end" }, second.Told);
             Assert.Empty(rig.Sessions.Entries);
+        }
+
+        /// <summary>The card proposes control of this PC to a browser whose page
+        /// came over HTTPS. A linked PC's place stands for whoever sits there,
+        /// and the plain address can be read on the network, so those start
+        /// without. Until the answer nobody has it.</summary>
+        [Fact]
+        public void TheCard_ProposesControl_ToABrowserWithAKey()
+        {
+            var rig = new Rig();
+            rig.Ask(rig.Key);
+            rig.Ask(from: Other, pad: "p1", plain: true);
+            rig.Sessions.Ask(new RemotePlayAsk("Living Room", "Studio PC", Peer: "AB12"));
+            Assert.Equal(new[] { true, false, false }, rig.Sessions.Entries.Select(e => e.Input));
+            Assert.False(rig.Sessions.AnyInput);
+
+            // The plain address can still be given it, for this one time.
+            Assert.True(rig.Sessions.Answer(rig.Sessions.Entries[1].Id, allow: true, remember: false, input: true));
+            Assert.True(rig.Sessions.AnyInput);
+            Assert.Empty(rig.Store.Devices);
+            rig.Sessions.Stop(rig.Sessions.Entries[1].Id);
+            rig.Ask(from: Other, pad: "p1", plain: true);
+            Assert.False(rig.Sessions.Entries.Last().Input);
+        }
+
+        /// <summary>The answer is kept with the device, whether or not it may
+        /// watch without asking. The next card proposes it again. A no says
+        /// nothing about it.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void TheAnswer_IsTheDevicesLastWord(bool control)
+        {
+            var rig = new Rig();
+            var line = rig.Ask(rig.Key);
+            Assert.True(rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false, control));
+            var allowed = News(line);
+            Assert.Equal((RemotePlayState.Allowed, control), (allowed.State.Value, allowed.Input.Value));
+            Assert.Equal((control, control, control), (rig.Entry.Input, rig.Sessions.AnyInput, rig.Store.Devices.Single().Input));
+
+            rig.Sessions.Leave(line);
+            Assert.False(rig.Sessions.AnyInput);
+            rig.Ask(rig.Key);
+            Assert.Equal((RemotePlayState.Waiting, control), (rig.Entry.State, rig.Entry.Input));
+            Assert.False(rig.Sessions.AnyInput);
+            Assert.True(rig.Sessions.Answer(rig.Entry.Id, allow: false, remember: true, !control));
+            Assert.Equal((RemotePlayPermission.Never, control), (rig.Store.Devices.Single().Permission, rig.Store.Devices.Single().Input));
+
+            // One that need not ask has it from the start.
+            rig.Sessions.SetPermission(rig.Store.Devices.Single().Id, RemotePlayPermission.Always);
+            allowed = News(rig.Ask(rig.Key));
+            Assert.Equal((RemotePlayState.Allowed, control), (allowed.State.Value, allowed.Input.Value));
+        }
+
+        /// <summary>What a device does here counts while the user lets it,
+        /// somebody looks at its page and its line is there. The switch in the
+        /// Devices list counts at once, and the page is told.</summary>
+        [Fact]
+        public void ControlCounts_WhileTheDeviceIsThere_AndTheUserLetsIt()
+        {
+            var rig = new Rig();
+            var line = rig.Ask(rig.Key);
+            Assert.True(rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false, input: true));
+            Assert.Null(rig.Sessions.InputOf(line));
+            Assert.Null(rig.Sessions.InputOf(null));
+            Stream picture = new(), other = new();
+            Assert.True(rig.Sessions.Show(line, picture));
+            Assert.Same(picture.Input, rig.Sessions.InputOf(line));
+            Assert.True(picture.Input.On);
+
+            rig.Sessions.Rest(line, true);
+            Assert.False(picture.Input.On);
+            rig.Sessions.Rest(line, false);
+            Assert.True(picture.Input.On);
+            rig.Sessions.Lost(line);
+            Assert.False(picture.Input.On);
+            Assert.Null(rig.Sessions.InputOf(line));
+            // The user gave it to a device, so it counts as given while that is away.
+            Assert.True(rig.Sessions.AnyInput);
+            line = rig.Ask(rig.Key);
+            Assert.True(News(line).Input);
+            Assert.True(picture.Input.On);
+
+            string id = rig.Store.Devices.Single().Id;
+            int changes = rig.Changes;
+            rig.Sessions.SetInput(id, false);
+            var told = News(line);
+            Assert.Equal((null, null, false), (told.State, told.End, told.Input.Value));
+            Assert.Equal((false, false, false, false), (picture.Input.On, rig.Entry.Input, rig.Sessions.AnyInput, rig.Store.Devices.Single().Input));
+            Assert.Equal(changes + 1, rig.Changes);
+            // Another picture for it starts as the user said.
+            Assert.True(rig.Sessions.Show(line, other));
+            Assert.False(other.Input.On);
+            rig.Sessions.SetInput(id, false);
+            rig.Sessions.SetInput("nobody", true);
+            Assert.True(Quiet(line));
+            Assert.Equal(changes + 1, rig.Changes);
+            rig.Sessions.SetInput(id, true);
+            Assert.True(News(line).Input);
+            Assert.True(other.Input.On);
+        }
+
+        /// <summary>Two places watch from one linked PC. What the user says of
+        /// one holds for that PC: the other's card proposes it, and a place that
+        /// watches gets it or loses it.</summary>
+        [Fact]
+        public void ALinkedPcsPlaces_HaveOneWordOnControl()
+        {
+            var rig = new Rig();
+            RemotePlayLine Ask(string viewer) => rig.Sessions.Ask(new RemotePlayAsk("Living Room", "Living Room", Peer: "AB12", Viewer: viewer));
+            RemotePlayLine tv = Ask("tv"), phone = Ask("phone");
+            Assert.True(rig.Sessions.Answer(rig.Sessions.Entries[0].Id, allow: true, remember: false, input: true));
+            Assert.Equal(new[] { true, true }, rig.Sessions.Entries.Select(e => e.Input));
+            // The one that waits hears nothing of it yet.
+            Assert.Equal(RemotePlayState.Waiting, News(phone).State);
+            var picture = new Stream();
+            Assert.True(rig.Sessions.Show(tv, picture));
+            Assert.True(News(tv).Input);
+            Assert.True(picture.Input.On);
+
+            Assert.True(rig.Sessions.Answer(rig.Sessions.Entries[1].Id, allow: true, remember: false, input: false));
+            Assert.False(News(phone).Input);
+            Assert.False(News(tv).Input);
+            Assert.False(picture.Input.On);
+            Assert.False(Assert.Single(rig.Store.Devices).Input);
         }
 
         /// <summary>A page that is left while its card waits is a page nobody
@@ -1177,6 +1304,7 @@ namespace PadForge.Tests
             var line = rig.Allowed(remember: true);
             rig.Sessions.Look(line, v => v.With(Json("""{"quality":"best","sound":false,"pad":"none"}""")));
             rig.Store.Keep(null, "AB12", "Office PC", RemotePlayPermission.Never, null);
+            Assert.True(rig.Store.SetInput(rig.Store.Devices[0].Id, true));
             string xml = Xml(rig.Store.Save());
             Assert.DoesNotContain(rig.Key, xml);
             Assert.Contains(WebSecrets.Hash(rig.Key), xml);
@@ -1187,6 +1315,7 @@ namespace PadForge.Tests
             Assert.Equal(rig.Store.Devices[0] with { View = null }, store.Find(rig.Key, null) with { View = null });
             Assert.Equal(RemotePlayQuality.Best, store.Find(rig.Key, null).View.Quality);
             Assert.Equal(RemotePlayPermission.Never, store.Find(null, "ab12").Permission);
+            Assert.Equal((true, false), (store.Find(rig.Key, null).Input, store.Find(null, "ab12").Input));
             Assert.Null(store.Find(WebSecrets.New(), null));
             Assert.Null(store.Find(null, null));
 
@@ -1212,7 +1341,7 @@ namespace PadForge.Tests
             });
             Assert.Equal(new[] { "good", "pc" }, store.Devices.Select(d => d.Id));
             var good = store.Find("k", null);
-            Assert.Equal(RemotePlayPermission.Ask, good.Permission);
+            Assert.Equal((RemotePlayPermission.Ask, false), (good.Permission, good.Input));
             Assert.DoesNotContain('\u202e', good.Name);
             Assert.NotNull(good.View);
             Assert.NotNull(store.Find(null, "AB12"));

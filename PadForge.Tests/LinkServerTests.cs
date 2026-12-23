@@ -205,6 +205,37 @@ namespace PadForge.Tests
             Assert.Equal(4000, s.Axis[0]);
         }
 
+        /// <summary>A fault in what one datagram sets off costs that datagram.
+        /// The link goes on reading.</summary>
+        [Fact]
+        public async Task AFaultInOneFramesHandler_LeavesTheLinkReading()
+        {
+            using var owner = new LinkServer(PeerIdentity.Generate(), new PeerTrustStore(), _ => true);
+            using var player = new LinkServer(PeerIdentity.Generate(), new PeerTrustStore(), _ => true);
+            var levels = new System.Collections.Concurrent.ConcurrentQueue<int>();
+            owner.FrameReceived += frame =>
+            {
+                OutputEffectCodec.TryDecode(frame.Payload, out var effect);
+                levels.Enqueue(effect.Vibration.LeftMotorSpeed);
+                if (effect.Vibration.LeftMotorSpeed == 1) throw new InvalidOperationException("a fault of the program");
+            };
+            int port = StartOnFreePort(player);
+            StartOnFreePort(owner, avoid: port);
+            Assert.True(await owner.ConnectAsync("127.0.0.1", port, new[] { PadInfo() }));
+            string peer = null;
+            Assert.True(await WaitUntil(() => (peer = player.ConnectedFingerprints().SingleOrDefault()) != null, 5000));
+            // The player learns where the owner is from its first datagram.
+            async Task Rumble(int level) => Assert.True(await WaitUntil(() =>
+            {
+                player.PushOutputEffect(peer, 0, OutputEffectCodec.EncodeVibration(new Vibration((ushort)level, 0)));
+                return levels.Contains(level);
+            }, 5000), level + " never arrived. " + owner.DiagLastError + " | " + player.DiagLastError);
+            await Rumble(1);
+            Assert.True(await WaitUntil(() => owner.DiagLastError != null, 5000));
+            Assert.Equal("route: InvalidOperationException a fault of the program", owner.DiagLastError);
+            await Rumble(2);
+        }
+
         [Fact]
         public async Task UnknownPeerRejected_NoDeviceReachesPipeline()
         {

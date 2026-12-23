@@ -2150,7 +2150,13 @@ namespace PadForge.Engine.RemoteLink
                 // and the picture would wait behind it.
                 if (datagram.Length > 0 && (datagram[0] & 0xF0) == 0xD0) OnStreamDatagram(datagram, from);
                 else if (Volatile.Read(ref _aside) is { } aside) aside.TryWrite((datagram.ToArray(), from));
-                else RouteDatagram(datagram, from);
+                else
+                {
+                    // A fault in what one datagram sets off loses that datagram.
+                    // It used to end this loop, and with it every link of this PC.
+                    try { RouteDatagram(datagram, from); }
+                    catch (Exception ex) { DiagLastError = "route: " + ex.GetType().Name + " " + ex.Message; }
+                }
             }
         }
 

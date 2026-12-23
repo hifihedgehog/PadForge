@@ -40,6 +40,9 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <summary>What the next <see cref="Present"/> shows.</summary>
         internal nint Back => _back;
 
+        /// <summary>Where the picture was drawn last.</summary>
+        internal (int X, int Y, int Width, int Height) At { get; private set; }
+
         /// <param name="gpu">Belongs to this class from here on.</param>
         public WatchCard(StreamGpu gpu, nint window)
         {
@@ -67,33 +70,37 @@ namespace PadForge.Services.RemotePlay.Watch
         public void Keep() => (_next, Coming) = (Coming, _next);
 
         /// <summary>The picture that waits goes to the display.</summary>
-        public void Show(int width, int height)
+        public void Show(int width, int height, bool fill)
         {
             (_shown, _next) = (_next, _shown);
-            Draw(width, height);
+            Draw(width, height, fill);
             Present();
         }
 
         /// <summary>Draws the picture that is on the screen, at the window's
         /// size.</summary>
-        public void Draw(int width, int height)
+        /// <param name="fill">No black beside it. What does not fit is cut
+        /// off.</param>
+        public void Draw(int width, int height, bool fill)
         {
             const int Least = 8; // the least a swap chain takes, for a window that has no size yet
             Fit(Math.Max(width, Least), Math.Max(height, Least));
             if (_drawn != (_shown.Width, _shown.Height)) _work.Forget(); // the pictures' textures are new ones
             _drawn = (_shown.Width, _shown.Height);
-            _work.Watched(_shown.Texture, _shown.Width, _shown.Colors, _back, _width, _height, Place(_shown.Width, _shown.Height, _width, _height));
+            At = Place(_shown.Width, _shown.Height, _width, _height, fill);
+            _work.Watched(_shown.Texture, _shown.Width, _shown.Colors, _back, _width, _height, At);
         }
 
         public void Present() => Check(((delegate* unmanaged[Stdcall]<nint, uint, uint, int>)Slot(_chain, 8))(_chain, 0, 0), "Present");
 
         /// <summary>Where a picture goes in a window: in the middle, as large as
-        /// it fits. The other PC makes its picture for this window, but with even
-        /// sides. One that lacks a pixel or two for that keeps its size, because
-        /// enlarging it would blur all of it.</summary>
-        internal static (int X, int Y, int Width, int Height) Place(int pictureWidth, int pictureHeight, int width, int height)
+        /// it fits, or as large as the window needs to be covered. The other PC
+        /// makes its picture for this window, but with even sides. One that lacks
+        /// a pixel or two for that keeps its size, because enlarging it would
+        /// blur all of it.</summary>
+        internal static (int X, int Y, int Width, int Height) Place(int pictureWidth, int pictureHeight, int width, int height, bool fill)
         {
-            double scale = Math.Min(width / (double)pictureWidth, height / (double)pictureHeight);
+            double across = width / (double)pictureWidth, down = height / (double)pictureHeight, scale = fill ? Math.Max(across, down) : Math.Min(across, down);
             if (scale >= 1 && (scale - 1) * Math.Min(pictureWidth, pictureHeight) <= 2) scale = 1;
             var (w, h) = ((int)Math.Round(pictureWidth * scale), (int)Math.Round(pictureHeight * scale));
             return ((width - w) / 2, (height - h) / 2, w, h);

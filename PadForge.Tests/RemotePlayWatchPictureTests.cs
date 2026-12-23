@@ -354,9 +354,9 @@ namespace PadForge.Tests
         /// <summary>What is in the window. The display has the picture itself, so
         /// it is drawn once more, as after a change of the window's
         /// size.</summary>
-        private static uint[] Shown(Card card, WatchCard watch, int across, int down)
+        private static uint[] Shown(Card card, WatchCard watch, int across, int down, bool fill = false)
         {
-            watch.Draw(across, down);
+            watch.Draw(across, down, fill);
             return card.Read(watch.Back, across, down);
         }
 
@@ -374,12 +374,12 @@ namespace PadForge.Tests
             foreach (var (width, height) in new[] { (640, 360), (362, 642) })
             {
                 Give(card, watch, Screen(width, height, 0xA5), width, height);
-                watch.Show(width, height);
+                watch.Show(width, height, false);
                 Assert.True(watch.Shows);
                 foreach (var (across, down) in new[] { (width, height), (1000, 500), (400, 700), (250, 140) })
                 {
                     uint[] got = Shown(card, watch, across, down);
-                    var at = WatchCard.Place(width, height, across, down);
+                    var at = watch.At;
                     Assert.InRange(Worst(got, across, at, height), 0, 3);
                     for (int i = 0; i < got.Length; i++)
                         if (i % across < at.X || i % across >= at.X + at.Width || i / across < at.Y || i / across >= at.Y + at.Height) Assert.Equal(0xFF000000, got[i]);
@@ -387,17 +387,38 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>A picture is as large as it fits, in the middle. The other PC
-        /// makes it for this window, with even sides, and a window with odd ones
-        /// does not blur it.</summary>
+        /// <summary>The user wants no black. The picture covers the window, in its
+        /// colors, and the same is cut off on both sides.</summary>
         [Theory]
-        [InlineData(1920, 1080, 1920, 1080, 0, 0, 1920, 1080)]
-        [InlineData(1918, 1078, 1919, 1079, 0, 0, 1918, 1078)]
-        [InlineData(1280, 720, 1920, 1200, 0, 60, 1920, 1080)]
-        [InlineData(1080, 1920, 1920, 1080, 656, 0, 608, 1080)]
-        [InlineData(256, 128, 100, 100, 0, 25, 100, 50)]
-        public void ThePlace_IsTheMiddle(int width, int height, int across, int down, int x, int y, int right, int bottom)
-            => Assert.Equal((x, y, right, bottom), WatchCard.Place(width, height, across, down));
+        [InlineData(400, 400)]
+        [InlineData(700, 200)]
+        public void WithoutBars_ThePictureCoversTheWindow(int across, int down)
+        {
+            const int Width = 640, Height = 360;
+            using var card = new Card();
+            using var window = new Window();
+            using var watch = new WatchCard(card.Gpu.Share(), window.Handle);
+            Give(card, watch, Enumerable.Range(0, Width * Height).Select(i => i % Width < Width / 2 ? 0xFFFF0000 : 0xFF0000FF).ToArray(), Width, Height);
+            watch.Show(across, down, true);
+            uint[] got = Shown(card, watch, across, down, true);
+            for (int i = 0; i < got.Length; i++)
+                if (Math.Abs(i % across - across / 2) > 3) Assert.InRange(Apart(got[i], i % across < across / 2 ? 0xFFFF0000 : 0xFF0000FF), 0, 3);
+        }
+
+        /// <summary>A picture is as large as it fits, or as large as the window
+        /// needs, and in the middle. The other PC makes it for this window, with
+        /// even sides, and a window with odd ones does not blur it.</summary>
+        [Theory]
+        [InlineData(1920, 1080, 1920, 1080, false, 0, 0, 1920, 1080)]
+        [InlineData(1918, 1078, 1919, 1079, false, 0, 0, 1918, 1078)]
+        [InlineData(1280, 720, 1920, 1200, false, 0, 60, 1920, 1080)]
+        [InlineData(1080, 1920, 1920, 1080, false, 656, 0, 608, 1080)]
+        [InlineData(256, 128, 100, 100, false, 0, 25, 100, 50)]
+        [InlineData(1918, 1078, 1919, 1079, true, 0, 0, 1918, 1078)]
+        [InlineData(1280, 720, 1920, 1200, true, -106, 0, 2133, 1200)]
+        [InlineData(256, 128, 100, 100, true, -50, 0, 200, 100)]
+        public void ThePlace_IsTheMiddle(int width, int height, int across, int down, bool fill, int x, int y, int right, int bottom)
+            => Assert.Equal((x, y, right, bottom), WatchCard.Place(width, height, across, down, fill));
 
         /// <summary>NV12 has one color for each four pixels. Where red text ends
         /// on blue, the edge stays where it was on the other PC, and is as sharp
@@ -411,7 +432,7 @@ namespace PadForge.Tests
             using var window = new Window();
             using var watch = new WatchCard(card.Gpu.Share(), window.Handle);
             Give(card, watch, Enumerable.Range(0, w * h).Select(i => i % w < Edge ? Red : Blue).ToArray(), w, h);
-            watch.Show(w, h);
+            watch.Show(w, h, false);
             uint[] row = Shown(card, watch, w, h).Skip(h / 2 * w).Take(w).ToArray();
             for (int x = 0; x < w; x++)
                 if (x is <= Edge - 2 or >= Edge + 2) Assert.InRange(Apart(row[x], x < Edge ? Red : Blue), 0, 3);
@@ -449,7 +470,7 @@ namespace PadForge.Tests
             card.Gpu.Copy(planes, watch.Coming.Texture);
             Marshal.Release(planes);
             watch.Keep();
-            watch.Show(w, h);
+            watch.Show(w, h, false);
             uint[] got = Shown(card, watch, w, h);
             for (int n = 0; n < s_colors.Length; n++) Assert.InRange(Apart(got[(n / 8 * 2 + 1) * h / 8 * w + (n % 8 * 2 + 1) * w / 16], s_colors[n]), 0, 3);
         }
@@ -465,7 +486,7 @@ namespace PadForge.Tests
             foreach (var (width, height, right, down) in new[] { (640, 360, 480, 270), (256, 128, 256, 128) })
             {
                 Give(card, watch, Screen(width, height, 1), width, height);
-                watch.Show(100, 100);
+                watch.Show(100, 100, false);
                 var small = watch.Small(480);
                 Assert.Equal((right, down), (small.Width, small.Height));
                 Assert.InRange(Worst(small.Pixels, right, (0, 0, right, down), height), 0, 3);
@@ -487,7 +508,7 @@ namespace PadForge.Tests
                 {
                     watch.Coming.Fit(gpu, 256, 128, PictureColors.Bt709);
                     watch.Keep();
-                    watch.Show(across, down);
+                    watch.Show(across, down, false);
                     Assert.True(watch.Shows);
                 }
             }

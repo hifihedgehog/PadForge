@@ -46,9 +46,7 @@ namespace PadForge.Services.RemotePlay.Watch
             }
         }
 
-        /// <summary>Another number after each change that the picture has to be
-        /// drawn again for: the window has another size, or it was
-        /// hidden.</summary>
+        /// <summary>Another number after each <see cref="Again"/>.</summary>
         public int Changes => Volatile.Read(ref _changes);
 
         protected override HandleRef BuildWindowCore(HandleRef parent)
@@ -89,7 +87,10 @@ namespace PadForge.Services.RemotePlay.Watch
             return base.WndProc(window, message, wide, low, ref handled);
         }
 
-        private void Again()
+        /// <summary>The picture has to be drawn again: the window has another
+        /// size, or it was hidden, or the user wants the picture another
+        /// way.</summary>
+        public void Again()
         {
             Interlocked.Increment(ref _changes);
             _changed();

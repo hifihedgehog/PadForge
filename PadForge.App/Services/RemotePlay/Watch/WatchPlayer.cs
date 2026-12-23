@@ -47,7 +47,7 @@ namespace PadForge.Services.RemotePlay.Watch
         private readonly object _gate = new();
         private readonly Queue<LinkPicture> _waiting = new();
         private TaskCompletionSource<(uint[] Pixels, int Width, int Height)> _still;
-        private volatile bool _over;
+        private volatile bool _fill, _over;
 
         // The rest belongs to the picture's thread.
         private LinkWatchState _state;
@@ -80,6 +80,19 @@ namespace PadForge.Services.RemotePlay.Watch
         /// has something else to show hides it, and does not collapse it, because
         /// the next picture is drawn at its size.</summary>
         internal FrameworkElement Element => _host;
+
+        /// <summary>Off shows all of the picture, with black where the window has
+        /// another shape. On leaves no black, and what does not fit is cut
+        /// off.</summary>
+        internal bool Fill
+        {
+            get => _fill;
+            set
+            {
+                _fill = value;
+                _host.Again();
+            }
+        }
 
         /// <summary>The first picture is in <see cref="Element"/>, after a start
         /// or after the watch was in another state than
@@ -198,6 +211,9 @@ namespace PadForge.Services.RemotePlay.Watch
             LetGo(ref _card);
         }
 
+        /// <summary>What has the window now.</summary>
+        internal WatchCard Glass => _former ?? _card;
+
         private static void LetGo(ref WatchCard card)
         {
             card?.Dispose();
@@ -229,7 +245,7 @@ namespace PadForge.Services.RemotePlay.Watch
             if (plays) Play(done);
             // The first ones wait half a second for the window and the card. After that the decoder has to begin with a new key frame.
             else if (Waiting > MostWaiting / 2) DropWaiting();
-            if (Interlocked.Exchange(ref _still, null) is { } asked) asked.TrySetResult((_former ?? _card) is { Shows: true } glass ? glass.Small(480) : default);
+            if (Interlocked.Exchange(ref _still, null) is { } asked) asked.TrySetResult(Glass is { Shows: true } glass ? glass.Small(480) : default);
             _wait.Until(plays && !_busy && Waiting > 0 ? 0 : _state == LinkWatchState.Ended ? now + 3600 * MediaClock.Second : _nextTick);
         }
 
@@ -304,10 +320,10 @@ namespace PadForge.Services.RemotePlay.Watch
         private void Play(bool done)
         {
             int changes = _host.Changes;
-            if (changes != _changes && (_former ?? _card) is { Shows: true } glass)
+            if (changes != _changes && Glass is { Shows: true } glass)
             {
                 var (width, height) = _host.Size;
-                glass.Draw(width, height);
+                glass.Draw(width, height, _fill);
                 glass.Present();
             }
             _changes = changes;
@@ -344,7 +360,7 @@ namespace PadForge.Services.RemotePlay.Watch
         {
             LetGo(ref _former); // a window has one swap chain at a time
             var (width, height) = _host.Size;
-            _card.Show(width, height);
+            _card.Show(width, height, _fill);
             _current = true;
             _failures = 0;
             _shown++;

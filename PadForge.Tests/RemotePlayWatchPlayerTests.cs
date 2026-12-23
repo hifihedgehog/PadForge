@@ -265,14 +265,15 @@ namespace PadForge.Tests
             }
 
             /// <summary>Has the other PC send a picture, and waits until it is in
-            /// the window. One that is wanted anew goes again.</summary>
+            /// the window and nothing else is on its way. When a key frame is
+            /// wanted, it goes again.</summary>
             public void See(int number)
             {
                 bool sent = false;
                 Until(() =>
                 {
                     if (!sent || There.WantsKey) sent = There.Send(number);
-                    return Number() == number;
+                    return Everything && !There.WantsKey && Number() == number;
                 }, $"picture {number} is not in the window");
             }
 
@@ -406,8 +407,8 @@ namespace PadForge.Tests
             Until(() => (still = pc.Player.Still()) != null && Screens.NumberOf(Pixels(still), 480, 270, Height) == Pictures, "the last picture is not in the window");
             Assert.Equal((480, 270), (still.PixelWidth, still.PixelHeight));
             Assert.InRange(Screens.Worst(Pixels(still), 480, (0, 0, 480, 270), Height), 0, 6);
-            Until(() => pc.Shows > 0, "the window was not told");
-            Assert.Equal((1 + pc.States.Count(s => s == LinkWatchState.Interrupted), 0), (pc.Shows, pc.Fails));
+            Until(() => pc.Shows == 1 + pc.States.Count(s => s == LinkWatchState.Interrupted), "the window was not told, or too often");
+            Assert.Equal(0, pc.Fails);
             Until(() => pc.Display.On, "the display may go off");
         });
 
@@ -431,6 +432,32 @@ namespace PadForge.Tests
             Until(() => pc.Number() == 5, "the last picture is not in the window");
             Assert.Equal(new[] { (1, true), (2, false), (3, false), (4, false), (5, false) }, pc.Decoded);
             Assert.False(pc.There.WantsKey);
+        });
+
+        /// <summary>The user makes the window wider, or wants no black beside the
+        /// picture, while the other PC's screen stands still. The last picture is
+        /// drawn again for that.</summary>
+        [Fact]
+        public void AnotherSizeAndAnotherFit_NeedNoNewPicture() => OnSta(() =>
+        {
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share);
+            void Lies(int across, int down, bool fill)
+            {
+                var at = WatchCard.Place(MadeUpDecoder.Width, MadeUpDecoder.Height, across, down, fill);
+                Until(() => pc.Player.Glass?.At == at, $"the picture does not lie at {at}");
+            }
+            pc.See(10);
+            int decoded = pc.Decoded.Count;
+            Assert.False(pc.Player.Fill);
+            Lies(320, 180, false);
+            pc.Player.Fill = true;
+            Lies(320, 180, true);
+            pc.Player.Element.Width = 100;
+            Lies((int)Math.Round(100 * VisualTreeHelper.GetDpi(pc.Player.Element).DpiScaleX), 180, true);
+            pc.Player.Fill = false;
+            Lies((int)Math.Round(100 * VisualTreeHelper.GetDpi(pc.Player.Element).DpiScaleX), 180, false);
+            Assert.Equal(decoded, pc.Decoded.Count);
         });
 
         /// <summary>The network stands still for more than a second, and so does

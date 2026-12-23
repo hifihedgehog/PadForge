@@ -338,6 +338,9 @@ namespace PadForge.Tests
                 // Every address, and no test builds one.
                 ["PadForge.Engine/RemoteLink/LinkDiscovery.cs"] = 2,
                 ["PadForge.Engine/RemoteLink/Dht/UdpKrpcTransport.cs"] = 2,
+                // Remote Play's media, on the address the viewer's page asked
+                // for. The tests pass loopback.
+                ["PadForge.Engine/RemotePlay/Rtc/RtcSocket.cs"] = 1,
                 ["PadForge.App/Common/Telemetry/OutGaugeTelemetrySource.cs"] = 1,
                 ["PadForge.App/Common/Telemetry/ForzaUdpTelemetrySource.cs"] = 1,
                 ["PadForge.App/Common/Telemetry/CodemastersUdpTelemetrySource.cs"] = 1,
@@ -420,6 +423,7 @@ namespace PadForge.Tests
             new object[] { Telemetry + "OutGaugeTelemetrySource.cs", "public void Start()", EnterAny, "new UdpClient(" },
             new object[] { "PadForge.Engine/RemoteLink/LinkDiscovery.cs", "public void Start(int linkPort, string displayName, string fingerprintHex)", EnterAny, "_socket = new Socket(" },
             new object[] { "PadForge.Engine/RemoteLink/LinkServer.cs", "internal bool Start(int port, IPAddress bindAddress)", "PadForge.Engine.Common.NetworkListenerGate.Enter(bindAddress);", "_tcp = new TcpListener(bindAddress, port);" },
+            new object[] { "PadForge.Engine/RemotePlay/Rtc/RtcSocket.cs", "public RtcSocket(IPEndPoint local)", "NetworkListenerGate.Enter(local.Address);", "new Socket(local.AddressFamily, SocketType.Dgram, ProtocolType.Udp)" },
         };
 
         /// <summary>A listener that does other work first asks the gate

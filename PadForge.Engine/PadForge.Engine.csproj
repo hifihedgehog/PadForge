@@ -32,6 +32,8 @@
          1809 floor, so it carries no OS gate and keeps the cipher suite pinned. -->
     <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.13" />
+    <!-- Opus in pure C# for Remote Play's sound (RemotePlay/Media). -->
+    <PackageReference Include="Concentus" Version="2.2.2" />
   </ItemGroup>
 
   <ItemGroup>

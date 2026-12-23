@@ -1090,7 +1090,7 @@ namespace PadForge.Tests
 
             // A datagram sent. The DSU server's and the game mod server's
             // sockets are bound to loopback and the discovery socket is bound
-            // behind the listener gate.
+            // behind the listener gate, as Remote Play's media socket is.
             // The hole puncher sends through the link's adapter. The others
             // ask the gate (AskedFirst and AskedBeforeTheCall).
             Assert.Equal(Map(
@@ -1103,7 +1103,8 @@ namespace PadForge.Tests
                 ("PadForge.Engine/RemoteLink/HolePuncher.cs", 2),
                 ("PadForge.Engine/RemoteLink/LinkDiscovery.cs", 1),
                 (LinkServerFile, 4),
-                (Stun, 1)), FenceSource.Census(@"\.SendTo(Async)?\("));
+                (Stun, 1),
+                ("PadForge.Engine/RemotePlay/Rtc/RtcSocket.cs", 1)), FenceSource.Census(@"\.SendTo(Async)?\("));
             Assert.Equal(2, Regex.Matches(OffLimitsSource.Read("PadForge.Engine/RemoteLink/HolePuncher.cs"), @"_transport\.SendToAsync\(").Count);
         }
 

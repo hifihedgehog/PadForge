@@ -496,7 +496,7 @@ namespace PadForge.Common.Input.ScreenColor
             if (OffLimitsForTest && GrabberSeam == null) return null;
             if (!s_workers.TryGetValue(display, out var worker))
             {
-                worker = new ScreenCaptureWorker(display, GrabberSeam ?? MakeGrabber, () => Now, Retire, CanReadAgain, Published);
+                worker = new ScreenCaptureWorker(display, GrabberSeam ?? MakeGrabber, () => Now, Retire, CanReadAgain, Published, IsStreamed);
                 s_workers[display] = worker;
                 if (StartSeam != null) StartSeam(worker);
                 else worker.Start();
@@ -530,6 +530,34 @@ namespace PadForge.Common.Input.ScreenColor
 
         private static IScreenGrabber MakeGrabber(string display)
             => FirstThatRuns(display, d => new DesktopDuplicationGrabber(d), d => new WindowsCaptureGrabber(d));
+
+        /// <summary>The displays Remote Play reads now, by GDI name, once for
+        /// each reader. Two can have one display: one asked for it by name, the
+        /// other for the main display.</summary>
+        private static readonly List<string> s_streamed = new();
+
+        /// <summary>Remote Play begins or ends to read a display. Windows gives
+        /// a program one Desktop Duplication of a display, and the picture
+        /// somebody plays by needs it more than a light. So the lighting lets go
+        /// of it at once and reads the display through Windows.Graphics.Capture
+        /// until Remote Play ends.</summary>
+        /// <param name="output">The display's GDI name as
+        /// <see cref="ScreenDxgi.FindOutput(string, out nint, out nint, out ScreenDxgi.OutputInfo)"/>
+        /// gives it.</param>
+        internal static void Streamed(string output, bool on)
+        {
+            lock (s_streamed)
+            {
+                if (on) s_streamed.Add(output);
+                else s_streamed.Remove(output);
+            }
+        }
+
+        /// <summary>Whether Remote Play reads that display now.</summary>
+        internal static bool IsStreamed(string output)
+        {
+            lock (s_streamed) return s_streamed.Contains(output);
+        }
 
         /// <summary>The second way of reading a display, only when the first
         /// cannot run on this PC. A desktop Windows holds for now is no reason to

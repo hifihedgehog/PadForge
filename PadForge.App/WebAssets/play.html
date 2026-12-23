@@ -41,7 +41,7 @@
         #picture { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
         #picture.fill { object-fit: cover; }
         body[data-state="playing"] #picture { opacity: 1; }
-        body[data-state="lost"] #picture { opacity: 0.35; }
+        body[data-state="held"] #picture, body[data-state="lost"] #picture { opacity: 0.35; }
 
         /* The pad: clear of a notch and of the line at an iPhone's bottom. A
            control is dark glass with a light rim, so it shows over a bright

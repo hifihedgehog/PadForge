@@ -378,6 +378,9 @@ namespace PadForge.Tests
             Assert.True(first.HearsGoodbye(Soon));
             await Say(page, """{"type":"view","view":{"quality":"fastest"}}""");
             await Until(() => next.Wish.Quality == RemotePlayQuality.Fastest);
+            next.Held(true);
+            var held = await Hear(page);
+            Assert.Equal(("held", true), (Text(held, "type"), held.GetProperty("on").GetBoolean()));
 
             run.Sessions.Stop(run.Sessions.Entries.Single().Id);
             Assert.True(next.Ended);

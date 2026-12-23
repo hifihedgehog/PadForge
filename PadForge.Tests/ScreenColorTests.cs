@@ -225,6 +225,7 @@ namespace PadForge.Tests
         public string Kind => "Scripted";
         public long LastWorkMs { get; set; }
         public string Output { get; set; }
+        public bool BesideStream { get; init; }
 
         public void Say(ScreenGrabResult result, ScreenFrame frame = null) => Next.Enqueue(() => (result, frame));
 
@@ -429,6 +430,58 @@ namespace PadForge.Tests
             again.Step();
             again.Step();
             Assert.Equal(ScreenCaptureState.Restarting, again.State);
+        }
+
+        /// <summary>Remote Play begins to read this display, and Windows gives
+        /// a program one duplication of it. The lighting lets go at its next pass
+        /// and builds its capture again beside Remote Play's, and once more when
+        /// that ends. The picture stays meanwhile, and another display's stream
+        /// changes nothing.</summary>
+        [Fact]
+        public void RemotePlayOnTheSameDisplay_HasTheCaptureBuiltAgain()
+        {
+            const string Here = @"\\.\WORKER1", Elsewhere = @"\\.\WORKER2";
+            var made = new List<ScriptedGrabber>();
+            var worker = new ScreenCaptureWorker("", _ =>
+            {
+                var grabber = new ScriptedGrabber { Output = Here, BesideStream = ScreenColorSource.IsStreamed(Here) };
+                grabber.Say(ScreenGrabResult.Frame, OneCell(made.Count + 1));
+                made.Add(grabber);
+                return grabber;
+            }, () => _now, _ => true, streamed: ScreenColorSource.IsStreamed);
+            worker.Step();
+            ScreenColorSource.Streamed(Elsewhere, true);
+            worker.Step();
+            Assert.Equal((1, 0), (made.Count, made[0].Disposed));
+
+            // Two viewers, one of the main display and one of the same by its name.
+            ScreenColorSource.Streamed(Here, true);
+            ScreenColorSource.Streamed(Here, true);
+            Assert.Equal(0, worker.Step());
+            Assert.Equal((1, 1, 1), (made.Count, made[0].Disposed, worker.Latest.Cells[0]));
+            worker.Step();
+            Assert.Equal((2, true, 2), (made.Count, made[1].BesideStream, worker.Latest.Cells[0]));
+            ScreenColorSource.Streamed(Here, false);
+            worker.Step();
+            Assert.Equal((2, 0), (made.Count, made[1].Disposed));
+            ScreenColorSource.Streamed(Here, false);
+            worker.Step();
+            worker.Step();
+            Assert.Equal((3, 1, false, 3), (made.Count, made[1].Disposed, made[2].BesideStream, worker.Latest.Cells[0]));
+            Assert.Equal(ScreenCaptureState.Capturing, worker.State);
+            ScreenColorSource.Streamed(Elsewhere, false);
+        }
+
+        /// <summary>Two answers of DuplicateOutput: this program has the display
+        /// already, which another way of reading it goes around, and Windows
+        /// keeps the desktop for now, which only passes.</summary>
+        [Fact]
+        public void ADisplayThisProgramReads_IsNoReasonToWait()
+        {
+            const int E_ACCESSDENIED = unchecked((int)0x80070005);
+            var taken = Assert.IsType<ScreenGrabberUnavailable>(ScreenDxgi.Refused("d", ScreenDxgi.E_INVALIDARG));
+            Assert.Equal(ScreenDxgi.E_INVALIDARG, taken.HResult);
+            Assert.IsType<ScreenGrabberWaiting>(ScreenDxgi.Refused("d", E_ACCESSDENIED));
         }
 
         [Fact]

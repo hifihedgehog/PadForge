@@ -109,6 +109,7 @@ namespace PadForge.Services.RemotePlay
             }
             var stream = new RemotePlayStream(this, peer, peer.Dispose, peer.Answer.Plan, peer.Answer.H264Profile, width, height, fps);
             stream.Failed = why => _sessions.End(stream, why);
+            stream.Held = line.Tell;
             peer.RtcpArrived = stream.Hear;
             peer.Connected = stream.Start;
             peer.Closed = why =>

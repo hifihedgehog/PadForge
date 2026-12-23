@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
@@ -103,6 +104,28 @@ namespace PadForge.Tests
             rig.Sessions.Leave(second);
             Assert.True(two.HearsGoodbye(Soon));
             Assert.True(rig.PortIsFree);
+        }
+
+        /// <summary>While Windows shows a security prompt or the lock screen,
+        /// the picture stands still. The device hears it once, and once that it
+        /// is over, whichever of its pictures says so.</summary>
+        [Fact]
+        public void WhileWindowsKeepsTheDesktop_TheDeviceIsToldOnce()
+        {
+            var rig = new Rig();
+            using var one = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            using var two = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            var line = rig.Allowed("192.168.1.30");
+            Assert.NotNull(rig.Answer(line, one.Offer));
+            while (line.News.TryRead(out _)) { }
+            foreach (bool held in new[] { false, true, true }) rig.Viewers.Last().Held(held);
+            Assert.NotNull(rig.Answer(line, two.Offer));
+            Assert.Equal(2, rig.Viewers.Count);
+            foreach (bool held in new[] { false, false }) rig.Viewers.Last().Held(held);
+            var told = new List<bool?>();
+            while (line.News.TryRead(out var news)) told.Add(news.Held);
+            Assert.Equal(new bool?[] { true, false }, told);
+            rig.Sessions.StopAll();
         }
 
         /// <summary>Nothing of the browser's arrives: a firewall holds it back,

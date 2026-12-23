@@ -342,7 +342,8 @@ namespace PadForge.Tests
             int hungUp = 0;
             RemotePlayEnd? failed = null;
             var plan = new MediaPlan { Video = 96, VideoExtensions = new RtpExtensions(1, 0, 0, null) };
-            var stream = new RemotePlayStream(host, new NoPath(), () => hungUp++, plan, "640c", 2532, 1170, 60) { Failed = why => failed = why };
+            bool held = false;
+            var stream = new RemotePlayStream(host, new NoPath(), () => hungUp++, plan, "640c", 2532, 1170, 60) { Failed = why => failed = why, Held = on => held = on };
             StreamViewer Last(int count, string display)
             {
                 Assert.Equal((count, display), (shown.Count, shown[^1].Display));
@@ -383,6 +384,8 @@ namespace PadForge.Tests
             instead.DisplaysChanged();
             instead = Last(6, @"\\.\DISPLAY2");
 
+            instead.Held(true);
+            Assert.True(held);
             instead.Failed(RemotePlayEnd.NoScreen);
             Assert.Equal(RemotePlayEnd.NoScreen, failed);
             stream.End();
@@ -535,6 +538,66 @@ namespace PadForge.Tests
                         Assert.Equal(0xFF000000 | ground, got[5 * w + 5]);
                     }
             }
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct IconInfo { public int IsIcon, HotX, HotY; public nint Mask, Color; }
+
+        [DllImport("user32.dll")]
+        private static extern nint CreateIconIndirect(ref IconInfo info);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool DestroyIcon(nint icon);
+
+        [DllImport("gdi32.dll")]
+        private static extern nint CreateBitmap(int width, int height, uint planes, uint bits, byte[] data);
+
+        [DllImport("gdi32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool DeleteObject(nint handle);
+
+        /// <summary>Windows' three kinds of pointer read from their handles, for
+        /// a PC where the capture does not bring the pointer: black and white
+        /// with an inverting part, colors with a mask, and colors with an alpha
+        /// of their own. Each comes out as Desktop Duplication would name it, so
+        /// the drawing above fits all of them.</summary>
+        [Fact]
+        public void APointersShape_ComesFromItsHandle()
+        {
+            const int s = 32;
+            static byte[] Rows(int rows, params byte[] row) => Enumerable.Repeat(row, rows).SelectMany(r => r).ToArray();
+            static uint[] Stripes(params uint[] four) => Enumerable.Range(0, s * s).Select(i => four[i % s / 8]).ToArray();
+            static (int Type, int Width, int Height, int HotX, int HotY, uint[] Pixels) Read(int maskHeight, byte[] mask, uint[] colors)
+            {
+                var info = new IconInfo { HotX = 4, HotY = 6, Mask = CreateBitmap(s, maskHeight, 1, 1, mask) };
+                if (colors != null) info.Color = CreateBitmap(s, s, 1, 32, MemoryMarshal.AsBytes(colors.AsSpan()).ToArray());
+                nint cursor = CreateIconIndirect(ref info);
+                try
+                {
+                    var shape = CursorShape.Read(cursor).Value;
+                    return (shape.Type, shape.Width, shape.Height, shape.HotX, shape.HotY, MemoryMarshal.Cast<byte, uint>(shape.Pixels).ToArray());
+                }
+                finally
+                {
+                    DestroyIcon(cursor);
+                    DeleteObject(info.Mask);
+                    if (info.Color != 0) DeleteObject(info.Color);
+                }
+            }
+            static void Same((int, int, int, int, int, uint[] Pixels) got, int type, params uint[] four)
+            {
+                Assert.Equal((type, s, s, 4, 6), (got.Item1, got.Item2, got.Item3, got.Item4, got.Item5));
+                Assert.Equal(Stripes(four), got.Pixels);
+            }
+
+            // Black, white, clear and inverting: the AND bits above the XOR bits.
+            Same(Read(s * 2, [.. Rows(s, 0, 0, 0xFF, 0xFF), .. Rows(s, 0, 0xFF, 0, 0xFF)], null), CursorShape.Masked, 0, 0xFFFFFF, 0xFF000000, 0xFFFFFFFF);
+            // Two colors that cover, clear, and one that inverts.
+            Same(Read(s, Rows(s, 0, 0, 0xFF, 0xFF), Stripes(0xFF8000, 0x102030, 0, 0xFFFFFF)), CursorShape.Masked, 0xFF8000, 0x102030, 0xFF000000, 0xFFFFFFFF);
+            uint[] own = [0xFFFFFFFF, 0x80800000, 0x40000040, 0];
+            Same(Read(s, Rows(s, 0, 0, 0xFF, 0xFF), Stripes(own)), CursorShape.Color, own);
+            Assert.Null(CursorShape.Read(0));
         }
 
         /// <summary>The tip stays where it is when the pointer grows, and a

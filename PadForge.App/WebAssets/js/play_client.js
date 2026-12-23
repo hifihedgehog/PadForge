@@ -63,8 +63,9 @@
     }
 
     // ── What the page says ──
-    // asking, waiting, starting, playing, lost, idle (stopped here) and ended.
+    // asking, waiting, starting, playing, held, lost, idle (stopped here) and ended.
     var state = "asking", why = "", until = 0, ticker = null;
+    var covered = false;     // Windows keeps the PC's desktop to itself, and the picture stands still
 
     var ENDS = {
         refused:  ["Not Allowed", "The answer on {pc} was Don’t Allow.", "Ask Again"],
@@ -128,7 +129,11 @@
                 return { busy: true, title: "Allow It on " + (kept.pc || "Your PC"), act: "Cancel",
                          line: "A card on the PC asks whether to show its screen here. It waits " + clock(left()) + "." };
             case "starting":
-                return { busy: true, title: "Starting the Picture", act: "Cancel" };
+                if (!covered) return { busy: true, title: "Starting the Picture", act: "Cancel" };
+                // falls through
+            case "held":
+                return { busy: true, title: "Waiting for Windows", act: "Cancel",
+                         line: named("{pc} shows a security prompt or its lock screen, and Windows keeps those private. The picture comes back afterward.") };
             case "tap":
                 return { title: "Tap to Play", line: "This phone plays nothing before a tap.", act: "Play", go: true };
             case "lost":
@@ -145,7 +150,7 @@
 
     // The same in the menu, in a word or two.
     var IN_SHORT = { asking: "Connecting", waiting: "Waiting for an answer", starting: "Starting", tap: "Waiting for a tap",
-                     playing: "Playing", lost: "Reconnecting" };
+                     playing: "Playing", held: "Waiting for Windows", lost: "Reconnecting" };
 
     function say() {
         if (until && !left() && ticker) { clearInterval(ticker); ticker = null; }
@@ -246,12 +251,17 @@
                 }
                 if (news.pad) { kept.pad = news.pad; openPad(news.pad); }
                 if (news.displays) displays = news.displays;
+                covered = false;
                 keep();
                 showView();
                 if (news.type === "waiting") show("waiting", news.seconds); else startPicture();
                 break;
             case "answer":
                 picture.answer(news.sdp, news.turn);
+                break;
+            case "held":
+                covered = !!news.on;
+                if (state === "playing" || state === "held") show(covered ? "held" : "playing"); else say();
                 break;
             case "choices":
                 offered = Array.isArray(news.pads) ? news.pads : [];
@@ -276,7 +286,7 @@
             if (!/ H264\/90000/i.test(sdp)) { giveUp("noBrowser"); return; }
             most.then(function (m) { tell({ type: "offer", turn: turn, sdp: sdp, width: m.width, height: m.height, fps: m.fps }); });
         },
-        playing: function () { starts = 0; show("playing"); },
+        playing: function () { starts = 0; show(covered ? "held" : "playing"); },
         tap: function () { show("tap"); },
         over: function () {
             if (!heard) return;

@@ -101,7 +101,8 @@ namespace PadForge.Services.RemotePlay
     internal sealed record RemotePlayAnswer(int Turn, string Sdp);
 
     /// <summary>One thing a device is told: it waits, it may watch, how its
-    /// connection is made, or it ended and why.</summary>
+    /// connection is made, that the picture stands still, or that it ended and
+    /// why.</summary>
     /// <param name="Left">How long a card still waits, how long to wait
     /// before asking again, or how long a pause lasts.</param>
     /// <param name="Resume">The token that brings its session, or its card,
@@ -109,8 +110,11 @@ namespace PadForge.Services.RemotePlay
     /// <param name="Pad">What names its pad, or null while it may not have
     /// one.</param>
     /// <param name="View">What it picked, as this PC holds it.</param>
+    /// <param name="Held">Whether Windows keeps the desktop to itself now, for
+    /// a security prompt or the lock screen. Null says nothing about
+    /// it.</param>
     internal sealed record RemotePlayNews(RemotePlayState? State, RemotePlayEnd? End, TimeSpan Left,
-        string Resume = null, string Pad = null, RemotePlayView View = null, RemotePlayAnswer Answer = null);
+        string Resume = null, string Pad = null, RemotePlayView View = null, RemotePlayAnswer Answer = null, bool? Held = null);
 
     /// <summary>One connection of a device. The news comes in the order it
     /// happened, and the last of it says how it ended.</summary>
@@ -118,6 +122,7 @@ namespace PadForge.Services.RemotePlay
     {
         private readonly Channel<RemotePlayNews> _news =
             Channel.CreateUnbounded<RemotePlayNews>(new UnboundedChannelOptions { SingleReader = true });
+        private bool _held;
 
         internal ChannelReader<RemotePlayNews> News => _news.Reader;
 
@@ -132,6 +137,15 @@ namespace PadForge.Services.RemotePlay
                 Session.MayHavePad ? Session.Pad : null, Session.View.Clone()));
 
         internal void Tell(RemotePlayAnswer answer) => _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Answer: answer));
+
+        /// <summary>Says once that Windows keeps the desktop to itself, and
+        /// once that it no longer does.</summary>
+        internal void Tell(bool held)
+        {
+            if (held == _held) return;
+            _held = held;
+            _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Held: held));
+        }
 
         internal void Tell(RemotePlayEnd end, TimeSpan left = default)
         {

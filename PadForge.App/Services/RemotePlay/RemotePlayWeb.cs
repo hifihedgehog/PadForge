@@ -147,7 +147,8 @@ namespace PadForge.Services.RemotePlay
         /// WebRTC offer, <c>{type:"offer", turn, sdp, width, height, fps}</c>,
         /// and hears <c>{type:"answer", turn, sdp}</c>. The picture goes past
         /// this socket from then on. <c>{type:"rest", on}</c> says that the
-        /// page is hidden, or seen again.
+        /// page is hidden, or seen again. <c>{type:"held", on}</c> tells it
+        /// that Windows keeps the desktop to itself, or no longer.
         /// </summary>
         /// <param name="local">The address the page came in on, with the port
         /// for the picture.</param>
@@ -231,6 +232,7 @@ namespace PadForge.Services.RemotePlay
         private object Words(RemotePlayNews news)
         {
             if (news.Answer is { } answer) return new { type = "answer", turn = answer.Turn, sdp = answer.Sdp };
+            if (news.Held is { } held) return new { type = "held", on = held };
             int seconds = (int)Math.Ceiling(news.Left.TotalSeconds);
             if (news.End is { } end)
             {

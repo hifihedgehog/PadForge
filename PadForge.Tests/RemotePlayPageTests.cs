@@ -250,6 +250,31 @@ namespace PadForge.Tests
             Assert.Equal("playing", page.Card.State);
         }
 
+        /// <summary>A security prompt or the lock screen: the last picture
+        /// stands still behind a card that says why, and plays on afterward. A
+        /// page that begins meanwhile says the same, and one whose line dropped
+        /// asks anew.</summary>
+        [Fact]
+        public void WhileWindowsKeepsTheDesktop_ThePageSaysSo()
+        {
+            const string On = """{"type":"held","on":true}""", Off = """{"type":"held","on":false}""";
+            var card = (State: "held", Title: "Waiting for Windows",
+                Line: "STUDY shows a security prompt or its lock screen, and Windows keeps those private. The picture comes back afterward.", Act: "Cancel");
+            var page = Playing().Hear(On);
+            Assert.Equal(card, page.Card);
+            Assert.Equal("playing", page.Hear(Off).Card.State);
+
+            page = Allowed().Run("advance(400)").Hear(On);
+            Assert.Equal(card with { State = "starting" }, page.Card);
+            page.Run("reply(0, 1); nodes.picture.frame()");
+            Assert.Equal(card, page.Card);
+            page.Run("emit(0, 'close')");
+            Assert.Equal(("lost", "Reconnecting"), (page.Card.State, page.Card.Title));
+            page.Run("advance(500); emit(1, 'open'); emit(1, 'message', { type: 'allowed', pc: 'STUDY', resume: 'r1', pad: null, view: {} })");
+            page.Run("reply(1, 2); nodes.picture.frame()");
+            Assert.Equal("playing", page.Card.State);
+        }
+
         /// <summary>A connection that ends while the PC still talks is made
         /// again half a second later, in which the PC may say why. After three
         /// without a picture the page gives up and tells the PC.</summary>

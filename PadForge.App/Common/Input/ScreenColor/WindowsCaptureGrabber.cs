@@ -69,12 +69,12 @@ namespace PadForge.Common.Input.ScreenColor
     /// </summary>
     internal sealed unsafe class WindowsCaptureGrabber : IScreenGrabber
     {
-        private const string SessionClass = "Windows.Graphics.Capture.GraphicsCaptureSession";
+        internal const string SessionClass = "Windows.Graphics.Capture.GraphicsCaptureSession";
 
         /// <summary>DXGI_MODE_ROTATION_IDENTITY: this API hands a rotated display
         /// over already turned, as Sunshine's display_wgc.cpp notes where it turns
         /// its own rotation handling off for these frames.</summary>
-        private const int IdentityRotation = 1;
+        internal const int IdentityRotation = 1;
 
         /// <summary>The white level an 8-bit frame is read with. 8-bit color has no
         /// white level to convert through, so it goes unused.</summary>
@@ -97,6 +97,7 @@ namespace PadForge.Common.Input.ScreenColor
         public string Kind => "Windows.Graphics.Capture";
         public long LastWorkMs { get; private set; }
         public string Output { get; }
+        public bool BesideStream { get; }
 
         /// <summary>The newest of the frames <paramref name="next"/> hands out,
         /// each older one disposed, or null when it has none. The pool queues its
@@ -126,35 +127,70 @@ namespace PadForge.Common.Input.ScreenColor
         internal static (DirectXPixelFormat Format, float SdrWhite) PoolFormat(bool hdr, Func<float> sdrWhite)
             => hdr ? (DirectXPixelFormat.R16G16B16A16Float, sdrWhite()) : (DirectXPixelFormat.B8G8R8A8UIntNormalized, SdrWhite8Bit);
 
-        public WindowsCaptureGrabber(string display)
+        /// <summary>The parts of a capture both this class and Remote Play's
+        /// need. Every one throws what a grabber throws.</summary>
+        internal static void NeedsThisWindows()
         {
             if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 18362) || !GraphicsCaptureSession.IsSupported())
                 throw new ScreenGrabberUnavailable("Windows.Graphics.Capture is not on this Windows.");
+        }
 
+        /// <summary>A Direct3D 11 device as this API takes it.</summary>
+        internal static IDirect3DDevice Wrap(nint device)
+        {
+            int hr = Marshal.QueryInterface(device, in ScreenDxgi.IID_IDXGIDevice, out nint dxgiDevice);
+            if (hr != 0) throw new ScreenGrabberUnavailable($"IDXGIDevice 0x{hr:X8}");
+            hr = ScreenDxgi.CreateDirect3D11DeviceFromDXGIDevice(dxgiDevice, out nint inspectable);
+            Marshal.Release(dxgiDevice);
+            if (hr != 0) throw new ScreenGrabberUnavailable($"CreateDirect3D11DeviceFromDXGIDevice 0x{hr:X8}");
+            var wrapped = MarshalInterface<IDirect3DDevice>.FromAbi(inspectable);
+            Marshal.Release(inspectable);
+            return wrapped;
+        }
+
+        /// <summary>A display as something to capture.</summary>
+        internal static GraphicsCaptureItem ItemOf(in ScreenDxgi.OutputInfo display)
+        {
+            var factory = ActivationFactory.Get("Windows.Graphics.Capture.GraphicsCaptureItem");
+            int hr = Marshal.QueryInterface(factory.ThisPtr, in s_iidInterop, out nint interop);
+            if (hr != 0) throw new ScreenGrabberUnavailable($"IGraphicsCaptureItemInterop 0x{hr:X8}");
+            nint itemPtr;
+            fixed (Guid* iid = &s_iidItem)
+                hr = ((delegate* unmanaged[Stdcall]<nint, nint, Guid*, nint*, int>)ScreenDxgi.Slot(interop, 4))(interop, display.Monitor, iid, &itemPtr);
+            Marshal.Release(interop);
+            if (hr != 0) throw new ScreenGrabberWaiting($"CreateForMonitor on {display.Name} 0x{hr:X8}");
+            var item = GraphicsCaptureItem.FromAbi(itemPtr);
+            Marshal.Release(itemPtr);
+            return item;
+        }
+
+        /// <summary>The texture of a captured frame, which the caller releases,
+        /// or 0.</summary>
+        internal static nint TextureOf(Direct3D11CaptureFrame frame)
+        {
+            using var surface = frame.Surface;
+            if (Marshal.QueryInterface(((IWinRTObject)surface).NativeObject.ThisPtr, in s_iidAccess, out nint access) != 0) return 0;
+            nint texture;
+            int hr;
+            fixed (Guid* iid = &ScreenDxgi.IID_ID3D11Texture2D)
+                hr = ((delegate* unmanaged[Stdcall]<nint, Guid*, nint*, int>)ScreenDxgi.Slot(access, 3))(access, iid, &texture);
+            Marshal.Release(access);
+            return hr == 0 ? texture : 0;
+        }
+
+        public WindowsCaptureGrabber(string display)
+        {
+            NeedsThisWindows();
             ScreenDxgi.FindOutput(display, out nint adapter, out nint output, out var info, out _factory);
             Output = info.Name;
+            BesideStream = ScreenColorSource.IsStreamed(Output);
             _output = output;
             output = 0;
-            nint dxgiDevice = 0, interop = 0;
             try
             {
                 ScreenDxgi.CreateDevice(adapter, out _device, out _context);
-                int hr = Marshal.QueryInterface(_device, in ScreenDxgi.IID_IDXGIDevice, out dxgiDevice);
-                if (hr != 0) throw new ScreenGrabberUnavailable($"IDXGIDevice 0x{hr:X8}");
-                hr = ScreenDxgi.CreateDirect3D11DeviceFromDXGIDevice(dxgiDevice, out nint inspectable);
-                if (hr != 0) throw new ScreenGrabberUnavailable($"CreateDirect3D11DeviceFromDXGIDevice 0x{hr:X8}");
-                _captureDevice = MarshalInterface<IDirect3DDevice>.FromAbi(inspectable);
-                Marshal.Release(inspectable);
-
-                var factory = ActivationFactory.Get("Windows.Graphics.Capture.GraphicsCaptureItem");
-                hr = Marshal.QueryInterface(factory.ThisPtr, in s_iidInterop, out interop);
-                if (hr != 0) throw new ScreenGrabberUnavailable($"IGraphicsCaptureItemInterop 0x{hr:X8}");
-                nint itemPtr;
-                fixed (Guid* iid = &s_iidItem)
-                    hr = ((delegate* unmanaged[Stdcall]<nint, nint, Guid*, nint*, int>)ScreenDxgi.Slot(interop, 4))(interop, info.Monitor, iid, &itemPtr);
-                if (hr != 0) throw new ScreenGrabberWaiting($"CreateForMonitor on {info.Name} 0x{hr:X8}");
-                var item = GraphicsCaptureItem.FromAbi(itemPtr);
-                Marshal.Release(itemPtr);
+                _captureDevice = Wrap(_device);
+                var item = ItemOf(info);
                 item.Closed += (_, _) => _closed = true;
 
                 _size = item.Size;
@@ -165,7 +201,7 @@ namespace PadForge.Common.Input.ScreenColor
                     () => ScreenDxgi.SdrWhiteNits(name), () => Environment.TickCount64);
                 _pool = Direct3D11CaptureFramePool.CreateFreeThreaded(_captureDevice, format, 2, _size);
                 _session = _pool.CreateCaptureSession(item);
-                TurnOffBorderAndPointer();
+                TurnOffBorderAndPointer(_session);
                 _downscaler = new ScreenDownscaler(_device, _context);
                 _session.StartCapture();
             }
@@ -186,31 +222,36 @@ namespace PadForge.Common.Input.ScreenColor
             }
             finally
             {
-                ScreenDxgi.Release(ref interop);
-                ScreenDxgi.Release(ref dxgiDevice);
                 ScreenDxgi.Release(ref output);
                 ScreenDxgi.Release(ref adapter);
             }
         }
 
-        private void TurnOffBorderAndPointer()
+        /// <summary>Whether the pictures come without the pointer, which
+        /// Windows can do from Windows 10 2004 on.</summary>
+        internal static bool TurnOffBorderAndPointer(GraphicsCaptureSession session)
         {
+            bool noPointer = false;
             try
             {
                 if (ApiInformation.IsPropertyPresent(SessionClass, "IsCursorCaptureEnabled")
                     && OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041))
-                    _session.IsCursorCaptureEnabled = false;
+                {
+                    session.IsCursorCaptureEnabled = false;
+                    noPointer = true;
+                }
                 if (ApiInformation.IsPropertyPresent(SessionClass, "IsBorderRequired")
                     && OperatingSystem.IsWindowsVersionAtLeast(10, 0, 20348))
                 {
                     GraphicsCaptureAccess.RequestAccessAsync(GraphicsCaptureAccessKind.Borderless).AsTask().GetAwaiter().GetResult();
-                    _session.IsBorderRequired = false;
+                    session.IsBorderRequired = false;
                 }
             }
             catch (Exception e)
             {
                 PadForge.Engine.SdlDiagLog.WriteLine($"SCREEN capture border or pointer setting refused: {e.Message}");
             }
+            return noPointer;
         }
 
         public ScreenGrabResult Grab(int timeoutMs, out ScreenFrame frame)
@@ -230,31 +271,18 @@ namespace PadForge.Common.Input.ScreenColor
             // old one.
             var content = captured.ContentSize;
             if (content.Width != _size.Width || content.Height != _size.Height) return ScreenGrabResult.Lost;
-            using var surface = captured.Surface;
-            if (Marshal.QueryInterface(((IWinRTObject)surface).NativeObject.ThisPtr, in s_iidAccess, out nint access) != 0)
-                return ScreenGrabResult.Lost;
+            nint texture = TextureOf(captured);
+            if (texture == 0) return ScreenGrabResult.Lost;
             try
             {
-                nint texture;
-                int hr;
-                fixed (Guid* iid = &ScreenDxgi.IID_ID3D11Texture2D)
-                    hr = ((delegate* unmanaged[Stdcall]<nint, Guid*, nint*, int>)ScreenDxgi.Slot(access, 3))(access, iid, &texture);
-                if (hr != 0) return ScreenGrabResult.Lost;
-                try
-                {
-                    long start = Stopwatch.GetTimestamp();
-                    frame = _downscaler.Read(texture, IdentityRotation, _watch.SdrWhite);
-                    LastWorkMs = (Stopwatch.GetTimestamp() - start) * 1000 / _frequency;
-                    return frame != null ? ScreenGrabResult.Frame : ScreenGrabResult.Lost;
-                }
-                finally
-                {
-                    Marshal.Release(texture);
-                }
+                long start = Stopwatch.GetTimestamp();
+                frame = _downscaler.Read(texture, IdentityRotation, _watch.SdrWhite);
+                LastWorkMs = (Stopwatch.GetTimestamp() - start) * 1000 / _frequency;
+                return frame != null ? ScreenGrabResult.Frame : ScreenGrabResult.Lost;
             }
             finally
             {
-                Marshal.Release(access);
+                Marshal.Release(texture);
             }
         }
 

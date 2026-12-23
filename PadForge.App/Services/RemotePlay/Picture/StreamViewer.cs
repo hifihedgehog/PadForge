@@ -81,6 +81,11 @@ namespace PadForge.Services.RemotePlay.Picture
         /// display's thread.</summary>
         public Action DisplaysChanged;
 
+        /// <summary>Whether Windows keeps the desktop to itself. The last
+        /// picture stays with the viewer meanwhile. Called at every turn of the
+        /// display's thread.</summary>
+        public Action<bool> Held;
+
         public StreamWish Wish
         {
             get => _wish;

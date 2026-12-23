@@ -6,13 +6,21 @@ using static PadForge.Common.Input.ScreenColor.ScreenDxgi;
 
 namespace PadForge.Services.RemotePlay.Picture
 {
+    /// <summary>One way of reading a display. Used from one thread.</summary>
+    internal interface IDisplayCapture : IDisposable
+    {
+        /// <summary>Waits up to that long for the display to change, and hands
+        /// what changed to <paramref name="pictures"/>.</summary>
+        ScreenGrabResult Look(int millis, DisplayPictures pictures);
+    }
+
     /// <summary>
     /// One display through Desktop Duplication, for <see cref="DisplayPictures"/>.
     /// Windows hands over the picture as the card holds it, unturned, and the
     /// pointer apart from it: its place with each move, its shape when that
     /// changes. Used from one thread.
     /// </summary>
-    internal sealed unsafe class DisplayDuplication : IDisposable
+    internal sealed unsafe class DisplayDuplication : IDisplayCapture
     {
         /// <summary>DXGI_OUTDUPL_FRAME_INFO. Both times are readings of the
         /// performance counter.</summary>
@@ -53,8 +61,6 @@ namespace PadForge.Services.RemotePlay.Picture
                 () => SdrWhiteNits(name), () => Environment.TickCount64);
         }
 
-        /// <summary>Waits up to that long for the display to change, and hands
-        /// what changed to <paramref name="pictures"/>.</summary>
         public ScreenGrabResult Look(int millis, DisplayPictures pictures)
         {
             if (_watch.Changed()) return ScreenGrabResult.Lost;

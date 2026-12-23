@@ -28,7 +28,11 @@ namespace PadForge.Services.RemotePlay.Picture
 
         private readonly string _display;
         private StreamGpu _reader;
-        private DisplayDuplication _capture;
+        private IDisplayCapture _capture;
+        /// <summary>The display as Windows names it, and since when the lighting
+        /// knows that it is read here.</summary>
+        private string _reads;
+        private long _readsSince;
         private long _retryAt;
         private int _retry = FirstRetry;
         private string _said;
@@ -64,6 +68,10 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>Since when the PC has had no display at all, or
         /// 0.</summary>
         public long Bare { get; private set; }
+
+        /// <summary>Since when Windows has kept the desktop to itself, for a
+        /// security prompt or the lock screen, or 0.</summary>
+        public long Held { get; private set; }
 
         /// <summary>The picture's size as the user sees the display.</summary>
         public int Width => (int)(_turn is 2 or 4 ? _height : _width);
@@ -106,6 +114,7 @@ namespace PadForge.Services.RemotePlay.Picture
             {
                 FindOutput(_display, out adapter, out output, out var info, out factory);
                 Bare = 0;
+                Reads(info.Name, now);
                 if (Gpu == null || Gpu.Ended || _reader.Ended || Gpu.Luid != StreamGpu.LuidOf(adapter))
                 {
                     Drop();
@@ -113,13 +122,16 @@ namespace PadForge.Services.RemotePlay.Picture
                     _reader = new StreamGpu(adapter);
                     Work = new PictureWork(Gpu.Device, Gpu.Context);
                 }
-                _capture = new DisplayDuplication(_reader, output, factory, info.Name);
-                Say($"reads {info.Name}");
+                _capture = Begin(output, factory, info, now);
+                Held = 0;
+                // A new capture names the pointer's place first of all, and says nothing of one that does not show.
+                _seen = false;
                 return true;
             }
             catch (Exception e) when (e is ScreenGrabberWaiting or ScreenGrabberUnavailable)
             {
                 if (output == 0 && Bare == 0) Bare = now;
+                Held = e is ScreenGrabberUnavailable ? 0 : Held == 0 ? now : Held;
                 Say(e.Message);
                 return false;
             }
@@ -132,6 +144,40 @@ namespace PadForge.Services.RemotePlay.Picture
                 Release(ref adapter);
                 Release(ref factory);
             }
+        }
+
+        /// <summary>Desktop Duplication, or Windows.Graphics.Capture on a PC
+        /// where that cannot run.</summary>
+        private IDisplayCapture Begin(nint output, nint factory, OutputInfo info, long now)
+        {
+            try
+            {
+                var first = new DisplayDuplication(_reader, output, factory, info.Name);
+                Say($"reads {info.Name}");
+                return first;
+            }
+            catch (ScreenGrabberUnavailable e)
+            {
+                // The lighting has the duplication and lets go of it within a tenth of a second.
+                if (e.HResult == E_INVALIDARG && now - _readsSince < MediaClock.Second)
+                {
+                    _retry = FirstRetry;
+                    throw new ScreenGrabberWaiting(e.Message);
+                }
+                var second = new DisplayGraphicsCapture(_reader, output, factory, info);
+                Say($"reads {info.Name} through Windows.Graphics.Capture: {e.Message}");
+                return second;
+            }
+        }
+
+        /// <summary>Tells the lighting which display is read here, and with
+        /// null that none is.</summary>
+        private void Reads(string name, long now)
+        {
+            if (name == _reads) return;
+            if (_reads != null) ScreenColorSource.Streamed(_reads, false);
+            if (name != null) ScreenColorSource.Streamed(name, true);
+            (_reads, _readsSince) = (name, now);
         }
 
         private void Say(string what)
@@ -264,6 +310,7 @@ namespace PadForge.Services.RemotePlay.Picture
         {
             Rest();
             Drop();
+            Reads(null, 0);
         }
     }
 }

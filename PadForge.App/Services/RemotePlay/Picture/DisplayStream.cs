@@ -27,6 +27,11 @@ namespace PadForge.Services.RemotePlay.Picture
         /// change of the screen's mode, or of its cable, takes less.</summary>
         private const long BareLife = 8 * MediaClock.Second;
 
+        /// <summary>A change of the screen's mode is over by then. What still
+        /// keeps the desktop from PadForge is a security prompt or the lock
+        /// screen.</summary>
+        private const long HeldAfter = MediaClock.Second;
+
         private readonly object _gate = new();
         private readonly List<StreamViewer> _viewers = new(), _now = new();
         private readonly MediaWait _wait = new();
@@ -125,8 +130,13 @@ namespace PadForge.Services.RemotePlay.Picture
                 foreach (var viewer in _now) viewer.DisplaysChanged?.Invoke();
                 if (pictures.Bare != 0 && MediaClock.Now - pictures.Bare > BareLife) GiveUp(RemotePlayEnd.NoScreen);
             }
-            if (pictures.HasPicture)
-                foreach (var viewer in _now) if (!viewer.Ended) viewer.Serve(pictures, _change);
+            bool held = pictures.Held != 0 && MediaClock.Now - pictures.Held > HeldAfter;
+            foreach (var viewer in _now)
+            {
+                if (viewer.Ended) continue;
+                viewer.Held?.Invoke(held);
+                if (pictures.HasPicture) viewer.Serve(pictures, _change);
+            }
             return true;
         }
 

@@ -31,6 +31,10 @@ namespace PadForge.Common.Input.ScreenColor
         public const int ERROR_NOT_CURRENTLY_AVAILABLE = unchecked((int)0x887A0022);
         public const int E_NOTIMPL = unchecked((int)0x80004001);
 
+        /// <summary>DuplicateOutput1's answer when this program has a
+        /// duplication of that display already.</summary>
+        public const int E_INVALIDARG = unchecked((int)0x80070057);
+
         public const uint FORMAT_R16G16B16A16_FLOAT = 10;
         public const uint FORMAT_B8G8R8A8_UNORM = 87;
 
@@ -72,6 +76,8 @@ namespace PadForge.Common.Input.ScreenColor
             public string Name;
             public int Rotation;
             public nint Monitor;
+            /// <summary>Its corner on the desktop.</summary>
+            public int Left, Top;
         }
 
         /// <summary>
@@ -121,8 +127,9 @@ namespace PadForge.Common.Input.ScreenColor
                         ((delegate* unmanaged[Stdcall]<nint, byte*, int>)Slot(one, 7))(one, desc);
                         string name = Marshal.PtrToStringUni((nint)desc) ?? string.Empty;
                         bool attached = *(int*)(desc + 80) != 0;
-                        bool primary = attached && *(int*)(desc + 64) == 0 && *(int*)(desc + 68) == 0;
-                        var found = new OutputInfo { Name = name, Rotation = *(int*)(desc + 84), Monitor = *(nint*)(desc + 88) };
+                        int left = *(int*)(desc + 64), top = *(int*)(desc + 68);
+                        bool primary = attached && left == 0 && top == 0;
+                        var found = new OutputInfo { Name = name, Rotation = *(int*)(desc + 84), Monitor = *(nint*)(desc + 88), Left = left, Top = top };
                         if (attached && !string.IsNullOrEmpty(display) && string.Equals(name, display, StringComparison.OrdinalIgnoreCase))
                         {
                             // The primary may be on this adapter too, and the
@@ -225,12 +232,13 @@ namespace PadForge.Common.Input.ScreenColor
 
         /// <summary>What a refused duplication means. Prismatik's
         /// DDuplGrabber::_reallocate sorts these the same way: a PC where this
-        /// cannot run, against a desktop held for now.</summary>
+        /// cannot run, against a desktop held for now. A display this program
+        /// duplicates already counts as the first.</summary>
         public static Exception Refused(string output, int hr)
         {
             string why = $"DuplicateOutput on {output} 0x{hr:X8}";
-            return hr is ERROR_UNSUPPORTED or ERROR_NOT_CURRENTLY_AVAILABLE or E_NOTIMPL
-                ? new ScreenGrabberUnavailable(why)
+            return hr is ERROR_UNSUPPORTED or ERROR_NOT_CURRENTLY_AVAILABLE or E_NOTIMPL or E_INVALIDARG
+                ? new ScreenGrabberUnavailable(why) { HResult = hr }
                 : new ScreenGrabberWaiting(why);
         }
 
@@ -498,6 +506,7 @@ namespace PadForge.Common.Input.ScreenColor
             Output = info.Name;
             try
             {
+                if (ScreenColorSource.IsStreamed(Output)) throw new ScreenGrabberUnavailable("Remote Play has the duplication of " + Output);
                 ScreenDxgi.CreateDevice(adapter, out _device, out _context);
                 bool hdr = ScreenDxgi.IsHdr(output);
                 _sdrWhite = hdr ? ScreenDxgi.SdrWhiteNits(info.Name) : 80f;

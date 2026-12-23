@@ -43,6 +43,10 @@ namespace PadForge.Services.RemotePlay
         /// held.</summary>
         internal Action<RemotePlayEnd> Failed;
 
+        /// <summary>Whether Windows keeps the desktop to itself. Called often,
+        /// with no lock held.</summary>
+        internal Action<bool> Held;
+
         /// <param name="path">Carries the packets.</param>
         /// <param name="hangUp">Ends the connection.</param>
         /// <param name="profile">The first four digits of the H.264 profile the
@@ -107,6 +111,7 @@ namespace PadForge.Services.RemotePlay
             _display = display;
             _viewer = new StreamViewer(_sender, _profile, wish) { Resting = _resting };
             _viewer.Failed = why => Failed?.Invoke(why);
+            _viewer.Held = on => Held?.Invoke(on);
             _viewer.DisplaysChanged = () => { lock (_gate) Look(); };
             _sender.KeyFrameWanted = _viewer.WantWhole;
             if (_connected) _viewer.Connected();

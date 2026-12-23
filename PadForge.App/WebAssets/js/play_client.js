@@ -12,9 +12,13 @@
 (function () {
     "use strict";
 
-    var KEPT = "padforge_play";            // what this browser keeps between visits
-    var RESUME = "padforge_play_resume";   // what brings a dropped picture back, while the page is open
-    var VIEWER = "padforge_viewer_name";   // the name typed on the phone's home page
+    // One address can show several PCs, each named after the "?". What the
+    // page keeps is kept for each of them. The access code is no part of it.
+    var which = location.search.slice(1).split("&").filter(function (part) { return part && part.slice(0, 5) !== "code="; }).join("&");
+    if (which) which = "?" + which;
+    var KEPT = "padforge_play" + which;            // what this browser keeps between visits
+    var RESUME = "padforge_play_resume" + which;   // what brings a dropped picture back, while the page is open
+    var VIEWER = "padforge_viewer_name";           // the name typed on the phone's home page
     var RETRY_MS = [500, 1000, 2000, 3000, 5000];
     var SLOW_MS = 5000;                    // the page says so when the PC takes longer to answer
     var GIVE_UP_MS = 2 * 60 * 1000;        // the PC keeps a dropped session this long

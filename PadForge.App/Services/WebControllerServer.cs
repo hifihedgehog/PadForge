@@ -1141,7 +1141,9 @@ namespace PadForge.Services
 
                 // Map URL path to embedded resource name.
                 // "/js/foo.js" → "PadForge.WebAssets.js.foo.js"
-                var resourceName = WebAssetPrefix + path.TrimStart('/').Replace('/', '.');
+                // One slash comes off and no more. The switches ask which
+                // address it is, so "//play.html" must not find the page.
+                var resourceName = WebAssetPrefix + path[1..].Replace('/', '.');
 
                 var assembly = Assembly.GetExecutingAssembly();
                 using var stream = assembly.GetManifestResourceStream(resourceName);

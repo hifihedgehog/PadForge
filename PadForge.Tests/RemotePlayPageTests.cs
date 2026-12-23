@@ -52,6 +52,34 @@ namespace PadForge.Tests
             Assert.Equal("wss://192.168.1.24:8080/play/socket?pc=ab12", new Page(before: "location.search = '?pc=ab12'").Load().Text("sockets[0].url"));
         }
 
+        /// <summary>One address can show several PCs. The pad's name, what was
+        /// picked, and what brings a dropped picture back are kept for each of
+        /// them. The plain address's access code changes none of it.</summary>
+        [Fact]
+        public void EachPcHasItsOwnValues_InTheSameBrowser()
+        {
+            var first = new Page(before: "location.search = '?pc=ab12'").Load().Run("emit(0, 'open')");
+            first.Hear("""{"type":"allowed","pc":"STUDY","seconds":0,"resume":"r1","pad":null,"view":{"quality":"fastest"}}""");
+            string kept = first.Text("localStorage.getItem('padforge_play?pc=ab12')");
+            Assert.Equal("null", first.Json("localStorage.getItem('padforge_play')"));
+            Assert.Equal("r1", first.Text("sessionStorage.getItem('padforge_play_resume?pc=ab12')"));
+
+            string stored = "localStorage.setItem('padforge_play?pc=ab12', " + JsonSerializer.Serialize(kept) + "); sessionStorage.setItem('padforge_play_resume?pc=ab12', 'r1'); ";
+            JsonElement Ask(string search) => new Page(before: stored + "location.search = '" + search + "'").Load().Run("emit(0, 'open')").Read("sockets[0].sent[0]");
+            string pad = first.Text("sockets[0].sent[0].pad");
+            foreach (string search in new[] { "?pc=ab12", "?code=4711&pc=ab12", "?pc=ab12&code=4711" })
+            {
+                var again = Ask(search);
+                Assert.Equal((pad, "r1", "fastest"), (again.GetProperty("pad").GetString(), again.GetProperty("resume").GetString(), again.GetProperty("view").GetProperty("quality").GetString()));
+            }
+            foreach (string search in new[] { "", "?code=4711", "?pc=cd34" })
+            {
+                var other = Ask(search);
+                Assert.NotEqual(pad, other.GetProperty("pad").GetString());
+                Assert.Equal((JsonValueKind.Null, "balanced"), (other.GetProperty("resume").ValueKind, other.GetProperty("view").GetProperty("quality").GetString()));
+            }
+        }
+
         /// <summary>The card on the PC names the phone by what its owner typed
         /// on the home page and by its model, where the browser gives
         /// either.</summary>

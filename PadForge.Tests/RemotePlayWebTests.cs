@@ -124,7 +124,7 @@ namespace PadForge.Tests
                         Assert.True(file.StatusCode == HttpStatusCode.OK, link + " answered " + (int)file.StatusCode);
                     }
             }
-            foreach (string path in new[] { "/", "/index.html", "/play.html", "/controller.html", "/custom.html", "/js/custom_client.js", "/api/info", "/api/custom-layouts", "/ws" })
+            foreach (string path in new[] { "/", "/index.html", "/play.html", "//play.html", "/controller.html", "//controller.html", "/custom.html", "/js/custom_client.js", "/api/info", "/api/custom-layouts", "/ws" })
                 using (var refused = await run.Get(path))
                     Assert.True(refused.StatusCode == HttpStatusCode.NotFound, path + " answered " + (int)refused.StatusCode);
             using (var foreign = await run.Get("/play", r => r.Headers.Host = "evil.example"))
@@ -149,6 +149,8 @@ namespace PadForge.Tests
                 Assert.True(served == (reply.StatusCode == HttpStatusCode.OK), path + " answered " + (int)reply.StatusCode);
             }
             await Serves("/play", false);
+            await Serves("//play.html", false);
+            await Serves("//js/play_client.js", false);
             await Serves("/controller.html", true);
             using var pad = await run.Open("/ws?type=xbox360&layout=xbox360&id=c1");
             Assert.Equal("connected", (await Hear(pad)).GetProperty("type").GetString());
@@ -479,7 +481,8 @@ namespace PadForge.Tests
             Assert.Equal(0, run.Server.ClientCount);
             await Say(page, """{"type":"input","kind":"button","code":0,"value":1}""");
             await Say(page, """{"type":"touchpad","finger":0,"x":0.25,"y":0.5,"down":true}""");
-            await Until(() => device.GetCurrentState().Buttons[0] && device.GetCurrentState().Touchpads[0].FingerDown[0]);
+            // The state has no touchpad before its first touch, which comes after the button.
+            await Until(() => device.GetCurrentState() is { Touchpads: [{ } touch, ..] } state && state.Buttons[0] && touch.FingerDown[0]);
 
             // The next phone's pad is another device and another product, so an
             // assignment made for one is never taken for the other.

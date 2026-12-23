@@ -74,7 +74,6 @@ namespace PadForge.Tests
                 // signer, so the detail does not say it twice.
                 Assert.DoesNotContain(PadForge.Resources.Strings.Strings.Instance.Automation_Consent_NotSigned, pending.Request.Detail);
                 Assert.Contains(PadForge.Resources.Strings.Strings.Instance.Automation_Consent_ReadsKeys, pending.Request.Detail);
-                Assert.Equal(ApprovalKind.Consent, rig.Host.Approvals.KindOf(pending.Id));
 
                 // A line past Commands waits for the answer, and runs after it.
                 client.Send("@1 devices");

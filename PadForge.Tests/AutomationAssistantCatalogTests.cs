@@ -2111,7 +2111,7 @@ namespace PadForge.Tests
                     Assert.Equal(runs, detail[1]);
                     Assert.Equal(AssistantToolWords.KeyboardMouseLine(), detail[2]);
                     Assert.Equal(keys.Select((m, i) => AssistantToolWords.KeyLine(m.TargetLabel, "Button " + i)), detail.Skip(3));
-                    Assert.Contains(runs, detail.Take(AutomationRequestItem.CardDetailLines));
+                    Assert.Contains(runs, detail.Take(RequestItem.CardDetailLines));
                     // Planning landed nothing.
                     Assert.Same(sets, SettingsManager.SlotMappingSets);
                     Assert.Same(set, sets?[0]);

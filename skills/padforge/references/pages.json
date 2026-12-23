@@ -8657,39 +8657,6 @@
     "under_more": false
   },
   {
-    "id": "dialog.dialog/AutomationRequestCard/Extras_Automation_Card_Waiting",
-    "page": "Dialogs",
-    "place": "AutomationRequestCard",
-    "card": null,
-    "words": "Waiting for You",
-    "kind": "dialog",
-    "reach": "yours-alone",
-    "why": null,
-    "under_more": false
-  },
-  {
-    "id": "dialog.action/AutomationRequestCard/DenyButton/Automation_Request_Deny",
-    "page": "Dialogs",
-    "place": "AutomationRequestCard",
-    "card": null,
-    "words": "Don’t Allow",
-    "kind": "action",
-    "reach": "yours-alone",
-    "why": null,
-    "under_more": false
-  },
-  {
-    "id": "dialog.action/AutomationRequestCard/AllowButton/Automation_Request_Allow",
-    "page": "Dialogs",
-    "place": "AutomationRequestCard",
-    "card": null,
-    "words": "Allow",
-    "kind": "action",
-    "reach": "yours-alone",
-    "why": null,
-    "under_more": false
-  },
-  {
     "id": "dialog.dialog/BlissBoxPlayerDialog/BlissBoxPlayer_Title",
     "page": "Dialogs",
     "place": "BlissBoxPlayerDialog",
@@ -10257,6 +10224,39 @@
     "place": "RemoteLinkPasswordDialog",
     "card": null,
     "words": "OK",
+    "kind": "action",
+    "reach": "yours-alone",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "dialog.dialog/RequestCard/Extras_Automation_Card_Waiting",
+    "page": "Dialogs",
+    "place": "RequestCard",
+    "card": null,
+    "words": "Waiting for You",
+    "kind": "dialog",
+    "reach": "yours-alone",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "dialog.action/RequestCard/DenyButton/Automation_Request_Deny",
+    "page": "Dialogs",
+    "place": "RequestCard",
+    "card": null,
+    "words": "Don’t Allow",
+    "kind": "action",
+    "reach": "yours-alone",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "dialog.action/RequestCard/AllowButton/Automation_Request_Allow",
+    "page": "Dialogs",
+    "place": "RequestCard",
+    "card": null,
+    "words": "Allow",
     "kind": "action",
     "reach": "yours-alone",
     "why": null,

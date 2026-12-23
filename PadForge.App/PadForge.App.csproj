@@ -269,7 +269,7 @@
                       LogicalName="PadForge.SearchSources.%(Filename)%(Extension)" WithCulture="false" />
     <!-- The dialogs' markup, which the catalog reads (#600), the three the
          window shows inside itself included. -->
-    <EmbeddedResource Include="Views\*Dialog.xaml;Views\AutomationRequestCard.xaml;Views\AddControllerView.xaml;Views\SearchPanel.xaml;Views\RecordingReviewView.xaml;Views\HomePage.xaml;Views\AboutPage.xaml;MainWindow.xaml"
+    <EmbeddedResource Include="Views\*Dialog.xaml;Views\RequestCard.xaml;Views\AddControllerView.xaml;Views\SearchPanel.xaml;Views\RecordingReviewView.xaml;Views\HomePage.xaml;Views\AboutPage.xaml;MainWindow.xaml"
                       LogicalName="PadForge.CatalogSources.%(Filename)%(Extension)" WithCulture="false" />
     <!-- Offline voice recognition (#317). The model ships INSIDE the exe.
          It used to download on first use, which made voice macros unusable

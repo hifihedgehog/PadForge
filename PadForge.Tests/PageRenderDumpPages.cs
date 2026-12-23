@@ -729,9 +729,9 @@ namespace PadForge.Tests
                     "Send keyboard input to Windows from a macro",
                     Enumerable.Range(1, 8).Select(i => "Macro " + i + " types into the window in front").ToArray()));
                 host.Approvals.AskAsync(new PadForge.Services.Automation.ApprovalRequest(playnite, "Run a program when the profile Forza Wheel starts", runs));
-                drawing.PictureWindow(new AutomationRequestCard(dash.AutomationRequests, null, () => now.AddSeconds(8)), "automation-card.png");
+                drawing.PictureWindow(new RequestCard(dash.AutomationRequests, null, () => now.AddSeconds(8)), "automation-card.png");
                 dash.AutomationRequests[0].DenyCommand.Execute(null);
-                drawing.PictureWindow(new AutomationRequestCard(dash.AutomationRequests, null, () => now.AddSeconds(70)), "automation-card-one.png");
+                drawing.PictureWindow(new RequestCard(dash.AutomationRequests, null, () => now.AddSeconds(70)), "automation-card-one.png");
                 foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
             });
         }
@@ -2206,22 +2206,14 @@ namespace PadForge.Tests
                 view.Refresh();
 
                 // The question card of a web sign-in.
-                AutomationRequestCard.KindOf = id => host.Approvals.KindOf(id);
-                try
-                {
-                    _ = door.AskAsync(new PadForge.Services.Automation.Web.WebSignIn("sid", "claude.ai", "Claude", "482913",
-                        "quiet-lake-4b2c.ngrok-free.app", false, "https://claude.ai/oauth/doc", "https://claude.ai/api/mcp/auth_callback",
-                        "https://quiet-lake-4b2c.ngrok-free.app/mcp"));
-                    drawing.PictureWindow(new AutomationRequestCard(dash.AutomationRequests, null, () => now.AddSeconds(13)), "web-card-signin.png");
-                    // The same question in Waiting for You, which leaves the
-                    // code to the card.
-                    drawing.Picture(ground, "web-waiting.png", Board, 2300, () => page.Show("Automation"));
-                    foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
-                }
-                finally
-                {
-                    AutomationRequestCard.KindOf = null;
-                }
+                _ = door.AskAsync(new PadForge.Services.Automation.Web.WebSignIn("sid", "claude.ai", "Claude", "482913",
+                    "quiet-lake-4b2c.ngrok-free.app", false, "https://claude.ai/oauth/doc", "https://claude.ai/api/mcp/auth_callback",
+                    "https://quiet-lake-4b2c.ngrok-free.app/mcp"));
+                drawing.PictureWindow(new RequestCard(dash.AutomationRequests, null, () => now.AddSeconds(13)), "web-card-signin.png");
+                // The same question in Waiting for You, which leaves the
+                // code to the card.
+                drawing.Picture(ground, "web-waiting.png", Board, 2300, () => page.Show("Automation"));
+                foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
             });
         }
 
@@ -2235,54 +2227,46 @@ namespace PadForge.Tests
                     "PadForge.Tests.DrawAssistant." + Guid.NewGuid().ToString("N"), _ => PadForge.Services.Automation.AutomationProgram.Unknown, () => now);
                 var dash = new DashboardViewModel { RemoteLink = new SettingsViewModel() };
                 dash.AttachAutomation(host, drawing.App.Dispatcher);
-                AutomationRequestCard.KindOf = id => host.Approvals.KindOf(id);
-                try
-                {
-                    var python = new PadForge.Services.Automation.AutomationProgram("Telemetry Bridge", 4300, "python.exe", @"C:\Python314\python.exe");
-                    var s = PadForge.Resources.Strings.Strings.Instance;
-                    host.Approvals.AskAsync(new PadForge.Services.Automation.ApprovalRequest(python,
-                        string.Format(s.Automation_Ask_Consent_Format, "Telemetry Bridge", s.Extras_Automation_Level_Read),
-                        new[]
-                        {
-                            string.Format(s.Automation_Consent_Running_Format, "python.exe", @"C:\Tools\telemetry_bridge.py"),
-                            s.Automation_Consent_NotSigned, s.Automation_Consent_ReadsKeys, s.Automation_Consent_AsksOnce,
-                        }) { Kind = PadForge.Services.Automation.ApprovalKind.Consent });
-                    drawing.PictureWindow(new AutomationRequestCard(dash.AutomationRequests, null, () => now.AddSeconds(8)), "assistant-card-consent.png");
-                    foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
+                var python = new PadForge.Services.Automation.AutomationProgram("Telemetry Bridge", 4300, "python.exe", @"C:\Python314\python.exe");
+                var s = PadForge.Resources.Strings.Strings.Instance;
+                host.Approvals.AskAsync(new PadForge.Services.Automation.ApprovalRequest(python,
+                    string.Format(s.Automation_Ask_Consent_Format, "Telemetry Bridge", s.Extras_Automation_Level_Read),
+                    new[]
+                    {
+                        string.Format(s.Automation_Consent_Running_Format, "python.exe", @"C:\Tools\telemetry_bridge.py"),
+                        s.Automation_Consent_NotSigned, s.Automation_Consent_ReadsKeys, s.Automation_Consent_AsksOnce,
+                    }) { Kind = PadForge.Services.Automation.ApprovalKind.Consent });
+                drawing.PictureWindow(new RequestCard(dash.AutomationRequests, null, () => now.AddSeconds(8)), "assistant-card-consent.png");
+                foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
 
-                    var claude = new PadForge.Services.Automation.AutomationProgram("Claude Code", 4400, "claude.exe");
-                    host.Approvals.AskAsync(new PadForge.Services.Automation.ApprovalRequest(claude,
-                        string.Format(s.Automation_Ask_Show_Format, "Claude Code", "Steering Lock Feedback"),
-                        new[] { string.Format(s.Automation_Ask_ShowWhere_Format, "Controller 1, Force Feedback") }) { Kind = PadForge.Services.Automation.ApprovalKind.Show });
-                    drawing.PictureWindow(new AutomationRequestCard(dash.AutomationRequests, null, () => now.AddSeconds(1)), "assistant-card-show.png");
-                    foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
+                var claude = new PadForge.Services.Automation.AutomationProgram("Claude Code", 4400, "claude.exe");
+                host.Approvals.AskAsync(new PadForge.Services.Automation.ApprovalRequest(claude,
+                    string.Format(s.Automation_Ask_Show_Format, "Claude Code", "Steering Lock Feedback"),
+                    new[] { string.Format(s.Automation_Ask_ShowWhere_Format, "Controller 1, Force Feedback") }) { Kind = PadForge.Services.Automation.ApprovalKind.Show });
+                drawing.PictureWindow(new RequestCard(dash.AutomationRequests, null, () => now.AddSeconds(1)), "assistant-card-show.png");
+                foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
 
-                    host.Approvals.AskAsync(new PadForge.Services.Automation.ApprovalRequest(claude,
-                        s.Automation_Ask_UseOnly, new[] { s.Automation_Ask_Always }));
-                    drawing.PictureWindow(new AutomationRequestCard(dash.AutomationRequests, null, () => now.AddSeconds(2)), "assistant-card-change.png");
-                    foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
+                host.Approvals.AskAsync(new PadForge.Services.Automation.ApprovalRequest(claude,
+                    s.Automation_Ask_UseOnly, new[] { s.Automation_Ask_Always }));
+                drawing.PictureWindow(new RequestCard(dash.AutomationRequests, null, () => now.AddSeconds(2)), "assistant-card-change.png");
+                foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
 
-                    // A program that asks to drive only its own devices
-                    // (#600 DESIGN-2 N3), and a change asked from a network
-                    // key (#600 item 53).
-                    var steer = new PadForge.Services.Automation.AutomationProgram("Steer Assist", 4500, "AutoHotkey64.exe", @"C:\AutoHotkey\AutoHotkey64.exe");
-                    host.Approvals.AskAsync(new PadForge.Services.Automation.ApprovalRequest(steer,
-                        string.Format(s.Automation_Ask_Consent_Format, "Steer Assist", s.Extras_Automation_Level_SendInputs),
-                        new[] { s.Automation_Consent_OwnDevices, s.Automation_Consent_ReadsKeys, s.Automation_Consent_AsksOnceReach })
-                    { Kind = PadForge.Services.Automation.ApprovalKind.Consent,
-                      From = string.Format(s.Automation_Request_From_Format, @"AutoHotkey64.exe running C:\Scripts\steer.ahk, not signed") });
-                    drawing.PictureWindow(new AutomationRequestCard(dash.AutomationRequests, null, () => now.AddSeconds(5)), "assistant-card-reach.png");
-                    foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
+                // A program that asks to drive only its own devices
+                // (#600 DESIGN-2 N3), and a change asked from a network
+                // key (#600 item 53).
+                var steer = new PadForge.Services.Automation.AutomationProgram("Steer Assist", 4500, "AutoHotkey64.exe", @"C:\AutoHotkey\AutoHotkey64.exe");
+                host.Approvals.AskAsync(new PadForge.Services.Automation.ApprovalRequest(steer,
+                    string.Format(s.Automation_Ask_Consent_Format, "Steer Assist", s.Extras_Automation_Level_SendInputs),
+                    new[] { s.Automation_Consent_OwnDevices, s.Automation_Consent_ReadsKeys, s.Automation_Consent_AsksOnceReach })
+                { Kind = PadForge.Services.Automation.ApprovalKind.Consent,
+                  From = string.Format(s.Automation_Request_From_Format, @"AutoHotkey64.exe running C:\Scripts\steer.ahk, not signed") });
+                drawing.PictureWindow(new RequestCard(dash.AutomationRequests, null, () => now.AddSeconds(5)), "assistant-card-reach.png");
+                foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
 
-                    host.Approvals.AskAsync(new PadForge.Services.Automation.ApprovalRequest(claude, s.Automation_Ask_UseOnly, new[] { s.Automation_Ask_Always })
-                    { From = string.Format(s.Net_Asks_Today_Format, "Office PC", "192.168.1.30") });
-                    drawing.PictureWindow(new AutomationRequestCard(dash.AutomationRequests, null, () => now.AddSeconds(2)), "assistant-card-network.png");
-                    foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
-                }
-                finally
-                {
-                    AutomationRequestCard.KindOf = null;
-                }
+                host.Approvals.AskAsync(new PadForge.Services.Automation.ApprovalRequest(claude, s.Automation_Ask_UseOnly, new[] { s.Automation_Ask_Always })
+                { From = string.Format(s.Net_Asks_Today_Format, "Office PC", "192.168.1.30") });
+                drawing.PictureWindow(new RequestCard(dash.AutomationRequests, null, () => now.AddSeconds(2)), "assistant-card-network.png");
+                foreach (var waiting in dash.AutomationRequests.ToList()) waiting.DenyCommand.Execute(null);
 
                 // The callout beside a switch of the Settings page.
                 var settings = new SettingsPage { DataContext = new SettingsViewModel() };

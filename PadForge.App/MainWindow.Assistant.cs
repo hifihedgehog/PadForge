@@ -75,8 +75,6 @@ namespace PadForge
             // assistant's row is the consent for it.
             ConsentForPage = new AutomationConsentForPage(AutomationConsent.Shared, _automation.Sessions, _automation.Clients);
             _viewModel.Dashboard.AttachConsent(ConsentForPage);
-            // The question card words its two answers by the question's kind.
-            Views.AutomationRequestCard.KindOf = id => _automation.Approvals.KindOf(id);
             // Home's cards are built in code, so they reach the catalog
             // through the one seam for live rows.
             PadForge.Services.Catalog.LiveCatalog.AddProvider(() => AssistantHomeCards.Items(HomePageView, _viewModel.Dashboard, _viewModel.Pads));

@@ -271,7 +271,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheCardAndThePage_PutTheGuardOnEveryAnswerButton()
         {
-            string card = OffLimitsSource.Read("PadForge.App/Views/AutomationRequestCard.xaml");
+            string card = OffLimitsSource.Read("PadForge.App/Views/RequestCard.xaml");
             Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(card, "OwnOutputGuard.Refuses=\"True\"").Count);
             string page = OffLimitsSource.Read("PadForge.App/Views/ExtrasPage.xaml");
             Assert.Contains("Command=\"{Binding DenyCommand}\" common:OwnOutputGuard.Refuses=\"True\"", page);
@@ -624,10 +624,10 @@ namespace PadForge.Tests
                 new AutomationAsk(AutomationAskKind.Version), "ok", true), null);
             Assert.Equal(string.Format(s.Automation_Program_Signed_Format, @"C:\Users\me\AppData\Local\Temp\steam.exe", "Valve Corp."), item.ProgramImage);
             Assert.True(item.HasProgramImage);
-            Assert.Contains(@"\Temp\steam.exe", AutomationRequestItem.FromLine(signed));
+            Assert.Contains(@"\Temp\steam.exe", RequestItem.FromLine(signed));
             var unsigned = signed with { Signer = null };
             Assert.Equal(string.Format(s.Automation_Program_NotSigned_Format, @"C:\Users\me\AppData\Local\Temp\steam.exe"),
-                AutomationRequestItem.ImageLine(unsigned));
+                RequestItem.ImageLine(unsigned));
             Assert.False(new AutomationActivityItem(new AutomationActivityEntry(DateTimeOffset.Now, AutomationProgram.Unknown,
                 new AutomationAsk(AutomationAskKind.Version), "ok", true), null).HasProgramImage);
         }

@@ -314,19 +314,19 @@ namespace PadForge.Tests
             var s = Strings.Instance;
             string NotSigned(string image) => string.Format(s.Automation_Program_NotSigned_Format, image);
             Assert.Equal(string.Format(s.Automation_Request_From_Format, NotSigned("powershell.exe")),
-                AutomationRequestItem.FromLine(new AutomationProgram("powershell", 1, "powershell.exe")));
+                RequestItem.FromLine(new AutomationProgram("powershell", 1, "powershell.exe")));
             Assert.Equal(string.Format(s.Automation_Request_From_Format, NotSigned("powershell.exe")),
-                AutomationRequestItem.FromLine(new AutomationProgram(null, 1, "powershell.exe")));
+                RequestItem.FromLine(new AutomationProgram(null, 1, "powershell.exe")));
             Assert.Equal(string.Format(s.Automation_Request_FromClaimed_Format, "My Launcher", NotSigned("python.exe")),
-                AutomationRequestItem.FromLine(new AutomationProgram("My Launcher", 1, "python.exe")));
+                RequestItem.FromLine(new AutomationProgram("My Launcher", 1, "python.exe")));
             // The full path and the signer, where Windows gave them.
             Assert.Equal(string.Format(s.Automation_Request_From_Format,
                     string.Format(s.Automation_Program_Signed_Format, @"C:\Program Files\PowerShell\pwsh.exe", "Microsoft Corporation")),
-                AutomationRequestItem.FromLine(new AutomationProgram("pwsh", 1, "pwsh.exe", @"C:\Program Files\PowerShell\pwsh.exe", "Microsoft Corporation")));
+                RequestItem.FromLine(new AutomationProgram("pwsh", 1, "pwsh.exe", @"C:\Program Files\PowerShell\pwsh.exe", "Microsoft Corporation")));
             Assert.Equal(string.Format(s.Automation_Request_FromClaimedOnly_Format, "My Launcher"),
-                AutomationRequestItem.FromLine(new AutomationProgram("My Launcher", 1, null)));
-            Assert.Equal(s.Automation_Request_FromUnknown, AutomationRequestItem.FromLine(AutomationProgram.Unknown));
-            Assert.Equal(s.Automation_Request_FromUnknown, AutomationRequestItem.FromLine(null));
+                RequestItem.FromLine(new AutomationProgram("My Launcher", 1, null)));
+            Assert.Equal(s.Automation_Request_FromUnknown, RequestItem.FromLine(AutomationProgram.Unknown));
+            Assert.Equal(s.Automation_Request_FromUnknown, RequestItem.FromLine(null));
             Assert.Contains("“{0}”", s.Automation_Request_FromClaimed_Format);
         }
 
@@ -336,12 +336,12 @@ namespace PadForge.Tests
         public void TheCard_ShowsSixDetailLines_AndCountsTheRest()
         {
             var lines = Enumerable.Range(1, 9).Select(i => "Line " + i).ToArray();
-            var item = new AutomationRequestItem(new PendingApproval(5, new ApprovalRequest(AutomationProgram.Unknown, "Import", lines),
+            var item = new RequestItem(new PendingApproval(5, new ApprovalRequest(AutomationProgram.Unknown, "Import", lines),
                 DateTimeOffset.Now, DateTimeOffset.Now.AddMinutes(2)), (_, _) => true);
             Assert.Equal(9, item.Detail.Count);
             Assert.Equal(lines.Take(6), item.CardDetail);
             Assert.Equal(string.Format(Strings.Instance.Automation_Request_MoreDetail_Format, 3), item.CardDetailRest);
-            var six = new AutomationRequestItem(new PendingApproval(6, new ApprovalRequest(AutomationProgram.Unknown, "Import", lines.Take(6).Append(" ").ToArray()),
+            var six = new RequestItem(new PendingApproval(6, new ApprovalRequest(AutomationProgram.Unknown, "Import", lines.Take(6).Append(" ").ToArray()),
                 DateTimeOffset.Now, DateTimeOffset.Now.AddMinutes(2)), (_, _) => true);
             Assert.Equal(6, six.CardDetail.Count);
             Assert.Null(six.CardDetailRest);
@@ -808,7 +808,7 @@ namespace PadForge.Tests
         {
             string automation = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.Automation.cs");
             Assert.Contains("_viewModel.Dashboard.AttachAutomation(_automation, Dispatcher);", automation);
-            Assert.Contains("_requestCard = new Views.AutomationRequestCard(_viewModel.Dashboard.AutomationRequests,", automation);
+            Assert.Contains("_requestCard = new Views.RequestCard(_viewModel.Dashboard.AutomationRequests,", automation);
             Assert.Contains("_automation.Clients.Changed += (s, e) => Dispatcher.BeginInvoke(new Action(ShowAutomationState));", automation);
             string window = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs");
             int dispose = window.IndexOf("_automation?.Dispose();", StringComparison.Ordinal);

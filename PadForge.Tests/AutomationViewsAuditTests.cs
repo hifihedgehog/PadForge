@@ -101,12 +101,12 @@ namespace PadForge.Tests
         public void AWaitingShow_IsAnsweredNotNowAndShow_OnThePage()
         {
             var s = Strings.Instance;
-            var show = new AutomationRequestItem(new PendingApproval(1,
+            var show = new RequestItem(new PendingApproval(1,
                 new ApprovalRequest(AutomationProgram.Unknown, "Show", new[] { "Line" }) { Kind = ApprovalKind.Show },
                 DateTimeOffset.Now, DateTimeOffset.Now.AddMinutes(2)), (_, _) => true);
             Assert.Equal(s.Automation_Request_NotNow, show.DenyWords);
             Assert.Equal(s.Automation_Request_Show, show.AllowWords);
-            var change = new AutomationRequestItem(new PendingApproval(2,
+            var change = new RequestItem(new PendingApproval(2,
                 new ApprovalRequest(AutomationProgram.Unknown, "Import", new[] { "Line" }),
                 DateTimeOffset.Now, DateTimeOffset.Now.AddMinutes(2)), (_, _) => true);
             Assert.Equal(s.Automation_Request_Deny, change.DenyWords);

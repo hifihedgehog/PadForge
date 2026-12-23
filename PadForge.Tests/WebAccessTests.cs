@@ -626,7 +626,7 @@ namespace PadForge.Tests
             // Automation page lists, the title, or the From line.
             Assert.DoesNotContain(pending.Request.Detail, l => l.Contains("482") || l.Contains("913"));
             Assert.DoesNotContain("482", pending.Request.Title + pending.Request.From);
-            var item = new PadForge.ViewModels.AutomationRequestItem(pending, (_, _) => true);
+            var item = new PadForge.ViewModels.RequestItem(pending, (_, _) => true);
             Assert.Equal("482 913", item.Code);
             Assert.True(item.HasCode);
             Assert.DoesNotContain(item.Detail, l => l.Contains("482"));

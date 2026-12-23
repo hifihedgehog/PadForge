@@ -23,7 +23,7 @@ namespace PadForge
     public partial class MainWindow
     {
         private AutomationHost _automation;
-        private Views.AutomationRequestCard _requestCard;
+        private Views.RequestCard _requestCard;
 
         /// <summary>Automation's host, for the parts of the app that serve
         /// outside programs. Null until the settings are loaded.</summary>
@@ -74,7 +74,7 @@ namespace PadForge
             // parts later builds provide, and the card that asks above other
             // windows from the same list of questions.
             _viewModel.Dashboard.AttachAutomation(_automation, Dispatcher);
-            _requestCard = new Views.AutomationRequestCard(_viewModel.Dashboard.AutomationRequests,
+            _requestCard = new Views.RequestCard(_viewModel.Dashboard.AutomationRequests,
                 () => new System.Windows.Interop.WindowInteropHelper(this).Handle);
             // Nothing can release a profile a program held once the pipe is
             // gone, so it is let go, and switching by game goes on.

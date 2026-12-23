@@ -16,7 +16,7 @@ namespace PadForge.Views
     ///
     /// <para>The window is put in that monitor's own pixels with
     /// SetWindowPos, the way the question card is
-    /// (<see cref="AutomationRequestCard"/>'s Place): a WPF Left and Top are
+    /// (<see cref="RequestCard"/>'s Place): a WPF Left and Top are
     /// DIPs at the scale of the monitor the window was on, which lands wrong
     /// on a monitor of another scale. A window that crosses to a monitor of
     /// another scale keeps its place through the change itself

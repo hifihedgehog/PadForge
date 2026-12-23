@@ -710,7 +710,7 @@ namespace PadForge.ViewModels
 
         /// <summary>The questions that wait, oldest first. The page lists
         /// them all, and the request card shows the first.</summary>
-        public ObservableCollection<AutomationRequestItem> AutomationRequests { get; } = new();
+        public ObservableCollection<RequestItem> AutomationRequests { get; } = new();
 
         /// <summary>Whether a question waits: the Waiting for You card
         /// shows.</summary>
@@ -728,7 +728,7 @@ namespace PadForge.ViewModels
             for (int i = 0; i < pending.Count; i++)
             {
                 if (i < AutomationRequests.Count && AutomationRequests[i].Id == pending[i].Id) continue;
-                AutomationRequests.Insert(i, new AutomationRequestItem(pending[i], AnswerAutomationRequest));
+                AutomationRequests.Insert(i, new RequestItem(pending[i], AnswerAutomationRequest));
             }
             OnPropertyChanged(nameof(HasAutomationRequests));
         }

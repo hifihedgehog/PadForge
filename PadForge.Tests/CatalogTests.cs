@@ -35,7 +35,7 @@ namespace PadForge.Tests
             var sources = SearchSources.LoadCatalog();
             var expected = Directory.EnumerateFiles(Path.Combine(ReachMarkup.AppRoot, "Views"), "*Dialog.xaml")
                 .Select(Path.GetFileNameWithoutExtension)
-                .Concat(new[] { "AutomationRequestCard", "AddControllerView", "SearchPanel", "RecordingReviewView" })
+                .Concat(new[] { "RequestCard", "AddControllerView", "SearchPanel", "RecordingReviewView" })
                 .OrderBy(n => n, StringComparer.Ordinal).ToList();
             Assert.Equal(expected.Concat(new[] { "AboutPage", "HomePage", "MainWindow" }).OrderBy(n => n, StringComparer.Ordinal),
                 sources.Keys.OrderBy(n => n, StringComparer.Ordinal));

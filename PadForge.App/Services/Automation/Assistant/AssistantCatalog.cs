@@ -2055,7 +2055,7 @@ namespace PadForge.Services.Automation
                 // unless it holds the window as a modal dialog does.
                 if (element is Window window && window.Owner == null
                     && !(System.Windows.Interop.ComponentDispatcher.IsThreadModal && window.IsActive)) continue;
-                if (element is PadForge.Views.AutomationRequestCard) continue;
+                if (element is PadForge.Views.RequestCard) continue;
                 var described = DialogRegistry.Describe(element);
                 if (described != null) list.Add(described);
             }

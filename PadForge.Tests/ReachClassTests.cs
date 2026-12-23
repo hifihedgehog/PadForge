@@ -152,7 +152,7 @@ namespace PadForge.Tests
                 "Views/AssistantsAnswerRow.xaml <UserControl>",           // Answer From Another Device: Pair a Device…, each device's Remove (#600)
                 "Views/AssistantsWebCard.xaml <UserControl>",             // Assistants on the Web: its tunnel, Accept, Revoke (#600 item 11)
                 "Views/AssistantsWebSwitch.xaml <UserControl>",           // Reach PadForge From the Web, the web switch (#600 item 11)
-                "Views/AutomationRequestCard.xaml <Window>",              // the request card
+                "Views/RequestCard.xaml <Window>",                        // the request card
                 "Views/ExtrasPage.xaml <StackPanel AutomationPage>",      // Automation's own controls, approvals, installs, Activity
                 // The Plugins page's own controls (#600 item 18): its switch, the
                 // built-ins' switches, Replay, each plugin card's Start,

@@ -226,17 +226,6 @@ namespace PadForge.Services.Automation
             if (Take(waiting)) waiting.Done.TrySetResult(ApprovalAnswer.TimedOut);
         }
 
-        /// <summary>The kind of a waiting question, for the card that words
-        /// its answers (#600). Change when none of that ID waits.</summary>
-        public ApprovalKind KindOf(int id)
-        {
-            lock (_sync)
-            {
-                var waiting = _waiting.Find(w => w.Pending.Id == id);
-                return waiting?.Pending.Request.Kind ?? ApprovalKind.Change;
-            }
-        }
-
         /// <summary>The user's answer, from the card or the page on this PC.
         /// False when no question of that ID waits any more: it was answered,
         /// it timed out, or its program went away.</summary>

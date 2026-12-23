@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using System.Windows.Input;
 using PadForge.Services.Automation;
 using PadForge.ViewModels;
 using PadForge.Views;
@@ -19,7 +20,7 @@ namespace PadForge.Tests
     /// anchor, so it never shows itself on the test PC's screen.
     /// </summary>
     [Collection("WpfApplicationSingleton")]
-    public class AutomationRequestCardTests
+    public class RequestCardTests
     {
         /// <summary>The answer a question ended with. It has ended.</summary>
         private static ApprovalAnswer Answer(Task<ApprovalAnswer> asked)
@@ -45,7 +46,7 @@ namespace PadForge.Tests
                 using var host = NewHost(() => now);
                 var vm = new DashboardViewModel();
                 vm.AttachAutomation(host, dispatcher);
-                var card = new AutomationRequestCard(vm.AutomationRequests, null, () => now.AddSeconds(8));
+                var card = new RequestCard(vm.AutomationRequests, null, () => now.AddSeconds(8));
                 try
                 {
                     Assert.Null(card.Shown);
@@ -87,6 +88,74 @@ namespace PadForge.Tests
                 }
                 finally { card.Close(); }
             }, TimeSpan.FromMinutes(2), "The request card test timed out.");
+        }
+
+        /// <summary>A click meant for what the card came up over answers
+        /// nothing. A press counts once the question has stood for the
+        /// double-click time and none came that long before it, and only for
+        /// the question it was made on.</summary>
+        [Fact]
+        public void AClickThatCameTooEarly_OrForAnotherQuestion_AnswersNothing()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var now = new DateTimeOffset(2026, 11, 23, 15, 0, 0, TimeSpan.Zero);
+                using var host = NewHost(() => now);
+                var vm = new DashboardViewModel();
+                vm.AttachAutomation(host, dispatcher);
+                var card = new RequestCard(vm.AutomationRequests, null, () => now);
+                try
+                {
+                    var allow = (Button)card.FindName("AllowButton");
+                    bool Taken(System.Windows.RoutedEvent what)
+                    {
+                        var e = new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = what };
+                        allow.RaiseEvent(e);
+                        return e.Handled;
+                    }
+                    bool PressIsTaken() => Taken(System.Windows.UIElement.PreviewMouseDownEvent);
+                    bool ReleaseIsTaken() => Taken(System.Windows.UIElement.PreviewMouseUpEvent);
+                    var quiet = RequestCard.Quiet;
+                    Assert.InRange(quiet, TimeSpan.FromMilliseconds(100), TimeSpan.FromSeconds(5));
+                    var almost = quiet - TimeSpan.FromMilliseconds(1);
+
+                    host.Approvals.AskAsync(new ApprovalRequest(AutomationProgram.Unknown, "Import a profile", null));
+                    host.Approvals.AskAsync(new ApprovalRequest(AutomationProgram.Unknown, "Turn on Remote Link", null));
+                    now += almost;
+                    Assert.True(PressIsTaken());
+                    Assert.True(ReleaseIsTaken());
+                    // Somebody who goes on clicking is not reading the card.
+                    for (int i = 0; i < 3; i++)
+                    {
+                        now += almost;
+                        Assert.True(PressIsTaken());
+                        Assert.True(ReleaseIsTaken());
+                    }
+                    now += quiet;
+                    Assert.False(PressIsTaken());
+                    Assert.False(ReleaseIsTaken());
+
+                    // The question ends under a press, and the next one stands
+                    // where it was.
+                    now += quiet;
+                    Assert.False(PressIsTaken());
+                    now += quiet;
+                    vm.AutomationRequests[0].DenyCommand.Execute(null);
+                    Assert.Equal("Turn on Remote Link", card.Shown.Title);
+                    Assert.True(ReleaseIsTaken());
+                    now += almost;
+                    Assert.True(PressIsTaken());
+                    now += quiet;
+                    Assert.False(PressIsTaken());
+                    Assert.False(ReleaseIsTaken());
+
+                    // Windows' clock set back does not lock the card.
+                    now -= TimeSpan.FromHours(1);
+                    Assert.False(PressIsTaken());
+                    Assert.False(ReleaseIsTaken());
+                }
+                finally { card.Close(); }
+            }, TimeSpan.FromMinutes(2), "The early click test timed out.");
         }
 
         /// <summary>The Activity list as drawn: a refused call's row reads
@@ -146,10 +215,10 @@ namespace PadForge.Tests
         public void TheTimeLeft_CountsDownInMinutesAndSeconds()
         {
             string Line(string t) => string.Format(Strings.Instance.Automation_Request_TimeLeft_Format, t);
-            Assert.Equal(Line("2:00"), AutomationRequestCard.TimeLeftLine(TimeSpan.FromMinutes(2)));
-            Assert.Equal(Line("1:52"), AutomationRequestCard.TimeLeftLine(TimeSpan.FromSeconds(111.2)));
-            Assert.Equal(Line("0:01"), AutomationRequestCard.TimeLeftLine(TimeSpan.FromMilliseconds(30)));
-            Assert.Equal(Line("0:00"), AutomationRequestCard.TimeLeftLine(TimeSpan.FromSeconds(-3)));
+            Assert.Equal(Line("2:00"), RequestCard.TimeLeftLine(TimeSpan.FromMinutes(2)));
+            Assert.Equal(Line("1:52"), RequestCard.TimeLeftLine(TimeSpan.FromSeconds(111.2)));
+            Assert.Equal(Line("0:01"), RequestCard.TimeLeftLine(TimeSpan.FromMilliseconds(30)));
+            Assert.Equal(Line("0:00"), RequestCard.TimeLeftLine(TimeSpan.FromSeconds(-3)));
         }
 
         /// <summary>The card's corner stands its gap in from the work area's
@@ -157,11 +226,11 @@ namespace PadForge.Tests
         [Fact]
         public void TheCard_StandsAtTheBottomRightOfTheWorkArea()
         {
-            Assert.Equal((1920 - 8 - 404, 1040 - 8 - 300), AutomationRequestCard.Corner(1920, 1040, 1.0, 404, 300));
+            Assert.Equal((1920 - 8 - 404, 1040 - 8 - 300), RequestCard.Corner(1920, 1040, 1.0, 404, 300));
             // At 150%: a card of 404 by 300 is 606 by 450 pixels, the gap 12.
-            Assert.Equal((2560 - 12 - 606, 1528 - 12 - 450), AutomationRequestCard.Corner(2560, 1528, 1.5, 404, 300));
+            Assert.Equal((2560 - 12 - 606, 1528 - 12 - 450), RequestCard.Corner(2560, 1528, 1.5, 404, 300));
             // A work area that starts left of the primary display.
-            Assert.Equal((-8 - 404, 1040 - 8 - 300), AutomationRequestCard.Corner(0, 1040, 1.0, 404, 300));
+            Assert.Equal((-8 - 404, 1040 - 8 - 300), RequestCard.Corner(0, 1040, 1.0, 404, 300));
         }
 
         /// <summary>The window recipe: never activated, a tool window, clicks
@@ -173,8 +242,8 @@ namespace PadForge.Tests
         [Fact]
         public void TheCard_TakesNoFocus_TakesClicks_AndNeverCoversADialog()
         {
-            string xaml = ExtrasPageTests.RepoText("PadForge.App", "Views", "AutomationRequestCard.xaml");
-            string code = ExtrasPageTests.RepoText("PadForge.App", "Views", "AutomationRequestCard.xaml.cs");
+            string xaml = ExtrasPageTests.RepoText("PadForge.App", "Views", "RequestCard.xaml");
+            string code = ExtrasPageTests.RepoText("PadForge.App", "Views", "RequestCard.xaml.cs");
             foreach (string attribute in new[] { "Topmost=\"True\"", "ShowInTaskbar=\"False\"", "ShowActivated=\"False\"", "Focusable=\"False\"", "AllowsTransparency=\"True\"" })
                 Assert.Contains(attribute, xaml);
             Assert.Contains("exStyle | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW", code);

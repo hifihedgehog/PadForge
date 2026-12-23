@@ -878,12 +878,6 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Pair a Device: dialog, yours-alone. `dialog.dialog/AnswerPairDialog/Answer_Pair_Title`
 - Cancel: action, yours-alone. `dialog.action/AnswerPairDialog/CancelButton/Common_Cancel`
 
-### AutomationRequestCard
-
-- Waiting for You: dialog, yours-alone. `dialog.dialog/AutomationRequestCard/Extras_Automation_Card_Waiting`
-- Don’t Allow: action, yours-alone. `dialog.action/AutomationRequestCard/DenyButton/Automation_Request_Deny`
-- Allow: action, yours-alone. `dialog.action/AutomationRequestCard/AllowButton/Automation_Request_Allow`
-
 ### BlissBoxPlayerDialog
 
 - Player Number: dialog, free. `dialog.dialog/BlissBoxPlayerDialog/BlissBoxPlayer_Title`
@@ -1110,6 +1104,12 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Set a Password: dialog, yours-alone. `dialog.dialog/RemoteLinkPasswordDialog/RemoteLink_PasswordSetTitle`
 - Cancel: action, yours-alone. `dialog.action/RemoteLinkPasswordDialog/CancelButton/Common_Cancel`
 - OK: action, yours-alone. `dialog.action/RemoteLinkPasswordDialog/OkButton/Common_OK`
+
+### RequestCard
+
+- Waiting for You: dialog, yours-alone. `dialog.dialog/RequestCard/Extras_Automation_Card_Waiting`
+- Don’t Allow: action, yours-alone. `dialog.action/RequestCard/DenyButton/Automation_Request_Deny`
+- Allow: action, yours-alone. `dialog.action/RequestCard/AllowButton/Automation_Request_Allow`
 
 ### SdlMappingDialog
 

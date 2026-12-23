@@ -4,6 +4,7 @@ using System.Collections.Specialized;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
 using PadForge.Resources.Strings;
@@ -26,8 +27,14 @@ namespace PadForge.Views
     /// PadForge's window nor hides with it. While a modal dialog of PadForge
     /// is open the card stays hidden, so it never draws over one, and it
     /// comes back with the time left once the dialog closes.</para>
+    ///
+    /// <para>It comes up over whatever the user is doing, so a click meant for
+    /// what was there could answer a question nobody has read. A press counts
+    /// only once the question has stood for the user's double-click time, and
+    /// as long after the press before it, which is Chromium's rule for its
+    /// own prompts (DefaultInputProtectionPolicy).</para>
     /// </summary>
-    public partial class AutomationRequestCard : Window
+    public partial class RequestCard : Window
     {
         private const int GWL_EXSTYLE = -20;
         private const int WS_EX_NOACTIVATE = 0x08000000;
@@ -84,19 +91,29 @@ namespace PadForge.Views
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint uFlags);
 
-        private readonly ObservableCollection<AutomationRequestItem> _requests;
+        [DllImport("user32.dll")]
+        private static extern uint GetDoubleClickTime();
+
+        private readonly ObservableCollection<RequestItem> _requests;
         private readonly Func<IntPtr> _anchor;
         private readonly Func<DateTimeOffset> _now;
         private readonly DispatcherTimer _clock;
         private bool _closed;
+        /// <summary>When the question came up, or the last press on the card,
+        /// whichever is later.</summary>
+        private DateTimeOffset _since;
+        /// <summary>The question the press now down was made on. Null while
+        /// none is down, and for a press that came too early.</summary>
+        private RequestItem _pressedOn;
 
         /// <param name="requests">The questions that wait, oldest first.</param>
         /// <param name="anchor">PadForge's main window, whose display the card
         /// stands on and whose being disabled says a modal dialog is open.
         /// Null for a card that is only drawn, which never shows or places
         /// itself.</param>
-        /// <param name="now">The clock the time left is read on.</param>
-        internal AutomationRequestCard(ObservableCollection<AutomationRequestItem> requests, Func<IntPtr> anchor,
+        /// <param name="now">The clock for the time left and for a press that
+        /// comes too early.</param>
+        internal RequestCard(ObservableCollection<RequestItem> requests, Func<IntPtr> anchor,
             Func<DateTimeOffset> now = null)
         {
             _requests = requests ?? throw new ArgumentNullException(nameof(requests));
@@ -131,7 +148,7 @@ namespace PadForge.Views
         }
 
         /// <summary>The question on the card, or null while none waits.</summary>
-        internal AutomationRequestItem Shown => DataContext as AutomationRequestItem;
+        internal RequestItem Shown => DataContext as RequestItem;
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
@@ -152,13 +169,46 @@ namespace PadForge.Views
 
         private void OnThreadModalChanged(object sender, EventArgs e) => Refresh();
 
+        /// <summary>How long a question stands, and how long after the press
+        /// before it, until a press on the card counts.</summary>
+        internal static TimeSpan Quiet => TimeSpan.FromMilliseconds(GetDoubleClickTime());
+
+        protected override void OnPreviewMouseDown(MouseButtonEventArgs e)
+        {
+            base.OnPreviewMouseDown(e);
+            var now = _now();
+            var stood = now - _since;
+            _since = now;
+            // A clock set back meanwhile counts as long enough.
+            bool early = stood >= TimeSpan.Zero && stood < Quiet;
+            _pressedOn = early ? null : Shown;
+            if (early) e.Handled = true;
+        }
+
+        /// <summary>A release answers the question its press was made on. When
+        /// another has taken its place meanwhile, it answers nothing, and the
+        /// button lets go of the mouse.</summary>
+        protected override void OnPreviewMouseUp(MouseButtonEventArgs e)
+        {
+            base.OnPreviewMouseUp(e);
+            bool counts = _pressedOn != null && ReferenceEquals(_pressedOn, Shown);
+            _pressedOn = null;
+            if (counts) return;
+            e.Handled = true;
+            Mouse.Capture(null);
+        }
+
         /// <summary>Shows the oldest question, its place in the queue and
         /// its time left, and shows or hides the card.</summary>
         internal void Refresh()
         {
             if (_closed) return;
             var item = _requests.Count > 0 ? _requests[0] : null;
-            if (!ReferenceEquals(DataContext, item)) DataContext = item;
+            if (!ReferenceEquals(DataContext, item))
+            {
+                DataContext = item;
+                _since = _now();
+            }
             if (item == null)
             {
                 _clock.Stop();
@@ -167,7 +217,7 @@ namespace PadForge.Views
                 if (_anchor != null && IsVisible) Hide();
                 return;
             }
-            WordAnswers(KindOf?.Invoke(item.Id) ?? ApprovalKind.Change);
+            WordAnswers(item.Kind);
             PositionText.Text = _requests.Count > 1
                 ? string.Format(CultureInfo.CurrentCulture, Strings.Instance.Automation_Request_Position_Format, 1, _requests.Count)
                 : string.Empty;
@@ -185,14 +235,10 @@ namespace PadForge.Views
             {
                 Show();
                 Place();
+                _since = _now();
             }
             _clock.Start();
         }
-
-        /// <summary>The kind of a waiting question by its ID (#600), set by
-        /// the window that owns the questions. Null words every question as
-        /// a change.</summary>
-        internal static Func<int, ApprovalKind> KindOf { get; set; }
 
         /// <summary>The two answers in the words and looks of the question's
         /// kind (#600): a change's Don't Allow and an ember Allow; a
@@ -200,8 +246,8 @@ namespace PadForge.Views
         /// read every key; and a show's Not Now and Show, both alike.</summary>
         internal void WordAnswers(ApprovalKind kind)
         {
-            DenyButton.Content = AutomationRequestItem.DenyWordsFor(kind);
-            AllowButton.Content = AutomationRequestItem.AllowWordsFor(kind);
+            DenyButton.Content = RequestItem.DenyWordsFor(kind);
+            AllowButton.Content = RequestItem.AllowWordsFor(kind);
             AllowButton.Style = (Style)FindResource(kind == ApprovalKind.Change ? "DialogPrimaryButton" : "DialogButton");
         }
 

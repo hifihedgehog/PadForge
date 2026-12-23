@@ -1,4 +1,4 @@
-<Window common:Reach.Class="UsersOwn" x:Class="PadForge.Views.AutomationRequestCard" FontFamily="{DynamicResource BodyFontFamily}"
+<Window common:Reach.Class="UsersOwn" x:Class="PadForge.Views.RequestCard" FontFamily="{DynamicResource BodyFontFamily}"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:strings="clr-namespace:PadForge.Resources.Strings"
@@ -30,7 +30,7 @@
         The surface is the flyouts' own (FlyoutSurface: the dropdowns'
         ground, edge and corner), so it follows the theme, with the shadow
         on a layer of its own under it as ProfileSwitchOverlay draws one.
-        The data context is the question shown, an AutomationRequestItem.
+        The data context is the question shown, a RequestItem.
     -->
     <Grid Margin="10,10,10,14">
         <Border x:Name="ShadowLayer" Style="{StaticResource FlyoutSurface}">
@@ -108,11 +108,11 @@
                     <Button x:Name="DenyButton" Style="{StaticResource DialogButton}" Focusable="False" IsTabStop="False" common:OwnOutputGuard.Refuses="True"
                             Command="{Binding DenyCommand}"
                             Content="{Binding Automation_Request_Deny, Source={x:Static strings:Strings.Instance}}"
-                            AutomationProperties.AutomationId="AutomationCard_Deny"/>
+                            AutomationProperties.AutomationId="RequestCard_Deny"/>
                     <Button x:Name="AllowButton" Style="{StaticResource DialogPrimaryButton}" Focusable="False" IsTabStop="False" common:OwnOutputGuard.Refuses="True" Margin="10,0,0,0"
                             Command="{Binding AllowCommand}"
                             Content="{Binding Automation_Request_Allow, Source={x:Static strings:Strings.Instance}}"
-                            AutomationProperties.AutomationId="AutomationCard_Allow"/>
+                            AutomationProperties.AutomationId="RequestCard_Allow"/>
                 </StackPanel>
             </StackPanel>
         </Border>

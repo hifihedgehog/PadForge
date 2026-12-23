@@ -185,9 +185,9 @@ namespace PadForge.Common.Input
         /// is PadForge's own output while a program drives PadForge, while
         /// a slot's output still carries a program's mark
         /// (<see cref="MarksKept"/>), or while a device of Remote Play has a
-        /// pad here. The Allow and Don't Allow buttons ignore such a click or
-        /// key. A phone's pad can move the pointer, and must not answer for
-        /// itself.</summary>
+        /// pad here. What gives a right ignores such a click, key or turn of the
+        /// wheel (OwnOutputGuard). A phone's pad can move the pointer, and must
+        /// not answer for itself.</summary>
         internal static bool RefusesOwnOutputNow()
         {
             if (!InForce && !MarksKept && !PadForge.Services.RemotePlay.RemotePlaySessions.Shared.AnyPad) return false;

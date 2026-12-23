@@ -642,6 +642,7 @@ namespace PadForge
             }
             else if (e.Mode == PowerModes.Resume)
             {
+                Services.RemotePlay.RemotePlaySessions.Shared.Awake();
                 // Restore the window after a delay to let the GPU driver
                 // re-initialize before WPF tries to render.
                 Dispatcher.BeginInvoke(() =>

@@ -11,7 +11,7 @@ namespace PadForge.Views
 {
     /// <summary>
     /// The Extras page (#574): a catalog of the optional features and a page
-    /// for each. The catalog and the fifteen pages are panels of one scroll view,
+    /// for each. The catalog and the sixteen pages are panels of one scroll view,
     /// and this class shows one of them at a time.
     ///
     /// <para>An extra is named by its key (<see cref="Keys"/>). The key names
@@ -31,7 +31,7 @@ namespace PadForge.Views
         /// Elsewhere, On Screen, With Other Programs.</summary>
         public static readonly IReadOnlyList<string> Keys = new[]
         {
-            "WebController", "HeadTracking", "GameTelemetry", "TwitchChat",
+            "WebController", "RemotePlay", "HeadTracking", "GameTelemetry", "TwitchChat",
             "RemoteLink", "MotionServer", "GameMods",
             "Overlays", "TouchpadOverlay", "TouchController", "ScreenOverlay", "Crosshair", "Magnifier",
             "Automation", "Plugins",
@@ -55,7 +55,7 @@ namespace PadForge.Views
             // A file dropped from Explorer on the Plugins page while PadForge
             // runs with rights the shell lacks (#600 item 18, ShellDrop).
             _pluginDrop = new ShellDrop(this, DropPluginFiles, () => CurrentExtra == "Plugins");
-            IsVisibleChanged += (_, _) => { FollowDisplays(); FollowTouchController(); FollowOverlays(); };
+            IsVisibleChanged += (_, _) => { FollowDisplays(); FollowTouchController(); FollowOverlays(); FollowRemotePlay(); };
             DataContextChanged += (_, _) => FollowTouchController();
             Loaded += (_, _) => FollowWindow(Window.GetWindow(this));
             Unloaded += (_, _) => FollowWindow(null);
@@ -109,6 +109,7 @@ namespace PadForge.Views
             _pluginDrop.Follow();
             FollowTouchController();
             FollowOverlays();
+            FollowRemotePlay();
             RefreshAutomationPage();
             ExtraShown?.Invoke(this, EventArgs.Empty);
             return true;
@@ -125,8 +126,17 @@ namespace PadForge.Views
                 (DataContext as ViewModels.DashboardViewModel)?.RefreshRivaTunerStatus();
         }
 
+        /// <summary>The Remote Play page's times name today, so they are read
+        /// again when it shows and when PadForge's window is
+        /// activated.</summary>
+        private void FollowRemotePlay()
+        {
+            if (IsVisible && CurrentExtra == "RemotePlay")
+                (DataContext as ViewModels.DashboardViewModel)?.RemotePlay.Refresh();
+        }
+
         // The window the page is loaded in, whose activation the Overlays
-        // page follows.
+        // and the Remote Play page follow.
         private Window _window;
 
         private void FollowWindow(Window window)
@@ -136,7 +146,11 @@ namespace PadForge.Views
             if (window != null) window.Activated += OnWindowActivated;
         }
 
-        private void OnWindowActivated(object sender, EventArgs e) => FollowOverlays();
+        private void OnWindowActivated(object sender, EventArgs e)
+        {
+            FollowOverlays();
+            FollowRemotePlay();
+        }
 
         private void Tile_OpenRequested(object sender, RoutedEventArgs e)
         {
@@ -294,9 +308,10 @@ namespace PadForge.Views
                 s.Common_Remove);
         }
 
-        /// <summary>New Pad opens its starters under it, as an assistant
-        /// row's menu opens (AssistantMenu_Click).</summary>
-        private void TouchControllerNewPad_Click(object sender, RoutedEventArgs e)
+        /// <summary>A button whose menu opens under it: Remote Play's Pause,
+        /// the Touch Controller's New Pad and the dots of an assistant's
+        /// row.</summary>
+        private void MenuButton_Click(object sender, RoutedEventArgs e)
         {
             if (sender is not FrameworkElement button || button.ContextMenu is not { } menu) return;
             menu.PlacementTarget = button;
@@ -406,16 +421,6 @@ namespace PadForge.Views
         {
             if (CurrentExtra == "Automation" && DataContext is ViewModels.DashboardViewModel vm)
                 _ = vm.RefreshAssistantRowsAsync();
-        }
-
-        /// <summary>A row's menu button opens its menu under it.</summary>
-        private void AssistantMenu_Click(object sender, RoutedEventArgs e)
-        {
-            if (sender is not FrameworkElement button || button.ContextMenu is not { } menu) return;
-            menu.PlacementTarget = button;
-            menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
-            menu.DataContext = button.DataContext;
-            menu.IsOpen = true;
         }
 
         // ── Plugins (#600) ──

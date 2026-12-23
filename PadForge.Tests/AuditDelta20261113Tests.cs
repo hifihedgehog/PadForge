@@ -1358,14 +1358,17 @@ namespace PadForge.Tests
             Assert.Contains(footReset, foot.ElementsAfterSelf());
             Assert.Null(At(foot, "TabIndex"));
             Assert.Null(At(footReset, "TabIndex"));
-            // Three Removes stand with no Reset All: an allowed program's row
-            // on Automation (#600), a Touch Controller pad's row (#599),
-            // beside its Arrange and Duplicate, and a plugin's row on the
-            // Plugins page (#597), beside its Approve. The plugin row's Remove
-            // has an id of its own, RemoveHeaderId, since its open card's foot
-            // holds the RemoveId one.
+            // Four Removes stand with no Reset All: a device's row on Remote
+            // Play, beside its permission, an allowed program's row on
+            // Automation (#600), a Touch Controller pad's row (#599), beside
+            // its Arrange and Duplicate, and a plugin's row on the Plugins page
+            // (#597), beside its Approve. The plugin row's Remove has an id of
+            // its own, RemoveHeaderId, since its open card's foot holds the
+            // RemoveId one.
             var lone = all.Except(beside).ToList();
-            Assert.Equal(2, lone.Count);
+            Assert.Equal(3, lone.Count);
+            var deviceRemove = Assert.Single(lone, r => r.Ancestors().Any(a => At(a, "Name") == "RemotePlayDevicesCard"));
+            Assert.Contains(deviceRemove.Parent.Elements(), e => At(e, "AutomationProperties.AutomationId") == "{Binding PermissionId}");
             Assert.Single(lone, r => r.Ancestors().Any(a => At(a, "Name") == "AutomationAllowedCard"));
             var padRemove = Assert.Single(lone, r => r.Ancestors().Any(a => At(a, "Name") == "TouchControllerPadsCard"));
             Assert.Contains(padRemove.Parent.Elements(), e => At(e, "AutomationProperties.AutomationId") == "{Binding DuplicateId}");

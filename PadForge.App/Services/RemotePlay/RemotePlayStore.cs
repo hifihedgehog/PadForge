@@ -39,6 +39,10 @@ namespace PadForge.Services.RemotePlay
         /// keeps.</summary>
         internal event EventHandler Changed;
 
+        /// <summary>Raised when the list was read anew, from PadForge.xml or
+        /// empty.</summary>
+        internal event EventHandler Loaded;
+
         internal IReadOnlyList<RemotePlayDevice> Devices { get { lock (_sync) return _devices.ToArray(); } }
 
         internal void Load(RemotePlayDeviceData[] data)
@@ -59,6 +63,7 @@ namespace PadForge.Services.RemotePlay
                         (d.View ?? new RemotePlayView()).Normalize()));
                 }
             }
+            Loaded?.Invoke(this, EventArgs.Empty);
         }
 
         /// <summary>What goes into PadForge.xml, or null when there is no

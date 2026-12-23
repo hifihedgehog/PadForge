@@ -83,16 +83,16 @@ namespace PadForge.Tests
 
         // ── The catalog ────────────────────────────────────────────────
 
-        /// <summary>Fifteen extras in the decided order, the last two in
+        /// <summary>Sixteen extras in the decided order, the last two in
         /// a fourth group, With Other Programs, each with the glyph its page
         /// wears.</summary>
         [Fact]
-        public void TheCatalog_HasFifteenExtras_TheLastTwoInAFourthGroup()
+        public void TheCatalog_HasSixteenExtras_TheLastTwoInAFourthGroup()
         {
-            Assert.Equal(15, DashboardViewModel.ExtrasCount);
+            Assert.Equal(16, DashboardViewModel.ExtrasCount);
             Assert.Equal(new[]
             {
-                "WebController", "HeadTracking", "GameTelemetry", "TwitchChat",
+                "WebController", "RemotePlay", "HeadTracking", "GameTelemetry", "TwitchChat",
                 "RemoteLink", "MotionServer", "GameMods",
                 "Overlays", "TouchpadOverlay", "TouchController", "ScreenOverlay", "Crosshair", "Magnifier",
                 "Automation", "Plugins",
@@ -801,14 +801,15 @@ namespace PadForge.Tests
         }
 
         /// <summary>The window hands the page the host, and the card the
-        /// page's own list of questions, so the two answer the same
-        /// questions. The card closes with the window.</summary>
+        /// list of every question, the page's own items among them, so the
+        /// two answer the same questions. The card closes with the
+        /// window.</summary>
         [Fact]
-        public void TheWindow_GivesThePageAndTheCardOneListOfQuestions()
+        public void TheWindow_GivesTheCardEveryQuestion_ThePagesOwnAmongThem()
         {
             string automation = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.Automation.cs");
             Assert.Contains("_viewModel.Dashboard.AttachAutomation(_automation, Dispatcher);", automation);
-            Assert.Contains("_requestCard = new Views.RequestCard(_viewModel.Dashboard.AutomationRequests,", automation);
+            Assert.Contains("_requestCard = new Views.RequestCard(_viewModel.Dashboard.Requests,", automation);
             Assert.Contains("_automation.Clients.Changed += (s, e) => Dispatcher.BeginInvoke(new Action(ShowAutomationState));", automation);
             string window = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs");
             int dispose = window.IndexOf("_automation?.Dispose();", StringComparison.Ordinal);

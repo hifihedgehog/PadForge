@@ -8,7 +8,7 @@ using PadForge.Resources.Strings;
 namespace PadForge.ViewModels
 {
     /// <summary>
-    /// ViewModel of the Home page and of the fifteen Extras pages (#574). Home
+    /// ViewModel of the Home page and of the sixteen Extras pages (#574). Home
     /// shows the engine's state, a card for each virtual controller slot,
     /// the offer for a device not in use and the extras that are on. The
     /// Extras pages hold the settings of the optional features. It keeps
@@ -45,6 +45,7 @@ namespace PadForge.ViewModels
             foreach (var crosshair in Crosshairs) crosshair.RefreshText();
             Magnifier.RefreshText();
             _touchControllerPage?.RefreshText();
+            _remotePlay?.RefreshText();
             // The Overlays page's Output choices (#623).
             OnPropertyChanged(nameof(OverlayOutputNames));
             // The runtime picker's System Default row kept the previous

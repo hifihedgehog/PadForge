@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Sockets;
 using PadForge.Common.Crosshairs;
 using PadForge.Engine;
 using PadForge.Engine.RemotePlay.Media;
@@ -45,6 +46,11 @@ namespace PadForge.Services.RemotePlay
             _watch = watch ?? Watch;
             _sound = new PcSound(sound);
         }
+
+        /// <summary>Raised with the picture's port when another program or
+        /// Windows holds it, and with 0 once a port opened. On the thread that
+        /// answers the browser, with no lock held.</summary>
+        internal event Action<int> PortHeld;
 
         /// <summary>What a viewer can pick from now, by number.</summary>
         internal IReadOnlyList<RemotePlayDisplay> Displays() => _displays();
@@ -115,16 +121,20 @@ namespace PadForge.Services.RemotePlay
             local = new IPEndPoint(HostAddress.For(local.Address), local.Port);
             RtcSocket port = null;
             RtcPeer peer = null;
+            int? held = null;
             try
             {
-                port = Open(local);
+                port = Open(local, out bool made);
+                if (made) held = 0;
                 peer = RtcPeer.Make(port, _identity.Value, offer);
             }
             catch (Exception e)
             {
                 // Another program has the port, or the offer is a strange one.
+                if (port == null && e is SocketException { SocketErrorCode: SocketError.AddressAlreadyInUse or SocketError.AccessDenied }) held = local.Port;
                 SdlDiagLog.WriteLine($"REMOTE PLAY network: {local}: {e.Message}");
             }
+            if (held != null) PortHeld?.Invoke(held.Value);
             if (peer == null)
             {
                 if (port != null) Close(local);
@@ -148,11 +158,12 @@ namespace PadForge.Services.RemotePlay
         }
 
         /// <summary>The port on that address, for one more viewer.</summary>
-        private RtcSocket Open(IPEndPoint local)
+        private RtcSocket Open(IPEndPoint local, out bool made)
         {
             lock (_gate)
             {
                 var (socket, viewers) = _ports.GetValueOrDefault(local);
+                made = socket == null;
                 socket ??= new RtcSocket(local);
                 _ports[local] = (socket, viewers + 1);
                 return socket;

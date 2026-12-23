@@ -736,6 +736,90 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>The Remote Play page off, ready, asked by two devices,
+        /// watched by two with four devices known, paused, with its port held
+        /// and without HTTPS, then the request card with a device's question,
+        /// and the catalog and Home with it on.</summary>
+        [Fact]
+        public void DrawRemotePlay()
+        {
+            Run("remoteplay", drawing =>
+            {
+                const double Board = 1440 - 264, Usual = 1100 - 264, Least = 900 - 264;
+                const string Url = "https://192.168.1.20:8080/play";
+                var clock = new TurnedClock();
+                var store = new PadForge.Services.RemotePlay.RemotePlayStore(clock);
+                var sessions = new PadForge.Services.RemotePlay.RemotePlaySessions(store, clock) { On = true };
+                PadForge.Services.RemotePlay.RemotePlayLine Ask(string name, string from, bool known = true, string peer = null)
+                    => sessions.Ask(new PadForge.Services.RemotePlay.RemotePlayAsk(name, from, known && peer == null ? PadForge.Services.Automation.Web.WebSecrets.New() : null, peer));
+                PadForge.Services.RemotePlay.RemotePlayEntry Last() => sessions.Entries[^1];
+
+                var dash = new DashboardViewModel { EnableRemotePlay = false };
+                var page = new ExtrasPage { DataContext = dash };
+                var ground = drawing.Ground(page);
+                dash.RemotePlay.Attach(sessions, action => action(), () => clock.Now);
+                drawing.Picture(ground, "remoteplay-off.png", Board, 760, () => page.Show("RemotePlay"));
+
+                dash.EngineStateKey = "Running";
+                dash.EnableRemotePlay = true;
+                dash.RemotePlay.ShowAddress(Url, null, true);
+                drawing.Picture(ground, "remoteplay-ready.png", Board, 760);
+                var more = (Expander)page.FindName("RemotePlayMore");
+                dash.RemotePlay.ShowAddress("http://192.168.1.20:8080/play", null, false);
+                drawing.Picture(ground, "remoteplay-no-https.png", Board, 900, () => more.IsExpanded = true);
+                more.IsExpanded = false;
+                dash.RemotePlay.ShowAddress(Url, null, true);
+                dash.RemotePlay.ShowHeldPort(dash.WebControllerPort);
+                drawing.Picture(ground, "remoteplay-port-held.png", Board, 760);
+                dash.RemotePlay.ShowHeldPort(0);
+
+                // A phone whose answer can be kept, and a browser that brings
+                // no key.
+                Ask("Sam (Pixel 8)", "192.168.1.31");
+                Ask("iPad", "192.168.1.44", known: false);
+                drawing.Picture(ground, "remoteplay-asks.png", Board, 1000);
+                drawing.Picture(ground, "remoteplay-asks-900.png", Least, 1300);
+                drawing.PictureWindow(new RequestCard(dash.Requests, null, () => clock.Now.AddSeconds(8)), "remoteplay-card.png");
+                dash.RemotePlay.Waiting[0].DenyCommand.Execute(null);
+                drawing.PictureWindow(new RequestCard(dash.Requests, null, () => clock.Now.AddSeconds(8)), "remoteplay-card-no-key.png");
+                dash.RemotePlay.Waiting[0].DenyCommand.Execute(null);
+
+                // The devices the user decided for: one that never watched
+                // since, one that watched days ago, a linked PC and a blocked one.
+                void Kept(string name, string from, string peer = null)
+                {
+                    clock.Turn(TimeSpan.FromHours(1));
+                    Ask(name, from, peer: peer);
+                    sessions.Answer(Last().Id, true, true);
+                    sessions.Stop(Last().Id);
+                }
+                Kept("Steam Deck", "192.168.1.52");
+                clock.Turn(TimeSpan.FromDays(3));
+                Kept("Living Room PC", "192.168.1.60", "3F9A11C08B2E7D4455AA3F9A11C08B2E7D4455AA3F9A11C08B2E7D4455AA3F9A");
+                Kept("Galaxy S24", "192.168.1.71");
+                sessions.SetPermission(store.Devices[^1].Id, PadForge.Services.RemotePlay.RemotePlayPermission.Never);
+                clock.Turn(TimeSpan.FromHours(1));
+                Ask("Sam (Pixel 8)", "192.168.1.31");
+                sessions.Answer(Last().Id, true, true);
+                clock.Turn(TimeSpan.FromMinutes(7));
+                var tablet = Ask("iPad", "192.168.1.44", known: false);
+                sessions.Answer(Last().Id, true, false);
+                sessions.Lost(tablet);
+                drawing.Picture(ground, "remoteplay-watched.png", Board, 1320);
+                drawing.Picture(ground, "remoteplay-watched-1100.png", Usual, 1320);
+                drawing.Picture(ground, "remoteplay-watched-900.png", Least, 1500);
+
+                drawing.Picture(ground, "remoteplay-catalog.png", Board, 1180, () => page.Show(null));
+                // Home lists the extras in use once there is a controller.
+                dash.SlotSummaries.Add(new SlotSummary(0) { SlotNumber = 1 });
+                var home = new HomePage { DataContext = dash };
+                drawing.Picture(drawing.Ground(home), "remoteplay-home.png", Board, 900);
+
+                sessions.Pause(TimeSpan.FromHours(4));
+                drawing.Picture(ground, "remoteplay-paused.png", Board, 1100, () => page.Show("RemotePlay"));
+            });
+        }
+
         /// <summary>Get Profiles on each tab, drawn from a window shown off
         /// every screen and never activated: a window has no picture until it
         /// is shown. Community stays cold, since its other states reach the

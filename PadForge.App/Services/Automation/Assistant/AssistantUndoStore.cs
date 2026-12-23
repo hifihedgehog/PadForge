@@ -82,15 +82,17 @@ namespace PadForge.Services.Automation
         /// <summary>What putting a state back would turn on that listens on
         /// the network and is off now (#600), by the names the question card
         /// gives: the extras the setup in force holds
-        /// (<see cref="AssistantScan.NetworkStarts"/>), Remote Link, and
-        /// Switch Profiles by Game while a profile it would put in force turns
-        /// one on. Empty when it turns on none. Interface thread.</summary>
+        /// (<see cref="AssistantScan.NetworkStarts"/>), Remote Link, Remote
+        /// Play, and Switch Profiles by Game while a profile it would put in
+        /// force turns one on. Empty when it turns on none. Interface
+        /// thread.</summary>
         internal static IReadOnlyList<string> NetworkStarts(AssistantUndoState state, MainViewModel vm)
         {
             var names = AssistantScan.NetworkStarts((ProfileData)state.Profile, vm.Dashboard);
             var app = (AppSettingsData)state.AppSettings;
             if (app == null) return names;
             if (app.EnableRemoteLink && !vm.Dashboard.EnableRemoteLink) names.Add(Strings.Instance.Dashboard_RemoteLink);
+            if (app.EnableRemotePlay && !vm.Dashboard.EnableRemotePlay) names.Add(Strings.Instance.Extras_RemotePlay_Title);
             if (app.EnableAutoProfileSwitching && !vm.Settings.EnableAutoProfileSwitching
                 && AssistantScan.NetworkLines(nameof(SettingsViewModel.EnableAutoProfileSwitching), vm.Settings, vm) is { Count: > 0 })
                 names.Add(Strings.Instance.Profiles_AutoSwitch);

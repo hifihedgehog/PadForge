@@ -896,6 +896,28 @@ namespace PadForge.Tests
             Assert.Equal(0, late.Pauses);
         }
 
+        /// <summary>A pause that ends while the PC sleeps ends when it wakes,
+        /// since no timer runs meanwhile. One that goes on is left
+        /// alone.</summary>
+        [Fact]
+        public void APauseThatEndsInTheSleep_EndsWithIt()
+        {
+            var rig = new Rig();
+            rig.Sessions.Pause(TimeSpan.FromHours(4));
+            rig.Clock.Set(TimeSpan.FromHours(3));
+            rig.Sessions.Awake();
+            Assert.NotNull(rig.Sessions.PausedUntil);
+            Assert.Equal((1, 1), (rig.Pauses, rig.Clock.Timers));
+            rig.Clock.Set(TimeSpan.FromHours(1));
+            rig.Sessions.Awake();
+            Assert.Null(rig.Sessions.PausedUntil);
+            Assert.Equal((2, 0), (rig.Pauses, rig.Clock.Timers));
+            rig.Sessions.Awake();
+            Assert.Equal(2, rig.Pauses);
+            string app = OffLimitsSource.Read("PadForge.App/App.xaml.cs");
+            Assert.Contains("RemotePlaySessions.Shared.Awake();", app[app.IndexOf("e.Mode == PowerModes.Resume", StringComparison.Ordinal)..]);
+        }
+
         /// <summary>A pause longer than one timer may run still ends on
         /// time.</summary>
         [Fact]

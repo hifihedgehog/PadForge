@@ -26,7 +26,16 @@ namespace PadForge.Services
 
         /// <summary>Remote Play's page, picture and sound. Making them opens
         /// nothing.</summary>
-        private RemotePlayWeb Play => _play ??= new RemotePlayWeb(PlaySessions);
+        private RemotePlayWeb Play
+        {
+            get
+            {
+                if (_play != null) return _play;
+                _play = new RemotePlayWeb(PlaySessions);
+                _play.Host.PortHeld += port => _dispatcher.BeginInvoke(() => _mainVm.Dashboard.RemotePlay.ShowHeldPort(port));
+                return _play;
+            }
+        }
 
         /// <summary>Whether Remote Play runs: its switch is on and the engine
         /// runs, whose devices its pads are.</summary>
@@ -53,6 +62,14 @@ namespace PadForge.Services
         {
             int port = WebPort;
             _playFirewallRun = _playFirewallRun.ContinueWith(_ => PlayFirewall(port), TaskScheduler.Default);
+        }
+
+        /// <summary>Remote Play's page in the program shows where a device
+        /// opens it, or why nothing is served.</summary>
+        private void ShowPlayAddress(WebControllerServer server, string why)
+        {
+            bool served = server is { IsRunning: true } && server.Pages.HasFlag(ServedPages.Play);
+            _mainVm.Dashboard.RemotePlay.ShowAddress(served ? server.Url + RemotePlayWeb.RoutePath : null, why, served && server.IsHttps);
         }
 
         /// <summary>Lets linked PCs ask to watch this one. While Remote Play is

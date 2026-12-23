@@ -117,12 +117,12 @@ namespace PadForge.Tests
             }
             // The 43 reset buttons of the cards, and the two beside the
             // switches of Head Tracking and Overlays, on the pages of the ten
-            // extras that were cards. The five added since (#585, #597, #599) have
-            // their own. The two device overlays (#597) brought the Overlays
+            // extras that were cards. The six added since (#585, #597, #599,
+            // Remote Play) have their own. The two device overlays (#597) brought the Overlays
             // page two more, the controllers on or off overlay (#600 item
             // 42) one, and the unmapped device overlay, its kinds, the
             // Duration and the Output (#623) four.
-            Assert.Equal(52, PadForge.Views.ExtrasPage.Keys.Where(k => k is not ("TouchController" or "Crosshair" or "Magnifier" or "Automation" or "Plugins"))
+            Assert.Equal(52, PadForge.Views.ExtrasPage.Keys.Where(k => k is not ("RemotePlay" or "TouchController" or "Crosshair" or "Magnifier" or "Automation" or "Plugins"))
                 .Sum(k => Count(PageOf(k), "<reset:SettingResetButton ")));
             Assert.Equal(11, Count(PageOf("Overlays"), "<reset:SettingResetButton "));
             foreach (string id in new[]
@@ -147,6 +147,10 @@ namespace PadForge.Tests
                         "{Binding Extras_WebController_Step1,", "{Binding WebControllerPhones}" },
                 new[] { "{Binding WebControllerPort,", "{Binding EnableWebControllerPlainHttp}", "{Binding WebControllerPlainHttpLocalOnly}",
                         "{Binding WebControllerPlainHttpPort,", "WebControllerAccessCodeBox", "NewWebAccessCodeButton", "{Binding WebControllerPlainQr}" } },
+            new object[] { "RemotePlay", "Extras_More_RemotePlay",
+                new[] { "{Binding RemotePlay.StatusLine}", "{Binding RemotePlay.Waiting}", "{Binding RemotePlay.Watching}", "{Binding RemotePlay.Qr}",
+                        "{Binding Extras_RemotePlay_Step3,", "{Binding RemotePlay.IsWithoutHttps,", "{Binding RemotePlay.Devices}" },
+                new[] { "{Binding WebControllerPort,", "{Binding Extras_RemotePlay_PortNote," } },
             new object[] { "RemoteLink", "Extras_More_RemoteLink",
                 new[] { "{Binding RemoteLinkStatus}", "{Binding RemoteLink.TrustedPeers}", "{Binding RemoteLink.NearbyUnpaired}",
                         "{Binding RemoteLinkMyCode,", "{Binding RemoteLinkNatWarning}" },
@@ -230,6 +234,7 @@ namespace PadForge.Tests
         /// every box and picker stands in a row.</summary>
         [Theory]
         [InlineData("WebController", 230)]
+        [InlineData("RemotePlay", 260)]
         [InlineData("HeadTracking", 300)]
         [InlineData("GameTelemetry", 260)]
         [InlineData("TwitchChat", 200)]
@@ -323,6 +328,7 @@ namespace PadForge.Tests
         /// switch for each overlay and none of its own.</summary>
         [Theory]
         [InlineData("WebController", "EnableWebController", "CommandParameter=\"EnableWebController\"")]
+        [InlineData("RemotePlay", "EnableRemotePlay", "CommandParameter=\"EnableRemotePlay\"")]
         [InlineData("RemoteLink", "EnableRemoteLink", "CommandParameter=\"EnableRemoteLink\"")]
         [InlineData("HeadTracking", "HeadTrackingAnyEnabled", "Command=\"{Binding ResetHeadTrackingSourcesCommand}\"")]
         [InlineData("MotionServer", "EnableDsuMotionServer", "CommandParameter=\"EnableDsuMotionServer\"")]
@@ -436,10 +442,11 @@ namespace PadForge.Tests
                 headings.Select(h => Regex.Match((string)h.Attribute("Text"), @"\{Binding (\w+),").Groups[1].Value));
             Assert.All(headings, h => Assert.Equal("0,26,0,12", (string)h.Attribute("Margin")));
             var grids = parts.Where(e => e.Name.LocalName == "TileGridPanel").ToList();
+            // More Ways to Play took Remote Play beside the Web Controller.
             // On Screen took Crosshair and Magnifier after the board's three
             // (#585) and Touch Controller beside Touchpad Overlay (#599), and With
             // Other Programs holds Automation and Plugins (#597).
-            Assert.Equal(new[] { 4, 3, 6, 2 }, grids.Select(g => g.Elements().Count()));
+            Assert.Equal(new[] { 5, 3, 6, 2 }, grids.Select(g => g.Elements().Count()));
             // Tiles at least 240 wide, 14 apart, sharing their row's whole
             // width, and two and two where four do not fit one row.
             Assert.All(grids, g =>
@@ -452,10 +459,11 @@ namespace PadForge.Tests
             for (int i = 0; i < 4; i++) Assert.Same(grids[i], headings[i].ElementsAfterSelf().First());
             var tiles = grids.SelectMany(g => g.Elements()).ToList();
             Assert.Equal(PadForge.Views.ExtrasPage.Keys, tiles.Select(t => (string)t.Attribute("Key")));
-            // Show QR on the Web Controller's tile alone, in Home's words.
-            var web = Named(doc, "WebControllerTile");
-            Assert.Equal("{Binding Home_ShowQr, Source={x:Static strings:Strings.Instance}}", (string)web.Attribute("ActionText"));
-            Assert.All(tiles.Where(t => t != web), t => Assert.Null(t.Attribute("ActionText")));
+            // Show QR, in Home's words, on the two tiles whose page has a
+            // code: the Web Controller's and Remote Play's.
+            var coded = new[] { Named(doc, "WebControllerTile"), Named(doc, "RemotePlayTile") };
+            Assert.All(coded, t => Assert.Equal("{Binding Home_ShowQr, Source={x:Static strings:Strings.Instance}}", (string)t.Attribute("ActionText")));
+            Assert.All(tiles.Except(coded), t => Assert.Null(t.Attribute("ActionText")));
         }
 
         /// <summary>Every page in the one frame its board draws: the way

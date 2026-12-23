@@ -9,10 +9,12 @@ using System.Security.Principal;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using System.Xml.Linq;
 using InputManager = PadForge.Common.Input.InputManager;
 using Keyboard = System.Windows.Input.Keyboard;
 using MouseButton = System.Windows.Input.MouseButton;
 using MouseButtonEventArgs = System.Windows.Input.MouseButtonEventArgs;
+using MouseWheelEventArgs = System.Windows.Input.MouseWheelEventArgs;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using InputEventArgs = System.Windows.Input.InputEventArgs;
 using System.Windows.Threading;
@@ -247,18 +249,49 @@ namespace PadForge.Tests
             KeyEventArgs Space() => new(Keyboard.PrimaryDevice, new FakePresentationSource(), 0, System.Windows.Input.Key.Space)
             { RoutedEvent = System.Windows.UIElement.PreviewKeyDownEvent };
 
+            MouseWheelEventArgs Turn() => new(System.Windows.Input.Mouse.PrimaryDevice, 0, 120)
+            { RoutedEvent = System.Windows.UIElement.PreviewMouseWheelEvent };
+
             ProgramInputGate.ExtraInfoSeam = () => PadForge.Engine.Common.InputHookManager.OutputTag;
             Assert.True(Raised(Press()));
             Assert.True(Raised(Release()));
             Assert.True(Raised(Space()));
-            // The user's own click and key go through.
+            Assert.True(Raised(Turn()));
+            // The user's own click, key and wheel go through.
             ProgramInputGate.ExtraInfoSeam = () => IntPtr.Zero;
             Assert.False(Raised(Press()));
             Assert.False(Raised(Space()));
+            Assert.False(Raised(Turn()));
             // With no program driving PadForge its own output is not held.
             windows.InForce = false;
             ProgramInputGate.ExtraInfoSeam = () => PadForge.Engine.Common.InputHookManager.OutputTag;
             Assert.False(Raised(Press()));
+        });
+
+        /// <summary>A drop-down's list opens in a window of its own. A click
+        /// in it is the drop-down's too, so the guard on it hears it.</summary>
+        [Fact]
+        public void ADropDownsList_IsGuardedWithIt() => OnSta(() =>
+        {
+            using var windows = new Windows();
+            var box = new ComboBox();
+            OwnOutputGuard.SetRefuses(box, true);
+            // Its template comes with its start.
+            box.BeginInit();
+            box.EndInit();
+            box.ApplyTemplate();
+            var list = ((System.Windows.Controls.Primitives.Popup)box.Template.FindName("PART_Popup", box)).Child;
+            bool Taken()
+            {
+                var e = new MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0, MouseButton.Left)
+                { RoutedEvent = System.Windows.UIElement.PreviewMouseUpEvent };
+                list.RaiseEvent(e);
+                return e.Handled;
+            }
+            ProgramInputGate.ExtraInfoSeam = () => PadForge.Engine.Common.InputHookManager.OutputTag;
+            Assert.True(Taken());
+            ProgramInputGate.ExtraInfoSeam = () => IntPtr.Zero;
+            Assert.False(Taken());
         });
 
         private sealed class FakePresentationSource : System.Windows.PresentationSource
@@ -269,13 +302,26 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void TheCardAndThePage_PutTheGuardOnEveryAnswerButton()
+        public void TheCardAndThePages_PutTheGuardOnWhatGivesARight()
         {
-            string card = OffLimitsSource.Read("PadForge.App/Views/RequestCard.xaml");
-            Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(card, "OwnOutputGuard.Refuses=\"True\"").Count);
-            string page = OffLimitsSource.Read("PadForge.App/Views/ExtrasPage.xaml");
-            Assert.Contains("Command=\"{Binding DenyCommand}\" common:OwnOutputGuard.Refuses=\"True\"", page);
-            Assert.Contains("Command=\"{Binding AllowCommand}\" Margin=\"10,0,0,0\" common:OwnOutputGuard.Refuses=\"True\"", page);
+            // Each control with the guard, by its name, its id or its command.
+            static string[] Guarded(string xaml) => XDocument.Parse(xaml).Descendants()
+                .Where(e => e.Attributes().Any(a => a.Name.LocalName == "OwnOutputGuard.Refuses" && a.Value == "True"))
+                .Select(e => e.Name.LocalName + " " + (e.Attributes().FirstOrDefault(a => a.Name.LocalName is "Name")
+                    ?? e.Attributes().First(a => a.Name.LocalName is "AutomationProperties.AutomationId")).Value)
+                .ToArray();
+
+            Assert.Equal(new[] { "CheckBox RememberBox", "Button DenyButton", "Button AllowButton" },
+                Guarded(OffLimitsSource.Read("PadForge.App/Views/RequestCard.xaml")));
+            // Remote Play's page: the end of a pause, the answers and their
+            // box, what a device may do, and Remove, after which it may ask
+            // again. Then Automation's answers.
+            Assert.Equal(new[]
+            {
+                "Button RemotePlay_Resume", "CheckBox {Binding RememberId}", "Button {Binding DenyId}", "Button {Binding AllowId}",
+                "ComboBox {Binding PermissionId}", "Button {Binding RemoveId}",
+                "Button {Binding DenyId}", "Button {Binding AllowId}",
+            }, Guarded(OffLimitsSource.Read("PadForge.App/Views/ExtrasPage.xaml")));
         }
 
         // ── 3. Standing in for PadForge ──

@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media;
 using System.Windows.Threading;
 using PadForge.Resources.Strings;
 using PadForge.Services.Automation;
@@ -15,12 +16,12 @@ namespace PadForge.Views
 {
     /// <summary>
     /// The request card (#600): asks the user to allow or refuse what a
-    /// program asked, above other windows, without taking the focus. It shows
-    /// the oldest question that waits, "1 of 3" while several do, and the
-    /// time left, and moves on as each ends. The questions are the Automation
-    /// page's own list (DashboardViewModel.AutomationRequests), so an answer
-    /// on the page closes the card's question and an answer here takes it
-    /// off the page.
+    /// program or another device asked, above other windows, without taking the
+    /// focus. It shows the oldest question that waits, "1 of 3" while several
+    /// do, and the time left, and moves on as each ends. The questions are the
+    /// ones the Automation page and the Remote Play page list
+    /// (DashboardViewModel.Requests), so an answer on a page closes the card's
+    /// question and an answer here takes it off the page.
     ///
     /// <para>The window recipe is the On-Screen Keyboard's: never activated,
     /// a tool window, and clicks taken. It has no owner, so it neither raises
@@ -32,7 +33,8 @@ namespace PadForge.Views
     /// what was there could answer a question nobody has read. A press counts
     /// only once the question has stood for the user's double-click time, and
     /// as long after the press before it, which is Chromium's rule for its
-    /// own prompts (DefaultInputProtectionPolicy).</para>
+    /// own prompts (DefaultInputProtectionPolicy). A press that counts on the
+    /// box beside the answers holds none of them up.</para>
     /// </summary>
     public partial class RequestCard : Window
     {
@@ -99,8 +101,8 @@ namespace PadForge.Views
         private readonly Func<DateTimeOffset> _now;
         private readonly DispatcherTimer _clock;
         private bool _closed;
-        /// <summary>When the question came up, or the last press on the card,
-        /// whichever is later.</summary>
+        /// <summary>When the question came up, or the last press on the card
+        /// but for one that turned the box, whichever is later.</summary>
         private DateTimeOffset _since;
         /// <summary>The question the press now down was made on. Null while
         /// none is down, and for a press that came too early.</summary>
@@ -178,9 +180,9 @@ namespace PadForge.Views
             base.OnPreviewMouseDown(e);
             var now = _now();
             var stood = now - _since;
-            _since = now;
             // A clock set back meanwhile counts as long enough.
             bool early = stood >= TimeSpan.Zero && stood < Quiet;
+            if (early || e.OriginalSource is not Visual on || !RememberBox.IsAncestorOf(on)) _since = now;
             _pressedOn = early ? null : Shown;
             if (early) e.Handled = true;
         }

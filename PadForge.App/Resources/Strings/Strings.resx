@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>On Screen</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>With Other Programs</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Use a phone or tablet as a controller.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Play this PC’s games on a phone, tablet or another PC.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Look around with a head tracker or VR headset.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Map speed, pedals and gears from driving games.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Let viewers press buttons by typing in chat.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Let launchers, scripts and assistants work with PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Add devices that programs provide.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, plain HTTP, access code</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Auto-Reconnect, port, pairing identity, connect by address</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, DSX.exe stand-in</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Ports, Full Speed, Custom Formats</value></data>
@@ -506,6 +508,46 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Phones</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>No phones connected.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>A phone that connects shows here and on the Devices page, where you assign it to a controller.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>See and hear this PC on another device and play from there. Nothing to install on it.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Enable Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Off. No device can watch this PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>The engine is stopped. Devices can watch when it starts.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Starting…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Paused until {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Watching now: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Ready. Nobody is watching.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Another program or Windows holds UDP port {0}, so no picture can be sent. Choose another port under More.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 Hour</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 Hours</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 Day</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Stop All</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Stop and Block</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Watching Now</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Connect a Phone, Tablet or PC</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Put the device on the same network as this PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Scan the code with its camera, or open the address in its browser.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Press Allow on this PC when it asks.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS could not be set up, so PadForge cannot recognize a device and asks about it every time.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Devices</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Let “{0}” watch this PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>From a browser at {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>From {0}, a paired PC</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>It sees this PC’s screen, hears its sound and plays with its own controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Remember for This Device</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>From {0} since {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>From {0} since {1}. The connection dropped. It has two minutes to come back.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Watching now.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Last watched {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Has not watched yet.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Paired PC.</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Permission to Watch</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Always Allow</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Ask Every Time</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Never Allow</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play uses the web controller’s port: TCP for the page, UDP for the picture.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Your channel</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Words Viewers Can Type</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>A viewer types a word like !a, and PadForge presses what !a is mapped to on the Twitch Chat row of the Devices page. Assign that row to a controller like any device.</value></data>

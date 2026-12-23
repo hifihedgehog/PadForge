@@ -375,7 +375,7 @@ public static class W {
     # (ExtraTile.OpenIdPrefix). Its switch, which turns the extra on, is never
     # touched. ----
     if (Go 'Extras' 'Extras') {
-        foreach ($key in @('WebController', 'HeadTracking', 'GameTelemetry', 'TwitchChat', 'RemoteLink',
+        foreach ($key in @('WebController', 'RemotePlay', 'HeadTracking', 'GameTelemetry', 'TwitchChat', 'RemoteLink',
                            'MotionServer', 'GameMods', 'Overlays', 'TouchpadOverlay', 'TouchController', 'ScreenOverlay',
                            'Crosshair', 'Magnifier', 'Automation', 'Plugins')) {
             $opened = Invoke-El (Find-ByAid ('Extras_Open_' + $key))

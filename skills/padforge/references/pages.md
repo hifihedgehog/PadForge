@@ -584,6 +584,22 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - New Code Access Code: action, yours-alone, under More. `extras.action/WebController/WebControllerMore/Dashboard_WebNewAccessCode#Dashboard_WebAccessCode`
 - Copy Address: action, asks (Network), under More. `extras.action/WebController/WebControllerMore/Extras_CopyAddress`
 
+### Remote Play
+
+- Remote Play: extra, free. `extras.extra/RemotePlay/RemotePlayTile/Extras_RemotePlay_Title`
+- Enable Remote Play: switch, asks (Network). `extras/RemotePlay/RemotePlayPage/Extras_RemotePlay_Enable`
+- 1 Hour Pause: menu item, free. `extras.menuitem/RemotePlay/RemotePlayStatusCard/Extras_RemotePlay_Pause_Hour#Extras_RemotePlay_Pause`
+- 4 Hours Pause: menu item, free. `extras.menuitem/RemotePlay/RemotePlayStatusCard/Extras_RemotePlay_Pause_FourHours#Extras_RemotePlay_Pause`
+- 1 Day Pause: menu item, free. `extras.menuitem/RemotePlay/RemotePlayStatusCard/Extras_RemotePlay_Pause_Day#Extras_RemotePlay_Pause`
+- Resume: action, yours-alone. `extras.action/RemotePlay/RemotePlayStatusCard/Extras_RemotePlay_Resume`
+- Stop All: action, free. `extras.action/RemotePlay/RemotePlayStatusCard/Extras_RemotePlay_StopAll`
+- Waiting for You: card, yours-alone. `extras.card/RemotePlay/RemotePlayWaitingCard/Extras_Automation_Card_Waiting`
+- Watching Now: card, free. `extras.card/RemotePlay/RemotePlayWatchingCard/Extras_RemotePlay_Card_Watching`
+- Connect a Phone, Tablet or PC: card, free. `extras.card/RemotePlay/RemotePlayConnectCard/Extras_RemotePlay_ConnectTitle`
+- Copy Address (Connect a Phone, Tablet or PC): action, free. `extras.action/RemotePlay/RemotePlayConnectCard/Extras_CopyAddress`
+- Devices: card, yours-alone. `extras.card/RemotePlay/RemotePlayDevicesCard/Extras_RemotePlay_Card_Devices`
+- Web Controller Port: number, asks (Network), under More. `extras/RemotePlay/RemotePlayMore/Dashboard_WebControllerPort`
+
 ### Head Tracking
 
 - Head Tracking: extra, free. `extras.extra/HeadTracking/HeadTrackingTile/Dashboard_HeadTracking`

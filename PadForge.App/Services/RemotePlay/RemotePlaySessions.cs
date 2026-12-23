@@ -241,9 +241,11 @@ namespace PadForge.Services.RemotePlay
         internal void End() => _ = _ended.CancelAsync();
     }
 
-    /// <summary>A session as the interface lists it.</summary>
+    /// <summary>A session as the interface lists it. A linked PC has its
+    /// fingerprint, and its name in the list of paired PCs for an
+    /// address.</summary>
     internal sealed record RemotePlayEntry(int Id, string DeviceId, string Name, string Address, RemotePlayState State,
-        bool CanRemember, DateTimeOffset Asked, DateTimeOffset QuestionEnds, DateTimeOffset? Started);
+        bool CanRemember, DateTimeOffset Asked, DateTimeOffset QuestionEnds, DateTimeOffset? Started, string Peer = null);
 
     /// <summary>
     /// Who watches this PC, who waits for the user's answer, and whether
@@ -368,7 +370,7 @@ namespace PadForge.Services.RemotePlay
                 {
                     var made = _time.GetUtcNow() - Now;
                     return _sessions.Select(s => new RemotePlayEntry(s.Id, s.DeviceId, s.Name, s.Address, s.State,
-                        CanKeep(s), s.Asked, made + s.QuestionEnds, s.Started)).ToArray();
+                        CanKeep(s), s.Asked, made + s.QuestionEnds, s.Started, s.Peer)).ToArray();
                 }
             }
         }
@@ -723,6 +725,10 @@ namespace PadForge.Services.RemotePlay
             if (until != null) StopAll(RemotePlayEnd.Paused, left);
             PauseChanged?.Invoke(this, EventArgs.Empty);
         }
+
+        /// <summary>The PC woke up. A timer does not count the sleep, so a
+        /// pause that ended meanwhile ends now.</summary>
+        internal void Awake() => PauseDue();
 
         private void PauseDue()
         {

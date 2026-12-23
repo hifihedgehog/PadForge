@@ -22,7 +22,7 @@
          binding, its AutomationId, its reset button and its tooltip. The
          paragraphs the boards drop are the tooltips of what they explain.
          The data context is DashboardViewModel, Home's too.
-         ExtrasPage.xaml.cs shows one of the fifteen panels at a time. -->
+         ExtrasPage.xaml.cs shows one of the sixteen panels at a time. -->
     <UserControl.Resources>
 
         <!-- Hover glow sweep (#175): stock-chrome classes bloom in the same
@@ -421,6 +421,14 @@
                                         IsOn="{Binding EnableWebController}"
                                         SwitchReach="Asks" SwitchWhy="Network"
                                         Status="{Binding WebControllerStatus}"/>
+                    <controls:ExtraTile x:Name="RemotePlayTile" Key="RemotePlay" Glyph="&#xEA6C;"
+                                        Title="{Binding Extras_RemotePlay_Title, Source={x:Static strings:Strings.Instance}}"
+                                        Line="{Binding Extras_Tile_RemotePlay, Source={x:Static strings:Strings.Instance}}"
+                                        SwitchLabel="{Binding Extras_RemotePlay_Enable, Source={x:Static strings:Strings.Instance}}"
+                                        ActionText="{Binding Home_ShowQr, Source={x:Static strings:Strings.Instance}}"
+                                        IsOn="{Binding EnableRemotePlay}"
+                                        SwitchReach="Asks" SwitchWhy="Network"
+                                        Status="{Binding RemotePlay.StatusLine}"/>
                     <controls:ExtraTile x:Name="HeadTrackingTile" Key="HeadTracking" Glyph="&#xE77B;"
                                         Title="{Binding Dashboard_HeadTracking, Source={x:Static strings:Strings.Instance}}"
                                         Line="{Binding Extras_Tile_HeadTracking, Source={x:Static strings:Strings.Instance}}"
@@ -786,6 +794,303 @@
                                            AutomationProperties.Name="{Binding WebControllerPlainUrl, TargetNullValue='', FallbackValue=''}"/>
                                 </Border>
                             </StackPanel>
+                        </StackPanel>
+                    </controls:MoreRow>
+                </controls:FoldList>
+            </StackPanel>
+
+            <!-- ═══ Remote Play ═══
+                 This PC's screen and sound on another device, which plays
+                 from there. The status card says whether a device can watch
+                 and who does, with Pause and Stop All. Under it: who asks,
+                 while one does, who watches, while one does, how a device
+                 connects, and what the user decided for each device. More
+                 holds the port, which is the web controller's too. What
+                 gives a right is the user's alone and refuses PadForge's own
+                 keys and clicks while a pad of Remote Play is in use: that
+                 device must not let itself in for good. -->
+            <StackPanel x:Name="RemotePlayPage" Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource ExtrasCrumb}" Click="Back_Click"
+                            AutomationProperties.AutomationId="Extras_Back_RemotePlay"
+                            Content="{Binding Extras_Title, Source={x:Static strings:Strings.Instance}}"/>
+                    <TextBlock Text="/" Style="{StaticResource ExtrasCrumbText}" Margin="4,0,4,0"/>
+                    <TextBlock Text="{Binding Extras_RemotePlay_Title, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtrasCrumbText}"/>
+                </StackPanel>
+                <controls:HeadRowPanel LeadingMinWidth="328" Gap="12" Margin="0,10,0,0">
+                    <Grid Margin="0,0,14,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <controls:ExtraBadge Glyph="&#xEA6C;" IsOn="{Binding EnableRemotePlay}"/>
+                        <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="RemotePlayTitle" AutomationProperties.HeadingLevel="Level1" Text="{Binding Extras_RemotePlay_Title, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraTitle}"/>
+                            <TextBlock Text="{Binding Extras_RemotePlay_Description, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraLine}"/>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel common:Reach.Class="Asks" common:Reach.Why="Network" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                        <CheckBox Style="{StaticResource SwitchCheckBox}" controls:SwitchLook.ShowState="True"
+                                  AutomationProperties.AutomationId="RemotePlay_Enable"
+                                  Content="{Binding Extras_RemotePlay_Enable, Source={x:Static strings:Strings.Instance}}"
+                                  IsChecked="{Binding EnableRemotePlay}"/>
+                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="EnableRemotePlay" SettingLabel="{Binding Extras_RemotePlay_Enable, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_EnableRemotePlay_62401" Margin="14,0,0,0"/>
+                    </StackPanel>
+                </controls:HeadRowPanel>
+
+                <!-- Ready = flame: a device can watch now. The line says what
+                     keeps devices away, or who watches. The buttons go under
+                     it where the card is narrow. -->
+                <Border x:Name="RemotePlayStatusCard" Style="{StaticResource ExtraStatusCard}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <controls:StatusFlame IsOn="{Binding EnableRemotePlay}" IsLive="{Binding RemotePlay.IsReady}"
+                                              VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <controls:FlexLinePanel Grid.Column="1" Gap="10" LineGap="10">
+                            <TextBlock controls:FlexLinePanel.Basis="260" controls:FlexLinePanel.Grow="1"
+                                       common:LiveText.Polite="True" Text="{Binding RemotePlay.StatusLine}"
+                                       AutomationProperties.AutomationId="RemotePlay_Status"
+                                       Style="{StaticResource ExtraStatusText}" VerticalAlignment="Center"/>
+                            <!-- For how long: its menu. -->
+                            <Button Style="{StaticResource ExtraButton}" DataContext="{Binding RemotePlay}" Click="MenuButton_Click"
+                                    Visibility="{Binding CanPause, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    AutomationProperties.AutomationId="RemotePlay_Pause"
+                                    AutomationProperties.Name="{Binding Extras_RemotePlay_Pause, Source={x:Static strings:Strings.Instance}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Extras_RemotePlay_Pause, Source={x:Static strings:Strings.Instance}}"/>
+                                    <Path FlowDirection="LeftToRight" Data="M0,0 L5,5 L10,0" Width="10" Height="6" Stretch="Fill"
+                                          Stroke="{DynamicResource TextFillColorSecondaryBrush}" StrokeThickness="1.4"
+                                          VerticalAlignment="Center" Margin="8,2,0,0"/>
+                                </StackPanel>
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="{Binding Extras_RemotePlay_Pause_Hour, Source={x:Static strings:Strings.Instance}}" Command="{Binding PauseCommand}" CommandParameter="1"
+                                                  AutomationProperties.AutomationId="RemotePlay_Pause_1"/>
+                                        <MenuItem Header="{Binding Extras_RemotePlay_Pause_FourHours, Source={x:Static strings:Strings.Instance}}" Command="{Binding PauseCommand}" CommandParameter="4"
+                                                  AutomationProperties.AutomationId="RemotePlay_Pause_4"/>
+                                        <MenuItem Header="{Binding Extras_RemotePlay_Pause_Day, Source={x:Static strings:Strings.Instance}}" Command="{Binding PauseCommand}" CommandParameter="24"
+                                                  AutomationProperties.AutomationId="RemotePlay_Pause_24"/>
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                            <Button Style="{StaticResource ExtraButton}" common:Reach.Class="UsersOwn" common:OwnOutputGuard.Refuses="True"
+                                    Command="{Binding RemotePlay.ResumeCommand}"
+                                    Visibility="{Binding RemotePlay.CanResume, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    AutomationProperties.AutomationId="RemotePlay_Resume"
+                                    Content="{Binding Extras_RemotePlay_Resume, Source={x:Static strings:Strings.Instance}}"/>
+                            <Button Style="{StaticResource ExtraButton}" Command="{Binding RemotePlay.StopAllCommand}"
+                                    Visibility="{Binding RemotePlay.IsWatched, Converter={StaticResource BoolToVisibilityConverter}}"
+                                    AutomationProperties.AutomationId="RemotePlay_StopAll"
+                                    Content="{Binding Extras_RemotePlay_StopAll, Source={x:Static strings:Strings.Instance}}"/>
+                        </controls:FlexLinePanel>
+                    </Grid>
+                </Border>
+
+                <!-- The devices that wait, while one does: where a keyboard
+                     or a screen reader answers what the request card asks, as
+                     on Automation's page. An answer here closes the card's
+                     question. -->
+                <Border x:Name="RemotePlayWaitingCard" common:Reach.Class="UsersOwn" Style="{StaticResource ExtraCard}"
+                        Visibility="{Binding RemotePlay.HasWaiting, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Extras_Automation_Card_Waiting, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraCardTitle}" Margin="0,0,0,4"/>
+                        <ItemsControl ItemsSource="{Binding RemotePlay.Waiting}" IsTabStop="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,8,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,14,0">
+                                            <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                            <TextBlock Text="{Binding From}" Style="{StaticResource ExtraSmall}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                            <ItemsControl ItemsSource="{Binding Detail}" IsTabStop="False" Margin="0,6,0,0">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,2"
+                                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <CheckBox common:OwnOutputGuard.Refuses="True" Margin="-11,2,0,0" HorizontalAlignment="Left"
+                                                      IsChecked="{Binding Remember}"
+                                                      Visibility="{Binding CanRemember, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                      AutomationProperties.AutomationId="{Binding RememberId}"
+                                                      Content="{Binding Extras_RemotePlay_Ask_Remember, Source={x:Static strings:Strings.Instance}}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                            <Button Style="{StaticResource ExtraButton}" Command="{Binding DenyCommand}" common:OwnOutputGuard.Refuses="True"
+                                                    AutomationProperties.AutomationId="{Binding DenyId}"
+                                                    Content="{Binding DenyWords}"/>
+                                            <Button Style="{StaticResource ExtraButton}" Command="{Binding AllowCommand}" Margin="10,0,0,0" common:OwnOutputGuard.Refuses="True"
+                                                    AutomationProperties.AutomationId="{Binding AllowId}"
+                                                    Content="{Binding AllowWords}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Who watches, while somebody does. Stop ends the picture
+                     and the device may ask again. Stop and Block shuts out a
+                     device PadForge will know again. -->
+                <Border x:Name="RemotePlayWatchingCard" Style="{StaticResource ExtraCard}"
+                        Visibility="{Binding RemotePlay.IsWatched, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Extras_RemotePlay_Card_Watching, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraCardTitle}" Margin="0,0,0,4"/>
+                        <ItemsControl ItemsSource="{Binding RemotePlay.Watching}" IsTabStop="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource SteelLineSoftBrush}" BorderThickness="0,1,0,0">
+                                        <Grid Margin="0,10,0,10" MinHeight="44">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+                                                <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                <TextBlock Text="{Binding Line}" FontSize="13" TextWrapping="Wrap" common:LiveText.Polite="True"
+                                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Style="{StaticResource ExtraButton}" Command="{Binding StopCommand}"
+                                                        AutomationProperties.AutomationId="{Binding StopId}"
+                                                        AutomationProperties.HelpText="{Binding Name}"
+                                                        Content="{Binding Common_Stop, Source={x:Static strings:Strings.Instance}}"/>
+                                                <Button Style="{StaticResource ExtraButton}" common:Reach.Class="UsersOwn" Command="{Binding BlockCommand}" Margin="10,0,0,0"
+                                                        Visibility="{Binding CanBlock, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                        AutomationProperties.AutomationId="{Binding BlockId}"
+                                                        AutomationProperties.HelpText="{Binding Name}"
+                                                        Content="{Binding Extras_RemotePlay_StopBlock, Source={x:Static strings:Strings.Instance}}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- How a device connects: three steps, with the code and the
+                     address while there is one. The status card says why while
+                     there is none. -->
+                <Border x:Name="RemotePlayConnectCard" Style="{StaticResource ExtraCard}" Padding="20,14,20,20">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Extras_RemotePlay_ConnectTitle, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraCardTitle}"/>
+                        <controls:FlexLinePanel Margin="0,14,0,0" Gap="28" LineGap="20">
+                            <!-- White, so it scans in either theme. -->
+                            <Border Width="168" Height="168" CornerRadius="10" Background="White" Padding="6" VerticalAlignment="Center"
+                                    Visibility="{Binding RemotePlay.HasQr, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <Image FlowDirection="LeftToRight" Source="{Binding RemotePlay.Qr}" Stretch="Uniform"
+                                       RenderOptions.BitmapScalingMode="NearestNeighbor" RenderOptions.EdgeMode="Aliased"
+                                       AutomationProperties.Name="{Binding RemotePlay.Address, TargetNullValue='', FallbackValue=''}"/>
+                            </Border>
+                            <StackPanel controls:FlexLinePanel.Basis="240" controls:FlexLinePanel.Grow="1" VerticalAlignment="Center">
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="1." Style="{StaticResource ExtraStatusText}" TextAlignment="Right" Margin="0,0,5,0"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Extras_RemotePlay_Step1, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraStatusText}"/>
+                                </Grid>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="2." Style="{StaticResource ExtraStatusText}" TextAlignment="Right" Margin="0,0,5,0"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Extras_RemotePlay_Step2, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraStatusText}"/>
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="3." Style="{StaticResource ExtraStatusText}" TextAlignment="Right" Margin="0,0,5,0"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Extras_RemotePlay_Step3, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraStatusText}"/>
+                                </Grid>
+                                <controls:FlexLinePanel Margin="0,16,0,0" Gap="10" LineGap="8"
+                                                        Visibility="{Binding RemotePlay.HasAddress, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <TextBlock Style="{StaticResource ExtraAddress}" Text="{Binding RemotePlay.Address}"/>
+                                    <ui:Button AutomationProperties.AutomationId="RemotePlay_CopyAddress" MinHeight="32" Padding="12,0"
+                                               VerticalAlignment="Center" Command="{Binding RemotePlay.CopyAddressCommand}"
+                                               Content="{Binding Extras_CopyAddress, Source={x:Static strings:Strings.Instance}}"/>
+                                </controls:FlexLinePanel>
+                                <!-- The address fell back to plain HTTP, where a
+                                     browser brings nothing to know it by. -->
+                                <DockPanel Margin="0,12,0,0" Visibility="{Binding RemotePlay.IsWithoutHttps, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <Path DockPanel.Dock="Left" FlowDirection="LeftToRight" Data="{StaticResource FlameOuterGeometry}" Width="16" Height="16"
+                                          Stretch="Uniform" Fill="{DynamicResource WaitBrush}" VerticalAlignment="Top" Margin="0,1,10,0"/>
+                                    <TextBlock Text="{Binding Extras_RemotePlay_NoHttps, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraWarnText}"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </controls:FlexLinePanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- What the user decided for each device, while there is
+                     one. A device taken away is a stranger again. -->
+                <Border x:Name="RemotePlayDevicesCard" common:Reach.Class="UsersOwn" Style="{StaticResource ExtraCard}"
+                        Visibility="{Binding RemotePlay.HasDevices, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Extras_RemotePlay_Card_Devices, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraCardTitle}" Margin="0,0,0,4"/>
+                        <ItemsControl ItemsSource="{Binding RemotePlay.Devices}" IsTabStop="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource SteelLineSoftBrush}" BorderThickness="0,1,0,0">
+                                        <Grid Margin="0,10,0,10" MinHeight="44">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+                                                <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                <TextBlock Text="{Binding Line}" FontSize="13" TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                            </StackPanel>
+                                            <controls:SettingRow Grid.Column="1" VerticalAlignment="Center">
+                                                <ComboBox MinWidth="180" common:OwnOutputGuard.Refuses="True" ItemsSource="{Binding Choices}" SelectedIndex="{Binding Choice, Mode=TwoWay}" VerticalAlignment="Center"
+                                                          AutomationProperties.AutomationId="{Binding PermissionId}"
+                                                          AutomationProperties.Name="{Binding Extras_RemotePlay_Permission, Source={x:Static strings:Strings.Instance}}"
+                                                          AutomationProperties.HelpText="{Binding Name}"/>
+                                                <Button Style="{StaticResource ExtraButton}" common:OwnOutputGuard.Refuses="True" Command="{Binding RemoveCommand}" Margin="14,0,0,0"
+                                                        AutomationProperties.AutomationId="{Binding RemoveId}"
+                                                        AutomationProperties.HelpText="{Binding Name}"
+                                                        Content="{Binding Common_Remove, Source={x:Static strings:Strings.Instance}}"/>
+                                            </controls:SettingRow>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <controls:FoldList Gap="0" Margin="0,16,0,0">
+                    <controls:MoreRow x:Name="RemotePlayMore" Style="{StaticResource MoreCardRow}" StateKey="Extras.RemotePlay.More"
+                                      AutomationProperties.AutomationId="Extras_More_RemotePlay"
+                                      Header="{Binding Common_More, Source={x:Static strings:Strings.Instance}}"
+                                      Hint="{Binding Extras_More_RemotePlay, Source={x:Static strings:Strings.Instance}}">
+                        <StackPanel common:Reach.Class="Asks" common:Reach.Why="Network">
+                            <controls:SettingRow MinHeight="44">
+                                <TextBlock Text="{Binding Dashboard_WebControllerPort, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                <ui:NumberBox Style="{StaticResource ExtraPortBox}" Width="120"
+                                              Value="{Binding WebControllerPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=1000}"
+                                              Minimum="1024" Maximum="65535"
+                                              AutomationProperties.AutomationId="RemotePlay_Port"/>
+                                <reset:SettingResetButton Command="{Binding ResetWebPortCommand}" SettingLabel="{Binding Dashboard_WebControllerPort, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_RemotePlay_Port_62402"/>
+                            </controls:SettingRow>
+                            <TextBlock Text="{Binding Extras_RemotePlay_PortNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
                         </StackPanel>
                     </controls:MoreRow>
                 </controls:FoldList>
@@ -2156,7 +2461,7 @@
                         <DockPanel LastChildFill="False" Margin="0,0,0,4">
                             <TextBlock Text="{Binding Extras_TouchController_Card_Pads, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraCardTitle}"/>
                             <ui:Button DockPanel.Dock="Right" AutomationProperties.AutomationId="TouchController_NewPad" MinHeight="36" Padding="14,0" VerticalAlignment="Center"
-                                       DataContext="{Binding TouchControllerPage}" Click="TouchControllerNewPad_Click"
+                                       DataContext="{Binding TouchControllerPage}" Click="MenuButton_Click"
                                        Content="{Binding Extras_TouchController_NewPad, Source={x:Static strings:Strings.Instance}}">
                                 <ui:Button.Icon>
                                     <controls:DecorativeStrokeIcon Data="{StaticResource PlusLineGeometry}" Size="14" StrokeWidth="2"/>
@@ -3282,7 +3587,7 @@
                                                  that takes skills only as an upload, and Open
                                                  Its Settings File on every row. -->
                                             <Button Grid.Column="3" Width="40" Height="36" MinHeight="0" Padding="0" Margin="10,0,0,0"
-                                                    VerticalAlignment="Center" Click="AssistantMenu_Click" IsEnabled="{Binding IsIdle}"
+                                                    VerticalAlignment="Center" Click="MenuButton_Click" IsEnabled="{Binding IsIdle}"
                                                     ToolTip="{Binding MenuName}"
                                                     AutomationProperties.AutomationId="{Binding MenuId}">
                                                 <Path FlowDirection="LeftToRight" Width="16.2" Height="3.2" Stretch="Uniform"

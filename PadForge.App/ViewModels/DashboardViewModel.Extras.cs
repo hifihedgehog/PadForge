@@ -332,6 +332,7 @@ namespace PadForge.ViewModels
             // The Touch Controller's page: its rows' choice and its
             // pictures (#599).
             _touchControllerPage?.Follow(e.PropertyName);
+            _remotePlay?.Follow(e.PropertyName);
             // Home's own followers: its engine button and its count of the
             // extras in use (the Home part).
             HomeFollows(e.PropertyName);

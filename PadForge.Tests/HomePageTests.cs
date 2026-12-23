@@ -814,12 +814,12 @@ namespace PadForge.Tests
                 .ToList();
 
         /// <summary>Home lists the extras by the catalog's own facts: the same
-        /// fifteen keys in the same order, each with the catalog tile's glyph,
+        /// sixteen keys in the same order, each with the catalog tile's glyph,
         /// title, line and status, and each showing while the switch that
         /// tile shows is on. A tile that read another switch would show an
         /// extra the catalog calls off.</summary>
         [Fact]
-        public void TheExtrasInUse_AreTheCatalogsFifteen_EachByTheCatalogsOwnSwitch()
+        public void TheExtrasInUse_AreTheCatalogsSixteen_EachByTheCatalogsOwnSwitch()
         {
             var catalog = Tiles(ExtrasPageTests.RepoText("PadForge.App", "Views", "ExtrasPage.xaml"));
             var rows = Tiles(Home());
@@ -845,8 +845,8 @@ namespace PadForge.Tests
                 Assert.Equal("{Binding " + flag + ", Converter={StaticResource BoolToVisibilityConverter}}", row["Visibility"]);
                 // Home's tile has no switch and no name of its own.
                 Assert.False(row.ContainsKey("SwitchLabel") || row.ContainsKey("x:Name"));
-                // One tile has a second button: the Web Controller's, to its QR code.
-                if (keys[i] == "WebController")
+                // Two tiles have a second button, to their page's QR code.
+                if (keys[i] is "WebController" or "RemotePlay")
                     Assert.Equal("{Binding Home_ShowQr, Source={x:Static strings:Strings.Instance}}", row["ActionText"]);
                 else
                     Assert.False(row.ContainsKey("ActionText"), keys[i] + " has a second button");
@@ -898,12 +898,12 @@ namespace PadForge.Tests
             Assert.Matches(new Regex("<Trigger Property=\"Status\" Value=\"\">\\s*<Setter TargetName=\"StatusText\" Property=\"Visibility\" Value=\"Collapsed\"/>\\s*<Setter TargetName=\"OnLine\" Property=\"Visibility\" Value=\"Visible\"/>"), home);
         }
 
-        /// <summary>The count Home reads is the fifteen catalog switches, one
+        /// <summary>The count Home reads is the sixteen catalog switches, one
         /// each. The heading and the line follow it: with none on the
         /// section introduces Extras, with some on it lists them and says
-        /// where the rest are, and with all fifteen on the line is gone.</summary>
+        /// where the rest are, and with all sixteen on the line is gone.</summary>
         [Fact]
-        public void TheExtrasCount_FollowsEachOfTheFifteenSwitches()
+        public void TheExtrasCount_FollowsEachOfTheSixteenSwitches()
         {
             bool udp = HeadTrackingRuntime.Enabled, free = HeadTrackingRuntime.FreeTrackEnabled, xr = HeadTrackingRuntime.OpenXrEnabled;
             bool telemetry = GameTelemetryRuntime.Enabled, twitch = TwitchChatRuntime.Enabled;
@@ -913,6 +913,7 @@ namespace PadForge.Tests
                 var switches = new (string Name, Action<bool> Set)[]
                 {
                     (nameof(vm.EnableWebController), v => vm.EnableWebController = v),
+                    (nameof(vm.EnableRemotePlay), v => vm.EnableRemotePlay = v),
                     (nameof(vm.HeadTrackingAnyEnabled), v => vm.HeadTrackingAnyEnabled = v),
                     (nameof(vm.EnableGameTelemetry), v => vm.EnableGameTelemetry = v),
                     (nameof(vm.EnableTwitchChat), v => vm.EnableTwitchChat = v),
@@ -953,7 +954,7 @@ namespace PadForge.Tests
                     Assert.Equal(0, vm.ExtrasInUseCount);
                 }
 
-                // All fifteen: nothing is left to point at.
+                // All sixteen: nothing is left to point at.
                 foreach (var s in switches) s.Set(true);
                 Assert.Equal(DashboardViewModel.ExtrasCount, vm.ExtrasInUseCount);
                 Assert.True(vm.HasExtrasInUse);
@@ -1027,7 +1028,7 @@ namespace PadForge.Tests
                 var vm = new DashboardViewModel { DiscoverOpenXrRuntimes = () => Array.Empty<PadForge.Engine.Common.OpenXr.OpenXrRuntimeEntry>() };
                 foreach (Action<bool> set in new Action<bool>[]
                 {
-                    v => vm.EnableWebController = v, v => vm.HeadTrackingAnyEnabled = v, v => vm.EnableGameTelemetry = v,
+                    v => vm.EnableWebController = v, v => vm.EnableRemotePlay = v, v => vm.HeadTrackingAnyEnabled = v, v => vm.EnableGameTelemetry = v,
                     v => vm.EnableTwitchChat = v, v => vm.EnableRemoteLink = v, v => vm.EnableDsuMotionServer = v,
                     v => vm.EnableGameModServer = v, v => vm.OverlaysAnyEnabled = v, v => vm.EnableTouchpadOverlay = v, v => vm.EnableTouchController = v,
                     v => vm.ScreenOverlaysAnyEnabled = v, v => vm.CrosshairsAnyEnabled = v, v => vm.MagnifierEnabled = v,
@@ -1040,7 +1041,7 @@ namespace PadForge.Tests
                 Assert.Equal(3, vm.ExtrasInUseCount);
 
                 string whole = string.Format(Strings.Instance.Home_MoreExtras, DashboardViewModel.ExtrasCount - 3);
-                Assert.Contains("12", whole);
+                Assert.Contains("13", whole);
                 int open = whole.IndexOf('['), close = whole.IndexOf(']');
                 Assert.True(open >= 0 && close > open + 1, "the English line has no bracketed word");
                 Assert.Equal(whole.Substring(0, open), vm.ExtrasRestLead);
@@ -1056,7 +1057,7 @@ namespace PadForge.Tests
                 vm.EnableTwitchChat = true;
                 foreach (string part in new[] { nameof(vm.ExtrasRestLead), nameof(vm.ExtrasRestLink), nameof(vm.ExtrasRestTail) })
                     Assert.Contains(part, changed);
-                Assert.Contains("11", vm.ExtrasRestLead + vm.ExtrasRestTail);
+                Assert.Contains("12", vm.ExtrasRestLead + vm.ExtrasRestTail);
             }
             finally
             {
@@ -1068,7 +1069,7 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>The Extras page's count, 2 of 15 on, is the number Home
+        /// <summary>The Extras page's count, 2 of 16 on, is the number Home
         /// counts, in three parts: what the language puts before the
         /// number, the number, and what it puts after, with the total in
         /// its place. A screen reader has the sentence whole. A switch
@@ -1083,7 +1084,7 @@ namespace PadForge.Tests
                 var vm = new DashboardViewModel { DiscoverOpenXrRuntimes = () => Array.Empty<PadForge.Engine.Common.OpenXr.OpenXrRuntimeEntry>() };
                 foreach (Action<bool> set in new Action<bool>[]
                 {
-                    v => vm.EnableWebController = v, v => vm.HeadTrackingAnyEnabled = v, v => vm.EnableGameTelemetry = v,
+                    v => vm.EnableWebController = v, v => vm.EnableRemotePlay = v, v => vm.HeadTrackingAnyEnabled = v, v => vm.EnableGameTelemetry = v,
                     v => vm.EnableTwitchChat = v, v => vm.EnableRemoteLink = v, v => vm.EnableDsuMotionServer = v,
                     v => vm.EnableGameModServer = v, v => vm.OverlaysAnyEnabled = v, v => vm.EnableTouchpadOverlay = v, v => vm.EnableTouchController = v,
                     v => vm.ScreenOverlaysAnyEnabled = v, v => vm.CrosshairsAnyEnabled = v, v => vm.MagnifierEnabled = v,
@@ -1102,9 +1103,9 @@ namespace PadForge.Tests
                 int at = format.IndexOf("{0}", StringComparison.Ordinal);
                 Assert.True(at >= 0 && format.Contains("{1}"), "the count's string lost a place: " + format);
                 Assert.Equal("2", vm.ExtrasOnNumber);
-                Assert.Equal(format.Substring(0, at).Replace("{1}", "15"), vm.ExtrasOnLead);
-                Assert.Equal(format.Substring(at + 3).Replace("{1}", "15"), vm.ExtrasOnTail);
-                Assert.Equal(string.Format(format, 2, 15), vm.ExtrasOnSpoken);
+                Assert.Equal(format.Substring(0, at).Replace("{1}", "16"), vm.ExtrasOnLead);
+                Assert.Equal(format.Substring(at + 3).Replace("{1}", "16"), vm.ExtrasOnTail);
+                Assert.Equal(string.Format(format, 2, 16), vm.ExtrasOnSpoken);
                 Assert.Equal(vm.ExtrasOnSpoken, vm.ExtrasOnLead + vm.ExtrasOnNumber + vm.ExtrasOnTail);
 
                 var changed = new List<string>();
@@ -1113,7 +1114,7 @@ namespace PadForge.Tests
                 foreach (string part in new[] { nameof(vm.ExtrasOnLead), nameof(vm.ExtrasOnNumber), nameof(vm.ExtrasOnTail), nameof(vm.ExtrasOnSpoken) })
                     Assert.Contains(part, changed);
                 Assert.Equal("3", vm.ExtrasOnNumber);
-                Assert.Equal(string.Format(format, 3, 15), vm.ExtrasOnSpoken);
+                Assert.Equal(string.Format(format, 3, 16), vm.ExtrasOnSpoken);
             }
             finally
             {

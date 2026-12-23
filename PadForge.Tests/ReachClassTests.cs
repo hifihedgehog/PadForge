@@ -154,6 +154,12 @@ namespace PadForge.Tests
                 "Views/AssistantsWebSwitch.xaml <UserControl>",           // Reach PadForge From the Web, the web switch (#600 item 11)
                 "Views/RequestCard.xaml <Window>",                        // the request card
                 "Views/ExtrasPage.xaml <StackPanel AutomationPage>",      // Automation's own controls, approvals, installs, Activity
+                // Who may watch this PC: the answers, Stop and Block, what a
+                // device may do and Remove, and a pause's end.
+                "Views/ExtrasPage.xaml <Border RemotePlayWaitingCard>",
+                "Views/ExtrasPage.xaml <Border RemotePlayDevicesCard>",
+                "Views/ExtrasPage.xaml <Button {Binding BlockId}>",
+                "Views/ExtrasPage.xaml <Button RemotePlay_Resume>",
                 // The Plugins page's own controls (#600 item 18): its switch, the
                 // built-ins' switches, Replay, each plugin card's Start,
                 // Approve and Restart, Remove and switch, Add a Plugin and More.
@@ -229,7 +235,8 @@ namespace PadForge.Tests
             // runtime, Force Dimension's page, the Falcon's driver and Reset to
             // Defaults, which purges HidHide's cloaks. The extras that listen
             // on every address ask: four pages whole, and Head Tracking's
-            // switch, its UDP input's and Game Telemetry's. So do Switch
+            // switch, its UDP input's and Game Telemetry's. Remote Play's
+            // switch asks, and its port under More. So do Switch
             // Profiles by Game and the profile dialog's Save, which let the
             // foreground watcher put a profile that turns one on in force. A
             // layer tab's Paste and Clear ask as the controller's Paste and
@@ -240,7 +247,7 @@ namespace PadForge.Tests
             {
                 "AboutPage.xaml OpensPlace x1", "CommunityConfigsPanel.xaml OpensPlace x1", "ConfirmDialog.xaml - x1",
                 "DevicesPage.xaml Drivers x4", "DevicesPage.xaml OpensPlace x2", "DevicesPage.xaml UseOnly x2", "ExtrasPage.xaml - x1",
-                "ExtrasPage.xaml Network x7", "ExtrasPage.xaml OpensPlace x1", "GetProfilesDialog.xaml ImportsProfile x1", "ImportConfigDialog.xaml ImportsProfile x1",
+                "ExtrasPage.xaml Network x9", "ExtrasPage.xaml OpensPlace x1", "GetProfilesDialog.xaml ImportsProfile x1", "ImportConfigDialog.xaml ImportsProfile x1",
                 "KeepDriverDialog.xaml Drivers x1", "PadPage.xaml - x30", "PadPage.xaml ImportsProfile x2", "PadPage.xaml RunsProgram x1", "PadPage.xaml SendsInput x31",
                 "ProfileDialog.xaml Network x1", "ProfilesPage.xaml ImportsProfile x1", "ProfilesPage.xaml Network x1",
                 "SettingsPage.xaml - x1", "SettingsPage.xaml Drivers x3", "SettingsPage.xaml OpensPlace x4", "SettingsPage.xaml RunsProgram x8",
@@ -278,6 +285,10 @@ namespace PadForge.Tests
             }
             // The network extras ask, for turning them on.
             Assert.Contains(pages, e => e.ExtraKey == "WebController" && e.Reach == ReachClass.Asks && e.Why == ReachReason.Network);
+            // Every setting of Remote Play's page asks or is the user's own.
+            var play = pages.Where(e => e.Kind == SearchKind.Setting && e.ExtraKey == "RemotePlay").ToList();
+            Assert.Contains(play, e => e.Reach == ReachClass.Asks && e.Why == ReachReason.Network);
+            Assert.DoesNotContain(play, e => e.Reach == ReachClass.Free);
         }
 
         [Fact]

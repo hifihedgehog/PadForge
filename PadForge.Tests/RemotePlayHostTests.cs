@@ -106,6 +106,33 @@ namespace PadForge.Tests
             Assert.True(rig.PortIsFree);
         }
 
+        /// <summary>Another program has the port, so no picture can be sent.
+        /// The page in PadForge hears which port it is, and hears it once more
+        /// when the port opened. A second viewer on an open port is no
+        /// news.</summary>
+        [Fact]
+        public void AHeldPort_IsSaid_AndSoIsItsOpening()
+        {
+            var rig = new Rig();
+            var held = new List<int>();
+            rig.Host.PortHeld += held.Add;
+            using var one = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            using var two = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            var line = rig.Allowed("192.168.1.30");
+            using (var other = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp) { ExclusiveAddressUse = true })
+            {
+                other.Bind(rig.Local);
+                Assert.Null(rig.Answer(line, one.Offer));
+                Assert.Equal(new[] { rig.Local.Port }, held);
+                Assert.Equal(RemotePlayEnd.Failed, End(line));
+            }
+            Assert.NotNull(rig.Answer(rig.Allowed("192.168.1.30"), one.Offer));
+            Assert.Equal(new[] { rig.Local.Port, 0 }, held);
+            Assert.NotNull(rig.Answer(rig.Allowed("192.168.1.131"), two.Offer));
+            Assert.Equal(2, held.Count);
+            rig.Sessions.StopAll();
+        }
+
         /// <summary>While Windows shows a security prompt or the lock screen,
         /// the picture stands still. The device hears it once, and once that it
         /// is over, whichever of its pictures says so.</summary>

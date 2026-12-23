@@ -215,6 +215,9 @@ namespace PadForge.Tests
             new("Views/ExtrasPage.xaml", RouteKind.Binding, "HeadTrackingEnabled", ReachClass.Asks, ReachReason.Network, "a UDP listener on every address (HeadTrackerDevice)"),
             new("Views/ExtrasPage.xaml", RouteKind.Binding, "HeadTrackingAnyEnabled", ReachClass.Asks, ReachReason.Network, "the UDP input with the inputs it brings back (DashboardViewModel.HeadTrackingAnyEnabled)"),
             new("Views/ExtrasPage.xaml", RouteKind.Binding, "EnableGameTelemetry", ReachClass.Asks, ReachReason.Network, "a UDP listener on every address for the game picked (GameTelemetryDevice)"),
+            // Remote Play's switch starts the Web Controller's listener with
+            // its own page, and the picture's port.
+            new("Views/ExtrasPage.xaml", RouteKind.Binding, "EnableRemotePlay", ReachClass.Asks, ReachReason.Network, "netsh and the listener that lets a device watch this PC (WebControllerServer, RemotePlayHost)"),
             // What lets the foreground watcher put a profile in force:
             // Switch Profiles by Game turned on, and a game added to a
             // profile's list while it is on. Each asks when a profile it
@@ -244,6 +247,8 @@ namespace PadForge.Tests
         {
             ("WebController", "EnableWebController", new[] { "EnableWebController" }, ReachClass.Asks, ReachReason.Network,
                 "the Web Controller's HTTP listener on the network, and netsh (WebControllerServer, WebControllerListener)"),
+            ("RemotePlay", "EnableRemotePlay", new[] { "EnableRemotePlay" }, ReachClass.Asks, ReachReason.Network,
+                "the Web Controller's HTTP listener with Remote Play's page, the picture's UDP port, and netsh (InputService.RemotePlay, RemotePlayHost)"),
             ("HeadTracking", "HeadTrackingAnyEnabled", new[] { "HeadTrackingAnyEnabled", "HeadTrackingEnabled", "HeadTrackingFreeTrack", "HeadTrackingOpenXr" }, ReachClass.Asks, ReachReason.Network,
                 "the UDP input's listener on every address with FreeTrack's reader the first time, else the inputs it turned off last, OpenXR's session among them when it was on"),
             ("GameTelemetry", "EnableGameTelemetry", new[] { "EnableGameTelemetry" }, ReachClass.Asks, ReachReason.Network,

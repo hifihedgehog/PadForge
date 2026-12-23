@@ -7,6 +7,12 @@
   },
   {
     "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_EnableRemotePlay_62401",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "EnableRemotePlay"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
     "Id": "Reset_DashboardViewModel_EnableWebControllerPlainHttp_1608",
     "Owner": "PadForge.ViewModels.DashboardViewModel",
     "Property": "EnableWebControllerPlainHttp"

@@ -1,42 +1,68 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PadForge.Engine.Common;
 using PadForge.Resources.Strings;
 using PadForge.Services.Automation;
+using PadForge.Services.RemotePlay;
 
 namespace PadForge.ViewModels
 {
     /// <summary>
-    /// A question a program's call put to the user (#600), as the Automation
-    /// page's Waiting for You card and the request card above other windows
-    /// show it. Both show the same item, and an answer from either ends the
-    /// question for both (AutomationApprovals.Answer).
+    /// A question put to the user: a program's call (#600), or a device that
+    /// asks to watch this PC (Remote Play). The Automation page or the Remote
+    /// Play page lists it under Waiting for You, and the request card shows it
+    /// above other windows. Both show the same item, and an answer from either
+    /// ends the question for both.
     /// </summary>
-    public sealed class RequestItem
+    public sealed class RequestItem : ObservableObject
     {
         /// <summary>How many detail lines the request card shows. The rest
         /// are counted under them. The page shows every line.</summary>
         internal const int CardDetailLines = 6;
 
-        private readonly Func<int, bool, bool> _answer;
+        private readonly string _ids;
+        private bool _remember;
 
+        /// <summary>A program's question. The answer ends it in
+        /// AutomationApprovals.</summary>
         internal RequestItem(PendingApproval pending, Func<int, bool, bool> answer)
+            : this("Automation_", pending.Id, pending.Request.Kind, pending.Expires, ShownText.Clean(pending.Request.Title ?? string.Empty),
+                pending.Request.From != null ? ShownText.Clean(pending.Request.From) : FromLine(pending.Request.Who), pending.Request.Detail)
         {
-            _answer = answer;
-            Id = pending.Id;
-            Expires = pending.Expires;
             var request = pending.Request;
-            Kind = request.Kind;
-            Title = ShownText.Clean(request.Title ?? string.Empty);
-            From = request.From != null ? ShownText.Clean(request.From) : FromLine(request.Who);
             Code = request.Code == null ? null : PadForge.Services.Automation.Web.WebSecrets.Spaced(request.Code);
             CodeLead = request.Code == null ? null : ShownText.Clean(request.CodeLead ?? string.Empty);
             CodeAfter = request.Code == null ? null : ShownText.Clean(request.CodeAfter ?? string.Empty);
+            AllowCommand = new RelayCommand(() => answer?.Invoke(Id, true));
+            DenyCommand = new RelayCommand(() => answer?.Invoke(Id, false));
+        }
+
+        /// <summary>A device's question. The answer goes to
+        /// RemotePlaySessions, with whether to keep it for the
+        /// device.</summary>
+        internal RequestItem(RemotePlayEntry entry, Func<int, bool, bool, bool> answer)
+            : this("RemotePlay_", entry.Id, ApprovalKind.Consent, entry.QuestionEnds, TitleOf(entry), FromOf(entry),
+                new[] { Strings.Instance.Extras_RemotePlay_Ask_Detail })
+        {
+            CanRemember = entry.CanRemember;
+            AllowCommand = new RelayCommand(() => answer?.Invoke(Id, true, Remember));
+            DenyCommand = new RelayCommand(() => answer?.Invoke(Id, false, Remember));
+        }
+
+        private RequestItem(string ids, int id, ApprovalKind kind, DateTimeOffset expires, string title, string from, IEnumerable<string> lines)
+        {
+            _ids = ids;
+            Id = id;
+            Kind = kind;
+            Expires = expires;
+            Title = title;
+            From = from;
             var detail = new List<string>();
-            if (request.Detail != null)
-                foreach (string line in request.Detail)
+            if (lines != null)
+                foreach (string line in lines)
                     if (!string.IsNullOrWhiteSpace(line)) detail.Add(ShownText.Clean(line));
             Detail = detail;
             CardDetail = detail.Count <= CardDetailLines ? detail : detail.GetRange(0, CardDetailLines);
@@ -44,27 +70,51 @@ namespace PadForge.ViewModels
             CardDetailRest = rest > 0
                 ? string.Format(CultureInfo.CurrentCulture, Strings.Instance.Automation_Request_MoreDetail_Format, rest)
                 : null;
-            AllowCommand = new RelayCommand(() => _answer?.Invoke(Id, true));
-            DenyCommand = new RelayCommand(() => _answer?.Invoke(Id, false));
         }
 
-        /// <summary>The question's ID in AutomationApprovals.</summary>
+        private static string TitleOf(RemotePlayEntry entry)
+            => string.Format(CultureInfo.CurrentCulture, Strings.Instance.Extras_RemotePlay_Ask_Title_Format, ShownText.Clean(entry.Name ?? string.Empty));
+
+        private static string FromOf(RemotePlayEntry entry)
+            => string.Format(CultureInfo.CurrentCulture, entry.Peer != null ? Strings.Instance.Extras_RemotePlay_Ask_FromPc_Format
+                : Strings.Instance.Extras_RemotePlay_Ask_FromBrowser_Format, ShownText.Clean(entry.Address ?? string.Empty));
+
+        /// <summary>Whether this is what that device asks now, in the language
+        /// in use. A page that asks again under another name puts another
+        /// question.</summary>
+        internal bool Asks(RemotePlayEntry entry) => Id == entry.Id && Title == TitleOf(entry) && From == FromOf(entry);
+
+        /// <summary>The question's ID in AutomationApprovals or in
+        /// RemotePlaySessions.</summary>
         public int Id { get; }
 
         /// <summary>When the question ends unanswered, which counts as
         /// no.</summary>
         internal DateTimeOffset Expires { get; }
 
-        /// <summary>The change in a few words.</summary>
+        /// <summary>What is asked, in a few words.</summary>
         public string Title { get; }
 
         /// <summary>Who asks: the program's image as Windows gives it, by
         /// its full path and its signer, and the name the program gave
-        /// itself where it gave one.</summary>
+        /// itself where it gave one. For a device, the address its browser
+        /// came from, or the paired PC.</summary>
         public string From { get; }
 
         /// <summary>Every line that says what would change.</summary>
         public IReadOnlyList<string> Detail { get; }
+
+        /// <summary>Whether the answer can be kept for who asks: for a device
+        /// PadForge will know again.</summary>
+        public bool CanRemember { get; }
+
+        /// <summary>The box beside the answers: keep this one, Allow as Always
+        /// Allow and Don't Allow as Never Allow.</summary>
+        public bool Remember
+        {
+            get => _remember;
+            set => SetProperty(ref _remember, value);
+        }
 
         /// <summary>A web sign-in's code as the card shows it, two groups of
         /// three digits, or null (#600 item 11). Only the request card binds
@@ -103,9 +153,11 @@ namespace PadForge.ViewModels
         internal static string AllowWordsFor(ApprovalKind kind) =>
             kind == ApprovalKind.Show ? Strings.Instance.Automation_Request_Show : Strings.Instance.Automation_Request_Allow;
 
-        /// <summary>The ids of the page's two buttons for this question.</summary>
-        public string AllowId => "Automation_Allow_" + Id.ToString(CultureInfo.InvariantCulture);
-        public string DenyId => "Automation_Deny_" + Id.ToString(CultureInfo.InvariantCulture);
+        /// <summary>The ids of the page's two buttons and of its box for this
+        /// question.</summary>
+        public string AllowId => _ids + "Allow_" + Id.ToString(CultureInfo.InvariantCulture);
+        public string DenyId => _ids + "Deny_" + Id.ToString(CultureInfo.InvariantCulture);
+        public string RememberId => _ids + "Remember_" + Id.ToString(CultureInfo.InvariantCulture);
 
         public RelayCommand AllowCommand { get; }
         public RelayCommand DenyCommand { get; }

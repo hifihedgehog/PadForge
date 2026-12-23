@@ -107,6 +107,7 @@ namespace PadForge.Tests
         private static readonly string[] ExtrasTitleKeys =
         {
             "Dashboard_WebController",
+            "Extras_RemotePlay_Title",
             "Dashboard_HeadTracking",
             "Dashboard_GameTelemetry",
             "Dashboard_TwitchChat",
@@ -123,7 +124,7 @@ namespace PadForge.Tests
             "Extras_Plugins_Title",
         };
 
-        /// <summary>The Extras page carries the fifteen extras in the decided
+        /// <summary>The Extras page carries the sixteen extras in the decided
         /// order three times over: the catalog's tiles, the pages' titles and
         /// the key list the page's code shows them by. The four groups head
         /// the tiles in order, each over its own.</summary>
@@ -160,10 +161,10 @@ namespace PadForge.Tests
                 && magnifier < programs && programs < automation && automation < last,
                 "a group heading is not over its own tiles");
 
-            // The code's list is the same fifteen keys in the same order, and
+            // The code's list is the same sixteen keys in the same order, and
             // each names a tile, a page and a way back. The ten that were the
-            // Dashboard's cards keep its title strings, and the four added
-            // since (#585, #597) have Extras_ ones.
+            // Dashboard's cards keep its title strings, and those added since
+            // have Extras_ ones, but for the Touch Controller.
             string[] keys = PadForge.Views.ExtrasPage.Keys.ToArray();
             Assert.Equal(ExtrasTitleKeys.Select(k => k.StartsWith("Dashboard_", StringComparison.Ordinal)
                 ? k.Substring("Dashboard_".Length)

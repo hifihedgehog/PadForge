@@ -5,17 +5,19 @@ using PadForge.Common.Input;
 namespace PadForge.Common
 {
     /// <summary>
-    /// The second wall behind ProgramInputGate (#600): a button that answers
-    /// a program's question ignores a click or a key that PadForge itself
-    /// sent while a program drives PadForge. PadForge stamps its own output
-    /// (InputHookManager.OutputTag), and Windows hands a message's stamp to
-    /// the thread that handles it (GetMessageExtraInfo). WPF raises a mouse
-    /// or key event while it handles that message, so the stamp read in the
-    /// event is the event's own.
+    /// The second wall behind ProgramInputGate (#600): a control that gives a
+    /// program or another device a right ignores a click, a turn of the wheel
+    /// or a key that PadForge itself sent while a program or a device far from
+    /// this PC may stand behind it (ProgramInputGate.RefusesOwnOutputNow).
+    /// PadForge stamps its own output (InputHookManager.OutputTag), and Windows
+    /// hands a message's stamp to the thread that handles it
+    /// (GetMessageExtraInfo). WPF raises a mouse or key event while it handles
+    /// that message, so the stamp read in the event is the event's own.
     ///
-    /// <para>Set on the Allow and Don't Allow buttons of the request card and
-    /// of the Automation page. A press and a release are each checked, so
-    /// neither half of a click can come from PadForge.</para>
+    /// <para>Set on the answers to a question, on the request card and on the
+    /// pages, and on what Remote Play's page lets a device do. A press and a
+    /// release are each checked, so neither half of a click can come from
+    /// PadForge.</para>
     /// </summary>
     public static class OwnOutputGuard
     {
@@ -29,23 +31,21 @@ namespace PadForge.Common
         private static void OnRefusesChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if (d is not UIElement element) return;
-            element.PreviewMouseDown -= OnMouse;
-            element.PreviewMouseUp -= OnMouse;
-            element.PreviewKeyDown -= OnKey;
-            element.PreviewKeyUp -= OnKey;
+            element.PreviewMouseDown -= OnInput;
+            element.PreviewMouseUp -= OnInput;
+            element.PreviewMouseWheel -= OnInput;
+            element.PreviewKeyDown -= OnInput;
+            element.PreviewKeyUp -= OnInput;
             if (e.NewValue is not true) return;
-            element.PreviewMouseDown += OnMouse;
-            element.PreviewMouseUp += OnMouse;
-            element.PreviewKeyDown += OnKey;
-            element.PreviewKeyUp += OnKey;
+            element.PreviewMouseDown += OnInput;
+            element.PreviewMouseUp += OnInput;
+            // The wheel turns a drop-down's pick.
+            element.PreviewMouseWheel += OnInput;
+            element.PreviewKeyDown += OnInput;
+            element.PreviewKeyUp += OnInput;
         }
 
-        private static void OnMouse(object sender, MouseButtonEventArgs e)
-        {
-            if (ProgramInputGate.RefusesOwnOutputNow()) e.Handled = true;
-        }
-
-        private static void OnKey(object sender, KeyEventArgs e)
+        private static void OnInput(object sender, InputEventArgs e)
         {
             if (ProgramInputGate.RefusesOwnOutputNow()) e.Handled = true;
         }

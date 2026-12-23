@@ -9,6 +9,7 @@ using PadForge.Engine.Data;
 using PadForge.Engine.RemoteLink;
 using PadForge.Resources.Strings;
 using PadForge.Services;
+using PadForge.Services.Automation;
 using PadForge.Services.Automation.Web;
 using PadForge.Services.RemotePlay;
 using PadForge.ViewModels;
@@ -302,6 +303,62 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>Remote Play's page in the program shows the address while
+        /// its page is served, and why while a start failed, in another
+        /// language too. The web controller's run alone gives it
+        /// none.</summary>
+        [Fact]
+        public void ItsPageInTheProgram_ShowsTheAddress_OrWhyThereIsNone()
+        {
+            Run(rig =>
+            {
+                var page = rig.Vm.Dashboard.RemotePlay;
+                rig.Vm.Dashboard.EngineStateKey = "Running";
+                rig.Turn(controls: true);
+                rig.Until(() => rig.Vm.Dashboard.IsWebControllerRunning);
+                Assert.Null(page.Address);
+
+                rig.Turn(play: true);
+                rig.Until(() => page.HasAddress);
+                Assert.Equal(rig.Server.Url + "/play", page.Address);
+                Assert.Equal(rig.Server.IsHttps, !page.IsWithoutHttps);
+                Assert.Equal(Strings.Instance.Extras_RemotePlay_Status_Ready, page.StatusLine);
+                rig.Turn(play: false);
+                rig.Until(() => !page.HasAddress);
+                Assert.True(rig.Vm.Dashboard.IsWebControllerRunning);
+                rig.Turn(controls: false);
+
+                bool held = true;
+                rig.Refuses = () => held;
+                rig.Service.WebPortProbe = _ => !held;
+                rig.Turn(play: true);
+                string why = string.Format(Strings.Instance.Server_PortInUse_Format, Port);
+                rig.Until(() => page.StatusLine == why);
+                Assert.False(page.IsReady);
+                page.ShowAddress(null, null, https: false);
+                Call(rig.Service, "RefreshServerStatusStrings");
+                Assert.Equal(why, page.StatusLine);
+
+                held = false;
+                Set(rig.Service, "_webFailedMs", Environment.TickCount64 - InputService.PortInUseRetryMs);
+                Call(rig.Service, "RetryWebServerOnPortInUse");
+                rig.Until(() => page.IsReady);
+                Assert.Equal(rig.Server.Url + "/play", page.Address);
+
+                // The picture's own port, held by another program.
+                var said = (Action<int>)typeof(RemotePlayHost).GetField(nameof(RemotePlayHost.PortHeld), BindingFlags.Instance | BindingFlags.NonPublic)
+                    .GetValue(rig.Server.Play.Host);
+                said(Port);
+                rig.Until(() => !page.IsReady);
+                Assert.Equal(string.Format(Strings.Instance.Extras_RemotePlay_Status_PortHeld_Format, Port), page.StatusLine);
+                said(0);
+                rig.Until(() => page.IsReady);
+
+                rig.Service.Stop();
+                rig.Until(() => !page.HasAddress);
+            });
+        }
+
         /// <summary>A phone that plays with its picture is no phone of the web
         /// controller: its card does not list it.</summary>
         [Fact]
@@ -413,6 +470,23 @@ namespace PadForge.Tests
             settings2.LoadFromFile(path);
             Assert.Equal("game", SettingsManager.ActiveProfileId);
             Assert.Equal((on, true, port), (vm2.Dashboard.EnableRemotePlay, vm2.Dashboard.EnableWebController, vm2.Dashboard.WebControllerPort));
+        }
+
+        /// <summary>Putting back a setup that had Remote Play on would let
+        /// devices watch again, so a program's undo has to ask, by its name.
+        /// While it is on, nothing would start.</summary>
+        [Fact]
+        public void AnUndoThatWouldTurnItOn_NamesIt()
+        {
+            var (vm, settings) = Arrange();
+            using var input = new InputService(vm) { SettingsService = settings };
+            var off = AssistantUndoStore.Take(input, settings);
+            vm.Dashboard.EnableRemotePlay = true;
+            var on = AssistantUndoStore.Take(input, settings);
+            Assert.Empty(AssistantUndoStore.NetworkStarts(on, vm));
+            vm.Dashboard.EnableRemotePlay = false;
+            Assert.Equal(new[] { Strings.Instance.Extras_RemotePlay_Title }, AssistantUndoStore.NetworkStarts(on, vm));
+            Assert.Empty(AssistantUndoStore.NetworkStarts(off, vm));
         }
 
         // ─────────────────────────────────────────────

@@ -72,9 +72,9 @@ namespace PadForge
             PadForge.Services.Catalog.LiveCatalog.AddProvider(_viewModel.Dashboard.AssistantCatalogItems);
             // The Automation page's questions, record and the buttons of the
             // parts later builds provide, and the card that asks above other
-            // windows from the same list of questions.
+            // windows, for a program and for a device that wants to watch.
             _viewModel.Dashboard.AttachAutomation(_automation, Dispatcher);
-            _requestCard = new Views.RequestCard(_viewModel.Dashboard.AutomationRequests,
+            _requestCard = new Views.RequestCard(_viewModel.Dashboard.Requests,
                 () => new System.Windows.Interop.WindowInteropHelper(this).Handle);
             // Nothing can release a profile a program held once the pipe is
             // gone, so it is let go, and switching by game goes on.

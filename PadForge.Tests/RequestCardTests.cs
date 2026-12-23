@@ -5,6 +5,8 @@ using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Input;
 using PadForge.Services.Automation;
+using PadForge.Services.Automation.Web;
+using PadForge.Services.RemotePlay;
 using PadForge.ViewModels;
 using PadForge.Views;
 using Xunit;
@@ -14,10 +16,10 @@ namespace PadForge.Tests
 {
     /// <summary>
     /// The request card (#597): the small window above other windows that
-    /// asks the user to allow or refuse what a program asked. It shows the
-    /// oldest question of the Automation page's own list, so an answer in
-    /// either place ends the question in both. A card made here has no
-    /// anchor, so it never shows itself on the test PC's screen.
+    /// asks the user to allow or refuse what a program or another device
+    /// asked. It shows the oldest question of the pages' own lists, so an
+    /// answer in either place ends the question in both. A card made here has
+    /// no anchor, so it never shows itself on the test PC's screen.
     /// </summary>
     [Collection("WpfApplicationSingleton")]
     public class RequestCardTests
@@ -156,6 +158,73 @@ namespace PadForge.Tests
                 }
                 finally { card.Close(); }
             }, TimeSpan.FromMinutes(2), "The early click test timed out.");
+        }
+
+        /// <summary>A device's question has a box beside its answers
+        /// (Remote Play): shown for a device PadForge will know again, empty
+        /// for each new question, and handed on with the answer. A press that
+        /// ticks it does not hold up the answer after it, and one that comes
+        /// too early does.</summary>
+        [Fact]
+        public void ADevicesQuestion_HasItsBox_WhichHoldsNoAnswerUp()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var clock = new TurnedClock();
+                var sessions = new RemotePlaySessions(new RemotePlayStore(clock), clock) { On = true };
+                var vm = new DashboardViewModel();
+                vm.RemotePlay.Attach(sessions, action => action(), () => clock.Now);
+                var card = new RequestCard(vm.Requests, null, () => clock.Now);
+                try
+                {
+                    var box = (CheckBox)card.FindName("RememberBox");
+                    var allow = (Button)card.FindName("AllowButton");
+                    bool Pressed(System.Windows.UIElement on)
+                    {
+                        bool Taken(System.Windows.RoutedEvent what)
+                        {
+                            var e = new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = what };
+                            on.RaiseEvent(e);
+                            return e.Handled;
+                        }
+                        bool down = Taken(System.Windows.UIElement.PreviewMouseDownEvent);
+                        Assert.Equal(down, Taken(System.Windows.UIElement.PreviewMouseUpEvent));
+                        return !down;
+                    }
+                    var quiet = RequestCard.Quiet;
+                    var almost = quiet - TimeSpan.FromMilliseconds(1);
+
+                    sessions.Ask(new RemotePlayAsk("Pixel 9", "192.168.1.30", WebSecrets.New()));
+                    sessions.Ask(new RemotePlayAsk("iPad", "192.168.1.31", WebSecrets.New()));
+                    PageRenderDump.Settle(dispatcher);
+                    Assert.Equal((System.Windows.Visibility.Visible, false), (box.Visibility, box.IsChecked));
+
+                    // Too early on the box: it counts as somebody clicking on.
+                    clock.Turn(almost);
+                    Assert.False(Pressed(box));
+                    clock.Turn(almost);
+                    Assert.False(Pressed(allow));
+                    clock.Turn(quiet);
+                    Assert.True(Pressed(box));
+                    Assert.True(Pressed(allow));
+
+                    box.IsChecked = true;
+                    allow.Command.Execute(null);
+                    Assert.Equal(RemotePlayPermission.Always, sessions.Store.Devices.Single().Permission);
+                    PageRenderDump.Settle(dispatcher);
+                    Assert.Same(vm.RemotePlay.Waiting.Single(), card.Shown);
+                    Assert.Equal(false, box.IsChecked);
+                    ((Button)card.FindName("DenyButton")).Command.Execute(null);
+                    Assert.Single(sessions.Store.Devices);
+                    Assert.Null(card.Shown);
+
+                    // Nothing to know it by: no box.
+                    sessions.Ask(new RemotePlayAsk("TV", "192.168.1.32", Pad: "p1"));
+                    PageRenderDump.Settle(dispatcher);
+                    Assert.Equal(System.Windows.Visibility.Collapsed, box.Visibility);
+                }
+                finally { card.Close(); }
+            }, TimeSpan.FromMinutes(2), "The Remember box test timed out.");
         }
 
         /// <summary>The Activity list as drawn: a refused call's row reads

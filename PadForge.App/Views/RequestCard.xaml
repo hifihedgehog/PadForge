@@ -17,15 +17,16 @@
         AutomationProperties.Name="{Binding Extras_Automation_Card_Waiting, Source={x:Static strings:Strings.Instance}}">
 
     <!--
-        The request card (#600): a program asked for a change only the user
-        may allow. It stands above other windows at the bottom right of the
-        work area of PadForge's display, clear of the profile and layer
-        flyouts at the bottom center. It is the On-Screen Keyboard's window
-        that never activates (WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW,
+        The request card (#600): a program or another device asked for what
+        only the user may allow. It stands above other windows at the bottom
+        right of the work area of PadForge's display, clear of the profile
+        and layer flyouts at the bottom center. It is the On-Screen Keyboard's
+        window that never activates (WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW,
         WM_MOUSEACTIVATE refused) and takes clicks, so the game in front
         keeps the focus and PadForge's window stays where it is. Its two
-        buttons take no focus for the same reason: the Automation page's
-        Waiting for You card is where a keyboard answers.
+        buttons and its box take no focus for the same reason: the Waiting
+        for You card of the Automation page or the Remote Play page is where
+        a keyboard answers.
 
         The surface is the flyouts' own (FlyoutSurface: the dropdowns'
         ground, edge and corner), so it follows the theme, with the shadow
@@ -98,6 +99,13 @@
                 <TextBlock x:Name="RestText" Text="{Binding CardDetailRest}" FontSize="12" Margin="0,1,0,0"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                            Visibility="{Binding CardDetailRest, Converter={StaticResource StringToVisibility}}"/>
+                <!-- A device PadForge will know again (Remote Play): the answer
+                     can be kept for it. Empty at first for every question. -->
+                <CheckBox x:Name="RememberBox" Focusable="False" IsTabStop="False" common:OwnOutputGuard.Refuses="True" Margin="-11,6,0,0"
+                          IsChecked="{Binding Remember}"
+                          Content="{Binding Extras_RemotePlay_Ask_Remember, Source={x:Static strings:Strings.Instance}}"
+                          Visibility="{Binding CanRemember, Converter={StaticResource BoolToVisibilityConverter}}"
+                          AutomationProperties.AutomationId="RequestCard_Remember"/>
                 <TextBlock x:Name="TimeText" FontSize="12" TextWrapping="Wrap" Margin="0,12,0,0"
                            Typography.NumeralAlignment="Tabular"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>

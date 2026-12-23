@@ -13080,6 +13080,7 @@ namespace PadForge.Services
             // serves HTTPS, and why not otherwise.
             Answers?.SetAddress(server.IsRunning && server.IsHttps ? server.Url : null,
                 server.IsRunning ? server.HttpsUnavailable : status.Text);
+            ShowPlayAddress(server, server.IsRunning ? null : status.Text);
             // A run without the web controller's pages leaves its card as the
             // switch has it: off.
             if (!server.Pages.HasFlag(ServedPages.Controls)) return;
@@ -13176,6 +13177,7 @@ namespace PadForge.Services
                 // shows its own line.
                 _dispatcher.BeginInvoke(() =>
                 {
+                    ShowPlayAddress(null, null);
                     if (WebControllerServed) return;
                     _mainVm.Dashboard.WebControllerStatus = Strings.Instance.Common_Stopped;
                     _mainVm.Dashboard.IsWebControllerRunning = false;
@@ -13197,6 +13199,7 @@ namespace PadForge.Services
             _dispatcher.BeginInvoke(new Action(() =>
             {
                 if (_webServer == null) _mainVm.Dashboard.WebControllerPhones.Clear();
+                ShowPlayAddress(null, null);
             }));
             // Events are detached before Dispose, so no "Stopped" status
             // flows through the handler.
@@ -15395,6 +15398,10 @@ namespace PadForge.Services
                     : string.Format(Strings.Instance.Server_RunningOn_Format, _webServer.Url ?? "");
             }
             RefreshWebControllerAddresses(WebControllerServed ? _webServer : null);
+            // With Remote Play wanted and no server, a start failed.
+            if (_webServer == null && RemotePlayWanted)
+                ShowPlayAddress(null, _webPortInUse ? string.Format(Strings.Instance.Server_PortInUse_Format, _webFailedPort)
+                    : Strings.Instance.Server_FailedToStart);
         }
 
         // ─────────────────────────────────────────────

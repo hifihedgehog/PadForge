@@ -300,6 +300,32 @@ namespace PadForge.Tests
             Assert.Equal((dropped, empty), (way.Queue.Dropped, way.Queue.Empty));
         }
 
+        /// <summary>A network that stands still again and again needs its delay, also when that is more than 70 ms. A sound that hurried
+        /// after each time would stop at the next one, and its pitch would never rest.</summary>
+        [Theory]
+        [InlineData(80, 5)]
+        [InlineData(100, 5)]
+        [InlineData(100, 10)]
+        [InlineData(120, 5)]
+        public void ANetworkThatKeepsStandingStill_IsWaitedFor(int standsFor, int seconds)
+        {
+            var random = new Random(5);
+            double from = 0;
+            var way = new Way
+            {
+                Takes = t =>
+                {
+                    if (t > from + standsFor) from = t - Math.Log(1 - random.NextDouble()) * seconds * 1000;
+                    return t >= from ? 2 + Math.Max(0, from + standsFor - t) : 2 + random.NextDouble();
+                },
+            }.Run(60);
+            var (empty, trimmed, blocks) = (way.Queue.Empty, way.Queue.Trimmed, way.Queue.Blocks);
+            way.Run(300);
+            Assert.InRange((way.Queue.Empty - empty) / 5.0, 0, 5);
+            Assert.InRange((way.Queue.Trimmed - trimmed) / (double)(way.Queue.Blocks - blocks), 0, 0.3);
+            Assert.InRange(way.Median, standsFor - 10, standsFor + 5);
+        }
+
         /// <summary>The other PC falls silent and sends nothing. After 200 ms this one does nothing for it, and the next sound is heard at once.</summary>
         [Fact]
         public void APause_IsSilence()

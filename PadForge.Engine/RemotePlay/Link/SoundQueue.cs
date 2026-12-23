@@ -19,8 +19,9 @@ namespace PadForge.Engine.RemotePlay.Link;
 ///
 /// <para>Only a standstill leaves more than 70 ms to spare in every packet.
 /// Then it takes 490 samples for 480 until that is gone, a third of a semitone
-/// higher for a few seconds, and not half a minute or more of late
-/// sound.</para>
+/// higher for a few seconds, and not half a minute or more of late sound. When
+/// the network stands still again within half a minute the delay stays, since
+/// without it each time would be heard.</para>
 /// </summary>
 public sealed class SoundQueue
 {
@@ -62,6 +63,8 @@ public sealed class SoundQueue
     /// <summary>The least early packet of each of the last seconds, as if it came now. Infinity for a second without one.</summary>
     private readonly double[] _least = new double[Memory];
     private int _second, _taken, _trim;
+    /// <summary>Seconds since a standstill was forgotten.</summary>
+    private int _forgotten = Memory;
 
     /// <summary>For tests: packets that were not there although a later one was, frames for which nothing was there, packets that waited too long, blocks at another speed, all blocks.</summary>
     internal int Lost, Empty, Dropped, Trimmed, Blocks;
@@ -175,9 +178,9 @@ public sealed class SoundQueue
         foreach (double early in _least) least = Math.Min(least, early);
         for (int i = 0; i < Lately; i++) lately = Math.Min(lately, SecondAgo(i));
         if (double.IsInfinity(least) || _waited > 0) _trim = 0;        // a packet that is waited for may be lost, and then nothing is later
-        else if (lately > MuchSpare && !double.IsInfinity(lately))
+        else if (lately > MuchSpare && !double.IsInfinity(lately) && OneStandstill(lately - MuchSpare))
         {
-            // The seconds before the standstill had less to spare. They would slow the sound down again.
+            // The standstill's own packets had nothing to spare. They would slow the sound down again.
             for (int i = Lately; i < Memory; i++) SecondAgo(i) = double.PositiveInfinity;
             _trim = Hurry;
         }
@@ -188,8 +191,29 @@ public sealed class SoundQueue
         _taken += want;
         if (_taken < RtpOpus.SampleRate) return;
         _taken = 0;
+        _forgotten++;
         _second = (_second + 1) % Memory;
         _least[_second] = double.PositiveInfinity;
+    }
+
+    /// <summary>
+    /// Whether this network stood still once in the time the queue remembers,
+    /// and not again and again.
+    /// </summary>
+    /// <param name="needed">A second with less than this to spare would have been too late after the hurry.</param>
+    private bool OneStandstill(double needed)
+    {
+        int stood = _forgotten < Memory ? 1 : 0;
+        bool before = false;
+        for (int i = Lately; i < Memory; i++)
+        {
+            bool late = SecondAgo(i) < needed;
+            if (late && !before) stood++;
+            before = late;
+        }
+        if (stood > 1) return false;
+        if (stood == 1 && _forgotten >= Memory) _forgotten = 0;
+        return true;
     }
 
     private ref double SecondAgo(int seconds) => ref _least[(_second + Memory - seconds) % Memory];

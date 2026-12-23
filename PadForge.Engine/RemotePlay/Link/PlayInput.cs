@@ -287,7 +287,8 @@ internal sealed class PlayInputReceiver
     /// Lets go of everything after half a second of silence. What is still
     /// held after it goes down again, once everything the network kept has
     /// arrived: the key may have gone up meanwhile, and nobody pressed it a
-    /// second time.
+    /// second time. Shift and its like go down earlier when another key needs
+    /// them (<see cref="Do"/>).
     /// </summary>
     public void Tick(long now)
     {
@@ -325,6 +326,7 @@ internal sealed class PlayInputReceiver
                 // Its repeat may come as another virtual key. The one that is down would stay down beside it.
                 bool isDown = _down.Contains(key), again = _held.TryGetValue(key, out var before);
                 if (isDown && before.Code != input.Code) GoesUp(before);
+                if (!again) HoldModifiers();
                 _held[key] = input;
                 if (again && !isDown) break;                           // a repeat after a silence says that it is held, and Tick presses it
                 _down.Add(key);
@@ -338,11 +340,23 @@ internal sealed class PlayInputReceiver
                 LetGo();
                 _held.Clear();
                 break;
-            case PlayInputKind.Wheel or PlayInputKind.WheelSideways or PlayInputKind.Character:
+            case PlayInputKind.Wheel or PlayInputKind.WheelSideways:
+                HoldModifiers();
+                Apply(input);
+                break;
+            case PlayInputKind.Character:
                 Apply(input);
                 break;
             // A kind of a later version is counted and left out.
         }
+    }
+
+    /// <summary>The events come in their order, so a Shift that is held here was held when this one happened. After a silence it is still up on this PC, and an A would be an a.</summary>
+    private void HoldModifiers()
+    {
+        if (_down.Count == _held.Count) return;
+        foreach (var (key, input) in _held)
+            if (input.Kind == PlayInputKind.KeyDown && input.Code is >= 0x10 and <= 0x12 or >= 0xA0 and <= 0xA5 or 0x5B or 0x5C && _down.Add(key)) Apply(input);
     }
 
     private void LetGo()

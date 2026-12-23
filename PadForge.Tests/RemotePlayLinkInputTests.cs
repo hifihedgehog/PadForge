@@ -271,6 +271,44 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>Shift and W are held when the network stands still for longer than a key stays down by itself. The next thing the user
+        /// does, during the standstill or right after it, finds Shift down as it was when they did it, and Shift goes down once. W
+        /// changes no other key, so it waits until it is sure to be held.</summary>
+        [Theory]
+        [InlineData(true, "key")]
+        [InlineData(false, "key")]
+        [InlineData(true, "button")]
+        [InlineData(true, "wheel")]
+        [InlineData(false, "wheel")]
+        [InlineData(true, "Ctrl")]
+        [InlineData(false, "Ctrl")]
+        public void AfterAStandstill_ShiftIsDownBeforeWhatNeedsIt(bool during, string next)
+        {
+            var (shift, w) = (Key(true, 0xA0, 0x2A), Key(true, 'W', 0x11));
+            var input = next switch
+            {
+                "key" => Key(true, 'A', 0x1E),
+                "button" => Button(1, true),
+                "wheel" => new PlayInputEvent(PlayInputKind.Wheel, false, 120, 0),
+                _ => Key(true, 0xA2, 0x1D),
+            };
+            var pair = new Pair();
+            pair.Event(shift);
+            pair.Event(w);
+            pair.Turn(200 * Ms);
+            pair.Still = true;
+            pair.Turn(600 * Ms);
+            Assert.Empty(pair.Notes.Down);
+            pair.Notes.Events.Clear();
+            if (during) pair.Event(input);
+            pair.Turn(20 * Ms);
+            pair.Still = false;
+            pair.Turn(20 * Ms);
+            if (!during) pair.Event(input);
+            pair.Turn(200 * Ms);
+            Assert.Equal([shift, input, w], pair.Notes.Events.Select(e => e.Input));
+        }
+
         /// <summary>The receiver's clock beats between two of the messages that arrive at once. The first says that W is held, and the
         /// second that it went up.</summary>
         [Fact]

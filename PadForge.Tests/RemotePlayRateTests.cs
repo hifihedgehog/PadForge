@@ -138,6 +138,30 @@ namespace PadForge.Tests
                 Assert.InRange(net.Rate(10, 30), 15, 20.1);
         }
 
+        /// <summary>A headset on the same radio, a scan, or the change to
+        /// another access point: for a moment nothing arrives. That is not from
+        /// the rate either.</summary>
+        [Theory]
+        [InlineData(1, 0.03, 15)]
+        [InlineData(2, 0.05, 15)]
+        [InlineData(2, 0.15, 12)]
+        [InlineData(5, 0.3, 10)]
+        public void AMomentWithoutTheNetwork_LeavesTheRate(double every, double lasts, double least)
+        {
+            foreach (var net in Runs(40, seed => new Net(seed) { Mbit = _ => 100, TripMs = 4, Loss = t => t % every < lasts ? 1 : 0 }))
+                Assert.InRange(net.Rate(10, 40), least, 20.1);
+        }
+
+        /// <summary>A network that is gone for half of every tenth of a second
+        /// does lose by the rate: it carries only so much each time it is
+        /// open.</summary>
+        [Fact]
+        public void ANetworkThatIsGoneHalfTheTime_GetsLess()
+        {
+            foreach (var net in Runs(20, seed => new Net(seed) { Mbit = _ => 100, TripMs = 4, Loss = t => t % 0.1 < 0.05 ? 1 : 0 }))
+                Assert.InRange(net.Rate(3, 20), 0, 3);
+        }
+
         /// <summary>A network with hardly a buffer loses what is too much, and
         /// no queue ever shows. That loss is from the rate, so the rate stays
         /// below what the network carries.</summary>

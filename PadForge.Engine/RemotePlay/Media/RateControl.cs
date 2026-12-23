@@ -48,6 +48,8 @@ public sealed class RateControl
     private int _trialPackets, _trialLost;
     // The share this network loses whatever is sent.
     private double _lossHere;
+    // From when on the dropouts so far are no more than a tenth of the time.
+    private long _dropouts;
     // Packets that went for the second time.
     private double _again;
     private long _againTime;
@@ -118,14 +120,24 @@ public sealed class RateControl
             uint last = 0, came = 0;
             long left = 0, before = long.MinValue / 2;
             int together = 0, apart = 0;                                     // bytes that left at once, and how long they took to arrive
+            int gone = 0, goneOnTrial = 0;                                   // packets lost in a row
+            long goneFrom = 0, goneUntil = 0;
             foreach (var a in arrivals)
             {
                 ref var s = ref _sent[a.Sequence & Slots - 1];
                 if (s.Bytes == 0 || s.Sequence != a.Sequence) continue;
                 step.Packets++;
                 step.Bytes += s.Bytes;
-                if (_trialFrom != 0 && s.Time > _trialFrom) { _trialPackets++; if (!a.Received) _trialLost++; }
-                if (!a.Received) { step.Lost++; continue; }
+                if (_trialFrom != 0 && s.Time > _trialFrom) { _trialPackets++; if (!a.Received) { _trialLost++; goneOnTrial++; } }
+                if (!a.Received)
+                {
+                    step.Lost++;
+                    if (gone++ == 0) goneFrom = s.Time;
+                    goneUntil = s.Time;
+                    continue;
+                }
+                if (IsDropout(goneUntil - goneFrom, now)) { step.Lost -= gone; _trialLost -= goneOnTrial; }
+                (gone, goneOnTrial, goneFrom, goneUntil) = (0, 0, 0, 0);
                 step.BytesArrived += s.Bytes;
                 int delay = (int)(a.Time - (uint)(s.Time / 2500));           // two clocks: only its changes mean something
                 if (_delays.Count == 0 || (int)(a.Time - last) > 0) last = a.Time;
@@ -217,6 +229,20 @@ public sealed class RateControl
         _lastFall = now;
         _tryAgain = now + _patience;
         _rate = Math.Clamp(_rate, _least, _most);
+    }
+
+    /// <summary>
+    /// Whether packets lost in a row tell of a network that was gone for a moment, which is not from the rate. A buffer
+    /// that runs over takes a packet in each time one leaves it, so it never loses everything for long. A limiter that
+    /// hands out its share in steps does, so dropouts may take a tenth of the time, and half a second at once.
+    /// </summary>
+    private bool IsDropout(long lasted, long now)
+    {
+        if (lasted <= 15 * MediaClock.Millisecond) return false;
+        long until = Math.Max(_dropouts, now) + 10 * lasted;
+        if (until - now > 5 * MediaClock.Second) return false;
+        _dropouts = until;
+        return true;
     }
 
     /// <summary>A fall that no queue asked for ends at what nearly every network carries. A radio link that loses much would only get a worse picture below that.</summary>

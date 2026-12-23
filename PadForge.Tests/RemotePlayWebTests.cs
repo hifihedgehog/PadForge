@@ -504,6 +504,8 @@ namespace PadForge.Tests
             using var page = await run.Open("/play/pad?id=" + id, key);
             Assert.Equal("Remote Play: Pixel 8", Text(await Hear(page), "name"));
             var device = Assert.Single(run.Connected);
+            // Whose pad it is, for its virtual controller.
+            Assert.Equal(WebControllerServer.PlayPath(id), device.DevicePath);
             Assert.True(device.HasTouchpad);
             Assert.Equal(new[] { 11, 12, 13, 14, 15, 17, 18, 19, 20, 21 },
                 device.GetDeviceObjects().Where(o => o.IsButton && o.InputIndex > 10 && o.InputIndex != 16).Select(o => o.InputIndex).Distinct().OrderBy(i => i));

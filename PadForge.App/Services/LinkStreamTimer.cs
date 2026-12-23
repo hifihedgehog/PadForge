@@ -6,8 +6,8 @@ namespace PadForge.Services
 {
     /// <summary>The timer that sends this PC's shared devices to linked PCs,
     /// 125 times a second. It runs only while a PC is connected. With nobody to
-    /// send to, those wakes would cost as much as the rest of PadForge does in
-    /// the tray.</summary>
+    /// send to, those wakes would cost more than everything else PadForge does
+    /// in the tray.</summary>
     internal sealed class LinkStreamTimer : IDisposable
     {
         internal static readonly TimeSpan Period = TimeSpan.FromMilliseconds(8);

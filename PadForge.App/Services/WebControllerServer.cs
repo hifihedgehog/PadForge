@@ -2559,6 +2559,9 @@ namespace PadForge.Services
         /// <summary>The type key of a Remote Play page's pad.</summary>
         internal const string PlayLayout = "play";
 
+        /// <summary>The device path of the pad with that name.</summary>
+        internal static string PlayPath(string pad) => "web://" + PlayLayout + ":" + pad;
+
         private static async Task RunInputDeadline(ClientSession session, CancellationToken ct)
         {
             try

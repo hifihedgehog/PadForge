@@ -28,7 +28,7 @@ namespace PadForge.Tests
     /// output asks it.</para>
     /// </summary>
     [Collection("SettingsManagerStatics")]
-    public class RemotePlayWiringTests : IDisposable
+    public partial class RemotePlayWiringTests : IDisposable
     {
         private readonly SettingsCollection _settings = SettingsManager.UserSettings;
         private readonly DeviceCollection _devices = SettingsManager.UserDevices;
@@ -38,6 +38,7 @@ namespace PadForge.Tests
         private readonly bool[] _created = SettingsManager.SlotCreated;
         private readonly bool[] _enabled = SettingsManager.SlotEnabled;
         private readonly MappingSet[] _sets = SettingsManager.SlotMappingSets;
+        private readonly List<int> _xbox = SettingsManager.XboxSlotOrder, _playStation = SettingsManager.PlayStationSlotOrder;
         private readonly ControllerDatabaseSection _section = SettingsManager.ControllerDatabase;
         private readonly RemotePlayDeviceData[] _watchers = RemotePlaySessions.Shared.Store.Save();
         private readonly List<string> _files = new();
@@ -52,6 +53,7 @@ namespace PadForge.Tests
             SettingsManager.SlotCreated = _created;
             SettingsManager.SlotEnabled = _enabled;
             SettingsManager.SlotMappingSets = _sets;
+            (SettingsManager.XboxSlotOrder, SettingsManager.PlayStationSlotOrder) = (_xbox, _playStation);
             SettingsManager.ControllerDatabase = _section;
             RemotePlaySessions.Shared.On = false;
             RemotePlaySessions.Shared.Resume();
@@ -398,9 +400,9 @@ namespace PadForge.Tests
         //  What stays
         // ─────────────────────────────────────────────
 
-        /// <summary>The switch, the devices and a pause come back from
-        /// PadForge.xml, and a file without them names none of
-        /// them.</summary>
+        /// <summary>The switches, the devices and a pause come back from
+        /// PadForge.xml, and a file without them names none of them. A file from
+        /// before Automatic Virtual Controller has it on.</summary>
         [Fact]
         public void TheSwitch_TheDevices_AndThePause_ComeBackFromTheFile()
         {
@@ -412,6 +414,9 @@ namespace PadForge.Tests
             Assert.DoesNotContain("RemotePlayDevices", File.ReadAllText(bare));
             Assert.DoesNotContain("RemotePlayPausedUntil", File.ReadAllText(bare));
             Assert.False(Read(bare).AppSettings.EnableRemotePlay);
+            const string Automatic = "<RemotePlayNewController>true</RemotePlayNewController>";
+            Assert.Contains(Automatic, File.ReadAllText(bare));
+            File.WriteAllText(bare, File.ReadAllText(bare).Replace(Automatic, ""));
 
             play.Store.Load(new[]
             {
@@ -424,20 +429,23 @@ namespace PadForge.Tests
             });
             play.Pause(TimeSpan.FromHours(4));
             var until = play.SavedPause;
-            vm.Dashboard.EnableRemotePlay = true;
+            (vm.Dashboard.EnableRemotePlay, vm.Dashboard.RemotePlayNewController) = (true, false);
             string path = Saved(settings);
 
             play.Store.Load(null);
             play.Resume();
             var (vm2, settings2) = Arrange();
             settings2.LoadFromFile(path);
-            Assert.True(vm2.Dashboard.EnableRemotePlay);
+            Assert.Equal((true, false), (vm2.Dashboard.EnableRemotePlay, vm2.Dashboard.RemotePlayNewController));
             Assert.Equal((until, DateTimeKind.Utc), (play.SavedPause, play.SavedPause.Kind));
             Assert.Equal(new[] { ("d1", "Pixel 9", (string)null), ("d2", "Gaming PC", "AB12") }, play.Store.Devices.Select(d => (d.Id, d.Name, d.Peer)));
             var phone = play.Store.Devices[0];
             Assert.Equal((new string('a', 64), RemotePlayPermission.Never, (DateTimeOffset)added), (phone.KeyHash, phone.Permission, phone.Added));
             Assert.Equal((RemotePlayQuality.Best, false), (phone.View.Quality, phone.View.Sound));
             Assert.Equal((DateTimeOffset)added.AddDays(1), play.Store.Devices[1].LastWatched);
+
+            settings2.LoadFromFile(bare);
+            Assert.Equal((false, true), (vm2.Dashboard.EnableRemotePlay, vm2.Dashboard.RemotePlayNewController));
         }
 
         /// <summary>The address the phones know stays while Remote Play is on:
@@ -613,7 +621,8 @@ namespace PadForge.Tests
             public void Close() => _idle.Close();
         }
 
-        private static (MainViewModel Vm, SettingsService Settings) Arrange()
+        /// <summary>No device, no virtual controller and no profile.</summary>
+        private static void Clear()
         {
             SettingsManager.UserSettings = new SettingsCollection();
             SettingsManager.UserDevices = new DeviceCollection();
@@ -623,6 +632,12 @@ namespace PadForge.Tests
             SettingsManager.SlotCreated = new bool[InputManager.MaxPads];
             SettingsManager.SlotEnabled = new bool[InputManager.MaxPads];
             SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+            (SettingsManager.XboxSlotOrder, SettingsManager.PlayStationSlotOrder) = (new List<int>(), new List<int>());
+        }
+
+        private static (MainViewModel Vm, SettingsService Settings) Arrange()
+        {
+            Clear();
             var vm = new MainViewModel();
             var settings = new SettingsService(vm);
             _ = new InputService(vm) { SettingsService = settings };

@@ -598,6 +598,7 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Connect a Phone, Tablet or PC: card, free. `extras.card/RemotePlay/RemotePlayConnectCard/Extras_RemotePlay_ConnectTitle`
 - Copy Address (Connect a Phone, Tablet or PC): action, free. `extras.action/RemotePlay/RemotePlayConnectCard/Extras_CopyAddress`
 - Devices: card, yours-alone. `extras.card/RemotePlay/RemotePlayDevicesCard/Extras_RemotePlay_Card_Devices`
+- Automatic Virtual Controller: switch, free, under More. `extras/RemotePlay/RemotePlayMore/Extras_RemotePlay_NewController`
 - Web Controller Port: number, asks (Network), under More. `extras/RemotePlay/RemotePlayMore/Dashboard_WebControllerPort`
 
 ### Head Tracking

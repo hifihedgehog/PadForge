@@ -6171,6 +6171,17 @@
     "under_more": false
   },
   {
+    "id": "extras/RemotePlay/RemotePlayMore/Extras_RemotePlay_NewController",
+    "page": "Extras",
+    "place": "Remote Play",
+    "card": null,
+    "words": "Automatic Virtual Controller",
+    "kind": "switch",
+    "reach": "free",
+    "why": null,
+    "under_more": true
+  },
+  {
     "id": "extras/RemotePlay/RemotePlayMore/Dashboard_WebControllerPort",
     "page": "Extras",
     "place": "Remote Play",

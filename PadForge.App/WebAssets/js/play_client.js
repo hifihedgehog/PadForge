@@ -258,11 +258,12 @@
                     take(told);
                     tell({ type: "view", view: told });
                 }
-                if (news.pad) { kept.pad = news.pad; openPad(news.pad); }
+                if (news.pad) kept.pad = news.pad;
                 if (news.displays) displays = news.displays;
                 covered = false;
                 keep();
                 showView();
+                if (news.pad) openPad(news.pad);
                 if (news.type === "waiting") show("waiting", news.seconds); else startPicture();
                 break;
             case "answer":
@@ -383,6 +384,7 @@
             return ["custom:" + p.id, p.name];
         }), [["none", "None"]]), view.pad === "none" ? "none" : shown && shown.id ? "custom:" + shown.id : "standard");
         drawPad(shown);
+        followPad();
     }
 
     // Fills a list of the menu with pairs of a value and its name. A picked
@@ -534,8 +536,10 @@
     // ── The pad's line to the PC ──
     // held is the last message for each control, so a line that comes back
     // can say all of it again. The PC lets go of everything when a pad falls
-    // silent, and asks for it with "resync".
-    var pad = { id: "", ws: null, tries: 0, retry: null, watch: null, heardAt: 0 };
+    // silent, and asks for it with "resync". A page that shows no pad and has
+    // no controller has nothing to play with, so it has no line and is no
+    // controller on the PC.
+    var pad = { id: "", wanted: false, ws: null, tries: 0, retry: null, watch: null, heardAt: 0 };
     var held = {};
 
     function padLive() { return !!pad.ws && pad.ws.readyState === WebSocket.OPEN; }
@@ -556,13 +560,22 @@
     }
 
     function closePad() {
-        clearTimeout(pad.retry);
         pad.id = "";
         dropPad();
     }
 
+    // The first thing to play with opens the line, and the last one that goes
+    // ends it.
+    function followPad() {
+        var wanted = !!(model || attached());
+        if (wanted === pad.wanted) return;
+        pad.wanted = wanted;
+        if (wanted) dialPad(); else dropPad();
+    }
+
     function dropPad() {
         var ws = pad.ws;
+        clearTimeout(pad.retry);
         pad.ws = null;
         clearTimeout(pad.watch);
         if (ws) try { ws.close(); } catch (e) { }
@@ -578,7 +591,7 @@
 
     function dialPad() {
         clearTimeout(pad.retry);
-        if (!pad.id || document.hidden) return;
+        if (!pad.id || !pad.wanted || document.hidden) return;
         dropPad();
         var ws;
         try { ws = new WebSocket(address("/play/pad?id=" + encodeURIComponent(pad.id))); } catch (e) { return; }
@@ -673,6 +686,7 @@
             if (!ctl.loop) ctl.loop = requestAnimationFrame(readController);
         } else $("pad").classList.remove("aside");
         sayCaps();
+        followPad();
     }
 
     function readController() {

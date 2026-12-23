@@ -94,8 +94,10 @@ namespace PadForge.Services.RemotePlay
     /// here.</param>
     /// <param name="Plain">Whether it comes by the plain address, past its
     /// access code.</param>
+    /// <param name="Controllers">Whether its controllers play here. A linked
+    /// PC can say that they do not.</param>
     internal sealed record RemotePlayAsk(string Name, string Address, string Key = null, string Peer = null,
-        string Resume = null, string Pad = null, RemotePlayView View = null, string Viewer = null, bool Plain = false);
+        string Resume = null, string Pad = null, RemotePlayView View = null, string Viewer = null, bool Plain = false, bool Controllers = true);
 
     /// <summary>The answer to a browser's offer.</summary>
     /// <param name="Turn">The offer's own number. A page that has made another
@@ -196,6 +198,10 @@ namespace PadForge.Services.RemotePlay
         /// <summary>A device kept from an earlier answer has its pad while
         /// its card waits. A new one gets it with the picture.</summary>
         internal bool MayHavePad => State != RemotePlayState.Waiting || DeviceId != null;
+
+        /// <summary>Whether its controllers play here, as it last
+        /// said.</summary>
+        internal bool Controllers { get; set; }
         internal RemotePlayView View { get; set; }
 
         internal RemotePlayState State { get; set; }
@@ -244,8 +250,11 @@ namespace PadForge.Services.RemotePlay
     /// <summary>A session as the interface lists it. A linked PC has its
     /// fingerprint, and its name in the list of paired PCs for an
     /// address.</summary>
+    /// <param name="Pad">What names its page's pad.</param>
+    /// <param name="Controllers">Whether its controllers play here.</param>
     internal sealed record RemotePlayEntry(int Id, string DeviceId, string Name, string Address, RemotePlayState State,
-        bool CanRemember, DateTimeOffset Asked, DateTimeOffset QuestionEnds, DateTimeOffset? Started, string Peer = null);
+        bool CanRemember, DateTimeOffset Asked, DateTimeOffset QuestionEnds, DateTimeOffset? Started, string Peer = null,
+        string Pad = null, bool Controllers = true);
 
     /// <summary>
     /// Who watches this PC, who waits for the user's answer, and whether
@@ -370,7 +379,7 @@ namespace PadForge.Services.RemotePlay
                 {
                     var made = _time.GetUtcNow() - Now;
                     return _sessions.Select(s => new RemotePlayEntry(s.Id, s.DeviceId, s.Name, s.Address, s.State,
-                        CanKeep(s), s.Asked, made + s.QuestionEnds, s.Started, s.Peer)).ToArray();
+                        CanKeep(s), s.Asked, made + s.QuestionEnds, s.Started, s.Peer, s.Pad, s.Controllers)).ToArray();
                 }
             }
         }
@@ -804,6 +813,7 @@ namespace PadForge.Services.RemotePlay
             session.Line?.Tell(RemotePlayEnd.Replaced);
             session.Line = new RemotePlayLine { Session = session };
             session.Address = ask.Address;
+            session.Controllers = ask.Controllers;
             if (session.Viewer != null && ask.View != null)
             {
                 session.View = ask.View.Clone().Normalize();
@@ -838,6 +848,7 @@ namespace PadForge.Services.RemotePlay
                 Key = ask.Key,
                 Peer = ask.Peer,
                 Plain = ask.Plain,
+                Controllers = ask.Controllers,
                 Viewer = ask.Viewer,
                 Name = device?.Name ?? WebAnswer.CleanName(ask.Name),
                 Address = ask.Address,

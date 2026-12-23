@@ -2948,6 +2948,7 @@ namespace PadForge.Services
             _accessCodeUnsavedOnLoad = storedAccessCode == null;
             if (storedAccessCode != null)
                 _protectedAccessCode = (storedAccessCode, appSettings.WebControllerAccessCodeProtected);
+            _mainVm.Dashboard.RemotePlayNewController = appSettings.RemotePlayNewController;
             _mainVm.Dashboard.EnableRemotePlay = appSettings.EnableRemotePlay;
             _mainVm.Dashboard.EnableRemoteLink = appSettings.EnableRemoteLink;
             _mainVm.Dashboard.AutoReconnect = appSettings.RemoteLinkAutoReconnect;
@@ -5603,6 +5604,7 @@ namespace PadForge.Services
                 WebControllerAccessCodeProtected = ProtectAccessCode(_mainVm.Dashboard.WebControllerAccessCode),
                 WebCustomLayoutsJson = PadForge.Services.WebCustomLayoutStore.Json,
                 EnableRemotePlay = _mainVm.Dashboard.EnableRemotePlay,
+                RemotePlayNewController = _mainVm.Dashboard.RemotePlayNewController,
                 EnableRemoteLink = _mainVm.Dashboard.EnableRemoteLink,
                 RemoteLinkAutoReconnect = _mainVm.Dashboard.AutoReconnect,
                 RemoteLinkPort = _mainVm.Dashboard.RemoteLinkPort,
@@ -8179,6 +8181,11 @@ namespace PadForge.Services
         /// settings: no profile opens this PC's screen to others.</summary>
         [XmlElement]
         public bool EnableRemotePlay { get; set; }
+
+        /// <summary>Whether a device that starts to watch gets an Xbox 360
+        /// controller of its own. On in a file that does not say.</summary>
+        [XmlElement]
+        public bool RemotePlayNewController { get; set; } = true;
 
         /// <summary>The devices the user answered for in Remote Play, a
         /// browser with its key as a SHA-256 hash only and a linked PC with its

@@ -1478,6 +1478,17 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _enableRemotePlay, value);
         }
 
+        private bool _remotePlayNewController = true;
+
+        /// <summary>Whether a device that starts to watch gets an Xbox 360
+        /// controller of its own, unless a virtual controller uses it
+        /// already.</summary>
+        public bool RemotePlayNewController
+        {
+            get => _remotePlayNewController;
+            set => SetProperty(ref _remotePlayNewController, value);
+        }
+
         // ─────────────────────────────────────────────
         //  Remote Link (issue #138)
         // ─────────────────────────────────────────────

@@ -105,7 +105,7 @@ namespace PadForge.Tests
             {
                 Ask = () => new JsonObject
                 {
-                    ["name"] = "Television", ["viewer"] = "tv1", ["pad"] = "pad-tv1",
+                    ["name"] = "Television", ["viewer"] = "tv1", ["pad"] = "pad-tv1", ["controllers"] = false,
                     ["view"] = new JsonObject { ["quality"] = "best", ["display"] = SecondDisplay },
                 },
                 MessageArrived = json => said.Enqueue(JsonDocument.Parse(json).RootElement),
@@ -115,7 +115,7 @@ namespace PadForge.Tests
 
             Assert.True(await Until(() => watch.State == LinkWatchState.Waiting), watch.State.ToString());
             var card = Assert.Single(pc.Sessions.Entries);
-            Assert.Equal(("Television", "Living Room", true), (card.Name, card.Address, card.CanRemember));
+            Assert.Equal(("Television", "Living Room", true, false), (card.Name, card.Address, card.CanRemember, card.Controllers));
             Assert.Empty(pc.Watched);
             pc.Allow();
             Assert.True(await Until(() => pc.Watched.Count == 1), watch.State.ToString());
@@ -173,7 +173,8 @@ namespace PadForge.Tests
             Assert.True(page.Talk.Say("nonsense"));                   // no message, so it is skipped
             Assert.True(page.Talk.Say("""{"type":"ask","name":"Pixel 8","viewer":"phone1"}"""));
             Assert.Equal(JsonValueKind.Null, page.Hears("waiting").GetProperty("pad").ValueKind);
-            Assert.Equal("Pixel 8", Assert.Single(pc.Sessions.Entries).Name);
+            var card = Assert.Single(pc.Sessions.Entries);
+            Assert.Equal(("Pixel 8", true), (card.Name, card.Controllers));
             pc.Allow(remember: true);
             var allowed = page.Hears("allowed");
             Assert.Equal((false, "phone1"), (allowed.TryGetProperty("stream", out _), Of(allowed, "pad")));

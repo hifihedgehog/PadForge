@@ -630,13 +630,7 @@ namespace PadForge.Tests
         [Fact]
         public void AnAttachedController_MovesTheSamePad()
         {
-            var page = Allowed("d1").Run("""
-                var gp = { index: 0, id: 'Xbox', mapping: 'standard', connected: true, axes: [0, 0, 0, 0], buttons: [] };
-                for (var i = 0; i < 17; i++) gp.buttons.push({ pressed: i === 0, value: i === 0 ? 1 : 0 });
-                gamepads = [gp];
-                fire(window, 'gamepadconnected');
-                frame();
-                """);
+            var page = Allowed("d1").Run(Attach);
             Assert.Equal(new[] { "caps", "caps" }, page.Read("sockets[1].sent.map(function (m) { return m.type; })").EnumerateArray().Select(e => e.GetString()));
             page.Run("sockets[1].sent = []; gp.buttons[0] = { pressed: false, value: 0 }; gp.buttons[1] = { pressed: true, value: 1 }; gp.axes[0] = 1; frame(); frame()");
             Assert.Equal("""[["button",0,0],["button",1,1],["axis",0,65535]]""", page.Json("sockets[1].sent.map(function (m) { return [m.kind, m.code, m.value]; })"));
@@ -646,6 +640,49 @@ namespace PadForge.Tests
             page.Run("sockets[1].sent = []; gamepads = []; frame()");
             Assert.Equal("""[["button",1,0],["axis",0,32767]]""",
                 page.Json("sockets[1].sent.filter(function (m) { return m.type === 'input'; }).map(function (m) { return [m.kind, m.code, m.value]; })"));
+        }
+
+        /// <summary>A controller attached to the phone, found with a button
+        /// held.</summary>
+        private const string Attach = """
+            var gp = { index: 0, id: 'Xbox', mapping: 'standard', connected: true, axes: [0, 0, 0, 0], buttons: [] };
+            for (var i = 0; i < 17; i++) gp.buttons.push({ pressed: i === 0, value: i === 0 ? 1 : 0 });
+            gamepads = [gp];
+            fire(window, 'gamepadconnected');
+            frame();
+            """;
+
+        /// <summary>A phone that shows no pad and has no controller has nothing
+        /// to play with, so it has no pad's line and is no controller on the
+        /// PC. The first thing to play with opens the line, and the last one
+        /// that goes ends it.</summary>
+        [Fact]
+        public void APageWithNothingToPlayWith_HasNoPadsLine()
+        {
+            string PickPad(string value) => $"nodes.padPick.value = '{value}'; fire(nodes.padPick, 'change')";
+            Assert.Equal(0, new Page(kept: """{"pad":"d1","view":{"playOnOpen":false,"pad":"none"}}""").Load().Number("sockets.length"));
+            var page = new Page().Load().Run("emit(0, 'open')")
+                .Hear("""{"type":"allowed","pc":"STUDY","seconds":0,"resume":"r1","pad":"d1","view":{"pad":"none"}}""");
+            Assert.Equal(1, page.Number("sockets.length"));
+
+            page.Run(PickPad("standard"));
+            Assert.EndsWith("/play/pad?id=d1", page.Text("sockets[1].url"));
+            page.Run("emit(1, 'open')").Run(PickPad("none"));
+            Assert.Equal((2, 1), (page.Number("sockets.length"), page.Number("sockets[1].closeCalls")));
+
+            page.Run(Attach);
+            Assert.EndsWith("/play/pad?id=d1", page.Text("sockets[2].url"));
+            page.Run("emit(2, 'open'); gp.buttons[1] = { pressed: true, value: 1 }; frame()");
+            Assert.Equal("""{"type":"input","kind":"button","code":1,"value":1}""", page.Json("sockets[2].sent[sockets[2].sent.length - 1]"));
+            // The drawn pad beside it changes nothing.
+            page.Run(PickPad("standard")).Run(PickPad("none"));
+            Assert.Equal((3, 0), (page.Number("sockets.length"), page.Number("sockets[2].closeCalls")));
+            page.Run("gamepads = []; frame()");
+            Assert.Equal((3, 1), (page.Number("sockets.length"), page.Number("sockets[2].closeCalls")));
+
+            // A dropped line is not dialed again once nothing needs it.
+            page = Allowed("d1").Run("emit(1, 'close')").Run(PickPad("none")).Run("advance(60000)");
+            Assert.Equal(2, page.Number("sockets.length"));
         }
 
         // ─────────────────────────────────────────────

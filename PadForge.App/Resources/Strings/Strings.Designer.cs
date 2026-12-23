@@ -729,6 +729,8 @@ public class Strings : INotifyPropertyChanged
     public string Extras_RemotePlay_Permission_Ask => Get("Extras_RemotePlay_Permission_Ask");
     public string Extras_RemotePlay_Permission_Never => Get("Extras_RemotePlay_Permission_Never");
     public string Extras_RemotePlay_PortNote => Get("Extras_RemotePlay_PortNote");
+    public string Extras_RemotePlay_NewController => Get("Extras_RemotePlay_NewController");
+    public string Extras_RemotePlay_NewControllerNote => Get("Extras_RemotePlay_NewControllerNote");
     public string Extras_TwitchChat_ChannelPlaceholder => Get("Extras_TwitchChat_ChannelPlaceholder");
     public string Extras_TwitchChat_Words => Get("Extras_TwitchChat_Words");
     public string Extras_TwitchChat_Words_Tooltip => Get("Extras_TwitchChat_Words_Tooltip");

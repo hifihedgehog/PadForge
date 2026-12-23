@@ -1,3 +1,6 @@
+using PadForge.Common.Input;
+using PadForge.Engine;
+using PadForge.Engine.Data;
 using PadForge.Engine.RemoteLink;
 using PadForge.Services.RemotePlay;
 
@@ -6,7 +9,8 @@ namespace PadForge.Services
     /// <summary>
     /// Remote Play's part of the service: when it is on, the pages the web
     /// controller's listener serves for it, the firewall's opening for its
-    /// picture, and the linked PCs that ask to watch.
+    /// picture, the linked PCs that ask to watch, and the virtual controller of
+    /// a device that watches.
     /// </summary>
     public partial class InputService
     {
@@ -41,12 +45,21 @@ namespace PadForge.Services
         /// runs, whose devices its pads are.</summary>
         private bool RemotePlayWanted => _mainVm.Dashboard.EnableRemotePlay && _inputManager != null;
 
+        /// <summary>Lets devices ask to watch, or ends every picture and every
+        /// pad.</summary>
+        private void LetWatch(bool on)
+        {
+            PlaySessions.Changed -= OnPlaySessionsChanged;
+            if (on) PlaySessions.Changed += OnPlaySessionsChanged;
+            PlaySessions.On = on;
+        }
+
         /// <summary>Its switch was turned. Off ends every picture and every
         /// pad.</summary>
         private void ApplyRemotePlay()
         {
             bool heard = PlaySessions.Entries.Count > 0;
-            PlaySessions.On = RemotePlayWanted;
+            LetWatch(RemotePlayWanted);
             // A page that hears nothing keeps trying for two minutes.
             if (heard && WebPagesWanted == ServedPages.None)
                 Task.Delay(PlayFarewellMs).ContinueWith(_ => _dispatcher.BeginInvoke(new Action(ApplyWebPages)), TaskScheduler.Default);
@@ -76,5 +89,78 @@ namespace PadForge.Services
         /// off they are told so at once.</summary>
         private void HearLinkedPcs(LinkServer server, PeerTrustStore trust)
             => server.TalkOpened = new RemotePlayLink(Play.Sessions, Play.Host, trust.ResolvePeerLabel, server.PeerAddress, () => WebPort).Open;
+
+        // ─────────────────────────────────────────────
+        //  The controllers of those who watch
+        // ─────────────────────────────────────────────
+
+        /// <summary>The controllers that had their turn, each with the session
+        /// it came with. One that the user takes off its virtual controller
+        /// stays off until its device starts to watch again.</summary>
+        private readonly HashSet<(int Session, Guid Device)> _playControllers = new();
+        private int _playControllersQueued;
+
+        /// <summary>Somebody may have started to watch. A kept phone has its
+        /// pad before that and a linked PC its controllers, so no device walk
+        /// follows.</summary>
+        private void OnPlaySessionsChanged(object sender, EventArgs e)
+        {
+            if (Interlocked.Exchange(ref _playControllersQueued, 1) != 0) return;
+            _dispatcher.BeginInvoke(new Action(() =>
+            {
+                Volatile.Write(ref _playControllersQueued, 0);
+                GiveWatchersControllers();
+            }));
+        }
+
+        /// <summary>Whoever watches can play at once: each of its controllers
+        /// that no virtual controller uses gets an Xbox 360 controller of its
+        /// own.</summary>
+        /// <param name="again">Everyone has a new turn, since the virtual
+        /// controllers are another profile's now or the setting came
+        /// on.</param>
+        internal void GiveWatchersControllers(bool again = false)
+        {
+            if (again) _playControllers.Clear();
+            // The end of a profile switch runs this again.
+            if (Volatile.Read(ref _stopped) != 0 || _inputManager == null || VmMappingsStale) return;
+            var watching = PlaySessions.Entries.Where(e => e.State != RemotePlayState.Waiting).ToArray();
+            _playControllers.RemoveWhere(c => !watching.Any(w => w.Id == c.Session));
+            if (watching.Length == 0 || !_mainVm.Dashboard.RemotePlayNewController || DeviceAssignments == null) return;
+
+            bool gave = false;
+            foreach (var ud in UserDeviceSnapshot())
+            {
+                // A device without a row on the Devices page yet comes with the walk that makes it.
+                if (ud is not { IsOnline: true } || !IsHomeOfferEligible(ud) || _mainVm.Devices.FindByGuid(ud.InstanceGuid) == null) continue;
+                var device = ud.InstanceGuid;
+                var turns = watching.Where(w => w.Controllers && IsPadOf(ud, w)).Select(w => (w.Id, device)).ToArray();
+                if (turns.All(_playControllers.Contains)) continue;
+                _playControllers.UnionWith(turns);
+                if (SettingsManager.GetAssignedSlots(device).Count > 0) continue;
+
+                int slot = DeviceAssignments.CreateSlot(VirtualControllerType.Xbox);
+                if (slot < 0)
+                {
+                    // There is no room for another. It has its turn when there is.
+                    _playControllers.ExceptWith(turns);
+                    continue;
+                }
+                DeviceAssignments.AssignDeviceToSlot(device, slot);
+                // It is in use now, so no open page offers it as a new one.
+                _assignOfferBaselineKnown.Add(device);
+                foreach (var pad in _mainVm.Pads)
+                    if (pad.AssignOfferGuid == device) pad.ClearAssignOffer();
+                gave = true;
+            }
+            if (gave) ReEvaluateHomeOffer();
+        }
+
+        /// <summary>Whether a device is the pad of somebody's page, or a
+        /// controller of the linked PC that watches.</summary>
+        private static bool IsPadOf(UserDevice ud, RemotePlayEntry watching)
+            => string.IsNullOrEmpty(watching.Peer)
+                ? ud.DevicePath == WebControllerServer.PlayPath(watching.Pad)
+                : ud.Device is RemotePeerDevice peer && string.Equals(peer.Info.PeerFingerprintHex, watching.Peer, StringComparison.OrdinalIgnoreCase);
     }
 }

@@ -331,6 +331,7 @@ namespace PadForge.ViewModels
             nameof(TwitchChatClaimApprovalIndex) or
             nameof(EnableWebController) or
             nameof(EnableRemotePlay) or
+            nameof(RemotePlayNewController) or
             nameof(EnableWebControllerPlainHttp) or
             nameof(WebControllerPlainHttpLocalOnly) or
             nameof(EnableRemoteLink) or
@@ -411,6 +412,11 @@ namespace PadForge.ViewModels
                 case nameof(EnableRemotePlay):
                 {
                     EnableRemotePlay = false;
+                    break;
+                }
+                case nameof(RemotePlayNewController):
+                {
+                    RemotePlayNewController = true;
                     break;
                 }
                 case nameof(EnableWebControllerPlainHttp):

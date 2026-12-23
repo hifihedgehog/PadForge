@@ -56,7 +56,7 @@ namespace PadForge.Tests
 
         /// <summary>The last thing a line heard. Every earlier one is read
         /// too.</summary>
-        private static RemotePlayNews News(RemotePlayLine line)
+        internal static RemotePlayNews News(RemotePlayLine line)
         {
             RemotePlayNews last = null;
             while (line.News.TryRead(out var news)) last = news;
@@ -715,6 +715,23 @@ namespace PadForge.Tests
             // Now that the PC is kept, a place has its own from the start as well.
             rig.Sessions.StopAll();
             Assert.Equal(("pad1", "two"), (News(Ask("one", "pad1")).Pad, News(Ask("two", null)).Pad));
+        }
+
+        /// <summary>Whether a linked PC's controllers play here is what it said
+        /// last, coming back after a dropped line as well.</summary>
+        [Fact]
+        public void ALinkedPcsWordOnItsControllers_IsItsLatest()
+        {
+            var rig = new Rig();
+            RemotePlayLine Ask(bool controllers, string resume = null)
+                => rig.Sessions.Ask(new RemotePlayAsk("Living Room", "Living Room", Peer: "AB12", Resume: resume, Viewer: "tv", Controllers: controllers));
+            var line = Ask(true);
+            Assert.True(rig.Sessions.Answer(rig.Entry.Id, true, false));
+            Assert.True(rig.Entry.Controllers);
+            string token = News(line).Resume;
+            rig.Sessions.Lost(line);
+            Ask(false, token);
+            Assert.Equal((RemotePlayState.Allowed, false), (rig.Entry.State, rig.Entry.Controllers));
         }
 
         /// <summary>Never on one place's card answers the other's.</summary>

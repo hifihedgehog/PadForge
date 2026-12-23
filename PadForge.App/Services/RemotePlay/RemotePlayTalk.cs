@@ -19,6 +19,10 @@ namespace PadForge.Services.RemotePlay
     /// then on. <c>{type:"rest", on}</c> says that nobody looks at the picture,
     /// or somebody does again. <c>{type:"held", on}</c> tells the device that
     /// Windows keeps the desktop to itself, or no longer.</para>
+    ///
+    /// <para>A linked PC's <c>ask</c> can also name one of its places in
+    /// <c>viewer</c>, and say <c>controllers: false</c> when its controllers do
+    /// not play here.</para>
     /// </summary>
     internal sealed class RemotePlayTalk(RemotePlaySessions sessions, RemotePlayHost host)
     {
@@ -43,7 +47,8 @@ namespace PadForge.Services.RemotePlay
         /// <summary>The line of a device whose message asks to watch.</summary>
         internal RemotePlayLine Ask(JsonElement message, string address, string key = null, string peer = null, bool plain = false)
             => sessions.Ask(new RemotePlayAsk(Text(message, "name"), address, key, peer, Text(message, "resume"), Text(message, "pad"),
-                new RemotePlayView().With(message.TryGetProperty("view", out var view) ? view : default), Text(message, "viewer"), plain));
+                new RemotePlayView().With(message.TryGetProperty("view", out var view) ? view : default), Text(message, "viewer"), plain,
+                !message.TryGetProperty("controllers", out var controllers) || controllers.ValueKind != JsonValueKind.False));
 
         /// <summary>Does what a device says after that.</summary>
         /// <param name="local">Where the browser that makes this offer reaches

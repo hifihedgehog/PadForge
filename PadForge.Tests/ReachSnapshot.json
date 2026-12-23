@@ -510,6 +510,8 @@
   "Views/ExtrasPage.xaml \u003CTextBlock\u003E Text:Line #2 = UsersOwn",
   "Views/ExtrasPage.xaml \u003CComboBox\u003E id:{Binding PermissionId} = UsersOwn",
   "Views/ExtrasPage.xaml \u003CButton\u003E id:{Binding RemoveId} = UsersOwn",
+  "Views/ExtrasPage.xaml \u003CCheckBox\u003E id:RemotePlay_NewController = Free",
+  "Views/ExtrasPage.xaml \u003CSettingResetButton\u003E id:Reset_DashboardViewModel_RemotePlayNewController_62403 = Free",
   "Views/ExtrasPage.xaml \u003CNumberBox\u003E id:RemotePlay_Port = Asks/Network",
   "Views/ExtrasPage.xaml \u003CSettingResetButton\u003E id:Reset_RemotePlay_Port_62402 = Asks/Network",
   "Views/ExtrasPage.xaml \u003CButton\u003E id:Extras_Back_HeadTracking = Free",

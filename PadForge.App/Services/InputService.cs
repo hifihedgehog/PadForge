@@ -2540,7 +2540,7 @@ namespace PadForge.Services
 
             // Start web controller server if enabled, and Remote Play, whose
             // pages it serves.
-            PlaySessions.On = RemotePlayWanted;
+            LetWatch(RemotePlayWanted);
             StartWebServerIfEnabled();
 
             // Start Remote Link server if enabled (issue #138).
@@ -2758,7 +2758,7 @@ namespace PadForge.Services
             StopGameModServer();
             // The pictures have ports of their own and would go on without
             // the listener.
-            PlaySessions.On = false;
+            LetWatch(false);
             StopWebServer();
             StopRemoteLink();
             StopAudioBassDetector();
@@ -11845,6 +11845,8 @@ namespace PadForge.Services
                 // connected or not (ProfileShortcutViewModel.ChoiceName).
                 foreach (var shortcut in _mainVm.Settings.ProfileShortcuts)
                     shortcut.RefreshDeviceNames();
+                // Before the offers, which are for controllers nothing uses.
+                GiveWatchersControllers();
                 // After the rosters, so "slot has devices" and "already on
                 // the slot" read this walk's truth. A walk queued before a
                 // stop can run during it, since the engine it came from is
@@ -12314,6 +12316,10 @@ namespace PadForge.Services
             else if (e.PropertyName == nameof(DashboardViewModel.EnableRemotePlay))
             {
                 ApplyRemotePlay();
+            }
+            else if (e.PropertyName == nameof(DashboardViewModel.RemotePlayNewController))
+            {
+                GiveWatchersControllers(again: true);
             }
             else if (e.PropertyName is nameof(DashboardViewModel.WebControllerPort)
                      or nameof(DashboardViewModel.EnableWebControllerPlainHttp)
@@ -22676,6 +22682,10 @@ namespace PadForge.Services
                 // already placed, which no port change would complete until
                 // the next one.
                 _dispatcher?.BeginInvoke(new Action(CompleteOwedBlissBoxMappings));
+
+                // Whoever watches plays on in the new profile. One that names
+                // their controllers keeps them where it has them.
+                _dispatcher?.BeginInvoke(new Action(() => GiveWatchersControllers(again: true)));
 
                 // Consume Mapped Inputs holds what this profile maps. A
                 // switch saves nothing by itself, so the keys and the mouse

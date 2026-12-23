@@ -89,6 +89,7 @@ namespace PadForge.Engine.Common
         private const uint KEYEVENTF_EXTENDEDKEY = 0x0001;
         private const uint KEYEVENTF_KEYUP = 0x0002;
         private const uint MAPVK_VK_TO_VSC = 0;
+        private const uint MOUSEEVENTF_MOVE = 0x0001;
         private const uint MOUSEEVENTF_LEFTDOWN = 0x0002;
         private const uint MOUSEEVENTF_LEFTUP = 0x0004;
         private const uint MOUSEEVENTF_RIGHTDOWN = 0x0008;
@@ -394,6 +395,18 @@ namespace PadForge.Engine.Common
                     dwExtraInfo = ReplayTag,
                 };
             }
+            SendInput(1, input, Marshal.SizeOf<INPUT>());
+        }
+
+        /// <summary>Turns on a display that Windows switched off, and ends a
+        /// screen saver: a mouse event that moves the pointer by nothing.
+        /// SetThreadExecutionState keeps a display on and turns none on,
+        /// measured on Windows 11.</summary>
+        public static void WakeDisplay()
+        {
+            var input = new INPUT[1];
+            input[0].type = INPUT_MOUSE;
+            input[0].mi = new MOUSEINPUT { dwFlags = MOUSEEVENTF_MOVE, dwExtraInfo = ReplayTag };
             SendInput(1, input, Marshal.SizeOf<INPUT>());
         }
 

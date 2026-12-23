@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Windows;
 
@@ -72,18 +73,26 @@ namespace PadForge.Common.Crosshairs
         public static Int32Rect Of(string name)
         {
             if (Seam != null) return Seam(name);
-            Int32Rect primary = default, named = default;
+            Int32Rect primary = default;
+            foreach (var display in All())
+            {
+                if (!string.IsNullOrEmpty(name) && string.Equals(display.Name, name, StringComparison.OrdinalIgnoreCase)) return display.Bounds;
+                if (display.Primary) primary = display.Bounds;
+            }
+            return primary;
+        }
+
+        /// <summary>Every display the desktop is on.</summary>
+        public static List<(string Name, Int32Rect Bounds, bool Primary)> All()
+        {
+            var all = new List<(string, Int32Rect, bool)>();
             EnumDisplayMonitors(IntPtr.Zero, IntPtr.Zero, (IntPtr monitor, IntPtr hdc, ref RECT rect, IntPtr data) =>
             {
                 var info = new MONITORINFOEX { cbSize = Marshal.SizeOf<MONITORINFOEX>() };
-                if (!GetMonitorInfoEx(monitor, ref info)) return true;
-                var bounds = ToRect(info.rcMonitor);
-                if ((info.dwFlags & MONITORINFOF_PRIMARY) != 0) primary = bounds;
-                if (!string.IsNullOrEmpty(name) && string.Equals(info.szDevice, name, StringComparison.OrdinalIgnoreCase))
-                    named = bounds;
+                if (GetMonitorInfoEx(monitor, ref info)) all.Add((info.szDevice, ToRect(info.rcMonitor), (info.dwFlags & MONITORINFOF_PRIMARY) != 0));
                 return true;
             }, IntPtr.Zero);
-            return named.Width > 0 ? named : primary;
+            return all;
         }
 
         /// <summary>The bounds of the display a point is on, or the nearest

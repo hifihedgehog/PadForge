@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Net.Sockets;
 using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
@@ -10,17 +11,19 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using PadForge.Engine;
+using PadForge.Engine.RemotePlay.Rtc;
 using PadForge.Services;
 using PadForge.Services.Automation.Web;
 using PadForge.Services.RemotePlay;
+using PadForge.Services.RemotePlay.Picture;
 
 namespace PadForge.Tests
 {
     /// <summary>
     /// Remote Play on the web listener: who may open the page and its sockets,
-    /// the key in its cookie, what a page is told, its pad as one device on the
-    /// PC, and which pages a run serves. The listener is a real one on
-    /// loopback.
+    /// the key in its cookie, what a page is told, how its picture is
+    /// connected, its pad as one device on the PC, and which pages a run
+    /// serves. The listener is a real one on loopback.
     /// </summary>
     [Collection("WebCustomLayoutStore")]
     public class RemotePlayWebTests
@@ -110,7 +113,7 @@ namespace PadForge.Tests
                 string html = await page.Content.ReadAsStringAsync();
                 Assert.Equal(ExtrasPageTests.RepoText("PadForge.App", "WebAssets", "play.html"), html);
                 var links = Regex.Matches(html, "(?:href|src)=\"(/[^\"]+)\"").Select(m => m.Groups[1].Value).ToArray();
-                Assert.Equal(8, links.Length);
+                Assert.Equal(9, links.Length);
                 Assert.All(RemotePlayWeb.Files, f => Assert.Contains(f, links));
                 foreach (string link in links)
                     using (var file = await run.Get(link))
@@ -318,6 +321,134 @@ namespace PadForge.Tests
         }
 
         // ─────────────────────────────────────────────
+        //  The picture
+        // ─────────────────────────────────────────────
+
+        private static Task Offer(ClientWebSocket page, int turn, string sdp)
+            => Say(page, JsonSerializer.Serialize(new { type = "offer", turn, sdp, width = 2532, height = 1170, fps = 60 }));
+
+        /// <summary>From the offer to the end. The page hears which displays it
+        /// can pick from, and the answer to its offer names the page's own
+        /// address and port. A viewer for the phone's screen waits at the picked
+        /// display, starts once the browser is connected, and follows what the
+        /// page says. A page that comes back with another offer gets another
+        /// viewer. Stop on the PC hangs up at once, and the port is free
+        /// again.</summary>
+        [Fact]
+        public async Task APicture_FromTheOfferToTheEnd()
+        {
+            using var run = new Run(ServedPages.Play);
+            using var page = await run.Open("/play/socket", WebSecrets.New());
+            await Say(page, """{"type":"ask","name":"Pixel 8","view":{"quality":"best","display":"\\\\.\\DISPLAY2","pointer":2}}""");
+            Assert.Equal(JsonValueKind.Null, (await Hear(page)).GetProperty("displays").ValueKind);
+            run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: true, remember: false);
+            Assert.Equal("""[{"id":"\\\\.\\DISPLAY1","width":2560,"height":1600,"main":true},{"id":"\\\\.\\DISPLAY2","width":1920,"height":1080,"main":false}]""",
+                (await Hear(page)).GetProperty("displays").GetRawText());
+            Assert.Equal("choices", Text(await Hear(page), "type"));
+
+            async Task<StreamViewer> Connect(RemotePlayRtcTests.Browser browser, int turn)
+            {
+                await Offer(page, turn, browser.Offer);
+                var answer = await Hear(page);
+                Assert.Equal(("answer", turn), (Text(answer, "type"), answer.GetProperty("turn").GetInt32()));
+                Assert.Contains($" 127.0.0.1 {run.Port} typ host", Text(answer, "sdp"));
+                Assert.True(run.Watched.TryDequeue(out var watched));
+                Assert.Equal((@"\\.\DISPLAY2", new StreamWish(RemotePlayQuality.Best, 2532, 1170, 60, 2)), (watched.Display, watched.Viewer.Wish));
+                Assert.True(watched.Viewer.Starting);
+                browser.Take(Text(answer, "sdp"));
+                browser.Shake();
+                await Until(() => !watched.Viewer.Starting);
+                return watched.Viewer;
+            }
+            using var first = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            var viewer = await Connect(first, 3);
+            int wakes = 0;
+            viewer.Wake = () => Interlocked.Increment(ref wakes);
+            first.Say(RemotePlayMediaTests.Hex("81ce0002 00000001 01020304")); // the browser lost something
+            await Until(() => Volatile.Read(ref wakes) == 1);
+            await Say(page, """{"type":"rest","on":true}""");
+            await Until(() => viewer.Resting);
+            await Say(page, """{"type":"rest","on":false}""");
+            await Until(() => !viewer.Resting);
+            Assert.False(viewer.Ended);
+
+            using var second = new RemotePlayRtcTests.Browser(SrtpKeys.Aes128CmSha1_80);
+            var next = await Connect(second, 4);
+            Assert.True(viewer.Ended);
+            Assert.True(first.HearsGoodbye(Soon));
+            await Say(page, """{"type":"view","view":{"quality":"fastest"}}""");
+            await Until(() => next.Wish.Quality == RemotePlayQuality.Fastest);
+
+            run.Sessions.Stop(run.Sessions.Entries.Single().Id);
+            Assert.True(next.Ended);
+            Assert.True(second.HearsGoodbye(Soon));
+            Assert.Equal(("ended", "stopped"), Of(await Hear(page)));
+            using var port = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+            port.Bind(new IPEndPoint(IPAddress.Loopback, run.Port));
+        }
+
+        /// <summary>A browser that closes its connection may come back with
+        /// another offer, so the talk goes on. The page's line may drop and the
+        /// picture plays on.</summary>
+        [Fact]
+        public async Task ABrowserThatHangsUp_MayOfferAgain()
+        {
+            using var run = new Run(ServedPages.Play);
+            string key = WebSecrets.New();
+            using var page = await run.Open("/play/socket", key);
+            await Say(page, """{"type":"ask"}""");
+            await Hear(page);
+            run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: true, remember: false);
+            Assert.Equal("choices", Text((await Hear(page), await Hear(page)).Item2, "type"));
+            async Task<StreamViewer> Connect(ClientWebSocket socket, RemotePlayRtcTests.Browser browser)
+            {
+                await Offer(socket, 1, browser.Offer);
+                browser.Take(Text(await Hear(socket), "sdp"));
+                browser.Shake();
+                Assert.True(run.Watched.TryDequeue(out var watched));
+                await Until(() => !watched.Viewer.Starting);
+                return watched.Viewer;
+            }
+            using var first = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            var viewer = await Connect(page, first);
+            first.Goodbye();
+            await Until(() => viewer.Ended);
+            Assert.Equal(RemotePlayState.Allowed, run.Sessions.Entries.Single().State);
+
+            using var second = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            viewer = await Connect(page, second);
+            page.Abort();
+            await Until(() => run.Sessions.Entries.Single().State == RemotePlayState.Interrupted);
+            Assert.False(viewer.Ended);
+        }
+
+        /// <summary>An offer PadForge cannot answer, and a port that another
+        /// program holds, end the talk with its reason and leave nothing
+        /// behind.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task AnOfferWithNoAnswer_EndsTheTalk(bool taken)
+        {
+            using var run = new Run(ServedPages.Play);
+            using var browser = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            using var other = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+            if (taken) other.Bind(new IPEndPoint(IPAddress.Loopback, run.Port));
+            using var page = await run.Open("/play/socket", WebSecrets.New());
+            await Say(page, """{"type":"ask"}""");
+            await Hear(page);
+            run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: true, remember: false);
+            await Hear(page);
+            await Hear(page);
+            await Offer(page, 1, taken ? browser.Offer : "v=0\r\n");
+            Assert.Equal(("ended", "failed"), Of(await Hear(page)));
+            await Closed(page);
+            Assert.Empty(run.Sessions.Entries);
+            Assert.Empty(run.Watched);
+            if (!taken) other.Bind(new IPEndPoint(IPAddress.Loopback, run.Port));
+        }
+
+        // ─────────────────────────────────────────────
         //  The pad
         // ─────────────────────────────────────────────
 
@@ -439,9 +570,12 @@ namespace PadForge.Tests
         // ─────────────────────────────────────────────
 
         /// <summary>A server on a free loopback port that takes itself for the
-        /// HTTPS one, with Remote Play on.</summary>
+        /// HTTPS one, with Remote Play on. Its PC has two displays, and the
+        /// viewers that come to them are only listed.</summary>
         private sealed class Run : IDisposable
         {
+            private static readonly RemotePlayDisplay[] s_displays = { new(@"\\.\DISPLAY1", 2560, 1600, true), new(@"\\.\DISPLAY2", 1920, 1080, false) };
+            public readonly ConcurrentQueue<(string Display, StreamViewer Viewer)> Watched = new();
             public readonly RemotePlaySessions Sessions = new(new RemotePlayStore()) { On = true };
             public readonly ConcurrentQueue<WebControllerDevice> Connected = new(), Disconnected = new();
             public readonly CancellationTokenSource Stop = new(Soon);
@@ -449,14 +583,16 @@ namespace PadForge.Tests
             public readonly string Code = WebControllerAccess.Generate();
             public readonly WebControllerServer Server;
             public readonly string Main, Plain;
+            public readonly int Port;
 
             public Run(ServedPages pages, bool plain = false)
             {
                 var rng = new Random();
+                var play = new RemotePlayWeb(Sessions, new RemotePlayHost(Sessions, () => s_displays, (display, viewer) => Watched.Enqueue((display, viewer))));
                 for (int attempt = 0; attempt < 10; attempt++)
                 {
-                    int port = 20000 + rng.Next(20000);
-                    Server = new WebControllerServer(_ => new Lease(), () => new LoopbackListener()) { Play = new RemotePlayWeb(Sessions) };
+                    int port = Port = 20000 + rng.Next(20000);
+                    Server = new WebControllerServer(_ => new Lease(), () => new LoopbackListener()) { Play = play };
                     Server.DeviceConnected += Connected.Enqueue;
                     Server.DeviceDisconnected += Disconnected.Enqueue;
                     Server.SetPlainAccessCode(Code);
@@ -514,6 +650,7 @@ namespace PadForge.Tests
 
             public void Dispose()
             {
+                Sessions.On = false;
                 Server.Dispose();
                 Http.Dispose();
                 Stop.Dispose();

@@ -1,0 +1,121 @@
+using System.Runtime.InteropServices;
+using PadForge.Common.Input.ScreenColor;
+using static PadForge.Common.Input.ScreenColor.ScreenDxgi;
+
+namespace PadForge.Services.RemotePlay.Picture
+{
+    /// <summary>What the COM calls here need beside ScreenDxgi's
+    /// slots.</summary>
+    internal static class Com
+    {
+        public static void Check(int hr, string call)
+        {
+            if (hr < 0) throw new InvalidOperationException($"{call} 0x{hr:X8}");
+        }
+
+        /// <summary>Another interface of the same object, or 0 when it has
+        /// none.</summary>
+        public static nint Query(nint com, Guid iid) => Marshal.QueryInterface(com, in iid, out nint other) == 0 ? other : 0;
+    }
+
+    /// <summary>
+    /// The Direct3D 11 device a display's pictures are drawn and encoded on,
+    /// on the graphics card that drives the display. The capture has a device
+    /// of its own on the same card. AcquireNextFrame holds its device's lock
+    /// while it waits, and an encoder on that device would hand its picture
+    /// over only when the wait ends.
+    /// </summary>
+    internal sealed unsafe class StreamGpu : IDisposable
+    {
+        public const uint FormatNv12 = 103;
+
+        /// <summary>Who uses a texture: a shader reads it, a shader draws into
+        /// it, an encoder reads it (D3D11_BIND_FLAG).</summary>
+        public const uint ShaderReads = 0x8, ShaderDraws = 0x20, EncoderReads = 0x400;
+
+        /// <summary>Another device can open the texture, and the two take turns
+        /// (D3D11_RESOURCE_MISC_SHARED_KEYEDMUTEX).</summary>
+        public const uint TakesTurns = 0x100;
+
+        private static readonly Guid IID_ID3D11Multithread = new("9B7E4E00-342C-4106-A19F-4F2704F689F0");
+
+        private nint _device, _context;
+
+        public nint Device => _device;
+        public nint Context => _context;
+
+        /// <summary>Names the graphics card.</summary>
+        public long Luid { get; }
+
+        public StreamGpu(nint adapter)
+        {
+            const uint Bgra = 0x20, Video = 0x800;
+            // The driver's own threads only cost here: NVIDIA's made 138 of them in place of 70, and a stream took 8 % of a core in place of 6.
+            const uint NoDriverThreads = 0x8;
+            Luid = LuidOf(adapter);
+            // Windows' own software renderer, all that a PC without a graphics driver has, refuses the video flag.
+            try { CreateDevice(adapter, out _device, out _context, Bgra | NoDriverThreads | Video); }
+            catch (ScreenGrabberUnavailable) { CreateDevice(adapter, out _device, out _context, Bgra | NoDriverThreads); }
+            // An encoder calls the device from threads of its own.
+            nint turns = Com.Query(_context, IID_ID3D11Multithread);
+            if (turns != 0) ((delegate* unmanaged[Stdcall]<nint, int, int>)Slot(turns, 5))(turns, 1);
+            Release(ref turns);
+            // Ahead of a game's pictures where Windows lets the card choose (IDXGIDevice::SetGPUThreadPriority).
+            nint dxgi = Com.Query(_device, IID_IDXGIDevice);
+            if (dxgi != 0) ((delegate* unmanaged[Stdcall]<nint, int, int>)Slot(dxgi, 10))(dxgi, 7);
+            Release(ref dxgi);
+        }
+
+        private StreamGpu(StreamGpu other)
+        {
+            (Luid, _device, _context) = (other.Luid, other._device, other._context);
+            Marshal.AddRef(_device);
+            Marshal.AddRef(_context);
+        }
+
+        /// <summary>The same device for another holder. It goes away with the
+        /// last of them.</summary>
+        public StreamGpu Share() => new(this);
+
+        public static long LuidOf(nint adapter)
+        {
+            byte* desc = stackalloc byte[320]; // DXGI_ADAPTER_DESC1: WCHAR[128], four UINT, three SIZE_T, then the LUID
+            Com.Check(((delegate* unmanaged[Stdcall]<nint, byte*, int>)Slot(adapter, 10))(adapter, desc), "IDXGIAdapter1::GetDesc1");
+            return *(long*)(desc + 256 + 16 + 24);
+        }
+
+        /// <summary>Whether the driver ended the device: it was updated, it
+        /// crashed, or the card was switched off. Nothing made on it works any
+        /// more.</summary>
+        public bool Ended => ((delegate* unmanaged[Stdcall]<nint, int>)Slot(_device, 39))(_device) != 0;
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct Subresource { public uint* Data; public uint Pitch, Slice; }
+
+        /// <param name="pixels">What it holds from the start, four bytes a
+        /// pixel, or null.</param>
+        public nint Texture(int width, int height, uint format, uint use, uint misc = 0, uint[] pixels = null)
+        {
+            // D3D11_TEXTURE2D_DESC: size, one mip, one slice, format, one sample, default usage, bind, no CPU access, misc.
+            uint* desc = stackalloc uint[11] { (uint)width, (uint)height, 1, 1, format, 1, 0, 0, use, 0, misc };
+            nint texture;
+            fixed (uint* data = pixels)
+            {
+                var first = new Subresource { Data = data, Pitch = (uint)width * 4 };
+                Com.Check(((delegate* unmanaged[Stdcall]<nint, uint*, Subresource*, nint*, int>)Slot(_device, 5))(_device, desc, data == null ? null : &first, &texture),
+                    $"CreateTexture2D {width}x{height} format {format}");
+            }
+            return texture;
+        }
+
+        /// <summary>Hands the card everything drawn so far. NVIDIA's encoder
+        /// may not see a picture otherwise.</summary>
+        public void Flush() => ((delegate* unmanaged[Stdcall]<nint, void>)Slot(_context, 111))(_context);
+
+        public void Dispose()
+        {
+            Release(ref _context);
+            Release(ref _device);
+        }
+    }
+}

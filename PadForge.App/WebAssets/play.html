@@ -73,6 +73,18 @@
         #pad.off { filter: grayscale(1) opacity(0.45); }
         /* A controller attached to the phone is in use. */
         #pad.aside { opacity: 0 !important; }
+        /* That controller plays, and the sound still waits for a touch. */
+        #quiet {
+            position: fixed;
+            left: 50%;
+            bottom: calc(52px + env(safe-area-inset-bottom));
+            transform: translateX(-50%);
+            padding: 6px 14px;
+            border-radius: 14px;
+            background: var(--veil);
+            font-size: 13px;
+            pointer-events: none;
+        }
 
         /* What the page has to say, over the pad where there is no room
            beside it. */
@@ -267,6 +279,7 @@
     </div>
 </div>
 <div id="pad" class="off" aria-label="Controller"></div>
+<div id="quiet" role="status" hidden>Tap the screen for sound</div>
 <button id="menuButton" type="button" aria-expanded="false" aria-controls="menu" aria-label="Remote Play settings">
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></span>
 </button>
@@ -287,6 +300,9 @@
             <button type="button" role="radio" data-value="best">Best Picture</button>
         </div>
     </div>
+    <label class="row" id="displayRow" hidden>Display
+        <select id="display"></select>
+    </label>
     <div class="row">
         <span id="fitName">Picture</span>
         <div class="seg" id="fit" role="radiogroup" aria-labelledby="fitName">
@@ -318,6 +334,7 @@
 <script src="/js/gamepad_map.js"></script>
 <script src="/js/pad_fit.js"></script>
 <script src="/js/pad_widgets.js"></script>
+<script src="/js/play_picture.js"></script>
 <script src="/js/play_client.js"></script>
 </body>
 </html>

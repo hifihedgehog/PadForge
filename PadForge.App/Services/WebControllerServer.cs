@@ -1015,7 +1015,8 @@ namespace PadForge.Services
                 // The keep-alive every pad's socket has: a phone that left the
                 // network is noticed.
                 var accepted = await ctx.AcceptWebSocketAsync(null, TimeSpan.FromSeconds(30)).ConfigureAwait(false);
-                await play.TalkAsync(accepted.WebSocket, ctx.Request.RemoteEndPoint?.Address,
+                // The picture has the main address's port number, on UDP.
+                await play.TalkAsync(accepted.WebSocket, new IPEndPoint(ctx.Request.LocalEndPoint.Address, _port), ctx.Request.RemoteEndPoint?.Address,
                     RemotePlay.RemotePlayWeb.KeyOf(request.Cookie), over.Token).ConfigureAwait(false);
             }
             finally { Interlocked.Decrement(ref _playTalks); }

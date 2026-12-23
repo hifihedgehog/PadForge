@@ -216,6 +216,8 @@ namespace PadForge.Tests
         private const string OpenRgbPort = Input + "Peripherals/OpenRgbServerPort.cs";
         private const string Icue = Services + "IcueSdkNative.cs";
         private const string ScreenCapture = Input + "ScreenColor/ScreenColorSource.cs";
+        private const string PlayPictures = Services + "RemotePlay/Picture/DisplayPictures.cs";
+        private const string PlayEncoder = Services + "RemotePlay/Picture/MediaFoundation.cs";
         private const string KeyboardLayout = "PadForge.App/Common/ConfigImport/DirectInputKeys.cs";
         private const string SlotIdentity = "PadForge.Engine/Common/XInputSlotIdentity.cs";
         private const string Magnifier = "PadForge.App/Common/Crosshairs/MagnifierNative.cs";
@@ -277,6 +279,7 @@ namespace PadForge.Tests
             (OpenRgbPort, "OpenRgbServerPort"),
             (Icue, "IcueSdkNative"),
             (ScreenCapture, "ScreenColorSource"),
+            (PlayEncoder, "MediaFoundation"),
             (KeyboardLayout, "DirectInputKeys"),
             (SlotIdentity, "XInputSlotIdentity"),
             (Magnifier, "MagnifierNative"),
@@ -345,6 +348,7 @@ namespace PadForge.Tests
             Assert.True(OpenRgbServerPort.OffLimitsForTest);
             Assert.True(IcueSdkNative.OffLimitsForTest);
             Assert.True(PadForge.Common.Input.ScreenColor.ScreenColorSource.OffLimitsForTest);
+            Assert.True(PadForge.Services.RemotePlay.Picture.MediaFoundation.OffLimitsForTest);
             Assert.True(PadForge.Common.ConfigImport.DirectInputKeys.OffLimitsForTest);
             Assert.True(PadForge.Engine.XInputSlotIdentity.OffLimitsForTest);
             Assert.True(PadForge.Common.Crosshairs.MagnifierNative.OffLimitsForTest);
@@ -682,6 +686,9 @@ namespace PadForge.Tests
             new object[] { RecorderReadersFile, "internal static IntPtr FindCollection(string path, out ushort usage, out ushort vendor, out ushort product)", "if (OffLimitsForTest" },
             new object[] { RecorderReadersFile, "internal static IntPtr PreparsedOf(IntPtr handle)", "if (OffLimitsForTest" },
             new object[] { RecorderReadersFile, "internal static unsafe List<DiObject> ReadObjects(string path)", "if (OffLimitsForTest) return null;" },
+            // Remote Play's picture of a display and the encoder it goes to.
+            new object[] { PlayPictures, "private bool Open()", "if (ScreenColorSource.OffLimitsForTest) return false;" },
+            new object[] { PlayEncoder, "private static bool Start()", "if (OffLimitsForTest) return false;" },
         };
 
         [Theory]

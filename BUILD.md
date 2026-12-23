@@ -208,7 +208,8 @@ WPF-UI 4.3.0                                       Fluent Design theme
 
 **PadForge.Engine.csproj:**
 ```
-BouncyCastle.Cryptography 2.7.0                    Remote Link pairing and transport cryptography
+BouncyCastle.Cryptography 2.7.0                    Remote Link pairing and transport cryptography, Remote Play's DTLS
+Concentus 2.2.2                                    Opus encoder for Remote Play's sound
 System.Security.Cryptography.ProtectedData 10.0.13  DPAPI protection for this PC's Remote Link identity key
 ```
 

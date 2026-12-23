@@ -8,7 +8,7 @@ namespace PadForge.Engine.RemotePlay.Media;
 /// can cut short. It runs on Windows' high-resolution timer. The ordinary
 /// clock ticks every 15.6 ms, about as long as a picture lasts.
 /// </summary>
-internal sealed class MediaWait : IDisposable
+public sealed class MediaWait : IDisposable
 {
     private readonly AutoResetEvent _woken = new(false);
     private readonly WaitableTimer _timer = new();
@@ -31,6 +31,9 @@ internal sealed class MediaWait : IDisposable
         SetWaitableTimer(_timer.SafeWaitHandle, -left, 0, 0, 0, false);
         WaitHandle.WaitAny(_either, (int)(left / MediaClock.Millisecond) + 20);          // a timer that could not be set ends late, and still ends
     }
+
+    /// <summary>Returns when somebody wakes it.</summary>
+    public void Rest() => _woken.WaitOne();
 
     public void Dispose()
     {

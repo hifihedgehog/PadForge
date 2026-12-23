@@ -1,0 +1,153 @@
+using System.Net;
+using PadForge.Common.Crosshairs;
+using PadForge.Engine;
+using PadForge.Engine.RemotePlay.Rtc;
+using PadForge.Services.RemotePlay.Picture;
+
+namespace PadForge.Services.RemotePlay
+{
+    /// <summary>One display of this PC, as a viewer can pick it.</summary>
+    /// <param name="Id">Its Windows name (\\.\DISPLAY2).</param>
+    internal sealed record RemotePlayDisplay(string Id, int Width, int Height, bool Main);
+
+    /// <summary>
+    /// Where the pictures of everyone who watches come from. There is one
+    /// stream for each display somebody looks at, and one UDP port on each
+    /// address of this PC that a browser came in on. Both are there while
+    /// somebody needs them.
+    ///
+    /// <para>Locks are taken in one order: the sessions', a
+    /// <see cref="RemotePlayStream"/>'s, this one's. Nothing here calls the
+    /// sessions with its own lock held.</para>
+    /// </summary>
+    internal sealed class RemotePlayHost
+    {
+        private readonly RemotePlaySessions _sessions;
+        private readonly Func<IReadOnlyList<RemotePlayDisplay>> _displays;
+        private readonly Action<string, StreamViewer> _watch;
+        private readonly Lazy<DtlsIdentity> _identity = new(() => new DtlsIdentity());
+        private readonly object _gate = new();
+        private readonly Dictionary<IPEndPoint, (RtcSocket Socket, int Viewers)> _ports = new();
+        private readonly Dictionary<string, DisplayStream> _streams = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <param name="displays">Test seam: the PC's displays.</param>
+        /// <param name="watch">Test seam: what takes a viewer to a
+        /// display.</param>
+        internal RemotePlayHost(RemotePlaySessions sessions, Func<IReadOnlyList<RemotePlayDisplay>> displays = null, Action<string, StreamViewer> watch = null)
+        {
+            _sessions = sessions ?? throw new ArgumentNullException(nameof(sessions));
+            _displays = displays ?? Attached;
+            _watch = watch ?? Watch;
+        }
+
+        /// <summary>What a viewer can pick from now, by number.</summary>
+        internal IReadOnlyList<RemotePlayDisplay> Displays() => _displays();
+
+        private static IReadOnlyList<RemotePlayDisplay> Attached()
+            => DisplayBounds.All().Where(d => d.Name.StartsWith(@"\\.\DISPLAY", StringComparison.OrdinalIgnoreCase))
+                .OrderBy(d => d.Name.Length).ThenBy(d => d.Name, StringComparer.Ordinal)
+                .Select(d => new RemotePlayDisplay(d.Name, d.Bounds.Width, d.Bounds.Height, d.Primary)).ToArray();
+
+        /// <summary>The display a pick stands for now: its own while that is
+        /// attached, else the main one. Empty on a PC with none.</summary>
+        internal string DisplayOf(string pick)
+        {
+            var displays = _displays();
+            return (displays.FirstOrDefault(d => string.Equals(d.Id, pick, StringComparison.OrdinalIgnoreCase))
+                    ?? displays.FirstOrDefault(d => d.Main))?.Id ?? string.Empty;
+        }
+
+        /// <summary>Gives a viewer to its display's stream, or to a new
+        /// one.</summary>
+        internal void Show(string display, StreamViewer viewer) => _watch(display, viewer);
+
+        private void Watch(string display, StreamViewer viewer)
+        {
+            lock (_gate)
+            {
+                if (_streams.TryGetValue(display, out var stream) && stream.Add(viewer)) return;
+                _streams[display] = stream = new DisplayStream(display);
+                stream.Add(viewer);
+            }
+        }
+
+        // ─────────────────────────────────────────────
+        //  A browser
+        // ─────────────────────────────────────────────
+
+        /// <summary>
+        /// Answers a browser that offers to receive. Its device's picture goes
+        /// there once the connection is up, and no longer to the connection it
+        /// had before. Null for a device that may not watch, and when there is
+        /// no answer, which ends its session.
+        /// </summary>
+        /// <param name="local">The address the page came in on, with the port
+        /// for the picture.</param>
+        /// <param name="width">The browser's screen in its own pixels.</param>
+        /// <param name="fps">The most pictures a second it can show.</param>
+        internal string Answer(RemotePlayLine line, IPEndPoint local, string offer, int width, int height, int fps)
+        {
+            if (!_sessions.MayWatch(line)) return null;
+            local = new IPEndPoint(HostAddress.For(local.Address), local.Port);
+            RtcSocket port = null;
+            RtcPeer peer = null;
+            try
+            {
+                port = Open(local);
+                peer = RtcPeer.Make(port, _identity.Value, offer);
+            }
+            catch (Exception e)
+            {
+                // Another program has the port, or the offer is a strange one.
+                SdlDiagLog.WriteLine($"REMOTE PLAY network: {local}: {e.Message}");
+            }
+            if (peer == null)
+            {
+                if (port != null) Close(local);
+                _sessions.Fail(line);
+                return null;
+            }
+            var stream = new RemotePlayStream(this, peer, peer.Dispose, peer.Answer.Plan, peer.Answer.H264Profile, width, height, fps);
+            stream.Failed = why => _sessions.End(stream, why);
+            peer.RtcpArrived = stream.Hear;
+            peer.Connected = stream.Start;
+            peer.Closed = why =>
+            {
+                Close(local);
+                stream.End();
+                // A browser that left or fell silent may come back with another offer.
+                if (why == RtcEnd.Unreachable) _sessions.End(stream, RemotePlayEnd.Unreachable);
+                else if (why == RtcEnd.NotSecured) _sessions.End(stream, RemotePlayEnd.Failed);
+            };
+            if (_sessions.Show(line, stream)) return peer.Answer.Text;
+            stream.End();
+            return null;
+        }
+
+        /// <summary>The port on that address, for one more viewer.</summary>
+        private RtcSocket Open(IPEndPoint local)
+        {
+            lock (_gate)
+            {
+                var (socket, viewers) = _ports.GetValueOrDefault(local);
+                socket ??= new RtcSocket(local);
+                _ports[local] = (socket, viewers + 1);
+                return socket;
+            }
+        }
+
+        private void Close(IPEndPoint local)
+        {
+            lock (_gate)
+            {
+                var (socket, viewers) = _ports[local];
+                if (viewers > 1) _ports[local] = (socket, viewers - 1);
+                else
+                {
+                    _ports.Remove(local);
+                    socket.Dispose();
+                }
+            }
+        }
+    }
+}

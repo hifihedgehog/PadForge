@@ -1,0 +1,190 @@
+using System.Runtime.InteropServices;
+using PadForge.Engine;
+using PadForge.Engine.Common;
+using PadForge.Engine.RemotePlay.Media;
+
+namespace PadForge.Services.RemotePlay.Picture
+{
+    /// <summary>
+    /// One display for everyone who watches it. A thread takes the display's
+    /// changes and gives each viewer its picture. The thread starts with the
+    /// first viewer and ends with the last one, and another stream takes the
+    /// next.
+    /// </summary>
+    internal sealed class DisplayStream
+    {
+        /// <summary>How long one look waits for a change, in milliseconds.
+        /// Windows has no way to cut that wait short, and a wish for a key
+        /// frame stands behind it.</summary>
+        private const int LongestLook = 16, LookWhileStarting = 4;
+
+        /// <summary>That many failures within ten seconds end the
+        /// stream.</summary>
+        private const int MostFailures = 3;
+        private const long FailureLife = 10 * MediaClock.Second;
+
+        /// <summary>Without any display the stream ends after this long. A
+        /// change of the screen's mode, or of its cable, takes less.</summary>
+        private const long BareLife = 8 * MediaClock.Second;
+
+        private readonly object _gate = new();
+        private readonly List<StreamViewer> _viewers = new(), _now = new();
+        private readonly MediaWait _wait = new();
+        private readonly Queue<long> _failures = new();
+        private bool _runs, _over, _awake;
+        private long _change;
+        private int _opens;
+
+        /// <summary>The display's Windows name. Empty is the main
+        /// display.</summary>
+        public string Display { get; }
+
+        public DisplayStream(string display) => Display = display;
+
+        /// <summary>False when the stream has ended. A new one takes the
+        /// viewer then.</summary>
+        public bool Add(StreamViewer viewer)
+        {
+            viewer.Wake = _wait.Wake;
+            lock (_gate)
+            {
+                if (_over) return false;
+                _viewers.Add(viewer);
+                if (!_runs) new Thread(Run) { IsBackground = true, Name = "Remote Play display", Priority = ThreadPriority.Highest }.Start();
+                _runs = true;
+            }
+            _wait.Wake();
+            return true;
+        }
+
+        private void Run()
+        {
+            DisplayPictures pictures = null;
+            Hurry(true);
+            while (true)
+            {
+                try
+                {
+                    pictures ??= new DisplayPictures(Display);
+                    if (!Turn(pictures)) break;
+                }
+                catch (Exception e)
+                {
+                    SdlDiagLog.WriteLine("REMOTE PLAY picture: " + e);
+                    // Everything here belongs to one device, so all of it is made anew.
+                    foreach (var viewer in _now) viewer.Let(pictures);
+                    pictures?.Dispose();
+                    pictures = null;
+                    Failed(MediaClock.Now);
+                    Thread.Sleep(50);
+                }
+            }
+            pictures.Dispose();
+            KeepAwake(false);
+            Hurry(false);
+            _wait.Dispose();
+        }
+
+        /// <summary>One change, or one wait for it. False when nobody is
+        /// left.</summary>
+        private bool Turn(DisplayPictures pictures)
+        {
+            lock (_gate)
+            {
+                foreach (var viewer in _viewers) if (viewer.Ended) viewer.Leave(pictures);
+                _viewers.RemoveAll(v => v.Ended);
+                _now.Clear();
+                foreach (var viewer in _viewers) if (!viewer.Resting) _now.Add(viewer);
+                if (_viewers.Count == 0) return !(_over = true);
+            }
+            KeepAwake(_now.Count > 0);
+            if (_now.Count == 0)
+            {
+                pictures.Rest();
+                _wait.Rest();
+                return true;
+            }
+
+            // Until somebody may have a picture again, Windows gathers the changes.
+            long due = long.MaxValue;
+            foreach (var viewer in _now) due = Math.Min(due, viewer.Due);
+            _wait.Until(due);
+            long now = MediaClock.Now;
+            int wait = LongestLook;
+            foreach (var viewer in _now)
+            {
+                if (viewer.Starting) wait = Math.Min(wait, LookWhileStarting);
+                long need = viewer.Need(_change);
+                if (need < now + LongestLook * MediaClock.Millisecond)
+                    wait = Math.Min(wait, (int)Math.Max(0, (need - now + MediaClock.Millisecond - 1) / MediaClock.Millisecond));
+            }
+            if (pictures.Look(wait)) _change++;
+            if (_opens != pictures.Opens)
+            {
+                _opens = pictures.Opens;
+                foreach (var viewer in _now) viewer.DisplaysChanged?.Invoke();
+                if (pictures.Bare != 0 && MediaClock.Now - pictures.Bare > BareLife) GiveUp(RemotePlayEnd.NoScreen);
+            }
+            if (pictures.HasPicture)
+                foreach (var viewer in _now) if (!viewer.Ended) viewer.Serve(pictures, _change);
+            return true;
+        }
+
+        private void Failed(long now)
+        {
+            _failures.Enqueue(now);
+            while (now - _failures.Peek() > FailureLife) _failures.Dequeue();
+            if (_failures.Count >= MostFailures) GiveUp(RemotePlayEnd.Failed);
+        }
+
+        private void GiveUp(RemotePlayEnd why)
+        {
+            foreach (var viewer in _now)
+            {
+                viewer.End();
+                viewer.Failed?.Invoke(why);
+            }
+        }
+
+        // ─────────────────────────────────────────────
+        //  While somebody looks
+        // ─────────────────────────────────────────────
+
+        /// <summary>The display goes on and stays on. Windows draws nothing
+        /// for one that is off. The second part counts for this thread and ends
+        /// with it.</summary>
+        private void KeepAwake(bool on)
+        {
+            const uint Continuous = 0x80000000, DisplayRequired = 2;
+            if (on == _awake) return;
+            _awake = on;
+            SetThreadExecutionState(on ? Continuous | DisplayRequired : Continuous);
+            if (on) InputHookManager.WakeDisplay();
+        }
+
+        private static readonly object s_gate = new();
+        private static int s_running;
+
+        /// <summary>The card lets this program's short work ahead of a game's
+        /// long draws. With a few long ones the slowest of a hundred pictures
+        /// took 5 ms in place of 12. Not the realtime class, which can freeze
+        /// NVIDIA's encoder (Sunshine
+        /// src/platform/windows/display_base.cpp).</summary>
+        private static void Hurry(bool on)
+        {
+            const int Normal = 2, High = 4;
+            const nint ThisProcess = -1;
+            lock (s_gate)
+            {
+                s_running += on ? 1 : -1;
+                D3DKMTSetProcessSchedulingPriorityClass(ThisProcess, s_running > 0 ? High : Normal);
+            }
+        }
+
+        [DllImport("kernel32.dll")]
+        private static extern uint SetThreadExecutionState(uint state);
+
+        [DllImport("gdi32.dll")]
+        private static extern int D3DKMTSetProcessSchedulingPriorityClass(nint process, int priority);
+    }
+}

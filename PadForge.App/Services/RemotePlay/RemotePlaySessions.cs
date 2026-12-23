@@ -67,6 +67,13 @@ namespace PadForge.Services.RemotePlay
 
         /// <summary>This PC could not make the picture.</summary>
         Failed,
+
+        /// <summary>The picture does not reach the device: a firewall holds it
+        /// back, or the device is on another network.</summary>
+        Unreachable,
+
+        /// <summary>This PC has no display.</summary>
+        NoScreen,
     }
 
     /// <summary>What a device brings when it asks.</summary>
@@ -84,8 +91,13 @@ namespace PadForge.Services.RemotePlay
     internal sealed record RemotePlayAsk(string Name, string Address, string Key = null, string Peer = null,
         string Resume = null, string Pad = null, RemotePlayView View = null);
 
-    /// <summary>One thing a device is told: it waits, it may watch, or it
-    /// ended and why.</summary>
+    /// <summary>The answer to a browser's offer.</summary>
+    /// <param name="Turn">The offer's own number. A page that has made another
+    /// one since drops the answer.</param>
+    internal sealed record RemotePlayAnswer(int Turn, string Sdp);
+
+    /// <summary>One thing a device is told: it waits, it may watch, how its
+    /// connection is made, or it ended and why.</summary>
     /// <param name="Left">How long a card still waits, how long to wait
     /// before asking again, or how long a pause lasts.</param>
     /// <param name="Resume">The token that brings its session, or its card,
@@ -94,7 +106,7 @@ namespace PadForge.Services.RemotePlay
     /// one.</param>
     /// <param name="View">What it picked, as this PC holds it.</param>
     internal sealed record RemotePlayNews(RemotePlayState? State, RemotePlayEnd? End, TimeSpan Left,
-        string Resume = null, string Pad = null, RemotePlayView View = null);
+        string Resume = null, string Pad = null, RemotePlayView View = null, RemotePlayAnswer Answer = null);
 
     /// <summary>One connection of a device. The news comes in the order it
     /// happened, and the last of it says how it ended.</summary>
@@ -114,6 +126,8 @@ namespace PadForge.Services.RemotePlay
         internal void Tell(TimeSpan left = default)
             => _news.Writer.TryWrite(new RemotePlayNews(Session.State, null, left, Session.Resume,
                 Session.MayHavePad ? Session.Pad : null, Session.View.Clone()));
+
+        internal void Tell(RemotePlayAnswer answer) => _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Answer: answer));
 
         internal void Tell(RemotePlayEnd end, TimeSpan left = default)
         {
@@ -153,6 +167,11 @@ namespace PadForge.Services.RemotePlay
 
         internal RemotePlayState State { get; set; }
         internal RemotePlayLine Line { get; set; }
+
+        /// <summary>What goes to the device, or null before its first
+        /// connection. It outlives a line that drops: the device goes on
+        /// watching while its page comes back.</summary>
+        internal IRemotePlayStream Stream { get; set; }
 
         /// <summary>The token that brings the session, or its card, back after
         /// a drop. The page holds it while it is open.</summary>
@@ -395,10 +414,46 @@ namespace PadForge.Services.RemotePlay
                 var session = line?.Session;
                 if (session == null || !ReferenceEquals(session.Line, line)) return;
                 session.View = view = change(session.View);
+                session.Stream?.See(view);
                 device = session.DeviceId;
             }
             if (device != null) _store.SetView(device, view);
         }
+
+        // ─────────────────────────────────────────────
+        //  The picture
+        // ─────────────────────────────────────────────
+
+        /// <summary>Whether the device on that line may watch now.</summary>
+        internal bool MayWatch(RemotePlayLine line)
+        {
+            lock (_sync) return line?.Session is { State: RemotePlayState.Allowed } session && ReferenceEquals(session.Line, line);
+        }
+
+        /// <summary>The device gets this from now on and nothing more of what
+        /// it had. False when it may not watch: whoever made the stream ends
+        /// it then.</summary>
+        internal bool Show(RemotePlayLine line, IRemotePlayStream stream)
+        {
+            lock (_sync)
+            {
+                if (!MayWatch(line)) return false;
+                line.Session.Stream?.End();
+                line.Session.Stream = stream;
+                stream.See(line.Session.View);
+                return true;
+            }
+        }
+
+        /// <summary>The device's page was left or is seen again.</summary>
+        internal void Rest(RemotePlayLine line, bool on)
+        {
+            lock (_sync) if (MayWatch(line)) line.Session.Stream?.Rest(on);
+        }
+
+        /// <summary>There can be no picture for the session this stream belongs
+        /// to. One that another stream has replaced ends nothing.</summary>
+        internal void End(IRemotePlayStream stream, RemotePlayEnd why) => End(s => ReferenceEquals(s.Stream, stream), why);
 
         // ─────────────────────────────────────────────
         //  Pads
@@ -717,6 +772,8 @@ namespace PadForge.Services.RemotePlay
             SetClock(session, null);
             // The user's no to a device is one to its pad.
             if (why is RemotePlayEnd.Refused or RemotePlayEnd.Stopped or RemotePlayEnd.Blocked) EndPads(p => p.Id == session.Pad);
+            session.Stream?.End();
+            session.Stream = null;
             var line = session.Line;
             session.Line = null;
             line?.Tell(why, left);

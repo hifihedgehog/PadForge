@@ -1,0 +1,124 @@
+using System;
+using System.Collections.Concurrent;
+using System.Linq;
+using System.Net;
+using System.Net.Sockets;
+using System.Threading;
+using PadForge.Engine.RemotePlay.Rtc;
+using PadForge.Services.RemotePlay;
+using PadForge.Services.RemotePlay.Picture;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// How Remote Play's side of the picture answers a browser: who gets an
+    /// answer, one port for everybody on an address, and what the PC says when
+    /// nothing gets through.
+    /// </summary>
+    public class RemotePlayHostTests
+    {
+        private static readonly TimeSpan Soon = TimeSpan.FromSeconds(20);
+
+        private sealed class Rig
+        {
+            public readonly RemotePlaySessions Sessions = new(new RemotePlayStore()) { On = true };
+            public readonly ConcurrentQueue<StreamViewer> Viewers = new();
+            public readonly RemotePlayHost Host;
+            public readonly IPEndPoint Local;
+
+            public Rig()
+            {
+                Host = new RemotePlayHost(Sessions, () => new[] { new RemotePlayDisplay(@"\\.\DISPLAY1", 2560, 1600, true) }, (_, viewer) => Viewers.Enqueue(viewer));
+                using var free = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+                free.Bind(new IPEndPoint(IPAddress.Loopback, 0));
+                Local = (IPEndPoint)free.LocalEndPoint;
+            }
+
+            public RemotePlayLine Ask(string from) => Sessions.Ask(new RemotePlayAsk("Pixel 8", from, Pad: "p" + from.Length));
+
+            public RemotePlayLine Allowed(string from)
+            {
+                var line = Ask(from);
+                Assert.True(Sessions.Answer(Sessions.Entries.Last().Id, allow: true, remember: false));
+                return line;
+            }
+
+            public string Answer(RemotePlayLine line, string offer) => Host.Answer(line, Local, offer, 1920, 1080, 60);
+
+            public bool PortIsFree
+            {
+                get
+                {
+                    using var port = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+                    try { port.Bind(new IPEndPoint(IPAddress.Loopback, Local.Port)); return true; }
+                    catch (SocketException) { return false; }
+                }
+            }
+        }
+
+        /// <summary>The last reason a line was told.</summary>
+        private static RemotePlayEnd? End(RemotePlayLine line)
+        {
+            RemotePlayEnd? why = null;
+            while (line.News.TryRead(out var news)) why = news.End;
+            return why;
+        }
+
+        /// <summary>A device that waits for the user's answer gets none to its
+        /// offer, and neither does one that was refused. Its session stays as it
+        /// is, and no port is opened for it.</summary>
+        [Fact]
+        public void ADeviceThatMayNotWatch_GetsNoAnswer()
+        {
+            var rig = new Rig();
+            using var browser = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            var line = rig.Ask("192.168.1.30");
+            Assert.Null(rig.Answer(line, browser.Offer));
+            Assert.Equal(RemotePlayState.Waiting, rig.Sessions.Entries.Single().State);
+            Assert.True(rig.PortIsFree);
+            rig.Sessions.Answer(rig.Sessions.Entries.Single().Id, allow: false, remember: false);
+            Assert.Null(rig.Answer(line, browser.Offer));
+            Assert.Empty(rig.Viewers);
+        }
+
+        /// <summary>Two devices on one address share its port, and it is closed
+        /// with the last of them.</summary>
+        [Fact]
+        public void TwoDevices_ShareOnePort()
+        {
+            var rig = new Rig();
+            using var one = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            using var two = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            RemotePlayLine first = rig.Allowed("192.168.1.30"), second = rig.Allowed("192.168.1.131");
+            one.Take(rig.Answer(first, one.Offer));
+            two.Take(rig.Answer(second, two.Offer));
+            one.Shake();
+            two.Shake();
+            Assert.True(SpinWait.SpinUntil(() => rig.Viewers.All(v => !v.Starting), Soon));
+            Assert.Equal(2, rig.Viewers.Count);
+            rig.Sessions.Leave(first);
+            Assert.True(one.HearsGoodbye(Soon));
+            Assert.False(rig.PortIsFree);
+            Assert.True(two.Check(nominate: false));
+            rig.Sessions.Leave(second);
+            Assert.True(two.HearsGoodbye(Soon));
+            Assert.True(rig.PortIsFree);
+        }
+
+        /// <summary>Nothing of the browser's arrives: a firewall holds it back,
+        /// or the phone is on another network. After eight seconds the page is
+        /// told so.</summary>
+        [Fact]
+        public void APictureThatDoesNotGetThrough_SaysSo()
+        {
+            var rig = new Rig();
+            using var browser = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            var line = rig.Allowed("192.168.1.30");
+            Assert.NotNull(rig.Answer(line, browser.Offer));
+            Assert.True(SpinWait.SpinUntil(() => rig.Sessions.Entries.Count == 0, Soon));
+            Assert.Equal(RemotePlayEnd.Unreachable, End(line));
+            Assert.True(rig.Viewers.Single().Ended);
+            Assert.True(rig.PortIsFree);
+        }
+    }
+}

@@ -94,6 +94,13 @@ namespace PadForge.Tests
         internal static void Set() => PadForge.Common.Input.ScreenColor.ScreenColorSource.OffLimitsForTest = true;
     }
 
+    /// <summary>No video encoder is looked for or opened.</summary>
+    internal static class VideoEncoderOffLimits
+    {
+        [ModuleInitializer]
+        internal static void Set() => PadForge.Services.RemotePlay.Picture.MediaFoundation.OffLimitsForTest = true;
+    }
+
     /// <summary>The desktop is not zoomed: Windows' full-screen magnifier is
     /// set only through a test's own recorder (#585).</summary>
     internal static class FullScreenZoomOffLimits

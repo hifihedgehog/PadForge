@@ -29,8 +29,8 @@ public sealed class RateControl
     private readonly Step[] _steps = new Step[4];
     private readonly double[] _speeds = new double[10];
     private readonly List<(uint Time, int Delay)> _delays = new();
-    private readonly double _most, _least;
-    private double _rate, _limit = QueueLeast;
+    private readonly double _least;
+    private double _most, _rate, _limit = QueueLeast;
     private bool _runs;
     // The clocks: the last feedback and what it said, the least travel time.
     private long _now, _lastSent, _lastFeedback, _lastLeft, _baseTurn;
@@ -64,6 +64,16 @@ public sealed class RateControl
                 double again = Again(_now) * 8 * MediaClock.Second / AgainWindow;
                 return (int)Math.Max(0, (Math.Max(_rate - again, _least / 2) - Sound) / Headers);
             }
+        }
+    }
+
+    /// <summary>Another most, when the viewer picks another quality.</summary>
+    public void SetMost(int most)
+    {
+        lock (_sent)
+        {
+            _most = most * Headers + Sound;
+            _rate = Math.Min(_rate, _most);
         }
     }
 

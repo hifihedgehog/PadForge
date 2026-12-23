@@ -71,6 +71,9 @@
         noAnswer: ["No Answer", "Nobody answered the card on {pc}.", "Ask Again"],
         blocked:  ["Not Allowed", "{pc} does not show its screen to this device. Its Remote Play page can change that.", "Try Again"],
         tooSoon:  ["Not Yet", "{pc} said no a moment ago.", "Ask Again"],
+        unreachable: ["No Picture", "The picture does not get here from {pc}. Its firewall may hold it back, or this device is on another network.", "Try Again"],
+        noBrowser: ["This Browser Cannot Show It", "The picture needs WebRTC with H.264 video, which this browser does not have. On an iPhone, Lockdown Mode turns it off.", "Try Again"],
+        noScreen: ["No Display", "{pc} has no display attached.", "Try Again"],
         paused:   ["Remote Play Is Paused", "It is back {when}.", "Try Again"],
         full:     ["Four Devices Are Watching", "{pc} shows its screen to four devices at most.", "Try Again"],
         busy:     ["Other Devices Are Asking", "Answer the cards on {pc} first.", "Ask Again"],
@@ -92,6 +95,7 @@
         clearInterval(ticker);
         ticker = until && why !== "paused" ? setInterval(say, 500) : null;
         say();
+        hint();
         stayAwake();
     }
 
@@ -125,6 +129,8 @@
                          line: "A card on the PC asks whether to show its screen here. It waits " + clock(left()) + "." };
             case "starting":
                 return { busy: true, title: "Starting the Picture", act: "Cancel" };
+            case "tap":
+                return { title: "Tap to Play", line: "This phone plays nothing before a tap.", act: "Play", go: true };
             case "lost":
                 return { busy: true, title: "Reconnecting", line: named("The connection to {pc} dropped."), act: "Cancel" };
             case "idle":
@@ -138,7 +144,7 @@
     }
 
     // The same in the menu, in a word or two.
-    var IN_SHORT = { asking: "Connecting", waiting: "Waiting for an answer", starting: "Starting",
+    var IN_SHORT = { asking: "Connecting", waiting: "Waiting for an answer", starting: "Starting", tap: "Waiting for a tap",
                      playing: "Playing", lost: "Reconnecting" };
 
     function say() {
@@ -151,7 +157,7 @@
         act.textContent = w.act || "";
         act.className = w.go ? "go" : "no";
         act.disabled = !!w.off;
-        var on = state !== "idle" && state !== "ended";
+        var on = state !== "idle" && state !== "ended" && state !== "tap";
         play.textContent = on ? "Stop" : "Play";
         play.className = on ? "no" : "go";
         play.disabled = !!w.off;
@@ -163,6 +169,7 @@
     var talk = null, heard = false, tries = 0, retry = null, askedAt = 0, droppedAt = 0;
     var pending = {};        // picked while no line could carry it
     var offered = null;      // what the menu offers: the PC's built pads
+    var displays = [];       // and its displays
 
     function ask() {
         tries = 0;
@@ -186,6 +193,7 @@
                 var resume = null;
                 try { resume = sessionStorage.getItem(RESUME); } catch (e) { }
                 ws.send(JSON.stringify({ type: "ask", name: name, resume: resume, pad: kept.own, view: view }));
+                PlayPicture.warm();
             });
         };
         ws.onmessage = function (event) {
@@ -213,6 +221,8 @@
     // The line dropped, or was never up.
     function dropped() {
         if (!droppedAt) droppedAt = Date.now();
+        clearTimeout(again);
+        picture.hold();
         if (Date.now() - droppedAt > GIVE_UP_MS) { finish("lost"); return; }
         if (state === "asking") say(); else show("lost");
         if (!document.hidden) retry = setTimeout(dial, RETRY_MS[Math.min(tries++, RETRY_MS.length - 1)]);
@@ -234,9 +244,13 @@
                     pending = {};
                 }
                 if (news.pad) { kept.pad = news.pad; openPad(news.pad); }
+                if (news.displays) displays = news.displays;
                 keep();
                 showView();
-                if (news.type === "waiting") show("waiting", news.seconds); else show("starting");
+                if (news.type === "waiting") show("waiting", news.seconds); else startPicture();
+                break;
+            case "answer":
+                picture.answer(news.sdp, news.turn);
                 break;
             case "choices":
                 offered = Array.isArray(news.pads) ? news.pads : [];
@@ -252,9 +266,50 @@
         if (talk && talk.readyState === WebSocket.OPEN) talk.send(JSON.stringify(message));
     }
 
+    // ── The picture ──
+    // js/play_picture.js makes it. A connection that ends while the PC still
+    // talks is made again, three times without a picture at most.
+    var starts = 0, again = null, most = PlayPicture.possible ? PlayPicture.most() : null;
+    var picture = PlayPicture($("picture"), {
+        offer: function (sdp, turn) {
+            if (!/ H264\/90000/i.test(sdp)) { giveUp("noBrowser"); return; }
+            most.then(function (m) { tell({ type: "offer", turn: turn, sdp: sdp, width: m.width, height: m.height, fps: m.fps }); });
+        },
+        playing: function () { starts = 0; show("playing"); },
+        tap: function () { show("tap"); },
+        over: function () {
+            if (!heard) return;
+            if (starts >= 3) { giveUp("failed"); return; }
+            // The PC may be about to say why.
+            again = setTimeout(function () { show("lost"); startPicture(); }, 500);
+        }
+    });
+
+    function giveUp(reason) {
+        tell({ type: "leave" });
+        finish(reason);
+    }
+
+    function startPicture() {
+        clearTimeout(again);
+        if (!PlayPicture.possible) { giveUp("noBrowser"); return; }
+        starts++;
+        if (state !== "lost") show("starting");
+        picture.sound(view.sound);
+        picture.start();
+    }
+
+    // On an iPhone an attached controller does not turn the sound on, a touch does.
+    function hint() {
+        $("quiet").hidden = !(state === "playing" && picture.quiet() && $("pad").classList.contains("aside"));
+    }
+
     // The picture is over, and why.
     function finish(reason, seconds) {
         clearTimeout(retry);
+        clearTimeout(again);
+        picture.stop();
+        starts = 0;
         hangUp();
         try { sessionStorage.removeItem(RESUME); } catch (e) { }
         if (ENDS_PAD[reason]) closePad();
@@ -264,8 +319,8 @@
     // Play and Stop, on the card and in the menu.
     function playOrStop() {
         if (state === "idle" || state === "ended") { ask(); return; }
-        tell({ type: "leave" });
-        finish("left");
+        if (state === "tap") { show("starting"); picture.tapped(); return; }
+        giveUp("left");
     }
 
     // ── What is picked ──
@@ -278,6 +333,7 @@
             tell({ type: "view", view: change });
         } else pending[name] = value;
         keep();
+        if (name === "sound") picture.sound(value);
         showView();
     }
 
@@ -296,19 +352,29 @@
         $("picture").classList.toggle("fill", view.fit === "fill");
         $("pad").style.opacity = view.padOpacity;
 
-        var pads = $("padPick"), shown = wantedPad();
-        pads.textContent = "";
-        var add = function (value, name) {
-            var option = document.createElement("option");
-            option.value = value;
-            option.textContent = name;
-            pads.appendChild(option);
-        };
-        add("standard", "Standard");
-        (offered || (kept.built ? [kept.built] : [])).forEach(function (p) { add("custom:" + p.id, p.name); });
-        add("none", "None");
-        pads.value = view.pad === "none" ? "none" : shown && shown.id ? "custom:" + shown.id : "standard";
+        $("displayRow").hidden = displays.length < 2;
+        choices("display", [["", "Primary Display"]].concat(displays.map(function (d) {
+            return [d.id, "Display " + d.id.replace(/^\D+/, "") + " (" + d.width + " x " + d.height + ")"];
+        })), view.display);
+        var shown = wantedPad();
+        choices("padPick", [["standard", "Standard"]].concat((offered || (kept.built ? [kept.built] : [])).map(function (p) {
+            return ["custom:" + p.id, p.name];
+        }), [["none", "None"]]), view.pad === "none" ? "none" : shown && shown.id ? "custom:" + shown.id : "standard");
         drawPad(shown);
+    }
+
+    // Fills a list of the menu with pairs of a value and its name. A picked
+    // one that is not among them shows as the first.
+    function choices(id, pairs, picked) {
+        var list = $(id);
+        list.textContent = "";
+        pairs.forEach(function (p) {
+            var option = document.createElement("option");
+            option.value = p[0];
+            option.textContent = p[1];
+            list.appendChild(option);
+        });
+        list.value = pairs.some(function (p) { return p[0] === picked; }) ? picked : pairs[0][0];
     }
 
     // ── The pad on the screen ──
@@ -592,7 +658,11 @@
         var gp = attached();
         if (!gp) { findController(); return; }
         ctl.loop = requestAnimationFrame(readController);
-        if (follow(GamepadMap.translate(gp, ctl.mode))) $("pad").classList.add("aside");
+        if (follow(GamepadMap.translate(gp, ctl.mode))) {
+            $("pad").classList.add("aside");
+            picture.tapped(true);
+            hint();
+        }
     }
 
     // Sends what changed since the last read. True when a button did.
@@ -679,6 +749,8 @@
         if (open) $("playButton").focus(); else $("menuButton").focus();
     }
 
+    var leftAt = 0;
+
     function start() {
         if (!kept.own) kept.own = newName();
         take(kept.view);
@@ -707,14 +779,23 @@
         });
         $("opacity").addEventListener("change", function () { pick("padOpacity", this.value / 100); });
         $("padPick").addEventListener("change", function () { pick("pad", this.value); });
+        $("display").addEventListener("change", function () { pick("display", this.value); });
 
+        ["touchend", "click", "keydown"].forEach(function (kind) {
+            document.addEventListener(kind, function () {
+                if (state !== "tap") picture.tapped();
+                hint();
+            }, true);
+        });
         window.addEventListener("resize", fit);
         window.addEventListener("orientationchange", fit);
         document.addEventListener("touchstart", function () { $("pad").classList.remove("aside"); }, { passive: true });
         window.addEventListener("gamepadconnected", findController);
         window.addEventListener("gamepaddisconnected", findController);
         document.addEventListener("visibilitychange", function () {
+            tell({ type: "rest", on: document.hidden });
             if (document.hidden) {
+                leftAt = Date.now();
                 // No touch reaches a hidden page, and the PC would hold what
                 // was pressed.
                 hands.letGo();
@@ -724,6 +805,8 @@
                 return;
             }
             if (pad.ws) watchPad(); else dialPad();
+            // A phone ends the connection of a page it has put to sleep.
+            if (state === "playing" || state === "lost") { if (Date.now() - leftAt > 5000 && heard) { starts = 0; startPicture(); } else picture.seen(); }
             if (!talk && (state === "asking" || state === "lost")) dial();
             stayAwake();
         });

@@ -11,10 +11,10 @@ namespace PadForge.Tests
     /// <summary>
     /// Remote Play's page in a browser of its own making: js/play_client.js
     /// and the scripts play.html links before it run in Jint on that page's
-    /// elements, with sockets, a clock and storage the test drives. It holds
-    /// what the page says at each step, how it comes back after a dropped
-    /// line, what it sends of its pad, and where the pad and the menu's
-    /// button are drawn.
+    /// elements, with sockets, a video, a clock and storage the test drives. It
+    /// holds what the page says at each step, how it comes back after a dropped
+    /// line, how the picture starts and starts again, what it sends of its pad,
+    /// and where the pad and the menu's button are drawn.
     /// </summary>
     public class RemotePlayPageTests
     {
@@ -155,8 +155,9 @@ namespace PadForge.Tests
                 Assert.DoesNotContain("{", card.Line);
                 return card.Title;
             });
-            Assert.Equal(13, titles.Count);
-            Assert.Equal(new[] { "Failed" }, titles.Where(t => t.Value == "No Picture").Select(t => t.Key));
+            Assert.Equal(15, titles.Count);
+            // "No Picture" is also what an end without words of its own is called.
+            Assert.Equal(new[] { "Failed", "Unreachable" }, titles.Where(t => t.Value == "No Picture").Select(t => t.Key).OrderBy(k => k));
             Assert.Equal(("Not Allowed", "Not Allowed", "Not Yet"), (titles["Refused"], titles["Blocked"], titles["TooSoon"]));
         }
 
@@ -180,6 +181,188 @@ namespace PadForge.Tests
             Assert.False(page.Is("nodes.act.disabled"));
             page = Allowed().Hear("""{"type":"ended","why":"paused","seconds":86400}""");
             Assert.Equal("It is back Thursday 17:13.", page.Card.Line);
+        }
+
+        // ─────────────────────────────────────────────
+        //  The picture
+        // ─────────────────────────────────────────────
+
+        /// <summary>Once the PC allows it, the page offers to receive: the
+        /// picture and both channels of the sound, for the phone's own pixels
+        /// as they are held sideways. It plays with the first picture on the
+        /// screen, and without sound until it is touched.</summary>
+        [Fact]
+        public void ThePicture_Starts()
+        {
+            var page = Allowed();
+            Assert.Equal("[]", page.Json("sockets[0].sent.slice(1)"));
+            page.Run("advance(400)");
+            var offer = page.Read("sockets[0].sent[1]");
+            Assert.Equal(("offer", 1, 2532, 1170, 60), (offer.GetProperty("type").GetString(), offer.GetProperty("turn").GetInt32(),
+                offer.GetProperty("width").GetInt32(), offer.GetProperty("height").GetInt32(), offer.GetProperty("fps").GetInt32()));
+            Assert.Contains("a=fmtp:111 minptime=10;useinbandfec=1;stereo=1\r\n", offer.GetProperty("sdp").GetString());
+            Assert.Equal("""["video recvonly","audio recvonly"]""", page.Json("peers[0].takes"));
+
+            page.Run("reply(0, 1)");
+            Assert.Equal("the PC's", page.Text("peers[0].answer.sdp"));
+            Assert.Equal(("starting", "Starting the Picture", "", "Cancel"), page.Card);
+            page.Run("nodes.picture.frame()");
+            Assert.Equal("playing", page.Card.State);
+            Assert.True(page.Is("nodes.picture.muted"));
+        }
+
+        /// <summary>A phone that draws 120 pictures a second gets them only
+        /// where its decoder says it keeps up.</summary>
+        [Theory]
+        [InlineData(null, 60)]
+        [InlineData("{ smooth: true, powerEfficient: true }", 120)]
+        [InlineData("{ smooth: true, powerEfficient: false }", 60)]
+        [InlineData("{ smooth: false, powerEfficient: true }", 60)]
+        public void AFastScreen_GetsFastPictures(string can, int fps)
+        {
+            var page = new Page();
+            if (can != null) page.Run("navigator.mediaCapabilities = { decodingInfo: function (what) { asked = what; return Promise.resolve(" + can + "); } }; var asked = null;");
+            page.Load().Run("for (var i = 0; i < 11; i++) { clock += 1000 / 120; frame(); }");
+            page.Run("emit(0, 'open')").Hear("""{"type":"allowed","pc":"STUDY","resume":"r1","pad":null,"view":{}}""");
+            Assert.Equal(fps, page.Number("sockets[0].sent[1].fps"));
+            if (can != null) Assert.Equal("[1920,1080,120]", page.Json("[asked.video.width, asked.video.height, asked.video.framerate]"));
+        }
+
+        /// <summary>A picture that is already running goes on under a dropped
+        /// line's card until the next one has its first. An answer to the offer
+        /// before is not the new one's.</summary>
+        [Fact]
+        public void ADroppedLine_KeepsTheLastPicture()
+        {
+            var page = Playing().Run("emit(0, 'close'); advance(500); emit(1, 'open')");
+            Assert.Equal((false, 1), (page.Is("peers[0].closed"), page.Number("peers.length")));
+            page.Run("emit(1, 'message', { type: 'allowed', pc: 'STUDY', resume: 'r1', pad: null, view: {} })");
+            Assert.Equal(("lost", 2, false), (page.Card.State, page.Number("peers.length"), page.Is("peers[0].closed")));
+            Assert.Equal(2, page.Number("sockets[1].sent[1].turn"));
+            page.Run("emit(1, 'message', { type: 'answer', turn: 1, sdp: 'old' })");
+            Assert.True(page.Is("peers[1].answer === undefined && nodes.picture.srcObject === peers[0].stream"));
+            page.Run("reply(1, 2)");
+            Assert.True(page.Is("peers[0].closed && nodes.picture.srcObject === peers[1].stream"));
+            Assert.Equal("lost", page.Card.State);
+            page.Run("nodes.picture.frame()");
+            Assert.Equal("playing", page.Card.State);
+        }
+
+        /// <summary>A connection that ends while the PC still talks is made
+        /// again half a second later, in which the PC may say why. After three
+        /// without a picture the page gives up and tells the PC.</summary>
+        [Fact]
+        public void AConnectionThatEnds_IsMadeAgainThreeTimes()
+        {
+            var page = Playing().Run("ends(0)");
+            Assert.Equal("playing", page.Card.State);
+            page.Run("advance(499)");
+            Assert.Equal(1, page.Number("peers.length"));
+            page.Run("advance(1)");
+            for (int i = 1; i <= 3; i++)
+            {
+                Assert.Equal(("lost", i + 1), (page.Card.State, page.Number("peers.length")));
+                page.Run($"reply(0, {i + 1})").Run($"ends({i}); advance(500)");
+            }
+            Assert.Equal((4, "ended", "No Picture"), (page.Number("peers.length"), page.Card.State, page.Card.Title));
+            Assert.Equal("leave", page.Text("sockets[0].sent[sockets[0].sent.length - 1].type"));
+            Assert.True(page.Is("peers.every(function (p) { return p.closed; })"));
+
+            page = Playing().Run("ends(0)").Hear("""{"type":"ended","why":"stopped","seconds":0}""");
+            page.Run("advance(60000)");
+            Assert.Equal((1, "Stopped on the PC"), (page.Number("peers.length"), page.Card.Title));
+        }
+
+        /// <summary>A browser without WebRTC, or without H.264 in it, says so
+        /// and leaves, so the PC shows nobody watching.</summary>
+        [Theory]
+        [InlineData("RTCPeerConnection = undefined")]
+        [InlineData("SDP = SDP.replace('H264/90000', 'VP8/90000')")]
+        public void ABrowserWithoutThePicture_SaysSo(string without)
+        {
+            var page = Allow(new Page(before: without));
+            Assert.Equal(("ended", "This Browser Cannot Show It", "Try Again"), (page.Card.State, page.Card.Title, page.Card.Act));
+            Assert.Equal("""[{"type":"leave"}]""", page.Json("sockets[0].sent.slice(1)"));
+        }
+
+        /// <summary>A phone that saves power plays nothing before a tap. The
+        /// page asks for one, and that tap also turns the sound on.</summary>
+        [Fact]
+        public void APhoneThatWaitsForATap()
+        {
+            var page = Allowed().Run("refuses = 'all'; advance(400); reply(0, 1); nodes.picture.frame()");
+            Assert.Equal(("tap", "Tap to Play", "This phone plays nothing before a tap.", "Play"), page.Card);
+            page.Run("refuses = ''; fire(document, 'click')").Click("act");
+            Assert.Equal("playing", page.Card.State);
+            Assert.False(page.Is("nodes.picture.muted"));
+        }
+
+        /// <summary>The sound comes with the first touch and follows the menu's
+        /// switch. Where the browser still refuses it, the picture goes on
+        /// without. A controller's button turns it on only where the browser
+        /// takes that for the user's word, and a hint says so where it does
+        /// not.</summary>
+        [Fact]
+        public void TheSound_WaitsForATouch()
+        {
+            var page = Playing().Run("fire(document, 'touchend')");
+            Assert.False(page.Is("nodes.picture.muted"));
+            Assert.True(page.Click("sound").Is("nodes.picture.muted"));
+            Assert.False(page.Click("sound").Is("nodes.picture.muted"));
+
+            page = Playing().Run("refuses = 'sound'; fire(document, 'touchend')");
+            Assert.True(page.Is("nodes.picture.muted && !nodes.picture.paused"));
+
+            const string Press = """
+                var gp = { index: 0, id: 'Xbox', mapping: 'standard', connected: true, axes: [0, 0, 0, 0], buttons: [] };
+                for (var i = 0; i < 17; i++) gp.buttons.push({ pressed: false, value: 0 });
+                gamepads = [gp];
+                fire(window, 'gamepadconnected');
+                gp.buttons[0] = { pressed: true, value: 1 };
+                frame();
+                """;
+            page = Playing();
+            Assert.True(page.Is("nodes.quiet.hidden"));
+            page.Run(Press);
+            Assert.True(page.Is("nodes.picture.muted && !nodes.quiet.hidden"));
+            page.Run("fire(document, 'touchend')");
+            Assert.True(page.Is("!nodes.picture.muted && nodes.quiet.hidden"));
+            Assert.False(Playing().Run("navigator.userActivation = { isActive: true };" + Press).Is("nodes.picture.muted"));
+        }
+
+        /// <summary>A page nobody sees tells the PC, which sends nothing
+        /// meanwhile. Seen again soon it goes on with the same connection, and
+        /// starts what the phone paused. After longer the phone has ended the
+        /// connection, so it makes another.</summary>
+        [Fact]
+        public void APageNobodySees_Rests()
+        {
+            var page = Playing().Run("hide(true); nodes.picture.paused = true; advance(4000); hide(false)");
+            Assert.Equal("""[{"type":"rest","on":true},{"type":"rest","on":false}]""", page.Json("sockets[0].sent.slice(2)"));
+            Assert.Equal((1, false, "playing"), (page.Number("peers.length"), page.Is("nodes.picture.paused"), page.Card.State));
+            page.Run("hide(true); advance(5001); hide(false)");
+            Assert.Equal(2, page.Number("peers.length"));
+        }
+
+        /// <summary>The menu offers this PC's displays by the names PadForge
+        /// gives them, once there is more than one. A display that is gone
+        /// shows as the main one, which is what the PC sends then.</summary>
+        [Fact]
+        public void TheDisplays_AreOffered()
+        {
+            const string One = """{"id":"\\\\.\\DISPLAY1","width":2560,"height":1600,"main":true}""", Two = """{"id":"\\\\.\\DISPLAY12","width":1920,"height":1080,"main":false}""";
+            string Allowed(string displays, string view = "{}") => $$"""{"type":"allowed","pc":"STUDY","resume":"r1","pad":null,"view":{{view}},"displays":[{{displays}}]}""";
+            var page = new Page().Load().Run("emit(0, 'open')").Hear(Allowed(One));
+            Assert.True(page.Is("nodes.displayRow.hidden"));
+            page.Hear(Allowed(One + "," + Two));
+            Assert.False(page.Is("nodes.displayRow.hidden"));
+            Assert.Equal("""[["","Primary Display"],["\\\\.\\DISPLAY1","Display 1 (2560 x 1600)"],["\\\\.\\DISPLAY12","Display 12 (1920 x 1080)"]]""",
+                page.Json("nodes.display.children.map(function (o) { return [o.value, o.textContent]; })"));
+            page.Run("nodes.display.value = nodes.display.children[2].value; fire(nodes.display, 'change')");
+            Assert.Equal("""{"type":"view","view":{"display":"\\\\.\\DISPLAY12"}}""", page.Json("sockets[0].sent[sockets[0].sent.length - 1]"));
+            Assert.Equal(@"\\.\DISPLAY12", page.Text("nodes.display.value"));
+            page.Hear(Allowed(One, """{"display":"\\\\.\\DISPLAY12"}"""));
+            Assert.Equal("", page.Text("nodes.display.value"));
         }
 
         // ─────────────────────────────────────────────
@@ -506,9 +689,20 @@ namespace PadForge.Tests
         /// socket 1.</summary>
         private static Page Allowed(string pad = null)
         {
-            var page = new Page().Load().Run("emit(0, 'open')");
-            page.Hear("{\"type\":\"allowed\",\"pc\":\"STUDY\",\"seconds\":0,\"resume\":\"r1\",\"pad\":" + JsonSerializer.Serialize(pad) + ",\"view\":{}}");
+            var page = Allow(new Page(), pad);
             return pad == null ? page : page.Run("emit(1, 'open')");
+        }
+
+        private static Page Allow(Page page, string pad = null)
+            => page.Load().Run("emit(0, 'open')")
+                .Hear("{\"type\":\"allowed\",\"pc\":\"STUDY\",\"seconds\":0,\"resume\":\"r1\",\"pad\":" + JsonSerializer.Serialize(pad) + ",\"view\":{}}");
+
+        /// <summary>The same with a picture on the screen.</summary>
+        private static Page Playing()
+        {
+            var page = Allowed().Run("advance(400); reply(0, 1); nodes.picture.frame()");
+            Assert.Equal("playing", page.Card.State);
+            return page;
         }
 
         private readonly record struct Rect(double X, double Y, double Width, double Height)
@@ -533,12 +727,14 @@ namespace PadForge.Tests
         {
             private readonly Jint.Engine _js;
 
-            public Page(string kept = null, int width = 844, int height = 390, string agent = Phone, string protocol = "https:")
+            /// <param name="before">Runs before the page's scripts do.</param>
+            public Page(string kept = null, int width = 844, int height = 390, string agent = Phone, string protocol = "https:", string before = "")
             {
                 _js = new Jint.Engine(o => { o.TimeoutInterval(TimeSpan.FromSeconds(20)); o.MaxStatements(20_000_000); o.LocalTimeZone(TimeZoneInfo.Utc); });
                 _js.SetValue("IDS", Regex.Matches(Html, " id=\"([^\"]+)\"").Select(m => m.Groups[1].Value).ToArray());
                 _js.SetValue("WIDTH", width).SetValue("HEIGHT", height).SetValue("AGENT", agent).SetValue("PROTOCOL", protocol);
                 Run(Browser);
+                Run(before);
                 foreach (string group in new[] { "quality", "fit" })
                     foreach (string value in Values(group))
                         Run($"choice('{group}', '{value}')");
@@ -669,6 +865,42 @@ namespace PadForge.Tests
                 if (this.readyState !== 1) throw new Error("Send on a closed socket");
                 this.sent.push(JSON.parse(text));
             };
+
+            // WebRTC and the video. A connection is one of the peers once it has something to receive: the page also
+            // makes an empty one, ahead of time.
+            var SDP = "v=0\r\nm=video 9 UDP/TLS/RTP/SAVPF 102\r\na=rtpmap:102 H264/90000\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\na=fmtp:111 minptime=10;useinbandfec=1\r\n";
+            var peers = [], refuses = "";
+            // A phone names its screen as it is held upright.
+            var screen = { width: Math.min(WIDTH, HEIGHT), height: Math.max(WIDTH, HEIGHT) };
+            window.devicePixelRatio = 3;
+            function HTMLVideoElement() { }
+            HTMLVideoElement.prototype.requestVideoFrameCallback = function () { };
+            function RTCPeerConnection() { this.takes = []; this.closed = false; this.connectionState = "new"; this.line = { state: "new", onstatechange: null }; }
+            RTCPeerConnection.prototype = {
+                addTransceiver: function (kind, how) { if (!this.takes.length) peers.push(this); this.takes.push(kind + " " + how.direction); },
+                createOffer: function () { return Promise.resolve({ type: "offer", sdp: SDP }); },
+                setLocalDescription: function (offer) { this.localDescription = offer; return Promise.resolve(); },
+                setRemoteDescription: function (answer) {
+                    var stream = this.stream = {};
+                    this.answer = answer;
+                    for (var i = 0; i < this.takes.length; i++) this.ontrack({ streams: [stream] });
+                    return Promise.resolve();
+                },
+                getReceivers: function () { return [{ transport: this.line }]; },
+                close: function () { this.closed = true; this.line.state = "closed"; }
+            };
+            nodes.picture.paused = true;
+            nodes.picture.play = function () {
+                var no = refuses === "all" || (refuses === "sound" && !this.muted) ? new Error("The user has to touch the page first") : null;
+                if (no) { no.name = "NotAllowedError"; return Promise.reject(no); }
+                this.paused = false;
+                return Promise.resolve();
+            };
+            nodes.picture.requestVideoFrameCallback = function (fn) { this.frame = function () { fn(clock, {}); }; };
+            // The PC's answer on a socket, and its goodbye to a peer.
+            function reply(index, turn) { emit(index, "message", { type: "answer", turn: turn, sdp: "the PC's" }); }
+            function ends(index) { var line = peers[index].line; line.state = "closed"; line.onstatechange(); }
+
             function emit(index, kind, what) {
                 var socket = sockets[index];
                 if (kind === "open") { socket.readyState = 1; socket.onopen({}); }

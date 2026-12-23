@@ -13,8 +13,8 @@ namespace PadForge.Tests
     /// <summary>
     /// Who may watch this PC with Remote Play: the card and its answers, what
     /// is remembered, the wait after a no, a session that drops and comes
-    /// back, the pause, and who may have a pad. Every deadline runs on a clock
-    /// the test turns.
+    /// back, its picture, the pause, and who may have a pad. Every deadline runs
+    /// on a clock the test turns.
     /// </summary>
     public class RemotePlaySessionsTests
     {
@@ -490,6 +490,100 @@ namespace PadForge.Tests
             Assert.Null(rig.Sessions.OpenPad(pad.Id, rig.Key));
             Ended(rig.Ask(rig.Key), RemotePlayEnd.Off);
             Assert.Equal(0, rig.Clock.Timers);
+        }
+
+        // ─────────────────────────────────────────────
+        //  The picture
+        // ─────────────────────────────────────────────
+
+        /// <summary>What goes to a device. It writes down what it is
+        /// told.</summary>
+        private sealed class Stream : IRemotePlayStream
+        {
+            public readonly List<string> Told = new();
+            public void See(RemotePlayView view) => Told.Add(view.Quality.ToString());
+            public void Rest(bool on) => Told.Add(on ? "rest" : "go on");
+            public void End() => Told.Add("end");
+        }
+
+        /// <summary>A device gets a picture once the user allowed it, on the
+        /// line it has now. What it picks reaches the picture, which outlives a
+        /// line that drops. Another picture for it ends the one before, and the
+        /// late trouble of that one ends nothing.</summary>
+        [Fact]
+        public void APicture_GoesToADeviceThatMayWatch()
+        {
+            var rig = new Rig();
+            var line = rig.Ask(rig.Key);
+            Stream first = new(), second = new();
+            Assert.False(rig.Sessions.MayWatch(null));
+            Assert.False(rig.Sessions.MayWatch(line));
+            Assert.False(rig.Sessions.Show(line, first));
+            Assert.Empty(first.Told);
+            rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false);
+            Assert.True(rig.Sessions.Show(line, first));
+            rig.Sessions.Look(line, v => v.With(Json("""{"quality":"best"}""")));
+            rig.Sessions.Rest(line, true);
+            rig.Sessions.Rest(line, false);
+            Assert.Equal(new[] { "Balanced", "Best", "rest", "go on" }, first.Told);
+
+            rig.Sessions.Lost(line);
+            rig.Sessions.Rest(line, true);
+            Assert.False(rig.Sessions.Show(line, second));
+            Assert.Equal(4, first.Told.Count);
+            var next = rig.Ask(rig.Key);
+            Assert.Equal((false, true), (rig.Sessions.MayWatch(line), rig.Sessions.MayWatch(next)));
+            rig.Sessions.Look(next, v => v.With(Json("""{"quality":"fastest"}""")));
+            Assert.Equal("Fastest", first.Told.Last());
+
+            Assert.True(rig.Sessions.Show(next, second));
+            Assert.Equal((6, "end"), (first.Told.Count, first.Told.Last()));
+            rig.Sessions.End(first, RemotePlayEnd.Failed);
+            Assert.Equal(RemotePlayState.Allowed, rig.Entry.State);
+            rig.Sessions.End(second, RemotePlayEnd.Unreachable);
+            Ended(next, RemotePlayEnd.Unreachable);
+            Assert.Equal(new[] { "Fastest", "end" }, second.Told);
+            Assert.Empty(rig.Sessions.Entries);
+        }
+
+        /// <summary>However a session ends, its picture ends with it, once, and
+        /// no other takes its place.</summary>
+        [Fact]
+        public void EveryEnd_EndsThePicture()
+        {
+            foreach (var (why, end) in new (RemotePlayEnd, Action<Rig, RemotePlayLine>)[]
+                     {
+                         (RemotePlayEnd.Left, (r, l) => r.Sessions.Leave(l)),
+                         (RemotePlayEnd.Failed, (r, l) => r.Sessions.Fail(l)),
+                         (RemotePlayEnd.Stopped, (r, _) => r.Sessions.Stop(r.Entry.Id)),
+                         (RemotePlayEnd.Blocked, (r, _) => r.Sessions.Stop(r.Entry.Id, block: true)),
+                         (RemotePlayEnd.Stopped, (r, _) => r.Sessions.StopAll()),
+                         (RemotePlayEnd.Stopped, (r, _) => r.Sessions.Forget(r.Store.Devices.Single().Id)),
+                         (RemotePlayEnd.Blocked, (r, _) => r.Sessions.SetPermission(r.Store.Devices.Single().Id, RemotePlayPermission.Never)),
+                         (RemotePlayEnd.Paused, (r, _) => r.Sessions.Pause(TimeSpan.FromHours(1))),
+                         (RemotePlayEnd.Off, (r, _) => r.Sessions.On = false),
+                     })
+            {
+                var rig = new Rig();
+                var line = rig.Allowed();
+                var stream = new Stream();
+                Assert.True(rig.Sessions.Show(line, stream));
+                end(rig, line);
+                Assert.Equal(new[] { "Balanced", "end" }, stream.Told);
+                Assert.Equal(why, News(line).End);
+                Assert.False(rig.Sessions.Show(line, new Stream()));
+            }
+
+            // A line that does not come back takes its picture with it after two minutes.
+            var gone = new Rig();
+            var dropped = gone.Allowed();
+            var picture = new Stream();
+            gone.Sessions.Show(dropped, picture);
+            gone.Sessions.Lost(dropped);
+            gone.Clock.Turn(RemotePlaySessions.Grace - TimeSpan.FromSeconds(1));
+            Assert.Single(picture.Told);
+            gone.Clock.Turn(1);
+            Assert.Equal("end", picture.Told.Last());
         }
 
         // ─────────────────────────────────────────────

@@ -174,12 +174,73 @@ namespace PadForge.Common.Input.ScreenColor
 
         /// <summary>A device on one adapter, from feature levels the runtime
         /// picks.</summary>
-        public static void CreateDevice(nint adapter, out nint device, out nint context)
+        /// <param name="flags">D3D11_CREATE_DEVICE_FLAG.</param>
+        public static void CreateDevice(nint adapter, out nint device, out nint context, uint flags = 0)
         {
             const int DriverTypeUnknown = 0;
             const uint SdkVersion = 7;
-            int hr = D3D11CreateDevice(adapter, DriverTypeUnknown, 0, 0, null, 0, SdkVersion, out device, out _, out context);
+            int hr = D3D11CreateDevice(adapter, DriverTypeUnknown, 0, flags, null, 0, SdkVersion, out device, out _, out context);
             if (hr != 0) throw new ScreenGrabberUnavailable($"D3D11CreateDevice 0x{hr:X8}");
+        }
+
+        /// <summary>
+        /// Starts a Desktop Duplication of one output on a device of the
+        /// adapter it is connected to. On an HDR display it asks for the
+        /// 16-bit float format with DuplicateOutput1, the fields Sunshine
+        /// reads (src/platform/windows/display_base.cpp). A process that is
+        /// not per-monitor DPI aware gets DXGI_ERROR_UNSUPPORTED from
+        /// DuplicateOutput1, measured, so the older DuplicateOutput follows
+        /// it. Returns the last call's answer, with 0 in
+        /// <paramref name="duplication"/> when both refused.
+        /// </summary>
+        public static int Duplicate(nint output, nint device, bool hdr, out nint duplication)
+        {
+            duplication = 0;
+            int hr = ERROR_UNSUPPORTED;
+            if (Marshal.QueryInterface(output, in IID_IDXGIOutput5, out nint output5) == 0)
+            {
+                uint* formats = stackalloc uint[2];
+                uint count = 0;
+                if (hdr) formats[count++] = FORMAT_R16G16B16A16_FLOAT;
+                formats[count++] = FORMAT_B8G8R8A8_UNORM;
+                nint made;
+                hr = ((delegate* unmanaged[Stdcall]<nint, nint, uint, uint, uint*, nint*, int>)Slot(output5, 26))(output5, device, 0, count, formats, &made);
+                Marshal.Release(output5);
+                if (hr == 0)
+                {
+                    duplication = made;
+                    return 0;
+                }
+                if (hr != ERROR_UNSUPPORTED) return hr;
+            }
+            if (Marshal.QueryInterface(output, in IID_IDXGIOutput1, out nint output1) == 0)
+            {
+                nint made;
+                hr = ((delegate* unmanaged[Stdcall]<nint, nint, nint*, int>)Slot(output1, 22))(output1, device, &made);
+                Marshal.Release(output1);
+                if (hr == 0) duplication = made;
+            }
+            return hr;
+        }
+
+        /// <summary>What a refused duplication means. Prismatik's
+        /// DDuplGrabber::_reallocate sorts these the same way: a PC where this
+        /// cannot run, against a desktop held for now.</summary>
+        public static Exception Refused(string output, int hr)
+        {
+            string why = $"DuplicateOutput on {output} 0x{hr:X8}";
+            return hr is ERROR_UNSUPPORTED or ERROR_NOT_CURRENTLY_AVAILABLE or E_NOTIMPL
+                ? new ScreenGrabberUnavailable(why)
+                : new ScreenGrabberWaiting(why);
+        }
+
+        /// <summary>DXGI_OUTDUPL_DESC.Rotation, the display's
+        /// DXGI_MODE_ROTATION.</summary>
+        public static int RotationOf(nint duplication)
+        {
+            byte* desc = stackalloc byte[36];
+            ((delegate* unmanaged[Stdcall]<nint, byte*, void>)Slot(duplication, 7))(duplication, desc);
+            return *(int*)(desc + 28);
         }
 
         /// <summary>Whether an output is in HDR now.</summary>
@@ -416,12 +477,8 @@ namespace PadForge.Common.Input.ScreenColor
 
     /// <summary>
     /// One display through Desktop Duplication (#559), Microsoft's API for
-    /// reading the desktop image. On an HDR display it asks for the 16-bit float
-    /// format with DuplicateOutput1, and a frame in that format converts through
-    /// the display's SDR white level, the fields Sunshine reads
-    /// (src/platform/windows/display_base.cpp). A process that is not per-monitor
-    /// DPI aware gets DXGI_ERROR_UNSUPPORTED from DuplicateOutput1, measured, so
-    /// the older DuplicateOutput follows it.
+    /// reading the desktop image. A frame in the 16-bit float format of an HDR
+    /// display converts through the display's SDR white level.
     /// </summary>
     internal sealed unsafe class DesktopDuplicationGrabber : IScreenGrabber
     {
@@ -444,19 +501,9 @@ namespace PadForge.Common.Input.ScreenColor
                 ScreenDxgi.CreateDevice(adapter, out _device, out _context);
                 bool hdr = ScreenDxgi.IsHdr(output);
                 _sdrWhite = hdr ? ScreenDxgi.SdrWhiteNits(info.Name) : 80f;
-                int hr = Duplicate(output, hdr, out _duplication);
-                if (_duplication == 0)
-                {
-                    string why = $"DuplicateOutput on {info.Name} 0x{hr:X8}";
-                    // Prismatik's DDuplGrabber::_reallocate sorts these the same way:
-                    // a PC where this cannot run, against a desktop held for now.
-                    if (hr is ScreenDxgi.ERROR_UNSUPPORTED or ScreenDxgi.ERROR_NOT_CURRENTLY_AVAILABLE or ScreenDxgi.E_NOTIMPL)
-                        throw new ScreenGrabberUnavailable(why);
-                    throw new ScreenGrabberWaiting(why);
-                }
-                byte* desc = stackalloc byte[36];
-                ((delegate* unmanaged[Stdcall]<nint, byte*, void>)ScreenDxgi.Slot(_duplication, 7))(_duplication, desc);
-                _rotation = *(int*)(desc + 28);
+                int hr = ScreenDxgi.Duplicate(output, _device, hdr, out _duplication);
+                if (_duplication == 0) throw ScreenDxgi.Refused(info.Name, hr);
+                _rotation = ScreenDxgi.RotationOf(_duplication);
                 _downscaler = new ScreenDownscaler(_device, _context);
             }
             catch
@@ -469,36 +516,6 @@ namespace PadForge.Common.Input.ScreenColor
                 ScreenDxgi.Release(ref output);
                 ScreenDxgi.Release(ref adapter);
             }
-        }
-
-        private int Duplicate(nint output, bool hdr, out nint duplication)
-        {
-            duplication = 0;
-            int hr = ScreenDxgi.ERROR_UNSUPPORTED;
-            if (Marshal.QueryInterface(output, in ScreenDxgi.IID_IDXGIOutput5, out nint output5) == 0)
-            {
-                uint* formats = stackalloc uint[2];
-                uint count = 0;
-                if (hdr) formats[count++] = ScreenDxgi.FORMAT_R16G16B16A16_FLOAT;
-                formats[count++] = ScreenDxgi.FORMAT_B8G8R8A8_UNORM;
-                nint made;
-                hr = ((delegate* unmanaged[Stdcall]<nint, nint, uint, uint, uint*, nint*, int>)ScreenDxgi.Slot(output5, 26))(output5, _device, 0, count, formats, &made);
-                Marshal.Release(output5);
-                if (hr == 0)
-                {
-                    duplication = made;
-                    return 0;
-                }
-                if (hr != ScreenDxgi.ERROR_UNSUPPORTED) return hr;
-            }
-            if (Marshal.QueryInterface(output, in ScreenDxgi.IID_IDXGIOutput1, out nint output1) == 0)
-            {
-                nint made;
-                hr = ((delegate* unmanaged[Stdcall]<nint, nint, nint*, int>)ScreenDxgi.Slot(output1, 22))(output1, _device, &made);
-                Marshal.Release(output1);
-                if (hr == 0) duplication = made;
-            }
-            return hr;
         }
 
         public ScreenGrabResult Grab(int timeoutMs, out ScreenFrame frame)

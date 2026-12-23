@@ -1,0 +1,492 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Threading;
+using PadForge.Common.Input.ScreenColor;
+using PadForge.Engine.RemotePlay.Media;
+using PadForge.Services.RemotePlay;
+using PadForge.Services.RemotePlay.Picture;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// What Remote Play makes of a display's picture for each viewer: its size,
+    /// its pace and its rate, the display a pick leads to, and the drawing. The
+    /// drawing runs on Windows' own software renderer, so it comes out the same
+    /// on every PC. Nothing here reads a display or opens an encoder.
+    /// </summary>
+    public class RemotePlayPictureTests
+    {
+        private const long Second = MediaClock.Second, Millisecond = MediaClock.Millisecond;
+
+        // ─────────────────────────────────────────────
+        //  Size
+        // ─────────────────────────────────────────────
+
+        /// <summary>A page may send any numbers. What comes of them is a screen
+        /// that could exist, held sideways.</summary>
+        [Theory]
+        [InlineData(2532, 1170, 60, 2532, 1170, 60)]
+        [InlineData(1170, 2532, 60, 2532, 1170, 60)]
+        [InlineData(0, 0, 0, 256, 128, 30)]
+        [InlineData(-5, int.MaxValue, 1000, 7680, 128, 120)]
+        public void AWish_IsAScreenThatCouldExist(int width, int height, int fps, int longer, int shorter, int most)
+            => Assert.Equal(new StreamWish(RemotePlayQuality.Best, longer, shorter, most, 2.5f),
+                StreamWish.Of(new RemotePlayView { Quality = RemotePlayQuality.Best, Pointer = 2.5 }, width, height, fps));
+
+        /// <summary>The picture has the display's shape and as many lines as
+        /// the quality and the viewer's screen allow. It is never larger than
+        /// the display, and its sides are even.</summary>
+        [Theory]
+        [InlineData(2560, 1600, 2532, 1170, 1080, 1728, 1080)]
+        [InlineData(2560, 1600, 2532, 1170, 720, 1152, 720)]
+        [InlineData(2560, 1600, 2532, 1170, int.MaxValue, 1872, 1170)]
+        [InlineData(1920, 1080, 2532, 1170, int.MaxValue, 1920, 1080)]
+        [InlineData(1080, 1920, 2532, 1170, 1080, 1080, 1920)]
+        [InlineData(3440, 1440, 2532, 1170, int.MaxValue, 2532, 1058)]
+        [InlineData(1366, 768, 2532, 1170, 720, 1280, 720)]
+        [InlineData(7680, 4320, 7680, 4320, int.MaxValue, 4096, 2304)]
+        [InlineData(5120, 1440, 256, 128, 1080, 256, 128)]
+        public void ThePicture_FitsTheViewersScreen(int width, int height, int longer, int shorter, int lines, int right, int down)
+            => Assert.Equal((right, down), PictureSize.Fit(width, height, new StreamWish(RemotePlayQuality.Best, longer, shorter, 60, 1), lines));
+
+        // ─────────────────────────────────────────────
+        //  Pace and rate
+        // ─────────────────────────────────────────────
+
+        /// <summary>A viewer that asked for 60 pictures a second gets no more of
+        /// a display that changes 240 times, and every one of a display at 60.02
+        /// or of a film.</summary>
+        [Theory]
+        [InlineData(240, 122, 125)]
+        [InlineData(60.02, 120, 121)]
+        [InlineData(24, 48, 48)]
+        public void ThePace_IsWhatTheViewerAskedFor(double changes, int least, int most)
+        {
+            var pace = new PicturePace();
+            int pictures = 0;
+            for (long at = 0; at < 2 * Second; at += Millisecond / 10)
+            {
+                long change = (long)(at * changes / Second), now = Second + at;
+                if (now >= pace.Need(change, false)) pace.Went(++pictures, change, pictures == 1, 60, now);
+            }
+            Assert.InRange(pictures, least, most);
+        }
+
+        /// <summary>When a screen comes to rest, the same picture goes out again
+        /// until the encoder has nothing left to add, for two seconds at most.
+        /// Nothing is sent after that, and a viewer that lost something still
+        /// gets a whole picture at once.</summary>
+        [Fact]
+        public void AStillScreen_SettlesAndRests()
+        {
+            PicturePace pace = null;
+            int Repeats(Func<int, double> size)
+            {
+                pace = new PicturePace();
+                pace.Went(1, 1, true, 60, Second);
+                int repeats = 0;
+                for (long now = Second; now < 10 * Second; now += Millisecond)
+                {
+                    if (now < pace.Need(1, false)) continue;
+                    Assert.InRange(now, Second + PicturePace.Quiet, Second + PicturePace.Quiet + PicturePace.LongestSettling);
+                    pace.Went(++repeats + 1, 1, false, 60, now);
+                    pace.CameOut(repeats + 1, size(repeats), 1000);
+                }
+                return repeats;
+            }
+            Assert.Equal(3, Repeats(_ => 20));
+            Assert.Equal(8, Repeats(n => n <= 5 ? 500 : 20));
+            Assert.Equal(long.MaxValue, pace.Need(1, false));
+            Assert.InRange(pace.Need(1, true), 0, 10 * Second);
+            Assert.InRange(pace.Need(2, false), 0, 10 * Second);
+            Assert.InRange(Repeats(_ => 500), 120, 126);
+            Assert.Equal(long.MaxValue, pace.Need(1, false));
+        }
+
+        /// <summary>An encoder that sends half as much again as it was asked for
+        /// is asked for less, until what comes out is what the network carries.
+        /// A picture after a pause gets twice its usual share at
+        /// most.</summary>
+        [Fact]
+        public void TheRate_IsWhatComesOut()
+        {
+            const int Target = 10_000_000, Fps = 60;
+            var rate = new PictureRate();
+            Assert.Equal((Target, Target * 2), (rate.Ask(Target, Fps, 0), rate.Ask(Target, Fps, 10 * Second)));
+            Assert.InRange(rate.Ask(Target, Fps, Second / 40), Target * 1.49, Target * 1.51);
+            long now = Second;
+            for (int i = 0; i < 10 * Fps; i++, now += Second / Fps)
+            {
+                int asked = rate.Ask(Target, Fps, Second / Fps);
+                rate.CameOut((int)(asked * 1.5 / Fps), asked / (double)Fps, now);
+            }
+            Assert.InRange(rate.Over, 1.49, 1.51);
+            Assert.InRange(rate.Lately(now), Target * 0.97, Target * 1.03);
+            Assert.InRange(rate.Lately(now + 5 * Second), 0, Target * 0.01);
+        }
+
+        /// <summary>Motion on a slow network gets fewer lines a second later,
+        /// and a screen that comes to rest has all of them again after five. A
+        /// faster network brings them back one step at a time. An encoder that
+        /// cannot send as little as it is asked for gets fewer lines
+        /// too.</summary>
+        [Fact]
+        public void TheLines_FollowTheNetwork()
+        {
+            const int Full = 1080;
+            var lines = new PictureLines();
+            long now = Second;
+            int After(double seconds, double rate, bool moves = true, double over = 1)
+            {
+                for (long end = now + (long)(seconds * Second); now < end; now += 100 * Millisecond)
+                    lines.Look(Full, l => PictureLines.Least((l * 16 / 9, l), 60), rate, moves ? rate : rate / 10, over, now);
+                return Math.Min(lines.Most, Full);
+            }
+            Assert.Equal(1080, After(10, 8e6));
+            Assert.Equal(1080, After(0.9, 2e6));
+            Assert.Equal(720, After(0.5, 2e6));
+            Assert.Equal(540, After(10, 2e6));
+            Assert.Equal(540, After(4, 2e6, moves: false));
+            Assert.Equal(1080, After(2, 2e6, moves: false));
+
+            Assert.Equal(540, After(10, 2e6));
+            Assert.Equal(720, After(6, 8e6));
+            Assert.Equal(1080, After(6, 8e6));
+
+            Assert.Equal(720, After(1.5, 8e6, over: 1.3));
+        }
+
+        // ─────────────────────────────────────────────
+        //  From a pick to a viewer
+        // ─────────────────────────────────────────────
+
+        private sealed class NoPath : IRtpPath
+        {
+            public int MaxPacket => 1200;
+            public void SendRtp(byte[] packet, int length) { }
+            public void SendRtcp(byte[] packet, int length) { }
+        }
+
+        /// <summary>What a device picks reaches its viewer. Another display
+        /// takes another viewer and ends the one before, which is also what
+        /// happens when its display is unplugged: the main one takes its place.
+        /// The end hangs up once, and nothing starts after it.</summary>
+        [Fact]
+        public void APick_LeadsToItsDisplay()
+        {
+            var displays = new List<RemotePlayDisplay> { new(@"\\.\DISPLAY1", 2560, 1600, true), new(@"\\.\DISPLAY2", 1920, 1080, false) };
+            var shown = new List<(string Display, StreamViewer Viewer)>();
+            var host = new RemotePlayHost(new RemotePlaySessions(new RemotePlayStore()), () => displays, (display, viewer) => shown.Add((display, viewer)));
+            int hungUp = 0;
+            RemotePlayEnd? failed = null;
+            var plan = new MediaPlan { Video = 96, VideoExtensions = new RtpExtensions(1, 0, 0, null) };
+            var stream = new RemotePlayStream(host, new NoPath(), () => hungUp++, plan, "640c", 2532, 1170, 60) { Failed = why => failed = why };
+            StreamViewer Last(int count, string display)
+            {
+                Assert.Equal((count, display), (shown.Count, shown[^1].Display));
+                Assert.Equal(count - 1, shown.Count(s => s.Viewer.Ended));
+                return shown[^1].Viewer;
+            }
+
+            stream.See(new RemotePlayView { Quality = RemotePlayQuality.Best, Display = @"\\.\display2", Pointer = 2 });
+            var second = Last(1, @"\\.\DISPLAY2");
+            Assert.Equal(new StreamWish(RemotePlayQuality.Best, 2532, 1170, 60, 2), second.Wish);
+            Assert.True(second.Starting);
+            stream.Start();
+            Assert.False(second.Starting);
+            int wakes = 0;
+            second.Wake = () => wakes++;
+            stream.See(new RemotePlayView { Quality = RemotePlayQuality.Fastest, Display = @"\\.\DISPLAY2" });
+            Assert.Equal((RemotePlayQuality.Fastest, 1), (Last(1, @"\\.\DISPLAY2").Wish.Quality, wakes));
+
+            stream.Rest(true);
+            Assert.True(second.Resting);
+            stream.See(new RemotePlayView());
+            var main = Last(2, @"\\.\DISPLAY1");
+            Assert.Equal((true, false), (main.Resting, main.Starting));
+            stream.Rest(false);
+            Assert.False(main.Resting);
+
+            stream.See(new RemotePlayView { Display = @"\\.\DISPLAY2" });
+            var third = Last(3, @"\\.\DISPLAY2");
+            third.DisplaysChanged();
+            Last(3, @"\\.\DISPLAY2");
+            displays.RemoveAt(1);
+            third.DisplaysChanged();
+            var instead = Last(4, @"\\.\DISPLAY1");
+            displays.Clear();
+            instead.DisplaysChanged();
+            instead = Last(5, "");
+            displays.Add(new(@"\\.\DISPLAY2", 1920, 1080, true));
+            instead.DisplaysChanged();
+            instead = Last(6, @"\\.\DISPLAY2");
+
+            instead.Failed(RemotePlayEnd.NoScreen);
+            Assert.Equal(RemotePlayEnd.NoScreen, failed);
+            stream.End();
+            stream.End();
+            stream.See(new RemotePlayView());
+            Assert.Equal((1, 6, true), (hungUp, shown.Count, instead.Ended));
+        }
+
+        /// <summary>A display's thread ends with the last viewer. The stream
+        /// takes no other one then, so the next viewer gets a stream of its
+        /// own.</summary>
+        [Fact]
+        public void ADisplaysStream_EndsWithItsLastViewer()
+        {
+            using var sender = new MediaSender(new NoPath(), new MediaPlan { Video = 96, VideoExtensions = new RtpExtensions(1, 0, 0, null) }, new RateControl(8_000_000, 8_000_000));
+            StreamViewer Viewer() => new(sender, "640c", new StreamWish(RemotePlayQuality.Balanced, 1920, 1080, 60, 1));
+            var stream = new DisplayStream("");
+            StreamViewer first = Viewer(), second = Viewer(), late = Viewer();
+            Assert.True(stream.Add(first));
+            Assert.True(stream.Add(second));
+            first.End();
+            Thread.Sleep(50);
+            second.Resting = true;
+            var third = Viewer();
+            Assert.True(stream.Add(third));
+            second.End();
+            third.End();
+            Assert.True(SpinWait.SpinUntil(() =>
+            {
+                if (!stream.Add(late)) return true;
+                late.End();
+                late = Viewer();
+                Thread.Sleep(5);
+                return false;
+            }, TimeSpan.FromSeconds(20)));
+        }
+
+        /// <summary>No test starts Windows' encoders.</summary>
+        [Fact]
+        public void ATestHost_HasNoEncoder() => Assert.False(MediaFoundation.IsHere);
+
+        // ─────────────────────────────────────────────
+        //  The drawing
+        // ─────────────────────────────────────────────
+
+        /// <summary>A turned display comes out upright, and at its own size
+        /// every pixel is what it was.</summary>
+        [Theory]
+        [InlineData(1)]
+        [InlineData(2)]
+        [InlineData(3)]
+        [InlineData(4)]
+        public void ATurnedDisplay_ComesOutUpright(int turn)
+        {
+            const int w = 64, h = 40;
+            var random = new Random(turn);
+            var page = Enumerable.Range(0, w * h).Select(_ => 0xFF000000 | (uint)random.Next(0x1000000)).ToArray();
+            var (tw, th) = turn is 2 or 4 ? (h, w) : (w, h);
+            var right = new uint[w * h];
+            for (int sy = 0; sy < h; sy++)
+                for (int sx = 0; sx < w; sx++)
+                {
+                    var (x, y) = turn switch { 2 => (tw - 1 - sy, sx), 3 => (w - 1 - sx, h - 1 - sy), 4 => (sy, th - 1 - sx), _ => (sx, sy) };
+                    right[y * tw + x] = page[sy * w + sx];
+                }
+            using var card = new Card();
+            nint target = card.Texture(tw, th);
+            card.Work.Scene(card.Texture(w, h, page), target, tw, th, false, turn, 0);
+            Assert.Equal(right, card.Read(target, tw, th));
+        }
+
+        /// <summary>Lines of one pixel, as small text has them, become an even
+        /// gray in a smaller picture. None of them is skipped.</summary>
+        [Theory]
+        [InlineData(0.45)]
+        [InlineData(0.6)]
+        [InlineData(0.675)]
+        public void FineLines_AreAllInASmallerPicture(double scale)
+        {
+            const int w = 400, h = 40;
+            int tw = (int)(w * scale), th = (int)(h * scale);
+            var stripes = Enumerable.Range(0, w * h).Select(i => i % w % 2 == 0 ? 0xFFFFFFFF : 0xFF000000).ToArray();
+            using var card = new Card();
+            nint target = card.Texture(tw, th);
+            card.Work.Scene(card.Texture(w, h, stripes), target, tw, th, true, 1, 0);
+            var got = card.Read(target, tw, th);
+            // The last column's samples reach past the edge.
+            for (int x = 1; x < tw - 1; x++) Assert.InRange((int)(got[th / 2 * tw + x] & 0xFF), 70, 185);
+        }
+
+        /// <summary>On an HDR display every gray of the desktop comes out as it
+        /// is, and anything brighter as white.</summary>
+        [Fact]
+        public void AnHdrDesktop_KeepsItsColors()
+        {
+            const int n = 262;
+            const float white = 240;
+            var line = new Half[n * 4];
+            for (int i = 0; i < n; i++)
+            {
+                double c = i / 255.0, light = i > 255 ? 1 + (i - 255) * 0.5 : c <= 0.04045 ? c / 12.92 : Math.Pow((c + 0.055) / 1.055, 2.4);
+                line.AsSpan(i * 4, 3).Fill((Half)(light * white / 80));
+                line[i * 4 + 3] = (Half)1f;
+            }
+            using var card = new Card();
+            nint picture = card.Texture(n, 1, MemoryMarshal.Cast<Half, uint>(line).ToArray(), ScreenDxgi.FORMAT_R16G16B16A16_FLOAT), target = card.Texture(n, 1);
+            card.Work.Scene(picture, target, n, 1, false, 1, white);
+            Assert.Equal(Enumerable.Range(0, n).Select(i => 0xFF000000 | (uint)Math.Min(i, 255) * 0x010101), card.Read(target, n, 1));
+        }
+
+        /// <summary>Windows' three kinds of pointer, at one, two and a half and
+        /// five times their size over four grounds: opaque, see-through and
+        /// inverting parts, and nothing beside them.</summary>
+        [Fact]
+        public void EveryKindOfPointer_IsDrawnAtEverySize()
+        {
+            const int s = 32, w = 400, h = 240;
+            // Four stripes each. Monochrome: black, white, clear and inverting, the AND bits above the XOR bits.
+            var mono = new byte[4 * s * 2];
+            for (int y = 0; y < s; y++) mono[y * 4 + 2] = mono[y * 4 + 3] = mono[(y + s) * 4 + 1] = mono[(y + s) * 4 + 3] = 0xFF;
+            static byte[] Stripes(params uint[] four)
+                => MemoryMarshal.AsBytes(Enumerable.Range(0, s * s).Select(i => four[i % s / 8]).ToArray().AsSpan()).ToArray();
+            static uint Mix(uint ground, uint over, double alpha)
+                => new[] { 0, 8, 16 }.Aggregate(0u, (all, k) => all | (uint)Math.Round((over >> k & 0xFF) * alpha + (ground >> k & 0xFF) * (1 - alpha)) << k);
+            var kinds = new (int Type, int Height, int Pitch, byte[] Data, Func<uint, uint[]> Right)[]
+            {
+                (1, s * 2, 4, mono, g => [0, 0xFFFFFF, g, ~g & 0xFFFFFF]),
+                (2, s, s * 4, Stripes(0xFFFFFFFF, 0x80FF0000, 0x400000FF, 0), g => [0xFFFFFF, Mix(g, 0xFF0000, 128 / 255.0), Mix(g, 0x0000FF, 64 / 255.0), g]),
+                (4, s, s * 4, Stripes(0x00FF8000, 0, 0xFFFFFFFF, 0xFF000000), g => [0xFF8000, 0, ~g & 0xFFFFFF, g]),
+            };
+            using var card = new Card();
+            foreach (var kind in kinds)
+            {
+                var (colors, invert, iw, ih) = PictureWork.Split(kind.Type, s, kind.Height, kind.Pitch, kind.Data);
+                Assert.Equal((s, s, kind.Type == 2), (iw, ih, invert == null));
+                nint over = card.Texture(iw, ih, colors), turns = invert == null ? 0 : card.Texture(iw, ih, invert);
+                foreach (float size in new[] { 1f, 2.5f, 5f })
+                    foreach (uint ground in new uint[] { 0, 0xFFFFFF, 0x404040, 0x2060C0 })
+                    {
+                        nint target = card.Texture(w, h, Enumerable.Repeat(0xFF000000 | ground, w * h).ToArray());
+                        var at = PictureWork.PointerPlace(60, 40, 4, 6, iw, ih, 1, size);
+                        card.Work.Pointer(over, turns, target, w, h, at);
+                        var got = card.Read(target, w, h);
+                        var right = kind.Right(ground);
+                        for (int stripe = 0; stripe < 4; stripe++)
+                        {
+                            uint pixel = got[(int)(at.Y + at.Height / 2) * w + (int)(at.X + at.Width * (stripe + 0.5f) / 4)];
+                            foreach (int k in new[] { 0, 8, 16 }) Assert.InRange((int)(pixel >> k & 0xFF) - (int)(right[stripe] >> k & 0xFF), -1, 1);
+                        }
+                        Assert.Equal(0xFF000000 | ground, got[5 * w + 5]);
+                    }
+            }
+        }
+
+        /// <summary>The tip stays where it is when the pointer grows, and a
+        /// white one has no dark edge over white.</summary>
+        [Fact]
+        public void ALargerPointer_StaysInPlace_WithACleanEdge()
+        {
+            const int s = 32, w = 400, h = 200;
+            var (x, y, width, _) = PictureWork.PointerPlace(100, 50, 7, 3, s, s, 0.675f, 4);
+            Assert.Equal(107 * 0.675, x + 7 * 0.675 * 4, 0.001);
+            Assert.Equal(53 * 0.675, y + 3 * 0.675 * 4, 0.001);
+            Assert.Equal(s * 0.675 * 4, width, 0.001);
+
+            var half = Enumerable.Range(0, s * s).Select(i => i % s < 16 ? 0xFFFFFFFF : 0).ToArray();
+            var (colors, invert, _, _) = PictureWork.Split(2, s, s, s * 4, MemoryMarshal.AsBytes(half.AsSpan()));
+            Assert.Null(invert);
+            using var card = new Card();
+            nint target = card.Texture(w, h, Enumerable.Repeat(0xFFFFFFFF, w * h).ToArray());
+            card.Work.Pointer(card.Texture(s, s, colors), 0, target, w, h, (50, 20, s * 5, s * 5));
+            Assert.All(card.Read(target, w, h), pixel => Assert.Equal(0xFFFFFFFF, pixel));
+        }
+
+        /// <summary>Ten colors in the encoder's format are what BT.709 says, in
+        /// the limited range the stream names.</summary>
+        [Fact]
+        public void TheEncodersPicture_HasTheRightColors()
+        {
+            uint[] colors = [0x000000, 0xFFFFFF, 0x808080, 0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0xFF8000, 0xE0AC69, 0x0D6E78];
+            const int size = 32;
+            int w = size * colors.Length;
+            using var card = new Card();
+            nint planes = card.Texture(w, size, format: StreamGpu.FormatNv12);
+            card.Work.ToNv12(card.Texture(w, size, Enumerable.Range(0, w * size).Select(i => 0xFF000000 | colors[i % w / size]).ToArray()), planes, w, size);
+            byte[] got = card.ReadPlanes(planes, w, size);
+            for (int i = 0; i < colors.Length; i++)
+            {
+                double r = (colors[i] >> 16) / 255.0, g = (colors[i] >> 8 & 0xFF) / 255.0, b = (colors[i] & 0xFF) / 255.0, y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                int x = i * size + size / 2, at = size * w + size / 4 * w + x;
+                Assert.Equal(16 + 219 * y, got[size / 2 * w + x], 1.0);
+                Assert.Equal(128 + 224 * (b - y) / 1.8556, got[at], 1.0);
+                Assert.Equal(128 + 224 * (r - y) / 1.5748, got[at + 1], 1.0);
+            }
+        }
+
+        /// <summary>The drawing on Windows' software renderer, and its textures
+        /// read back.</summary>
+        private sealed class Card : IDisposable
+        {
+            private readonly StreamGpu _gpu;
+            private readonly List<nint> _made = new();
+            public readonly PictureWork Work;
+
+            public Card()
+            {
+                var factory4 = new Guid("1bc6ea02-ef36-464f-bf0c-21ca39e5168a");
+                var adapter1 = new Guid("29038f61-3839-4626-91fd-086879011a05");
+                Assert.Equal(0, CreateDXGIFactory1(in factory4, out nint factory));
+                Assert.Equal(0, Call<Find>(factory, 27)(factory, in adapter1, out nint adapter)); // IDXGIFactory4::EnumWarpAdapter
+                _gpu = new StreamGpu(adapter);
+                Work = new PictureWork(_gpu.Device, _gpu.Context);
+                Marshal.Release(adapter);
+                Marshal.Release(factory);
+            }
+
+            public nint Texture(int width, int height, uint[] pixels = null, uint format = ScreenDxgi.FORMAT_B8G8R8A8_UNORM)
+            {
+                nint made = _gpu.Texture(width, height, format, StreamGpu.ShaderDraws | (format == StreamGpu.FormatNv12 ? 0 : StreamGpu.ShaderReads), pixels: pixels);
+                _made.Add(made);
+                return made;
+            }
+
+            public uint[] Read(nint texture, int width, int height)
+                => MemoryMarshal.Cast<byte, uint>(Read(texture, width, height, ScreenDxgi.FORMAT_B8G8R8A8_UNORM, width * 4, height)).ToArray();
+
+            /// <summary>NV12: a byte of brightness for each pixel, then two of
+            /// color for each four.</summary>
+            public byte[] ReadPlanes(nint texture, int width, int height) => Read(texture, width, height, StreamGpu.FormatNv12, width, height * 3 / 2);
+
+            private byte[] Read(nint texture, int width, int height, uint format, int row, int rows)
+            {
+                const uint Staging = 3, CpuReads = 0x20000, MapRead = 1;
+                uint[] desc = [(uint)width, (uint)height, 1, 1, format, 1, 0, Staging, 0, CpuReads, 0];
+                Assert.Equal(0, Call<Create>(_gpu.Device, 5)(_gpu.Device, desc, 0, out nint staging));
+                Call<Copy>(_gpu.Context, 47)(_gpu.Context, staging, texture);
+                Assert.Equal(0, Call<Map>(_gpu.Context, 14)(_gpu.Context, staging, 0, MapRead, 0, out var mapped));
+                var bytes = new byte[row * rows];
+                for (int y = 0; y < rows; y++) Marshal.Copy(mapped.Data + y * (nint)mapped.Pitch, bytes, y * row, row);
+                Call<Unmap>(_gpu.Context, 15)(_gpu.Context, staging, 0);
+                Marshal.Release(staging);
+                return bytes;
+            }
+
+            public void Dispose()
+            {
+                Work.Dispose();
+                foreach (nint made in _made) Marshal.Release(made);
+                _gpu.Dispose();
+            }
+
+            [StructLayout(LayoutKind.Sequential)]
+            private struct Mapped { public nint Data; public uint Pitch, Depth; }
+
+            private delegate int Find(nint self, in Guid iid, out nint found);
+            private delegate int Create(nint self, uint[] desc, nint first, out nint made);
+            private delegate void Copy(nint self, nint target, nint source);
+            private delegate int Map(nint self, nint texture, uint part, uint how, uint flags, out Mapped mapped);
+            private delegate void Unmap(nint self, nint texture, uint part);
+
+            private static T Call<T>(nint com, int slot) where T : Delegate => Marshal.GetDelegateForFunctionPointer<T>(ScreenDxgi.Slot(com, slot));
+
+            [DllImport("dxgi.dll")]
+            private static extern int CreateDXGIFactory1(in Guid iid, out nint factory);
+        }
+    }
+}

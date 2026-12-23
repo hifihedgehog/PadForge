@@ -1027,7 +1027,7 @@ namespace PadForge.Tests
                 dash.IsRemoteLinkRunning = true;
                 dash.RemoteLinkStatus = s.Common_Running;
                 settings.TrustedPeers.Add(new RemoteLinkTrustedPeer("Living Room PC", "LIVINGROOM", "3F9A11C08B2E7D4455AA",
-                    "", false, true, null, null, null));
+                    "", false, true, null, null, null) { CanWatch = true });
                 dash.RemoteLinkMyCode = "PF1-7XK2-9QW4";
                 Shot("extras-remotelink.png", 900, () => page.Show("RemoteLink"));
                 ShotMore("RemoteLink", "extras-remotelink-more.png", 1200);

@@ -20,6 +20,10 @@ namespace PadForge.Services
         /// Remote Play went off, where the listener goes with it.</summary>
         private const int PlayFarewellMs = 500;
 
+        /// <summary>Where the paired PCs are connected, or null while Remote
+        /// Link is off.</summary>
+        internal LinkServer Link => _linkServer;
+
         /// <summary>Who may watch this PC. A test gives its own.</summary>
         internal RemotePlaySessions PlaySessions { get; set; } = RemotePlaySessions.Shared;
 

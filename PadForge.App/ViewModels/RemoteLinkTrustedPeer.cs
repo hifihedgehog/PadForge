@@ -17,7 +17,7 @@ namespace PadForge.ViewModels
         public RemoteLinkTrustedPeer(string name, string hostName, string fingerprintHex, string pairedUtc, bool gamepadOnly, bool isOnline,
             Action<string> onRevoke, Action<string, string> onRename, Action<string> onConnect,
             bool allowRemoteAssignments = false, Action<string, bool> onAssignmentPermission = null,
-            Action<string> onAssignments = null)
+            Action<string> onAssignments = null, Action<string, string> onWatch = null)
         {
             _hostName = hostName ?? "";
             _name = !string.IsNullOrWhiteSpace(name) ? name : DefaultName(_hostName);
@@ -29,6 +29,7 @@ namespace PadForge.ViewModels
             _allowRemoteAssignments = allowRemoteAssignments;
             _onAssignmentPermission = onAssignmentPermission;
             AssignmentsCommand = new RelayCommand(() => onAssignments?.Invoke(FingerprintHex));
+            WatchCommand = new RelayCommand(() => onWatch?.Invoke(FingerprintHex, Name));
             RevokeCommand = new RelayCommand(() => onRevoke?.Invoke(FingerprintHex));
             ConnectCommand = new RelayCommand(() => { if (!string.IsNullOrEmpty(_reachableHostPort)) onConnect?.Invoke(_reachableHostPort); });
         }
@@ -100,6 +101,22 @@ namespace PadForge.ViewModels
         public string FingerprintHex { get; }
         public string PairedUtc { get; }
         public bool GamepadOnly { get; }
+
+        /// <summary>The start of its fingerprint, which names its Watch
+        /// buttons.</summary>
+        public string ShortId => FingerprintHex[..Math.Min(8, FingerprintHex.Length)];
+
+        private bool _canWatch;
+        /// <summary>It is connected and can show its screen here (Remote Play).
+        /// Its Watch buttons are there then.</summary>
+        public bool CanWatch
+        {
+            get => _canWatch;
+            internal set => SetProperty(ref _canWatch, value);
+        }
+
+        /// <summary>Shows its screen in a window here.</summary>
+        public RelayCommand WatchCommand { get; }
 
         public RelayCommand AssignmentsCommand { get; }
         private bool _allowRemoteAssignments;

@@ -774,8 +774,9 @@ namespace PadForge.Tests
 
         /// <summary>The Remote Play page off, ready, asked by two devices,
         /// watched by two with four devices known, paused, with its port held
-        /// and without HTTPS, then the request card with a device's question,
-        /// and the catalog and Home with it on.</summary>
+        /// and without HTTPS, with paired PCs to watch, then the request card
+        /// with a device's question, and the catalog and Home with it
+        /// on.</summary>
         [Fact]
         public void DrawRemotePlay()
         {
@@ -790,11 +791,21 @@ namespace PadForge.Tests
                     => sessions.Ask(new PadForge.Services.RemotePlay.RemotePlayAsk(name, from, known && peer == null ? PadForge.Services.Automation.Web.WebSecrets.New() : null, peer));
                 PadForge.Services.RemotePlay.RemotePlayEntry Last() => sessions.Entries[^1];
 
-                var dash = new DashboardViewModel { EnableRemotePlay = false };
+                var link = new SettingsViewModel { KnowsRemotePlay = _ => true };
+                var dash = new DashboardViewModel { EnableRemotePlay = false, RemoteLink = link };
                 var page = new ExtrasPage { DataContext = dash };
                 var ground = drawing.Ground(page);
                 dash.RemotePlay.Attach(sessions, action => action(), () => clock.Now);
                 drawing.Picture(ground, "remoteplay-off.png", Board, 760, () => page.Show("RemotePlay"));
+
+                // This PC's own Remote Play is off, and two of three paired PCs
+                // can be watched from here.
+                var pcs = new[] { "Living Room PC", "Office", "Alexandra’s Desktop in the Upstairs Office" }.Select((name, at) =>
+                    new PadForge.Engine.RemoteLink.PeerTrust { Name = name, PublicKeyBase64 = Convert.ToBase64String(Enumerable.Repeat((byte)at, 32).ToArray()) }).ToArray();
+                link.RefreshTrustedPeers(pcs, [pcs[0].FingerprintHex, pcs[2].FingerprintHex]);
+                drawing.Picture(ground, "remoteplay-pcs.png", Board, 760);
+                drawing.Picture(ground, "remoteplay-pcs-900.png", Least, 760);
+                link.RefreshTrustedPeers(null);
 
                 dash.EngineStateKey = "Running";
                 dash.EnableRemotePlay = true;

@@ -154,12 +154,22 @@ namespace PadForge.Views
 
         private void Tile_OpenRequested(object sender, RoutedEventArgs e)
         {
-            if (e.OriginalSource is not ExtraTile tile || !Show(tile.Key)) return;
-            e.Handled = true;
-            // The tile that had the focus is gone from the screen. The way
-            // back is the page's first control, so the focus goes there.
-            if (FindName(tile.Key + "Page") is FrameworkElement page)
-                FocusWhenShown(() => page.MoveFocus(new TraversalRequest(FocusNavigationDirection.First)));
+            if (e.OriginalSource is ExtraTile tile && Open(tile.Key)) e.Handled = true;
+        }
+
+        /// <summary>The link in the Remote Play page's Watch Another
+        /// PC.</summary>
+        private void RemoteLinkLink_Click(object sender, RoutedEventArgs e) => Open("RemoteLink");
+
+        /// <summary>Goes to an extra's page from a tile or a link here, which
+        /// had the focus and is gone from the screen then. The way back is the
+        /// page's first control, so the focus goes there.</summary>
+        private bool Open(string key)
+        {
+            if (!Show(key)) return false;
+            var page = (FrameworkElement)FindName(key + "Page");
+            FocusWhenShown(() => page.MoveFocus(new TraversalRequest(FocusNavigationDirection.First)));
+            return true;
         }
 
         private void Back_Click(object sender, RoutedEventArgs e) => ShowCatalog();

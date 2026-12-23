@@ -804,11 +804,12 @@
                  from there. The status card says whether a device can watch
                  and who does, with Pause and Stop All. Under it: who asks,
                  while one does, who watches, while one does, how a device
-                 connects, and what the user decided for each device. More
-                 holds the port, which is the web controller's too. What
-                 gives a right is the user's alone and refuses PadForge's own
-                 keys and clicks while a pad of Remote Play is in use: that
-                 device must not let itself in for good. -->
+                 connects, the paired PCs that can be watched from here, and
+                 what the user decided for each device. More holds the port,
+                 which is the web controller's too. What gives a right is the
+                 user's alone and refuses PadForge's own keys and clicks while
+                 a pad of Remote Play is in use: that device must not let
+                 itself in for good. -->
             <StackPanel x:Name="RemotePlayPage" Visibility="Collapsed">
                 <StackPanel Orientation="Horizontal">
                     <Button Style="{StaticResource ExtrasCrumb}" Click="Back_Click"
@@ -1044,6 +1045,41 @@
                                 </DockPanel>
                             </StackPanel>
                         </controls:FlexLinePanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- The other direction: a paired PC's screen in a window
+                     here, whether this PC's own Remote Play is on or not. The
+                     press asks somebody at that PC, so a program that presses
+                     it needs the user's yes. -->
+                <Border x:Name="RemotePlayWatchCard" Style="{StaticResource ExtraCard}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Watch_Card_Title, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraCardTitle}"/>
+                        <TextBlock Text="{Binding Watch_Card_Line, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraSmall}" Margin="0,2,0,10"/>
+                        <TextBlock Style="{StaticResource ExtraStatusText}" Visibility="{Binding RemoteLink.CanWatchAny, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}"><Run Text="{Binding Watch_Card_None, Source={x:Static strings:Strings.Instance}, Converter={StaticResource BracketPartConverter}, ConverterParameter=0, Mode=OneWay}"/><Hyperlink Click="RemoteLinkLink_Click" AutomationProperties.AutomationId="Extras_Link_RemotePlay"><Run Text="{Binding Watch_Card_None, Source={x:Static strings:Strings.Instance}, Converter={StaticResource BracketPartConverter}, ConverterParameter=1, Mode=OneWay}"/></Hyperlink><Run Text="{Binding Watch_Card_None, Source={x:Static strings:Strings.Instance}, Converter={StaticResource BracketPartConverter}, ConverterParameter=2, Mode=OneWay}"/></TextBlock>
+                        <ItemsControl ItemsSource="{Binding RemoteLink.TrustedPeers}" IsTabStop="False"
+                                      Visibility="{Binding RemoteLink.CanWatchAny, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource SteelLineSoftBrush}" BorderThickness="0,1,0,0"
+                                            Visibility="{Binding CanWatch, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <Grid Margin="0,10,0,10" MinHeight="44">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center" Margin="0,0,14,0"
+                                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                            <Button Grid.Column="1" Style="{StaticResource ExtraButton}" common:Reach.Class="Asks" Command="{Binding WatchCommand}" VerticalAlignment="Center"
+                                                    AutomationProperties.AutomationId="{Binding ShortId, StringFormat='RemotePlay_Watch_{0}'}"
+                                                    AutomationProperties.HelpText="{Binding Name}"
+                                                    Content="{Binding Watch_Button, Source={x:Static strings:Strings.Instance}}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </StackPanel>
                 </Border>
 
@@ -1848,6 +1884,12 @@
                                                            Command="{Binding ConnectCommand}"
                                                            Content="{Binding Dashboard_RemoteLinkConnectButton, Source={x:Static strings:Strings.Instance}}"
                                                            Visibility="{Binding CanConnect, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                <Button Style="{StaticResource ExtraButton}" Command="{Binding WatchCommand}"
+                                                        Content="{Binding Watch_Button, Source={x:Static strings:Strings.Instance}}"
+                                                        ToolTip="{Binding Watch_Button_ToolTip, Source={x:Static strings:Strings.Instance}}"
+                                                        AutomationProperties.AutomationId="{Binding ShortId, StringFormat='RemoteLink_Watch_{0}'}"
+                                                        AutomationProperties.HelpText="{Binding Name}"
+                                                        Visibility="{Binding CanWatch, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                                 <Button Style="{StaticResource ExtraButton}" Command="{Binding AssignmentsCommand}"
                                                         Content="{Binding RemoteLink_AssignDevices, Source={x:Static strings:Strings.Instance}}"
                                                         Visibility="{Binding IsOnline, Converter={StaticResource BoolToVisibilityConverter}}"/>

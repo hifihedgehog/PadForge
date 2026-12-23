@@ -501,6 +501,27 @@ namespace PadForge.ViewModels
         public event Action<string, bool> PeerAssignmentPermissionChanged;
         public event Action<string> PeerAssignmentsRequested;
 
+        /// <summary>Raised when the user wants to watch a paired PC here
+        /// (fingerprint, name).</summary>
+        public event Action<string, string> PeerWatchRequested;
+
+        /// <summary>Whether a connected PC can show its screen here.</summary>
+        internal Func<string, bool> KnowsRemotePlay { get; set; }
+
+        private bool _canWatchAny;
+        /// <summary>One of the paired PCs can be watched now.</summary>
+        public bool CanWatchAny
+        {
+            get => _canWatchAny;
+            private set => SetProperty(ref _canWatchAny, value);
+        }
+
+        private void RefreshCanWatch()
+        {
+            foreach (var peer in TrustedPeers) peer.CanWatch = peer.IsOnline && KnowsRemotePlay?.Invoke(peer.FingerprintHex) == true;
+            CanWatchAny = TrustedPeers.Any(p => p.CanWatch);
+        }
+
         private RelayCommand _revokeAllPeersCommand;
         public RelayCommand RevokeAllPeersCommand =>
             _revokeAllPeersCommand ??= new RelayCommand(() => PeerRevokeAllRequested?.Invoke());
@@ -512,8 +533,7 @@ namespace PadForge.ViewModels
             System.Collections.Generic.IReadOnlyCollection<string> connectedFingerprints = null)
         {
             TrustedPeers.Clear();
-            if (peers == null) return;
-            foreach (var p in peers)
+            foreach (var p in peers ?? [])
             {
                 bool online = connectedFingerprints != null &&
                     connectedFingerprints.Any(f => string.Equals(f, p.FingerprintHex, StringComparison.OrdinalIgnoreCase));
@@ -523,8 +543,10 @@ namespace PadForge.ViewModels
                     hostPort => PeerConnectRequested?.Invoke(hostPort),
                     p.AllowRemoteAssignments,
                     (fp, allowed) => PeerAssignmentPermissionChanged?.Invoke(fp, allowed),
-                    fp => PeerAssignmentsRequested?.Invoke(fp)));
+                    fp => PeerAssignmentsRequested?.Invoke(fp),
+                    (fp, name) => PeerWatchRequested?.Invoke(fp, name)));
             }
+            RefreshCanWatch();
         }
 
         /// <summary>Update the online dots in place from the live connection set, without
@@ -534,6 +556,7 @@ namespace PadForge.ViewModels
             foreach (var peer in TrustedPeers)
                 peer.IsOnline = connectedFingerprints != null &&
                     connectedFingerprints.Any(f => string.Equals(f, peer.FingerprintHex, StringComparison.OrdinalIgnoreCase));
+            RefreshCanWatch();
         }
 
         /// <summary>Update each paired peer's "reachable right now" host:port from LAN

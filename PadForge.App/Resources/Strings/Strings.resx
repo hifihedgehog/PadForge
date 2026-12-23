@@ -7396,4 +7396,9 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Whole</value></data>
   <data name="Watch_Fit_Fill" xml:space="preserve"><value>Fill the Window</value></data>
   <data name="Watch_Pointer" xml:space="preserve"><value>Pointer Size</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Watch</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Shows that PC’s screen in a window here, with its sound.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Watch Another PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>See and hear a paired PC here, and play on it with your own controllers.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Paired PCs with PadForge 7 or later are listed here while they are connected. Pair one on the [Remote Link] page.</value></data>
 </root>

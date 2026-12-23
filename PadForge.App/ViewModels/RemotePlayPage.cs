@@ -410,8 +410,8 @@ namespace PadForge.ViewModels
         // ─────────────────────────────────────────────
 
         /// <summary>The rows' controls, for Search and for programs. A program
-        /// may stop a picture. What gives or takes a right is the user's
-        /// alone.</summary>
+        /// may stop a picture, and asks the user before it watches another PC.
+        /// What gives or takes a right is the user's alone.</summary>
         internal IReadOnlyList<LiveItem> CatalogItems()
         {
             var s = Strings.Instance;
@@ -436,6 +436,10 @@ namespace PadForge.ViewModels
                 items.Add(new LiveItem("remoteplay/remove/" + d.Id, LiveKind.Action, d.Name + ": " + s.Common_Remove, ReachClass.UsersOwn)
                 { Read = () => d.Line, Where = devices });
             }
+            if (_d.RemoteLink != null)
+                foreach (var pc in _d.RemoteLink.TrustedPeers.Where(p => p.CanWatch))
+                    items.Add(new LiveItem("remoteplay/watch/" + pc.ShortId, LiveKind.Action, pc.Name + ": " + s.Watch_Button, ReachClass.Asks)
+                    { Press = () => pc.WatchCommand.Execute(null), Where = s.Extras_RemotePlay_Title + ", " + s.Watch_Card_Title });
             return items;
         }
     }

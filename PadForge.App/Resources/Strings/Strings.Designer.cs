@@ -7151,4 +7151,9 @@ public class Strings : INotifyPropertyChanged
     public string Watch_Fit_Whole => Get("Watch_Fit_Whole");
     public string Watch_Fit_Fill => Get("Watch_Fit_Fill");
     public string Watch_Pointer => Get("Watch_Pointer");
+    public string Watch_Button => Get("Watch_Button");
+    public string Watch_Button_ToolTip => Get("Watch_Button_ToolTip");
+    public string Watch_Card_Title => Get("Watch_Card_Title");
+    public string Watch_Card_Line => Get("Watch_Card_Line");
+    public string Watch_Card_None => Get("Watch_Card_None");
 }

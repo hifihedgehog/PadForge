@@ -3687,6 +3687,7 @@ namespace PadForge
                 _automation?.Dispose();
                 _requestCard?.Close();
                 _requestCard = null;
+                _watchWindows?.CloseAll();
 
                 // A problem recording that still runs is stopped and its
                 // file finished while everything it describes is here (#600).

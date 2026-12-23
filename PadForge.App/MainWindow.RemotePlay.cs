@@ -4,16 +4,21 @@ using System.Drawing;
 using System.IO;
 using PadForge.Resources.Strings;
 using PadForge.Services.RemotePlay;
+using PadForge.Services.RemotePlay.Watch;
 using PadForge.ViewModels;
 
 namespace PadForge
 {
     public partial class MainWindow
     {
+        /// <summary>The windows that show paired PCs.</summary>
+        private WatchWindows _watchWindows;
+
         /// <summary>Remote Play: what the user decided for each device, and a
         /// pause, are kept in PadForge.xml. Its page follows who asks and who
         /// watches, its rows join the catalog, and the window, the tray icon
-        /// and a note on the screen say who watches.</summary>
+        /// and a note on the screen say who watches. A paired PC that is
+        /// connected can be watched from here.</summary>
         private void StartRemotePlay()
         {
             var sessions = RemotePlaySessions.Shared;
@@ -27,6 +32,11 @@ namespace PadForge
             };
             page.StartedWatching += names => _inputService?.ShowWatchedOverlay(names);
             PadForge.Services.Catalog.LiveCatalog.AddProvider(page.CatalogItems);
+
+            _watchWindows = new WatchWindows(() => _inputService?.Link);
+            _viewModel.Settings.KnowsRemotePlay = fingerprint => _inputService?.Link?.KnowsRemotePlay(fingerprint) == true;
+            _viewModel.Settings.PeerWatchRequested += _watchWindows.Show;
+            Strings.CultureChanged += _watchWindows.RefreshText;
         }
 
         // ─────────────────────────────────────────────

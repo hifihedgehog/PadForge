@@ -505,10 +505,12 @@ namespace PadForge.Tests
             showing.Stream.Input = typed;
             var input = watching.Watch.Input;
             input.Motion(0, 0, MediaClock.Now);                        // where the mouse's totals stand
+            // The capture ends at 63 events that nobody answered. On a busy PC the answers to two batches can come late.
+            int Unheard() => ((ICollection)Field(input, "_unheard")).Count;
             for (int i = 1; i <= 600; i++)
             {
                 Assert.True(input.Event(new PlayInputEvent(PlayInputKind.Character, false, (ushort)i, 0), i * 3, 0, MediaClock.Now));
-                if (i % 30 == 0) Assert.True(await WaitUntil(() => typed.Count == i, 5000), typed.Count + " of " + i);
+                if (i % 30 == 0) Assert.True(await WaitUntil(() => typed.Count == i && Unheard() == 0, 5000), $"{typed.Count} of {i}, {Unheard()} not answered");
             }
             Assert.Equal(Enumerable.Range(1, 600).Select(i => ((ushort)i, i * 3)), typed.Events);
             int from = watching.Count;

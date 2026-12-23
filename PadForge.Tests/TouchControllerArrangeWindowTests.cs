@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -44,6 +43,20 @@ namespace PadForge.Tests
 
         [DllImport("user32.dll")]
         private static extern bool GetWindowRect(IntPtr hwnd, out WindowRect rect);
+
+        [DllImport("kernel32.dll")]
+        private static extern IntPtr GetCurrentThread();
+
+        [DllImport("kernel32.dll")]
+        private static extern bool GetThreadTimes(IntPtr thread, out long creation, out long exit, out long kernel, out long user);
+
+        /// <summary>This thread's processor time so far, in
+        /// milliseconds.</summary>
+        private static double ProcessorTime()
+        {
+            Assert.True(GetThreadTimes(GetCurrentThread(), out _, out _, out long kernel, out long user));
+            return (kernel + user) / 10_000.0;
+        }
 
         internal static readonly TouchControllerDisplay Display = new("", 0, 0, 1920, 1080);
 
@@ -261,7 +274,8 @@ namespace PadForge.Tests
         /// by 2160 one. A move is timed with the window's layout and its
         /// render pass, which hands the frame to WPF's render thread. What
         /// that thread then takes to put the frame on the screen is not in
-        /// the time.</summary>
+        /// the time. It is the window thread's processor time, so the time
+        /// other programs keep it waiting does not count.</summary>
         [Theory]
         [InlineData(1920, 1080, TouchControllerControlKinds.Button)]
         [InlineData(1920, 1080, TouchControllerControlKinds.Stick)]
@@ -284,13 +298,13 @@ namespace PadForge.Tests
                 Assert.Equal(drawn + 1, window.Drawings);
                 Assert.Equal(i, s.Picked);
                 const int moves = 60;
-                var clock = Stopwatch.StartNew();
+                double before = ProcessorTime();
                 for (int k = 1; k <= moves; k++)
                 {
                     window.PointerMove(TouchControllerArrangeWindow.MousePointer, new Point(at.X + k * 5, at.Y - k));
                     window.Dispatcher.Invoke(DispatcherPriority.Render, new Action(() => { }));
                 }
-                clock.Stop();
+                double perMove = (ProcessorTime() - before) / moves;
                 Assert.Equal(drawn + 1 + moves, window.Drawings);
                 Assert.True(window.Tools.Opacity < 1 && !window.Tools.IsHitTestVisible, "the panel stays in the way of a drag");
                 window.PointerUp(TouchControllerArrangeWindow.MousePointer);
@@ -301,8 +315,7 @@ namespace PadForge.Tests
                 Assert.True(to.X > from.X + 200);
                 var image = window.ControlImages[i];
                 Assert.True(Canvas.GetLeft(image) <= to.X && Canvas.GetLeft(image) + image.Width >= to.Right, "the drawing stayed behind its control");
-                double perMove = clock.Elapsed.TotalMilliseconds / moves;
-                string line = $"a drag's move of the {kind}, drawn again with the window's layout and render pass: {perMove:F3} ms on this PC, {width}x{height}, the full gamepad";
+                string line = $"a drag's move of the {kind}, drawn again with the window's layout and render pass: {perMove:F3} ms of processor time on this PC, {width}x{height}, the full gamepad";
                 _out.WriteLine(line);
                 System.IO.File.WriteAllText(System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"PadForgeTouchControllerArrangeBench-{width}-{kind}.txt"), line);
                 Assert.True(perMove < 16, line);

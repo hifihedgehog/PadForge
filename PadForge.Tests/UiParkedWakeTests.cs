@@ -170,7 +170,9 @@ namespace PadForge.Tests
         [Fact]
         public void The_radial_menu_takes_the_full_rate_on_its_wake() => RunSta(b =>
         {
-            Set(b.Engine, "_activeMenuOverlay", new InputManager.MenuOverlayState { StampMs = PadForge.Engine.Menus.MenuClock.NowMs });
+            // Stamped ahead: a menu counts as open for a quarter second, and a
+            // busy PC can take longer to reach the pass.
+            Set(b.Engine, "_activeMenuOverlay", new InputManager.MenuOverlayState { StampMs = PadForge.Engine.Menus.MenuClock.NowMs + 60_000 });
             Assert.True(b.Service.UiTimerParked);
             UiWake.Request();
             b.Pump();

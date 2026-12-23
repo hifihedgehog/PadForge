@@ -200,16 +200,16 @@ namespace PadForge.Tests
             viewer.Hears(10);
             var former = ears[0];
             long at = MediaClock.Now;
-            int reads = former.Reads;
             former.IsChanged = true;
             Until(() => former.Closed);
             Assert.InRange((MediaClock.Now - at) / Millisecond, 180, 5000);
-            Assert.True(former.Reads - reads > 5);
             viewer.Hears(viewer.Heard.Count + 20);
             Assert.Equal(2, ears.Count);
             sound.Listen(viewer.Sender, false);
             Until(() => ears[1].Closed);
             AssertSteady(viewer);
+            // No silence between the two.
+            Assert.All(viewer.Loudness().Skip(2), l => Assert.InRange(l, 0.2, 0.4));
         }
 
         /// <summary>An output that is unplugged cuts off its capture. Another

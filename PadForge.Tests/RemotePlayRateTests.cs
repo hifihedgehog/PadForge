@@ -90,15 +90,65 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>Three lost packets of sound, or a way that stops for a
+        /// moment, say nothing about what a picture would find there.</summary>
+        [Theory]
+        [InlineData(0.03, 0.0)]
+        [InlineData(0.0, 0.2)]
+        public void ALittleTroubleUnderAStillScreen_ChangesNothing(double lost, double stopped)
+        {
+            foreach (var net in Runs(20, seed => new Net(seed)
+            {
+                Mbit = _ => 100, TripMs = 4, Still = t => t is > 8 and < 14,
+                Loss = t => t >= 10 && t < 10 + lost ? 1 : 0, Stop = (10, 10 + stopped),
+            }))
+                Assert.InRange(net.Rate(14, 14.5), 19, 20.1);
+        }
+
+        /// <summary>After ten minutes in which nothing was sent the clocks of
+        /// the two PCs are 60 ms further apart. That is no queue.</summary>
+        [Fact]
+        public void ALongRest_IsNoQueue()
+        {
+            foreach (var net in Runs(620, seed => new Net(seed) { Mbit = _ => 100, TripMs = 4, Sound = false, Drift = 1e-4, Still = t => t is > 10 and < 610 }))
+                Assert.InRange(net.Rate(610, 612), 19, 20.1);
+        }
+
         /// <summary>Wi-Fi lets some pictures wait and loses a packet now and
         /// then. Neither is a full network.</summary>
         [Fact]
         public void AWirelessNetwork_KeepsTheRate()
         {
-            foreach (var net in Runs(30, seed => new Net(seed) { Mbit = _ => 60, TripMs = 4, WaveMs = 5, Loss = 0.01 }))
+            foreach (var net in Runs(30, seed => new Net(seed) { Mbit = _ => 60, TripMs = 4, WaveMs = 5, Loss = _ => 0.01 }))
             {
                 Assert.InRange(net.Rate(3, 30), 17, 20.1);
                 Assert.InRange(net.LongestMs, 0, 120);
+            }
+        }
+
+        /// <summary>A poor radio link loses one packet in ten, whatever is
+        /// sent. A lower rate would not help it, and what was lost goes
+        /// again.</summary>
+        [Theory]
+        [InlineData(0.08)]
+        [InlineData(0.12)]
+        public void LossThatIsNotFromTheRate_LeavesIt(double loss)
+        {
+            foreach (var net in Runs(30, seed => new Net(seed) { Mbit = _ => 100, TripMs = 4, Loss = _ => loss }))
+                Assert.InRange(net.Rate(10, 30), 15, 20.1);
+        }
+
+        /// <summary>A network with hardly a buffer loses what is too much, and
+        /// no queue ever shows. That loss is from the rate, so the rate stays
+        /// below what the network carries.</summary>
+        [Fact]
+        public void ANetworkWithoutABuffer_IsNotFlooded()
+        {
+            foreach (var net in Runs(30, seed => new Net(seed) { Mbit = _ => 10, TripMs = 40, Buffer = 12 * 1024 }))
+            {
+                Assert.InRange(net.Rate(5, 30), 7.5, 9);
+                Assert.InRange(net.Dropped, 1, 1000);
+                Assert.InRange(Net.Share(net.WholeMs, 0.5), 0, 30);
             }
         }
 
@@ -189,7 +239,13 @@ namespace PadForge.Tests
 
             // The network, by second where it changes.
             public Func<double, double> Mbit = _ => 940;
-            public double TripMs = 1, WaveMs, Loss;
+            public double TripMs = 1, WaveMs;
+            /// <summary>The share of the packets that is lost.</summary>
+            public Func<double, double> Loss = _ => 0;
+            /// <summary>What leaves between these seconds arrives at the second one.</summary>
+            public (double From, double To) Stop;
+            /// <summary>How much faster the viewer's clock runs, as a share.</summary>
+            public double Drift;
             public int Buffer = 1024 * 1024;
             // The picture.
             public Func<double, bool> Still = _ => false;
@@ -321,13 +377,14 @@ namespace PadForge.Tests
                     QueueMs.Add((_link - _nic) / (double)Ms);
                 }
                 else Dropped++;
-                if (!fits || _random.NextDouble() < Loss)
+                if (!fits || _random.NextDouble() < Loss(Now))
                 {
                     // The viewer sees the gap when the next packet is there, and asks.
                     if (index >= 0) At(Math.Max(_last, _now) + (long)((TripMs + 1) * Ms), () => Send(index, true));
                     return;
                 }
                 _last = Math.Max(_last, _link + (long)(TripMs / 2 * Ms) + _wave);
+                if (Now >= Stop.From && Now < Stop.To) _last = Math.Max(_last, (long)((Stop.To + 1) * Second));
                 At(_last, () =>
                 {
                     _arrived[number] = _now;
@@ -344,7 +401,7 @@ namespace PadForge.Tests
                 {
                     bool came = _arrived.Remove(_next, out long time);
                     if (came) left--;
-                    list.Add(new(_next, came, (uint)(time / 2500 + 1_000_000)));
+                    list.Add(new(_next, came, (uint)((long)(time * (1 + Drift)) / 2500 + 1_000_000)));
                 }
                 At(_now + (long)(TripMs / 2 * Ms), () => _rate.OnArrivals(list, _now));
             }

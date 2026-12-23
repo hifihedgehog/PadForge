@@ -327,6 +327,19 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>Around the world a repair takes longer than a quarter of a second. It is waited for, and a second one too.</summary>
+        [Theory]
+        [InlineData(260)]
+        [InlineData(400)]
+        public void OnALongWay_ALostPacketIsWaitedFor(int trip)
+        {
+            foreach (var net in Runs(12, seed => new Net(seed) { Trip = trip * Ms, Loss = 0.001 }))
+            {
+                Assert.Equal((0, 0), (net.Missed(3 * trip * Ms), net.KeyFramesWanted));
+                Assert.InRange(net.Receiver.Numbers.Repaired, 5, int.MaxValue);
+            }
+        }
+
         /// <summary>It stands still for longer. The picture goes on with a new key frame, one trip and one picture after the way is back.</summary>
         [Theory]
         [InlineData(400)]

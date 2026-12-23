@@ -39,8 +39,13 @@ public sealed class RateControl
     private double _speed;
     // The last fall. Capacity is what the network carried then, or 0 once it has carried more.
     private long _fallTime, _lastFall = long.MinValue / 2, _tryAgain, _patience = PatienceLeast;
-    private double _capacity, _known, _queueAtFall, _rateAtFall;
+    private double _capacity, _known, _queueAtFall, _rateAtFall, _lossAtFall;
     private int _over;
+    // A fall for lost packets alone is on trial: from when on its packets count, or 0, how many there were and how many of them got lost.
+    private long _trialFrom, _lastLoss = long.MinValue / 2;
+    private int _trialPackets, _trialLost;
+    // The share this network loses whatever is sent.
+    private double _lossHere;
     // Packets that went for the second time.
     private double _again;
     private long _againTime;
@@ -116,6 +121,7 @@ public sealed class RateControl
                 if (s.Bytes == 0 || s.Sequence != a.Sequence) continue;
                 step.Packets++;
                 step.Bytes += s.Bytes;
+                if (_trialFrom != 0 && s.Time > _trialFrom) { _trialPackets++; if (!a.Received) _trialLost++; }
                 if (!a.Received) { step.Lost++; continue; }
                 step.BytesArrived += s.Bytes;
                 int delay = (int)(a.Time - (uint)(s.Time / 2500));           // two clocks: only its changes mean something
@@ -155,16 +161,30 @@ public sealed class RateControl
             double arrived = Sum(sudden ? 2 : 4).Arrived;
             var (_, sent, loss) = Sum(4);
             _over = queue > _limit ? _over + 1 : 0;
-            if (_over >= 2 || sudden || loss > 0.10) Fall(queue, arrived, sent, loss, now);
+            bool full = _over >= 2 || sudden;
+            if (full) _trialFrom = 0;
+            else if (_trialFrom != 0 && now - _trialFrom > 300 * MediaClock.Millisecond && _trialPackets >= 100) Judge(now);
+            if (full || loss > _lossHere + 0.10) Fall(full, queue, arrived, sent, loss, now);
             else Rise(queue, sent, loss, since, now);
         }
     }
 
     /// <summary>The rate goes just below what the network carried, and lower while a long queue drains.</summary>
-    private void Fall(double queue, double arrived, double sent, double loss, long now)
+    /// <param name="full">Whether a queue stands. Otherwise packets got lost.</param>
+    private void Fall(bool full, double queue, double arrived, double sent, double loss, long now)
     {
         bool whole = loss < 0.02, carried = arrived > 0.9 * sent;
-        if (whole && carried && sent < 0.7 * _rate) return;                  // a still picture fills no queue: this one is not from here
+        if (sent < 0.7 * _rate)
+        {
+            // A still picture sends less than it may and fills no queue. One that stands is not from here.
+            if (whole && (carried || _over < 2)) return;
+            if (!full)
+            {
+                // Its losses say little about the rate, so that gives way slowly (pion-interceptor pkg/gcc/loss_based_bwe.go).
+                if (now - _lastLoss > 300 * MediaClock.Millisecond) (_lastLoss, _rate) = (now, Math.Max(_least, _rate * (1 - loss / 2)));
+                return;
+            }
+        }
         double lower = arrived * Math.Clamp(1 - queue / 400, 0.5, 0.9);
         if (now - _lastFall > 400 * MediaClock.Millisecond)
         {
@@ -173,13 +193,15 @@ public sealed class RateControl
             (_fallTime, _queueAtFall, _rateAtFall) = (now, queue, _rate);
             _known = _capacity = arrived;
             _rate = Math.Min(_rate, lower);
+            if (!full) Try(loss, now);
         }
-        else if (now - _fallTime < 200 * MediaClock.Millisecond || !carried)
+        else if (now - _fallTime < 200 * MediaClock.Millisecond || full && !carried)
         {
             // What was under way still arrives, or this is still more than the network carries.
             _queueAtFall = Math.Max(_queueAtFall, queue);
             _known = _capacity = Math.Min(_capacity, arrived);
             _rate = Math.Min(_rate, lower);
+            if (!full) Try(Math.Max(_lossAtFall, loss), now);
         }
         else if (whole && now - _fallTime > 700 * MediaClock.Millisecond && queue > _queueAtFall - 20)
         {
@@ -191,6 +213,26 @@ public sealed class RateControl
         _lastFall = now;
         _tryAgain = now + _patience;
         _rate = Math.Clamp(_rate, _least, _most);
+    }
+
+    /// <summary>The rate fell because this share got lost. The packets that leave from now on show whether that helps.</summary>
+    private void Try(double loss, long now)
+        => (_lossAtFall, _trialFrom, _trialPackets, _trialLost) = (loss, now + 50 * MediaClock.Millisecond, 0, 0);
+
+    /// <summary>
+    /// Packets got lost and no queue stood. Either a short buffer on the way
+    /// ran over, which a lower rate ends, or a radio link loses them whatever
+    /// is sent. When as many got lost since, the rate goes back to where it
+    /// was, and this share counts no more.
+    /// </summary>
+    private void Judge(long now)
+    {
+        double loss = _trialLost / (double)_trialPackets;
+        _trialFrom = 0;
+        _lastFall = now - MediaClock.Second;                                 // the next one is a new one
+        if (loss < _lossAtFall / 2 || loss > 0.15) return;
+        (_lossHere, _capacity) = (loss, 0);
+        _rate = Math.Max(_rate, _rateAtFall);
     }
 
     /// <summary>
@@ -205,25 +247,37 @@ public sealed class RateControl
             if (now - _lastFall < MediaClock.Second) _rate = Math.Max(_rate, 0.9 * _capacity);       // drained
             _limit -= (_limit - QueueLeast) * 0.2 * since;
         }
-        if (loss <= 0.05 && sent > 0.7 * _rate)                              // a still picture proves nothing
+        if (sent > 0.7 * _rate)                                              // a still picture proves nothing
         {
-            if (_capacity == 0 || _rate < 0.89 * _capacity) _rate *= 1 + since;
-            else if (now >= _tryAgain) _rate *= 1 + (_patience > PatienceLeast ? 0.15 : 1) * since;
-            if (_rate > 1.15 * _capacity) _capacity = 0;
+            if (loss < _lossHere / 2) _lossHere -= _lossHere * 0.2 * since;  // it loses less than it did
+            if (loss <= _lossHere + 0.05)
+            {
+                if (_capacity == 0 || _rate < 0.89 * _capacity) _rate *= 1 + since;
+                else if (now >= _tryAgain) _rate *= 1 + (_patience > PatienceLeast ? 0.15 : 1) * since;
+                if (_rate > 1.15 * _capacity) _capacity = 0;
+            }
         }
         _rate = Math.Clamp(_rate, _least, _most);
     }
 
-    /// <summary>The least travel time of the last 10 to 20 s. It moves along with the drift of the two clocks.</summary>
+    /// <summary>
+    /// The least travel time of the last 10 to 20 s. It moves along with the
+    /// drift of the two clocks, and starts anew after a rest in which they
+    /// drifted unseen.
+    /// </summary>
     private void Base(int delay, long now)
     {
         if (!_runs && _delays.Count == 1) { _base = _baseBefore = _baseNew = delay; _baseTurn = now; }
-        if (now - _baseTurn > BaseWindow) { _baseBefore = _baseNew; _baseNew = delay; _baseTurn = now; }
+        if (now - _baseTurn > BaseWindow)
+        {
+            _baseBefore = now - _baseTurn > 2 * BaseWindow ? delay : _baseNew;
+            (_baseNew, _baseTurn) = (delay, now);
+        }
         if (delay - _baseNew < 0) _baseNew = delay;
         _base = _baseNew - _baseBefore < 0 ? _baseNew : _baseBefore;
     }
 
-    /// <summary>Over the last steps: bits per second that arrived, that left, and the lost share.</summary>
+    /// <summary>Over the last steps: bits per second that arrived, that left, and the lost share. Fewer than five lost packets prove nothing.</summary>
     private (double Arrived, double Sent, double Loss) Sum(int steps)
     {
         double left = 0, arrived = 0; int bytes = 0, got = 0, packets = 0, lost = 0;
@@ -232,7 +286,7 @@ public sealed class RateControl
             ref var s = ref _steps[_stepAt - i & 3];
             left += s.Left; arrived += s.Arrived; bytes += s.Bytes; got += s.BytesArrived; packets += s.Packets; lost += s.Lost;
         }
-        return (got * 8000.0 / Math.Max(arrived, 1), bytes * 8000.0 / Math.Max(left, 1), packets >= 20 ? lost / (double)packets : 0);
+        return (got * 8000.0 / Math.Max(arrived, 1), bytes * 8000.0 / Math.Max(left, 1), lost >= 5 ? lost / (double)packets : 0);
     }
 
     /// <summary>Bytes that went for the second time lately, the older ones counting less.</summary>

@@ -30,8 +30,12 @@ internal sealed class StreamReceiver
     /// <summary>A round trip nobody has measured yet (libwebrtc's nack_requester.cc begins with 100 ms).</summary>
     private const long UnknownTrip = 50 * MediaClock.Millisecond;
     private const long LeastPatience = 5 * MediaClock.Millisecond;
-    /// <summary>A packet that is missing for so long is given up. The pictures after it build on it, so none is shown before a key frame.</summary>
-    private const long GiveUpAfter = 250 * MediaClock.Millisecond;
+    /// <summary>
+    /// A packet that is missing for so long is given up. The pictures after it
+    /// build on it, so none is shown before a key frame, which takes a round
+    /// trip too. On a long way the packet has time to come twice.
+    /// </summary>
+    private long GiveUpAfter => Math.Max(250 * MediaClock.Millisecond, 2 * Patience);
     /// <summary>The sender takes two requests within this time for one.</summary>
     private const long KeyFrameInterval = 300 * MediaClock.Millisecond;
     /// <summary>A browser sends its arrival list every 50 to 250 ms (libwebrtc transport_sequence_number_feedback_generator.cc).</summary>

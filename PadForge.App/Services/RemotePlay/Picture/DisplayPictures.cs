@@ -69,7 +69,7 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>Draws on <see cref="Gpu"/>.</summary>
         public PictureWork Work { get; private set; }
 
-        public bool HasPicture => _picture != 0;
+        public bool HasPicture => _picture != 0 && !Gpu.Ended;
 
         /// <summary>Counts how often a capture was begun, or tried. Each time
         /// the displays may be others than before.</summary>
@@ -83,6 +83,11 @@ namespace PadForge.Services.RemotePlay.Picture
         /// security prompt or the lock screen, or 0.</summary>
         public long Held { get; private set; }
 
+        /// <summary>Since when a display that is there has not given a picture,
+        /// for any other reason, or 0. Its capture does not open, or nothing comes
+        /// of it.</summary>
+        public long Unread { get; private set; }
+
         /// <summary>The picture's size as the user sees the display.</summary>
         public int Width => (int)(_turn is 2 or 4 ? _height : _width);
         public int Height => (int)(_turn is 2 or 4 ? _width : _height);
@@ -95,20 +100,22 @@ namespace PadForge.Services.RemotePlay.Picture
         /// or the pointer is another one now.</summary>
         public bool Look(int millis)
         {
-            if (_capture == null && !Open())
-            {
-                Thread.Sleep(millis);
-                return false;
-            }
-            var came = _capture.Look(millis, this);
+            // The capture goes on with its own device when the driver has ended only the one that encodes.
+            if (Gpu is { Ended: true }) End();
+            var came = ScreenGrabResult.NoChange;
+            if (_capture == null && !Open()) Thread.Sleep(millis);
+            else came = _capture.Look(millis, this);
             if (came == ScreenGrabResult.Lost) End();
+            Unread = _capture != null && HasPicture || (Bare | Held) != 0 ? 0 : Unread == 0 ? MediaClock.Now : Unread;
             return came == ScreenGrabResult.Frame;
         }
 
         private void End()
         {
-            _capture?.Dispose();
+            var capture = _capture;
             _capture = null;
+            try { capture?.Dispose(); }
+            catch (Exception e) { SdlDiagLog.WriteLine("REMOTE PLAY picture: " + e.Message); }
         }
 
         /// <summary>Lets go of the display until the next look, and keeps the
@@ -119,6 +126,7 @@ namespace PadForge.Services.RemotePlay.Picture
             End();
             DropSmall();
             Reads(null, 0);
+            Unread = 0;
         }
 
         private bool Open()
@@ -133,7 +141,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 FindOutput(_display, out adapter, out output, out var info, out factory);
                 Bare = 0;
                 Reads(info.Name, now);
-                if (Gpu == null || Gpu.Ended || _reader.Ended || Gpu.Luid != StreamGpu.LuidOf(adapter))
+                if (Work == null || Gpu.Ended || _reader.Ended || Gpu.Luid != StreamGpu.LuidOf(adapter))
                 {
                     Drop();
                     Gpu = new StreamGpu(adapter);

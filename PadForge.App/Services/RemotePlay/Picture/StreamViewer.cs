@@ -4,6 +4,14 @@ using static PadForge.Common.Input.ScreenColor.ScreenDxgi;
 
 namespace PadForge.Services.RemotePlay.Picture
 {
+    /// <summary>Opens an encoder.</summary>
+    /// <param name="gpu">The encoder's own share of the device. It goes with the
+    /// encoder, also when this fails.</param>
+    /// <param name="processor">Windows' own encoder, which works on the
+    /// processor, in place of the graphics card's.</param>
+    /// <exception cref="NotSupportedException">The card has none.</exception>
+    internal delegate IPictureEncoder EncoderMaker(StreamGpu gpu, EncoderPlan plan, int rate, bool processor, EncodedPicture output);
+
     /// <summary>
     /// One viewer of one display: an encoder of its own, at its own size and
     /// pace. What the network and the user say goes in as flags. The display's
@@ -16,6 +24,10 @@ namespace PadForge.Services.RemotePlay.Picture
         private const int MostTroubles = 3;
         private const long TroubleLife = 60 * MediaClock.Second;
 
+        /// <summary>The card's encoder is tried again that long after the viewer
+        /// left it, and each time it is left again after twice as long.</summary>
+        internal const long FirstAway = 60 * MediaClock.Second;
+
         /// <summary>A key frame that is asked for comes at once or with one of
         /// the next pictures. A viewer that waits for one shows nothing
         /// new.</summary>
@@ -27,7 +39,10 @@ namespace PadForge.Services.RemotePlay.Picture
         {
             /// <summary>The device it was opened for.</summary>
             public StreamGpu On;
+            public bool OnProcessor;
             public IPictureEncoder Encoder;
+            /// <summary>Why it did not open, or null.</summary>
+            public Exception Refused;
             /// <summary>The picture at the viewer's size, before it becomes
             /// NV12.</summary>
             public nint Picture;
@@ -45,6 +60,7 @@ namespace PadForge.Services.RemotePlay.Picture
 
         private readonly MediaSender _sender;
         private readonly string _profile;
+        private readonly EncoderMaker _open;
         private readonly PicturePace _pace = new();
         private readonly PictureLines _lines = new();
         private readonly Queue<long> _troubles = new();
@@ -54,17 +70,22 @@ namespace PadForge.Services.RemotePlay.Picture
         private int _wantsWhole, _wishes;
         private Task<Encoding> _opening;
         private long _openAt, _lastTime, _nextLines;
-        /// <summary>The device whose card has no encoder for this viewer, so
-        /// the processor encodes.</summary>
-        private StreamGpu _without;
+        /// <summary>The device whose card this viewer has left for the
+        /// processor, for how long, and when it tries the card again.</summary>
+        private StreamGpu _left;
+        private long _away, _tryAt;
 
         /// <param name="profile">The first four digits of the H.264 profile the
         /// viewer takes.</param>
-        public StreamViewer(MediaSender sender, string profile, StreamWish wish)
+        /// <param name="open">Test seam: what opens its encoders.</param>
+        public StreamViewer(MediaSender sender, string profile, StreamWish wish, EncoderMaker open = null)
         {
-            (_sender, _profile) = (sender, profile);
+            (_sender, _profile, _open) = (sender, profile, open ?? Open);
             Wish = wish;
         }
+
+        private static IPictureEncoder Open(StreamGpu gpu, EncoderPlan plan, int rate, bool processor, EncodedPicture output)
+            => processor ? new SoftwareEncoder(gpu, plan, rate, output) : new HardwareEncoder(gpu, plan, rate, output);
 
         // ─────────────────────────────────────────────
         //  From any thread
@@ -146,7 +167,7 @@ namespace PadForge.Services.RemotePlay.Picture
             long now = MediaClock.Now, looks = change + Volatile.Read(ref _wishes);
             Prepare(pictures, now);
             var e = _encoding;
-            if (e == null || e.On != pictures.Gpu || now < Need(change)) return;
+            if (e == null || now < Need(change)) return;
             int fps = e.Encoder.Plan.Fps;
             // A picture that would only stand behind the last one is not made. The next one has more to show.
             long waits = (long)(_sender.Waiting * MediaClock.Second) - MediaClock.Second / fps;
@@ -165,18 +186,13 @@ namespace PadForge.Services.RemotePlay.Picture
             pictures.Gpu.Flush();
 
             long number = e.Number + 1;
-            bool whole = Interlocked.Exchange(ref _wantsWhole, 0) != 0 || number == 1;
+            bool whole = Interlocked.Exchange(ref _wantsWhole, 0) != 0;
             // The moment the change was on the PC's screen. A repeat, and a picture that has stood there for longer, count from now.
             long time = pictures.Time > now - PicturePace.Quiet ? pictures.Time : now;
             _lastTime = Math.Max(time, _lastTime + MediaClock.Millisecond);
             e.Given[number % e.Given.Length] = (_lastTime, rate / (double)fps);
             if (whole && number > 1 && e.WholeAsked == 0) Volatile.Write(ref e.WholeAsked, number);
-            if (!e.Encoder.Submit(number, whole && number > 1, _pace.IsNew(looks), now))
-            {
-                if (whole) Volatile.Write(ref _wantsWhole, 1);
-                _pace.Wait(now + MediaClock.Millisecond);
-                return;
-            }
+            e.Encoder.Submit(number, whole && number > 1, _pace.IsNew(looks), now);
             (e.Number, e.LastGiven) = (number, now);
             _pace.Went(number, looks, whole, fps, now);
         }
@@ -186,51 +202,58 @@ namespace PadForge.Services.RemotePlay.Picture
         /// does it, and the present one goes on meanwhile.</summary>
         private void Prepare(DisplayPictures pictures, long now)
         {
+            if (_encoding is { } former && former.On != pictures.Gpu) Let(pictures);
             if (_opening is { IsCompleted: true } done)
             {
                 _opening = null;
-                if (!done.IsCompletedSuccessfully)
-                {
-                    // The card lets a program have so many encoders. This viewer's own may be the one too many. Without
-                    // one of its own the card has none for it.
-                    bool own = _encoding != null;
-                    Let(pictures);
-                    Trouble(done.Exception.InnerException.Message, pictures.Gpu, !own, now);
-                }
-                else if (done.Result.On != pictures.Gpu) done.Result.Encoder.Dispose();
-                else
-                {
-                    Let(pictures);
-                    var plan = done.Result.Encoder.Plan;
-                    done.Result.Picture = pictures.Gpu.Texture(plan.Width, plan.Height, FORMAT_B8G8R8A8_UNORM, StreamGpu.ShaderDraws | StreamGpu.ShaderReads);
-                    _encoding = done.Result;
-                }
+                Take(done.Result, pictures, now);
             }
-            if ((_encoding?.Encoder.Fault ?? _encoding?.Fault) is { } fault)
-            {
-                Let(pictures);
-                Trouble(fault, pictures.Gpu, false, now);
-            }
+            if ((_encoding?.Encoder.Fault ?? _encoding?.Fault) is { } fault) Trouble(fault, pictures, now);
             if (_opening != null || now < _openAt) return;
-            var wanted = Plan(pictures, now);
-            if (_encoding is { } e && e.On == pictures.Gpu && e.Encoder.Plan == wanted) return;
+            bool processor = OnProcessor(pictures.Gpu, now);
+            var wanted = Plan(pictures, processor, now);
+            if (_encoding is { } e && e.OnProcessor == processor && e.Encoder.Plan == wanted) return;
 
-            var made = new Encoding { On = pictures.Gpu };
+            var made = new Encoding { On = pictures.Gpu, OnProcessor = processor };
             var share = pictures.Gpu.Share();
             int rate = _sender.Rate.Target;
-            bool processor = _without == pictures.Gpu;
             _opening = Task.Run(() =>
             {
-                EncodedPicture output = (bytes, number) => CameOut(made, bytes, number);
-                made.Encoder = processor ? new SoftwareEncoder(share, wanted, rate, output) : new HardwareEncoder(share, wanted, rate, output);
+                try { made.Encoder = _open(share, wanted, rate, processor, (bytes, number) => CameOut(made, bytes, number)); }
+                catch (Exception e) { made.Refused = e; }
                 return made;
             });
         }
 
-        private EncoderPlan Plan(DisplayPictures pictures, long now)
+        /// <summary>Goes on with an encoder that was opened, or without one that
+        /// was not.</summary>
+        private void Take(Encoding made, DisplayPictures pictures, long now)
+        {
+            // The display has another device by now, and this says nothing about that one.
+            if (made.On != pictures.Gpu) made.Encoder?.Dispose();
+            else if (made.Refused == null)
+            {
+                Let(pictures);
+                _encoding = made; // before its picture, so that it is let go of when the card has no room for that
+                var plan = made.Encoder.Plan;
+                made.Picture = pictures.Gpu.Texture(plan.Width, plan.Height, FORMAT_B8G8R8A8_UNORM, StreamGpu.ShaderDraws | StreamGpu.ShaderReads);
+                // It starts with a whole picture, also of a screen that stands still.
+                Volatile.Write(ref _wantsWhole, 1);
+            }
+            else if (!made.OnProcessor && (made.Refused is NotSupportedException || _encoding is { OnProcessor: true }))
+            {
+                SdlDiagLog.WriteLine("REMOTE PLAY encoder: " + made.Refused.Message);
+                LeaveCard(pictures.Gpu, made.Refused is NotSupportedException, now);
+            }
+            else Trouble(made.Refused.Message, pictures, now);
+        }
+
+        private bool OnProcessor(StreamGpu gpu, long now) => _left == gpu && now < _tryAt;
+
+        private EncoderPlan Plan(DisplayPictures pictures, bool processor, long now)
         {
             var wish = _wish;
-            var limits = _without == pictures.Gpu ? QualityLimits.OnProcessor(wish.Quality) : QualityLimits.Of(wish.Quality);
+            var limits = processor ? QualityLimits.OnProcessor(wish.Quality) : QualityLimits.Of(wish.Quality);
             int fps = Math.Min(limits.Fps, wish.Fps);
             (int Width, int Height) Size(int lines) => PictureSize.Fit(pictures.Width, pictures.Height, wish, Math.Min(limits.Lines, lines));
             if (now >= _nextLines && _encoding is { } e)
@@ -243,25 +266,38 @@ namespace PadForge.Services.RemotePlay.Picture
             return new EncoderPlan(width, height, fps, limits.Rate, _profile);
         }
 
-        /// <param name="none">The card has no encoder for this viewer, so there
-        /// is nothing to try again.</param>
-        private void Trouble(string what, StreamGpu gpu, bool none, long now)
+        /// <summary>An encoder failed or did not open. The card lets a program
+        /// have so many of them, and the viewer's own may be the one too many, so
+        /// it goes too.</summary>
+        private void Trouble(string what, DisplayPictures pictures, long now)
         {
             SdlDiagLog.WriteLine("REMOTE PLAY encoder: " + what);
+            Let(pictures);
             _troubles.Enqueue(now);
             while (now - _troubles.Peek() > TroubleLife) _troubles.Dequeue();
-            if (_without != gpu && (none || _troubles.Count >= MostTroubles))
-            {
-                _without = gpu;
-                _troubles.Clear();
-            }
             _openAt = now + _troubles.Count * 100 * MediaClock.Millisecond;
             if (_troubles.Count < MostTroubles) return;
+            if (!OnProcessor(pictures.Gpu, now))
+            {
+                LeaveCard(pictures.Gpu, false, now);
+                return;
+            }
             End();
             Failed?.Invoke(RemotePlayEnd.Failed);
         }
 
-        /// <summary>Lets go of everything on the card.</summary>
+        /// <summary>The processor encodes for this viewer from now on. The card
+        /// is tried again later, because it may only have been full.</summary>
+        /// <param name="none">It has no encoder, so there is nothing to try
+        /// again.</param>
+        private void LeaveCard(StreamGpu gpu, bool none, long now)
+        {
+            _away = _left == gpu ? _away * 2 : FirstAway;
+            (_left, _tryAt, _openAt) = (gpu, none ? long.MaxValue : now + _away, now);
+            _troubles.Clear();
+        }
+
+        /// <summary>Lets go of its encoder.</summary>
         public void Let(DisplayPictures pictures)
         {
             if (_encoding is not { } e) return;
@@ -271,12 +307,13 @@ namespace PadForge.Services.RemotePlay.Picture
             e.Encoder.Dispose();
         }
 
-        /// <summary>The last call: it is off the display's list.</summary>
-        public void Leave(DisplayPictures pictures)
+        /// <summary>The same, and of one that is still being opened. For a viewer
+        /// that has ended, and for one whose page nobody sees: a card has only so
+        /// many encoders, and a phone can lie in the dark for hours.</summary>
+        public void LetAll(DisplayPictures pictures)
         {
-            _ended = true;
             Let(pictures);
-            _opening?.ContinueWith(t => t.Result.Encoder.Dispose(), TaskContinuationOptions.OnlyOnRanToCompletion);
+            _opening?.ContinueWith(t => t.Result.Encoder?.Dispose());
             _opening = null;
         }
 

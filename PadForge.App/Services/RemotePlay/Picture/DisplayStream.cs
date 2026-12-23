@@ -23,9 +23,10 @@ namespace PadForge.Services.RemotePlay.Picture
         private const int MostFailures = 3;
         private const long FailureLife = 10 * MediaClock.Second;
 
-        /// <summary>Without any display the stream ends after this long. A
-        /// change of the screen's mode, or of its cable, takes less.</summary>
-        private const long BareLife = 8 * MediaClock.Second;
+        /// <summary>Without any display, or with one that cannot be read, the
+        /// stream ends after this long. A change of the screen's mode, or of its
+        /// cable, takes less.</summary>
+        internal const long BareLife = 8 * MediaClock.Second;
 
         /// <summary>A change of the screen's mode is over by then. What still
         /// keeps the desktop from PadForge is a security prompt or the lock
@@ -96,10 +97,19 @@ namespace PadForge.Services.RemotePlay.Picture
         {
             lock (_gate)
             {
-                foreach (var viewer in _viewers) if (viewer.Ended) viewer.Leave(pictures);
-                _viewers.RemoveAll(v => v.Ended);
                 _now.Clear();
-                foreach (var viewer in _viewers) if (!viewer.Resting) _now.Add(viewer);
+                for (int i = 0; i < _viewers.Count; i++)
+                {
+                    var viewer = _viewers[i];
+                    // Asked once. Other threads end a viewer at any moment, and one that left the list unseen would keep its encoder.
+                    if (viewer.Ended) _viewers.RemoveAt(i--);
+                    else if (!viewer.Resting)
+                    {
+                        _now.Add(viewer);
+                        continue;
+                    }
+                    viewer.LetAll(pictures);
+                }
                 if (_viewers.Count == 0) return !(_over = true);
             }
             KeepAwake(_now.Count > 0);
@@ -119,7 +129,7 @@ namespace PadForge.Services.RemotePlay.Picture
             foreach (var viewer in _now)
             {
                 if (viewer.Starting) wait = Math.Min(wait, LookWhileStarting);
-                long need = viewer.Need(_change);
+                long need = pictures.HasPicture ? viewer.Need(_change) : long.MaxValue;
                 if (need < now + LongestLook * MediaClock.Millisecond)
                     wait = Math.Min(wait, (int)Math.Max(0, (need - now + MediaClock.Millisecond - 1) / MediaClock.Millisecond));
             }
@@ -130,6 +140,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 foreach (var viewer in _now) viewer.DisplaysChanged?.Invoke();
                 if (pictures.Bare != 0 && MediaClock.Now - pictures.Bare > BareLife) GiveUp(RemotePlayEnd.NoScreen);
             }
+            if (pictures.Unread != 0 && MediaClock.Now - pictures.Unread > BareLife) GiveUp(RemotePlayEnd.Failed);
             bool held = pictures.Held != 0 && MediaClock.Now - pictures.Held > HeldAfter;
             foreach (var viewer in _now)
             {

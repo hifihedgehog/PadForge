@@ -137,8 +137,13 @@ namespace PadForge.Services.RemotePlay
             // The former one ends first, so that no picture of its comes after the new one's key frame.
             _viewer?.End();
             _display = display;
-            _viewer = new StreamViewer(_sender, _profile, wish) { Resting = _resting };
-            _viewer.Failed = why => Failed?.Invoke(why);
+            var viewer = _viewer = new StreamViewer(_sender, _profile, wish) { Resting = _resting };
+            _viewer.Failed = why =>
+            {
+                // The device may have picked another display meanwhile.
+                lock (_gate) if (viewer != _viewer) return;
+                Failed?.Invoke(why);
+            };
             _viewer.Held = on => Held?.Invoke(on);
             _viewer.DisplaysChanged = () => { lock (_gate) Look(); };
             _sender.KeyFrameWanted = _viewer.WantWhole;

@@ -322,7 +322,7 @@ namespace PadForge.Tests
         //  From a pick to a viewer
         // ─────────────────────────────────────────────
 
-        private sealed class NoPath : IRtpPath
+        internal sealed class NoPath : IRtpPath
         {
             public int MaxPacket => 1200;
             public void SendRtp(byte[] packet, int length) { }
@@ -386,6 +386,8 @@ namespace PadForge.Tests
 
             instead.Held(true);
             Assert.True(held);
+            third.Failed(RemotePlayEnd.Failed);
+            Assert.Null(failed); // what becomes of a display the device has left is nothing to it
             instead.Failed(RemotePlayEnd.NoScreen);
             Assert.Equal(RemotePlayEnd.NoScreen, failed);
             stream.End();
@@ -663,22 +665,25 @@ namespace PadForge.Tests
 
         /// <summary>The drawing on Windows' software renderer, and its textures
         /// read back.</summary>
-        private sealed class Card : IDisposable
+        internal sealed class Card : IDisposable
         {
-            private readonly StreamGpu _gpu;
+            private readonly StreamGpu _gpu = Renderer();
             private readonly List<nint> _made = new();
             public readonly PictureWork Work;
 
-            public Card()
+            public Card() => Work = new PictureWork(_gpu.Device, _gpu.Context);
+
+            /// <summary>A device on that renderer.</summary>
+            public static StreamGpu Renderer()
             {
                 var factory4 = new Guid("1bc6ea02-ef36-464f-bf0c-21ca39e5168a");
                 var adapter1 = new Guid("29038f61-3839-4626-91fd-086879011a05");
                 Assert.Equal(0, CreateDXGIFactory1(in factory4, out nint factory));
                 Assert.Equal(0, Call<Find>(factory, 27)(factory, in adapter1, out nint adapter)); // IDXGIFactory4::EnumWarpAdapter
-                _gpu = new StreamGpu(adapter);
-                Work = new PictureWork(_gpu.Device, _gpu.Context);
+                var gpu = new StreamGpu(adapter);
                 Marshal.Release(adapter);
                 Marshal.Release(factory);
+                return gpu;
             }
 
             public ScreenDownscaler Downscaler() => new(_gpu.Device, _gpu.Context);

@@ -92,7 +92,7 @@ namespace PadForge.Services.RemotePlay.Picture
 
         private readonly nint _device, _context;
         private readonly List<nint> _made = new();
-        private readonly nint _quad, _scene, _shape, _luma, _chroma, _smooth, _settings, _over, _invert;
+        private readonly nint _turns, _quad, _scene, _shape, _luma, _chroma, _smooth, _settings, _over, _invert;
         private readonly Dictionary<nint, nint> _views = new();
         private readonly Dictionary<(nint Texture, uint Format), nint> _targets = new();
 
@@ -103,6 +103,7 @@ namespace PadForge.Services.RemotePlay.Picture
             {
                 const int CreateVertexShader = 12, CreatePixelShader = 15;
                 byte[][] code = s_compiled.Value;
+                _turns = Kept(Com.Query(context, StreamGpu.IID_ID3D11Multithread));
                 _quad = Shader(CreateVertexShader, code[0]);
                 _scene = Shader(CreatePixelShader, code[1]);
                 _shape = Shader(CreatePixelShader, code[2]);
@@ -212,6 +213,7 @@ namespace PadForge.Services.RemotePlay.Picture
             fixed (Settings* p = &settings)
                 ((delegate* unmanaged[Stdcall]<nint, nint, uint, void*, void*, uint, uint, void>)Slot(c, 48))(c, _settings, 0, null, p, 0, 0); // UpdateSubresource
             float* port = stackalloc float[6] { 0, 0, width, height, 0, 1 };
+            ((delegate* unmanaged[Stdcall]<nint, void>)Slot(_turns, 3))(_turns);                                   // Enter: an encoder's thread may use the same context
             ((delegate* unmanaged[Stdcall]<nint, uint, nint*, nint, void>)Slot(c, 33))(c, 1, &target, 0);          // OMSetRenderTargets
             ((delegate* unmanaged[Stdcall]<nint, uint, float*, void>)Slot(c, 44))(c, 1, port);                     // RSSetViewports
             ((delegate* unmanaged[Stdcall]<nint, uint, void>)Slot(c, 24))(c, 5);                                   // a triangle strip
@@ -226,6 +228,7 @@ namespace PadForge.Services.RemotePlay.Picture
             // Let go of both, so each can be the other in the next step.
             ((delegate* unmanaged[Stdcall]<nint, uint, uint, nint*, void>)Slot(c, 8))(c, 0, 1, &none);
             ((delegate* unmanaged[Stdcall]<nint, uint, nint*, nint, void>)Slot(c, 33))(c, 0, null, 0);
+            ((delegate* unmanaged[Stdcall]<nint, void>)Slot(_turns, 4))(_turns);                                   // Leave
         }
 
         /// <summary>The display's picture over all of the target.</summary>

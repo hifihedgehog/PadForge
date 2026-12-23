@@ -37,7 +37,7 @@ namespace PadForge.Services.RemotePlay.Picture
         /// (D3D11_RESOURCE_MISC_SHARED_KEYEDMUTEX).</summary>
         public const uint TakesTurns = 0x100;
 
-        private static readonly Guid IID_ID3D11Multithread = new("9B7E4E00-342C-4106-A19F-4F2704F689F0");
+        internal static readonly Guid IID_ID3D11Multithread = new("9B7E4E00-342C-4106-A19F-4F2704F689F0");
 
         private nint _device, _context;
 

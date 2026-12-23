@@ -288,7 +288,8 @@ namespace PadForge.Engine.Common
 
         /// <summary>Stamp carried in dwExtraInfo by every key and mouse event
         /// PadForge sends through SendInput as mapping or macro output (the
-        /// Keyboard + Mouse virtual controller and the macro emitters).
+        /// Keyboard + Mouse virtual controller and the macro emitters), and by
+        /// the one that turns a display on (<see cref="WakeDisplay"/>).
         /// Absolute cursor positioning uses SetCursorPos, outside this
         /// SendInput tagging path. It is no physical
         /// input, so the hooks pass it straight on: never consumed, never
@@ -406,7 +407,7 @@ namespace PadForge.Engine.Common
         {
             var input = new INPUT[1];
             input[0].type = INPUT_MOUSE;
-            input[0].mi = new MOUSEINPUT { dwFlags = MOUSEEVENTF_MOVE, dwExtraInfo = ReplayTag };
+            input[0].mi = new MOUSEINPUT { dwFlags = MOUSEEVENTF_MOVE, dwExtraInfo = OutputTag };
             SendInput(1, input, Marshal.SizeOf<INPUT>());
         }
 

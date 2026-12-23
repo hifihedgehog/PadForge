@@ -88,14 +88,13 @@ namespace PadForge.Services.RemotePlay.Picture
             return 0;
         }
 
-        public bool Submit(long number, bool key, bool fresh, long now)
+        public void Submit(long number, bool key, bool fresh, long now)
         {
             ((delegate* unmanaged[Stdcall]<nint, nint, nint, void>)Slot(_gpu.Context, 47))(_gpu.Context, _readable, _texture); // CopyResource
             _gpu.Flush();
             _picture = (number, key, fresh, now, _share);
             _busy = true;
             _wait.Wake();
-            return true;
         }
 
         public void SetRate(int rate) => _share = Math.Min(rate, Plan.MostRate) / 8.0 / Plan.Fps;

@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using PadForge.Common.Input.ScreenColor;
+using PadForge.Engine;
 using PadForge.Engine.RemotePlay.Media;
 using Windows.Foundation.Metadata;
 using Windows.Graphics;
@@ -172,15 +173,23 @@ namespace PadForge.Services.RemotePlay.Picture
             lock (_gate)
             {
                 _over = true;
-                _newest?.Dispose();
+                Close(_newest);
                 _newest = null;
             }
-            _session?.Dispose();
-            _pool?.Dispose();
-            _device?.Dispose();
+            Close(_session);
+            Close(_pool);
+            Close(_device);
             _came.Dispose();
             Release(ref _output);
             Release(ref _factory);
+        }
+
+        /// <summary>A display or a driver that has gone can make one of these
+        /// fail, and the others have to go all the same.</summary>
+        private static void Close(IDisposable part)
+        {
+            try { part?.Dispose(); }
+            catch (Exception e) { SdlDiagLog.WriteLine("REMOTE PLAY picture: " + e.Message); }
         }
 
         /// <summary>False while a security prompt or the lock screen has the

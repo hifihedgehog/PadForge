@@ -185,7 +185,8 @@
         hangUp();
         if (document.hidden) return;       // dials when the page is seen again
         var ws;
-        try { ws = new WebSocket(address("/play/socket")); } catch (e) { dropped(); return; }
+        // A page can have a query that says which PC it shows. The talk's address has it too.
+        try { ws = new WebSocket(address("/play/socket" + location.search)); } catch (e) { dropped(); return; }
         talk = ws;
         ws.onopen = function () {
             deviceName().then(function (name) {

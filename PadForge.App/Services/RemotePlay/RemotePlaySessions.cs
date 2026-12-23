@@ -88,8 +88,12 @@ namespace PadForge.Services.RemotePlay
     /// <param name="Pad">The name a page with no key gives its pad, or
     /// null.</param>
     /// <param name="View">What a page with no key picked, or null.</param>
+    /// <param name="Viewer">Which place at a linked PC asks, or null. A PC
+    /// with a television and a phone has two, and each has a picture of its
+    /// own. That PC keeps what each of them picked, so nothing of it is kept
+    /// here.</param>
     internal sealed record RemotePlayAsk(string Name, string Address, string Key = null, string Peer = null,
-        string Resume = null, string Pad = null, RemotePlayView View = null);
+        string Resume = null, string Pad = null, RemotePlayView View = null, string Viewer = null);
 
     /// <summary>The answer to a browser's offer.</summary>
     /// <param name="Turn">The offer's own number. A page that has made another
@@ -150,6 +154,10 @@ namespace PadForge.Services.RemotePlay
         internal string Who { get; init; }
         internal string Key { get; init; }
         internal string Peer { get; init; }
+
+        /// <summary>The place at a linked PC that keeps its own picks, or
+        /// null.</summary>
+        internal string Viewer { get; init; }
 
         internal string Name { get; set; }
         internal string Address { get; set; }
@@ -256,8 +264,9 @@ namespace PadForge.Services.RemotePlay
         /// <summary>How long an address keeps its count of noes.</summary>
         internal static readonly TimeSpan NoLife = TimeSpan.FromHours(1);
 
-        /// <summary>The longest name a page may give its pad.</summary>
-        internal const int LongestPad = 40;
+        /// <summary>The longest name a page may give its pad, or a linked PC one
+        /// of its places.</summary>
+        internal const int LongestName = 40;
 
         private sealed record Noes(int Count, DateTimeOffset Until, DateTimeOffset Forget);
 
@@ -330,6 +339,7 @@ namespace PadForge.Services.RemotePlay
             RemotePlayLine line;
             bool started = false, changed = true;
             string startedDevice = null;
+            if (string.IsNullOrEmpty(ask.Peer) || !IsMadeName(ask.Viewer)) ask = ask with { Viewer = null };
             lock (_sync)
             {
                 var now = _time.GetUtcNow();
@@ -404,7 +414,8 @@ namespace PadForge.Services.RemotePlay
         internal void Fail(RemotePlayLine line) => End(s => ReferenceEquals(s.Line, line) && line != null, RemotePlayEnd.Failed);
 
         /// <summary>A device picked something else for its picture, its sound
-        /// or its pad. A kept device keeps it.</summary>
+        /// or its pad. A kept device keeps it, unless a linked PC does that for
+        /// it.</summary>
         internal void Look(RemotePlayLine line, Func<RemotePlayView, RemotePlayView> change)
         {
             string device;
@@ -415,7 +426,7 @@ namespace PadForge.Services.RemotePlay
                 if (session == null || !ReferenceEquals(session.Line, line)) return;
                 session.View = view = change(session.View);
                 session.Stream?.See(view);
-                device = session.DeviceId;
+                device = session.Viewer == null ? session.DeviceId : null;
             }
             if (device != null) _store.SetView(device, view);
         }
@@ -513,8 +524,7 @@ namespace PadForge.Services.RemotePlay
             // read the sessions.
             RemotePlayDevice kept = null;
             if (allow || remember)
-                kept = _store.Keep(session.Key, session.Peer, session.Name,
-                    !remember ? null : allow ? RemotePlayPermission.Always : RemotePlayPermission.Never, session.View);
+                kept = Keep(session, !remember ? null : allow ? RemotePlayPermission.Always : RemotePlayPermission.Never);
             bool started = false;
             lock (_sync)
             {
@@ -533,7 +543,7 @@ namespace PadForge.Services.RemotePlay
                     if (kept != null)
                     {
                         session.DeviceId = session.Pad = kept.Id;
-                        session.View = kept.View.Clone();
+                        if (session.Viewer == null) session.View = kept.View.Clone();
                     }
                     _noes.Remove(address);
                     Start(session, now);
@@ -541,20 +551,21 @@ namespace PadForge.Services.RemotePlay
                 }
             }
             if (started && kept != null) _store.Watched(kept.Id);
+            if (!allow && remember) End(s => SamePc(s, session), RemotePlayEnd.Blocked);
             Changed?.Invoke(this, EventArgs.Empty);
             return true;
         }
 
         /// <summary>Stops one device's picture, or takes its card away.
-        /// With <paramref name="block"/> it is also refused from now
-        /// on.</summary>
+        /// With <paramref name="block"/> it is also refused from now on, and so
+        /// is every other place at the same linked PC.</summary>
         internal bool Stop(int id, bool block = false)
         {
             RemotePlaySession session;
             lock (_sync) session = _sessions.Find(s => s.Id == id);
             if (session == null) return false;
-            if (block) _store.Keep(session.Key, session.Peer, session.Name, RemotePlayPermission.Never, session.View);
-            return End(s => s.Id == id, block ? RemotePlayEnd.Blocked : RemotePlayEnd.Stopped);
+            if (block) Keep(session, RemotePlayPermission.Never);
+            return End(s => s.Id == id || block && SamePc(s, session), block ? RemotePlayEnd.Blocked : RemotePlayEnd.Stopped);
         }
 
         /// <summary>Stops every picture and every pad, and takes every card
@@ -658,9 +669,15 @@ namespace PadForge.Services.RemotePlay
 
         private static bool CanKeep(RemotePlaySession s) => !string.IsNullOrEmpty(s.Key) || !string.IsNullOrEmpty(s.Peer);
 
+        private RemotePlayDevice Keep(RemotePlaySession s, RemotePlayPermission? permission)
+            => _store.Keep(s.Key, s.Peer, s.Name, permission, s.Viewer == null ? s.View : null);
+
+        private static bool SamePc(RemotePlaySession a, RemotePlaySession b)
+            => !string.IsNullOrEmpty(a.Peer) && string.Equals(a.Peer, b.Peer, StringComparison.OrdinalIgnoreCase);
+
         private static string WhoIs(RemotePlayAsk ask)
             => !string.IsNullOrEmpty(ask.Key) ? "key:" + WebSecrets.Hash(ask.Key)
-                : !string.IsNullOrEmpty(ask.Peer) ? "pc:" + ask.Peer.ToUpperInvariant()
+                : !string.IsNullOrEmpty(ask.Peer) ? $"pc:{ask.Peer.ToUpperInvariant()}/{ask.Viewer}"
                 : "at:" + ask.Address;
 
         /// <summary>What a no counts against: the address, so a browser that
@@ -692,6 +709,11 @@ namespace PadForge.Services.RemotePlay
             session.Line?.Tell(RemotePlayEnd.Replaced);
             session.Line = new RemotePlayLine { Session = session };
             session.Address = ask.Address;
+            if (session.Viewer != null && ask.View != null)
+            {
+                session.View = ask.View.Clone().Normalize();
+                session.Stream?.See(session.View);
+            }
             if (session.State == RemotePlayState.Waiting)
             {
                 session.Name = WebAnswer.CleanName(ask.Name);
@@ -720,11 +742,12 @@ namespace PadForge.Services.RemotePlay
                 Who = who,
                 Key = ask.Key,
                 Peer = ask.Peer,
+                Viewer = ask.Viewer,
                 Name = device?.Name ?? WebAnswer.CleanName(ask.Name),
                 Address = ask.Address,
                 DeviceId = device?.Id,
-                Pad = device?.Id ?? (IsPadName(ask.Pad) ? ask.Pad : WebSecrets.New(9)),
-                View = (device?.View ?? ask.View ?? new RemotePlayView()).Clone().Normalize(),
+                Pad = device?.Id ?? (IsMadeName(ask.Pad) ? ask.Pad : WebSecrets.New(9)),
+                View = ((ask.Viewer == null ? device?.View : null) ?? ask.View ?? new RemotePlayView()).Clone().Normalize(),
                 State = RemotePlayState.Waiting,
                 Resume = WebSecrets.New(),
                 Asked = now,
@@ -735,10 +758,10 @@ namespace PadForge.Services.RemotePlay
             return session;
         }
 
-        private static bool IsPadName(string pad)
+        private static bool IsMadeName(string name)
         {
-            if (string.IsNullOrEmpty(pad) || pad.Length > LongestPad) return false;
-            foreach (char c in pad)
+            if (string.IsNullOrEmpty(name) || name.Length > LongestName) return false;
+            foreach (char c in name)
                 if (!char.IsAsciiLetterOrDigit(c) && c is not ('-' or '_')) return false;
             return true;
         }

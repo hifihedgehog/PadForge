@@ -48,6 +48,8 @@ namespace PadForge.Tests
             var next = new Page(kept: page.Text("localStorage.getItem('padforge_play')")).Load().Run("emit(0, 'open')");
             Assert.Equal(ask.GetProperty("pad").GetString(), next.Text("sockets[0].sent[0].pad"));
             Assert.Equal("ws://192.168.1.24:8080/play/socket", new Page(protocol: "http:").Load().Text("sockets[0].url"));
+            // A page that shows one of several PCs says which one in its address, and the talk's address does too.
+            Assert.Equal("wss://192.168.1.24:8080/play/socket?pc=ab12", new Page(before: "location.search = '?pc=ab12'").Load().Text("sockets[0].url"));
         }
 
         /// <summary>The card on the PC names the phone by what its owner typed
@@ -835,7 +837,7 @@ namespace PadForge.Tests
             };
             var localStorage = new Storage(), sessionStorage = new Storage();
             var crypto = { getRandomValues: function (bytes) { for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256); return bytes; } };
-            var location = { protocol: PROTOCOL, host: "192.168.1.24:8080" };
+            var location = { protocol: PROTOCOL, host: "192.168.1.24:8080", search: "" };
             var navigator = { userAgent: AGENT, maxTouchPoints: 5, vibrate: function (ms) { shakes.push(ms); return true; }, getGamepads: function () { return gamepads; } };
 
             function setTimeout(fn, delay) { timers[++timerId] = { fn: fn, at: clock + delay, every: 0 }; return timerId; }

@@ -175,7 +175,7 @@ namespace PadForge.Tests
             rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false);
             string pad = News(line).Pad;
             Assert.Equal(taken, pad == name);
-            Assert.InRange(pad.Length, 1, RemotePlaySessions.LongestPad);
+            Assert.InRange(pad.Length, 1, RemotePlaySessions.LongestName);
         }
 
         /// <summary>A card nobody answers goes after its minute. The first
@@ -498,6 +498,70 @@ namespace PadForge.Tests
 
         /// <summary>What goes to a device. It writes down what it is
         /// told.</summary>
+        /// <summary>A linked PC with a television and a phone has two places
+        /// that watch. Each has a card, a picture and picks of its own, and
+        /// that PC keeps the picks. What the user decides holds for the whole
+        /// PC.</summary>
+        [Fact]
+        public void TwoPlacesAtALinkedPc_WatchSideBySide()
+        {
+            const string Pc = "AB12";
+            static RemotePlayView Pick(RemotePlayQuality quality) => new() { Quality = quality };
+            var rig = new Rig();
+            RemotePlayLine Ask(string viewer, RemotePlayQuality quality = RemotePlayQuality.Balanced, string resume = null)
+                => rig.Sessions.Ask(new RemotePlayAsk("Living Room", "Living Room", Peer: Pc, Resume: resume, View: Pick(quality), Viewer: viewer));
+            int Card() => rig.Sessions.Entries.Single(e => e.State == RemotePlayState.Waiting).Id;
+
+            // Two cards. The same place asking again takes its own card over.
+            RemotePlayLine tv = Ask("tv", RemotePlayQuality.Best), phone = Ask("phone", RemotePlayQuality.Fastest), again = Ask("phone", RemotePlayQuality.Fastest);
+            Ended(phone, RemotePlayEnd.Replaced);
+            Assert.Equal(2, rig.Sessions.Entries.Count);
+            Assert.True(rig.Sessions.Answer(rig.Sessions.Entries[0].Id, true, false));
+            Assert.True(rig.Sessions.Answer(Card(), true, true));
+            RemotePlayNews shown = News(tv), other = News(again);
+            Assert.Equal((RemotePlayState.Allowed, RemotePlayQuality.Best), (shown.State, shown.View.Quality));
+            Assert.Equal((RemotePlayState.Allowed, RemotePlayQuality.Fastest), (other.State, other.View.Quality));
+
+            // One device is kept, with nobody's picks. A place that comes back brings its own.
+            var device = Assert.Single(rig.Store.Devices);
+            Assert.Equal((Pc, RemotePlayPermission.Always, new RemotePlayView().Quality), (device.Peer, device.Permission, device.View.Quality));
+            var picture = new Stream();
+            Assert.True(rig.Sessions.Show(tv, picture));
+            rig.Sessions.Look(tv, _ => Pick(RemotePlayQuality.Balanced));
+            rig.Sessions.Lost(tv);
+            tv = Ask("tv", RemotePlayQuality.Fastest, shown.Resume);
+            Assert.Equal(RemotePlayQuality.Fastest, News(tv).View.Quality);
+            Assert.Equal(new[] { "Best", "Balanced", "Fastest" }, picture.Told);
+            Assert.Equal(new RemotePlayView().Quality, Assert.Single(rig.Store.Devices).View.Quality);
+
+            // A third place needs no card any more. A name that is none counts as the PC itself, and so does none.
+            Assert.Equal(RemotePlayState.Allowed, News(Ask("tablet")).State);
+            var whole = Ask(null);
+            Assert.Equal(RemotePlayState.Allowed, News(whole).State);
+            Assert.Equal(RemotePlayState.Allowed, News(Ask("no name/")).State);
+            Ended(whole, RemotePlayEnd.Replaced);
+
+            // Block means the PC.
+            Assert.True(rig.Sessions.Stop(rig.Sessions.Entries[0].Id, block: true));
+            Assert.Empty(rig.Sessions.Entries);
+            Ended(tv, RemotePlayEnd.Blocked);
+            Ended(again, RemotePlayEnd.Blocked);
+            Ended(Ask("tv"), RemotePlayEnd.Blocked);
+        }
+
+        /// <summary>Never on one place's card answers the other's.</summary>
+        [Fact]
+        public void NeverForOnePlace_IsNeverForItsPc()
+        {
+            var rig = new Rig();
+            RemotePlayLine Ask(string viewer) => rig.Sessions.Ask(new RemotePlayAsk("Living Room", "Living Room", Peer: "AB12", Viewer: viewer));
+            RemotePlayLine tv = Ask("tv"), phone = Ask("phone");
+            Assert.True(rig.Sessions.Answer(rig.Sessions.Entries[0].Id, false, true));
+            Assert.Equal(RemotePlayEnd.Refused, News(tv).End);
+            Ended(phone, RemotePlayEnd.Blocked);
+            Assert.Empty(rig.Sessions.Entries);
+        }
+
         private sealed class Stream : IRemotePlayStream
         {
             public readonly List<string> Told = new();

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using PadForge.Common.Input.ScreenColor;
@@ -669,6 +671,35 @@ namespace PadForge.Tests
                 Assert.Equal(128 + 224 * (b - y) / 1.8556, got[at], 1.0);
                 Assert.Equal(128 + 224 * (r - y) / 1.5748, got[at + 1], 1.0);
             }
+        }
+
+        /// <summary>A device on the same graphics card as another, whose driver
+        /// ends it when the test says so. It is a COM object with nothing in it
+        /// but ID3D11Device::GetDeviceRemovedReason.</summary>
+        internal sealed class LostCard : IDisposable
+        {
+            private const int Removed = unchecked((int)0x887A0005); // DXGI_ERROR_DEVICE_REMOVED
+            private const int Slot = 39;
+
+            private delegate int Reason(nint device);
+
+            private readonly nint _device = Marshal.AllocHGlobal((Slot + 2) * nint.Size);
+            private readonly Reason _reason;
+
+            public readonly StreamGpu Gpu = (StreamGpu)RuntimeHelpers.GetUninitializedObject(typeof(StreamGpu));
+            public bool Lost;
+
+            public LostCard(StreamGpu beside)
+            {
+                _reason = _ => Lost ? Removed : 0;
+                Marshal.WriteIntPtr(_device, _device + nint.Size);
+                Marshal.WriteIntPtr(_device + (Slot + 1) * nint.Size, Marshal.GetFunctionPointerForDelegate(_reason));
+                foreach (var field in typeof(StreamGpu).GetFields(BindingFlags.Instance | BindingFlags.NonPublic))
+                    if (field.Name == "_device") field.SetValue(Gpu, _device);
+                    else if (field.Name.Contains(nameof(StreamGpu.Luid))) field.SetValue(Gpu, beside.Luid);
+            }
+
+            public void Dispose() => Marshal.FreeHGlobal(_device);
         }
 
         /// <summary>The drawing on Windows' software renderer, and its textures

@@ -3,7 +3,6 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using PadForge.Common.Input.ScreenColor;
@@ -572,10 +571,6 @@ namespace PadForge.Tests
             Assert.Null(rig.Screen);
         }
 
-        private delegate int Reason(nint device);
-
-        private static readonly Reason s_removed = _ => unchecked((int)0x887A0005); // DXGI_ERROR_DEVICE_REMOVED
-
         /// <summary>The driver ended the device that encodes, and the one that
         /// reads the display goes on. Its pictures would go nowhere, so the
         /// display is opened again, with two new devices.</summary>
@@ -586,17 +581,11 @@ namespace PadForge.Tests
             var (screen, works) = (rig.Screen, rig.Pictures.Gpu);
             Assert.True(rig.Pictures.Look(0));
             Assert.True(rig.Pictures.HasPicture);
-            // A COM object with nothing in it but ID3D11Device::GetDeviceRemovedReason.
-            nint device = Marshal.AllocHGlobal(41 * nint.Size);
-            Marshal.WriteIntPtr(device, device + nint.Size);
-            Marshal.WriteIntPtr(device + 40 * nint.Size, Marshal.GetFunctionPointerForDelegate(s_removed));
-            var gone = (StreamGpu)RuntimeHelpers.GetUninitializedObject(typeof(StreamGpu));
-            Set(gone, "_device", device);
-            Put(rig.Pictures, "Gpu", gone);
+            using var gone = new RemotePlayPictureTests.LostCard(works) { Lost = true };
+            Put(rig.Pictures, "Gpu", gone.Gpu);
             bool still = rig.Pictures.HasPicture;
             rig.Pictures.Look(0);
             Put(rig.Pictures, "Gpu", works);
-            Marshal.FreeHGlobal(device);
             Assert.Equal((false, 1, null), (still, screen.Closed, rig.Screen));
         }
     }

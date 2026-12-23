@@ -8,6 +8,7 @@ using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay.Picture;
 using PadForge.Services.RemotePlay.Watch;
 using Card = PadForge.Tests.RemotePlayPictureTests.Card;
+using LostCard = PadForge.Tests.RemotePlayPictureTests.LostCard;
 
 namespace PadForge.Tests
 {
@@ -265,6 +266,30 @@ namespace PadForge.Tests
                 Assert.False(decoder.Decode([0xFF], false, picture, now));
             }
             Assert.False(decoder.OnProcessor);
+        }
+
+        /// <summary>The driver is updated, or it crashed. The other PC's next key
+        /// frames can be here before the graphics card is back. That counts as
+        /// one failure, and the card decodes again afterward.</summary>
+        [Fact]
+        public void ADriverThatStartsAgain_KeepsTheCard()
+        {
+            using var card = new Card();
+            using var before = new LostCard(card.Gpu);
+            using var picture = new WatchPicture();
+            using var decoder = new WatchDecoder(() => { }, (gpu, _) =>
+            {
+                void Work() { if (gpu.Ended) throw new InvalidOperationException("0x887A0005"); }
+                Work();
+                return new MadeUpDecoder(_ => { Work(); return true; });
+            });
+            decoder.Use(before.Gpu, 0);
+            Assert.True(decoder.Decode([1], true, picture, 1));
+            before.Lost = true;
+            for (int now = 2; now < 8; now++) Assert.False(decoder.Decode([1], true, picture, now));
+            decoder.Use(card.Gpu, 8);
+            Assert.True(decoder.Decode([1], true, picture, 9));
+            Assert.Equal((false, false), (decoder.OnProcessor, decoder.Failed));
         }
 
         /// <summary>When neither way works, the watch says so and tries no

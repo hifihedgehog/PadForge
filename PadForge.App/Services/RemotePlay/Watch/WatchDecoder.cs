@@ -76,6 +76,7 @@ namespace PadForge.Services.RemotePlay.Watch
         private bool Open(long now)
         {
             if (_decoder != null) return true;
+            if (_gpu.Ended) return false; // the player comes with another one, and no decoder was at fault
             try
             {
                 if (!OnProcessor)

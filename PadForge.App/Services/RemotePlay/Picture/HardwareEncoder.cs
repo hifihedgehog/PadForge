@@ -34,7 +34,9 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>Gives it the picture in <see cref="Next"/>'s texture. True
         /// when it took it.</summary>
         /// <param name="number">Counts the pictures it took, from 1.</param>
-        bool Submit(long number, bool key, long now);
+        /// <param name="fresh">It shows something new. A repeat only gets
+        /// sharper.</param>
+        bool Submit(long number, bool key, bool fresh, long now);
 
         /// <summary>Bits per second from the next picture on.</summary>
         void SetRate(int rate);
@@ -65,9 +67,6 @@ namespace PadForge.Services.RemotePlay.Picture
 
         private const int NotImplemented = unchecked((int)0x80004001), NotAccepting = unchecked((int)0xC00D36B5),
             StreamChange = unchecked((int)0xC00D6D61), Shutdown = unchecked((int)0xC00D3E85);
-
-        // MFT_MESSAGE_TYPE
-        private const uint Flush = 0, SetD3DManager = 2, BeginStreaming = 0x10000000, EndStreaming = 0x10000001, StartOfStream = 0x10000003;
 
         private static readonly object s_loading = new();
         private readonly StreamGpu _gpu;
@@ -115,23 +114,24 @@ namespace PadForge.Services.RemotePlay.Picture
 
                 Com.Check(MFCreateDXGIDeviceManager(out uint token, out _manager), "MFCreateDXGIDeviceManager");
                 Com.Check(((delegate* unmanaged[Stdcall]<nint, nint, uint, int>)Slot(_manager, 7))(_manager, gpu.Device, token), "ResetDevice");
-                Com.Check(Message(SetD3DManager, _manager), "SET_D3D_MANAGER");
+                Com.Check(Message(_transform, SetD3DManager, _manager), "SET_D3D_MANAGER");
 
                 _codec = Com.Query(_transform, IID_ICodecAPI);
                 if (_codec == 0) throw new InvalidOperationException("the encoder has no ICodecAPI");
                 _rate = Math.Clamp(rate, LeastRate, plan.MostRate);
                 SetProperties();
                 // Naming the colors is new for encoders, and one that refuses it does so here.
-                if (SetTypes(colors: true) < 0) Com.Check(SetTypes(colors: false), "SetOutputType and SetInputType");
+                if (SetTypes(_transform, _outStream, _inStream, plan, Profiles, _rate, colors: true) < 0)
+                    Com.Check(SetTypes(_transform, _outStream, _inStream, plan, Profiles, _rate, colors: false), "SetOutputType and SetInputType");
                 for (int i = 0; i < Textures; i++)
                     _textures[i] = gpu.Texture(plan.Width, plan.Height, StreamGpu.FormatNv12, StreamGpu.ShaderDraws | StreamGpu.EncoderReads);
 
                 _events = Com.Query(_transform, IID_IMFMediaEventGenerator);
                 _thread = new Thread(Listen) { IsBackground = true, Name = "Remote Play encoder", Priority = ThreadPriority.AboveNormal };
                 _thread.Start();
-                Com.Check(Message(Flush), "FLUSH");
-                Com.Check(Message(BeginStreaming), "BEGIN_STREAMING");
-                Com.Check(Message(StartOfStream), "START_OF_STREAM");
+                Com.Check(Message(_transform, Flush), "FLUSH");
+                Com.Check(Message(_transform, BeginStreaming), "BEGIN_STREAMING");
+                Com.Check(Message(_transform, StartOfStream), "START_OF_STREAM");
             }
             catch
             {
@@ -139,9 +139,6 @@ namespace PadForge.Services.RemotePlay.Picture
                 throw;
             }
         }
-
-        private int Message(uint message, nint parameter = 0)
-            => ((delegate* unmanaged[Stdcall]<nint, uint, nint, int>)Slot(_transform, 23))(_transform, message, parameter);
 
         /// <summary>The properties go in before the types.</summary>
         private void SetProperties()
@@ -177,41 +174,9 @@ namespace PadForge.Services.RemotePlay.Picture
                 $"{Plan.MostRate / 1e6:0.#} Mbit/s, H.264 {Plan.Profile}{(refused.Count > 0 ? ", refused: " + string.Join(", ", refused) : string.Empty)}");
         }
 
-        /// <summary>The output's type first and then the input's. The other
-        /// order is refused.</summary>
-        private int SetTypes(bool colors)
-        {
-            // eAVEncH264VProfile: constrained high, high, main and constrained baseline.
-            uint profile = Plan.Profile switch { "640c" => 257, "6400" => 100, "4d00" => 77, _ => 256 };
-            nint type = Type(H264, colors);
-            Set(type, AverageBitrate, (uint)_rate);
-            Set(type, Profile, profile);
-            int hr = ((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(_transform, 16))(_transform, _outStream, type, 0);
-            Release(ref type);
-            if (hr < 0) return hr;
-            type = Type(Nv12, colors);
-            hr = ((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(_transform, 15))(_transform, _inStream, type, 0);
-            Release(ref type);
-            return hr;
-        }
-
-        private nint Type(Guid format, bool colors)
-        {
-            const uint Progressive = 2, Bt709 = 2, Transfer709 = 5, Matrix709 = 1, Limited = 2;
-            Com.Check(MFCreateMediaType(out nint type), "MFCreateMediaType");
-            Set(type, MajorType, Video);
-            Set(type, SubType, format);
-            Set(type, FrameSize, Plan.Width, Plan.Height);
-            Set(type, FrameRate, Plan.Fps, 1);
-            Set(type, PixelAspect, 1, 1);
-            Set(type, Interlacing, Progressive);
-            if (!colors) return type;
-            Set(type, Primaries, Bt709);
-            Set(type, Transfer, Transfer709);
-            Set(type, YuvMatrix, Matrix709);
-            Set(type, NominalRange, Limited);
-            return type;
-        }
+        /// <summary>eAVEncH264VProfile: constrained high, high, main and
+        /// constrained baseline.</summary>
+        private uint Profiles => Plan.Profile switch { "640c" => 257, "6400" => 100, "4d00" => 77, _ => 256 };
 
         // ─────────────────────────────────────────────
         //  In, on the capture's thread
@@ -233,7 +198,7 @@ namespace PadForge.Services.RemotePlay.Picture
             return 0;
         }
 
-        public bool Submit(long number, bool key, long now)
+        public bool Submit(long number, bool key, bool fresh, long now)
         {
             nint buffer = 0, sample = 0;
             try
@@ -241,12 +206,8 @@ namespace PadForge.Services.RemotePlay.Picture
                 Com.Check(MFCreateDXGISurfaceBuffer(in IID_ID3D11Texture2D, _textures[number % Textures], 0, 0, out buffer), "MFCreateDXGISurfaceBuffer");
                 uint length; // Qualcomm's encoder reads the buffer's length
                 Com.Check(((delegate* unmanaged[Stdcall]<nint, uint*, int>)Slot(buffer, 7))(buffer, &length), "GetMaxLength");
-                Com.Check(((delegate* unmanaged[Stdcall]<nint, uint, int>)Slot(buffer, 6))(buffer, length), "SetCurrentLength");
-                Com.Check(MFCreateSample(out sample), "MFCreateSample");
-                Com.Check(((delegate* unmanaged[Stdcall]<nint, nint, int>)Slot(sample, 42))(sample, buffer), "AddBuffer");
-                // The time is the picture's number. It comes back with the encoded picture and says which one that is.
-                Com.Check(((delegate* unmanaged[Stdcall]<nint, long, int>)Slot(sample, 36))(sample, number * MediaClock.Second / Plan.Fps), "SetSampleTime");
-                Com.Check(((delegate* unmanaged[Stdcall]<nint, long, int>)Slot(sample, 38))(sample, MediaClock.Second / Plan.Fps), "SetSampleDuration");
+                SetLength(buffer, length);
+                sample = Sample(buffer, number, Plan.Fps);
                 Interlocked.Decrement(ref _permissions);
                 Held(number) = (number, now);
                 _last = number;
@@ -336,21 +297,16 @@ namespace PadForge.Services.RemotePlay.Picture
             nint buffer = 0;
             try
             {
-                long time;
-                Com.Check(((delegate* unmanaged[Stdcall]<nint, long*, int>)Slot(output.Sample, 35))(output.Sample, &time), "GetSampleTime");
-                long number = (time * Plan.Fps + MediaClock.Second / 2) / MediaClock.Second;
+                long number = NumberOf(output.Sample, Plan.Fps);
                 Volatile.Write(ref _cameOut, number);
                 Com.Check(((delegate* unmanaged[Stdcall]<nint, nint*, int>)Slot(output.Sample, 41))(output.Sample, &buffer), "ConvertToContiguousBuffer");
-                byte* data;
-                uint most, length;
-                Com.Check(((delegate* unmanaged[Stdcall]<nint, byte**, uint*, uint*, int>)Slot(buffer, 3))(buffer, &data, &most, &length), "Lock");
+                ReadOnlySpan<byte> bytes = Lock(buffer);
                 try
                 {
-                    var bytes = new ReadOnlySpan<byte>(data, (int)length);
                     if (Number(output.Sample, CleanPoint) != 0 && !H264Headers.StartWith(bytes)) bytes = H264Headers.InFront(Headers(), bytes);
                     _out(bytes, number);
                 }
-                finally { ((delegate* unmanaged[Stdcall]<nint, int>)Slot(buffer, 4))(buffer); }
+                finally { Unlock(buffer); }
             }
             finally
             {
@@ -384,8 +340,8 @@ namespace PadForge.Services.RemotePlay.Picture
             for (int waited = 0; waited < 500 && _fault == null && Volatile.Read(ref _cameOut) < _last; waited += 5) Thread.Sleep(5);
             if (_transform != 0)
             {
-                Message(EndStreaming);
-                Message(Flush);
+                Message(_transform, EndStreaming);
+                Message(_transform, Flush);
             }
             // IMFActivate::ShutdownObject. It ends the wait for the next event.
             if (_activate != 0) ((delegate* unmanaged[Stdcall]<nint, int>)Slot(_activate, 34))(_activate);
@@ -402,30 +358,5 @@ namespace PadForge.Services.RemotePlay.Picture
             for (int i = 0; i < Textures; i++) Release(ref _textures[i]);
             _gpu.Dispose();
         }
-    }
-
-    /// <summary>The parameter sets in front of a key frame. NVIDIA's and
-    /// Windows' own encoder send them with each one. One that does not has them
-    /// in its output type.</summary>
-    internal static class H264Headers
-    {
-        private static ReadOnlySpan<byte> StartCode => [0, 0, 1];
-
-        /// <summary>Whether a sequence parameter set comes before the first
-        /// slice.</summary>
-        public static bool StartWith(ReadOnlySpan<byte> picture)
-        {
-            const int Slice = 1, KeySlice = 5, SequenceSet = 7;
-            while (picture.IndexOf(StartCode) is >= 0 and var at && at + 3 < picture.Length)
-            {
-                int kind = picture[at + 3] & 0x1F;
-                if (kind == SequenceSet) return true;
-                if (kind is >= Slice and <= KeySlice) return false;
-                picture = picture[(at + 3)..];
-            }
-            return false;
-        }
-
-        public static byte[] InFront(byte[] headers, ReadOnlySpan<byte> picture) => [.. headers, .. picture];
     }
 }

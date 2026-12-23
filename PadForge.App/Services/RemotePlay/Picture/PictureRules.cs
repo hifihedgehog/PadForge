@@ -26,6 +26,12 @@ namespace PadForge.Services.RemotePlay.Picture
             RemotePlayQuality.Fastest => new(720, 120, 10_000_000),
             _ => new(1080, 60, 20_000_000),
         };
+
+        /// <summary>The same where the processor encodes. 1080 lines 60 times a
+        /// second cost a whole core of a fast one, and either half of that costs
+        /// half.</summary>
+        public static QualityLimits OnProcessor(RemotePlayQuality quality)
+            => quality == RemotePlayQuality.Best ? new(1080, 30, 20_000_000) : new(720, 60, 10_000_000);
     }
 
     internal static class PictureSize
@@ -75,6 +81,9 @@ namespace PadForge.Services.RemotePlay.Picture
 
         /// <summary>The moment from which another picture may leave.</summary>
         public long Due { get; private set; }
+
+        /// <summary>Whether the viewer has not had this change yet.</summary>
+        public bool IsNew(long change) => change != _seen;
 
         /// <summary>The moment from which the viewer needs one, or
         /// long.MaxValue when it has what there is.</summary>
@@ -159,6 +168,59 @@ namespace PadForge.Services.RemotePlay.Picture
         }
 
         private double Fade(long now, double memory) => Math.Exp((_time - now) / memory);
+    }
+
+    /// <summary>
+    /// How coarse the next picture is, for Windows' own encoder, which takes
+    /// that as a number and does not follow a rate. Six steps of the number
+    /// halve the bytes, so the last pictures and their numbers tell what the
+    /// next one will cost. Used from the encoder's thread.
+    /// </summary>
+    internal sealed class PictureQp
+    {
+        /// <summary>Above 38 that encoder's pictures of a motion fall apart, and
+        /// get larger for it. A network that carries less gets fewer
+        /// pictures.</summary>
+        internal const int Finest = 20, Coarsest = 38;
+
+        /// <summary>One much finer than the last adds detail everywhere at once,
+        /// which costs as much as a key frame.</summary>
+        internal const int LargestStep = 2;
+
+        // Bytes at number 0: of a picture in motion, of a repeat that gets sharper, and of a key frame.
+        private double _moving, _sharper, _whole, _debt;
+        private int _last = Coarsest;
+
+        /// <param name="pixels">In one picture. Until there are some to learn
+        /// from, a game's usual costs stand in.</param>
+        public PictureQp(int pixels) => (_moving, _sharper, _whole) = (0.5 * pixels, 0.3 * pixels, 2.0 * pixels);
+
+        /// <param name="share">One picture's part of the rate in bytes. A key
+        /// frame may have four.</param>
+        /// <param name="fresh">It shows something new. A repeat adds detail only
+        /// when it is finer than the last one.</param>
+        public int Next(double share, bool key, bool fresh)
+        {
+            static double For(double cost, double bytes) => 6 * Math.Log2(cost / bytes);
+            // Another scene costs as much as a key frame. No number is so fine that one would hold up more than twelve pictures.
+            double qp = key ? For(_whole, 4 * share)
+                : fresh ? Math.Max(For(_moving, Math.Clamp(share - _debt / 10, share * 0.5, share * 1.2)), Math.Max(For(_whole, 12 * share), _last - LargestStep))
+                : Math.Clamp(For(_sharper, 2 * share), _last - LargestStep, _last - 1);
+            return (int)Math.Ceiling(Math.Clamp(qp, Finest, Coarsest));
+        }
+
+        /// <summary>A picture came out. In motion one that cost more counts at
+        /// once and one that cost less slowly, and so does one that was made
+        /// finer.</summary>
+        public void Took(int bytes, int qp, double share, bool key, bool fresh)
+        {
+            double cost = Math.Max(bytes, 1) * Math.Pow(2, qp / 6.0);
+            if (key) _whole = cost;
+            else if (fresh) _moving = cost > _moving && qp >= _last ? cost : _moving * 0.8 + cost * 0.2;
+            else if (qp < _last) _sharper = cost;
+            _debt = Math.Clamp(_debt + bytes - share, -2 * share, 12 * share);
+            _last = qp;
+        }
     }
 
     /// <summary>

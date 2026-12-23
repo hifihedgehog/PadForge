@@ -11,8 +11,8 @@ namespace PadForge.Services.RemotePlay.Picture
     /// </summary>
     internal sealed class StreamViewer
     {
-        /// <summary>That much trouble with the encoder within a minute, and
-        /// the viewer gets no picture from it.</summary>
+        /// <summary>That much trouble within a minute, and the card's encoder
+        /// is left for the processor's, or the viewer gets no picture.</summary>
         private const int MostTroubles = 3;
         private const long TroubleLife = 60 * MediaClock.Second;
 
@@ -54,6 +54,9 @@ namespace PadForge.Services.RemotePlay.Picture
         private int _wantsWhole, _wishes;
         private Task<Encoding> _opening;
         private long _openAt, _lastTime, _nextLines;
+        /// <summary>The device whose card has no encoder for this viewer, so
+        /// the processor encodes.</summary>
+        private StreamGpu _without;
 
         /// <param name="profile">The first four digits of the H.264 profile the
         /// viewer takes.</param>
@@ -163,7 +166,7 @@ namespace PadForge.Services.RemotePlay.Picture
             _lastTime = Math.Max(time, _lastTime + MediaClock.Millisecond);
             e.Given[number % e.Given.Length] = (_lastTime, rate / (double)fps);
             if (whole && number > 1 && e.WholeAsked == 0) Volatile.Write(ref e.WholeAsked, number);
-            if (!e.Encoder.Submit(number, whole && number > 1, now))
+            if (!e.Encoder.Submit(number, whole && number > 1, _pace.IsNew(looks), now))
             {
                 if (whole) Volatile.Write(ref _wantsWhole, 1);
                 _pace.Wait(now + MediaClock.Millisecond);
@@ -183,9 +186,11 @@ namespace PadForge.Services.RemotePlay.Picture
                 _opening = null;
                 if (!done.IsCompletedSuccessfully)
                 {
-                    // The card lets a program have so many encoders. This viewer's own may be the one too many.
+                    // The card lets a program have so many encoders. This viewer's own may be the one too many. Without
+                    // one of its own the card has none for it.
+                    bool own = _encoding != null;
                     Let(pictures);
-                    Trouble(done.Exception.InnerException.Message, now);
+                    Trouble(done.Exception.InnerException.Message, pictures.Gpu, !own, now);
                 }
                 else if (done.Result.On != pictures.Gpu) done.Result.Encoder.Dispose();
                 else
@@ -199,7 +204,7 @@ namespace PadForge.Services.RemotePlay.Picture
             if ((_encoding?.Encoder.Fault ?? _encoding?.Fault) is { } fault)
             {
                 Let(pictures);
-                Trouble(fault, now);
+                Trouble(fault, pictures.Gpu, false, now);
             }
             if (_opening != null || now < _openAt) return;
             var wanted = Plan(pictures, now);
@@ -208,9 +213,11 @@ namespace PadForge.Services.RemotePlay.Picture
             var made = new Encoding { On = pictures.Gpu };
             var share = pictures.Gpu.Share();
             int rate = _sender.Rate.Target;
+            bool processor = _without == pictures.Gpu;
             _opening = Task.Run(() =>
             {
-                made.Encoder = new HardwareEncoder(share, wanted, rate, (bytes, number) => CameOut(made, bytes, number));
+                EncodedPicture output = (bytes, number) => CameOut(made, bytes, number);
+                made.Encoder = processor ? new SoftwareEncoder(share, wanted, rate, output) : new HardwareEncoder(share, wanted, rate, output);
                 return made;
             });
         }
@@ -218,7 +225,7 @@ namespace PadForge.Services.RemotePlay.Picture
         private EncoderPlan Plan(DisplayPictures pictures, long now)
         {
             var wish = _wish;
-            var limits = QualityLimits.Of(wish.Quality);
+            var limits = _without == pictures.Gpu ? QualityLimits.OnProcessor(wish.Quality) : QualityLimits.Of(wish.Quality);
             int fps = Math.Min(limits.Fps, wish.Fps);
             (int Width, int Height) Size(int lines) => PictureSize.Fit(pictures.Width, pictures.Height, wish, Math.Min(limits.Lines, lines));
             if (now >= _nextLines && _encoding is { } e)
@@ -231,11 +238,18 @@ namespace PadForge.Services.RemotePlay.Picture
             return new EncoderPlan(width, height, fps, limits.Rate, _profile);
         }
 
-        private void Trouble(string what, long now)
+        /// <param name="none">The card has no encoder for this viewer, so there
+        /// is nothing to try again.</param>
+        private void Trouble(string what, StreamGpu gpu, bool none, long now)
         {
             SdlDiagLog.WriteLine("REMOTE PLAY encoder: " + what);
             _troubles.Enqueue(now);
             while (now - _troubles.Peek() > TroubleLife) _troubles.Dequeue();
+            if (_without != gpu && (none || _troubles.Count >= MostTroubles))
+            {
+                _without = gpu;
+                _troubles.Clear();
+            }
             _openAt = now + _troubles.Count * 100 * MediaClock.Millisecond;
             if (_troubles.Count < MostTroubles) return;
             End();
@@ -269,9 +283,11 @@ namespace PadForge.Services.RemotePlay.Picture
         {
             if (from != _encoding || _ended) return;
             var (time, share) = from.Given[number % from.Given.Length];
+            bool whole = H264Headers.StartWith(bytes);
+            if (whole) bytes = H264Headers.Complete(bytes);
             if (Volatile.Read(ref from.WholeAsked) is > 0 and var asked && number >= asked)
             {
-                if (H264Headers.StartWith(bytes)) Volatile.Write(ref from.WholeAsked, 0);
+                if (whole) Volatile.Write(ref from.WholeAsked, 0);
                 else if (number - asked >= LatestWhole) from.Fault = "it makes no key frame";
             }
             _sender.SendVideo(bytes, time);

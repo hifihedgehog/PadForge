@@ -94,10 +94,12 @@ namespace PadForge.Services.RemotePlay.Picture
 
         /// <param name="pixels">What it holds from the start, four bytes a
         /// pixel, or null.</param>
-        public nint Texture(int width, int height, uint format, uint use, uint misc = 0, uint[] pixels = null)
+        /// <param name="usage">D3D11_USAGE.</param>
+        /// <param name="access">D3D11_CPU_ACCESS_FLAG.</param>
+        public nint Texture(int width, int height, uint format, uint use, uint misc = 0, uint[] pixels = null, uint usage = 0, uint access = 0)
         {
-            // D3D11_TEXTURE2D_DESC: size, one mip, one slice, format, one sample, default usage, bind, no CPU access, misc.
-            uint* desc = stackalloc uint[11] { (uint)width, (uint)height, 1, 1, format, 1, 0, 0, use, 0, misc };
+            // D3D11_TEXTURE2D_DESC: size, one mip, one slice, format, one sample, usage, bind, CPU access, misc.
+            uint* desc = stackalloc uint[11] { (uint)width, (uint)height, 1, 1, format, 1, 0, usage, use, access, misc };
             nint texture;
             fixed (uint* data = pixels)
             {

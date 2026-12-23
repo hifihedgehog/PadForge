@@ -158,6 +158,166 @@ namespace PadForge.Tests
             Assert.Equal(720, After(1.5, 8e6, over: 1.3));
         }
 
+        /// <summary>An encoder that takes a number and no rate. Six steps halve
+        /// a picture's bytes. A repeat costs something only when it is finer
+        /// than the last one, and a picture of a motion costs more when it
+        /// is.</summary>
+        private sealed class NumberedEncoder
+        {
+            private const int Pixels = 1280 * 720;
+            private readonly PictureQp _rule = new(Pixels);
+            public double Moving = 0.16 * Pixels;
+            public readonly List<int> Numbers = new() { PictureQp.Coarsest };
+
+            public double Give(double share, bool key = false, bool fresh = true)
+            {
+                int number = _rule.Next(share, key, fresh), finer = Math.Max(0, Numbers[^1] - number);
+                Assert.True(key || finer <= PictureQp.LargestStep);
+                double cost = key ? 1.4 * Pixels : fresh ? Moving * (1 + 0.3 * finer) : 0.15 * Pixels * finer;
+                int bytes = 100 + (int)(cost * Math.Pow(2, -number / 6.0));
+                _rule.Took(bytes, number, share, key, fresh);
+                Numbers.Add(number);
+                return bytes / share;
+            }
+
+            public double[] Move(double share, int pictures) => Enumerable.Range(0, pictures).Select(_ => Give(share)).ToArray();
+        }
+
+        /// <summary>Where the processor encodes, each picture is as coarse as
+        /// the network asks for. A slower one is served from the next picture
+        /// on, and a faster one within half a second. A key frame costs four
+        /// pictures and no quality after it.</summary>
+        [Fact]
+        public void ThePicturesOfAMotion_TakeWhatTheNetworkCarries()
+        {
+            const double Share = 4e6 / 8 / 60;
+            var encoder = new NumberedEncoder();
+            Assert.InRange(encoder.Give(Share, key: true), 2, 4);
+            encoder.Move(Share, 60);
+            var steady = encoder.Move(Share, 120);
+            Assert.InRange(steady.Average(), 0.85, 1.05);
+            Assert.InRange(steady.Max(), 0, 1.5);
+
+            Assert.InRange(encoder.Move(Share / 3, 120).Max(), 0, 1.5);
+            encoder.Move(Share, 30);
+            Assert.InRange(encoder.Move(Share, 60).Average(), 0.85, 1.05);
+
+            int before = encoder.Numbers[^1];
+            Assert.InRange(encoder.Give(Share, key: true), 2, 4.1);
+            Assert.InRange(encoder.Move(Share, 15).Max(), 0, 1.5);
+            Assert.InRange(encoder.Numbers[^1], 0, before + 1);
+
+            // A network that carries next to nothing gets fewer pictures and none that falls apart.
+            encoder.Move(100, 30);
+            Assert.Equal(PictureQp.Coarsest, encoder.Numbers.Max());
+        }
+
+        /// <summary>A screen that comes to rest gets sharper with every repeat,
+        /// up to the finest. The first picture of the next motion is no burst.
+        /// Another scene after a calm one holds the picture up for a fifth of a
+        /// second at most.</summary>
+        [Fact]
+        public void AStillPicture_GetsSharper_AndTheNextMotionIsNoBurst()
+        {
+            const double Share = 4e6 / 8 / 60;
+            var encoder = new NumberedEncoder();
+            encoder.Give(Share, key: true);
+            encoder.Move(Share, 60);
+            int repeats = 0;
+            for (; encoder.Numbers[^1] > PictureQp.Finest; repeats++)
+            {
+                Assert.InRange(encoder.Give(Share, fresh: false), 0.05, 4);
+                Assert.True(encoder.Numbers[^1] < encoder.Numbers[^2]);
+            }
+            Assert.InRange(repeats, 1, 18);
+            for (int i = 0; i < 100; i++) encoder.Give(Share, fresh: false);
+            Assert.InRange(encoder.Give(Share), 0, 1.3);
+
+            encoder.Moving /= 20;
+            encoder.Move(Share, 300);
+            encoder.Moving = 1.4 * 1280 * 720;
+            Assert.InRange(encoder.Give(Share), 4, 12.5);
+        }
+
+        /// <summary>The processor gets half the pictures or half the lines of
+        /// what a graphics card does.</summary>
+        [Fact]
+        public void TheProcessor_EncodesLessThanTheCard()
+        {
+            foreach (var quality in Enum.GetValues<RemotePlayQuality>())
+            {
+                QualityLimits card = QualityLimits.Of(quality), processor = QualityLimits.OnProcessor(quality);
+                Assert.True(processor.Lines <= card.Lines && processor.Fps <= card.Fps && processor.Rate <= card.Rate);
+                Assert.InRange((long)processor.Lines * processor.Lines * 16 / 9 * processor.Fps, 1, 1920L * 1080 * 30);
+            }
+        }
+
+        // ─────────────────────────────────────────────
+        //  What a key frame says first
+        // ─────────────────────────────────────────────
+
+        /// <summary>The set as NVIDIA's encoder and Windows' own wrote it, and
+        /// the one a viewer gets, which FFmpeg reads as BT.709 with no picture
+        /// held back. Nothing else of the picture changes.</summary>
+        [Theory]
+        [InlineData("6764002AAC2B403C0113F2E02D4040405000003E80001D4C00F1C2AA", "6764002AAC2B403C0113F2CD40404041B41108D4")]
+        [InlineData("6764002AAC2B403C0113F2E022000003000200000300F01B41108D40", "6764002AAC2B403C0113F2CD40404041B41108D4")]
+        [InlineData("6742C02095A014016EC05A808080A000007D00003A9801E38554", "6742C02095A014016E9A80808083682211A8")]
+        [InlineData("6742C02095A014016EC044000003000400000301E03682211A80", "6742C02095A014016E9A80808083682211A8")]
+        public void EveryEncodersKeyFrame_SaysTheSame(string set, string completed)
+        {
+            const string Start = "000001", LongStart = "00000001", Delimiter = "0910", Second = "68EE3CB0", KeySlice = "65B8047F8D", Slice = "419A0203";
+            byte[] picture = Convert.FromHexString(LongStart + Delimiter + LongStart + set + LongStart + Second + Start + KeySlice);
+            Assert.True(H264Headers.StartWith(picture));
+            Assert.Equal(LongStart + Delimiter + LongStart + completed + LongStart + Second + Start + KeySlice, Convert.ToHexString(H264Headers.Complete(picture)));
+
+            byte[] later = Convert.FromHexString(LongStart + Delimiter + Start + Slice);
+            Assert.False(H264Headers.StartWith(later));
+            Assert.Equal(later, H264Headers.Complete(later).ToArray());
+        }
+
+        /// <summary>The same for the sets no encoder here has written yet: no
+        /// last part at all, scaling lists, fields, a cut picture, the pictures'
+        /// order told in advance, and a number with so many zeros that the bytes
+        /// need a 3 between them.</summary>
+        [Theory]
+        [InlineData(66, false, false)]
+        [InlineData(77, true, false)]
+        [InlineData(100, false, true)]
+        [InlineData(100, true, true)]
+        public void ASetOfAnotherKind_IsReadToItsEnd(int profile, bool advance, bool lists)
+        {
+            static string Bits(long value, int count) => Convert.ToString(value, 2).PadLeft(count, '0');
+            static string Number(int value) => new string('0', Bits(value + 1, 1).Length - 1) + Bits(value + 1, 1);
+            static string Bytes(string bits)
+            {
+                bits += "1";
+                bits = bits.PadRight((bits.Length + 7) / 8 * 8, '0');
+                string bytes = string.Concat(Enumerable.Range(0, bits.Length / 8).Select(i => Convert.ToByte(bits.Substring(i * 8, 8), 2).ToString("X2")));
+                for (int i = 0; i + 6 <= bytes.Length; i += 2)
+                    if (bytes.Substring(i, 5) == "00000" && bytes[i + 5] <= '3') bytes = bytes.Insert(i + 4, "03");
+                return bytes;
+            }
+
+            const int References = 3;
+            string head = Bits(0x67, 8) + Bits(profile, 8) + Bits(0, 8) + Bits(41, 8) + Number(0);
+            if (profile == 100)
+            {
+                head += Number(1) + Number(0) + Number(0) + "0" + (lists ? "1" : "0");
+                // The first list has sixteen steps of +1, the second stops at its first step, the last has 64 steps of -1 and +1.
+                if (lists) head += "1" + string.Concat(Enumerable.Repeat(Number(1), 16)) + "1" + Number(16) + "00000" + "1" + string.Concat(Enumerable.Repeat(Number(2) + Number(1), 32));
+            }
+            head += Number(4) + (advance ? Number(1) + "0" + Number(0) + Number(0) + Number(2) + Number(65535) + Number(65535) : Number(0) + Number(4));
+            head += Number(References) + "0" + Number(119) + Number(33) + "0" + "1" + "1" + "1" + Number(0) + Number(0) + Number(0) + Number(2);
+
+            // ITU-T H.264, E.1.1: present, no shape, no overscan, a signal that is unnamed, limited and BT.709 three times,
+            // five things that are not there, and the limits: 2, 1, 16, 16, no reordering, as many pictures as references.
+            string end = "1" + "0" + "0" + "1" + "101" + "0" + "1" + "000000010000000100000001" + "00000" + "1" + "1" + Number(2) + Number(1) + Number(16) + Number(16) + Number(0) + Number(References);
+            const string Start = "000001", KeySlice = "65B8047F8D";
+            foreach (string former in new[] { "0", "1" + "0" + "0" + "0" + "0" + "0" + "0" + "0" + "0" + "0" })
+                Assert.Equal(Start + Bytes(head + end) + Start + KeySlice, Convert.ToHexString(H264Headers.Complete(Convert.FromHexString(Start + Bytes(head + former) + Start + KeySlice))));
+        }
+
         // ─────────────────────────────────────────────
         //  From a pick to a viewer
         // ─────────────────────────────────────────────

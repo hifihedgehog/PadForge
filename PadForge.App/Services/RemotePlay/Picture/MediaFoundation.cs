@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using PadForge.Engine.RemotePlay.Media;
 using static PadForge.Common.Input.ScreenColor.ScreenDxgi;
 
 namespace PadForge.Services.RemotePlay.Picture
@@ -70,7 +71,9 @@ namespace PadForge.Services.RemotePlay.Picture
             BPictures = new("8d390aac-dc5c-4200-b57f-814d04babab2"),
             Scenario = new("b28a6e64-3ff9-446a-8a4b-0d7a53413236"),
             TemporalLayers = new("19caebff-b74d-4cfd-8c27-c2f9d97d5f52"),
-            ForceKeyFrame = new("398c1b98-8353-475a-9ef2-8f265d260345");
+            ForceKeyFrame = new("398c1b98-8353-475a-9ef2-8f265d260345"),
+            PictureQpNow = new("2cb5696b-23fb-4ce1-a0f9-ef5b90fd55ca"),
+            WorkerThreads = new("b0c8bf60-16f7-4951-a30b-1db1609293d6");
 
         private static readonly Lazy<bool> s_started = new(Start);
 
@@ -115,6 +118,97 @@ namespace PadForge.Services.RemotePlay.Picture
             Marshal.FreeCoTaskMem((nint)found);
             return first;
         }
+
+        /// <summary>The H.264 encoder that comes with Windows, as an
+        /// IMFTransform. It works on the processor (CLSID_MSH264EncoderMFT,
+        /// wmcodecdsp.h).</summary>
+        public static nint OwnEncoder()
+        {
+            const uint InProcess = 1;
+            if (!IsHere) throw new InvalidOperationException("this Windows has no Media Foundation");
+            Com.Check(CoCreateInstance(new Guid("6CA50344-051A-4DED-9779-A43305165E35"), 0, InProcess, IID_IMFTransform, out nint made), "Windows' H.264 encoder");
+            return made;
+        }
+
+        /// <summary>A picture's type: its size, its pace and, where the encoder
+        /// takes them, its colors.</summary>
+        public static nint PictureType(Guid format, EncoderPlan plan, bool colors)
+        {
+            const uint Progressive = 2, Bt709 = 2, Transfer709 = 5, Matrix709 = 1, Limited = 2;
+            Com.Check(MFCreateMediaType(out nint type), "MFCreateMediaType");
+            Set(type, MajorType, Video);
+            Set(type, SubType, format);
+            Set(type, FrameSize, plan.Width, plan.Height);
+            Set(type, FrameRate, plan.Fps, 1);
+            Set(type, PixelAspect, 1, 1);
+            Set(type, Interlacing, Progressive);
+            if (!colors) return type;
+            Set(type, Primaries, Bt709);
+            Set(type, Transfer, Transfer709);
+            Set(type, YuvMatrix, Matrix709);
+            Set(type, NominalRange, Limited);
+            return type;
+        }
+
+        /// <summary>The output's type first and then the input's. The other
+        /// order is refused.</summary>
+        /// <param name="profile">eAVEncH264VProfile.</param>
+        public static int SetTypes(nint transform, uint output, uint input, EncoderPlan plan, uint profile, int rate, bool colors)
+        {
+            nint type = PictureType(H264, plan, colors);
+            Set(type, AverageBitrate, (uint)rate);
+            Set(type, Profile, profile);
+            int hr = ((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(transform, 16))(transform, output, type, 0);
+            Release(ref type);
+            if (hr < 0) return hr;
+            type = PictureType(Nv12, plan, colors);
+            hr = ((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(transform, 15))(transform, input, type, 0);
+            Release(ref type);
+            return hr;
+        }
+
+        // MFT_MESSAGE_TYPE
+        public const uint Flush = 0, SetD3DManager = 2, BeginStreaming = 0x10000000, EndStreaming = 0x10000001, StartOfStream = 0x10000003;
+
+        /// <summary>IMFTransform::ProcessMessage.</summary>
+        public static int Message(nint transform, uint message, nint parameter = 0)
+            => ((delegate* unmanaged[Stdcall]<nint, uint, nint, int>)Slot(transform, 23))(transform, message, parameter);
+
+        /// <summary>A sample around one buffer. The time is the picture's
+        /// number. It comes back with the encoded picture and says which one
+        /// that is (<see cref="NumberOf"/>).</summary>
+        public static nint Sample(nint buffer, long number, int fps)
+        {
+            Com.Check(MFCreateSample(out nint sample), "MFCreateSample");
+            Com.Check(((delegate* unmanaged[Stdcall]<nint, nint, int>)Slot(sample, 42))(sample, buffer), "AddBuffer");
+            Com.Check(((delegate* unmanaged[Stdcall]<nint, long, int>)Slot(sample, 36))(sample, number * MediaClock.Second / fps), "SetSampleTime");
+            Com.Check(((delegate* unmanaged[Stdcall]<nint, long, int>)Slot(sample, 38))(sample, MediaClock.Second / fps), "SetSampleDuration");
+            return sample;
+        }
+
+        public static long NumberOf(nint sample, int fps)
+        {
+            long time;
+            Com.Check(((delegate* unmanaged[Stdcall]<nint, long*, int>)Slot(sample, 35))(sample, &time), "GetSampleTime");
+            return (time * fps + MediaClock.Second / 2) / MediaClock.Second;
+        }
+
+        // ── IMFMediaBuffer ──────────────────────────────
+
+        /// <summary>What a buffer holds, until <see cref="Unlock"/>.</summary>
+        /// <param name="room">All it has room for, to write into.</param>
+        public static Span<byte> Lock(nint buffer, bool room = false)
+        {
+            byte* data;
+            uint most, length;
+            Com.Check(((delegate* unmanaged[Stdcall]<nint, byte**, uint*, uint*, int>)Slot(buffer, 3))(buffer, &data, &most, &length), "Lock");
+            return new Span<byte>(data, (int)(room ? most : length));
+        }
+
+        public static void Unlock(nint buffer) => ((delegate* unmanaged[Stdcall]<nint, int>)Slot(buffer, 4))(buffer);
+
+        public static void SetLength(nint buffer, uint length)
+            => Com.Check(((delegate* unmanaged[Stdcall]<nint, uint, int>)Slot(buffer, 6))(buffer, length), "SetCurrentLength");
 
         // ── IMFAttributes ───────────────────────────────
 
@@ -162,6 +256,7 @@ namespace PadForge.Services.RemotePlay.Picture
         private struct Variant { public ushort Type, R1, R2, R3; public ulong Value, Rest; }
 
         public static int Tell(nint codec, Guid property, uint value) => Tell(codec, property, new Variant { Type = 19, Value = value });      // VT_UI4
+        public static int Tell(nint codec, Guid property, ulong value) => Tell(codec, property, new Variant { Type = 21, Value = value });     // VT_UI8
         public static int Tell(nint codec, Guid property, bool value) => Tell(codec, property, new Variant { Type = 11, Value = value ? 0xFFFFu : 0 }); // VT_BOOL
 
         private static int Tell(nint codec, Guid property, Variant value)
@@ -185,9 +280,15 @@ namespace PadForge.Services.RemotePlay.Picture
         public static extern int MFCreateDXGISurfaceBuffer(in Guid iid, nint surface, uint subresource, int bottomUp, out nint buffer);
 
         [DllImport("mfplat.dll")]
-        public static extern int MFCreateSample(out nint sample);
+        private static extern int MFCreateSample(out nint sample);
 
         [DllImport("mfplat.dll")]
-        public static extern int MFCreateMediaType(out nint type);
+        public static extern int MFCreateMemoryBuffer(uint size, out nint buffer);
+
+        [DllImport("mfplat.dll")]
+        private static extern int MFCreateMediaType(out nint type);
+
+        [DllImport("ole32.dll")]
+        private static extern int CoCreateInstance(in Guid clsid, nint outer, uint context, in Guid iid, out nint made);
     }
 }

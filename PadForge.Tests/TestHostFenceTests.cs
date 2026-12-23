@@ -761,6 +761,9 @@ namespace PadForge.Tests
             // Assetto Corsa writes (#531).
             new object[] { Telemetry, "private void BindUdp()", "if (OffLimitsForTest && IsSharedPort(_port))", "new Socket(" },
             new object[] { Kunos, "private bool TryOpen()", "if (OffLimitsForTest && (_physicsName == PhysicsName || _staticName == StaticName || _graphicsName == GraphicsName))", "MemoryMappedFile.OpenExisting(" },
+            // The graphics card's video encoder and Windows' own.
+            new object[] { PlayEncoder, "public static nint FindHardwareEncoder(long luid)", "if (!IsHere) return 0;", "MFTEnum2(" },
+            new object[] { PlayEncoder, "public static nint OwnEncoder()", "if (!IsHere) throw", "CoCreateInstance(" },
         };
 
         /// <summary>Where a member does other work first, its fence is

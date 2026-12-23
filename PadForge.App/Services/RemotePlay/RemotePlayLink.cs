@@ -2,6 +2,7 @@ using System.Net;
 using System.Text;
 using System.Text.Json;
 using PadForge.Engine;
+using PadForge.Engine.RemotePlay;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Rtc;
 
@@ -12,6 +13,11 @@ namespace PadForge.Services.RemotePlay
     /// shows the picture itself gets it over the link's direct way. One that
     /// passes a browser's page on gets the talk alone, and that browser
     /// connects to this PC as one on its own page does.
+    ///
+    /// <para>What somebody there does with touch, mouse and keyboard comes with
+    /// the stream, or beside the text of a page's talk. The device's
+    /// <see cref="RemotePlayInput"/> takes both, while the user lets
+    /// it.</para>
     /// </summary>
     internal sealed class RemotePlayLink
     {
@@ -96,10 +102,13 @@ namespace PadForge.Services.RemotePlay
             /// null.</param>
             private async Task TellAsync(RemotePlayLine line, int? slot)
             {
+                var page = new PageInput(link._sessions, line);
                 try
                 {
                     await foreach (var news in line.News.ReadAllAsync().ConfigureAwait(false))
                     {
+                        // While nobody takes what a page does, the other PC forgets what of it still waits there, as the rest of a long text.
+                        if (slot == null && news.Input is { } on) talk.Input = on && news.State != RemotePlayState.Waiting ? page : null;
                         var words = link._words.Words(news);
                         if (news.End != null) talk.End(words.ToJsonString());
                         else if (slot is not { } number || news.State != RemotePlayState.Allowed) talk.Say(words.ToJsonString());
@@ -129,6 +138,7 @@ namespace PadForge.Services.RemotePlay
                 int fps = wish.Rate > 0 ? (int)Math.Round(wish.Rate) : UsualRate;
                 _stream = link._host.Make(_line, way, way.Dispose, way.Plan, Profile, wish.Width, wish.Height, fps);
                 way.RtcpArrived = _stream.Hear;
+                way.Input = _stream.Input;
                 if (!link._sessions.Show(_line, _stream)) { _stream.End(); return; }
                 // Its reports show the other PC that this one is there, before the first picture is.
                 _stream.Start();
@@ -154,6 +164,19 @@ namespace PadForge.Services.RemotePlay
                 _stream?.End();
                 link._sessions.Lost(_line);
             }
+        }
+
+        /// <summary>What a page behind another PC does here. Each of its offers
+        /// makes another stream, so the one it has is looked up at each
+        /// call.</summary>
+        private sealed class PageInput(RemotePlaySessions sessions, RemotePlayLine line) : IPlayInputOutput
+        {
+            private RemotePlayInput Now => sessions.InputOf(line);
+
+            public void Move(int x, int y) => Now?.Move(x, y);
+            public void Point(int x, int y) => Now?.Point(x, y);
+            public void Apply(in PlayInputEvent input) => Now?.Apply(input);
+            public void Touch(ReadOnlySpan<PlayTouch> touches) => Now?.Touch(touches);
         }
     }
 }

@@ -10,7 +10,9 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
+using PadForge.Common.Input;
 using PadForge.Engine.RemoteLink;
+using PadForge.Engine.RemotePlay;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 using PadForge.Engine.RemotePlay.Rtc;
@@ -36,22 +38,32 @@ namespace PadForge.Tests
             public readonly ConcurrentQueue<(string Display, StreamViewer Viewer)> Watched = new();
             public readonly RemotePlayLink Link;
             public readonly int Port;
+            /// <summary>The newest talk of another PC.</summary>
+            public volatile LinkTalk Talk;
 
-            public Shown(Func<string, IPAddress> addressOf = null)
+            public Shown(Func<string, IPAddress> addressOf = null, TouchOutput touches = null, RemotePlayDesktop desktop = null)
             {
                 var host = new RemotePlayHost(Sessions,
                     () => new RemotePlayDisplay[] { new(FirstDisplay, 2560, 1600, true), new(SecondDisplay, 1920, 1080, false) },
-                    (display, viewer) => Watched.Enqueue((display, viewer)));
+                    (display, viewer) => Watched.Enqueue((display, viewer)), touches: touches, desktop: desktop);
                 using var free = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
                 free.Bind(new IPEndPoint(IPAddress.Loopback, 0));
                 Port = ((IPEndPoint)free.LocalEndPoint).Port;
                 Link = new RemotePlayLink(Sessions, host, _ => "Living Room", addressOf ?? Server.PeerAddress, () => Port);
-                Server.TalkOpened = Link.Open;
+                Server.TalkOpened = talk =>
+                {
+                    Talk = talk;
+                    Link.Open(talk);
+                };
             }
 
             /// <summary>Answers the one card that waits.</summary>
-            public void Allow(bool remember = false)
-                => Assert.True(Sessions.Answer(Sessions.Entries.Single(e => e.State == RemotePlayState.Waiting).Id, true, remember));
+            public void Allow(bool remember = false, bool input = false)
+                => Assert.True(Sessions.Answer(Sessions.Entries.Single(e => e.State == RemotePlayState.Waiting).Id, true, remember, input));
+
+            /// <summary>Turns the switch of the one device that is
+            /// kept.</summary>
+            public void Let(bool on) => Sessions.SetInput(Sessions.Store.Devices.Single().Id, on);
 
             public void Dispose() => Server.Dispose();
         }
@@ -195,6 +207,135 @@ namespace PadForge.Tests
             Assert.True(browser.HearsGoodbye(TimeSpan.FromSeconds(5)));
             Assert.True(await WaitUntil(() => page.End == "Lost", 5000));
             Assert.Empty(pc.Sessions.Entries);
+        }
+
+        /// <summary>A key and a finger at a linked PC. Nothing of them counts
+        /// until the user of this PC lets it, and what is down then has to go
+        /// down again. It goes up when the user takes that back, when the same
+        /// place watches in another window, and when nothing more is heard of
+        /// that PC.</summary>
+        [Fact]
+        public async Task WhatIsDoneAtALinkedPc_CountsWhileTheUserLetsIt()
+        {
+            using var screen = new TouchedScreen();
+            var desk = new StandInDesktop();
+            using var queue = new QueuedInput(desk);
+            using var watches = PlayServer();
+            using var pc = new Shown(touches: screen.Touches, desktop: desk);
+            await LinkAsync(watches, pc.Server);
+            LinkWatch Watch() => new(() => watches, watches.ConnectedFingerprints()[0], 1600, 900, 60) { Ask = () => new JsonObject { ["viewer"] = "tv1" } };
+            LinkWatch first = Watch(), watch = first;
+            Task<bool> Until(Func<bool> done) => WaitUntil(() => { first.Tick(MediaClock.Now); watch.Tick(MediaClock.Now); return done(); }, 5000);
+            async Task Sends(string words)
+            {
+                string sent = "";
+                Assert.True(await Until(() => (sent = (sent + " " + queue.Next()).Trim()) == words), $"\"{sent}\", not \"{words}\"");
+            }
+            void Key(bool down) => watch.Input.Event(new PlayInputEvent(down ? PlayInputKind.KeyDown : PlayInputKind.KeyUp, false, 0x41, 0x1E), 0, 0, MediaClock.Now);
+            void Finger(PlayTouchPhase phase, int x) => watch.Input.Touch([new PlayTouch(0, phase, x, 0)], MediaClock.Now);
+
+            Assert.True(await Until(() => watch.State == LinkWatchState.Waiting), watch.State.ToString());
+            pc.Allow();
+            Assert.True(await Until(() => watch.Input != null && pc.Watched.Count == 1), watch.State.ToString());
+            Key(true);
+            Finger(PlayTouchPhase.Down, 0);
+            Assert.True(await Until(() => watch.Input.Unheard == 0));
+            Assert.Equal("", queue.Next());
+
+            pc.Let(true);
+            Finger(PlayTouchPhase.Up, 0);
+            Finger(PlayTouchPhase.Down, 32768);
+            Key(true);
+            await Sends("41/1E+");
+            Assert.Equal("0 down 960,0", screen.Next());
+            pc.Let(false);
+            Assert.Equal("41/1E-", queue.Next());
+            Assert.Equal("0 cancel 960,0", screen.Next());
+
+            pc.Let(true);
+            Key(true);
+            await Sends("41/1E+");
+            watch = Watch();
+            await Sends("41/1E-");
+            // The sessions are asked last: they answer once the new picture is theirs.
+            Assert.True(await Until(() => watch.Input != null && pc.Watched.Count == 2 && pc.Sessions.AnyInput), watch.State.ToString());
+            Key(true);
+            await Sends("41/1E+");
+            // Nobody ticks the watch any more, as when that PC has lost its network.
+            string last = "";
+            Assert.True(await WaitUntil(() => (last += queue.Next()) == "41/1E-", 5000), last);
+            first.Dispose();
+            watch.Dispose();
+        }
+
+        /// <summary>What a page behind a linked PC does comes beside the text of
+        /// its talk. It reaches the picture that page has at that moment, and
+        /// nobody while it has none. What is down goes up with that picture, with
+        /// the user's word and with the talk. The question for the pointer is
+        /// text, and so is its answer.</summary>
+        [Fact]
+        public async Task WhatAPageBehindALinkedPcDoes_ReachesThePictureItHas()
+        {
+            using var screen = new TouchedScreen();
+            var desk = new StandInDesktop { Arrow = (true, (960, 270)) };
+            using var queue = new QueuedInput(desk);
+            using var between = PlayServer();
+            using var pc = new Shown(touches: screen.Touches, desktop: desk);
+            await LinkAsync(between, pc.Server);
+            var page = new Behind(between);
+            Assert.True(page.Talk.Say("""{"type":"ask","viewer":"phone1"}"""));
+            page.Hears("waiting");
+            Assert.Null(pc.Talk.Input);
+            pc.Allow(input: true);
+            Assert.True(page.Hears("allowed").GetProperty("input").GetBoolean());
+
+            var way = page.Talk.InputWay;
+            var sender = (PlayInputSender)Field(way, "_sender");
+            async Task Sends(string words)
+            {
+                string sent = "";
+                Assert.True(await WaitUntil(() => (sent = (sent + " " + queue.Next()).Trim()) == words, 5000), $"\"{sent}\", not \"{words}\"");
+            }
+            void Key(bool down) => way.Apply(new PlayInputEvent(down ? PlayInputKind.KeyDown : PlayInputKind.KeyUp, false, 0, 0x1E));
+            Key(true);
+            Key(false);
+            Assert.True(await WaitUntil(() => sender.Unheard == 0, 5000));
+            using var first = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            page.Offers(first.Offer, null);
+            page.Hears("answer");
+            Assert.Equal("", queue.Next());
+
+            way.Point(65535, 0);
+            Key(true);
+            await Sends("at 1919,0 1E+");
+            way.Touch(0, PlayTouchPhase.Down, 32768, 0);
+            Assert.Equal("0 down 960,0", screen.Next());
+            Assert.True(page.Talk.Say("""{"type":"pointer"}"""));
+            Assert.Equal("""{"type":"pointer","shown":true,"x":32785,"y":16414}""", page.Hears("pointer").GetRawText());
+
+            using var second = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            page.Offers(second.Offer, null);
+            page.Hears("answer");
+            Assert.Equal("1E-", queue.Next());
+            Assert.Equal("0 cancel 960,0", screen.Next());
+            way.Touch(0, PlayTouchPhase.Up, 0, 0);
+            way.Touch(0, PlayTouchPhase.Down, 0, 0);
+            Assert.Equal("0 down 0,0", screen.Next());
+            Key(true);
+            await Sends("1E+");
+            pc.Let(false);
+            Assert.Equal("1E-", queue.Next());
+            Assert.Equal("0 cancel 0,0", screen.Next());
+            page.Hears("input");
+            // The PC in between hears so too, and forgets what waits there, as the rest of a long text.
+            Assert.Null(pc.Talk.Input);
+            pc.Let(true);
+            page.Hears("input");
+            Key(true);
+            // The user of this PC may have moved the pointer meanwhile, so it goes back to where the page has it.
+            await Sends("at 1919,0 1E+");
+            page.Talk.End();
+            await Sends("1E-");
         }
 
         /// <summary>A page that goes away without a word keeps its permission for

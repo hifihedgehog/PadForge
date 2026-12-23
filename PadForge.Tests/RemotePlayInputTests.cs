@@ -10,6 +10,93 @@ using PadForge.Services.RemotePlay;
 
 namespace PadForge.Tests
 {
+    /// <summary>Stands in for what Windows says of the desktop: two displays,
+    /// the left one of them above and beside the main one.</summary>
+    internal sealed class StandInDesktop : RemotePlayDesktop
+    {
+        internal const string Left = @"\\.\DISPLAY2", Main = @"\\.\DISPLAY1";
+
+        internal Int32Rect MainBounds = new(0, 0, 1920, 1080);
+        internal bool Swapped;
+        /// <summary>What the layout has: the key of each character, and the keys
+        /// at places.</summary>
+        internal readonly Dictionary<char, short> Keys = new();
+        internal readonly Dictionary<ushort, ushort> Places = new();
+        /// <summary>Whether the pointer shows, and where it is.</summary>
+        internal (bool Shown, (int X, int Y)? At) Arrow = (true, (0, 0));
+        /// <summary>How often it was asked where a display is, and for the
+        /// pointer.</summary>
+        internal int Looks, Glances;
+
+        internal override Int32Rect BoundsOf(string display)
+        {
+            Looks++;
+            return display == Left ? new Int32Rect(-2560, -300, 2560, 1440) : MainBounds;
+        }
+
+        internal override Int32Rect Whole => new(-2560, -300, 4480, 1440);
+        internal override bool ButtonsSwapped => Swapped;
+        internal override (bool Shown, (int X, int Y)? At) Pointer { get { Glances++; return Arrow; } }
+        internal override short KeyOf(char character) => Keys.GetValueOrDefault(character, (short)-1);
+        internal override ushort KeyAt(ushort place) => Places.GetValueOrDefault(place);
+    }
+
+    /// <summary>Reads what PadForge's output queue gives to Windows, before it
+    /// gets there. The queue is one for the whole program.</summary>
+    internal sealed class QueuedInput : IDisposable
+    {
+        private readonly List<InputManager.InjectedEvent> _sent = new();
+        private readonly Int32Rect _desktop;
+
+        internal QueuedInput(RemotePlayDesktop desktop)
+        {
+            _desktop = desktop.Whole;
+            InputManager.FlushPendingInput();
+            InputManager.SentForTest = batch => { lock (_sent) _sent.AddRange(batch); };
+        }
+
+        /// <summary>What went to Windows since it was asked last. A key by its
+        /// place is "1E" or "E048", one by its virtual key "A1/36", and a
+        /// character stands in quotes. + is down and - is up.</summary>
+        internal string Next()
+        {
+            InputManager.FlushPendingInput();
+            lock (_sent)
+            {
+                string words = string.Join(" ", _sent.Select(Word));
+                _sent.Clear();
+                return words;
+            }
+        }
+
+        private string Word(InputManager.InjectedEvent e)
+        {
+            const uint ExtendedKey = 1, KeyUp = 2, Unicode = 4, ByPlace = 8;
+            if (e.Keyboard)
+            {
+                string place = ((e.Flags & ExtendedKey) != 0 ? "E0" : "") + e.Scan.ToString("X2");
+                string key = (e.Flags & Unicode) != 0 ? "'" + (char)e.Scan + "'" : (e.Flags & ByPlace) != 0 ? place : $"{e.Vk:X2}/{place}";
+                return key + ((e.Flags & KeyUp) != 0 ? "-" : "+");
+            }
+            return e.Flags switch
+            {
+                0x0001 => $"by {e.Dx},{e.Dy}",
+                // Windows takes a share of the whole desktop, and drops what is left of a pixel.
+                0xC001 => $"at {(e.Dx * _desktop.Width >> 16) + _desktop.X},{(e.Dy * _desktop.Height >> 16) + _desktop.Y}",
+                0x0002 => "left+", 0x0004 => "left-", 0x0008 => "right+", 0x0010 => "right-", 0x0020 => "middle+", 0x0040 => "middle-",
+                0x0080 => $"x{e.Data}+", 0x0100 => $"x{e.Data}-",
+                0x0800 => $"wheel {(int)e.Data}", 0x1000 => $"sideways {(int)e.Data}",
+                _ => e.ToString(),
+            };
+        }
+
+        public void Dispose()
+        {
+            InputManager.FlushPendingInput();
+            InputManager.SentForTest = null;
+        }
+    }
+
     /// <summary>
     /// What a device that watches does on this PC: where on the display a finger
     /// or the pointer lands, which keys, clicks and characters go to Windows and
@@ -20,51 +107,21 @@ namespace PadForge.Tests
     [Collection("SettingsManagerStatics")]
     public class RemotePlayInputTests
     {
-        private const string Left = @"\\.\DISPLAY2", Main = @"\\.\DISPLAY1";
-
-        /// <summary>A desktop of two displays, the left one of them above and
-        /// beside the main one.</summary>
-        private sealed class Desk : RemotePlayDesktop
-        {
-            public Int32Rect MainBounds = new(0, 0, 1920, 1080);
-            public bool Swapped;
-            /// <summary>What the layout has: the key of each character, and the
-            /// keys at places.</summary>
-            public readonly Dictionary<char, short> Keys = new();
-            public readonly Dictionary<ushort, ushort> Places = new();
-            /// <summary>Whether the pointer shows, and where it is.</summary>
-            public (bool Shown, (int X, int Y)? At) Arrow = (true, (0, 0));
-            /// <summary>How often it was asked where a display is, and for the
-            /// pointer.</summary>
-            public int Looks, Glances;
-
-            internal override Int32Rect BoundsOf(string display)
-            {
-                Looks++;
-                return display == Left ? new Int32Rect(-2560, -300, 2560, 1440) : MainBounds;
-            }
-
-            internal override Int32Rect Whole => new(-2560, -300, 4480, 1440);
-            internal override bool ButtonsSwapped => Swapped;
-            internal override (bool Shown, (int X, int Y)? At) Pointer { get { Glances++; return Arrow; } }
-            internal override short KeyOf(char character) => Keys.GetValueOrDefault(character, (short)-1);
-            internal override ushort KeyAt(ushort place) => Places.GetValueOrDefault(place);
-        }
+        private const string Left = StandInDesktop.Left, Main = StandInDesktop.Main;
 
         /// <summary>A PC and a device that may control it.</summary>
         private sealed class Rig : IDisposable
         {
             public readonly TouchedScreen Screen = new();
             public readonly TurnedClock Clock = new();
-            public readonly Desk Desk = new();
+            public readonly StandInDesktop Desk = new();
             public readonly RemotePlayLine Line = new();
             public readonly RemotePlayInput Input;
-            private readonly List<InputManager.InjectedEvent> _sent = new();
+            private readonly QueuedInput _sent;
 
             public Rig()
             {
-                InputManager.FlushPendingInput();
-                InputManager.SentForTest = batch => { lock (_sent) _sent.AddRange(batch); };
+                _sent = new QueuedInput(Desk);
                 Input = Another();
             }
 
@@ -108,19 +165,7 @@ namespace PadForge.Tests
                 foreach (char c in text) input.Apply(new PlayInputEvent(PlayInputKind.Character, false, c, 0));
             }
 
-            /// <summary>What went to Windows since it was asked last. A key by
-            /// its place is "1E" or "E048", one by its virtual key "A1/36", and a
-            /// character stands in quotes. + is down and - is up.</summary>
-            public string Sent()
-            {
-                InputManager.FlushPendingInput();
-                lock (_sent)
-                {
-                    string words = string.Join(" ", _sent.Select(Word));
-                    _sent.Clear();
-                    return words;
-                }
-            }
+            public string Sent() => _sent.Next();
 
             /// <summary>What the device has heard of the pointer since it was
             /// asked last.</summary>
@@ -132,34 +177,11 @@ namespace PadForge.Tests
                 return string.Join(" | ", words);
             }
 
-            private string Word(InputManager.InjectedEvent e)
-            {
-                const uint ExtendedKey = 1, KeyUp = 2, Unicode = 4, ByPlace = 8;
-                if (e.Keyboard)
-                {
-                    string place = ((e.Flags & ExtendedKey) != 0 ? "E0" : "") + e.Scan.ToString("X2");
-                    string key = (e.Flags & Unicode) != 0 ? "'" + (char)e.Scan + "'" : (e.Flags & ByPlace) != 0 ? place : $"{e.Vk:X2}/{place}";
-                    return key + ((e.Flags & KeyUp) != 0 ? "-" : "+");
-                }
-                var all = Desk.Whole;
-                return e.Flags switch
-                {
-                    0x0001 => $"by {e.Dx},{e.Dy}",
-                    // Windows takes a share of the whole desktop, and drops what is left of a pixel.
-                    0xC001 => $"at {(e.Dx * all.Width >> 16) + all.X},{(e.Dy * all.Height >> 16) + all.Y}",
-                    0x0002 => "left+", 0x0004 => "left-", 0x0008 => "right+", 0x0010 => "right-", 0x0020 => "middle+", 0x0040 => "middle-",
-                    0x0080 => $"x{e.Data}+", 0x0100 => $"x{e.Data}-",
-                    0x0800 => $"wheel {(int)e.Data}", 0x1000 => $"sideways {(int)e.Data}",
-                    _ => e.ToString(),
-                };
-            }
-
             public void Dispose()
             {
                 Input.Dispose();
                 Screen.Dispose();
-                InputManager.FlushPendingInput();
-                InputManager.SentForTest = null;
+                _sent.Dispose();
             }
         }
 

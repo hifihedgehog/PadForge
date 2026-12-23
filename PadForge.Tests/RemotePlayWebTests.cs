@@ -490,7 +490,7 @@ namespace PadForge.Tests
         [Fact]
         public async Task ThePage_HearsWhetherThePcShowsItsPointer()
         {
-            var desk = new Desk();
+            var desk = new StandInDesktop { Arrow = (true, (960, 270)) };
             using var run = new Run(ServedPages.Play, desktop: desk);
             using var page = await run.Open("/play/socket", WebSecrets.New());
             await Say(page, """{"type":"ask"}""");
@@ -503,19 +503,10 @@ namespace PadForge.Tests
             Assert.Equal("answer", Text(await Hear(page), "type"));
 
             await Say(page, """{"type":"pointer"}""");
-            Assert.Equal("""{"type":"pointer","shown":true,"x":49184,"y":16416}""", (await Hear(page)).GetRawText());
+            Assert.Equal("""{"type":"pointer","shown":true,"x":32785,"y":16414}""", (await Hear(page)).GetRawText());
             desk.Arrow = (false, null);
             await Say(page, """{"type":"mouse","x":5,"y":5}""");
             Assert.Equal("""{"type":"pointer","shown":false}""", (await Hear(page)).GetRawText());
-        }
-
-        /// <summary>A desktop of one display, on which a test hides the
-        /// pointer.</summary>
-        private sealed class Desk : RemotePlayDesktop
-        {
-            public (bool Shown, (int X, int Y)? At) Arrow = (true, (750, 250));
-            internal override System.Windows.Int32Rect BoundsOf(string display) => new(0, 0, 1000, 1000);
-            internal override (bool Shown, (int X, int Y)? At) Pointer => Arrow;
         }
 
         /// <summary>A browser that closes its connection may come back with

@@ -497,7 +497,7 @@ namespace PadForge.Tests
                 foreach (string path in new[] { "/", "/index.html", "/controller.html", "/api/info", "/display.html" })
                     using (var refused = await http.GetAsync(main + path))
                         Assert.True(refused.StatusCode == HttpStatusCode.NotFound, path + " answered " + (int)refused.StatusCode);
-                Assert.False(run.Server.ServesControls);
+                Assert.False(run.Server.Pages.HasFlag(ServedPages.Controls));
             }
 
             using (var run = Run(rig.Answers, https: false, controls: true))
@@ -528,7 +528,7 @@ namespace PadForge.Tests
             {
                 int port = 20000 + rng.Next(20000);
                 var server = new WebControllerServer(_ => https ? new Lease() : null, () => new LoopbackListener()) { Answers = answers };
-                if (server.Start(port, null, controls))
+                if (server.Start(port, null, controls ? ServedPages.Controls : ServedPages.None))
                 {
                     Assert.Equal(https, server.IsHttps);
                     return new LoopbackRun { Server = server, Port = port };
@@ -588,7 +588,7 @@ namespace PadForge.Tests
                     service.ApplyAnswerRoute();
                     PumpUntil(dispatcher, () => Get<WebControllerServer>(service, "_webServer")?.IsRunning == true);
                     var alone = Get<WebControllerServer>(service, "_webServer");
-                    Assert.False(alone.ServesControls);
+                    Assert.False(alone.Pages.HasFlag(ServedPages.Controls));
                     Assert.Same(answers, alone.Answers);
                     Pump(dispatcher);
                     Assert.False(vm.Dashboard.IsWebControllerRunning);
@@ -596,14 +596,14 @@ namespace PadForge.Tests
                     vm.Dashboard.EnableWebController = true;
                     Call(service, "OnDashboardPropertyChanged", vm.Dashboard, new PropertyChangedEventArgs(nameof(DashboardViewModel.EnableWebController)));
                     PumpUntil(dispatcher, () => Get<WebControllerServer>(service, "_webServer")?.IsRunning == true
-                                                && Get<WebControllerServer>(service, "_webServer").ServesControls);
+                                                && Get<WebControllerServer>(service, "_webServer").Pages.HasFlag(ServedPages.Controls));
                     Assert.False(alone.IsRunning);
                     PumpUntil(dispatcher, () => vm.Dashboard.IsWebControllerRunning);
 
                     vm.Dashboard.EnableWebController = false;
                     Call(service, "OnDashboardPropertyChanged", vm.Dashboard, new PropertyChangedEventArgs(nameof(DashboardViewModel.EnableWebController)));
                     PumpUntil(dispatcher, () => Get<WebControllerServer>(service, "_webServer")?.IsRunning == true
-                                                && !Get<WebControllerServer>(service, "_webServer").ServesControls);
+                                                && !Get<WebControllerServer>(service, "_webServer").Pages.HasFlag(ServedPages.Controls));
 
                     answers.CancelPairing();
                     service.ApplyAnswerRoute();
@@ -642,18 +642,18 @@ namespace PadForge.Tests
                     // The engine is stopped: the page alone.
                     service.ApplyAnswerRoute();
                     PumpUntil(dispatcher, () => Server()?.IsRunning == true);
-                    Assert.False(Server().ServesControls);
+                    Assert.False(Server().Pages.HasFlag(ServedPages.Controls));
 
                     // The engine starts: the web controller's run takes over.
                     Set(service, "_inputManager", RuntimeHelpers.GetUninitializedObject(typeof(InputManager)));
                     Call(service, "StartWebServerIfEnabled");
-                    PumpUntil(dispatcher, () => Server()?.IsRunning == true && Server().ServesControls);
+                    PumpUntil(dispatcher, () => Server()?.IsRunning == true && Server().Pages.HasFlag(ServedPages.Controls));
 
                     // The engine stops: the page alone again.
                     Call(service, "StopWebServer");
                     Set(service, "_inputManager", null);
                     service.ApplyAnswerRoute();
-                    PumpUntil(dispatcher, () => Server()?.IsRunning == true && !Server().ServesControls);
+                    PumpUntil(dispatcher, () => Server()?.IsRunning == true && !Server().Pages.HasFlag(ServedPages.Controls));
 
                     // Disposed: nothing starts.
                     Call(service, "StopWebServer");
@@ -692,10 +692,10 @@ namespace PadForge.Tests
                     // The engine runs: the web controller's run serves the page.
                     Set(service, "_inputManager", new InputManager());
                     Call(service, "StartWebServerIfEnabled");
-                    PumpUntil(dispatcher, () => Server()?.IsRunning == true && Server().ServesControls);
+                    PumpUntil(dispatcher, () => Server()?.IsRunning == true && Server().Pages.HasFlag(ServedPages.Controls));
 
                     service.Stop();
-                    PumpUntil(dispatcher, () => Server()?.IsRunning == true && !Server().ServesControls);
+                    PumpUntil(dispatcher, () => Server()?.IsRunning == true && !Server().Pages.HasFlag(ServedPages.Controls));
                     Assert.Same(answers, Server().Answers);
                 }
                 finally

@@ -19,6 +19,21 @@ using PadForge.Resources.Strings;
 
 namespace PadForge.Services
 {
+    /// <summary>The pages one run of the web listener serves. The answer page
+    /// (#600) is not among them: it has a rule of its own.</summary>
+    [Flags]
+    public enum ServedPages
+    {
+        None = 0,
+
+        /// <summary>The web controller's pages, their sockets and the
+        /// controller picture page.</summary>
+        Controls = 1,
+
+        /// <summary>Remote Play's page and its sockets.</summary>
+        Play = 2,
+    }
+
     /// <summary>
     /// Embedded HTTP + WebSocket server that serves a gamepad UI to browsers.
     /// Each connected client becomes a <see cref="WebControllerDevice"/> in the
@@ -120,9 +135,15 @@ namespace PadForge.Services
         internal void PublishSessionStatus(long generation, bool removed)
         {
             if (!removed || !IsServing(generation)) return;
-            RaiseStatus(generation, _clients.Count > 0
-                ? string.Format(Strings.Instance.Server_RunningClients_Format, _clients.Count)
-                : string.Format(Strings.Instance.Server_RunningOn_Format, Url));
+            RaiseStatus(generation, RunningText());
+        }
+
+        private string RunningText()
+        {
+            int clients = ClientCount;
+            return clients > 0
+                ? string.Format(Strings.Instance.Server_RunningClients_Format, clients)
+                : string.Format(Strings.Instance.Server_RunningOn_Format, Url);
         }
 
         private bool IsServing(long generation)
@@ -145,9 +166,10 @@ namespace PadForge.Services
         private int _port;
         private string _localIp;
         private bool _https;
-        /// <summary>Whether the controller pages are served, false while the
-        /// listener runs for the answer page alone (#600).</summary>
-        private volatile bool _controls = true;
+        /// <summary>The pages this run serves. <see cref="SetPages"/> changes
+        /// them under <see cref="_registrationLock"/> while it runs, so a
+        /// session cannot register for a page just taken away.</summary>
+        private volatile ServedPages _pages = ServedPages.Controls;
         /// <summary>Why the main address serves HTTP. Kept as a kind, not
         /// text, so the status line follows a language change.</summary>
         private HttpsFallback _httpsFallback;
@@ -202,8 +224,10 @@ namespace PadForge.Services
         /// <summary>Raised when a browser client disconnects.</summary>
         public event Action<WebControllerDevice> DeviceDisconnected;
 
-        /// <summary>Number of currently connected clients.</summary>
-        public int ClientCount => _clients.Count;
+        /// <summary>How many controllers, touchpads and menus are connected.
+        /// Remote Play's pads are not among them: its own page lists the
+        /// device they belong to.</summary>
+        public int ClientCount => _clients.Values.Count(s => s.Page == ServedPages.Controls);
 
         /// <summary>The URL the server is listening on.</summary>
         public string Url => _localIp != null ? $"{(_https ? "https" : "http")}://{_localIp}:{_port}" : null;
@@ -212,15 +236,23 @@ namespace PadForge.Services
         /// phone motion sensors, #296 phase 0).</summary>
         public bool IsHttps => _https;
 
-        /// <summary>Whether this run serves the controller pages. False while
-        /// it runs for the answer page alone, with the web controller off
-        /// (#600).</summary>
-        internal bool ServesControls => _controls;
+        /// <summary>The pages this run serves. None while it runs for the
+        /// answer page alone (#600).</summary>
+        internal ServedPages Pages => _pages;
 
         /// <summary>The answer page and its pairing (#600), served at
         /// /answer on the main address while it serves HTTPS, or null. Set by
         /// InputService.</summary>
         internal WebAnswer Answers { get; set; }
+
+        /// <summary>Remote Play's page and its sockets, served while
+        /// <see cref="ServedPages.Play"/> is among the pages.</summary>
+        internal RemotePlay.RemotePlayWeb Play { get; set; }
+        private int _playTalks;
+
+        /// <summary>Canceled when the plain address's code is replaced, and
+        /// made anew. Guarded by <see cref="_registrationLock"/>.</summary>
+        private CancellationTokenSource _plainAdmission = new();
 
         /// <summary>The optional second address, served over plain HTTP on its
         /// own port beside the main one. It is for browsers that refuse
@@ -351,12 +383,16 @@ namespace PadForge.Services
             // first, and is in this sweep, or registers after, and meets the
             // new code there and is refused.
             List<ClientSession> revoked;
+            CancellationTokenSource admission;
             lock (_registrationLock)
             {
                 if (normalized == _accessCode) return;
                 _accessCode = normalized;
                 revoked = _clients.Values.Where(s => s.ViaPlain).ToList();
+                admission = _plainAdmission;
+                _plainAdmission = new CancellationTokenSource();
             }
+            _ = admission.CancelAsync();
             // Canceled outside the lock: each receive loop then runs its
             // normal teardown, which takes the lock itself.
             foreach (var session in revoked)
@@ -383,12 +419,11 @@ namespace PadForge.Services
             return WebControllerTls.AcquireBinding(port);
         }
 
-        /// <param name="controls">False to serve the answer page alone
-        /// (#600): no controller page, socket, picture page or plain
-        /// address.</param>
-        public bool Start(int port = DefaultPort, PlainHttpOptions plain = null, bool controls = true)
+        /// <param name="pages">The pages to serve. None serves the answer
+        /// page alone (#600), which has no plain address.</param>
+        public bool Start(int port = DefaultPort, PlainHttpOptions plain = null, ServedPages pages = ServedPages.Controls)
         {
-            if (!controls) plain = null;
+            if (pages == ServedPages.None) plain = null;
             long generation;
             lock (_lifecycleLock)
             {
@@ -400,7 +435,7 @@ namespace PadForge.Services
                 _portInUse = false;
                 // Set first, so a refusal this start reports is read as the
                 // answer page's alone when it runs for that.
-                _controls = controls;
+                _pages = pages;
             }
 
             IWebControllerListener pending = null;
@@ -534,6 +569,29 @@ namespace PadForge.Services
                     if (generation == _startGeneration) _starting = false;
             }
         }
+
+        /// <summary>Changes the pages a run serves. Nothing else is touched:
+        /// the listener and the connections of the other pages stay as they
+        /// are. Every connection of a page taken away ends.</summary>
+        internal void SetPages(ServedPages pages)
+        {
+            List<ClientSession> ended;
+            lock (_registrationLock)
+            {
+                if (_pages == pages) return;
+                _pages = pages;
+                ended = _clients.Values.Where(s => !Serves(s.Page)).ToList();
+            }
+            // Canceled outside the lock, as SetPlainAccessCode does.
+            foreach (var session in ended)
+            {
+                try { session.CancellationSource.Cancel(); }
+                catch (ObjectDisposedException) { /* already torn down */ }
+            }
+            PublishSessionStatus(Generation, true);
+        }
+
+        private bool Serves(ServedPages page) => (_pages & page) == page;
 
         public void Stop()
         {
@@ -702,9 +760,7 @@ namespace PadForge.Services
                 try { _plainFirewall(wanted); } catch { }
                 generation = _startGeneration;
             }
-            RaiseStatus(generation, _clients.Count > 0
-                ? string.Format(Strings.Instance.Server_RunningClients_Format, _clients.Count)
-                : string.Format(Strings.Instance.Server_RunningOn_Format, Url));
+            RaiseStatus(generation, RunningText());
             return true;
         }
 
@@ -738,14 +794,14 @@ namespace PadForge.Services
                     try { ctx?.Response.Close(); } catch { }
                     break;
                 }
-                // The answer page (#600) and, while the listener runs for it
-                // alone, the two files its page links. Judged before the
-                // plain address's code, which the answer page never takes.
-                // A request that throws here is dropped, as one Admit
-                // throws on is.
+                // The answer page (#600), judged before the plain address's
+                // code, which it never takes. A request that throws here is
+                // dropped, as one Admit throws on is.
+                string path;
                 try
                 {
-                    if (TakeAnswerRoute(ctx, plain.Value)) continue;
+                    path = ctx.Request.Url?.AbsolutePath ?? "/";
+                    if (TakeAnswerRoute(ctx, path, plain.Value)) continue;
                 }
                 catch
                 {
@@ -766,6 +822,12 @@ namespace PadForge.Services
                         _ = Task.Run(() => RefusePlain(refused, admission));
                         continue;
                     }
+                    if (!Serves(path, ctx.Request.IsWebSocketRequest))
+                    {
+                        var unknown = ctx;
+                        _ = Task.Run(() => NotFound(unknown));
+                        continue;
+                    }
                     // The page's later requests, its socket included, carry
                     // the code in this cookie. A socket that named the code in
                     // its own address needs none.
@@ -778,7 +840,11 @@ namespace PadForge.Services
                     try { ctx.Response.Abort(); } catch { }
                     continue;
                 }
-                if (ctx.Request.IsWebSocketRequest)
+                if (RemotePlay.RemotePlayWeb.IsRoute(path))
+                {
+                    _ = Task.Run(() => ServePlayAsync(ctx, lifetime, generation, viaPlain, code));
+                }
+                else if (ctx.Request.IsWebSocketRequest)
                 {
                     _ = Task.Run(() => HandleWebSocketAsync(ctx, lifetime, generation, viaPlain, code));
                 }
@@ -794,41 +860,38 @@ namespace PadForge.Services
         }
 
         /// <summary>
-        /// Routes a request the answer page owns (#600), on the pool, and
-        /// refuses what a run for the answer page alone does not serve. The
+        /// Routes a request the answer page owns (#600), on the pool. The
         /// page is served only on the main address while it serves HTTPS:
         /// its device key rides a Secure cookie, and the plain address has
         /// no certificate. True when the request was taken here.
         /// <paramref name="plain"/> is this listener's own plain address, as
         /// Admit reads it.
         /// </summary>
-        private bool TakeAnswerRoute(HttpListenerContext ctx, PlainHttpOptions plain)
+        private bool TakeAnswerRoute(HttpListenerContext ctx, string path, PlainHttpOptions plain)
         {
-            string path;
-            try { path = ctx.Request.Url?.AbsolutePath ?? "/"; }
-            catch { path = "/"; }
-            if (WebAnswer.IsRoute(path))
-            {
-                var answers = Answers;
-                bool main = plain == null || ctx.Request.LocalEndPoint?.Port != plain.Port;
-                if (answers == null || !_https || !main) _ = Task.Run(() => NotFound(ctx));
-                else _ = Task.Run(() => ServeAnswer(ctx, answers));
-                return true;
-            }
-            if (_controls) return false;
-            bool linked = !ctx.Request.IsWebSocketRequest
-                          && (path == "/css/padforge.css" || path == "/img/" + HomeMarkPath);
-            if (!linked) _ = Task.Run(() => NotFound(ctx));
-            return !linked;
+            if (!WebAnswer.IsRoute(path)) return false;
+            var answers = Answers;
+            bool main = plain == null || ctx.Request.LocalEndPoint?.Port != plain.Port;
+            if (answers == null || !_https || !main) _ = Task.Run(() => NotFound(ctx));
+            else _ = Task.Run(() => ServeAnswer(ctx, answers));
+            return true;
+        }
+
+        /// <summary>Whether this run serves a path. With the web controller it
+        /// serves every page, and Remote Play's while that is on. Without it,
+        /// only the files its other pages link.</summary>
+        private bool Serves(string path, bool socket)
+        {
+            if (RemotePlay.RemotePlayWeb.IsRoute(path)) return Serves(ServedPages.Play);
+            if (Serves(ServedPages.Controls)) return true;
+            if (socket) return false;
+            return path == "/css/padforge.css" || path == "/img/" + HomeMarkPath
+                   || (Serves(ServedPages.Play) && RemotePlay.RemotePlayWeb.Files.Contains(path));
         }
 
         private static void NotFound(HttpListenerContext ctx)
         {
-            try
-            {
-                ctx.Response.StatusCode = 404;
-                ctx.Response.Close();
-            }
+            try { Refuse(ctx, 404); }
             catch
             {
                 try { ctx.Response.Abort(); } catch { }
@@ -863,40 +926,105 @@ namespace PadForge.Services
                 }
                 var reply = answers.Handle(new AnswerRequest(request.HttpMethod, request.Url?.AbsolutePath, request.Headers["Host"],
                     request.Headers["Origin"], request.Headers["Cookie"], body, request.RemoteEndPoint?.Address));
-                response.Headers["Cache-Control"] = "no-store";
-                response.Headers["Referrer-Policy"] = "no-referrer";
-                response.Headers["X-Frame-Options"] = "DENY";
-                response.Headers["X-Content-Type-Options"] = "nosniff";
-                byte[] bytes;
-                if (reply.Page)
-                {
-                    using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(WebAssetPrefix + "answer.html");
-                    if (stream == null)
-                    {
-                        response.StatusCode = 404;
-                        response.Close();
-                        return;
-                    }
-                    using var ms = new MemoryStream();
-                    stream.CopyTo(ms);
-                    bytes = PadForge.Common.Themes.WebThemeSheet.Dress("/answer.html", ms.ToArray());
-                    response.ContentType = "text/html; charset=utf-8";
-                }
-                else
-                {
-                    bytes = Encoding.UTF8.GetBytes(reply.Json ?? "{}");
-                    response.ContentType = "application/json; charset=utf-8";
-                }
-                if (reply.SetCookie != null) response.AppendHeader("Set-Cookie", reply.SetCookie);
-                response.StatusCode = reply.Status;
-                response.ContentLength64 = bytes.Length;
-                response.OutputStream.Write(bytes, 0, bytes.Length);
-                response.Close();
+                if (reply.Page) WriteOwnPage(ctx, "answer.html", reply.SetCookie);
+                else WritePrivate(response, reply.Status, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(reply.Json ?? "{}"), reply.SetCookie);
             }
             catch
             {
                 try { ctx.Response.Abort(); } catch { }
             }
+        }
+
+        /// <summary>Writes a page that has an address of its own, the answer
+        /// page or Remote Play's.</summary>
+        private static void WriteOwnPage(HttpListenerContext ctx, string file, string setCookie)
+        {
+            using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(WebAssetPrefix + file);
+            if (stream == null)
+            {
+                NotFound(ctx);
+                return;
+            }
+            using var ms = new MemoryStream();
+            stream.CopyTo(ms);
+            WritePrivate(ctx.Response, 200, "text/html; charset=utf-8",
+                PadForge.Common.Themes.WebThemeSheet.Dress("/" + file, ms.ToArray()), setCookie);
+        }
+
+        /// <summary>Writes a reply no browser keeps, passes on as a referrer
+        /// or shows in a frame.</summary>
+        private static void WritePrivate(HttpListenerResponse response, int status, string contentType, byte[] bytes, string setCookie)
+        {
+            response.Headers["Cache-Control"] = "no-store";
+            response.Headers["Referrer-Policy"] = "no-referrer";
+            response.Headers["X-Frame-Options"] = "DENY";
+            response.Headers["X-Content-Type-Options"] = "nosniff";
+            response.ContentType = contentType;
+            if (setCookie != null) response.AppendHeader("Set-Cookie", setCookie);
+            response.StatusCode = status;
+            response.ContentLength64 = bytes.Length;
+            response.OutputStream.Write(bytes, 0, bytes.Length);
+            response.Close();
+        }
+
+        /// <summary>One request to Remote Play: its page, the socket the page
+        /// asks on, or its pad's. Nothing of the request is logged.</summary>
+        private async Task ServePlayAsync(HttpListenerContext ctx, CancellationToken lifetime, long generation, bool viaPlain, string code)
+        {
+            try
+            {
+                var asked = ctx.Request;
+                var play = Play;
+                var request = new RemotePlay.RemotePlayRequest(asked.HttpMethod, asked.Url?.AbsolutePath, asked.Headers["Host"],
+                    asked.Headers["Origin"], asked.Headers["Cookie"], asked.IsWebSocketRequest, Secure: _https && !viaPlain, viaPlain);
+                int status = play == null ? 404 : RemotePlay.RemotePlayWeb.Judge(request);
+                if (status != 200) Refuse(ctx, status);
+                else if (request.Path == RemotePlay.RemotePlayWeb.RoutePath)
+                    WriteOwnPage(ctx, "play.html", RemotePlay.RemotePlayWeb.PageCookie(request));
+                else if (request.Path == RemotePlay.RemotePlayWeb.PadPath)
+                {
+                    var pad = play.Sessions.OpenPad(asked.QueryString["id"], RemotePlay.RemotePlayWeb.KeyOf(request.Cookie));
+                    if (pad == null) { Refuse(ctx, 403); return; }
+                    try { await HandleWebSocketAsync(ctx, lifetime, generation, viaPlain, code, pad).ConfigureAwait(false); }
+                    finally { play.Sessions.ClosePad(pad); }
+                }
+                else await TalkAsync(ctx, play, request, lifetime, code).ConfigureAwait(false);
+            }
+            catch
+            {
+                try { ctx.Response.Abort(); } catch { }
+            }
+        }
+
+        /// <summary>The socket Remote Play's page asks on. One that came in by
+        /// the plain address ends when its code is replaced.</summary>
+        private async Task TalkAsync(HttpListenerContext ctx, RemotePlay.RemotePlayWeb play, RemotePlay.RemotePlayRequest request,
+            CancellationToken lifetime, string code)
+        {
+            CancellationToken admitted = default;
+            if (request.Plain)
+                lock (_registrationLock)
+                {
+                    if (code != _accessCode) { Refuse(ctx, 403); return; }
+                    admitted = _plainAdmission.Token;
+                }
+            try
+            {
+                if (Interlocked.Increment(ref _playTalks) > RemotePlay.RemotePlayWeb.MostTalks) { Refuse(ctx, 503); return; }
+                using var over = CancellationTokenSource.CreateLinkedTokenSource(lifetime, admitted);
+                // The keep-alive every pad's socket has: a phone that left the
+                // network is noticed.
+                var accepted = await ctx.AcceptWebSocketAsync(null, TimeSpan.FromSeconds(30)).ConfigureAwait(false);
+                await play.TalkAsync(accepted.WebSocket, ctx.Request.RemoteEndPoint?.Address,
+                    RemotePlay.RemotePlayWeb.KeyOf(request.Cookie), over.Token).ConfigureAwait(false);
+            }
+            finally { Interlocked.Decrement(ref _playTalks); }
+        }
+
+        private static void Refuse(HttpListenerContext ctx, int status)
+        {
+            ctx.Response.StatusCode = status;
+            ctx.Response.Close();
         }
 
         /// <summary>Rules on one request. A request on the main address is
@@ -1210,12 +1338,14 @@ namespace PadForge.Services
         //  WebSocket handling
         // ─────────────────────────────────────────────
 
+        /// <param name="play">The pad of a Remote Play page, or null for a
+        /// page of the web controller.</param>
         private async Task HandleWebSocketAsync(HttpListenerContext ctx, CancellationToken lifetime, long generation,
-            bool viaPlain = false, string admittedCode = null)
+            bool viaPlain = false, string admittedCode = null, RemotePlay.RemotePlayPad play = null)
         {
             // The controller picture page (#555) watches a slot. It makes no
             // device and takes no client slot.
-            string view = ctx.Request.QueryString["view"];
+            string view = play == null ? ctx.Request.QueryString["view"] : null;
             if (view != null)
             {
                 await HandleDisplayAsync(ctx, view, lifetime, generation, viaPlain, admittedCode).ConfigureAwait(false);
@@ -1225,13 +1355,15 @@ namespace PadForge.Services
             try
             {
                 // Extract client ID from query string.
-                var clientId = ctx.Request.QueryString["id"] ?? Guid.NewGuid().ToString("N");
-                var clientType = ctx.Request.QueryString["type"] ?? "xbox360";
-                var layoutParam = ctx.Request.QueryString["layout"] ?? "xbox360";
-                // Only a Web Menus socket (#471) makes a menu surface. Another
-                // page naming that layout gets the default one.
-                if (layoutParam.Equals(WebControllerDevice.MenusLayoutKey, StringComparison.OrdinalIgnoreCase)
-                    && !clientType.Equals(WebControllerDevice.MenusLayoutKey, StringComparison.OrdinalIgnoreCase))
+                var clientId = play?.Id ?? ctx.Request.QueryString["id"] ?? Guid.NewGuid().ToString("N");
+                var clientType = (play == null ? ctx.Request.QueryString["type"] : null) ?? "xbox360";
+                var layoutParam = play != null ? PlayLayout : ctx.Request.QueryString["layout"] ?? "xbox360";
+                // Only a Web Menus socket (#471) makes a menu surface, and only
+                // a pad Remote Play let in is one of its pads. Another page
+                // naming either layout gets the default one.
+                if ((layoutParam.Equals(WebControllerDevice.MenusLayoutKey, StringComparison.OrdinalIgnoreCase)
+                     && !clientType.Equals(WebControllerDevice.MenusLayoutKey, StringComparison.OrdinalIgnoreCase))
+                    || (play == null && layoutParam.Equals(PlayLayout, StringComparison.OrdinalIgnoreCase)))
                     layoutParam = "xbox360";
                 // The cheap pre-filter must not reject a client whose id is
                 // already registered: that is a reconnect the locked
@@ -1263,7 +1395,7 @@ namespace PadForge.Services
                 // A Web Menus page (#471): the slot's Touch Grid menus, no pad.
                 bool isMenusClient = !isTouchpadClient
                     && clientType.Equals(WebControllerDevice.MenusLayoutKey, StringComparison.OrdinalIgnoreCase);
-                bool hasTouchpad = isTouchpadClient ||
+                bool hasTouchpad = isTouchpadClient || play != null ||
                     (!isMenusClient && ctx.Request.QueryString["touchpad"] == "1");
                 // Per-type pad numbering: each type (xbox360/ds4/touchpad) starts at 1.
                 var typeKey = isTouchpadClient ? "touchpad"
@@ -1283,7 +1415,9 @@ namespace PadForge.Services
                 string viewer = CleanViewerName(ctx.Request.QueryString["name"]);
                 string name;
                 string customLayoutJson = null;
-                if (isTouchpadClient)
+                if (play != null)
+                    name = $"Remote Play: {play.Name}";
+                else if (isTouchpadClient)
                     name = $"Web Touchpad {padId}";
                 else if (isMenusClient)
                     name = $"Web Menus {padId}";
@@ -1328,13 +1462,23 @@ namespace PadForge.Services
                 // The names the user typed are a problem recording's to
                 // replace before any line names this device.
                 ProblemRecorder.Instance.KnowTypedNames(name);
-                var device = new WebControllerDevice(compositeKey, name, isTouchpadClient, typeKey);
+                // A Remote Play pad's product is its own device's: with one
+                // product for all of them, that same fallback would hand one
+                // phone's assignment to the next phone that connects.
+                var device = new WebControllerDevice(compositeKey, name, isTouchpadClient, play != null ? compositeKey : typeKey);
                 if (hasTouchpad && !isTouchpadClient)
                     device.HasTouchpad = true; // gamepad layout with a touchpad zone
                 if (isMenusClient)
                 {
                     // No surface to declare: the device has no inputs, and
                     // its taps reach the engine as menu cells.
+                }
+                else if (play != null)
+                {
+                    // Every button there is: the page shows one pad today and
+                    // another tomorrow, and forwards a controller attached to
+                    // the phone, all as this one device.
+                    device.SetExtendedButtons(new[] { 11, 12, 13, 14, 15, 17, 18, 19, 20, 21 });
                 }
                 else if (!isTouchpadClient && customLayoutJson != null)
                 {
@@ -1402,7 +1546,11 @@ namespace PadForge.Services
                 device.SetConnected(true);
 
                 var cts = CancellationTokenSource.CreateLinkedTokenSource(lifetime);
-                var session = new ClientSession(ws, device, cts) { ViaPlain = viaPlain };
+                var session = new ClientSession(ws, device, cts)
+                {
+                    ViaPlain = viaPlain,
+                    Page = play != null ? ServedPages.Play : ServedPages.Controls,
+                };
 
                 // Handle rumble feedback → send to browser.
                 device.RumbleRequested += (low, high) =>
@@ -1452,7 +1600,7 @@ namespace PadForge.Services
                 // phantom.
                 lock (_registrationLock)
                 {
-                    if (!IsServing(generation) || lifetime.IsCancellationRequested)
+                    if (!IsServing(generation) || lifetime.IsCancellationRequested || !Serves(session.Page))
                     {
                         ws.Dispose();
                         cts.Dispose();
@@ -1476,20 +1624,7 @@ namespace PadForge.Services
                         cts.Dispose();
                         return;
                     }
-                    if (prior != null)
-                    {
-                        // Claim the teardown here so the old loop's conditional
-                        // remove cannot also fire it.
-                        ((ICollection<KeyValuePair<string, ClientSession>>)_clients)
-                            .Remove(new KeyValuePair<string, ClientSession>(compositeKey, prior));
-                        try { prior.CancellationSource.Cancel(); } catch { }
-                        try
-                        {
-                            prior.Device.SetConnected(false);
-                            DeviceDisconnected?.Invoke(prior.Device);
-                        }
-                        catch { /* best effort */ }
-                    }
+                    if (prior != null) Retire(compositeKey, prior, "replaced");
                     _clients[compositeKey] = session;
                     // Connect under the same lock (#402). Outside it, a session
                     // that had installed itself could pause here while a
@@ -1510,6 +1645,11 @@ namespace PadForge.Services
                 // MaxClients slots. The finally is the sole teardown path.
                 try
                 {
+                    // The user stopped, blocked, paused or removed the device a
+                    // Remote Play pad belongs to. This runs at once when that
+                    // was already so.
+                    using var ended = play == null ? default
+                        : play.Ended.Register(() => { lock (_registrationLock) Retire(compositeKey, session, "ended"); });
                     PublishSessionStatus(generation, true);
 
                     // Send connection confirmation.
@@ -1699,6 +1839,23 @@ namespace PadForge.Services
                 // Connection failed before WebSocket established.
                 try { ctx.Response.Close(); } catch { }
             }
+        }
+
+        /// <summary>Takes a session's device away at once and ends the session.
+        /// Called under <see cref="_registrationLock"/>.</summary>
+        private void Retire(string key, ClientSession session, string why)
+        {
+            // Claim the teardown here so the session's own conditional remove
+            // cannot also fire it.
+            if (!((ICollection<KeyValuePair<string, ClientSession>>)_clients).Remove(new KeyValuePair<string, ClientSession>(key, session)))
+                return;
+            session.End(why);
+            try
+            {
+                session.Device.SetConnected(false);
+                DeviceDisconnected?.Invoke(session.Device);
+            }
+            catch { /* best effort */ }
         }
 
         /// <summary>Applies one client message to the device. <paramref name="acceptInput"/>
@@ -1942,7 +2099,8 @@ namespace PadForge.Services
                 PadForge.Common.Input.Twitch.TwitchChatDevice chatRow = null;
                 int chatVersion = int.MinValue;
                 long chatSentAt = 0;
-                while (!token.IsCancellationRequested && ws.State == WebSocketState.Open && IsServing(generation))
+                while (!token.IsCancellationRequested && ws.State == WebSocketState.Open && IsServing(generation)
+                       && Serves(ServedPages.Controls))
                 {
                     // A page that joined through the plain address with a
                     // code the streamer has since replaced is closed, as
@@ -2356,11 +2514,15 @@ namespace PadForge.Services
         }
 
         /// <summary>The sessions that must answer the once-a-second ping
-        /// (#402): a forwarded pad, and a Web Menus phone (#471), whose held
-        /// tile would otherwise stay fired until the 30 s socket keepalive gave
-        /// up on a phone that dropped off Wi-Fi mid-press.</summary>
+        /// (#402): a forwarded pad, a Remote Play pad, and a Web Menus phone
+        /// (#471), whose held tile would otherwise stay fired until the 30 s
+        /// socket keepalive gave up on a phone that dropped off Wi-Fi
+        /// mid-press.</summary>
         internal static bool UsesInputDeadline(string typeKey)
-            => typeKey == "gamepad" || typeKey == WebControllerDevice.MenusLayoutKey;
+            => typeKey is "gamepad" or PlayLayout or WebControllerDevice.MenusLayoutKey;
+
+        /// <summary>The type key of a Remote Play page's pad.</summary>
+        internal const string PlayLayout = "play";
 
         private static async Task RunInputDeadline(ClientSession session, CancellationToken ct)
         {
@@ -2801,6 +2963,10 @@ namespace PadForge.Services
             /// address, so a new access code can drop it.</summary>
             public bool ViaPlain { get; init; }
 
+            /// <summary>The page it belongs to. It ends when the run stops
+            /// serving that page.</summary>
+            public ServedPages Page { get; init; }
+
             /// <summary>A forwarded pad's acknowledged freshness (#402). Null on
             /// every other session.</summary>
             public GamepadFreshness Freshness;
@@ -2825,6 +2991,31 @@ namespace PadForge.Services
                 try { await SendJsonAsync(Socket, new { type = "resync" }, CancellationSource.Token, SendGate); }
                 catch { }
                 finally { Interlocked.Exchange(ref _resyncInFlight, 0); }
+            }
+
+            /// <summary>Ends the session. A Remote Play page is told why:
+            /// "replaced" when another page of the same phone took the pad, or
+            /// "ended" when the user stopped it here. A page that takes the end
+            /// for a dropped line opens the pad again at once, from the page in
+            /// use or against the user's word.</summary>
+            public void End(string why)
+            {
+                if (Page == ServedPages.Play) _ = SayEndAsync(why);
+                else try { CancellationSource.Cancel(); } catch { }
+            }
+
+            private async Task SayEndAsync(string why)
+            {
+                try
+                {
+                    // The page closes its side at once. One that is gone gets
+                    // two seconds.
+                    CancellationSource.CancelAfter(2000);
+                    await SendGate.WaitAsync(CancellationSource.Token).ConfigureAwait(false);
+                    try { await Socket.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, why, CancellationSource.Token).ConfigureAwait(false); }
+                    finally { SendGate.Release(); }
+                }
+                catch { }
             }
 
             public ClientSession(WebSocket socket, WebControllerDevice device, CancellationTokenSource cts)

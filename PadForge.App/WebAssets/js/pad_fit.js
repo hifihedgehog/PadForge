@@ -176,13 +176,16 @@ var PadFit = (function () {
     }
 
     // Which cluster each control is in: controls no farther apart than NEAR,
-    // along and down, sit together, and so do the ones they sit with.
-    function clusters(units) {
+    // along and down, sit together, and so do the ones they sit with. A pad
+    // PadForge draws itself says which hand a control is for, and controls
+    // of two hands never sit together.
+    function clusters(units, widgets) {
         var of = units.map(function (_, i) { return i; });
         function root(i) { while (of[i] !== i) { of[i] = of[of[i]]; i = of[i]; } return i; }
         for (var i = 0; i < units.length; i++)
             for (var j = i + 1; j < units.length; j++)
-                if (apart(units[i].x, units[i].w, units[j].x, units[j].w) <= NEAR &&
+                if (widgets[i].hand === widgets[j].hand &&
+                    apart(units[i].x, units[i].w, units[j].x, units[j].w) <= NEAR &&
                     apart(units[i].y, units[i].h, units[j].y, units[j].h) <= NEAR)
                     of[root(i)] = root(j);
         return units.map(function (_, k) { return root(k); });
@@ -208,23 +211,28 @@ var PadFit = (function () {
     // screen's pixels. face is the arrangement drawn, own whether it was
     // made for a screen held this way, scale the pixels one unit is drawn
     // at and natural the pixels it is drawn at when nothing had to shrink.
-    function place(pad, width, height) {
+    // cap, when given, is the most pixels one unit may take: a pad made for
+    // thumbs does not grow with a tablet.
+    function place(pad, width, height, cap) {
         var way = held(width, height);
         var face = pad.faces[way] ? way : 1 - way;
         var out = { face: face, own: face === way, scale: 0, natural: 0, rects: [] };
         if (!pad.widgets.length || !(width > 0) || !(height > 0) || !pad.faces[face]) return out;
         var b = board(pad.faces[face]), units = boxes(pad, face);
-        var cluster = clusters(units), side = sides(units, cluster, b.w);
+        var cluster = clusters(units, pad.widgets), side = sides(units, cluster, b.w);
 
         // The pad at so many pixels a unit: each cluster from its own edge
-        // of the screen, or from the middle, and from the bottom.
+        // of the screen, or from the middle, and from the bottom. A control
+        // no thumb rests on can be from the top (its top is the arrangement
+        // it is so in): on a tablet it lay over the middle of the picture.
         function drawn(scale) {
             return units.map(function (u, i) {
                 var s = side[cluster[i]];
                 var x = s < 0 ? u.x * scale
                       : s > 0 ? width - (b.w - u.x) * scale
                       : width / 2 + (u.x - b.w / 2) * scale;
-                return { x: x, y: height - (b.h - u.y) * scale, w: u.w * scale, h: u.h * scale };
+                var y = pad.widgets[i].top === face ? u.y * scale : height - (b.h - u.y) * scale;
+                return { x: x, y: y, w: u.w * scale, h: u.h * scale };
             });
         }
 
@@ -243,7 +251,7 @@ var PadFit = (function () {
             return true;
         }
 
-        out.natural = Math.min(width, height) / SHORT;
+        out.natural = Math.min(Math.min(width, height) / SHORT, cap || Infinity);
         var scale = out.natural, rects = drawn(scale);
         if (!fits(rects, scale)) {
             // The largest the pad can be drawn. Clusters on different sides

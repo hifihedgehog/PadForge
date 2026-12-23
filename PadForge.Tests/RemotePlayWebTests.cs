@@ -1,0 +1,601 @@
+using System;
+using System.Collections.Concurrent;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.WebSockets;
+using System.Text;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
+using PadForge.Engine;
+using PadForge.Services;
+using PadForge.Services.Automation.Web;
+using PadForge.Services.RemotePlay;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// Remote Play on the web listener: who may open the page and its sockets,
+    /// the key in its cookie, what a page is told, its pad as one device on the
+    /// PC, and which pages a run serves. The listener is a real one on
+    /// loopback.
+    /// </summary>
+    [Collection("WebCustomLayoutStore")]
+    public class RemotePlayWebTests
+    {
+        private static readonly TimeSpan Soon = TimeSpan.FromSeconds(20);
+
+        // ─────────────────────────────────────────────
+        //  Who may ask
+        // ─────────────────────────────────────────────
+
+        /// <summary>The page opens under any address of this PC and under its
+        /// name. A socket also has to come from the page itself. The plain
+        /// address, whose code has let the request in, takes any
+        /// name.</summary>
+        [Theory]
+        [InlineData("GET", "/play", "192.168.1.24:8080", null, false, false, 200)]
+        [InlineData("GET", "/play", "[fe80::1]:8080", null, false, false, 200)]
+        [InlineData("GET", "/play", "localhost:8080", null, false, false, 200)]
+        [InlineData("GET", "/play", "{pc}:8080", null, false, false, 200)]
+        [InlineData("GET", "/play", "{pc}.local:8080", null, false, false, 200)]
+        [InlineData("GET", "/play", "evil.example:8080", null, false, false, 403)]
+        [InlineData("GET", "/play", "192.168.1.24.evil.example", null, false, false, 403)]
+        [InlineData("GET", "/play", "", null, false, false, 403)]
+        [InlineData("GET", "/play", null, null, false, false, 403)]
+        [InlineData("POST", "/play", "192.168.1.24:8080", null, false, false, 405)]
+        [InlineData("GET", "/play", "192.168.1.24:8080", null, true, false, 400)]
+        [InlineData("GET", "/play.html", "192.168.1.24:8080", null, false, false, 404)]
+        [InlineData("GET", "/play/", "192.168.1.24:8080", null, false, false, 404)]
+        [InlineData("GET", "/play/other", "192.168.1.24:8080", null, false, false, 404)]
+        [InlineData("GET", "/play/socket", "192.168.1.24:8080", "https://192.168.1.24:8080", true, false, 200)]
+        [InlineData("GET", "/play/pad", "192.168.1.24:8080", "https://192.168.1.24:8080", true, false, 200)]
+        [InlineData("GET", "/play/socket", "192.168.1.24:8080", "https://192.168.1.24:8080", false, false, 400)]
+        [InlineData("GET", "/play/socket", "192.168.1.24:8080", null, true, false, 403)]
+        [InlineData("GET", "/play/socket", "192.168.1.24:8080", "https://evil.example", true, false, 403)]
+        [InlineData("GET", "/play/socket", "192.168.1.24:8080", "http://192.168.1.24:8080", true, false, 403)]
+        [InlineData("GET", "/play/socket", "192.168.1.24:8080", "https://192.168.1.24:8081", true, false, 403)]
+        [InlineData("GET", "/play/pad", "evil.example", "https://evil.example", true, false, 403)]
+        [InlineData("GET", "/play", "pad.tunnel.example", null, false, true, 200)]
+        [InlineData("GET", "/play/socket", "pad.tunnel.example", "https://pad.tunnel.example", true, true, 200)]
+        public void ARequest_IsJudgedByItsAddressAndItsPage(string method, string path, string host, string origin, bool socket, bool plain, int status)
+        {
+            host = host?.Replace("{pc}", Environment.MachineName);
+            Assert.Equal(status, RemotePlayWeb.Judge(new RemotePlayRequest(method, path, host, origin, null, socket, Secure: !plain, plain)));
+        }
+
+        /// <summary>The page gives a browser with no key a new one, sends a
+        /// good one back so it lasts, and replaces what PadForge cannot have
+        /// made. Over plain HTTP there is none.</summary>
+        [Fact]
+        public void ThePagesCookie_IsAKeyNoScriptCanRead()
+        {
+            string Cookie(string header, bool secure = true) => RemotePlayWeb.PageCookie(new("GET", "/play", "h", null, header, false, secure, !secure));
+            Assert.Null(Cookie(null, secure: false));
+            var made = Regex.Match(Cookie(null), "^PadForgePlay=([A-Za-z0-9_-]{43}); Path=/play; Max-Age=34560000; HttpOnly; Secure; SameSite=Lax$");
+            Assert.True(made.Success);
+            string key = made.Groups[1].Value;
+            Assert.NotEqual(Cookie(null), Cookie(null));
+            Assert.StartsWith("PadForgePlay=" + key + ";", Cookie("a=1; PadForgePlay=" + key + "; b=2"));
+            Assert.Equal(key, RemotePlayWeb.KeyOf("PadForgePlay=" + key));
+            foreach (string bad in new[] { null, "", "PadForgePlay=", "PadForgePlay=short", "PadForgePlay=" + key + "x", "Other=" + key, "PadForgePlay=" + key.Substring(1) + "\"" })
+            {
+                Assert.Null(RemotePlayWeb.KeyOf(bad));
+                Assert.DoesNotContain(key, Cookie(bad));
+            }
+        }
+
+        // ─────────────────────────────────────────────
+        //  The page
+        // ─────────────────────────────────────────────
+
+        /// <summary>A run for Remote Play alone serves its page, every file
+        /// that page links, and nothing of the web controller. The page is
+        /// kept by no browser, shown in no frame, and gives the browser its
+        /// key.</summary>
+        [Fact]
+        public async Task ARunForRemotePlayAlone_ServesItsPageAndTheFilesItLinks()
+        {
+            using var run = new Run(ServedPages.Play);
+            using (var page = await run.Get("/play"))
+            {
+                Assert.Equal(HttpStatusCode.OK, page.StatusCode);
+                Assert.Equal("no-store", page.Headers.CacheControl.ToString());
+                Assert.Equal("DENY", page.Headers.GetValues("X-Frame-Options").Single());
+                Assert.Equal("nosniff", page.Headers.GetValues("X-Content-Type-Options").Single());
+                Assert.Equal("no-referrer", page.Headers.GetValues("Referrer-Policy").Single());
+                Assert.Contains("HttpOnly; Secure; SameSite=Lax", page.Headers.GetValues("Set-Cookie").Single());
+                string html = await page.Content.ReadAsStringAsync();
+                Assert.Equal(ExtrasPageTests.RepoText("PadForge.App", "WebAssets", "play.html"), html);
+                var links = Regex.Matches(html, "(?:href|src)=\"(/[^\"]+)\"").Select(m => m.Groups[1].Value).ToArray();
+                Assert.Equal(8, links.Length);
+                Assert.All(RemotePlayWeb.Files, f => Assert.Contains(f, links));
+                foreach (string link in links)
+                    using (var file = await run.Get(link))
+                    {
+                        // The mark is one of the app's pictures, which a test
+                        // host cannot read, so only its address is asked for.
+                        if (link.StartsWith("/img/")) continue;
+                        Assert.True(file.StatusCode == HttpStatusCode.OK, link + " answered " + (int)file.StatusCode);
+                    }
+            }
+            foreach (string path in new[] { "/", "/index.html", "/play.html", "/controller.html", "/custom.html", "/js/custom_client.js", "/api/info", "/api/custom-layouts", "/ws" })
+                using (var refused = await run.Get(path))
+                    Assert.True(refused.StatusCode == HttpStatusCode.NotFound, path + " answered " + (int)refused.StatusCode);
+            using (var foreign = await run.Get("/play", r => r.Headers.Host = "evil.example"))
+            {
+                Assert.Equal(HttpStatusCode.Forbidden, foreign.StatusCode);
+                Assert.False(foreign.Headers.Contains("Set-Cookie"));
+            }
+            using (var post = await run.Http.PostAsync(run.Main + "/play", new StringContent("x")))
+                Assert.Equal(HttpStatusCode.MethodNotAllowed, post.StatusCode);
+        }
+
+        /// <summary>The pages follow their switches while the listener runs.
+        /// Taking one away ends its connections and leaves the
+        /// other's.</summary>
+        [Fact]
+        public async Task ThePagesChange_WhileTheListenerRuns()
+        {
+            using var run = new Run(ServedPages.Controls);
+            async Task Serves(string path, bool served)
+            {
+                using var reply = await run.Get(path);
+                Assert.True(served == (reply.StatusCode == HttpStatusCode.OK), path + " answered " + (int)reply.StatusCode);
+            }
+            await Serves("/play", false);
+            await Serves("/controller.html", true);
+            using var pad = await run.Open("/ws?type=xbox360&layout=xbox360&id=c1");
+            Assert.Equal("connected", (await Hear(pad)).GetProperty("type").GetString());
+
+            run.Server.SetPages(ServedPages.Controls | ServedPages.Play);
+            await Serves("/play", true);
+            var (_, key) = run.AllowedPhone();
+            using var phone = await run.Open("/play/pad?id=" + run.Sessions.Store.Devices.Single().Id, key);
+            Assert.Equal("connected", (await Hear(phone)).GetProperty("type").GetString());
+            Assert.Equal(1, run.Server.ClientCount);
+
+            run.Server.SetPages(ServedPages.Play);
+            await Gone(pad);
+            await Serves("/controller.html", false);
+            await Serves("/play", true);
+            Assert.Equal(WebSocketState.Open, phone.State);
+
+            run.Server.SetPages(ServedPages.Controls);
+            await Gone(phone);
+            await Serves("/play", false);
+            await Serves("/controller.html", true);
+        }
+
+        // ─────────────────────────────────────────────
+        //  The talk
+        // ─────────────────────────────────────────────
+
+        /// <summary>One page's talk from its request to its end. It waits, it
+        /// may watch and is told its pad and what it can pick from, what it
+        /// picks is kept, and it stops.</summary>
+        [Fact]
+        public async Task ATalk_FromTheRequestToTheEnd()
+        {
+            string before = WebCustomLayoutStore.Json;
+            using var run = new Run(ServedPages.Play);
+            try
+            {
+                WebCustomLayoutStore.LoadFrom("""[{"id":"abc","name":"Racing","widgets":[{"kind":"button","code":0}]}]""");
+                string key = WebSecrets.New();
+                using var page = await run.Open("/play/socket", key);
+                // What is no message, or not one a page sends, is skipped.
+                await Say(page, "nonsense");
+                await Say(page, "[1,2]");
+                await Say(page, """{"type":"ask","name":"  Pixel 8  ","view":{"quality":"best"}}""");
+                var waiting = await Hear(page);
+                Assert.Equal(("waiting", Environment.MachineName, JsonValueKind.Null),
+                    (Text(waiting, "type"), Text(waiting, "pc"), waiting.GetProperty("pad").ValueKind));
+                Assert.InRange(waiting.GetProperty("seconds").GetInt32(), 55, 60);
+                var card = Assert.Single(run.Sessions.Entries);
+                Assert.Equal(("Pixel 8", "127.0.0.1", true), (card.Name, card.Address, card.CanRemember));
+
+                run.Sessions.Answer(card.Id, allow: true, remember: true);
+                var allowed = await Hear(page);
+                var device = run.Sessions.Store.Devices.Single();
+                Assert.Equal(("allowed", device.Id, Text(waiting, "resume")), (Text(allowed, "type"), Text(allowed, "pad"), Text(allowed, "resume")));
+                Assert.Equal("best", Text(allowed.GetProperty("view"), "quality"));
+                Assert.Equal(WebSecrets.Hash(key), device.KeyHash);
+                var choices = await Hear(page);
+                Assert.Equal(("choices", "Racing"), (Text(choices, "type"), Text(choices.GetProperty("pads")[0], "name")));
+
+                await Say(page, """{"type":"view","view":{"sound":false,"pad":"custom:abc"}}""");
+                await Until(() => run.Sessions.Store.Devices.Single().View.Pad == "custom:abc");
+                Assert.False(run.Sessions.Store.Devices.Single().View.Sound);
+
+                await Say(page, """{"type":"leave"}""");
+                Assert.Equal(("ended", "left"), Of(await Hear(page)));
+                await Closed(page);
+                Assert.Empty(run.Sessions.Entries);
+            }
+            finally { WebCustomLayoutStore.LoadFrom(before); }
+        }
+
+        /// <summary>A refused page hears why, and how long to wait, and its
+        /// line is closed.</summary>
+        [Fact]
+        public async Task ARefusedPage_HearsWhy()
+        {
+            using var run = new Run(ServedPages.Play);
+            using var page = await run.Open("/play/socket", WebSecrets.New());
+            await Say(page, """{"type":"ask","name":"Pixel 8"}""");
+            await Hear(page);
+            run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: false, remember: false);
+            var no = await Hear(page);
+            Assert.Equal(("ended", "refused"), Of(no));
+            Assert.Equal(30, no.GetProperty("seconds").GetInt32());
+            await Closed(page);
+            foreach (var (why, act) in new (string, Action)[]
+                     {
+                         ("tooSoon", () => { }),
+                         ("paused", () => run.Sessions.Pause(TimeSpan.FromHours(1))),
+                         ("off", () => run.Sessions.On = false),
+                     })
+            {
+                act();
+                using var next = await run.Open("/play/socket", WebSecrets.New());
+                await Say(next, """{"type":"ask"}""");
+                Assert.Equal(("ended", why), Of(await Hear(next)));
+                await Closed(next);
+            }
+        }
+
+        /// <summary>A page that is torn off leaves its picture for its return,
+        /// and its next talk goes on with it.</summary>
+        [Fact]
+        public async Task APageTornOff_ComesBackToItsPicture()
+        {
+            using var run = new Run(ServedPages.Play);
+            string key = WebSecrets.New();
+            using (var page = await run.Open("/play/socket", key))
+            {
+                await Say(page, """{"type":"ask"}""");
+                await Hear(page);
+                run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: true, remember: false);
+                await Hear(page);
+                page.Abort();
+            }
+            await Until(() => run.Sessions.Entries.Single().State == RemotePlayState.Interrupted);
+            using var again = await run.Open("/play/socket", key);
+            await Say(again, """{"type":"ask"}""");
+            Assert.Equal("allowed", Text(await Hear(again), "type"));
+            Assert.Equal(RemotePlayState.Allowed, run.Sessions.Entries.Single().State);
+        }
+
+        /// <summary>A message no page would send ends the talk, and so does one
+        /// that begins with anything but a request. Sixteen pages talk at
+        /// once at most.</summary>
+        [Fact]
+        public async Task ATalk_HasItsLimits()
+        {
+            using var run = new Run(ServedPages.Play);
+            using (var page = await run.Open("/play/socket"))
+            {
+                await Say(page, """{"type":"view","view":{}}""");
+                await Gone(page);
+            }
+            using (var page = await run.Open("/play/socket"))
+            {
+                await Say(page, """{"type":"ask"}""");
+                await Hear(page);
+                await Say(page, "{\"type\":\"view\",\"x\":\"" + new string('x', RemotePlayWeb.LongestMessage) + "\"}");
+                await Gone(page);
+            }
+            var many = new ClientWebSocket[RemotePlayWeb.MostTalks];
+            for (int i = 0; i < many.Length; i++) many[i] = await run.Open("/play/socket");
+            Assert.Equal(HttpStatusCode.ServiceUnavailable, await run.Refused("/play/socket"));
+            foreach (var one in many) { one.Abort(); one.Dispose(); }
+        }
+
+        /// <summary>By the plain address a page has no key, so the card offers
+        /// no box, and a new access code ends the talk.</summary>
+        [Fact]
+        public async Task ByThePlainAddress_ThePageHasNoKey_AndANewCodeEndsIt()
+        {
+            using var run = new Run(ServedPages.Play, plain: true);
+            using (var refused = await run.Http.GetAsync(run.Plain + "/play"))
+                Assert.Equal(HttpStatusCode.Forbidden, refused.StatusCode);
+            using (var page = await run.Http.GetAsync(run.Plain + "/play?code=" + run.Code))
+            {
+                Assert.Equal(HttpStatusCode.OK, page.StatusCode);
+                Assert.DoesNotContain(RemotePlayWeb.CookieName, page.Headers.GetValues("Set-Cookie").Single());
+            }
+            using var talk = new ClientWebSocket();
+            talk.Options.SetRequestHeader("Cookie", WebControllerAccess.CookieName + "=" + run.Code);
+            await talk.ConnectAsync(new Uri(run.Plain.Replace("http:", "ws:") + "/play/socket"), run.Stop.Token);
+            await Say(talk, """{"type":"ask","name":"Tab","pad":"ptablet"}""");
+            Assert.Equal("waiting", Text(await Hear(talk), "type"));
+            Assert.False(run.Sessions.Entries.Single().CanRemember);
+            run.Server.SetPlainAccessCode(WebControllerAccess.Generate());
+            await Gone(talk);
+        }
+
+        // ─────────────────────────────────────────────
+        //  The pad
+        // ─────────────────────────────────────────────
+
+        /// <summary>A phone's pad is one device on the PC, named after it, with
+        /// every button there is, whatever page it opens. It opens for that
+        /// phone alone, and what it presses arrives.</summary>
+        [Fact]
+        public async Task APad_IsOneDeviceForOnePhone()
+        {
+            using var run = new Run(ServedPages.Play);
+            var (_, key) = run.AllowedPhone();
+            string id = run.Sessions.Store.Devices.Single().Id;
+            Assert.Equal(HttpStatusCode.Forbidden, await run.Refused("/play/pad?id=" + id));
+            Assert.Equal(HttpStatusCode.Forbidden, await run.Refused("/play/pad?id=" + id, WebSecrets.New()));
+            Assert.Equal(HttpStatusCode.Forbidden, await run.Refused("/play/pad?id=other", key));
+            Assert.Equal(HttpStatusCode.Forbidden, await run.Refused("/play/pad?id=" + id, key, origin: "https://evil.example"));
+            Assert.Empty(run.Connected);
+
+            using var page = await run.Open("/play/pad?id=" + id, key);
+            Assert.Equal("Remote Play: Pixel 8", Text(await Hear(page), "name"));
+            var device = Assert.Single(run.Connected);
+            Assert.True(device.HasTouchpad);
+            Assert.Equal(new[] { 11, 12, 13, 14, 15, 17, 18, 19, 20, 21 },
+                device.GetDeviceObjects().Where(o => o.IsButton && o.InputIndex > 10 && o.InputIndex != 16).Select(o => o.InputIndex).Distinct().OrderBy(i => i));
+            Assert.Equal(0, run.Server.ClientCount);
+            await Say(page, """{"type":"input","kind":"button","code":0,"value":1}""");
+            await Say(page, """{"type":"touchpad","finger":0,"x":0.25,"y":0.5,"down":true}""");
+            await Until(() => device.GetCurrentState().Buttons[0] && device.GetCurrentState().Touchpads[0].FingerDown[0]);
+
+            // The next phone's pad is another device and another product, so an
+            // assignment made for one is never taken for the other.
+            var (_, second) = run.AllowedPhone("iPad");
+            string other = run.Sessions.Store.Devices.Single(d => d.Name == "iPad").Id;
+            using var tablet = await run.Open("/play/pad?id=" + other, second);
+            await Hear(tablet);
+            Assert.Equal(2, run.Connected.Select(d => d.InstanceGuid).Distinct().Count());
+            Assert.Equal(2, run.Connected.Select(d => d.ProductGuid).Distinct().Count());
+        }
+
+        /// <summary>Another page of the same phone takes the pad as the same
+        /// device. The page it was is told so, and does not take it for a
+        /// dropped line.</summary>
+        [Fact]
+        public async Task AnotherPage_TakesThePad()
+        {
+            using var run = new Run(ServedPages.Play);
+            var (_, key) = run.AllowedPhone();
+            string path = "/play/pad?id=" + run.Sessions.Store.Devices.Single().Id;
+            using var first = await run.Open(path, key);
+            await Hear(first);
+            using var second = await run.Open(path, key);
+            await Hear(second);
+            Assert.Equal("replaced", await Closed(first));
+            await Until(() => run.Disconnected.Count == 1);
+            Assert.Equal(2, run.Connected.Count);
+            Assert.Single(run.Connected.Select(d => d.InstanceGuid).Distinct());
+            Assert.Equal(WebSocketState.Open, second.State);
+        }
+
+        /// <summary>When the user stops a phone, its pad leaves the PC at once,
+        /// before its page has answered, and the page is told it was
+        /// ended.</summary>
+        [Fact]
+        public async Task AStoppedPad_LeavesAtOnce_AndItsPageIsTold()
+        {
+            using var run = new Run(ServedPages.Play);
+            var (line, key) = run.AllowedPhone();
+            run.Sessions.Leave(line);
+            using var page = await run.Open("/play/pad?id=" + run.Sessions.Store.Devices.Single().Id, key);
+            await Hear(page);
+            var device = run.Connected.Single();
+            Assert.True(device.IsAttached);
+            run.Sessions.StopAll();
+            // The page has not read its close yet.
+            await Until(() => run.Disconnected.Count == 1);
+            Assert.False(device.IsAttached);
+            Assert.Equal("ended", await Closed(page));
+        }
+
+        /// <summary>Only a pad Remote Play let in is one of its pads. A web
+        /// controller page that names the layout gets the default
+        /// one.</summary>
+        [Fact]
+        public async Task AWebControllerPage_CannotNameItselfARemotePlayPad()
+        {
+            using var run = new Run(ServedPages.Controls | ServedPages.Play);
+            using var page = await run.Open("/ws?type=xbox360&layout=play&id=c1");
+            Assert.DoesNotContain("Remote Play", Text(await Hear(page), "name"));
+            Assert.Equal(1, run.Server.ClientCount);
+            Assert.False(run.Connected.Single().HasTouchpad);
+        }
+
+        /// <summary>A pad whose phone fell silent lets go of everything, the
+        /// fingers on its touchpad too, each where it was.</summary>
+        [Fact]
+        public void ASilentPad_LiftsItsFingers()
+        {
+            var device = new WebControllerDevice("play:x", "Pad", false, "play:x") { HasTouchpad = true };
+            foreach (string message in new[]
+                     {
+                         """{"type":"input","kind":"button","code":3,"value":1}""", """{"type":"input","kind":"axis","code":5,"value":65535}""",
+                         """{"type":"touchpad","finger":0,"x":0.25,"y":0.5,"down":true}""", """{"type":"touchpad","finger":1,"x":0.75,"y":0.5,"down":true}""",
+                     })
+            {
+                var bytes = Encoding.UTF8.GetBytes(message);
+                WebControllerServer.ProcessMessage(device, bytes, bytes.Length);
+            }
+            var pad = device.GetCurrentState().Touchpads[0];
+            Assert.Equal((true, true, true), (device.GetCurrentState().Buttons[3], pad.FingerDown[0], pad.FingerDown[1]));
+            device.NeutralizeAll();
+            var after = device.GetCurrentState();
+            Assert.Equal((false, 0), (after.Buttons[3], after.Axis[5]));
+            Assert.Equal((false, false, 0.25f, 0.75f),
+                (after.Touchpads[0].FingerDown[0], after.Touchpads[0].FingerDown[1], after.Touchpads[0].FingerX[0], after.Touchpads[0].FingerX[1]));
+        }
+
+        // ─────────────────────────────────────────────
+        //  A listener on loopback
+        // ─────────────────────────────────────────────
+
+        /// <summary>A server on a free loopback port that takes itself for the
+        /// HTTPS one, with Remote Play on.</summary>
+        private sealed class Run : IDisposable
+        {
+            public readonly RemotePlaySessions Sessions = new(new RemotePlayStore()) { On = true };
+            public readonly ConcurrentQueue<WebControllerDevice> Connected = new(), Disconnected = new();
+            public readonly CancellationTokenSource Stop = new(Soon);
+            public readonly HttpClient Http = new(new HttpClientHandler { UseCookies = false }) { Timeout = Soon };
+            public readonly string Code = WebControllerAccess.Generate();
+            public readonly WebControllerServer Server;
+            public readonly string Main, Plain;
+
+            public Run(ServedPages pages, bool plain = false)
+            {
+                var rng = new Random();
+                for (int attempt = 0; attempt < 10; attempt++)
+                {
+                    int port = 20000 + rng.Next(20000);
+                    Server = new WebControllerServer(_ => new Lease(), () => new LoopbackListener()) { Play = new RemotePlayWeb(Sessions) };
+                    Server.DeviceConnected += Connected.Enqueue;
+                    Server.DeviceDisconnected += Disconnected.Enqueue;
+                    Server.SetPlainAccessCode(Code);
+                    if (Server.Start(port, plain ? new WebControllerServer.PlainHttpOptions(port + 1, false) : null, pages) && Server.IsPlainServing == plain)
+                    {
+                        Main = "http://127.0.0.1:" + port;
+                        Plain = "http://127.0.0.1:" + (port + 1);
+                        return;
+                    }
+                    Server.Dispose();
+                }
+                throw new InvalidOperationException("no free loopback port");
+            }
+
+            /// <summary>A phone the user allowed, with its line and its
+            /// key.</summary>
+            public (RemotePlayLine Line, string Key) AllowedPhone(string name = "Pixel 8")
+            {
+                string key = WebSecrets.New();
+                var line = Sessions.Ask(new RemotePlayAsk(name, "127.0.0.1", key));
+                Assert.True(Sessions.Answer(Sessions.Entries.Last().Id, allow: true, remember: false));
+                return (line, key);
+            }
+
+            public async Task<HttpResponseMessage> Get(string path, Action<HttpRequestMessage> change = null)
+            {
+                using var request = new HttpRequestMessage(HttpMethod.Get, Main + path);
+                change?.Invoke(request);
+                return await Http.SendAsync(request, Stop.Token);
+            }
+
+            private ClientWebSocket Socket(string key, string origin)
+            {
+                var socket = new ClientWebSocket();
+                socket.Options.CollectHttpResponseDetails = true;
+                socket.Options.SetRequestHeader("Origin", origin ?? Main.Replace("http:", "https:"));
+                if (key != null) socket.Options.SetRequestHeader("Cookie", RemotePlayWeb.CookieName + "=" + key);
+                return socket;
+            }
+
+            public async Task<ClientWebSocket> Open(string path, string key = null)
+            {
+                var socket = Socket(key, null);
+                await socket.ConnectAsync(new Uri(Main.Replace("http:", "ws:") + path), Stop.Token);
+                return socket;
+            }
+
+            /// <summary>The status a socket is refused with.</summary>
+            public async Task<HttpStatusCode> Refused(string path, string key = null, string origin = null)
+            {
+                using var socket = Socket(key, origin);
+                await Assert.ThrowsAsync<WebSocketException>(() => socket.ConnectAsync(new Uri(Main.Replace("http:", "ws:") + path), Stop.Token));
+                return socket.HttpStatusCode;
+            }
+
+            public void Dispose()
+            {
+                Server.Dispose();
+                Http.Dispose();
+                Stop.Dispose();
+            }
+        }
+
+        private sealed class Lease : IDisposable
+        {
+            public void Dispose() { }
+        }
+
+        /// <summary>The production listener's behavior on 127.0.0.1 in place of
+        /// the strong wildcard, https as http.</summary>
+        private sealed class LoopbackListener : IWebControllerListener
+        {
+            private readonly HttpListener _listener = new();
+            private static string Loopback(string prefix) => prefix.Replace("https://+:", "http://127.0.0.1:").Replace("http://+:", "http://127.0.0.1:");
+            public bool IsListening => _listener.IsListening;
+            public void Start(string prefix) { _listener.Prefixes.Add(Loopback(prefix)); _listener.Start(); }
+            public void AddPrefix(string prefix) => _listener.Prefixes.Add(Loopback(prefix));
+            public HttpListenerContext GetContext() => _listener.GetContext();
+            public void Stop() => _listener.Stop();
+            public void Close() => _listener.Close();
+        }
+
+        private static Task Say(ClientWebSocket socket, string text)
+            => socket.SendAsync(Encoding.UTF8.GetBytes(text), WebSocketMessageType.Text, true, CancellationToken.None);
+
+        /// <summary>The next message that is not the pad's ping.</summary>
+        private static async Task<JsonElement> Hear(ClientWebSocket socket)
+        {
+            using var stop = new CancellationTokenSource(Soon);
+            while (true)
+            {
+                var (kind, text) = await Next(socket, stop.Token);
+                Assert.Equal(WebSocketMessageType.Text, kind);
+                var message = JsonSerializer.Deserialize<JsonElement>(text);
+                if (Text(message, "type") is not ("ping" or "led" or "player" or "rumble")) return message;
+            }
+        }
+
+        private static async Task<(WebSocketMessageType, string)> Next(ClientWebSocket socket, CancellationToken stop)
+        {
+            var buffer = new byte[64 * 1024];
+            int length = 0;
+            WebSocketReceiveResult part;
+            do
+            {
+                part = await socket.ReceiveAsync(new ArraySegment<byte>(buffer, length, buffer.Length - length), stop);
+                length += part.Count;
+            }
+            while (!part.EndOfMessage);
+            return (part.MessageType, Encoding.UTF8.GetString(buffer, 0, length));
+        }
+
+        /// <summary>The PC closes the line in order. Its reason, or
+        /// null.</summary>
+        private static async Task<string> Closed(ClientWebSocket socket)
+        {
+            using var stop = new CancellationTokenSource(Soon);
+            while ((await Next(socket, stop.Token)).Item1 != WebSocketMessageType.Close) { }
+            Assert.Equal(WebSocketCloseStatus.NormalClosure, socket.CloseStatus);
+            string why = socket.CloseStatusDescription;
+            await socket.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, null, stop.Token);
+            return string.IsNullOrEmpty(why) ? null : why;
+        }
+
+        /// <summary>The line ends, closed or cut.</summary>
+        private static async Task Gone(ClientWebSocket socket)
+        {
+            using var stop = new CancellationTokenSource(Soon);
+            try { while ((await Next(socket, stop.Token)).Item1 != WebSocketMessageType.Close) { } }
+            catch (WebSocketException) { }
+        }
+
+        private static async Task Until(Func<bool> so)
+        {
+            using var stop = new CancellationTokenSource(Soon);
+            while (!so()) await Task.Delay(10, stop.Token);
+        }
+
+        private static string Text(JsonElement message, string name) => message.GetProperty(name).GetString();
+        private static (string, string) Of(JsonElement message) => (Text(message, "type"), Text(message, "why"));
+    }
+}

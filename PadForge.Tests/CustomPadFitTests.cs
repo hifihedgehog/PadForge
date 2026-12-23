@@ -395,17 +395,21 @@ namespace PadForge.Tests
         {
             string html = Web("custom.html");
             int fit = html.IndexOf("<script src=\"/js/pad_fit.js\"></script>", StringComparison.Ordinal);
+            int widgets = html.IndexOf("<script src=\"/js/pad_widgets.js\"></script>", StringComparison.Ordinal);
             int client = html.IndexOf("<script src=\"/js/custom_client.js\"></script>", StringComparison.Ordinal);
-            Assert.True(fit > 0 && client > fit, "pad_fit.js is not loaded before the page's script");
-            Assert.Contains(".w-button { border-radius: 9999px;", html);
+            Assert.True(fit > 0 && widgets > 0 && client > Math.Max(fit, widgets), "the pad's scripts are not loaded before the page's");
+            Assert.Contains("<link rel=\"stylesheet\" href=\"/css/pad_widgets.css\">", html);
+            Assert.Contains(".w-button { border-radius: 9999px;", Web("css", "pad_widgets.css"));
             Assert.Contains("#toolbar.moved { transform: none; }", html);
             Assert.Contains("<span id=\"barGrip\" title=\"Move these tools\"></span>", html);
             Assert.Contains("<button id=\"autoBtn\" hidden", html);
 
             string script = Web("js", "custom_client.js");
             Assert.Contains("shown = PadFit.place(layout, screenW, screenH);", script);
-            Assert.Contains("el.style.width = r.w + \"px\";", script);
-            Assert.Contains("el.style.height = r.h + \"px\";", script);
+            Assert.Contains("PadWidgets.setBox(wd._el, wd, shown.rects[i]);", script);
+            string drawing = Web("js", "pad_widgets.js");
+            Assert.Contains("el.style.width = r.w + \"px\";", drawing);
+            Assert.Contains("el.style.height = r.h + \"px\";", drawing);
             Assert.Contains("window.addEventListener(\"resize\", screenChanged);", script);
             Assert.Contains("window.addEventListener(\"orientationchange\", screenChanged);", script);
             Assert.Contains("PadFit.adopt(layout, shown.rects, screenW, screenH);", script);

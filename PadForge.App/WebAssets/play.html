@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>PadForge - Remote Play</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0a0e15">
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="/css/padforge.css">
+    <link rel="stylesheet" href="/css/pad_widgets.css">
+    <style>
+        /* Remote Play's page. The picture has the whole screen, or on a phone
+           held upright the part above the pad. The pad lies over it, see-
+           through. What the page has to say is one card at the picture's
+           middle, clear of the thumbs. */
+        *, *::before, *::after { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+        body {
+            background: var(--ground);
+            color: var(--text-1);
+            font-family: var(--font);
+            font-size: 15px;
+            line-height: 1.4;
+            touch-action: none;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        body[data-state="playing"] { background: #000; }
+        button, select, input { margin: 0; font: inherit; color: inherit; }
+        button { cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
+        :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+        /* Where the picture is. js/play_client.js sets its box. The card
+           stands at its middle and never above it. */
+        #stage { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: flex; }
+        #picture { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+        #picture.fill { object-fit: cover; }
+        body[data-state="playing"] #picture { opacity: 1; }
+        body[data-state="lost"] #picture { opacity: 0.35; }
+
+        /* The pad: clear of a notch and of the line at an iPhone's bottom. A
+           control is dark glass with a light rim, so it shows over a bright
+           picture and a dark one. */
+        #pad {
+            position: fixed;
+            left: env(safe-area-inset-left);
+            top: env(safe-area-inset-top);
+            right: env(safe-area-inset-right);
+            bottom: env(safe-area-inset-bottom);
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+        #pad .widget { pointer-events: auto; }
+        #pad .w-button, #pad .w-stick, #pad .w-slider {
+            background: color-mix(in srgb, var(--raised) 62%, transparent);
+            border: 1.5px solid color-mix(in srgb, var(--text-1) 45%, transparent);
+        }
+        #pad .w-slider { border-radius: 14px; }
+        #pad .w-slider .tag { top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--text-1); }
+        #pad .w-dpad .face {
+            fill: color-mix(in srgb, var(--raised) 62%, transparent);
+            stroke: color-mix(in srgb, var(--text-1) 45%, transparent);
+            stroke-width: 1.5;
+        }
+        #pad .w-dpad .tip { fill: var(--text-1); }
+        #pad .w-button.pressed { background: var(--ember); border-color: var(--ember); }
+        /* The pad's line to the PC is down: it is there and does nothing. */
+        #pad.off { filter: grayscale(1) opacity(0.45); }
+        /* A controller attached to the phone is in use. */
+        #pad.aside { opacity: 0 !important; }
+
+        /* What the page has to say, over the pad where there is no room
+           beside it. */
+        #cover {
+            position: relative;
+            z-index: 1;
+            margin: auto;
+            width: min(330px, calc(100% - 32px));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 18px 20px 20px;
+            border: 1px solid var(--card-edge);
+            border-radius: 16px;
+            background: var(--card);
+            text-align: center;
+        }
+        body[data-state="playing"] #cover { display: none; }
+        #mark { position: relative; width: 46px; height: 46px; margin-bottom: 4px; }
+        #mark img { position: absolute; left: 8px; top: 8px; width: 30px; height: 30px; object-fit: contain; }
+        /* The ring turns while the page waits for the PC. */
+        #mark::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid var(--line-soft);
+        }
+        #cover.busy #mark::after { border-top-color: var(--ember); animation: turn 1.1s linear infinite; }
+        @keyframes turn { to { transform: rotate(360deg); } }
+        #title { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+        #line { font-size: 13px; color: var(--text-2); overflow-wrap: anywhere; }
+        #line:empty { display: none; }
+        .go, .no {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 8px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .go { border: 0; background: var(--ember); color: var(--ember-ink); }
+        .go:active { background: var(--ember-press); }
+        .no { border: 1px solid var(--field-edge); background: var(--raised); color: var(--text-1); }
+        .no:active { background: var(--card-lift); }
+        #act { width: 100%; margin-top: 10px; font-variant-numeric: tabular-nums; }
+        button:disabled { opacity: 0.55; cursor: default; }
+
+        /* The way into the menu: a small bar at the bottom's middle, where no
+           thumb rests. js/play_client.js moves it off a built pad's control.
+           Its touch area is larger than what is drawn. */
+        #menuButton {
+            position: fixed;
+            left: calc(50% - 32px);
+            bottom: env(safe-area-inset-bottom);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 44px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+        }
+        #menuButton span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 26px;
+            border-radius: 13px;
+            border: 1px solid color-mix(in srgb, var(--text-1) 30%, transparent);
+            background: var(--veil);
+            color: var(--text-1);
+            opacity: 0.75;
+        }
+        #menuButton svg { width: 18px; height: 18px; }
+
+        /* The menu: beside the picture on a screen held sideways, under it on
+           one held upright, so what it changes is seen as it changes. */
+        #scrim { position: fixed; z-index: 2; inset: 0; }
+        #menu {
+            position: fixed;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            right: calc(8px + env(safe-area-inset-right));
+            top: 8px;
+            bottom: calc(8px + env(safe-area-inset-bottom));
+            width: 340px;
+            max-width: calc(100% - 16px);
+            padding: 6px 16px 14px;
+            border: 1px solid var(--card-edge);
+            border-radius: 16px;
+            background: var(--card);
+            overflow-y: auto;
+            touch-action: pan-y;
+        }
+        @media (orientation: portrait) {
+            #menu { left: 8px; right: 8px; width: auto; max-width: none; top: auto; max-height: 62%; }
+        }
+        #menu > * { flex: none; }
+        .mhead { display: flex; align-items: center; gap: 12px; padding: 8px 0 10px; }
+        .mhead > div { flex: 1 1 auto; min-width: 0; }
+        #pcName { font-size: 17px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        #linkLine { font-size: 13px; color: var(--text-2); }
+        #playButton { flex: none; min-height: 44px; }
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            min-height: 50px;
+            border-top: 1px solid var(--line-soft);
+        }
+        .row.tall { flex-direction: column; align-items: stretch; justify-content: center; gap: 8px; padding: 10px 0 12px; }
+        .row select {
+            min-width: 0;
+            max-width: 190px;
+            height: 38px;
+            padding: 0 10px;
+            border-radius: 10px;
+            border: 1px solid var(--field-edge);
+            background: var(--field);
+            text-overflow: ellipsis;
+        }
+        .row input[type="range"] { flex: 0 1 150px; min-width: 0; height: 34px; accent-color: var(--ember); touch-action: none; }
+        .slide { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .slide output { min-width: 38px; text-align: right; font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+        .seg { display: flex; padding: 3px; border-radius: 11px; border: 1px solid var(--field-edge); background: var(--field); }
+        .seg button {
+            flex: 1 1 0;
+            min-height: 34px;
+            padding: 0 10px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-2);
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .seg button[aria-checked="true"] { background: var(--ember); color: var(--ember-ink); }
+        .switch {
+            position: relative;
+            flex: none;
+            width: 50px;
+            height: 30px;
+            padding: 0;
+            border-radius: 15px;
+            border: 1px solid var(--field-edge);
+            background: var(--field);
+        }
+        .switch::after {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 4px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--text-3);
+            transition: transform 0.15s;
+        }
+        .switch[aria-checked="true"] { background: var(--ember); border-color: var(--ember); }
+        .switch[aria-checked="true"]::after { transform: translateX(20px); background: var(--ember-ink); }
+        #fsMount { display: flex; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+        #fsMount:empty { display: none; }
+        #fsMount .pf-chip { flex: 1 1 auto; min-height: 42px; border-radius: 12px; font-size: 14px; }
+        @media (prefers-reduced-motion: reduce) {
+            #cover.busy #mark::after { animation-duration: 6s; }
+            #pad, .switch::after { transition: none; }
+        }
+    </style>
+</head>
+<body data-state="asking">
+<!-- Remote Play: this PC's screen and sound on a phone, with a pad over the
+     picture. The page asks PadForge, a card on the PC asks the user, and the
+     picture starts when they allow it. js/play_client.js runs it. Like every
+     web controller page it is English, whatever the language PadForge
+     shows. -->
+<div id="stage">
+    <video id="picture" playsinline muted disablepictureinpicture></video>
+    <div id="cover">
+        <span id="mark"><img src="/img/Resources/PadForge-icon.png" alt="" width="30" height="30"></span>
+        <!-- Read aloud when it changes. The line below it counts seconds. -->
+        <div id="title" role="status">Connecting</div>
+        <div id="line"></div>
+        <button id="act" type="button" hidden></button>
+    </div>
+</div>
+<div id="pad" class="off" aria-label="Controller"></div>
+<button id="menuButton" type="button" aria-expanded="false" aria-controls="menu" aria-label="Remote Play settings">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></span>
+</button>
+<div id="scrim" hidden></div>
+<section id="menu" aria-label="Remote Play settings" hidden>
+    <div class="mhead">
+        <div>
+            <div id="pcName">Your PC</div>
+            <div id="linkLine"></div>
+        </div>
+        <button id="playButton" class="go" type="button">Play</button>
+    </div>
+    <div class="row tall">
+        <span id="qualityName">Quality</span>
+        <div class="seg" id="quality" role="radiogroup" aria-labelledby="qualityName">
+            <button type="button" role="radio" data-value="fastest">Least Delay</button>
+            <button type="button" role="radio" data-value="balanced">Balanced</button>
+            <button type="button" role="radio" data-value="best">Best Picture</button>
+        </div>
+    </div>
+    <div class="row">
+        <span id="fitName">Picture</span>
+        <div class="seg" id="fit" role="radiogroup" aria-labelledby="fitName">
+            <button type="button" role="radio" data-value="whole">Whole</button>
+            <button type="button" role="radio" data-value="fill">Fill Screen</button>
+        </div>
+    </div>
+    <div class="row">
+        <span id="soundName">Sound</span>
+        <button id="sound" class="switch" type="button" role="switch" aria-labelledby="soundName"></button>
+    </div>
+    <label class="row">Pointer Size
+        <span class="slide"><input id="pointer" type="range" min="1" max="5" step="0.1"><output id="pointerValue"></output></span>
+    </label>
+    <label class="row">Pad
+        <select id="padPick"></select>
+    </label>
+    <label class="row" id="opacityRow">Pad Visibility
+        <span class="slide"><input id="opacity" type="range" min="10" max="100" step="5"><output id="opacityValue"></output></span>
+    </label>
+    <div class="row">
+        <span id="openName">Play When This Page Opens</span>
+        <button id="playOnOpen" class="switch" type="button" role="switch" aria-labelledby="openName"></button>
+    </div>
+    <!-- Fullscreen toggle mount (#402). -->
+    <span id="fsMount"></span>
+</section>
+<script src="/js/fullscreen.js"></script>
+<script src="/js/gamepad_map.js"></script>
+<script src="/js/pad_fit.js"></script>
+<script src="/js/pad_widgets.js"></script>
+<script src="/js/play_client.js"></script>
+</body>
+</html>

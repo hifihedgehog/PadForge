@@ -447,7 +447,7 @@ namespace PadForge.Tests
             string source = System.IO.File.ReadAllText(System.IO.Path.Combine(root.FullName,
                 "PadForge.App", "Services", "WebControllerServer.cs"));
 
-            int guard = source.IndexOf("if (!IsServing(generation) || lifetime.IsCancellationRequested)", StringComparison.Ordinal);
+            int guard = source.IndexOf("if (!IsServing(generation) || lifetime.IsCancellationRequested || !Serves(session.Page))", StringComparison.Ordinal);
             int lockStart = source.LastIndexOf("lock (_registrationLock)", guard, StringComparison.Ordinal);
             int stale = source.IndexOf("if (viaPlain && admittedCode != _accessCode)", guard, StringComparison.Ordinal);
             int install = source.IndexOf("_clients[compositeKey] = session;", guard, StringComparison.Ordinal);

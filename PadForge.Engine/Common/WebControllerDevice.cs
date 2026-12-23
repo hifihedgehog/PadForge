@@ -455,9 +455,9 @@ namespace PadForge.Engine
         /// so a phone that slept mid-hold cannot leave a button latched on the
         /// PC, and once at registration for a raw pad. Rest is sticks at center
         /// and triggers at zero unless <see cref="AxesCenterAtRest"/> selects the
-        /// sampled raw rest values. Touch fingers and the accelerometer are left alone.
-        /// Gyro rates expire on their own. A Web Menus phone's held tiles
-        /// (#471) are let go as well.</summary>
+        /// sampled raw rest values. Every finger is lifted where it was. The
+        /// accelerometer is left alone, and gyro rates expire on their own. A
+        /// Web Menus phone's held tiles (#471) are let go as well.</summary>
         public void NeutralizeAll()
         {
             lock (_stateLock)
@@ -467,6 +467,13 @@ namespace PadForge.Engine
                 for (int i = 0; i < NumGamepadAxes && i < s.Axis.Length; i++)
                     s.Axis[i] = AxesCenterAtRest ? _rawAxisRest[i] : (i == 2 || i == 5) ? 0 : 32767;
                 if (s.Povs.Length > 0) s.Povs[0] = -1;
+                if (s.Touchpads is { Length: > 0 } && s.Touchpads[0] is { } pad)
+                    for (int i = 0; i < pad.MaxFingers; i++)
+                    {
+                        pad.FingerPressure[i] = 0f;
+                        pad.FingerDown[i] = false;
+                        pad.FingerContactId[i] = -1;
+                    }
                 Volatile.Write(ref _currentState, s);
             }
             ReleaseAllMenuCells();

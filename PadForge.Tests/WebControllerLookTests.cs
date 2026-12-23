@@ -24,13 +24,13 @@ namespace PadForge.Tests
 
         private static readonly string[] Pages =
         {
-            "index.html", "controller.html", "gamepad.html", "custom.html", "touchpad.html", "display.html", "menus.html",
+            "index.html", "controller.html", "gamepad.html", "custom.html", "touchpad.html", "display.html", "menus.html", "play.html",
         };
 
         private static readonly string[] Scripts =
         {
-            "controller_client.js", "custom_client.js", "display_client.js", "fullscreen.js", "gamepad_client.js",
-            "home_client.js", "layout_view.js", "pad_fit.js",
+            "controller_client.js", "custom_client.js", "display_client.js", "fullscreen.js", "gamepad_client.js", "gamepad_map.js",
+            "home_client.js", "layout_view.js", "pad_fit.js", "pad_widgets.js", "play_client.js",
         };
 
         // The 5.x pages' colors: their navy grounds, their steel blue edges,
@@ -58,7 +58,7 @@ namespace PadForge.Tests
                 // picture has no ground, so it names none.
                 Assert.Equal(page != "display.html", html.Contains("<meta name=\"theme-color\" content=\"#0a0e15\">"));
             }
-            foreach (string sheet in new[] { "controller.css", "layout_view.css", "padforge.css" })
+            foreach (string sheet in new[] { "controller.css", "layout_view.css", "pad_widgets.css", "padforge.css" })
                 foreach (string old in OldColors)
                     Assert.False(Web("css", sheet).Contains(old, StringComparison.OrdinalIgnoreCase), sheet + " still holds " + old);
             foreach (string script in Scripts)
@@ -84,8 +84,9 @@ namespace PadForge.Tests
                 foreach (Match use in Regex.Matches(html, @"var\((--[a-z0-9-]+)"))
                     Assert.True(shared.Contains(use.Groups[1].Value) || own.Contains(use.Groups[1].Value), page + " reads " + use.Groups[1].Value);
             }
-            foreach (Match use in Regex.Matches(Web("css", "controller.css"), @"var\((--[a-z0-9-]+)"))
-                Assert.Contains(use.Groups[1].Value, shared);
+            foreach (string sheet in new[] { "controller.css", "pad_widgets.css" })
+                foreach (Match use in Regex.Matches(Web("css", sheet), @"var\((--[a-z0-9-]+)"))
+                    Assert.Contains(use.Groups[1].Value, shared);
             Assert.Contains("<link rel=\"stylesheet\" href=\"/css/padforge.css\">\r\n    <link rel=\"stylesheet\" href=\"/css/controller.css\">",
                 Web("controller.html").Replace("\r\n", "\n").Replace("\n", "\r\n"));
         }
@@ -211,7 +212,7 @@ namespace PadForge.Tests
             Assert.Contains("<button id=\"editBtn\" class=\"pf-chip\">", custom);
             Assert.Contains("<div id=\"disconnect-message\" class=\"pf-cover\"><h2>Disconnected. Tap to reconnect.</h2></div>", custom);
             Assert.DoesNotContain("style=\"", custom.Substring(custom.IndexOf("<body>", StringComparison.Ordinal)));
-            Assert.Contains(".w-button.pressed { background: var(--ember); border-color: var(--ember); color: var(--ember-ink); }", custom);
+            Assert.Contains(".w-button.pressed { background: var(--ember); border-color: var(--ember); color: var(--ember-ink); }", Web("css", "pad_widgets.css"));
         }
 
         /// <summary>The pages with a bar have the sheet's: the way back to

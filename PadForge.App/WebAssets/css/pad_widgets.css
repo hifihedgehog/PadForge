@@ -1,0 +1,30 @@
+/* The controls of a build-your-own pad, as js/pad_widgets.js draws them. A
+   control rests in steel and turns ember while it is pressed, and a touch
+   area is marked in the cold blue. js/pad_fit.js sets every control's box in
+   the screen's pixels, so each keeps its shape on a screen of any shape. */
+
+.widget { position: absolute; touch-action: none; }
+/* A button is a circle when it is as wide as it is tall, and a pill
+   when it is not. */
+.w-button { border-radius: 9999px; background: var(--raised); border: 2px solid var(--dot-ring);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; color: var(--text-1); white-space: nowrap; }
+.w-button.pressed { background: var(--ember); border-color: var(--ember); color: var(--ember-ink); }
+.w-button svg { width: 54%; height: 54%; }
+.w-stick { border-radius: 50%; background: var(--well); border: 2px solid var(--card-edge); }
+.w-stick .knob { position: absolute; width: 44%; height: 44%; left: 28%; top: 28%;
+                 border-radius: 50%; background: var(--dot-ring); border: 2px solid var(--text-3); }
+.w-slider { border-radius: 10px; background: var(--well); border: 2px solid var(--card-edge);
+            overflow: hidden; }
+.w-slider .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 0%;
+                  background: var(--ember); opacity: 0.75; }
+.w-slider .tag { position: absolute; top: 4px; width: 100%; text-align: center; color: var(--text-2); }
+/* A D-pad is a cross. The arm it is pushed toward lights ember. */
+.w-dpad svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.w-dpad .face { fill: var(--raised); stroke: var(--dot-ring); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.w-dpad .arm { fill: var(--ember); opacity: 0; }
+.w-dpad .tip { fill: var(--text-3); }
+.w-dpad.lit-n .arm.n, .w-dpad.lit-e .arm.e, .w-dpad.lit-s .arm.s, .w-dpad.lit-w .arm.w { opacity: 1; }
+.w-dpad.lit-n .tip.n, .w-dpad.lit-e .tip.e, .w-dpad.lit-s .tip.s, .w-dpad.lit-w .tip.w { fill: var(--ember-ink); }
+.w-touch { background: var(--cold-tint); border: 2px dashed var(--cold-line); border-radius: 10px; }
+.w-touch .tag { position: absolute; top: 4px; width: 100%; text-align: center; color: var(--cold); }

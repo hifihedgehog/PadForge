@@ -12883,27 +12883,31 @@ namespace PadForge.Services
         /// the engine runs.</summary>
         private bool WebControllerWanted => _mainVm.Dashboard.EnableWebController && _inputManager != null;
 
-        /// <summary>Whether the listener running serves the web controller,
-        /// false while it runs for the answer page alone (#600). Set where
+        /// <summary>The pages the listener has to serve now. None leaves it
+        /// to the answer page's own rule (#600).</summary>
+        private ServedPages WebPagesWanted => WebControllerWanted ? ServedPages.Controls : ServedPages.None;
+
+        /// <summary>The pages the running listener was made for, None while it
+        /// runs for the answer page alone (#600). Set where
         /// <see cref="_webServer"/> is made.</summary>
-        private bool _webServerControls;
+        private ServedPages _webServerPages;
 
         private void StartWebServerIfEnabled()
         {
             // The web controller while the engine runs, or the answer page
             // alone while the web controller does not run (#600).
-            bool controls = WebControllerWanted;
-            if (!(controls || AnswerRouteWanted))
+            var pages = WebPagesWanted;
+            if (pages == ServedPages.None && !AnswerRouteWanted)
                 return;
 
             if (_webServer != null)
             {
                 // Already running, unless a run for the answer page alone
                 // gives the port to the web controller's.
-                if (_webServerControls || !controls) return;
+                if (_webServerPages != ServedPages.None || pages == ServedPages.None) return;
                 StopWebServer();
             }
-            _webServerControls = controls;
+            _webServerPages = pages;
 
             _webServer = WebServerFactory?.Invoke() ?? new WebControllerServer();
             var server = _webServer;
@@ -12943,7 +12947,7 @@ namespace PadForge.Services
             // server starts replaces it instead of being overwritten by it.
             _webServer.SetPlainAccessCode(_mainVm.Dashboard.WebControllerAccessCode);
             _webServer.Answers = Answers;
-            var plain = controls && _mainVm.Dashboard.EnableWebControllerPlainHttp
+            var plain = pages != ServedPages.None && _mainVm.Dashboard.EnableWebControllerPlainHttp
                 ? new WebControllerServer.PlainHttpOptions(
                     _mainVm.Dashboard.WebControllerPlainHttpPort, _mainVm.Dashboard.WebControllerPlainHttpLocalOnly)
                 : null;
@@ -12958,13 +12962,13 @@ namespace PadForge.Services
             System.Threading.Tasks.Task.Run(() =>
             {
                 bool ok = false;
-                try { ok = launching.Start(port, plain, controls); }
+                try { ok = launching.Start(port, plain, pages); }
                 catch { ok = false; }
                 _dispatcher.BeginInvoke(() =>
                 {
                     // The user may have switched the toggle off, or changed the
                     // port (which stops and restarts), while this was starting.
-                    bool wanted = (controls ? WebControllerWanted : AnswerRouteWanted)
+                    bool wanted = (pages != ServedPages.None ? WebPagesWanted != ServedPages.None : AnswerRouteWanted)
                                   && ReferenceEquals(_webServer, launching);
                     if (ok && wanted)
                     {
@@ -13027,7 +13031,7 @@ namespace PadForge.Services
                 server.IsRunning ? server.HttpsUnavailable : status.Text);
             // A run for the answer page alone leaves the web controller's
             // card as the switch has it: off.
-            if (!server.ServesControls) return;
+            if (!server.Pages.HasFlag(ServedPages.Controls)) return;
             _mainVm.Dashboard.WebControllerStatus = status.Text;
             _mainVm.Dashboard.WebControllerClientCount = server.ClientCount;
             _mainVm.Dashboard.IsWebControllerRunning = server.IsRunning;

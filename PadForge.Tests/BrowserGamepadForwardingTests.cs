@@ -435,7 +435,7 @@ namespace PadForge.Tests
             // Rumble is a lease the pings renew.
             Assert.Contains("RUMBLE_LEASE_MS", js);
             // A raw pad sends where its axes rest, and a late identity answer acts.
-            Assert.Contains("caps.rest = translate(", js);
+            Assert.Contains("caps.rest = GamepadMap.translate(", js);
             Assert.Contains("else if (m.taken === clientId) onIdentityTaken();", js);
             // The vibrator bootstrap installs its timer before the first pulse.
             Assert.Contains("if (!phoneVibrate.timer) phoneVibrate.timer = setInterval(phonePulse, 150);\n        phonePulse();", js.Replace("\r\n", "\n"));
@@ -456,7 +456,7 @@ namespace PadForge.Tests
         [Fact]
         public void PageTables_MatchTheServerSlots()
         {
-            string js = Asset("js", "gamepad_client.js");
+            string js = Asset("js", "gamepad_map.js");
             var map = ServerMap();
 
             // Browser standard buttons -> PadForge slots, by the server's own names.
@@ -495,9 +495,10 @@ namespace PadForge.Tests
             Assert.Equal(WebControllerServer.GamepadExtraSlotOrder, extras);
 
             // The D-pad goes out as one hat with code 0, integers only.
-            Assert.Contains("kind: \"pov\", code: 0, value:", js);
-            Assert.Contains("type: \"hb\"", js);
-            Assert.Contains("layout=gamepad&mode=", js);
+            string client = Asset("js", "gamepad_client.js");
+            Assert.Contains("kind: \"pov\", code: 0, value:", client);
+            Assert.Contains("type: \"hb\"", client);
+            Assert.Contains("layout=gamepad&mode=", client);
         }
 
         [Fact]
@@ -520,10 +521,9 @@ namespace PadForge.Tests
         [Fact]
         public void PageClient_RefusesToGuessANonStandardMapping()
         {
-            string js = Asset("js", "gamepad_client.js");
-            Assert.Contains("gp.mapping === \"standard\" ? \"standard\" : \"raw\"", js);
+            Assert.Contains("gp.mapping === \"standard\" ? \"standard\" : \"raw\"", Asset("js", "gamepad_client.js"));
             // The raw translator maps index to slot, skipping the touchpad click.
-            Assert.Contains("var slot = i < 16 ? i : i + 1;", js);
+            Assert.Contains("var slot = i < 16 ? i : i + 1;", Asset("js", "gamepad_map.js"));
         }
 
         private static string RepoRoot()

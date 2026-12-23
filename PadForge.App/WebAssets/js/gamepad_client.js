@@ -19,19 +19,6 @@
     "use strict";
 
     // ── Constants ──────────────────────────────────────────────────────
-    // Standard mapping (W3C Gamepad, "standard"): browser button index to
-    // PadForge slot. Triggers (6, 7) and the D-pad (12..15) are handled
-    // separately: triggers are analog axes 2 and 5, the D-pad is one hat.
-    var STD_BUTTON_TO_SLOT = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 8: 6, 9: 7, 10: 8, 11: 9, 16: 10 };
-    var STD_TRIGGER_TO_AXIS = { 6: 2, 7: 5 };
-    var STD_AXIS_TO_SERVER = [0, 1, 3, 4];
-    // Extra browser buttons (17 and up) in standard mode land on PadForge's
-    // extended slots in this order. Slot 16 is the touchpad click and is
-    // never assigned. The server's GamepadExtendedSlots mirrors this table.
-    var EXTRA_SLOTS = [11, 12, 13, 14, 15, 17, 18, 19, 20, 21];
-    var STANDARD_BUTTON_COUNT = 17;
-    var MAX_RAW_BUTTON_SLOT = 21;   // raw mode: browser index i -> slot i, skipping 16
-    var MAX_AXES = 6;
     var FRESH_SAMPLE_MS = 500;       // an echo needs a poll this recent
     var RUMBLE_EFFECT_MS = 250;
     var RUMBLE_RENEW_MS = 100;
@@ -82,97 +69,6 @@
         identityChannel.postMessage({ claim: clientId, nonce: identityNonce });
         setTimeout(done, IDENTITY_CLAIM_MS);
     }
-
-    // ── Pure translation (the server-side contract test pins these tables) ──
-    function quantizeStick(v) {
-        if (typeof v !== "number" || isNaN(v)) v = 0;
-        if (v < -1) v = -1; else if (v > 1) v = 1;
-        // Piecewise so neutral is exactly 32767 and the ends are 0 and 65535.
-        var raw = v < 0 ? Math.round(32767 + v * 32767) : Math.round(32767 + v * 32768);
-        return raw < 0 ? 0 : raw > 65535 ? 65535 : raw;
-    }
-    function quantizeTrigger(v) {
-        if (typeof v !== "number" || isNaN(v)) v = 0;
-        if (v < 0) v = 0; else if (v > 1) v = 1;
-        return Math.round(v * 65535);
-    }
-    // Opposing directions cancel: up+down is neutral on that axis.
-    function composePov(up, down, left, right) {
-        var x = (right ? 1 : 0) - (left ? 1 : 0);
-        var y = (down ? 1 : 0) - (up ? 1 : 0);
-        if (x === 0 && y === 0) return -1;
-        var deg = Math.atan2(x, -y) * 180 / Math.PI;   // 0 = north, 90 = east
-        if (deg < 0) deg += 360;
-        return (Math.round(deg / 45) % 8) * 4500;
-    }
-    function rawButtonSlot(i) {
-        // Raw mode: index i is slot i, slot 16 (touchpad click) is skipped, so
-        // 16 and up shift by one, and anything past 21 is dropped.
-        var slot = i < 16 ? i : i + 1;
-        return slot <= MAX_RAW_BUTTON_SLOT ? slot : -1;
-    }
-    function isPressed(b) {
-        if (b == null) return false;
-        if (typeof b === "object") return !!b.pressed;
-        return b > 0.5;
-    }
-    function buttonValue(b) {
-        if (b == null) return 0;
-        if (typeof b === "object") return typeof b.value === "number" ? b.value : (b.pressed ? 1 : 0);
-        return b;
-    }
-    // Translate one Gamepad sample into {buttons:{slot:0|1}, axes:{code:raw}, pov:int|null}.
-    function translate(gp, mode) {
-        var out = { buttons: {}, axes: {}, pov: null, droppedButtons: 0, droppedAxes: 0 };
-        var buttons = gp.buttons || [], axes = gp.axes || [];
-        if (mode === "standard") {
-            for (var i = 0; i < buttons.length; i++) {
-                if (STD_BUTTON_TO_SLOT.hasOwnProperty(i)) out.buttons[STD_BUTTON_TO_SLOT[i]] = isPressed(buttons[i]) ? 1 : 0;
-                else if (STD_TRIGGER_TO_AXIS.hasOwnProperty(i)) out.axes[STD_TRIGGER_TO_AXIS[i]] = quantizeTrigger(buttonValue(buttons[i]));
-                else if (i >= 12 && i <= 15) { /* composed below */ }
-                else if (i >= STANDARD_BUTTON_COUNT) {
-                    var k = i - STANDARD_BUTTON_COUNT;
-                    if (k < EXTRA_SLOTS.length) out.buttons[EXTRA_SLOTS[k]] = isPressed(buttons[i]) ? 1 : 0;
-                    else out.droppedButtons++;
-                }
-            }
-            out.pov = composePov(isPressed(buttons[12]), isPressed(buttons[13]), isPressed(buttons[14]), isPressed(buttons[15]));
-            for (var a = 0; a < axes.length; a++) {
-                if (a < STD_AXIS_TO_SERVER.length) out.axes[STD_AXIS_TO_SERVER[a]] = quantizeStick(axes[a]);
-                else out.droppedAxes++;
-            }
-        } else {
-            // Raw: forwarded axes keep the browser's values on a
-            // centered scale (-1 -> 0, 0 -> 32767, +1 -> 65535). A trigger the
-            // pad reports as an axis at -1 reads at the low end at rest. The
-            // server returns each raw axis to the rest sampled at connection
-            // when the session expires.
-            for (var j = 0; j < buttons.length; j++) {
-                var slot = rawButtonSlot(j);
-                if (slot < 0) out.droppedButtons++;
-                else out.buttons[slot] = isPressed(buttons[j]) ? 1 : 0;
-            }
-            for (var b = 0; b < axes.length; b++) {
-                if (b < MAX_AXES) out.axes[b] = quantizeStick(axes[b]);
-                else out.droppedAxes++;
-            }
-        }
-        return out;
-    }
-    function neutralFor(mode, buttonCount, axisCount) {
-        var fake = { buttons: [], axes: [] };
-        for (var i = 0; i < buttonCount; i++) fake.buttons.push({ pressed: false, value: 0 });
-        for (var a = 0; a < axisCount; a++) fake.axes.push(0);
-        return translate(fake, mode);
-    }
-
-    // Exposed for the contract test host and the page's own self-check.
-    window.PadForgeGamepad = {
-        quantizeStick: quantizeStick, quantizeTrigger: quantizeTrigger,
-        composePov: composePov, rawButtonSlot: rawButtonSlot, translate: translate, neutralFor: neutralFor,
-        EXTRA_SLOTS: EXTRA_SLOTS, STD_BUTTON_TO_SLOT: STD_BUTTON_TO_SLOT,
-        STD_TRIGGER_TO_AXIS: STD_TRIGGER_TO_AXIS, STD_AXIS_TO_SERVER: STD_AXIS_TO_SERVER
-    };
 
     // ── Forwarding slots ───────────────────────────────────────────────
     // A slot is a logical forwarded device: reused for a pad that returns
@@ -250,11 +146,11 @@
         ws.onopen = function () {
             if (slot.gen !== gen || slot.ws !== ws) { retireSocket(ws); return; }
             var actuator = gp.vibrationActuator;
-            var canRumble = actuatorUsable(actuator) || !!vibrateFn;
+            var canRumble = GamepadMap.canRumble(actuator) || !!vibrateFn;
             var caps = { type: "caps", vibrate: canRumble, mapping: gp.mapping || "", buttons: slot.buttons, axes: slot.axes };
             // A raw pad's rest is wherever its axes sit right now, as far as
             // this page can tell. The server returns them there on expiry.
-            if (slot.mode === "raw") { var fresh = liveGamepad(slot); caps.rest = translate(fresh || gp, "raw").axes; slot.rest = caps.rest; }
+            if (slot.mode === "raw") { var fresh = liveGamepad(slot); caps.rest = GamepadMap.translate(fresh || gp, "raw").axes; slot.rest = caps.rest; }
             sendOn(slot, caps);
             slot.sent = null;          // a new server device starts neutral: resend everything
             slot.needSnapshot = true;
@@ -305,7 +201,7 @@
     }
 
     function sendNeutral(slot) {
-        var n = neutralFor(slot.mode, slot.buttons, slot.axes);
+        var n = GamepadMap.neutralFor(slot.mode, slot.buttons, slot.axes);
         // A raw pad's neutral is the rest this page sampled at open, the same
         // values the server returns to on expiry, never a synthetic center.
         var axes = (slot.mode === "raw" && slot.rest) ? slot.rest : n.axes;
@@ -371,7 +267,7 @@
                 continue;
             }
             slot.overSince = 0;
-            var t = translate(gp, slot.mode);
+            var t = GamepadMap.translate(gp, slot.mode);
             var full = slot.needSnapshot || !slot.sent;
             if (full) slot.sent = { buttons: {}, axes: {}, pov: undefined };
             var k;
@@ -392,13 +288,6 @@
     }
 
     // ── Rumble: the pad's own actuator, else the phone's vibrator ──────
-    function actuatorUsable(actuator) {
-        if (!actuator || typeof actuator.playEffect !== "function") return false;
-        // Chromium lists the effects it can play. When the list exists and
-        // lacks dual-rumble, empty included, the actuator cannot serve us.
-        if (Array.isArray(actuator.effects) && actuator.effects.indexOf("dual-rumble") < 0) return false;
-        return true;
-    }
     function leaseAlive(slot) { return slot.live && now() - slot.lastPingTs <= RUMBLE_LEASE_MS; }
     // A rumble from the server, or carried by a ping. Hidden pages rumble
     // nothing, and a value equal to the current one is not restarted.
@@ -418,7 +307,7 @@
         stopRumbleTimer(slot);
         slot.rumbleGen++;
         var myGen = slot.rumbleGen;
-        if (actuatorUsable(actuator) && !slot.actuatorFailed) {
+        if (GamepadMap.canRumble(actuator) && !slot.actuatorFailed) {
             // This path owns the slot's rumble: a phone contribution left by an
             // earlier fallback ends here, in the zero branch too.
             if (slot.phoneLevel) { slot.phoneLevel = 0; refreshPhoneVibrate(); }
@@ -548,7 +437,7 @@
             var gp = liveGamepad(s);
             var opened = isOpen(s);
             if (opened) open++;
-            var extras = s.mode === "standard" ? Math.min(EXTRA_SLOTS.length, Math.max(0, s.buttons - STANDARD_BUTTON_COUNT)) : 0;
+            var extras = s.mode === "standard" ? Math.min(GamepadMap.EXTRA_SLOTS.length, Math.max(0, s.buttons - GamepadMap.STANDARD_BUTTON_COUNT)) : 0;
             var notes = [];
             if (extras > 0) notes.push(extras + " extra button" + (extras > 1 ? "s" : "") + " on the paddle and Misc slots");
             if (s.dropped) notes.push(s.dropped + " control" + (s.dropped > 1 ? "s" : "") + " beyond PadForge's slots dropped");
@@ -556,7 +445,7 @@
             // Where rumble goes, said on screen: iPhone Safari exposes neither a
             // gamepad actuator nor a vibrator, so a pad forwarded from one gets none.
             var act = gp && gp.vibrationActuator;
-            notes.push(actuatorUsable(act) && !s.actuatorFailed ? "rumble: the pad's own motors"
+            notes.push(GamepadMap.canRumble(act) && !s.actuatorFailed ? "rumble: the pad's own motors"
                 : vibrateFn ? "rumble: this device's vibrator"
                 : "rumble: not available in this browser");
             rows.push({

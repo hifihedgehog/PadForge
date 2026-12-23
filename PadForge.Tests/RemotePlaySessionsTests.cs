@@ -1,0 +1,833 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Xml.Serialization;
+using PadForge.Engine.Privacy;
+using PadForge.Services.Automation.Web;
+using PadForge.Services.RemotePlay;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// Who may watch this PC with Remote Play: the card and its answers, what
+    /// is remembered, the wait after a no, a session that drops and comes
+    /// back, the pause, and who may have a pad. Every deadline runs on a clock
+    /// the test turns.
+    /// </summary>
+    public class RemotePlaySessionsTests
+    {
+        private const string Phone = "192.168.1.30", Other = "192.168.1.31";
+
+        /// <summary>Remote Play with a clock, one phone's key and the news each
+        /// line heard.</summary>
+        private sealed class Rig
+        {
+            public readonly TurnedClock Clock = new();
+            public readonly RemotePlayStore Store;
+            public readonly RemotePlaySessions Sessions;
+            public readonly string Key = WebSecrets.New();
+            public int Changes, Pauses;
+
+            public Rig(bool on = true)
+            {
+                Store = new RemotePlayStore(Clock);
+                Sessions = new RemotePlaySessions(Store, Clock) { On = on };
+                Sessions.Changed += (_, _) => Changes++;
+                Sessions.PauseChanged += (_, _) => Pauses++;
+            }
+
+            public RemotePlayLine Ask(string key = null, string resume = null, string from = Phone, string name = "Pixel 8", string pad = null)
+                => Sessions.Ask(new RemotePlayAsk(name, from, key, Resume: resume, Pad: pad));
+
+            /// <summary>The phone with the key, allowed. <paramref name="remember"/>
+            /// is the card's box.</summary>
+            public RemotePlayLine Allowed(bool remember = false)
+            {
+                var line = Ask(Key);
+                Assert.True(Sessions.Answer(Entry.Id, true, remember));
+                Assert.Equal(RemotePlayState.Allowed, News(line).State);
+                return line;
+            }
+
+            public RemotePlayEntry Entry => Assert.Single(Sessions.Entries);
+        }
+
+        /// <summary>The last thing a line heard. Every earlier one is read
+        /// too.</summary>
+        private static RemotePlayNews News(RemotePlayLine line)
+        {
+            RemotePlayNews last = null;
+            while (line.News.TryRead(out var news)) last = news;
+            Assert.NotNull(last);
+            return last;
+        }
+
+        private static void Ended(RemotePlayLine line, RemotePlayEnd why, double seconds = 0)
+        {
+            var news = News(line);
+            Assert.Equal(why, news.End);
+            Assert.Equal(seconds, news.Left.TotalSeconds);
+            Assert.Null(news.Pad);
+            Assert.True(line.News.Completion.IsCompleted);
+        }
+
+        private static bool Quiet(RemotePlayLine line) => !line.News.TryPeek(out _);
+
+        // ─────────────────────────────────────────────
+        //  The card
+        // ─────────────────────────────────────────────
+
+        /// <summary>A phone nobody decided for waits on a card for a minute
+        /// and has no pad. Allow starts it and gives it one.</summary>
+        [Fact]
+        public void ANewPhone_WaitsOnACard_AndAllowStartsIt()
+        {
+            var rig = new Rig();
+            var line = rig.Ask(rig.Key);
+            var asked = News(line);
+            Assert.Equal((RemotePlayState.Waiting, 60.0), (asked.State.Value, asked.Left.TotalSeconds));
+            Assert.Null(asked.Pad);
+            Assert.False(string.IsNullOrEmpty(asked.Resume));
+            Assert.Equal(("Pixel 8", Phone, RemotePlayState.Waiting, true), (rig.Entry.Name, rig.Entry.Address, rig.Entry.State, rig.Entry.CanRemember));
+            Assert.Empty(rig.Store.Devices);
+
+            Assert.True(rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false));
+            var allowed = News(line);
+            Assert.Equal(RemotePlayState.Allowed, allowed.State);
+            Assert.Equal(rig.Store.Devices.Single().Id, allowed.Pad);
+            Assert.Equal(asked.Resume, allowed.Resume);
+            Assert.Equal(rig.Clock.Now, rig.Entry.Started);
+            // The card is gone: its buttons do nothing any more.
+            Assert.False(rig.Sessions.Answer(rig.Entry.Id, allow: false, remember: true));
+            Assert.Equal(2, rig.Changes);
+        }
+
+        /// <summary>Allow alone: the phone is known, keeps its pad, and is
+        /// asked for again next time. Allow with the box: it starts at
+        /// once.</summary>
+        [Fact]
+        public void AllowAsksAgainNextTime_AndAlwaysDoesNot()
+        {
+            var rig = new Rig();
+            rig.Sessions.Leave(rig.Allowed());
+            string pad = rig.Store.Devices.Single().Id;
+            Assert.Equal(RemotePlayPermission.Ask, rig.Store.Devices.Single().Permission);
+
+            var again = rig.Ask(rig.Key, name: "Renamed");
+            var waiting = News(again);
+            Assert.Equal((RemotePlayState.Waiting, pad), (waiting.State.Value, waiting.Pad));
+            Assert.Equal("Pixel 8", rig.Entry.Name);
+            rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: true);
+            rig.Sessions.Leave(again);
+
+            var third = rig.Ask(rig.Key);
+            Assert.Equal((RemotePlayState.Allowed, pad), (News(third).State.Value, rig.Entry.DeviceId));
+            Assert.Equal(RemotePlayPermission.Always, rig.Store.Devices.Single().Permission);
+            Assert.Equal(rig.Clock.Now, rig.Store.Devices.Single().LastWatched);
+        }
+
+        /// <summary>Don't Allow with the box: the phone is refused from then
+        /// on with no card, also after a restart.</summary>
+        [Fact]
+        public void NeverShowsNoCard()
+        {
+            var rig = new Rig();
+            var line = rig.Ask(rig.Key);
+            rig.Sessions.Answer(rig.Entry.Id, allow: false, remember: true);
+            Ended(line, RemotePlayEnd.Refused, 30);
+            rig.Clock.Turn(TimeSpan.FromDays(3));
+            int changes = rig.Changes;
+            Ended(rig.Ask(rig.Key), RemotePlayEnd.Blocked);
+            Assert.Empty(rig.Sessions.Entries);
+            Assert.Equal(changes, rig.Changes);
+        }
+
+        /// <summary>Over plain HTTP a page has no key. The box is not offered,
+        /// and an answer that sets it anyway keeps nothing.</summary>
+        [Fact]
+        public void WithoutAKey_NothingIsKept()
+        {
+            var rig = new Rig();
+            var line = rig.Ask(pad: "p0123456789abcdef");
+            Assert.False(rig.Entry.CanRemember);
+            rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: true);
+            Assert.Equal("p0123456789abcdef", News(line).Pad);
+            Assert.Empty(rig.Store.Devices);
+            rig.Sessions.Leave(line);
+            Assert.Equal(RemotePlayState.Waiting, News(rig.Ask()).State);
+        }
+
+        /// <summary>The name a page with no key gives its pad is taken only
+        /// when it is one PadForge's page could have made.</summary>
+        [Theory]
+        [InlineData("p0123456789abcdef", true)]
+        [InlineData("A-b_9", true)]
+        [InlineData("", false)]
+        [InlineData("p 1", false)]
+        [InlineData("p/1", false)]
+        [InlineData("p1234567890123456789012345678901234567890", false)]
+        public void APagesOwnPadName_IsChecked(string name, bool taken)
+        {
+            var rig = new Rig();
+            var line = rig.Ask(pad: name);
+            rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false);
+            string pad = News(line).Pad;
+            Assert.Equal(taken, pad == name);
+            Assert.InRange(pad.Length, 1, RemotePlaySessions.LongestPad);
+        }
+
+        /// <summary>A card nobody answers goes after its minute. The first
+        /// time costs the phone nothing, since the user may only have been
+        /// away.</summary>
+        [Fact]
+        public void ACardNobodyAnswers_GoesAfterAMinute()
+        {
+            var rig = new Rig();
+            var line = rig.Ask(rig.Key);
+            News(line);
+            rig.Clock.Turn(59);
+            Assert.True(Quiet(line));
+            rig.Clock.Turn(1);
+            Ended(line, RemotePlayEnd.NoAnswer);
+            Assert.Empty(rig.Sessions.Entries);
+            var second = rig.Ask(rig.Key);
+            Assert.Equal(RemotePlayState.Waiting, News(second).State);
+            rig.Clock.Turn(60);
+            Ended(second, RemotePlayEnd.NoAnswer, 60);
+            Ended(rig.Ask(rig.Key), RemotePlayEnd.TooSoon, 60);
+        }
+
+        /// <summary>Each no doubles the wait before the same address gets
+        /// another card, from 30 seconds to 32 minutes, whatever key the page
+        /// brings. Another address is not held up.</summary>
+        [Fact]
+        public void EachNo_DoublesTheWait()
+        {
+            var rig = new Rig();
+            foreach (int wait in new[] { 30, 60, 120, 240, 480, 960, 1920, 1920 })
+            {
+                var line = rig.Ask(WebSecrets.New());
+                Assert.True(rig.Sessions.Answer(rig.Entry.Id, allow: false, remember: false));
+                Ended(line, RemotePlayEnd.Refused, wait);
+                rig.Clock.Turn(wait - 1);
+                Ended(rig.Ask(WebSecrets.New()), RemotePlayEnd.TooSoon, 1);
+                var other = rig.Ask(WebSecrets.New(), from: Other);
+                Assert.Equal(RemotePlayState.Waiting, News(other).State);
+                rig.Sessions.Leave(other);
+                rig.Clock.Turn(1);
+            }
+        }
+
+        /// <summary>An hour after its last wait an address starts at 30 seconds
+        /// again, and an Allow clears it at once.</summary>
+        [Fact]
+        public void TheNoesAreForgotten()
+        {
+            var rig = new Rig();
+            void No(double wait)
+            {
+                var line = rig.Ask(rig.Key);
+                rig.Sessions.Answer(rig.Entry.Id, allow: false, remember: false);
+                Ended(line, RemotePlayEnd.Refused, wait);
+                rig.Clock.Turn(wait);
+            }
+            No(30);
+            No(60);
+            rig.Clock.Turn(RemotePlaySessions.NoLife);
+            No(30);
+            No(60);
+            rig.Sessions.Leave(rig.Allowed());
+            No(30);
+        }
+
+        /// <summary>A phone that is allowed always is not held up by an
+        /// earlier no from its address.</summary>
+        [Fact]
+        public void AlwaysStartsWhileItsAddressWaits()
+        {
+            var rig = new Rig();
+            rig.Sessions.Leave(rig.Allowed(remember: true));
+            rig.Ask(WebSecrets.New());
+            rig.Sessions.Answer(rig.Entry.Id, allow: false, remember: false);
+            Assert.Equal(RemotePlayState.Allowed, News(rig.Ask(rig.Key)).State);
+        }
+
+        // ─────────────────────────────────────────────
+        //  Connections that drop and come back
+        // ─────────────────────────────────────────────
+
+        /// <summary>A page that is loaded again takes its card over with the
+        /// time it has left. The page it was is told so.</summary>
+        [Fact]
+        public void AReloadedPage_TakesItsCardOver()
+        {
+            var rig = new Rig();
+            var first = rig.Ask(rig.Key);
+            int id = rig.Entry.Id;
+            rig.Clock.Turn(20);
+            var second = rig.Ask(rig.Key);
+            Ended(first, RemotePlayEnd.Replaced);
+            Assert.Equal(40, News(second).Left.TotalSeconds);
+            Assert.Equal(id, rig.Entry.Id);
+            // The old line's drop, heard late, changes nothing.
+            rig.Sessions.Lost(first);
+            rig.Clock.Turn(11);
+            rig.Sessions.Answer(id, allow: true, remember: false);
+            Assert.Equal(RemotePlayState.Allowed, News(second).State);
+        }
+
+        /// <summary>A page that went away leaves its card for ten seconds, or
+        /// for what is left of its minute.</summary>
+        [Theory]
+        [InlineData(5, 10)]
+        [InlineData(55, 5)]
+        public void ACardWhosePageWentAway_GoesSoon(double after, double left)
+        {
+            var rig = new Rig();
+            var line = rig.Ask(rig.Key);
+            rig.Clock.Turn(after);
+            rig.Sessions.Lost(line);
+            rig.Clock.Turn(left - 1);
+            Assert.Equal(RemotePlayState.Waiting, rig.Entry.State);
+            rig.Clock.Turn(1);
+            Assert.Empty(rig.Sessions.Entries);
+            // It was no answer, so it costs the phone nothing.
+            Assert.Equal(RemotePlayState.Waiting, News(rig.Ask(rig.Key)).State);
+        }
+
+        /// <summary>Allow pressed while the page loads again: the picture waits
+        /// for it.</summary>
+        [Fact]
+        public void AllowWhileThePageReloads_WaitsForIt()
+        {
+            var rig = new Rig();
+            rig.Sessions.Lost(rig.Ask(rig.Key));
+            Assert.True(rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false));
+            Assert.Equal(RemotePlayState.Interrupted, rig.Entry.State);
+            Assert.Equal(RemotePlayState.Allowed, News(rig.Ask(rig.Key)).State);
+        }
+
+        /// <summary>An allowed picture whose connection dropped comes back with
+        /// no card, by the phone's key or by the token its page holds. After
+        /// two minutes it is over.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void ADroppedPicture_ComesBackWithNoCard(bool key)
+        {
+            var rig = new Rig();
+            var line = key ? rig.Allowed() : rig.Ask();
+            if (!key) rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false);
+            string token = key ? null : News(line).Resume;
+            var started = rig.Entry.Started;
+            RemotePlayLine Back() => rig.Ask(key ? rig.Key : null, token);
+
+            rig.Sessions.Lost(line);
+            Assert.Equal(RemotePlayState.Interrupted, rig.Entry.State);
+            rig.Clock.Turn(119);
+            line = Back();
+            Assert.Equal(RemotePlayState.Allowed, News(line).State);
+            Assert.Equal(started, rig.Entry.Started);
+            // It is live again: the two minutes no longer run.
+            rig.Clock.Turn(600);
+            Assert.Equal(RemotePlayState.Allowed, rig.Entry.State);
+
+            rig.Sessions.Lost(line);
+            rig.Clock.Turn(120);
+            Assert.Empty(rig.Sessions.Entries);
+            Assert.Equal(RemotePlayState.Waiting, News(Back()).State);
+        }
+
+        /// <summary>A phone with no key at the same address, with another
+        /// page's token or none, does not get the picture that
+        /// dropped.</summary>
+        [Fact]
+        public void SomebodyElse_DoesNotGetADroppedPicture()
+        {
+            var rig = new Rig();
+            var line = rig.Ask();
+            rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false);
+            rig.Sessions.Lost(line);
+            foreach (string token in new[] { null, "", WebSecrets.New() })
+            {
+                var other = rig.Ask(resume: token);
+                Assert.Equal(RemotePlayState.Waiting, News(other).State);
+                rig.Sessions.Leave(other);
+            }
+            Assert.Equal(RemotePlayState.Interrupted, rig.Entry.State);
+        }
+
+        /// <summary>The same phone in a second page takes the picture, and the
+        /// first page hears why it ended.</summary>
+        [Fact]
+        public void ASecondPage_TakesThePicture()
+        {
+            var rig = new Rig();
+            var first = rig.Allowed();
+            var second = rig.Ask(rig.Key);
+            Ended(first, RemotePlayEnd.Replaced);
+            Assert.Equal(RemotePlayState.Allowed, News(second).State);
+            Assert.Single(rig.Sessions.Entries);
+        }
+
+        // ─────────────────────────────────────────────
+        //  Limits
+        // ─────────────────────────────────────────────
+
+        /// <summary>Four devices watch at once, one whose connection dropped
+        /// included, and three cards wait at once.</summary>
+        [Fact]
+        public void FourWatch_AndThreeCardsWait()
+        {
+            var rig = new Rig();
+            var watching = new List<RemotePlayLine>();
+            RemotePlayLine New(int n) => rig.Ask(WebSecrets.New(), from: "192.168.1." + (100 + n));
+            int Waiting() => rig.Sessions.Entries.Last(e => e.State == RemotePlayState.Waiting).Id;
+            for (int i = 0; i < 3; i++)
+            {
+                watching.Add(New(i));
+                rig.Sessions.Answer(Waiting(), allow: true, remember: false);
+            }
+            var cards = Enumerable.Range(3, 3).Select(New).ToArray();
+            Assert.All(cards, c => Assert.Equal(RemotePlayState.Waiting, News(c).State));
+            Ended(New(6), RemotePlayEnd.Busy);
+
+            rig.Sessions.Answer(Waiting(), allow: true, remember: false);
+            Assert.Equal(RemotePlayState.Allowed, News(cards[2]).State);
+            rig.Sessions.Lost(cards[2]);
+            // The cards that wait stay, and no Allow makes a fifth.
+            Ended(New(7), RemotePlayEnd.Full);
+            rig.Sessions.Answer(Waiting(), allow: true, remember: false);
+            Ended(cards[1], RemotePlayEnd.Full);
+            Assert.Equal(4, rig.Sessions.Entries.Count(e => e.State != RemotePlayState.Waiting));
+
+            rig.Sessions.Leave(watching[0]);
+            Assert.Equal(RemotePlayState.Waiting, News(New(8)).State);
+        }
+
+        // ─────────────────────────────────────────────
+        //  The user
+        // ─────────────────────────────────────────────
+
+        /// <summary>Stop ends the picture and the phone's pad, and leaves what
+        /// it may do as it was. Stop and Block refuses it from then on. Both
+        /// work on a card too.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public void StopEndsThePicture_AndBlockKeepsItOut(bool block, bool card)
+        {
+            var rig = new Rig();
+            rig.Sessions.Leave(rig.Allowed());
+            var line = card ? rig.Ask(rig.Key) : rig.Allowed();
+            var pad = rig.Sessions.OpenPad(rig.Store.Devices.Single().Id, rig.Key);
+            Assert.NotNull(pad);
+            Assert.True(rig.Sessions.Stop(rig.Entry.Id, block));
+            Ended(line, block ? RemotePlayEnd.Blocked : RemotePlayEnd.Stopped);
+            Assert.True(pad.Ended.IsCancellationRequested);
+            Assert.Empty(rig.Sessions.Entries);
+            Assert.Equal(block ? RemotePlayPermission.Never : RemotePlayPermission.Ask, rig.Store.Devices.Single().Permission);
+            Assert.False(rig.Sessions.Stop(1));
+        }
+
+        /// <summary>Stop and Block works on a phone nothing is kept of
+        /// yet.</summary>
+        [Fact]
+        public void BlockKeepsANewPhoneOut()
+        {
+            var rig = new Rig();
+            rig.Ask(rig.Key);
+            rig.Sessions.Stop(rig.Entry.Id, block: true);
+            Ended(rig.Ask(rig.Key), RemotePlayEnd.Blocked);
+        }
+
+        /// <summary>Changing a kept phone to Never, or removing it, ends its
+        /// picture and its pad. Every other change leaves them.</summary>
+        [Fact]
+        public void NeverAndRemove_EndWhatRuns()
+        {
+            foreach (bool remove in new[] { false, true })
+            {
+                var rig = new Rig();
+                var line = rig.Allowed();
+                string id = rig.Store.Devices.Single().Id;
+                var pad = rig.Sessions.OpenPad(id, rig.Key);
+                rig.Sessions.SetPermission(id, RemotePlayPermission.Always);
+                rig.Sessions.SetPermission(id, RemotePlayPermission.Ask);
+                Assert.True(Quiet(line));
+                Assert.False(pad.Ended.IsCancellationRequested);
+                if (remove) rig.Sessions.Forget(id);
+                else rig.Sessions.SetPermission(id, RemotePlayPermission.Never);
+                Ended(line, remove ? RemotePlayEnd.Stopped : RemotePlayEnd.Blocked);
+                Assert.True(pad.Ended.IsCancellationRequested);
+                Assert.Equal(remove ? 0 : 1, rig.Store.Devices.Count);
+                Assert.Null(rig.Sessions.OpenPad(id, rig.Key));
+                rig.Sessions.Forget("no such device");
+            }
+        }
+
+        /// <summary>Off refuses everyone, and turning it off ends every picture,
+        /// card and pad.</summary>
+        [Fact]
+        public void OffEndsEverything()
+        {
+            var off = new Rig(on: false);
+            Ended(off.Ask(off.Key), RemotePlayEnd.Off);
+            Assert.Equal(0, off.Changes);
+
+            var rig = new Rig();
+            var line = rig.Allowed(remember: true);
+            var card = rig.Ask(WebSecrets.New(), from: Other);
+            var pad = rig.Sessions.OpenPad(rig.Store.Devices.Single().Id, rig.Key);
+            rig.Sessions.On = false;
+            Ended(line, RemotePlayEnd.Off);
+            Ended(card, RemotePlayEnd.Off);
+            Assert.True(pad.Ended.IsCancellationRequested);
+            Assert.Null(rig.Sessions.OpenPad(pad.Id, rig.Key));
+            Ended(rig.Ask(rig.Key), RemotePlayEnd.Off);
+            Assert.Equal(0, rig.Clock.Timers);
+        }
+
+        // ─────────────────────────────────────────────
+        //  Pause
+        // ─────────────────────────────────────────────
+
+        /// <summary>A pause stops every picture, card and pad, refuses even a
+        /// phone that is always allowed, and ends by itself.</summary>
+        [Fact]
+        public void APauseStopsEverything_AndEndsByItself()
+        {
+            var rig = new Rig();
+            var line = rig.Allowed(remember: true);
+            var pad = rig.Sessions.OpenPad(rig.Store.Devices.Single().Id, rig.Key);
+            rig.Sessions.Pause(TimeSpan.FromHours(4));
+            Ended(line, RemotePlayEnd.Paused, 4 * 3600);
+            Assert.True(pad.Ended.IsCancellationRequested);
+            Assert.Null(rig.Sessions.OpenPad(pad.Id, rig.Key));
+            Assert.Equal(rig.Clock.Now.AddHours(4), rig.Sessions.PausedUntil);
+            Assert.Equal(1, rig.Pauses);
+
+            rig.Clock.Turn(3 * 3600);
+            Ended(rig.Ask(rig.Key), RemotePlayEnd.Paused, 3600);
+            rig.Clock.Turn(3600);
+            Assert.Null(rig.Sessions.PausedUntil);
+            Assert.Equal(2, rig.Pauses);
+            Assert.Equal(0, rig.Clock.Timers);
+            Assert.Equal(RemotePlayState.Allowed, News(rig.Ask(rig.Key)).State);
+        }
+
+        /// <summary>A pause holds through a restart, one that is over does not
+        /// come back, and the user can end it early.</summary>
+        [Fact]
+        public void APauseHoldsThroughARestart()
+        {
+            var rig = new Rig();
+            Assert.Equal(default, rig.Sessions.SavedPause);
+            rig.Sessions.Pause(TimeSpan.FromDays(1));
+            var saved = rig.Sessions.SavedPause;
+            Assert.Equal(rig.Clock.Now.UtcDateTime.AddDays(1), saved);
+
+            var next = new Rig();
+            next.Clock.Turn(3600);
+            next.Sessions.SavedPause = saved;
+            Ended(next.Ask(next.Key), RemotePlayEnd.Paused, 23 * 3600);
+            next.Sessions.Resume();
+            Assert.Null(next.Sessions.PausedUntil);
+            Assert.Equal(0, next.Clock.Timers);
+            Assert.Equal(RemotePlayState.Waiting, News(next.Ask(next.Key)).State);
+
+            var late = new Rig();
+            late.Clock.Turn(TimeSpan.FromDays(2));
+            late.Sessions.SavedPause = saved;
+            Assert.Null(late.Sessions.PausedUntil);
+            Assert.Equal(0, late.Pauses);
+        }
+
+        /// <summary>A pause longer than one timer may run still ends on
+        /// time.</summary>
+        [Fact]
+        public void ALongPause_EndsOnTime()
+        {
+            var rig = new Rig();
+            rig.Sessions.Pause(TimeSpan.FromDays(3.5));
+            rig.Clock.Turn(TimeSpan.FromDays(3));
+            Assert.NotNull(rig.Sessions.PausedUntil);
+            rig.Clock.Turn(TimeSpan.FromDays(0.5));
+            Assert.Null(rig.Sessions.PausedUntil);
+            Assert.Equal(2, rig.Pauses);
+        }
+
+        // ─────────────────────────────────────────────
+        //  Pads
+        // ─────────────────────────────────────────────
+
+        /// <summary>Who may open a pad: the phone it belongs to, by its key,
+        /// once the user allowed it, also while it neither asks nor watches. A
+        /// new phone has none while its card waits.</summary>
+        [Fact]
+        public void APadOpens_ForItsOwnPhoneOnly()
+        {
+            var rig = new Rig();
+            Assert.Null(rig.Sessions.OpenPad(null, rig.Key));
+            Assert.Null(rig.Sessions.OpenPad("nobody", rig.Key));
+            // A card waits for a phone with a key, then for one with none.
+            rig.Ask(rig.Key);
+            rig.Ask(from: Other, pad: "ptablet");
+            Assert.Null(rig.Sessions.OpenPad("ptablet", null));
+            foreach (var card in rig.Sessions.Entries) rig.Sessions.Answer(card.Id, allow: true, remember: false);
+
+            string id = rig.Store.Devices.Single().Id;
+            Assert.Equal((id, "Pixel 8"), Of(rig.Sessions.OpenPad(id, rig.Key)));
+            foreach (string wrong in new[] { null, "", WebSecrets.New() }) Assert.Null(rig.Sessions.OpenPad(id, wrong));
+            Assert.Equal(("ptablet", "Pixel 8"), Of(rig.Sessions.OpenPad("ptablet", null)));
+
+            // The pictures end. The kept phone's pad stays its own, and the
+            // other's went with its page.
+            foreach (var s in rig.Sessions.Entries) rig.Sessions.Stop(s.Id);
+            Assert.Equal((id, "Pixel 8"), Of(rig.Sessions.OpenPad(id, rig.Key)));
+            foreach (string wrong in new[] { null, "", WebSecrets.New() }) Assert.Null(rig.Sessions.OpenPad(id, wrong));
+            Assert.Null(rig.Sessions.OpenPad("ptablet", null));
+
+            static (string, string) Of(RemotePlayPad pad) => (pad?.Id, pad?.Name);
+        }
+
+        /// <summary>A pad outlives a picture that the phone stopped, or whose
+        /// connection dropped, and a card nobody answered. A no ends
+        /// it.</summary>
+        [Fact]
+        public void APad_OutlivesThePictureUnlessTheUserSaysNo()
+        {
+            var rig = new Rig();
+            var line = rig.Allowed();
+            var pad = rig.Sessions.OpenPad(rig.Store.Devices.Single().Id, rig.Key);
+            rig.Sessions.Leave(line);
+            rig.Sessions.Lost(rig.Allowed());
+            rig.Clock.Turn(RemotePlaySessions.Grace);
+            rig.Ask(rig.Key);
+            rig.Clock.Turn(RemotePlaySessions.QuestionLife);
+            Assert.Empty(rig.Sessions.Entries);
+            Assert.False(pad.Ended.IsCancellationRequested);
+
+            rig.Ask(rig.Key);
+            rig.Sessions.Answer(rig.Entry.Id, allow: false, remember: false);
+            Assert.True(pad.Ended.IsCancellationRequested);
+        }
+
+        /// <summary>Stopping everything also ends the pad of a phone that shows
+        /// no picture. A closed pad is no longer held.</summary>
+        [Fact]
+        public void StopAll_EndsAPadWithNoPicture()
+        {
+            var rig = new Rig();
+            rig.Sessions.Leave(rig.Allowed());
+            string id = rig.Store.Devices.Single().Id;
+            var closed = rig.Sessions.OpenPad(id, rig.Key);
+            rig.Sessions.ClosePad(closed);
+            var open = rig.Sessions.OpenPad(id, rig.Key);
+            rig.Sessions.StopAll();
+            Assert.True(open.Ended.IsCancellationRequested);
+            Assert.False(closed.Ended.IsCancellationRequested);
+        }
+
+        // ─────────────────────────────────────────────
+        //  What a device picked
+        // ─────────────────────────────────────────────
+
+        /// <summary>What a kept phone picks is kept on this PC, and wins over
+        /// what its page brings next time. A line another page took over from
+        /// changes nothing.</summary>
+        [Fact]
+        public void WhatAPhonePicks_IsKeptWithIt()
+        {
+            var rig = new Rig();
+            var line = rig.Allowed();
+            rig.Sessions.Look(line, v => v.With(Json("""{"quality":"best","pointer":2.5}""")));
+            Assert.Equal((RemotePlayQuality.Best, 2.5), (rig.Store.Devices.Single().View.Quality, rig.Store.Devices.Single().View.Pointer));
+
+            var next = rig.Ask(rig.Key);
+            Assert.Equal(RemotePlayQuality.Best, News(next).View.Quality);
+            rig.Sessions.Look(line, v => v.With(Json("""{"quality":"fastest"}""")));
+            Assert.Equal(RemotePlayQuality.Best, rig.Store.Devices.Single().View.Quality);
+            rig.Sessions.Leave(next);
+
+            var later = rig.Sessions.Ask(new RemotePlayAsk("Pixel 8", Phone, rig.Key, View: new RemotePlayView { Quality = RemotePlayQuality.Fastest }));
+            Assert.Equal(RemotePlayQuality.Best, News(later).View.Quality);
+        }
+
+        /// <summary>A phone nothing is kept of brings what it picked itself,
+        /// and that is kept with it when the user allows it.</summary>
+        [Fact]
+        public void ANewPhonesOwnView_IsTaken()
+        {
+            var rig = new Rig();
+            var line = rig.Sessions.Ask(new RemotePlayAsk("Pixel 8", Phone, rig.Key, View: new RemotePlayView { Fit = RemotePlayFit.Fill, Pointer = 99 }));
+            var view = News(line).View;
+            Assert.Equal((RemotePlayFit.Fill, RemotePlayView.MostPointer), (view.Fit, view.Pointer));
+            rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false);
+            Assert.Equal((RemotePlayFit.Fill, RemotePlayView.MostPointer), (rig.Store.Devices.Single().View.Fit, rig.Store.Devices.Single().View.Pointer));
+        }
+
+        private static JsonElement Json(string text) => JsonSerializer.Deserialize<JsonElement>(text);
+
+        /// <summary>A page changes only what a view has, and only to values it
+        /// can have.</summary>
+        [Fact]
+        public void AView_TakesOnlyWhatItKnows()
+        {
+            var view = new RemotePlayView();
+            foreach (string bad in new[]
+                     {
+                         "[]", "7", "\"best\"", "{}", """{"quality":3,"fit":true,"sound":"yes","pointer":"2","pad":5,"playOnOpen":null}""",
+                         """{"quality":"huge","fit":"stretch","pad":"../x"}""", """{"pad":"custom:012345678901234567890123456789012345"}""",
+                         """{"key":"x","permission":"Always"}""",
+                     })
+                Assert.Equal(Written(view), Written(view.With(Json(bad))));
+
+            var all = view.With(Json("""
+                {"quality":"Fastest","sound":false,"display":"\\\\.\\DISPLAY2","pointer":0.1,"fit":"fill","pad":"custom:abc","padOpacity":7,"playOnOpen":false}
+                """));
+            Assert.Equal("""{"quality":"fastest","sound":false,"display":"\\\\.\\DISPLAY2","pointer":1,"fit":"fill","pad":"custom:abc","padOpacity":1,"playOnOpen":false}""", Written(all));
+            // The view it came from is another one.
+            Assert.True(view.Sound);
+            Assert.Equal("none", view.With(Json("""{"pad":"none"}""")).Pad);
+            Assert.Equal(64, view.With(Json("{\"display\":\"" + new string('x', 500) + "\"}")).Display.Length);
+            Assert.Equal((RemotePlayQuality.Balanced, 1.0, 0.6), Of(new RemotePlayView { Quality = (RemotePlayQuality)9, Pointer = double.NaN, PadOpacity = double.PositiveInfinity }.Normalize()));
+
+            static (RemotePlayQuality, double, double) Of(RemotePlayView v) => (v.Quality, v.Pointer, v.PadOpacity);
+            static string Written(RemotePlayView v)
+                => JsonSerializer.Serialize(v.ForPage(), new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+        }
+
+        // ─────────────────────────────────────────────
+        //  At rest
+        // ─────────────────────────────────────────────
+
+        /// <summary>Nothing is set to run while nobody asks or watches, and
+        /// nothing while a picture runs.</summary>
+        [Fact]
+        public void NothingRuns_WhileNothingWaits()
+        {
+            var rig = new Rig();
+            Assert.Equal(0, rig.Clock.Timers);
+            var line = rig.Ask(rig.Key);
+            Assert.Equal(1, rig.Clock.Timers);
+            rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false);
+            Assert.Equal(0, rig.Clock.Timers);
+            rig.Sessions.Lost(line);
+            Assert.Equal(1, rig.Clock.Timers);
+            rig.Sessions.Leave(rig.Ask(rig.Key));
+            Assert.Equal(0, rig.Clock.Timers);
+            rig.Sessions.Fail(rig.Allowed());
+            Assert.Empty(rig.Sessions.Entries);
+            Assert.Equal(0, rig.Clock.Timers);
+        }
+
+        // ─────────────────────────────────────────────
+        //  The list in PadForge.xml
+        // ─────────────────────────────────────────────
+
+        private static string Xml(RemotePlayDeviceData[] data)
+        {
+            using var text = new StringWriter();
+            new XmlSerializer(typeof(RemotePlayDeviceData[])).Serialize(text, data);
+            return text.ToString();
+        }
+
+        private static RemotePlayDeviceData[] FromXml(string xml)
+            => (RemotePlayDeviceData[])new XmlSerializer(typeof(RemotePlayDeviceData[])).Deserialize(new StringReader(xml));
+
+        /// <summary>The list survives the file: who a device is, what it may do
+        /// and what it picked. A browser's key is in it as a hash
+        /// alone.</summary>
+        [Fact]
+        public void TheList_SurvivesTheFile_AndHoldsNoKey()
+        {
+            var rig = new Rig();
+            Assert.Null(rig.Store.Save());
+            var line = rig.Allowed(remember: true);
+            rig.Sessions.Look(line, v => v.With(Json("""{"quality":"best","sound":false,"pad":"none"}""")));
+            rig.Store.Keep(null, "AB12", "Office PC", RemotePlayPermission.Never, null);
+            string xml = Xml(rig.Store.Save());
+            Assert.DoesNotContain(rig.Key, xml);
+            Assert.Contains(WebSecrets.Hash(rig.Key), xml);
+
+            var store = new RemotePlayStore(rig.Clock);
+            store.Load(FromXml(xml));
+            Assert.Equal(xml, Xml(store.Save()));
+            Assert.Equal(rig.Store.Devices[0] with { View = null }, store.Find(rig.Key, null) with { View = null });
+            Assert.Equal(RemotePlayQuality.Best, store.Find(rig.Key, null).View.Quality);
+            Assert.Equal(RemotePlayPermission.Never, store.Find(null, "ab12").Permission);
+            Assert.Null(store.Find(WebSecrets.New(), null));
+            Assert.Null(store.Find(null, null));
+
+            // In the interface's own words the list is private.
+            var secret = new List<(PrivateKind Kind, string Value)>();
+            store.PrivateValues(secret);
+            Assert.Equal(new[] { WebSecrets.Hash(rig.Key), "Pixel 8", "AB12", "Office PC" }, secret.Select(s => s.Value));
+        }
+
+        /// <summary>A file changed by hand loads what still names a device, one
+        /// entry for each.</summary>
+        [Fact]
+        public void ADamagedList_LoadsWhatIsWhole()
+        {
+            string hash = WebSecrets.Hash("k");
+            var store = new RemotePlayStore(new TurnedClock());
+            store.Load(new RemotePlayDeviceData[]
+            {
+                null, new() { Id = "", KeyHash = hash }, new() { Id = "short", KeyHash = "abc" }, new() { Id = "upper", KeyHash = hash.ToUpperInvariant() },
+                new() { Id = "neither" }, new() { Id = "both", KeyHash = hash, Peer = "AB" },
+                new() { Id = "good", KeyHash = hash, Permission = (RemotePlayPermission)7, Name = "Pixel\u202e 8", View = null },
+                new() { Id = "good", KeyHash = WebSecrets.Hash("other") }, new() { Id = "pc", Peer = " AB12 " },
+            });
+            Assert.Equal(new[] { "good", "pc" }, store.Devices.Select(d => d.Id));
+            var good = store.Find("k", null);
+            Assert.Equal(RemotePlayPermission.Ask, good.Permission);
+            Assert.DoesNotContain('\u202e', good.Name);
+            Assert.NotNull(good.View);
+            Assert.NotNull(store.Find(null, "AB12"));
+            store.Load(null);
+            Assert.Empty(store.Devices);
+        }
+
+        /// <summary>The list holds 32 devices. A new one takes the place of the
+        /// one that asks each time and was gone the longest. One the user
+        /// decided for stays.</summary>
+        [Fact]
+        public void AFullList_DropsTheLongestGone()
+        {
+            var clock = new TurnedClock();
+            var store = new RemotePlayStore(clock);
+            RemotePlayDevice Keep(string key, RemotePlayPermission? permission = null)
+            {
+                clock.Turn(60);
+                return store.Keep(key, null, key, permission, null);
+            }
+            Keep("always", RemotePlayPermission.Always);
+            Keep("never", RemotePlayPermission.Never);
+            string first = Keep("a0").Id;
+            for (int i = 1; i < 30; i++) Keep("a" + i);
+            Assert.Equal(RemotePlayStore.MostDevices, store.Devices.Count);
+            // The first one watched since, so the second was gone the longest.
+            clock.Turn(60);
+            store.Watched(first);
+            Assert.NotNull(Keep("new"));
+            Assert.Equal(RemotePlayStore.MostDevices, store.Devices.Count);
+            Assert.Null(store.Find("a1", null));
+            Assert.All(new[] { "always", "never", "a0", "a2", "new" }, k => Assert.NotNull(store.Find(k, null)));
+
+            // Every device decided for: a new one is not kept, and may still
+            // watch this time.
+            foreach (var d in store.Devices) store.SetPermission(d.Id, RemotePlayPermission.Never);
+            Assert.Null(Keep("late"));
+            var sessions = new RemotePlaySessions(store, clock) { On = true };
+            var line = sessions.Ask(new RemotePlayAsk("Late", Phone, "late"));
+            Assert.True(sessions.Answer(sessions.Entries.Single().Id, allow: true, remember: true));
+            Assert.Equal(RemotePlayState.Allowed, News(line).State);
+        }
+    }
+}

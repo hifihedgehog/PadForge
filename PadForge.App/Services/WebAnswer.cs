@@ -533,17 +533,7 @@ namespace PadForge.Services
             => $"{CookieName}={key}; Path={RoutePath}; Max-Age={CookieSeconds.ToString(CultureInfo.InvariantCulture)}; HttpOnly; Secure; SameSite=Strict";
 
         /// <summary>The device key in a raw Cookie header, or null.</summary>
-        internal static string ReadCookie(string cookieHeader)
-        {
-            if (string.IsNullOrEmpty(cookieHeader)) return null;
-            foreach (string part in cookieHeader.Split(';'))
-            {
-                int eq = part.IndexOf('=');
-                if (eq <= 0) continue;
-                if (part.Substring(0, eq).Trim() == CookieName) return part.Substring(eq + 1).Trim();
-            }
-            return null;
-        }
+        internal static string ReadCookie(string cookieHeader) => WebControllerAccess.ReadCookie(cookieHeader, CookieName);
 
         /// <summary>Whether a peer is on one of this PC's networks: loopback,
         /// a private IPv4 address (RFC 1918) or a link-local one, or an IPv6

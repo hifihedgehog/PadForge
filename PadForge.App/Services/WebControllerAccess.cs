@@ -98,18 +98,19 @@ namespace PadForge.Services
             return Decision.DenyMissingCode;
         }
 
-        /// <summary>The value of <see cref="CookieName"/> in a raw Cookie
-        /// header, or null. Parsed by hand: the header is a plain
-        /// <c>name=value; name=value</c> list, and HttpListener's own cookie
-        /// collection rejects some values browsers send.</summary>
-        internal static string ReadCookie(string cookieHeader)
+        /// <summary>The value of a cookie, <see cref="CookieName"/> unless
+        /// another is named, in a raw Cookie header, or null. Parsed by hand:
+        /// the header is a plain <c>name=value; name=value</c> list, and
+        /// HttpListener's own cookie collection rejects some values browsers
+        /// send.</summary>
+        internal static string ReadCookie(string cookieHeader, string name = CookieName)
         {
             if (string.IsNullOrEmpty(cookieHeader)) return null;
             foreach (string part in cookieHeader.Split(';'))
             {
                 int eq = part.IndexOf('=');
                 if (eq <= 0) continue;
-                if (part.Substring(0, eq).Trim() == CookieName)
+                if (part.Substring(0, eq).Trim() == name)
                     return part.Substring(eq + 1).Trim();
             }
             return null;

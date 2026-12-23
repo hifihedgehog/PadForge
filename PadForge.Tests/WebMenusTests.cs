@@ -489,26 +489,31 @@ namespace PadForge.Tests
             _set.Menus.Add(GridMenu());
             var (web, phone) = Phone();
             var im = Wired();
-            web.SetMenuCell(Slot, MenuId, 2, true);
-            im.UpdateMenuDirectPresses(phone, web);
-
-            var scratch = (Array)typeof(InputManager)
-                .GetField("_consumedScratchBySlot", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
-            scratch.SetValue(null, Slot);
+            im.MacroSnapshots[Slot] = new[]
+            {
+                new MacroItem
+                {
+                    Name = "Landing", IsEnabled = true, PadIndex = Slot, TriggerMode = MacroTriggerMode.OnPress,
+                    ConsumeTriggerButtons = true, TriggerInputs = $"in:{Guid.Empty}:sd:Menu 7 Item 2",
+                },
+            };
+            bool HeldBack(string device, int cell)
+                => InputManager.IsSourceSuppressedPostpone(Slot, device, "Menu 7 Item " + cell);
             try
             {
-                typeof(InputManager).GetField("_slotTriggerDeviceSlot", BindingFlags.Instance | BindingFlags.NonPublic)
-                    .SetValue(im, -1);
-                typeof(InputManager).GetMethod("AddConsumedDescriptor", BindingFlags.Instance | BindingFlags.NonPublic)
-                    .Invoke(im, new object[] { Slot, Guid.Empty, Any("Menu 7 Item 2") });
-                var keys = (HashSet<(string Guid, string Desc)>)scratch.GetValue(Slot);
-                Assert.NotNull(keys);
-                Assert.Contains(keys, k => k.Guid == "");
-                Assert.Contains(keys, k => string.Equals(k.Guid, phone.InstanceGuidString, StringComparison.OrdinalIgnoreCase));
+                im.RebuildConsumedTriggerSources();
+                Assert.False(HeldBack("", 2));
+                web.SetMenuCell(Slot, MenuId, 2, true);
+                im.UpdateMenuDirectPresses(phone, web);
+                im.RebuildConsumedTriggerSources();
+                Assert.True(HeldBack("", 2), "a row of any device");
+                Assert.True(HeldBack(phone.InstanceGuidString, 2), "a row of the phone's own");
+                Assert.False(HeldBack("", 3), "a row of another cell");
             }
             finally
             {
-                scratch.SetValue(null, Slot);
+                im.MacroSnapshots[Slot] = null;
+                im.RebuildConsumedTriggerSources();
             }
         }
 

@@ -1,0 +1,779 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading;
+using System.Threading.Channels;
+using PadForge.Services.Automation.Web;
+
+namespace PadForge.Services.RemotePlay
+{
+    /// <summary>Where a device's request to watch stands.</summary>
+    internal enum RemotePlayState
+    {
+        /// <summary>The card on this PC asks the user.</summary>
+        Waiting,
+
+        /// <summary>It may watch, and is connected.</summary>
+        Allowed,
+
+        /// <summary>It may watch, and its connection dropped. It has
+        /// <see cref="RemotePlaySessions.Grace"/> to come back.</summary>
+        Interrupted,
+    }
+
+    /// <summary>Why a request or a picture ended.</summary>
+    internal enum RemotePlayEnd
+    {
+        /// <summary>The user said no.</summary>
+        Refused,
+
+        /// <summary>Nobody answered the card.</summary>
+        NoAnswer,
+
+        /// <summary>The device's permission is Never.</summary>
+        Blocked,
+
+        /// <summary>It asked again too soon after a no.</summary>
+        TooSoon,
+
+        /// <summary>The user paused Remote Play.</summary>
+        Paused,
+
+        /// <summary><see cref="RemotePlaySessions.MostWatching"/> devices
+        /// watch already.</summary>
+        Full,
+
+        /// <summary><see cref="RemotePlaySessions.MostQuestions"/> cards wait
+        /// already.</summary>
+        Busy,
+
+        /// <summary>The user stopped it on this PC.</summary>
+        Stopped,
+
+        /// <summary>The device stopped it.</summary>
+        Left,
+
+        /// <summary>The connection did not come back in time.</summary>
+        Lost,
+
+        /// <summary>The same device opened the picture in another
+        /// page.</summary>
+        Replaced,
+
+        /// <summary>Remote Play is off.</summary>
+        Off,
+
+        /// <summary>This PC could not make the picture.</summary>
+        Failed,
+    }
+
+    /// <summary>What a device brings when it asks.</summary>
+    /// <param name="Name">What it calls itself.</param>
+    /// <param name="Address">The address it asks from, or a linked PC's
+    /// name.</param>
+    /// <param name="Key">The key in a browser's cookie, or null over plain
+    /// HTTP.</param>
+    /// <param name="Peer">A linked PC's fingerprint, or null.</param>
+    /// <param name="Resume">The token of a session that dropped, or
+    /// null.</param>
+    /// <param name="Pad">The name a page with no key gives its pad, or
+    /// null.</param>
+    /// <param name="View">What a page with no key picked, or null.</param>
+    internal sealed record RemotePlayAsk(string Name, string Address, string Key = null, string Peer = null,
+        string Resume = null, string Pad = null, RemotePlayView View = null);
+
+    /// <summary>One thing a device is told: it waits, it may watch, or it
+    /// ended and why.</summary>
+    /// <param name="Left">How long a card still waits, how long to wait
+    /// before asking again, or how long a pause lasts.</param>
+    /// <param name="Resume">The token that brings its session, or its card,
+    /// back after a drop.</param>
+    /// <param name="Pad">What names its pad, or null while it may not have
+    /// one.</param>
+    /// <param name="View">What it picked, as this PC holds it.</param>
+    internal sealed record RemotePlayNews(RemotePlayState? State, RemotePlayEnd? End, TimeSpan Left,
+        string Resume = null, string Pad = null, RemotePlayView View = null);
+
+    /// <summary>One connection of a device. The news comes in the order it
+    /// happened, and the last of it says how it ended.</summary>
+    internal sealed class RemotePlayLine
+    {
+        private readonly Channel<RemotePlayNews> _news =
+            Channel.CreateUnbounded<RemotePlayNews>(new UnboundedChannelOptions { SingleReader = true });
+
+        internal ChannelReader<RemotePlayNews> News => _news.Reader;
+
+        /// <summary>The session this connection serves, or null for one that
+        /// was refused at once.</summary>
+        internal RemotePlaySession Session { get; init; }
+
+        /// <summary>Tells the device where its session stands. Called under
+        /// the lock its sessions change under.</summary>
+        internal void Tell(TimeSpan left = default)
+            => _news.Writer.TryWrite(new RemotePlayNews(Session.State, null, left, Session.Resume,
+                Session.MayHavePad ? Session.Pad : null, Session.View.Clone()));
+
+        internal void Tell(RemotePlayEnd end, TimeSpan left = default)
+        {
+            _news.Writer.TryWrite(new RemotePlayNews(null, end, left));
+            _news.Writer.TryComplete();
+        }
+
+        internal void Close() => _news.Writer.TryComplete();
+    }
+
+    /// <summary>One device's request and, once allowed, its picture. It
+    /// outlives a connection that drops. Changed under the lock of its
+    /// <see cref="RemotePlaySessions"/> only.</summary>
+    internal sealed class RemotePlaySession
+    {
+        internal int Id { get; init; }
+
+        /// <summary>Which device this is: its key's hash, its fingerprint, or
+        /// its address when it has neither.</summary>
+        internal string Who { get; init; }
+        internal string Key { get; init; }
+        internal string Peer { get; init; }
+
+        internal string Name { get; set; }
+        internal string Address { get; set; }
+
+        /// <summary>The kept device, or null while none is kept.</summary>
+        internal string DeviceId { get; set; }
+
+        /// <summary>What names its pad.</summary>
+        internal string Pad { get; set; }
+
+        /// <summary>A device kept from an earlier answer has its pad while
+        /// its card waits. A new one gets it with the picture.</summary>
+        internal bool MayHavePad => State != RemotePlayState.Waiting || DeviceId != null;
+        internal RemotePlayView View { get; set; }
+
+        internal RemotePlayState State { get; set; }
+        internal RemotePlayLine Line { get; set; }
+
+        /// <summary>The token that brings the session, or its card, back after
+        /// a drop. The page holds it while it is open.</summary>
+        internal string Resume { get; init; }
+
+        internal DateTimeOffset Asked { get; init; }
+        internal DateTimeOffset? Started { get; set; }
+
+        /// <summary>When the card's time is over.</summary>
+        internal DateTimeOffset QuestionEnds { get; init; }
+
+        /// <summary>When the clock acts next, or null.</summary>
+        internal DateTimeOffset? Due { get; set; }
+        internal ITimer Clock { get; set; }
+    }
+
+    /// <summary>One connection of a device's pad. It lives on its own: a pad
+    /// works before the picture starts and after the device stops
+    /// it.</summary>
+    internal sealed class RemotePlayPad
+    {
+        private readonly CancellationTokenSource _ended = new();
+
+        internal string Id { get; init; }
+        internal string Name { get; init; }
+
+        /// <summary>Canceled when the user stops, refuses, pauses or removes
+        /// its device, or turns Remote Play off.</summary>
+        internal CancellationToken Ended => _ended.Token;
+
+        /// <summary>What ends with the token runs on the pool, so this can be
+        /// called under a lock.</summary>
+        internal void End() => _ = _ended.CancelAsync();
+    }
+
+    /// <summary>A session as the interface lists it.</summary>
+    internal sealed record RemotePlayEntry(int Id, string DeviceId, string Name, string Address, RemotePlayState State,
+        bool CanRemember, DateTimeOffset Asked, DateTimeOffset QuestionEnds, DateTimeOffset? Started);
+
+    /// <summary>
+    /// Who watches this PC, who waits for the user's answer, and whether
+    /// Remote Play is paused. Every way in goes through <see cref="Ask"/>:
+    /// a browser's page and a linked PC alike.
+    ///
+    /// <para>A device the user has not decided for puts one card on this PC.
+    /// The same device asking again, as a reloaded page does, takes its card
+    /// over with the time it has left. An allowed session whose connection
+    /// drops comes back within <see cref="Grace"/> with no card: a kept
+    /// device by its key, and any other by the token its page holds.</para>
+    ///
+    /// <para>A no makes the same address wait before its next card, 30
+    /// seconds at first and twice as long after each further no, so a page
+    /// that asks in a loop cannot hold the user's screen.</para>
+    ///
+    /// <para>Each deadline has one timer, set when it begins. Nothing runs
+    /// while nobody asks or watches.</para>
+    /// </summary>
+    internal sealed class RemotePlaySessions
+    {
+        /// <summary>The most devices that watch at once.</summary>
+        internal const int MostWatching = 4;
+
+        /// <summary>The most cards that wait at once.</summary>
+        internal const int MostQuestions = 3;
+
+        /// <summary>How long a card waits.</summary>
+        internal static readonly TimeSpan QuestionLife = TimeSpan.FromSeconds(60);
+
+        /// <summary>How long a card stays after its page went away: a reload
+        /// takes seconds.</summary>
+        internal static readonly TimeSpan QuestionGrace = TimeSpan.FromSeconds(10);
+
+        /// <summary>How long an allowed session waits for its
+        /// connection.</summary>
+        internal static readonly TimeSpan Grace = TimeSpan.FromMinutes(2);
+
+        /// <summary>The wait after a first no, and how many times it
+        /// doubles: 30 seconds to 32 minutes.</summary>
+        internal static readonly TimeSpan FirstWait = TimeSpan.FromSeconds(30);
+        internal const int MostDoublings = 6;
+
+        /// <summary>How long an address keeps its count of noes.</summary>
+        internal static readonly TimeSpan NoLife = TimeSpan.FromHours(1);
+
+        /// <summary>The longest name a page may give its pad.</summary>
+        internal const int LongestPad = 40;
+
+        private sealed record Noes(int Count, DateTimeOffset Until, DateTimeOffset Forget);
+
+        private readonly object _sync = new object();
+        private readonly List<RemotePlaySession> _sessions = new();
+        private readonly List<RemotePlayPad> _pads = new();
+        private readonly Dictionary<string, Noes> _noes = new(StringComparer.OrdinalIgnoreCase);
+        private readonly RemotePlayStore _store;
+        private readonly TimeProvider _time;
+        private bool _on;
+        private DateTimeOffset? _pausedUntil;
+        private ITimer _pauseClock;
+        private int _lastId;
+
+        internal RemotePlaySessions(RemotePlayStore store, TimeProvider time = null)
+        {
+            _store = store ?? throw new ArgumentNullException(nameof(store));
+            _time = time ?? TimeProvider.System;
+        }
+
+        /// <summary>Raised when a card comes or goes, or when a device starts,
+        /// drops, comes back or stops, on the thread that made the
+        /// change.</summary>
+        internal event EventHandler Changed;
+
+        /// <summary>Raised when a pause begins or ends, which PadForge.xml
+        /// keeps.</summary>
+        internal event EventHandler PauseChanged;
+
+        internal RemotePlayStore Store => _store;
+
+        /// <summary>Whether Remote Play is on. While it is off every device
+        /// is refused, and turning it off ends every picture and
+        /// pad.</summary>
+        internal bool On
+        {
+            get { lock (_sync) return _on; }
+            set
+            {
+                lock (_sync)
+                {
+                    if (_on == value) return;
+                    _on = value;
+                }
+                if (!value) StopAll(RemotePlayEnd.Off);
+            }
+        }
+
+        /// <summary>Every card that waits and every device that watches, in
+        /// the order they came.</summary>
+        internal IReadOnlyList<RemotePlayEntry> Entries
+        {
+            get
+            {
+                lock (_sync)
+                    return _sessions.Select(s => new RemotePlayEntry(s.Id, s.DeviceId, s.Name, s.Address, s.State,
+                        CanKeep(s), s.Asked, s.QuestionEnds, s.Started)).ToArray();
+            }
+        }
+
+        // ─────────────────────────────────────────────
+        //  A device
+        // ─────────────────────────────────────────────
+
+        /// <summary>A device asks to watch. The line it gets says at once
+        /// whether it may, waits, or is refused, and tells it what
+        /// follows.</summary>
+        internal RemotePlayLine Ask(RemotePlayAsk ask)
+        {
+            RemotePlayLine line;
+            bool started = false, changed = true;
+            string startedDevice = null;
+            lock (_sync)
+            {
+                var now = _time.GetUtcNow();
+                string who = WhoIs(ask);
+                var device = _store.Find(ask.Key, ask.Peer);
+                if (!_on) { line = Refuse(RemotePlayEnd.Off); changed = false; }
+                else if (Going(ask, who) is { } going)
+                {
+                    line = Take(going, ask);
+                    line.Tell();
+                }
+                else if (PauseLeft(now) is { } left) { line = Refuse(RemotePlayEnd.Paused, left); changed = false; }
+                else if (device?.Permission == RemotePlayPermission.Never) { line = Refuse(RemotePlayEnd.Blocked); changed = false; }
+                else if (_sessions.Find(s => s.State == RemotePlayState.Waiting && (s.Who == who || Same(ask.Resume, s.Resume))) is { } waiting)
+                {
+                    line = Take(waiting, ask);
+                    line.Tell(waiting.QuestionEnds - now);
+                }
+                else if (Watching >= MostWatching) { line = Refuse(RemotePlayEnd.Full); changed = false; }
+                else if (device?.Permission == RemotePlayPermission.Always)
+                {
+                    var session = Add(ask, who, device, now);
+                    line = session.Line;
+                    Start(session, now);
+                    started = true;
+                    startedDevice = session.DeviceId;
+                }
+                else if (WaitLeft(AddressOf(ask), now) is { } wait) { line = Refuse(RemotePlayEnd.TooSoon, wait); changed = false; }
+                else if (_sessions.Count(s => s.State == RemotePlayState.Waiting) >= MostQuestions) { line = Refuse(RemotePlayEnd.Busy); changed = false; }
+                else
+                {
+                    var session = Add(ask, who, device, now);
+                    line = session.Line;
+                    SetClock(session, session.QuestionEnds);
+                    line.Tell(QuestionLife);
+                }
+            }
+            if (started && startedDevice != null) _store.Watched(startedDevice);
+            if (changed) Changed?.Invoke(this, EventArgs.Empty);
+            return line;
+        }
+
+        /// <summary>A connection dropped. A line another one replaced changes
+        /// nothing.</summary>
+        internal void Lost(RemotePlayLine line)
+        {
+            lock (_sync)
+            {
+                var session = line?.Session;
+                if (session == null || !ReferenceEquals(session.Line, line)) return;
+                session.Line = null;
+                line.Close();
+                var now = _time.GetUtcNow();
+                if (session.State == RemotePlayState.Waiting)
+                {
+                    var until = now + QuestionGrace;
+                    SetClock(session, until < session.QuestionEnds ? until : session.QuestionEnds);
+                }
+                else
+                {
+                    session.State = RemotePlayState.Interrupted;
+                    SetClock(session, now + Grace);
+                }
+            }
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>The device stopped, on purpose.</summary>
+        internal void Leave(RemotePlayLine line) => End(s => ReferenceEquals(s.Line, line) && line != null, RemotePlayEnd.Left);
+
+        /// <summary>This PC cannot make the picture for a device.</summary>
+        internal void Fail(RemotePlayLine line) => End(s => ReferenceEquals(s.Line, line) && line != null, RemotePlayEnd.Failed);
+
+        /// <summary>A device picked something else for its picture, its sound
+        /// or its pad. A kept device keeps it.</summary>
+        internal void Look(RemotePlayLine line, Func<RemotePlayView, RemotePlayView> change)
+        {
+            string device;
+            RemotePlayView view;
+            lock (_sync)
+            {
+                var session = line?.Session;
+                if (session == null || !ReferenceEquals(session.Line, line)) return;
+                session.View = view = change(session.View);
+                device = session.DeviceId;
+            }
+            if (device != null) _store.SetView(device, view);
+        }
+
+        // ─────────────────────────────────────────────
+        //  Pads
+        // ─────────────────────────────────────────────
+
+        /// <summary>A connection for the pad a device was told of, or null
+        /// when it may not have it. A device with a key needs the key too. One
+        /// the user kept, and did not block, has its pad also while it neither
+        /// asks nor watches.</summary>
+        internal RemotePlayPad OpenPad(string id, string key)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            lock (_sync)
+            {
+                if (!_on || PauseLeft(_time.GetUtcNow()) != null) return null;
+                string name = null;
+                if (_sessions.Find(s => s.Pad == id) is { } session)
+                {
+                    if (session.MayHavePad && (session.Key == null || Same(key, session.Key))) name = session.Name;
+                }
+                else if (_store.Find(key, null) is { } device && device.Id == id && device.Permission != RemotePlayPermission.Never)
+                    name = device.Name;
+                if (name == null) return null;
+                var pad = new RemotePlayPad { Id = id, Name = name };
+                _pads.Add(pad);
+                return pad;
+            }
+        }
+
+        /// <summary>A pad's connection is over.</summary>
+        internal void ClosePad(RemotePlayPad pad)
+        {
+            lock (_sync) _pads.Remove(pad);
+        }
+
+        private void EndPads(Predicate<RemotePlayPad> which)
+        {
+            foreach (var pad in _pads.FindAll(which)) pad.End();
+        }
+
+        // ─────────────────────────────────────────────
+        //  The user
+        // ─────────────────────────────────────────────
+
+        /// <summary>The user's answer to a card. False when no card of that
+        /// ID waits any more.</summary>
+        /// <param name="remember">Keep the answer for this device: always, or
+        /// never.</param>
+        internal bool Answer(int id, bool allow, bool remember)
+        {
+            RemotePlaySession Card() => _sessions.Find(s => s.Id == id && s.State == RemotePlayState.Waiting);
+
+            RemotePlaySession session;
+            lock (_sync) session = Card();
+            if (session == null) return false;
+            // The list is changed outside the lock: whoever hears of it may
+            // read the sessions.
+            RemotePlayDevice kept = null;
+            if (allow || remember)
+                kept = _store.Keep(session.Key, session.Peer, session.Name,
+                    !remember ? null : allow ? RemotePlayPermission.Always : RemotePlayPermission.Never, session.View);
+            bool started = false;
+            lock (_sync)
+            {
+                // Its time ran out, or its page went, since.
+                if (Card() == null) return false;
+                var now = _time.GetUtcNow();
+                string address = AddressOf(session.Peer, session.Address);
+                if (!allow)
+                {
+                    CountNo(address, now, answered: true);
+                    Finish(session, RemotePlayEnd.Refused, WaitLeft(address, now) ?? default);
+                }
+                else if (Watching >= MostWatching) Finish(session, RemotePlayEnd.Full);
+                else
+                {
+                    if (kept != null)
+                    {
+                        session.DeviceId = session.Pad = kept.Id;
+                        session.View = kept.View.Clone();
+                    }
+                    _noes.Remove(address);
+                    Start(session, now);
+                    started = true;
+                }
+            }
+            if (started && kept != null) _store.Watched(kept.Id);
+            Changed?.Invoke(this, EventArgs.Empty);
+            return true;
+        }
+
+        /// <summary>Stops one device's picture, or takes its card away.
+        /// With <paramref name="block"/> it is also refused from now
+        /// on.</summary>
+        internal bool Stop(int id, bool block = false)
+        {
+            RemotePlaySession session;
+            lock (_sync) session = _sessions.Find(s => s.Id == id);
+            if (session == null) return false;
+            if (block) _store.Keep(session.Key, session.Peer, session.Name, RemotePlayPermission.Never, session.View);
+            return End(s => s.Id == id, block ? RemotePlayEnd.Blocked : RemotePlayEnd.Stopped);
+        }
+
+        /// <summary>Stops every picture and every pad, and takes every card
+        /// away.</summary>
+        internal void StopAll(RemotePlayEnd why = RemotePlayEnd.Stopped, TimeSpan left = default)
+        {
+            lock (_sync) EndPads(_ => true);
+            End(_ => true, why, left);
+        }
+
+        /// <summary>Changes what a kept device may do. Never also ends its
+        /// picture and its pad.</summary>
+        internal void SetPermission(string deviceId, RemotePlayPermission permission)
+        {
+            if (_store.SetPermission(deviceId, permission) && permission == RemotePlayPermission.Never)
+                EndDevice(deviceId, RemotePlayEnd.Blocked);
+        }
+
+        /// <summary>Forgets a device and ends its picture and its pad. It asks
+        /// again next time, as a new one.</summary>
+        internal void Forget(string deviceId)
+        {
+            if (_store.Remove(deviceId)) EndDevice(deviceId, RemotePlayEnd.Stopped);
+        }
+
+        private void EndDevice(string deviceId, RemotePlayEnd why)
+        {
+            // A pad with no session, too: its ID is the device's.
+            lock (_sync) EndPads(p => p.Id == deviceId);
+            End(s => s.DeviceId == deviceId, why);
+        }
+
+        // ─────────────────────────────────────────────
+        //  Pause
+        // ─────────────────────────────────────────────
+
+        /// <summary>When the pause ends, or null while there is
+        /// none.</summary>
+        internal DateTimeOffset? PausedUntil { get { lock (_sync) return PauseLeft(_time.GetUtcNow()) == null ? null : _pausedUntil; } }
+
+        /// <summary>Stops every picture and refuses every device, with no
+        /// card, until that much time has passed.</summary>
+        internal void Pause(TimeSpan length) => SetPause(_time.GetUtcNow() + length);
+
+        /// <summary>Ends the pause.</summary>
+        internal void Resume() => SetPause(null);
+
+        /// <summary>The pause as PadForge.xml keeps it, so it holds through a
+        /// restart: its end in UTC, or the default for none.</summary>
+        internal DateTime SavedPause
+        {
+            get => PausedUntil?.UtcDateTime ?? default;
+            set => SetPause(value == default ? null : new DateTimeOffset(DateTime.SpecifyKind(value, DateTimeKind.Utc)));
+        }
+
+        private void SetPause(DateTimeOffset? until)
+        {
+            TimeSpan left = default;
+            lock (_sync)
+            {
+                var now = _time.GetUtcNow();
+                if (until <= now) until = null;
+                if (_pausedUntil == until) return;
+                _pausedUntil = until;
+                _pauseClock?.Dispose();
+                _pauseClock = null;
+                if (until != null)
+                {
+                    left = until.Value - now;
+                    _pauseClock = _time.CreateTimer(_ => PauseDue(), null, TimerLength(left), Timeout.InfiniteTimeSpan);
+                }
+            }
+            if (until != null) StopAll(RemotePlayEnd.Paused, left);
+            PauseChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void PauseDue()
+        {
+            lock (_sync)
+            {
+                if (_pausedUntil == null) return;
+                if (PauseLeft(_time.GetUtcNow()) is { } left)
+                {
+                    _pauseClock?.Change(TimerLength(left), Timeout.InfiniteTimeSpan);
+                    return;
+                }
+                _pausedUntil = null;
+                _pauseClock?.Dispose();
+                _pauseClock = null;
+            }
+            PauseChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        private TimeSpan? PauseLeft(DateTimeOffset now) => _pausedUntil > now ? _pausedUntil.Value - now : null;
+
+        // ─────────────────────────────────────────────
+        //  Inside
+        // ─────────────────────────────────────────────
+
+        private int Watching => _sessions.Count(s => s.State != RemotePlayState.Waiting);
+
+        private static bool CanKeep(RemotePlaySession s) => !string.IsNullOrEmpty(s.Key) || !string.IsNullOrEmpty(s.Peer);
+
+        private static string WhoIs(RemotePlayAsk ask)
+            => !string.IsNullOrEmpty(ask.Key) ? "key:" + WebSecrets.Hash(ask.Key)
+                : !string.IsNullOrEmpty(ask.Peer) ? "pc:" + ask.Peer.ToUpperInvariant()
+                : "at:" + ask.Address;
+
+        /// <summary>What a no counts against: the address, so a browser that
+        /// drops its cookie is the same asker, and a linked PC's fingerprint,
+        /// whose address can change.</summary>
+        private static string AddressOf(RemotePlayAsk ask) => AddressOf(ask.Peer, ask.Address);
+        private static string AddressOf(string peer, string address) => string.IsNullOrEmpty(peer) ? address ?? string.Empty : "pc:" + peer;
+
+        /// <summary>The allowed session this device goes on with: its token's,
+        /// or a kept device's own.</summary>
+        private RemotePlaySession Going(RemotePlayAsk ask, string who)
+        {
+            foreach (var s in _sessions)
+            {
+                if (s.State == RemotePlayState.Waiting) continue;
+                if (Same(ask.Resume, s.Resume) || (CanKeep(s) && s.Who == who)) return s;
+            }
+            return null;
+        }
+
+        private static bool Same(string offered, string expected)
+            => !string.IsNullOrEmpty(offered)
+               && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(offered), Encoding.UTF8.GetBytes(expected));
+
+        /// <summary>A session's new connection. The one it had is told that
+        /// another page took over.</summary>
+        private RemotePlayLine Take(RemotePlaySession session, RemotePlayAsk ask)
+        {
+            session.Line?.Tell(RemotePlayEnd.Replaced);
+            session.Line = new RemotePlayLine { Session = session };
+            session.Address = ask.Address;
+            if (session.State == RemotePlayState.Waiting)
+            {
+                session.Name = WebAnswer.CleanName(ask.Name);
+                SetClock(session, session.QuestionEnds);
+            }
+            else
+            {
+                session.State = RemotePlayState.Allowed;
+                SetClock(session, null);
+            }
+            return session.Line;
+        }
+
+        private static RemotePlayLine Refuse(RemotePlayEnd why, TimeSpan left = default)
+        {
+            var line = new RemotePlayLine();
+            line.Tell(why, left);
+            return line;
+        }
+
+        private RemotePlaySession Add(RemotePlayAsk ask, string who, RemotePlayDevice device, DateTimeOffset now)
+        {
+            var session = new RemotePlaySession
+            {
+                Id = ++_lastId,
+                Who = who,
+                Key = ask.Key,
+                Peer = ask.Peer,
+                Name = device?.Name ?? WebAnswer.CleanName(ask.Name),
+                Address = ask.Address,
+                DeviceId = device?.Id,
+                Pad = device?.Id ?? (IsPadName(ask.Pad) ? ask.Pad : WebSecrets.New(9)),
+                View = (device?.View ?? ask.View ?? new RemotePlayView()).Clone().Normalize(),
+                State = RemotePlayState.Waiting,
+                Resume = WebSecrets.New(),
+                Asked = now,
+                QuestionEnds = now + QuestionLife,
+            };
+            session.Line = new RemotePlayLine { Session = session };
+            _sessions.Add(session);
+            return session;
+        }
+
+        private static bool IsPadName(string pad)
+        {
+            if (string.IsNullOrEmpty(pad) || pad.Length > LongestPad) return false;
+            foreach (char c in pad)
+                if (!char.IsAsciiLetterOrDigit(c) && c is not ('-' or '_')) return false;
+            return true;
+        }
+
+        /// <summary>The session may watch from now on. A card answered while
+        /// its page reloads waits for the page.</summary>
+        private void Start(RemotePlaySession session, DateTimeOffset now)
+        {
+            session.Started = now;
+            session.State = session.Line != null ? RemotePlayState.Allowed : RemotePlayState.Interrupted;
+            SetClock(session, session.Line != null ? null : now + Grace);
+            session.Line?.Tell();
+        }
+
+        private bool End(Predicate<RemotePlaySession> which, RemotePlayEnd why, TimeSpan left = default)
+        {
+            bool any = false;
+            lock (_sync)
+                foreach (var s in _sessions.FindAll(which))
+                {
+                    Finish(s, why, left);
+                    any = true;
+                }
+            if (any) Changed?.Invoke(this, EventArgs.Empty);
+            return any;
+        }
+
+        private void Finish(RemotePlaySession session, RemotePlayEnd why, TimeSpan left = default)
+        {
+            _sessions.Remove(session);
+            SetClock(session, null);
+            // The user's no to a device is one to its pad.
+            if (why is RemotePlayEnd.Refused or RemotePlayEnd.Stopped or RemotePlayEnd.Blocked) EndPads(p => p.Id == session.Pad);
+            var line = session.Line;
+            session.Line = null;
+            line?.Tell(why, left);
+        }
+
+        /// <summary>Counts a no. A card nobody answered counts from the second
+        /// one on: the first time the user may only have been in another
+        /// room.</summary>
+        private void CountNo(string address, DateTimeOffset now, bool answered)
+        {
+            foreach (string old in _noes.Where(n => n.Value.Forget <= now).Select(n => n.Key).ToArray()) _noes.Remove(old);
+            int count = _noes.TryGetValue(address, out var noes) ? noes.Count + 1 : 1;
+            var wait = count == 1 && !answered ? TimeSpan.Zero : FirstWait * (1 << Math.Min(count - 1, MostDoublings));
+            _noes[address] = new Noes(count, now + wait, now + wait + NoLife);
+        }
+
+        private TimeSpan? WaitLeft(string address, DateTimeOffset now)
+            => _noes.TryGetValue(address, out var noes) && noes.Until > now ? noes.Until - now : null;
+
+        /// <summary>When the session's clock acts next, or null to stop
+        /// it.</summary>
+        private void SetClock(RemotePlaySession session, DateTimeOffset? due)
+        {
+            session.Clock?.Dispose();
+            session.Clock = null;
+            session.Due = due;
+            if (due != null)
+                session.Clock = _time.CreateTimer(_ => ClockDue(session), null, TimerLength(due.Value - _time.GetUtcNow()), Timeout.InfiniteTimeSpan);
+        }
+
+        private void ClockDue(RemotePlaySession session)
+        {
+            lock (_sync)
+            {
+                if (session.Due == null || !_sessions.Contains(session)) return;
+                var now = _time.GetUtcNow();
+                // A timer another one replaced, or one that ran early.
+                if (session.Due > now)
+                {
+                    SetClock(session, session.Due);
+                    return;
+                }
+                if (session.State != RemotePlayState.Waiting) Finish(session, RemotePlayEnd.Lost);
+                else if (session.Line == null) Finish(session, RemotePlayEnd.Left);
+                else
+                {
+                    string address = AddressOf(session.Peer, session.Address);
+                    CountNo(address, now, answered: false);
+                    Finish(session, RemotePlayEnd.NoAnswer, WaitLeft(address, now) ?? default);
+                }
+            }
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>What a timer is set to: never below zero, and at most a
+        /// day. One that ends before its time is set again.</summary>
+        private static TimeSpan TimerLength(TimeSpan left)
+            => left < TimeSpan.Zero ? TimeSpan.Zero : left > TimeSpan.FromDays(1) ? TimeSpan.FromDays(1) : left;
+    }
+}

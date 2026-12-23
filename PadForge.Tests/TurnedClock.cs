@@ -1,0 +1,72 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+
+namespace PadForge.Tests
+{
+    /// <summary>A clock a test turns. Its timers run on the turning thread, in
+    /// the order they are due, so a test of a deadline waits for
+    /// nothing.</summary>
+    internal sealed class TurnedClock : TimeProvider
+    {
+        private readonly List<TurnedTimer> _timers = new();
+
+        internal DateTimeOffset Now { get; private set; } = new(2026, 12, 22, 12, 0, 0, TimeSpan.Zero);
+
+        /// <summary>How many timers are set.</summary>
+        internal int Timers { get { lock (_timers) return _timers.Count(t => t.At != null); } }
+
+        public override DateTimeOffset GetUtcNow() => Now;
+
+        public override ITimer CreateTimer(TimerCallback callback, object state, TimeSpan dueTime, TimeSpan period)
+        {
+            var timer = new TurnedTimer(this, () => callback(state));
+            timer.Change(dueTime, period);
+            lock (_timers) _timers.Add(timer);
+            return timer;
+        }
+
+        internal void Turn(TimeSpan by)
+        {
+            var until = Now + by;
+            while (true)
+            {
+                TurnedTimer next;
+                lock (_timers) next = _timers.Where(t => t.At <= until).MinBy(t => t.At);
+                if (next == null) break;
+                if (next.At > Now) Now = next.At.Value;
+                next.At = null;
+                next.Run();
+            }
+            Now = until;
+        }
+
+        internal void Turn(double seconds) => Turn(TimeSpan.FromSeconds(seconds));
+
+        private sealed class TurnedTimer(TurnedClock clock, Action run) : ITimer
+        {
+            internal DateTimeOffset? At;
+            internal void Run() => run();
+
+            public bool Change(TimeSpan dueTime, TimeSpan period)
+            {
+                Assert.Equal(Timeout.InfiniteTimeSpan, period);
+                At = dueTime == Timeout.InfiniteTimeSpan ? null : clock.Now + dueTime;
+                return true;
+            }
+
+            public void Dispose()
+            {
+                At = null;
+                lock (clock._timers) clock._timers.Remove(this);
+            }
+
+            public System.Threading.Tasks.ValueTask DisposeAsync()
+            {
+                Dispose();
+                return default;
+            }
+        }
+    }
+}

@@ -1,0 +1,680 @@
+using System;
+using System.Linq;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using Jint;
+using PadForge.Services;
+using PadForge.Services.RemotePlay;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// Remote Play's page in a browser of its own making: js/play_client.js
+    /// and the scripts play.html links before it run in Jint on that page's
+    /// elements, with sockets, a clock and storage the test drives. It holds
+    /// what the page says at each step, how it comes back after a dropped
+    /// line, what it sends of its pad, and where the pad and the menu's
+    /// button are drawn.
+    /// </summary>
+    public class RemotePlayPageTests
+    {
+        private const string Phone = "Mozilla/5.0 (Linux; Android 16) Mobile";
+        private static readonly string Html = Web("play.html");
+
+        private static string Web(params string[] parts)
+            => ExtrasPageTests.RepoText(new[] { "PadForge.App", "WebAssets" }.Concat(parts).ToArray());
+
+        // ─────────────────────────────────────────────
+        //  Asking and hearing
+        // ─────────────────────────────────────────────
+
+        /// <summary>A page asks as it opens, by the name its phone goes by.
+        /// What it is called on the plain address, and what was picked, are
+        /// kept for its next visit.</summary>
+        [Fact]
+        public void APageAsksAsItOpens()
+        {
+            var page = new Page().Load();
+            Assert.Equal("wss://192.168.1.24:8080/play/socket", page.Text("sockets[0].url"));
+            Assert.Equal(("asking", "Connecting", "", ""), page.Card);
+            page.Run("emit(0, 'open')");
+            var ask = page.Read("sockets[0].sent[0]");
+            Assert.Equal(("ask", "Android phone", JsonValueKind.Null),
+                (ask.GetProperty("type").GetString(), ask.GetProperty("name").GetString(), ask.GetProperty("resume").ValueKind));
+            Assert.Matches("^p[0-9a-f]{24}$", ask.GetProperty("pad").GetString());
+            // The page starts from the view the PC gives a new device.
+            Assert.True(JsonElement.DeepEquals(JsonSerializer.SerializeToElement(new RemotePlayView().ForPage()), ask.GetProperty("view")));
+
+            var next = new Page(kept: page.Text("localStorage.getItem('padforge_play')")).Load().Run("emit(0, 'open')");
+            Assert.Equal(ask.GetProperty("pad").GetString(), next.Text("sockets[0].sent[0].pad"));
+            Assert.Equal("ws://192.168.1.24:8080/play/socket", new Page(protocol: "http:").Load().Text("sockets[0].url"));
+        }
+
+        /// <summary>The card on the PC names the phone by what its owner typed
+        /// on the home page and by its model, where the browser gives
+        /// either.</summary>
+        [Theory]
+        [InlineData("Mozilla/5.0 (iPhone; CPU iPhone OS 19_1 like Mac OS X)", null, null, "iPhone")]
+        [InlineData("Mozilla/5.0 (iPhone; CPU iPhone OS 19_1 like Mac OS X)", null, "Ann", "Ann (iPhone)")]
+        [InlineData(Phone, "Pixel 8", null, "Pixel 8")]
+        [InlineData(Phone, "Pixel 8", "Ann", "Ann (Pixel 8)")]
+        [InlineData(Phone, "", "Ann", "Ann (Android phone)")]
+        [InlineData("Mozilla/5.0 (X11; Linux x86_64)", null, "Ann", "Ann")]
+        [InlineData("Mozilla/5.0 (X11; Linux x86_64)", null, null, "")]
+        public void ThePhonesName(string agent, string model, string typed, string name)
+        {
+            var page = new Page(agent: agent);
+            if (model != null)
+                page.Run("navigator.userAgentData = { getHighEntropyValues: function () { return Promise.resolve({ model: " + JsonSerializer.Serialize(model) + " }); } };");
+            if (typed != null) page.Run("localStorage.setItem('padforge_viewer_name', " + JsonSerializer.Serialize(typed) + ")");
+            Assert.Equal(name, page.Load().Run("emit(0, 'open')").Text("sockets[0].sent[0].name"));
+        }
+
+        /// <summary>While the card waits, the page counts its time down and
+        /// offers to give up, which tells the PC.</summary>
+        [Fact]
+        public void WhileTheCardWaits_ThePageCountsDown()
+        {
+            var page = new Page().Load().Run("emit(0, 'open')");
+            page.Hear("""{"type":"waiting","pc":"STUDY","seconds":60,"resume":"r1","pad":null,"view":{}}""");
+            Assert.Equal(("waiting", "Allow It on STUDY", "A card on the PC asks whether to show its screen here. It waits 1:00.", "Cancel"), page.Card);
+            page.Run("advance(51000)");
+            Assert.EndsWith("It waits 0:09.", page.Card.Line);
+            Assert.Equal(1, page.Number("sockets.length"));
+            page.Click("act");
+            Assert.Equal("""{"type":"leave"}""", page.Json("sockets[0].sent[1]"));
+            Assert.Equal(("idle", "Remote Play", "", "Play"), page.Card);
+            page.Run("emit(0, 'close'); advance(60000)");
+            Assert.Equal(1, page.Number("sockets.length"));
+            page.Click("act");
+            Assert.Equal(("asking", 2), (page.Card.State, page.Number("sockets.length")));
+        }
+
+        /// <summary>A line that drops is tried again, soon and then less often,
+        /// with the word that brings its picture back. After the two minutes
+        /// the PC keeps that picture, the page gives up and says so.</summary>
+        [Fact]
+        public void ADroppedLine_IsTriedAgainForTwoMinutes()
+        {
+            var page = new Page().Load().Run("emit(0, 'open')");
+            page.Hear("""{"type":"allowed","pc":"STUDY","seconds":0,"resume":"r1","pad":null,"view":{}}""");
+            Assert.Equal(("starting", "Starting the Picture", "", "Cancel"), page.Card);
+            double from = page.Number("clock");
+            page.Run("emit(0, 'close')");
+            Assert.Equal(("lost", "Reconnecting", "The connection to STUDY dropped.", "Cancel"), page.Card);
+            int tries = 1;
+            foreach (int wait in new[] { 500, 1000, 2000, 3000, 5000, 5000 })
+            {
+                page.Run($"advance({wait - 1})");
+                Assert.Equal(tries, page.Number("sockets.length"));
+                page.Run("advance(1)");
+                Assert.Equal(++tries, page.Number("sockets.length"));
+                page.Run("emit(sockets.length - 1, 'close')");
+            }
+            page.Run("advance(5000); emit(sockets.length - 1, 'open')");
+            Assert.Equal("r1", page.Text("sockets[sockets.length - 1].sent[0].resume"));
+            while (page.Card.State == "lost") page.Run("emit(sockets.length - 1, 'close'); if (document.body.attributes['data-state'] === 'lost') advance(5000)");
+            Assert.InRange(page.Number("clock") - from, 120_000, 126_000);
+            Assert.Equal(("ended", "Connection Lost", "STUDY did not come back.", "Try Again"), page.Card);
+            Assert.Equal("null", page.Json("sessionStorage.getItem('padforge_play_resume')"));
+            double last = page.Number("sockets.length");
+            page.Run("advance(60000)");
+            Assert.Equal(last, page.Number("sockets.length"));
+        }
+
+        /// <summary>A PC that does not answer at all is not called dropped. The
+        /// page says so after five seconds, also while its first try still
+        /// hangs, and goes on trying.</summary>
+        [Fact]
+        public void APcThatNeverAnswers()
+        {
+            var page = new Page(kept: """{"pc":"STUDY"}""").Load().Run("advance(4999)");
+            Assert.Equal(("asking", "Connecting", "", ""), page.Card);
+            page.Run("advance(1)");
+            Assert.Equal(("asking", "No Answer Yet", "STUDY does not answer. This page keeps trying.", ""), page.Card);
+            page.Run("emit(0, 'close'); advance(500)");
+            Assert.Equal(("No Answer Yet", 2), (page.Card.Title, page.Number("sockets.length")));
+            // Asked again, it has as long again.
+            page.Run("while (document.body.attributes['data-state'] === 'asking') { emit(sockets.length - 1, 'close'); advance(5000); }");
+            Assert.Equal("Connection Lost", page.Card.Title);
+            Assert.Equal("Connecting", page.Click("act").Card.Title);
+        }
+
+        /// <summary>Every reason the PC can end a talk with has its own words
+        /// here, and the way on.</summary>
+        [Fact]
+        public void EveryEnd_HasItsWords()
+        {
+            var titles = Enum.GetNames<RemotePlayEnd>().ToDictionary(n => n, n =>
+            {
+                var page = Allowed();
+                page.Hear("{\"type\":\"ended\",\"why\":\"" + char.ToLowerInvariant(n[0]) + n.Substring(1) + "\",\"seconds\":0}");
+                var card = page.Card;
+                Assert.Equal(n == "Left" ? "idle" : "ended", card.State);
+                Assert.Contains(card.Act, new[] { "Play", "Play Again", "Play Here", "Ask Again", "Try Again" });
+                Assert.DoesNotContain("{", card.Line);
+                return card.Title;
+            });
+            Assert.Equal(13, titles.Count);
+            Assert.Equal(new[] { "Failed" }, titles.Where(t => t.Value == "No Picture").Select(t => t.Key));
+            Assert.Equal(("Not Allowed", "Not Allowed", "Not Yet"), (titles["Refused"], titles["Blocked"], titles["TooSoon"]));
+        }
+
+        /// <summary>After a No the button waits as long as the PC refuses to
+        /// ask again. During a pause it does not, since the user may end that
+        /// at any time.</summary>
+        [Fact]
+        public void AfterANo_TheButtonWaits()
+        {
+            var page = Allowed().Hear("""{"type":"ended","why":"refused","seconds":30}""");
+            Assert.Equal(("ended", "Not Allowed", "The answer on STUDY was Don’t Allow.", "Ask Again in 0:30"), page.Card);
+            Assert.True(page.Is("nodes.act.disabled && nodes.playButton.disabled"));
+            page.Run("advance(29500)");
+            Assert.Equal("Ask Again in 0:01", page.Card.Act);
+            page.Run("advance(500)");
+            Assert.Equal("Ask Again", page.Card.Act);
+            Assert.False(page.Is("nodes.act.disabled || nodes.playButton.disabled"));
+
+            page = Allowed().Hear("""{"type":"ended","why":"paused","seconds":3600}""");
+            Assert.Equal(("ended", "Remote Play Is Paused", "It is back at 18:13.", "Try Again"), page.Card);
+            Assert.False(page.Is("nodes.act.disabled"));
+            page = Allowed().Hear("""{"type":"ended","why":"paused","seconds":86400}""");
+            Assert.Equal("It is back Thursday 17:13.", page.Card.Line);
+        }
+
+        // ─────────────────────────────────────────────
+        //  What is picked
+        // ─────────────────────────────────────────────
+
+        /// <summary>The PC keeps what a phone picked, so its copy wins over the
+        /// page's. What was picked before the PC spoke is newer, and is sent
+        /// once a line can carry it.</summary>
+        [Fact]
+        public void WhatIsPicked_ReachesThePcOnce()
+        {
+            var page = new Page(kept: """{"view":{"sound":true,"padOpacity":0.3,"fit":5}}""").Load();
+            page.Pick("quality", "best").Run("emit(0, 'open')");
+            Assert.Equal(("best", 0.3, "whole"), (page.Text("sockets[0].sent[0].view.quality"),
+                page.Number("sockets[0].sent[0].view.padOpacity"), page.Text("sockets[0].sent[0].view.fit")));
+            page.Hear("""{"type":"allowed","pc":"STUDY","resume":"r1","pad":null,"view":{"quality":"balanced","sound":false,"padOpacity":0.8,"fit":"fill"}}""");
+            Assert.Equal("""[{"type":"view","view":{"quality":"best"}}]""", page.Json("sockets[0].sent.slice(1)"));
+            Assert.Equal(("best", "false", "80%", true), (page.Checked("quality"), page.Text("nodes.sound.attributes['aria-checked']"),
+                page.Text("nodes.opacityValue.textContent"), page.Is("nodes.picture.classList.contains('fill')")));
+
+            page.Pick("quality", "fastest").Pick("quality", "fastest").Click("sound");
+            page.Run("nodes.opacity.value = '45'; fire(nodes.opacity, 'input')");
+            Assert.Equal(0.45, page.Number("Number(nodes.pad.style.opacity)"));
+            page.Run("fire(nodes.opacity, 'change'); nodes.pointer.value = '2.5'; fire(nodes.pointer, 'change')");
+            Assert.Equal("""[{"quality":"fastest"},{"sound":true},{"padOpacity":0.45},{"pointer":2.5}]""",
+                page.Json("sockets[0].sent.slice(2).map(function (m) { return m.view; })"));
+            var kept = page.Read("JSON.parse(localStorage.getItem('padforge_play')).view");
+            Assert.Equal(("fastest", true, 2.5), (kept.GetProperty("quality").GetString(), kept.GetProperty("sound").GetBoolean(), kept.GetProperty("pointer").GetDouble()));
+        }
+
+        /// <summary>A phone that does not play as its page opens keeps its pad.
+        /// It asks when Play is pressed.</summary>
+        [Fact]
+        public void APageThatDoesNotPlayAsItOpens_StillHasItsPad()
+        {
+            var page = new Page(kept: """{"pad":"d1","view":{"playOnOpen":false}}""").Load().Run("emit(0, 'open')");
+            Assert.Equal((1, "wss://192.168.1.24:8080/play/pad?id=d1"), (page.Number("sockets.length"), page.Text("sockets[0].url")));
+            Assert.Equal(("idle", "Remote Play", "The controller works without the picture.", "Play"), page.Card);
+            Assert.False(page.Is("nodes.pad.classList.contains('off')"));
+            page.Click("act");
+            Assert.EndsWith("/play/socket", page.Text("sockets[1].url"));
+        }
+
+        // ─────────────────────────────────────────────
+        //  The pad's line
+        // ─────────────────────────────────────────────
+
+        /// <summary>A pad says what it holds, says it again on a new line and
+        /// when the PC asks, and answers each ping. Its rumble holds while the
+        /// pings carry it.</summary>
+        [Fact]
+        public void ThePad_SaysWhatItHolds()
+        {
+            var page = Allowed("d1");
+            Assert.Equal("""{"type":"caps","vibrate":true}""", page.Json("sockets[1].sent[0]"));
+            page.Touch(A, "touchstart").Run("emit(1, 'message', { type: 'resync' })");
+            Assert.Equal("""[{"type":"input","kind":"button","code":0,"value":1},{"type":"input","kind":"button","code":0,"value":1}]""", page.Json("sockets[1].sent.slice(1)"));
+
+            page.Run("shakes = []; emit(1, 'message', { type: 'ping', n: 7, l: 0, r: 65535 }); advance(150)");
+            Assert.Equal("""{"type":"hb","n":7}""", page.Json("sockets[1].sent[3]"));
+            Assert.Equal("[200,200]", page.Json("shakes"));
+            page.Run("emit(1, 'message', { type: 'ping', n: 8, l: 0, r: 0 }); advance(1000)");
+            Assert.Equal("[200,200,0]", page.Json("shakes"));
+
+            // The line drops, and the next one hears what is held.
+            page.Run("emit(1, 'close')");
+            Assert.True(page.Is("nodes.pad.classList.contains('off')"));
+            page.Run("advance(500); emit(2, 'open')");
+            Assert.Equal("""["caps",0,1]""", page.Json("[sockets[2].sent[0].type, sockets[2].sent[1].code, sockets[2].sent[1].value]"));
+            page.Touch(A, "touchend");
+            Assert.Equal("""{"type":"input","kind":"button","code":0,"value":0}""", page.Json("sockets[2].sent[2]"));
+        }
+
+        /// <summary>A line the PC closed with a reason is no dropped line:
+        /// another page has the pad, or the user ended it. It is opened again
+        /// only once the page is seen again.</summary>
+        [Theory]
+        [InlineData("replaced")]
+        [InlineData("ended")]
+        public void APadThePcTookAway_IsLeftAlone(string reason)
+        {
+            var page = Allowed("d1").Run("emit(1, 'close', { code: 1000, reason: '" + reason + "' }); advance(60000)");
+            Assert.Equal(2, page.Number("sockets.length"));
+            page.Run("hide(true); hide(false)");
+            Assert.EndsWith("/play/pad?id=d1", page.Text("sockets[2].url"));
+        }
+
+        /// <summary>What the user says on the PC ends the pad as well. A lost
+        /// line, a card nobody answered and a page's own Stop leave
+        /// it.</summary>
+        [Fact]
+        public void TheUsersWordOnThePc_EndsThePad()
+        {
+            var ends = Enum.GetNames<RemotePlayEnd>().Select(n => char.ToLowerInvariant(n[0]) + n.Substring(1)).Where(why =>
+            {
+                var page = Allowed("d1").Hear("{\"type\":\"ended\",\"why\":\"" + why + "\",\"seconds\":0}");
+                bool closed = page.Number("sockets[1].closeCalls") == 1;
+                page.Run("advance(60000); hide(true); hide(false)");
+                Assert.Equal(2, page.Number("sockets.length"));
+                return closed;
+            });
+            Assert.Equal(new[] { "blocked", "off", "paused", "refused", "replaced", "stopped" }, ends.OrderBy(e => e));
+        }
+
+        /// <summary>A line that falls silent is dead, and the page's other one
+        /// with it: both are dialed again. One that cannot keep up is replaced
+        /// before it delivers the past.</summary>
+        [Fact]
+        public void ASilentLine_IsReplaced()
+        {
+            var page = Allowed("d1").Run("emit(1, 'message', { type: 'ping', n: 1, l: 0, r: 0 }); advance(3999)");
+            Assert.Equal((2, "starting"), (page.Number("sockets.length"), page.Card.State));
+            page.Run("advance(1)");
+            Assert.EndsWith("/play/pad?id=d1", page.Text("sockets[2].url"));
+            Assert.Equal("lost", page.Card.State);
+            page.Run("advance(500)");
+            Assert.EndsWith("/play/socket", page.Text("sockets[3].url"));
+            Assert.Equal((1, 1), (page.Number("sockets[0].closeCalls"), page.Number("sockets[1].closeCalls")));
+
+            page = Allowed("d1").Run("sockets[1].bufferedAmount = 70000; emit(1, 'message', { type: 'ping', n: 1, l: 0, r: 0 })");
+            Assert.Equal((1, 3), (page.Number("sockets[1].closeCalls"), page.Number("sockets.length")));
+            Assert.Equal(1, page.Number("sockets[1].sent.length"));
+        }
+
+        /// <summary>A hidden page lets go of what it holds and dials nothing.
+        /// Seen again, it dials what it lost.</summary>
+        [Fact]
+        public void AHiddenPage_LetsGo()
+        {
+            var page = Allowed("d1").Touch(A, "touchstart").Run("hide(true)");
+            Assert.Equal("""{"type":"input","kind":"button","code":0,"value":0}""", page.Json("sockets[1].sent[2]"));
+            page.Run("emit(1, 'message', { type: 'ping', n: 4, l: 9, r: 9 }); emit(1, 'close'); emit(0, 'close'); advance(60000)");
+            Assert.Equal((2, 3, "lost"), (page.Number("sockets.length"), page.Number("sockets[1].sent.length"), page.Card.State));
+            page.Run("hide(false)");
+            Assert.Equal("""["/play/pad?id=d1","/play/socket"]""", page.Json("sockets.slice(2).map(function (s) { return s.url.replace('wss://192.168.1.24:8080', ''); })"));
+        }
+
+        /// <summary>A controller attached to the phone moves the same pad. The
+        /// press that shows it to the page is not sent, the drawn pad steps
+        /// aside while it is used, and what it held is let go when it
+        /// leaves.</summary>
+        [Fact]
+        public void AnAttachedController_MovesTheSamePad()
+        {
+            var page = Allowed("d1").Run("""
+                var gp = { index: 0, id: 'Xbox', mapping: 'standard', connected: true, axes: [0, 0, 0, 0], buttons: [] };
+                for (var i = 0; i < 17; i++) gp.buttons.push({ pressed: i === 0, value: i === 0 ? 1 : 0 });
+                gamepads = [gp];
+                fire(window, 'gamepadconnected');
+                frame();
+                """);
+            Assert.Equal(new[] { "caps", "caps" }, page.Read("sockets[1].sent.map(function (m) { return m.type; })").EnumerateArray().Select(e => e.GetString()));
+            page.Run("sockets[1].sent = []; gp.buttons[0] = { pressed: false, value: 0 }; gp.buttons[1] = { pressed: true, value: 1 }; gp.axes[0] = 1; frame(); frame()");
+            Assert.Equal("""[["button",0,0],["button",1,1],["axis",0,65535]]""", page.Json("sockets[1].sent.map(function (m) { return [m.kind, m.code, m.value]; })"));
+            Assert.True(page.Is("nodes.pad.classList.contains('aside')"));
+            page.Run("fire(document, 'touchstart')");
+            Assert.False(page.Is("nodes.pad.classList.contains('aside')"));
+            page.Run("sockets[1].sent = []; gamepads = []; frame()");
+            Assert.Equal("""[["button",1,0],["axis",0,32767]]""",
+                page.Json("sockets[1].sent.filter(function (m) { return m.type === 'input'; }).map(function (m) { return [m.kind, m.code, m.value]; })"));
+        }
+
+        // ─────────────────────────────────────────────
+        //  What is drawn
+        // ─────────────────────────────────────────────
+
+        // The standard pad's controls, in the order the page draws them.
+        private const int LT = 0, LB = 1, Back = 5, Guide = 6, Start = 7, RB = 8, RT = 9, Y = 10, A = 13, RightStick = 14;
+
+        /// <summary>The standard pad on phones and tablets held both ways. It
+        /// is whole and no control meets another, each hand's controls are at
+        /// its own side, and the middle of a sideways picture stays free. On a
+        /// tablet the controls keep a thumb's size.</summary>
+        [Theory]
+        [InlineData(844, 390)]
+        [InlineData(932, 430)]
+        [InlineData(740, 360)]
+        [InlineData(667, 375)]
+        [InlineData(568, 320)]
+        [InlineData(1180, 820)]
+        [InlineData(1024, 768)]
+        [InlineData(1366, 1024)]
+        [InlineData(390, 844)]
+        [InlineData(360, 640)]
+        [InlineData(320, 568)]
+        [InlineData(820, 1180)]
+        [InlineData(1024, 1366)]
+        public void TheStandardPad_FitsTheScreen(int width, int height)
+        {
+            var page = new Page(width: width, height: height).Load();
+            var at = page.Rects();
+            Assert.Equal(16, at.Length);
+            bool sideways = width > height;
+            for (int i = 0; i < at.Length; i++)
+            {
+                var r = at[i];
+                Assert.True(r.X >= -0.02 && r.Y >= -0.02 && r.Right <= width + 0.02 && r.Bottom <= height + 0.02, $"control {i} leaves the screen: {r}");
+                for (int j = i + 1; j < at.Length; j++) Assert.False(r.Touches(at[j]), $"controls {i} and {j} meet: {r} and {at[j]}");
+                if (i < Back) Assert.True(r.Right <= width / 2.0, $"control {i} is for the left hand: {r}");
+                if (i > Start) Assert.True(r.X >= width / 2.0, $"control {i} is for the right hand: {r}");
+                if (sideways) Assert.False(r.Meets(new Rect(width * 0.33, height * 0.2, width * 0.34, height * 0.65)), $"control {i} covers the middle: {r}");
+            }
+            double unit = Math.Min(Math.Min(width, height) / 100.0, 4.6);
+            Assert.Equal(unit * (sideways ? 13.5 : 13), at[A].Width, 2);
+            Assert.All(new[] { at[A], at[RightStick] }, r => Assert.Equal(r.Width, r.Height, 6));
+            // Guide is for no thumb: at the top, over the picture's edge, on a
+            // sideways screen however tall it is.
+            if (sideways) Assert.Equal(3 * unit, at[Guide].Y, 2);
+            // An upright picture has all the room above the pad.
+            Assert.Equal(sideways ? "100%" : Math.Max(width * 9 / 16.0, at.Min(r => r.Y) - 8) + "px", page.Text("nodes.stage.style.height"));
+            // The menu's button keeps the place play.html gives it.
+            Assert.Equal("", page.Text("nodes.menuButton.style.left"));
+            Assert.All(at, r => Assert.False(r.Touches(new Rect((width - 64) / 2.0, height - 44, 64, 44))));
+        }
+
+        /// <summary>A built pad may have a control where the menu's button is.
+        /// The button goes to the nearest free place then, and back when the
+        /// pad leaves.</summary>
+        [Fact]
+        public void TheMenusButton_KeepsClearOfABuiltPad()
+        {
+            var page = Allowed("d1");
+            page.Hear("""
+                {"type":"choices","pads":[{"id":"abc","name":"Racing","aspect":2.1641,"widgets":[
+                  {"kind":"button","code":0,"x":0.43,"y":0.8,"w":0.07,"h":0.15},{"kind":"button","code":1,"x":0.51,"y":0.8,"w":0.07,"h":0.15}]},
+                  {"id":"def","name":"Both","aspect":2.1641,"widgets":[
+                  {"kind":"button","code":0,"x":0.43,"y":0.8,"w":0.14,"h":0.2},{"kind":"button","code":1,"x":0.43,"y":0,"w":0.14,"h":0.2}]}]}
+                """);
+            Assert.Equal("""[["standard","Standard"],["custom:abc","Racing"],["custom:def","Both"],["none","None"]]""",
+                page.Json("nodes.padPick.children.map(function (o) { return [o.value, o.textContent]; })"));
+            Rect Button(string pad)
+            {
+                page.Run($"nodes.padPick.value = 'custom:{pad}'; fire(nodes.padPick, 'change')");
+                Assert.Equal(2, page.Rects().Length);
+                Assert.Equal("auto", page.Text("nodes.menuButton.style.bottom"));
+                var at = new Rect(page.Number("parseFloat(nodes.menuButton.style.left)"), page.Number("parseFloat(nodes.menuButton.style.top)"), 64, 44);
+                Assert.All(page.Rects(), r => Assert.False(r.Meets(at)));
+                return at;
+            }
+            // Beside both controls at the bottom, then above one that takes
+            // the top's middle too: along the bottom, just clear of it.
+            var beside = Button("def");
+            Assert.Equal(346, beside.Y);
+            Assert.InRange(Math.Abs(beside.X + 32 - 422), 91, 99);
+            Assert.Equal(new Rect(390, 0, 64, 44), Button("abc"));
+            // A tapped control still answers there.
+            page.Touch(1, "touchstart");
+            Assert.Equal(1, page.Number("sockets[1].sent[sockets[1].sent.length - 1].code"));
+            page.Run("nodes.padPick.value = 'none'; fire(nodes.padPick, 'change')");
+            Assert.Equal(("", 0, true), (page.Text("nodes.menuButton.style.left"), page.Rects().Length, page.Is("nodes.opacityRow.hidden")));
+            // The pad that went let go of what was held on it.
+            Assert.Equal("""[1,0]""", page.Json("[1, 1].map(function (_, i) { return sockets[1].sent.filter(function (m) { return m.code === 1; })[i].value; })"));
+        }
+
+        /// <summary>A built pad the PC no longer has is the standard one. The
+        /// page draws the pad it last had before the PC has spoken.</summary>
+        [Fact]
+        public void ABuiltPadThatIsGone_IsTheStandardOne()
+        {
+            var page = new Page(kept: """{"view":{"pad":"custom:abc"},"built":{"id":"abc","name":"Racing","aspect":2,"widgets":[{"kind":"button","code":0,"x":0.1,"y":0.1,"w":0.1,"h":0.2}]}}""").Load();
+            Assert.Single(page.Rects());
+            Assert.Equal("custom:abc", page.Text("nodes.padPick.value"));
+            page.Run("emit(0, 'open')").Hear("""{"type":"choices","pads":[]}""");
+            Assert.Equal((16, "standard"), (page.Rects().Length, page.Text("nodes.padPick.value")));
+        }
+
+        /// <summary>The standard pad's triggers are pulled all the way by a tap
+        /// on their upper part, and partway at their lower edge.</summary>
+        [Fact]
+        public void ATriggersTap_IsAFullPull()
+        {
+            var page = Allowed("d1");
+            int Pull(double down)
+            {
+                page.Touch(RT, "touchstart", 0.5, down);
+                int value = (int)page.Number("sockets[1].sent[sockets[1].sent.length - 1].value");
+                page.Touch(RT, "touchend", 0.5, down);
+                Assert.Equal((5, 0), (page.Number("sockets[1].sent[sockets[1].sent.length - 1].code"), page.Number("sockets[1].sent[sockets[1].sent.length - 1].value")));
+                return value;
+            }
+            Assert.Equal((65535, 65535), (Pull(0.1), Pull(0.55)));
+            Assert.InRange(Pull(0.8), 32700, 32800);
+            Assert.InRange(Pull(0.99), 1, 2000);
+        }
+
+        /// <summary>The standard pad's small buttons carry signs, and the
+        /// others their letters.</summary>
+        [Fact]
+        public void TheSmallButtons_CarrySigns()
+        {
+            var page = new Page().Load();
+            foreach (int i in new[] { Back, Guide, Start })
+                Assert.Equal((true, ""), (page.Is($"/^<svg /.test(nodes.pad.children[{i}].innerHTML)"), page.Text($"nodes.pad.children[{i}].textContent")));
+            Assert.Equal("A Y LB RB", string.Join(" ", new[] { A, Y, LB, RB }.Select(i => page.Text($"nodes.pad.children[{i}].textContent"))));
+        }
+
+        /// <summary>The script and the page agree on what both say: the size of
+        /// the menu's button, and the range of each slider with what PadForge
+        /// keeps.</summary>
+        [Fact]
+        public void TheScriptAndThePageAgree()
+        {
+            var size = Regex.Match(Web("js", "play_client.js"), @"MENU_BUTTON = \[(\d+), (\d+)\]");
+            string rule = Regex.Match(Html, @"#menuButton \{(.*?)\}", RegexOptions.Singleline).Groups[1].Value;
+            Assert.Contains("width: " + size.Groups[1].Value + "px;", rule);
+            Assert.Contains("height: " + size.Groups[2].Value + "px;", rule);
+            Assert.Contains("left: calc(50% - " + int.Parse(size.Groups[1].Value) / 2 + "px);", rule);
+            Assert.Contains($"id=\"pointer\" type=\"range\" min=\"{RemotePlayView.LeastPointer}\" max=\"{RemotePlayView.MostPointer}\"", Html);
+            Assert.Contains($"id=\"opacity\" type=\"range\" min=\"{RemotePlayView.LeastOpacity * 100}\" max=\"{RemotePlayView.MostOpacity * 100}\"", Html);
+            Assert.Equal(Enum.GetNames<RemotePlayQuality>().Select(n => n.ToLowerInvariant()).OrderBy(n => n), Values("quality").OrderBy(v => v));
+            Assert.Equal(Enum.GetNames<RemotePlayFit>().Select(n => n.ToLowerInvariant()).OrderBy(n => n), Values("fit").OrderBy(v => v));
+        }
+
+        // ─────────────────────────────────────────────
+        //  The page
+        // ─────────────────────────────────────────────
+
+        private static string[] Values(string group)
+            => Regex.Matches(Regex.Match(Html, "id=\"" + group + "\".*?</div>", RegexOptions.Singleline).Value, "data-value=\"([^\"]+)\"").Select(m => m.Groups[1].Value).ToArray();
+
+        /// <summary>A page the user allowed on STUDY, with its pad's line up
+        /// when it is given one. The page's talk is socket 0 and the pad
+        /// socket 1.</summary>
+        private static Page Allowed(string pad = null)
+        {
+            var page = new Page().Load().Run("emit(0, 'open')");
+            page.Hear("{\"type\":\"allowed\",\"pc\":\"STUDY\",\"seconds\":0,\"resume\":\"r1\",\"pad\":" + JsonSerializer.Serialize(pad) + ",\"view\":{}}");
+            return pad == null ? page : page.Run("emit(1, 'open')");
+        }
+
+        private readonly record struct Rect(double X, double Y, double Width, double Height)
+        {
+            public double Right => X + Width;
+            public double Bottom => Y + Height;
+            public bool Meets(Rect o) => Math.Min(Right, o.Right) - Math.Max(X, o.X) > 0.02 && Math.Min(Bottom, o.Bottom) - Math.Max(Y, o.Y) > 0.02;
+
+            /// <summary>The same for controls as they are drawn: one as wide
+            /// as it is tall is a circle.</summary>
+            public bool Touches(Rect o)
+            {
+                bool round = Math.Abs(Width - Height) < 0.01, otherRound = Math.Abs(o.Width - o.Height) < 0.01;
+                if (!round) return otherRound ? o.Touches(this) : Meets(o);
+                double x = X + Width / 2, y = Y + Height / 2;
+                double nearX = otherRound ? o.X + o.Width / 2 : Math.Clamp(x, o.X, o.Right), nearY = otherRound ? o.Y + o.Height / 2 : Math.Clamp(y, o.Y, o.Bottom);
+                return Math.Sqrt((x - nearX) * (x - nearX) + (y - nearY) * (y - nearY)) < Width / 2 + (otherRound ? o.Width / 2 : 0) - 0.02;
+            }
+        }
+
+        private sealed class Page
+        {
+            private readonly Jint.Engine _js;
+
+            public Page(string kept = null, int width = 844, int height = 390, string agent = Phone, string protocol = "https:")
+            {
+                _js = new Jint.Engine(o => { o.TimeoutInterval(TimeSpan.FromSeconds(20)); o.MaxStatements(20_000_000); o.LocalTimeZone(TimeZoneInfo.Utc); });
+                _js.SetValue("IDS", Regex.Matches(Html, " id=\"([^\"]+)\"").Select(m => m.Groups[1].Value).ToArray());
+                _js.SetValue("WIDTH", width).SetValue("HEIGHT", height).SetValue("AGENT", agent).SetValue("PROTOCOL", protocol);
+                Run(Browser);
+                foreach (string group in new[] { "quality", "fit" })
+                    foreach (string value in Values(group))
+                        Run($"choice('{group}', '{value}')");
+                if (kept != null) Run("localStorage.setItem('padforge_play', " + JsonSerializer.Serialize(kept) + ")");
+                foreach (string script in Regex.Matches(Html, "<script src=\"/js/([^\"]+)\"></script>").Select(m => m.Groups[1].Value).Where(s => s != "fullscreen.js"))
+                    _js.Execute(Web("js", script), script);
+            }
+
+            public Page Load() => Run("fire(document, 'DOMContentLoaded')");
+            public Page Run(string script) { _js.Execute(script); return this; }
+            public Page Hear(string message) => Run("emit(0, 'message', " + message + ")");
+            public Page Click(string id) => Run($"if (nodes.{id}.disabled) throw new Error('{id} is disabled'); fire(nodes.{id}, 'click')");
+            public Page Pick(string group, string value)
+                => Run($"nodes.{group}.children.forEach(function (b) {{ if (b.attributes['data-value'] === '{value}') fire(nodes.{group}, 'click', {{ target: b }}); }})");
+
+            /// <summary>A finger on a control of the pad, at shares of its
+            /// width and height.</summary>
+            public Page Touch(int control, string kind, double x = 0.5, double y = 0.5)
+                => Run(FormattableString.Invariant($"touch(nodes.pad.children[{control}], '{kind}', {x}, {y})"));
+
+            public string Text(string expression) => _js.Evaluate(expression).AsString();
+            public double Number(string expression) => _js.Evaluate(expression).AsNumber();
+            public bool Is(string expression) => _js.Evaluate(expression).AsBoolean();
+            public string Json(string expression) => _js.Evaluate("JSON.stringify(" + expression + ")").AsString();
+            public JsonElement Read(string expression) => JsonSerializer.Deserialize<JsonElement>(Json(expression));
+            public string Checked(string group) => Text($"nodes.{group}.children.filter(function (b) {{ return b.attributes['aria-checked'] === 'true'; }})[0].attributes['data-value']");
+            public Rect[] Rects() => Read("nodes.pad.children.map(box)").EnumerateArray()
+                .Select(r => new Rect(r.GetProperty("left").GetDouble(), r.GetProperty("top").GetDouble(), r.GetProperty("width").GetDouble(), r.GetProperty("height").GetDouble())).ToArray();
+
+            /// <summary>What the card on the page says.</summary>
+            public (string State, string Title, string Line, string Act) Card
+                => (Text("document.body.attributes['data-state']"), Text("nodes.title.textContent"), Text("nodes.line.textContent"),
+                    Is("nodes.act.hidden") ? "" : Text("nodes.act.textContent"));
+        }
+
+        // What of a browser the page uses. The clock starts on Wednesday,
+        // January 14, 2026 at 17:13:20 UTC.
+        private const string Browser = """
+            var clock = 1768410800000, timers = {}, timerId = 0, frames = [], sockets = [], gamepads = [], shakes = [], nodes = {};
+            Date = class extends Date {
+                constructor(...at) { if (at.length) super(...at); else super(clock); }
+                static now() { return clock; }
+                toLocaleTimeString() { return this.toISOString().slice(11, 16); }
+                toLocaleString(_, how) { return (how.weekday ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][this.getUTCDay()] + " " : "") + this.toLocaleTimeString(); }
+            };
+            function Node(id) {
+                var node = this;
+                node.id = id || ""; node.style = {}; node.listeners = {}; node.attributes = {}; node.children = []; node.words = "";
+                node.className = ""; node.innerHTML = ""; node.value = ""; node.hidden = false; node.disabled = false;
+                node.clientWidth = WIDTH; node.clientHeight = HEIGHT; node.offsetLeft = 0; node.offsetTop = 0;
+                var classes = function () { return node.className.split(" ").filter(function (c) { return c; }); };
+                node.classList = {
+                    contains: function (c) { return classes().indexOf(c) >= 0; },
+                    add: function (c) { if (!this.contains(c)) node.className = classes().concat(c).join(" "); },
+                    remove: function (c) { node.className = classes().filter(function (k) { return k !== c; }).join(" "); },
+                    toggle: function (c, on) { if (on === undefined ? !this.contains(c) : on) this.add(c); else this.remove(c); }
+                };
+            }
+            Node.prototype = {
+                get textContent() { return this.words; },
+                set textContent(text) { this.words = String(text); this.children = []; },
+                setAttribute: function (name, value) { this.attributes[name] = String(value); },
+                getAttribute: function (name) { return this.attributes.hasOwnProperty(name) ? this.attributes[name] : null; },
+                addEventListener: function (name, fn) { (this.listeners[name] = this.listeners[name] || []).push(fn); },
+                appendChild: function (child) { this.children.push(child); return child; },
+                querySelector: function (wanted) { return this.children.filter(function (c) { return c.classList.contains(wanted.slice(1)); })[0] || null; },
+                querySelectorAll: function () { return this.children; },
+                getBoundingClientRect: function () { return box(this); },
+                focus: function () { }
+            };
+            function box(node) { var s = node.style; return { left: parseFloat(s.left), top: parseFloat(s.top), width: parseFloat(s.width), height: parseFloat(s.height) }; }
+            for (var i = 0; i < IDS.length; i++) nodes[IDS[i]] = new Node(IDS[i]);
+            function choice(group, value) { var b = new Node(); b.setAttribute("data-value", value); nodes[group].children.push(b); }
+
+            var window = new Node(), document = new Node(), performance = { now: function () { return clock; } };
+            window.performance = performance;
+            document.body = new Node();
+            document.hidden = false;
+            document.getElementById = function (id) { return nodes[id] || null; };
+            document.createElement = function () { return new Node(); };
+            document.querySelectorAll = function (wanted) { if (wanted !== ".seg") throw new Error(wanted); return [nodes.quality, nodes.fit]; };
+            function fire(node, name, event) {
+                event = event || {};
+                event.preventDefault = function () { };
+                (node.listeners[name] || []).forEach(function (fn) { fn.call(node, event); });
+            }
+            function hide(hidden) { document.hidden = hidden; fire(document, "visibilitychange"); }
+            function touch(node, kind, x, y) {
+                var r = box(node);
+                fire(node, kind, { changedTouches: [{ identifier: 1, clientX: r.left + r.width * x, clientY: r.top + r.height * y }] });
+            }
+
+            function Storage() { this.kept = {}; }
+            Storage.prototype = {
+                getItem: function (k) { return this.kept.hasOwnProperty(k) ? this.kept[k] : null; },
+                setItem: function (k, v) { this.kept[k] = String(v); },
+                removeItem: function (k) { delete this.kept[k]; }
+            };
+            var localStorage = new Storage(), sessionStorage = new Storage();
+            var crypto = { getRandomValues: function (bytes) { for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256); return bytes; } };
+            var location = { protocol: PROTOCOL, host: "192.168.1.24:8080" };
+            var navigator = { userAgent: AGENT, maxTouchPoints: 5, vibrate: function (ms) { shakes.push(ms); return true; }, getGamepads: function () { return gamepads; } };
+
+            function setTimeout(fn, delay) { timers[++timerId] = { fn: fn, at: clock + delay, every: 0 }; return timerId; }
+            function setInterval(fn, delay) { timers[++timerId] = { fn: fn, at: clock + delay, every: delay }; return timerId; }
+            function clearTimeout(id) { delete timers[id]; }
+            var clearInterval = clearTimeout;
+            function advance(delay) {
+                var until = clock + delay, count = 0;
+                while (true) {
+                    var next = Object.keys(timers).sort(function (a, b) { return timers[a].at - timers[b].at || a - b; })[0];
+                    if (!next || timers[next].at > until) break;
+                    if (++count > 2000) throw new Error("the timers do not settle");
+                    var t = timers[next];
+                    clock = t.at;
+                    if (t.every) t.at += t.every; else delete timers[next];
+                    t.fn();
+                }
+                clock = until;
+            }
+            function requestAnimationFrame(fn) { frames.push(fn); return frames.length; }
+            function frame() { var now = frames; frames = []; now.forEach(function (fn) { fn(clock); }); }
+
+            function WebSocket(url) { this.url = url; this.readyState = 0; this.closeCalls = 0; this.bufferedAmount = 0; this.sent = []; sockets.push(this); }
+            WebSocket.OPEN = 1;
+            WebSocket.prototype.close = function () { this.closeCalls++; if (this.readyState < 2) this.readyState = 2; };
+            WebSocket.prototype.send = function (text) {
+                if (this.readyState !== 1) throw new Error("Send on a closed socket");
+                this.sent.push(JSON.parse(text));
+            };
+            function emit(index, kind, what) {
+                var socket = sockets[index];
+                if (kind === "open") { socket.readyState = 1; socket.onopen({}); }
+                else if (kind === "message") socket.onmessage({ data: JSON.stringify(what) });
+                else { socket.readyState = 3; socket.onclose(what || { code: 1006, reason: "" }); }
+            }
+            """;
+    }
+}

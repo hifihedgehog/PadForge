@@ -273,7 +273,7 @@ namespace PadForge.Tests
             Assert.NotNull(root);
             string source = System.IO.File.ReadAllText(System.IO.Path.Combine(root.FullName,
                 "PadForge.App", "Services", "WebControllerServer.cs"));
-            int guard = source.IndexOf("if (!IsServing(generation) || lifetime.IsCancellationRequested)", StringComparison.Ordinal);
+            int guard = source.IndexOf("if (!IsServing(generation) || lifetime.IsCancellationRequested || !Serves(session.Page))", StringComparison.Ordinal);
             int register = source.IndexOf("_clients[compositeKey] = session;", guard, StringComparison.Ordinal);
             int connected = source.IndexOf("DeviceConnected?.Invoke(device)", register, StringComparison.Ordinal);
             int end = source.IndexOf("// Once the session is registered", connected, StringComparison.Ordinal);

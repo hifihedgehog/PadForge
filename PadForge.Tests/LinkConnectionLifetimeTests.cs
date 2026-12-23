@@ -295,6 +295,55 @@ namespace PadForge.Tests
             Assert.False(lifetime.SendInput(lifetime.CaptureInputBindings(), "a", new byte[1], 1));
         }
 
+        /// <summary>A write to a pad can take 16 ms over Bluetooth. Controller
+        /// frames and the device list go out while it runs, and frames arrive.
+        /// The next effect waits for it, and so does the end of the connection,
+        /// because what follows the end puts the pad back at rest.</summary>
+        [Fact]
+        public async Task AnEffectsWrite_HoldsUpNothingElse_AndIsOverOnceTheConnectionHasEnded()
+        {
+            using var writing = new ManualResetEventSlim();
+            using var written = new ManualResetEventSlim();
+            var second = TimeSpan.FromSeconds(5);
+            int inputs = 0, writes = 0, tones = 0;
+            var a = LinkLifetimeFixtures.Info("a");
+            var lifetime = LinkLifetimeFixtures.Lifetime(new[] { a }, (type, _, _, _) => { if (type == LinkMessageType.Input) inputs++; return true; });
+            Assert.True(lifetime.AcceptPeerInventory(new[] { LinkLifetimeFixtures.Info("theirs", 9) }, 0, true, out _));
+            var bindings = lifetime.CaptureInputBindings();
+            LinkIncomingFrame Frame(uint sequence) => new(lifetime, LinkMessageType.Output, 0, sequence, LinkLifetimeFixtures.Effect(4, true));
+            var toneFrame = Frame(1);
+            Assert.True(toneFrame.TryCommit(4, () => writes++));
+            var tone = toneFrame.Ticket(4);
+            var write = Task.Run(() => Frame(2).TryCommit(2, () => { writing.Set(); written.Wait(); writes++; }));
+            try
+            {
+                Assert.True(writing.Wait(second));
+                Assert.True(await Task.Run(() => lifetime.SendInput(bindings, "a", new byte[1], 1)).WaitAsync(second));
+                Assert.True(await Task.Run(() => lifetime.Send(LinkMessageType.Keepalive, 0, Array.Empty<byte>())).WaitAsync(second));
+                Assert.True(await Task.Run(() => lifetime.TryApplyInput(9, 1, () => inputs++)).WaitAsync(second));
+                Assert.Equal(LinkConnectionLifetime.InventoryResult.Sent, await Task.Run(() => lifetime.PublishLocalInventory(
+                    new LinkDeviceInventory(2, new[] { a, LinkLifetimeFixtures.Info("b", 1) }))).WaitAsync(second));
+                Assert.Equal((2, 1), (inputs, writes));
+
+                var next = Task.Run(() => Frame(3).TryCommit(2, () => writes++));
+                var sound = Task.Run(() => tone.TryCommit(() => tones++));
+                Assert.False(await Task.WhenAny(next, sound, Task.Delay(100)) is Task<bool>);
+                var end = Task.Run(lifetime.Retire);
+                Assert.True(SpinWait.SpinUntil(() => !lifetime.IsCurrent, second));
+                Assert.NotSame(end, await Task.WhenAny(end, Task.Delay(100)));
+                Assert.False(await Task.Run(() => lifetime.SendInput(bindings, "a", new byte[1], 2)).WaitAsync(second));
+                written.Set();
+                await end.WaitAsync(second);
+                Assert.Equal(2, writes);
+                Assert.True(await write.WaitAsync(second));
+                // Both waited, and both came too late.
+                Assert.False(await next.WaitAsync(second));
+                Assert.False(await sound.WaitAsync(second));
+                Assert.Equal((2, 2, 0), (inputs, writes, tones));
+            }
+            finally { written.Set(); }
+        }
+
         [Theory]
         [InlineData(false)] [InlineData(true)]
         public void FailedInventoryPublicationRestoresThePreviousInputSnapshot(bool throws)

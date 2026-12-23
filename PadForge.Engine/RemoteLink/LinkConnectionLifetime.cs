@@ -171,6 +171,13 @@ namespace PadForge.Engine.RemoteLink
 
     public sealed class LinkConnectionLifetime
     {
+        /// <summary>Held for one effect from its checks to the end of its
+        /// write to the device. <see cref="_commitGate"/> is let go before the
+        /// write, which can take 16 ms on a Bluetooth pad: this PC's own
+        /// controller frames to the same peer used to wait for it. It is taken
+        /// before <see cref="_commitGate"/> and never while that one is
+        /// held.</summary>
+        private readonly object _effectGate = new();
         private readonly object _commitGate = new();
         private readonly object _sendGate = new();
         private readonly Func<bool> _isCurrent;
@@ -307,14 +314,17 @@ namespace PadForge.Engine.RemoteLink
 
         internal bool TryCommit(LinkSourceBinding binding, uint sequence, int family, Action action)
         {
-            lock (_commitGate)
+            lock (_effectGate)
             {
-                if (!IsCurrent || !IsCurrentBinding(binding)) return false;
-                if (family is >= 1 and <= 6)
+                lock (_commitGate)
                 {
-                    var key = (binding.Slot, family);
-                    if (_effects.TryGetValue(key, out uint previous) && !AntiReplayWindow.IsAfter(sequence, previous)) return false;
-                    _effects[key] = sequence;
+                    if (!IsCurrent || !IsCurrentBinding(binding)) return false;
+                    if (family is >= 1 and <= 6)
+                    {
+                        var key = (binding.Slot, family);
+                        if (_effects.TryGetValue(key, out uint previous) && !AntiReplayWindow.IsAfter(sequence, previous)) return false;
+                        _effects[key] = sequence;
+                    }
                 }
                 action();
                 return true;
@@ -327,7 +337,8 @@ namespace PadForge.Engine.RemoteLink
 
         internal bool TryCommitLatest(LinkSourceBinding binding, uint sequence, int family, Action action)
         {
-            lock (_commitGate)
+            // A newer effect takes the same gate, so this one stays the latest until its write is over.
+            lock (_effectGate)
             {
                 if (!IsLatest(binding, sequence, family)) return false;
                 action();
@@ -365,9 +376,12 @@ namespace PadForge.Engine.RemoteLink
             }
         }
 
+        /// <summary>Ends the connection. From here on every frame is refused,
+        /// and when this returns, no effect is being written any more.</summary>
         public void Retire()
         {
             lock (_commitGate) _retired = true;
+            lock (_effectGate) { }      // waits for the write that passed its checks before
         }
 
         private static ulong NowUs() => (ulong)(System.Diagnostics.Stopwatch.GetTimestamp()

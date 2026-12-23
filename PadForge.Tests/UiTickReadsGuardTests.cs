@@ -189,8 +189,8 @@ namespace PadForge.Tests
             ["SourceCoercion.IsMouseCursorDescriptor"] = (Constant, null),
             ["engine.KindReadsDescriptor"] = (Constant, null),
             // Read in the methods of other types the tick's duty calls reach.
-            ["engine.IsMenuLayerOpen"] = (Live, new[] { "_webServer != null" }),
-            ["engine.IsWebMenuFireable"] = (Live, new[] { "_webServer != null" }),
+            ["engine.IsMenuLayerOpen"] = (Live, new[] { "WebControllerServed" }),
+            ["engine.IsWebMenuFireable"] = (Live, new[] { "WebControllerServed" }),
             ["engine.TestRumbleTargetGuid"] = (Slow, null),
         };
 
@@ -207,7 +207,7 @@ namespace PadForge.Tests
                 "InputService.UiPark.cs|_foregroundHook = hookOne(EventSystemForeground);",
                 "InputService.UiPark.cs|_restoreHook = hookOne(EventSystemMinimizeEnd);",
             }),
-            ["_webMenus.Tick"] = (Live, new[] { "_webServer != null" }),
+            ["_webMenus.Tick"] = (Live, new[] { "WebControllerServed" }),
             ["_touchpadOverlay.GetMultiFingerState"] = (Live, new[] { "_touchpadOverlay?.IsVisible == true" }),
             ["_touchpadOverlayDevice.UpdateStateMulti"] = (Live, new[] { "_touchpadOverlay?.IsVisible == true" }),
             ["ToggleMainWindow.Invoke"] = (TickWrite, null),

@@ -360,12 +360,14 @@ namespace PadForge.Tests
         }
 
         /// <summary>Reset to Defaults is a fresh install's state, and a
-        /// fresh install has allowed no program, no web assistant and no
-        /// device to answer: none comes back with Automation turned on
-        /// again, and the autosave writes none.</summary>
+        /// fresh install has allowed no program, no web assistant, no
+        /// device to answer and none to watch: none comes back with its
+        /// switch turned on again, and the autosave writes none.</summary>
         [Fact]
-        public void ResetToDefaults_EmptiesAllowedPrograms_TheWebGrants_AndTheAnswerDevices()
+        public void ResetToDefaults_EmptiesAllowedPrograms_TheWebGrants_TheAnswerDevices_AndTheOnesThatWatch()
         {
+            var play = PadForge.Services.RemotePlay.RemotePlaySessions.Shared;
+            var savedPlay = play.Store.Save();
             var consent = PadForge.Services.Automation.AutomationConsent.Shared;
             var web = PadForge.Services.Automation.Web.WebAccessStore.Shared;
             var answers = WebAnswer.Shared;
@@ -395,12 +397,16 @@ namespace PadForge.Tests
                     },
                 });
                 answers.Load(new[] { new AnswerDeviceData { Id = "d1", Name = "Phone", KeyHash = new string('c', 64), Paired = Fetched } });
+                play.Store.Load(new[] { new PadForge.Services.RemotePlay.RemotePlayDeviceData { Id = "d2", Name = "Tablet", KeyHash = new string('d', 64), Added = Fetched } });
+                play.Pause(TimeSpan.FromHours(1));
                 // The positive control: each store holds its record.
                 Assert.NotEmpty(consent.Programs);
                 Assert.NotEmpty(web.Grants);
                 Assert.NotEmpty(answers.Devices);
+                Assert.NotEmpty(play.Store.Devices);
 
-                var (_, settings) = Arrange();
+                var (vm, settings) = Arrange();
+                vm.Dashboard.EnableRemotePlay = true;
                 // The doors go off as their switches turn them off, while the
                 // store still names the port whose rule goes with them.
                 bool doorsOffFirst = false;
@@ -415,9 +421,13 @@ namespace PadForge.Tests
                 Assert.Empty(web.Grants);
                 Assert.False(web.On);
                 Assert.Empty(answers.Devices);
+                Assert.Empty(play.Store.Devices);
+                Assert.Null(play.PausedUntil);
                 var saved = settings.BuildAppSettings();
                 Assert.Null(saved.AllowedPrograms);
                 Assert.Null(saved.AnswerDevices);
+                Assert.Null(saved.RemotePlayDevices);
+                Assert.Equal((false, default), (saved.EnableRemotePlay, saved.RemotePlayPausedUntil));
                 Assert.Null(saved.WebAccess?.Assistants);
             }
             finally
@@ -425,6 +435,8 @@ namespace PadForge.Tests
                 consent.Load(savedPrograms);
                 web.Load(savedWeb);
                 answers.Load(savedAnswers);
+                play.Store.Load(savedPlay);
+                play.Resume();
             }
         }
 

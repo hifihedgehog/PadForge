@@ -695,6 +695,7 @@ namespace PadForge
                      or nameof(DashboardViewModel.WebControllerPlainHttpPort)
                      or nameof(DashboardViewModel.WebControllerPlainHttpLocalOnly)
                      or nameof(DashboardViewModel.WebControllerAccessCode)
+                     or nameof(DashboardViewModel.EnableRemotePlay)
                      or nameof(DashboardViewModel.EnableRemoteLink)
                      or nameof(DashboardViewModel.AutoReconnect)
                      or nameof(DashboardViewModel.RemoteLinkPort)

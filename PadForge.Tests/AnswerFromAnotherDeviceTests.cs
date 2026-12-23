@@ -710,23 +710,23 @@ namespace PadForge.Tests
 
         private const BindingFlags Fields = BindingFlags.Instance | BindingFlags.NonPublic;
 
-        private static void Set(InputService service, string field, object value)
+        internal static void Set(InputService service, string field, object value)
             => (typeof(InputService).GetField(field, Fields) ?? throw new MissingFieldException(field)).SetValue(service, value);
 
-        private static T Get<T>(InputService service, string field)
+        internal static T Get<T>(InputService service, string field)
             => (T)(typeof(InputService).GetField(field, Fields) ?? throw new MissingFieldException(field)).GetValue(service);
 
-        private static void Call(InputService service, string name, params object[] args)
+        internal static void Call(InputService service, string name, params object[] args)
             => (typeof(InputService).GetMethod(name, Fields) ?? throw new MissingMethodException(name)).Invoke(service, args.Length == 0 ? null : args);
 
-        private static void Pump(Dispatcher dispatcher)
+        internal static void Pump(Dispatcher dispatcher)
         {
             var frame = new DispatcherFrame();
             dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() => frame.Continue = false));
             Dispatcher.PushFrame(frame);
         }
 
-        private static void PumpUntil(Dispatcher dispatcher, Func<bool> done)
+        internal static void PumpUntil(Dispatcher dispatcher, Func<bool> done)
         {
             var until = DateTime.UtcNow.AddSeconds(10);
             while (!done())
@@ -737,7 +737,7 @@ namespace PadForge.Tests
             }
         }
 
-        private static void RunSta(Action<Dispatcher> body)
+        internal static void RunSta(Action<Dispatcher> body)
         {
             Exception failure = null;
             var thread = new Thread(() =>
@@ -755,7 +755,7 @@ namespace PadForge.Tests
 
         /// <summary>A listener that takes every prefix and waits for its
         /// stop.</summary>
-        private sealed class IdleListener : IWebControllerListener
+        internal sealed class IdleListener : IWebControllerListener
         {
             private readonly ManualResetEventSlim _stopped = new();
             public bool IsListening { get; private set; }

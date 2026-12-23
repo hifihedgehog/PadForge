@@ -94,6 +94,7 @@ namespace PadForge
             StartWebDoor();
             // Answer From Another Device (#600).
             StartAnswerPage();
+            StartRemotePlay();
             _viewModel.Dashboard.PropertyChanged += (s, e) =>
             {
                 if (e.PropertyName is nameof(DashboardViewModel.EnableAutomation)

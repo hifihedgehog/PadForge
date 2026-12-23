@@ -2540,7 +2540,9 @@ namespace PadForge.Services
             // Start the server for DSX game mods if enabled (#529).
             StartGameModServerIfEnabled();
 
-            // Start web controller server if enabled.
+            // Start web controller server if enabled, and Remote Play, whose
+            // pages it serves.
+            PlaySessions.On = RemotePlayWanted;
             StartWebServerIfEnabled();
 
             // Start Remote Link server if enabled (issue #138).
@@ -2756,6 +2758,9 @@ namespace PadForge.Services
             StopPeripheralOutputs();
             StopDsuServer();
             StopGameModServer();
+            // The pictures have ports of their own and would go on without
+            // the listener.
+            PlaySessions.On = false;
             StopWebServer();
             StopRemoteLink();
             StopAudioBassDetector();
@@ -3480,7 +3485,7 @@ namespace PadForge.Services
 
                 // ── Web Menus phones (#471): ungated too, since the phone is the
                 //    point while a game holds the focus ──
-                if (_webServer != null)
+                if (WebControllerServed)
                 {
                     try { _webMenus.Tick(_inputManager, _mainVm.Settings.ProfileItems); }
                     catch { /* a failed pass is rebuilt on the next tick */ }
@@ -12306,17 +12311,21 @@ namespace PadForge.Services
             }
             else if (e.PropertyName == nameof(DashboardViewModel.EnableWebController))
             {
-                // A run for the answer page alone (#600) gives way to the
-                // web controller's, and comes back when it goes off.
-                StopWebServer();
-                StartWebServerIfEnabled();
+                ApplyWebPages();
+            }
+            else if (e.PropertyName == nameof(DashboardViewModel.EnableRemotePlay))
+            {
+                ApplyRemotePlay();
             }
             else if (e.PropertyName is nameof(DashboardViewModel.WebControllerPort)
                      or nameof(DashboardViewModel.EnableWebControllerPlainHttp)
                      or nameof(DashboardViewModel.WebControllerPlainHttpPort)
                      or nameof(DashboardViewModel.WebControllerPlainHttpLocalOnly))
             {
-                if (_mainVm.Dashboard.EnableWebController || AnswerRouteWanted)
+                // Remote Play has the port. The plain address is the web
+                // controller's.
+                if (_mainVm.Dashboard.EnableWebController || AnswerRouteWanted
+                    || (_mainVm.Dashboard.EnableRemotePlay && e.PropertyName == nameof(DashboardViewModel.WebControllerPort)))
                 {
                     StopWebServer();
                     StartWebServerIfEnabled();
@@ -12325,12 +12334,11 @@ namespace PadForge.Services
             else if (e.PropertyName == nameof(DashboardViewModel.WebControllerAccessCode))
             {
                 // Live: the server drops the plain sessions that used the old
-                // code, and the main address's clients stay connected.
-                if (_webServer != null)
-                {
-                    _webServer.SetPlainAccessCode(_mainVm.Dashboard.WebControllerAccessCode);
-                    RefreshWebControllerAddresses(_webServer);
-                }
+                // code, and the main address's clients stay connected. A
+                // picture goes on for a while without a server.
+                if (_webServer != null) _webServer.SetPlainAccessCode(_mainVm.Dashboard.WebControllerAccessCode);
+                else PlaySessions.StopPlain();
+                if (WebControllerServed) RefreshWebControllerAddresses(_webServer);
             }
             else if (e.PropertyName == nameof(DashboardViewModel.EnableRemoteLink))
             {
@@ -12856,16 +12864,16 @@ namespace PadForge.Services
         /// controller's listener serves. A test gives its own.</summary>
         internal WebAnswer Answers { get; set; } = WebAnswer.Shared;
 
-        /// <summary>Whether the listener runs for the answer page while the
-        /// web controller is off.</summary>
+        /// <summary>Whether the listener runs for the answer page while
+        /// neither the web controller nor Remote Play does.</summary>
         private bool AnswerRouteWanted => Answers?.Wanted == true;
 
         /// <summary>
         /// Starts or stops the listener's run for the answer page alone
-        /// (#600) as the page comes to be wanted or not, while the web
-        /// controller does not run: its switch is off or the engine is
-        /// stopped. A web assistant can ask while the engine is stopped, and
-        /// the page needs nothing of the engine. While the web controller
+        /// (#600) as the page comes to be wanted or not, while neither the web
+        /// controller nor Remote Play runs: their switches are off or the
+        /// engine is stopped. A web assistant can ask while the engine is
+        /// stopped, and the page needs nothing of the engine. While one of them
         /// runs, its own run serves the page. Called on the interface's
         /// thread when the page's state changes, and never after
         /// Dispose.
@@ -12873,7 +12881,7 @@ namespace PadForge.Services
         internal void ApplyAnswerRoute()
         {
             if (System.Threading.Volatile.Read(ref _disposed) != 0) return;
-            if (WebControllerWanted) return;
+            if (WebPagesWanted != ServedPages.None) return;
             bool running = _webServer != null;
             if (AnswerRouteWanted && !running) StartWebServerIfEnabled();
             else if (!AnswerRouteWanted && running) StopWebServer();
@@ -12885,17 +12893,52 @@ namespace PadForge.Services
 
         /// <summary>The pages the listener has to serve now. None leaves it
         /// to the answer page's own rule (#600).</summary>
-        private ServedPages WebPagesWanted => WebControllerWanted ? ServedPages.Controls : ServedPages.None;
+        private ServedPages WebPagesWanted => (WebControllerWanted ? ServedPages.Controls : ServedPages.None)
+                                              | (RemotePlayWanted ? ServedPages.Play : ServedPages.None);
 
-        /// <summary>The pages the running listener was made for, None while it
-        /// runs for the answer page alone (#600). Set where
-        /// <see cref="_webServer"/> is made.</summary>
+        /// <summary>The pages the listener was last given, None while it runs
+        /// for the answer page alone (#600).</summary>
         private ServedPages _webServerPages;
+
+        /// <summary>Whether the listener serves the web controller now.</summary>
+        private bool WebControllerServed => _webServer != null && _webServerPages.HasFlag(ServedPages.Controls);
+
+        /// <summary>The port of the web address.</summary>
+        private int WebPort => _mainVm.Dashboard.WebControllerPort is >= 1024 and <= 65535 and int port ? port : WebControllerServer.DefaultPort;
+
+        /// <summary>
+        /// Brings the listener in step with the pages wanted now. While it
+        /// serves the web controller or Remote Play, the other one comes or
+        /// goes without a new start, so a phone that watches a game goes on
+        /// while a profile turns the web controller on or off. A run for the
+        /// answer page alone (#600) gives way to theirs, and comes back when
+        /// both are off.
+        /// </summary>
+        private void ApplyWebPages()
+        {
+            if (System.Threading.Volatile.Read(ref _disposed) != 0) return;
+            var pages = WebPagesWanted;
+            if (_webServer != null && pages == _webServerPages) return;
+            // The plain address is the web controller's and comes and goes
+            // with a start alone.
+            bool plain = _mainVm.Dashboard.EnableWebControllerPlainHttp && (pages ^ _webServerPages).HasFlag(ServedPages.Controls);
+            if (_webServer == null || pages == ServedPages.None || _webServerPages == ServedPages.None || plain)
+            {
+                StopWebServer();
+                StartWebServerIfEnabled();
+                return;
+            }
+            bool play = (pages & ~_webServerPages).HasFlag(ServedPages.Play);
+            _webServerPages = pages;
+            _webServer.SetPages(pages);
+            if (play) OpenPlayPort();
+            if (!WebControllerServed) ShowWebControllerStopped();
+        }
 
         private void StartWebServerIfEnabled()
         {
-            // The web controller while the engine runs, or the answer page
-            // alone while the web controller does not run (#600).
+            // The web controller and Remote Play while the engine runs, or the
+            // answer page alone while neither runs (#600).
             var pages = WebPagesWanted;
             if (pages == ServedPages.None && !AnswerRouteWanted)
                 return;
@@ -12903,7 +12946,7 @@ namespace PadForge.Services
             if (_webServer != null)
             {
                 // Already running, unless a run for the answer page alone
-                // gives the port to the web controller's.
+                // gives the port to theirs.
                 if (_webServerPages != ServedPages.None || pages == ServedPages.None) return;
                 StopWebServer();
             }
@@ -12914,7 +12957,9 @@ namespace PadForge.Services
             _webServer.StatusChanged += OnWebServerStatusChanged;
             _webServer.DeviceConnected += device =>
             {
-                _inputManager.RegisterExternalDevice(device);
+                _inputManager?.RegisterExternalDevice(device);
+                // A pad of Remote Play shows with its picture.
+                if (device.LayoutKey == WebControllerServer.PlayLayout) return;
                 // The Phones card (#574). Raised on the socket's thread, and a
                 // stopped server's late session is dropped.
                 _dispatcher.BeginInvoke(new Action(() =>
@@ -12929,7 +12974,7 @@ namespace PadForge.Services
             _webServer.DisplayShownNumber = ShownSlotNumber;
             _webServer.DeviceDisconnected += device =>
             {
-                _inputManager.UnregisterExternalDevice(device.InstanceGuid);
+                _inputManager?.UnregisterExternalDevice(device.InstanceGuid);
                 _dispatcher.BeginInvoke(new Action(() => _mainVm.Dashboard.RemoveWebControllerPhone(device)));
             };
             _webServer.ProfileSwitchRequested += id =>
@@ -12940,17 +12985,20 @@ namespace PadForge.Services
                         System.Threading.Interlocked.Exchange(ref _pendingWebMenusProfile, null))));
             };
 
-            int port = _mainVm.Dashboard.WebControllerPort;
-            if (port < 1024 || port > 65535)
-                port = 8080;
+            int port = WebPort;
             // The code goes in before the start, so a new code set while the
             // server starts replaces it instead of being overwritten by it.
             _webServer.SetPlainAccessCode(_mainVm.Dashboard.WebControllerAccessCode);
             _webServer.Answers = Answers;
-            var plain = pages != ServedPages.None && _mainVm.Dashboard.EnableWebControllerPlainHttp
+            _webServer.Play = Play;
+            var plain = pages.HasFlag(ServedPages.Controls) && _mainVm.Dashboard.EnableWebControllerPlainHttp
                 ? new WebControllerServer.PlainHttpOptions(
                     _mainVm.Dashboard.WebControllerPlainHttpPort, _mainVm.Dashboard.WebControllerPlainHttpLocalOnly)
                 : null;
+            // A page that came by a plain address that is gone, or is this
+            // PC's alone now, never comes back for its picture.
+            if (plain?.LocalOnly != false) PlaySessions.StopPlain();
+            if (pages.HasFlag(ServedPages.Play)) OpenPlayPort();
 
             // Start off the UI thread. It runs netsh up to three times for the
             // HTTPS binding plus the firewall rule, each with a five-second
@@ -12972,6 +13020,9 @@ namespace PadForge.Services
                                   && ReferenceEquals(_webServer, launching);
                     if (ok && wanted)
                     {
+                        // The switches may have been turned while this was
+                        // starting.
+                        launching.SetPages(_webServerPages);
                         _webOutageLogged = false;
                         _webPlainRetryMs = Environment.TickCount64;
                         return;
@@ -13029,8 +13080,8 @@ namespace PadForge.Services
             // serves HTTPS, and why not otherwise.
             Answers?.SetAddress(server.IsRunning && server.IsHttps ? server.Url : null,
                 server.IsRunning ? server.HttpsUnavailable : status.Text);
-            // A run for the answer page alone leaves the web controller's
-            // card as the switch has it: off.
+            // A run without the web controller's pages leaves its card as the
+            // switch has it: off.
             if (!server.Pages.HasFlag(ServedPages.Controls)) return;
             _mainVm.Dashboard.WebControllerStatus = status.Text;
             _mainVm.Dashboard.WebControllerClientCount = server.ClientCount;
@@ -13085,8 +13136,8 @@ namespace PadForge.Services
         internal Func<int, bool> WebPortProbe { get; set; }
 
         /// <summary>A port another program held, tried again every few
-        /// seconds on the dashboard tick while the switch is on and the
-        /// engine runs (<see cref="PortInUseRetryMs"/>). The main address is
+        /// seconds on the dashboard tick while a page is wanted
+        /// (<see cref="PortInUseRetryMs"/>). The main address is
         /// probed first (<see cref="WebControllerServer.ProbePort"/>), and
         /// only a free port gets the full start, since that start runs netsh
         /// before it binds. The plain address of a running server is added
@@ -13125,7 +13176,7 @@ namespace PadForge.Services
                 // shows its own line.
                 _dispatcher.BeginInvoke(() =>
                 {
-                    if (_webServer != null) return;
+                    if (WebControllerServed) return;
                     _mainVm.Dashboard.WebControllerStatus = Strings.Instance.Common_Stopped;
                     _mainVm.Dashboard.IsWebControllerRunning = false;
                 });
@@ -13136,8 +13187,6 @@ namespace PadForge.Services
             _webServer.Dispose();
             _webServer = null;
             Answers?.SetAddress(null, null);
-            _mainVm.Dashboard.WebControllerStatus = Strings.Instance.Common_Stopped;
-            _mainVm.Dashboard.WebControllerClientCount = 0;
             // The server raised each disconnect after its own clear, so the
             // removals it dispatched find nothing left to take. The list is
             // bound, and a bound list changes on the interface's thread
@@ -13150,11 +13199,18 @@ namespace PadForge.Services
                 if (_webServer == null) _mainVm.Dashboard.WebControllerPhones.Clear();
             }));
             // Events are detached before Dispose, so no "Stopped" status
-            // flows through the handler; settle the flame here too (#175
-            // phase 2 item 2).
+            // flows through the handler.
+            ShowWebControllerStopped();
+        }
+
+        /// <summary>The web controller's card with nothing served for it: its
+        /// status, its flame (#175 phase 2 item 2), and no address or QR
+        /// left.</summary>
+        private void ShowWebControllerStopped()
+        {
+            _mainVm.Dashboard.WebControllerStatus = Strings.Instance.Common_Stopped;
+            _mainVm.Dashboard.WebControllerClientCount = 0;
             _mainVm.Dashboard.IsWebControllerRunning = false;
-            // The same holds for the addresses: the card kept showing a QR
-            // and a URL for a server that had stopped.
             RefreshWebControllerAddresses(null);
         }
 
@@ -13219,6 +13275,7 @@ namespace PadForge.Services
             // since been stopped is refused inside the device gate, so it cannot
             // overwrite a reconnected peer's output on the server that replaced it.
             var origin = _linkServer;
+            HearLinkedPcs(origin, trust);
             var assignments = new RemoteAssignmentService(_mainVm, _settingsService, DeviceAssignments);
             origin.AssignmentHandler = context => _dispatcher.InvokeAsync(() =>
                 ReferenceEquals(_linkServer, origin) ? assignments.Handle(context)
@@ -15326,8 +15383,8 @@ namespace PadForge.Services
 
             // Web controller server. A port another program holds keeps its
             // reason.
-            if (_webServer == null)
-                dash.WebControllerStatus = _webPortInUse
+            if (!WebControllerServed)
+                dash.WebControllerStatus = _webPortInUse && dash.EnableWebController
                     ? string.Format(Strings.Instance.Server_PortInUse_Format, _webFailedPort)
                     : Strings.Instance.Common_Stopped;
             else
@@ -15337,7 +15394,7 @@ namespace PadForge.Services
                     ? string.Format(Strings.Instance.Server_RunningClients_Format, clients)
                     : string.Format(Strings.Instance.Server_RunningOn_Format, _webServer.Url ?? "");
             }
-            RefreshWebControllerAddresses(_webServer);
+            RefreshWebControllerAddresses(WebControllerServed ? _webServer : null);
         }
 
         // ─────────────────────────────────────────────
@@ -22421,7 +22478,9 @@ namespace PadForge.Services
 
             // ── Apply web controller server settings ──
             _mainVm.Dashboard.EnableWebController = profile.EnableWebController;
-            if (profile.WebControllerPort >= 1024 && profile.WebControllerPort <= 65535)
+            // Remote Play's address stays the same whatever profile a game
+            // brings.
+            if (!_mainVm.Dashboard.EnableRemotePlay && profile.WebControllerPort >= 1024 && profile.WebControllerPort <= 65535)
                 _mainVm.Dashboard.WebControllerPort = profile.WebControllerPort;
 
             // ── Apply touchpad overlay settings ──

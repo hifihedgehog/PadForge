@@ -1464,6 +1464,20 @@ namespace PadForge.ViewModels
         }
 
         // ─────────────────────────────────────────────
+        //  Remote Play
+        // ─────────────────────────────────────────────
+
+        private bool _enableRemotePlay;
+
+        /// <summary>Whether other devices may ask to see this PC's screen and
+        /// play on it.</summary>
+        public bool EnableRemotePlay
+        {
+            get => _enableRemotePlay;
+            set => SetProperty(ref _enableRemotePlay, value);
+        }
+
+        // ─────────────────────────────────────────────
         //  Remote Link (issue #138)
         // ─────────────────────────────────────────────
 

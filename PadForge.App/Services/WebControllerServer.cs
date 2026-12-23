@@ -42,7 +42,7 @@ namespace PadForge.Services
     public sealed class WebControllerServer : IDisposable
     {
         private const int MaxClients = 16;
-        private const int DefaultPort = 8080;
+        internal const int DefaultPort = 8080;
 
         /// <summary>How many controller picture pages (issue #555) may watch
         /// at once. They take no client slot.</summary>
@@ -839,7 +839,10 @@ namespace PadForge.Services
                     if (!Serves(path, ctx.Request.IsWebSocketRequest))
                     {
                         var unknown = ctx;
-                        _ = Task.Run(() => NotFound(unknown));
+                        // The bare address leads to Remote Play while that is
+                        // the only page there.
+                        bool play = path == "/" && Serves(ServedPages.Play) && !ctx.Request.IsWebSocketRequest;
+                        _ = Task.Run(() => { if (play) SendTo(unknown, RemotePlay.RemotePlayWeb.RoutePath); else NotFound(unknown); });
                         continue;
                     }
                     // The page's later requests, its socket included, carry
@@ -906,6 +909,22 @@ namespace PadForge.Services
         private static void NotFound(HttpListenerContext ctx)
         {
             try { Refuse(ctx, 404); }
+            catch
+            {
+                try { ctx.Response.Abort(); } catch { }
+            }
+        }
+
+        /// <summary>Sends a browser on to another page here. It asks anew at
+        /// the bare address the next time.</summary>
+        private static void SendTo(HttpListenerContext ctx, string path)
+        {
+            try
+            {
+                ctx.Response.Headers["Cache-Control"] = "no-store";
+                ctx.Response.Headers["Location"] = path;
+                Refuse(ctx, 302);
+            }
             catch
             {
                 try { ctx.Response.Abort(); } catch { }

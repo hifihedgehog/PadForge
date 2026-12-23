@@ -96,6 +96,7 @@ namespace PadForge.Services
             // An open pairing's secret and code, and the paired devices'
             // key hashes and names (#600).
             WebAnswer.Shared.PrivateValues(into);
+            RemotePlay.RemotePlaySessions.Shared.Store.PrivateValues(into);
             // Every microphone and speaker Windows lists. A Bluetooth
             // headset carries the name its owner gave it. Kept until Windows
             // reports a change (AudioMuteService.EndpointNames).

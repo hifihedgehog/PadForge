@@ -515,6 +515,13 @@ namespace PadForge.Services
                 // edits survive the save round-trip.
                 LoadOrMigrateSlotMappingSets(data.SlotMappingSets);
 
+                // The devices the user answered for in Remote Play, and a
+                // pause, from the file alone: an undo never brings a device
+                // back. They come before the switch, so a device that may not
+                // watch is refused from the first moment on.
+                RemotePlay.RemotePlaySessions.Shared.Store.Load(data.AppSettings?.RemotePlayDevices);
+                RemotePlay.RemotePlaySessions.Shared.SavedPause = data.AppSettings?.RemotePlayPausedUntil ?? default;
+
                 // Load app settings into ViewModel.
                 if (data.AppSettings != null)
                     LoadAppSettings(data.AppSettings);
@@ -2941,6 +2948,7 @@ namespace PadForge.Services
             _accessCodeUnsavedOnLoad = storedAccessCode == null;
             if (storedAccessCode != null)
                 _protectedAccessCode = (storedAccessCode, appSettings.WebControllerAccessCodeProtected);
+            _mainVm.Dashboard.EnableRemotePlay = appSettings.EnableRemotePlay;
             _mainVm.Dashboard.EnableRemoteLink = appSettings.EnableRemoteLink;
             _mainVm.Dashboard.AutoReconnect = appSettings.RemoteLinkAutoReconnect;
             _mainVm.Dashboard.RemoteLinkPort = appSettings.RemoteLinkPort >= 1024 && appSettings.RemoteLinkPort <= 65535
@@ -4784,7 +4792,7 @@ namespace PadForge.Services
                     active.GameTelemetryPort, active.GameTelemetryForwardPort, active.GameTelemetryFullSpeed);
                 _mainVm.Dashboard.EnableGameTelemetry = active.EnableGameTelemetry;
                 _mainVm.Dashboard.EnableWebController = active.EnableWebController;
-                if (active.WebControllerPort >= 1024 && active.WebControllerPort <= 65535)
+                if (!_mainVm.Dashboard.EnableRemotePlay && active.WebControllerPort >= 1024 && active.WebControllerPort <= 65535)
                     _mainVm.Dashboard.WebControllerPort = active.WebControllerPort;
                 _mainVm.Dashboard.EnableTouchpadOverlay = active.EnableTouchpadOverlay;
                 _mainVm.Dashboard.EnableTouchController = active.EnableTouchController;
@@ -5533,6 +5541,8 @@ namespace PadForge.Services
                 AllowedPrograms = Automation.AutomationConsent.Shared.Save(),
                 WebAccess = Automation.Web.WebAccessStore.Shared.Save(),
                 AnswerDevices = WebAnswer.Shared.Save(),
+                RemotePlayDevices = RemotePlay.RemotePlaySessions.Shared.Store.Save(),
+                RemotePlayPausedUntil = RemotePlay.RemotePlaySessions.Shared.SavedPause,
                 TestControllerOn = _mainVm.Dashboard.TestControllerOn,
                 TestControllerValues = _mainVm.Dashboard.TestControllerValues is { Length: > 0 } testValues ? testValues : null,
                 ReplayOn = _mainVm.Dashboard.ReplayOn,
@@ -5592,6 +5602,7 @@ namespace PadForge.Services
                 TwitchChatClaimApproval = _mainVm.Dashboard.TwitchChatClaimApprovalIndex,
                 WebControllerAccessCodeProtected = ProtectAccessCode(_mainVm.Dashboard.WebControllerAccessCode),
                 WebCustomLayoutsJson = PadForge.Services.WebCustomLayoutStore.Json,
+                EnableRemotePlay = _mainVm.Dashboard.EnableRemotePlay,
                 EnableRemoteLink = _mainVm.Dashboard.EnableRemoteLink,
                 RemoteLinkAutoReconnect = _mainVm.Dashboard.AutoReconnect,
                 RemoteLinkPort = _mainVm.Dashboard.RemoteLinkPort,
@@ -6656,6 +6667,10 @@ namespace PadForge.Services
             Automation.Web.WebAccessStore.Shared.Load(null);
             WebAnswer.Shared.CancelPairing();
             WebAnswer.Shared.Load(null);
+            // The devices that may watch this PC go the same way. The switch,
+            // off by now, has ended every picture.
+            RemotePlay.RemotePlaySessions.Shared.Store.Load(null);
+            RemotePlay.RemotePlaySessions.Shared.Resume();
 
             // 4. Profiles: back to the single built-in Default entry.
             var settingsVm = _mainVm.Settings;
@@ -8159,6 +8174,25 @@ namespace PadForge.Services
         [XmlArrayItem("Device")]
         public AnswerDeviceData[] AnswerDevices { get; set; }
         public bool ShouldSerializeAnswerDevices() => AnswerDevices != null && AnswerDevices.Length > 0;
+
+        /// <summary>Remote Play's switch. Machine-scoped, like Remote Link's
+        /// settings: no profile opens this PC's screen to others.</summary>
+        [XmlElement]
+        public bool EnableRemotePlay { get; set; }
+
+        /// <summary>The devices the user answered for in Remote Play, a
+        /// browser with its key as a SHA-256 hash only and a linked PC with its
+        /// fingerprint. Written only when the list holds one.</summary>
+        [XmlArray("RemotePlayDevices")]
+        [XmlArrayItem("Device")]
+        public RemotePlay.RemotePlayDeviceData[] RemotePlayDevices { get; set; }
+        public bool ShouldSerializeRemotePlayDevices() => RemotePlayDevices != null && RemotePlayDevices.Length > 0;
+
+        /// <summary>The end of Remote Play's pause in UTC, so it holds through
+        /// a restart. Written only during one.</summary>
+        [XmlElement]
+        public DateTime RemotePlayPausedUntil { get; set; }
+        public bool ShouldSerializeRemotePlayPausedUntil() => RemotePlayPausedUntil != default;
 
         /// <summary>The built-in Test Controller's switch (#600). Off, and
         /// left out of the file, until the user turns it on.</summary>

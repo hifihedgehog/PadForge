@@ -150,7 +150,7 @@ namespace PadForge.Services
             if (_mainVm.Settings.KeyboardScreensEnabled || AnyScreenOverlayUp()
                 || (_keyboardScreens?.AnyShow ?? false)) return true;
             // Web Menus phones.
-            if (_webServer != null) return true;
+            if (WebControllerServed) return true;
             if (_magCalGuid != Guid.Empty) return true;
             // Device overlays with a decision still counting.
             if (!_deviceOverlaysQuiet) return true;

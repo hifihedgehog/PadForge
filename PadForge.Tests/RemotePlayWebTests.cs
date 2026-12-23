@@ -124,7 +124,13 @@ namespace PadForge.Tests
                         Assert.True(file.StatusCode == HttpStatusCode.OK, link + " answered " + (int)file.StatusCode);
                     }
             }
-            foreach (string path in new[] { "/", "/index.html", "/play.html", "//play.html", "/controller.html", "//controller.html", "/custom.html", "/js/custom_client.js", "/api/info", "/api/custom-layouts", "/ws" })
+            // The bare address leads to it.
+            using (var bare = await run.Get("/"))
+            {
+                Assert.Equal(HttpStatusCode.OK, bare.StatusCode);
+                Assert.Equal("/play", bare.RequestMessage.RequestUri.AbsolutePath);
+            }
+            foreach (string path in new[] { "/index.html", "/play.html", "//play.html", "/controller.html", "//controller.html", "/custom.html", "/js/custom_client.js", "/api/info", "/api/custom-layouts", "/ws" })
                 using (var refused = await run.Get(path))
                     Assert.True(refused.StatusCode == HttpStatusCode.NotFound, path + " answered " + (int)refused.StatusCode);
             using (var foreign = await run.Get("/play", r => r.Headers.Host = "evil.example"))
@@ -149,6 +155,7 @@ namespace PadForge.Tests
                 Assert.True(served == (reply.StatusCode == HttpStatusCode.OK), path + " answered " + (int)reply.StatusCode);
             }
             await Serves("/play", false);
+            using (var bare = await run.Get("/")) Assert.Equal("/", bare.RequestMessage.RequestUri.AbsolutePath);
             await Serves("//play.html", false);
             await Serves("//js/play_client.js", false);
             await Serves("/controller.html", true);

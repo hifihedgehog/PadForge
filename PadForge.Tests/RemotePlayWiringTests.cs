@@ -1,0 +1,578 @@
+using System.IO;
+using System.Net;
+using System.Reflection;
+using System.Windows.Threading;
+using System.Xml.Serialization;
+using PadForge.Common.Input;
+using PadForge.Engine;
+using PadForge.Engine.Data;
+using PadForge.Engine.RemoteLink;
+using PadForge.Resources.Strings;
+using PadForge.Services;
+using PadForge.Services.Automation.Web;
+using PadForge.Services.RemotePlay;
+using PadForge.ViewModels;
+using static PadForge.Tests.AnswerFromAnotherDeviceTests;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// Remote Play in the app: its switch and the engine decide whether anyone
+    /// may watch, its page shares the web controller's listener and comes and
+    /// goes without ending the other's connections, and its switch, its
+    /// devices and a pause come back from PadForge.xml.
+    ///
+    /// <para>In the statics' collection: a settings load fills
+    /// <see cref="RemotePlaySessions.Shared"/>, and the gate of PadForge's own
+    /// output asks it.</para>
+    /// </summary>
+    [Collection("SettingsManagerStatics")]
+    public class RemotePlayWiringTests : IDisposable
+    {
+        private readonly SettingsCollection _settings = SettingsManager.UserSettings;
+        private readonly DeviceCollection _devices = SettingsManager.UserDevices;
+        private readonly List<ProfileData> _profiles = SettingsManager.Profiles;
+        private readonly string _active = SettingsManager.ActiveProfileId;
+        private readonly ProfileData _pendingDefault = SettingsManager.PendingDefaultSnapshot;
+        private readonly bool[] _created = SettingsManager.SlotCreated;
+        private readonly bool[] _enabled = SettingsManager.SlotEnabled;
+        private readonly MappingSet[] _sets = SettingsManager.SlotMappingSets;
+        private readonly ControllerDatabaseSection _section = SettingsManager.ControllerDatabase;
+        private readonly RemotePlayDeviceData[] _watchers = RemotePlaySessions.Shared.Store.Save();
+        private readonly List<string> _files = new();
+
+        public void Dispose()
+        {
+            SettingsManager.UserSettings = _settings;
+            SettingsManager.UserDevices = _devices;
+            SettingsManager.Profiles = _profiles;
+            SettingsManager.ActiveProfileId = _active;
+            SettingsManager.PendingDefaultSnapshot = _pendingDefault;
+            SettingsManager.SlotCreated = _created;
+            SettingsManager.SlotEnabled = _enabled;
+            SettingsManager.SlotMappingSets = _sets;
+            SettingsManager.ControllerDatabase = _section;
+            RemotePlaySessions.Shared.On = false;
+            RemotePlaySessions.Shared.Resume();
+            RemotePlaySessions.Shared.Store.Load(_watchers);
+            foreach (string file in _files)
+                try { File.Delete(file); } catch { }
+        }
+
+        // ─────────────────────────────────────────────
+        //  The listener
+        // ─────────────────────────────────────────────
+
+        /// <summary>The switch starts the listener with Remote Play's page
+        /// alone and opens the firewall at the web address's port, and the web
+        /// controller's card stays off. Without the engine nobody may
+        /// ask.</summary>
+        [Fact]
+        public void ItsSwitch_StartsTheListenerForItAlone_WhileTheEngineRuns()
+        {
+            Run(rig =>
+            {
+                rig.Turn(play: true, engine: false);
+                Assert.Empty(rig.Made);
+                Assert.False(rig.Sessions.On);
+                Assert.Empty(rig.Opened);
+
+                rig.Turn(play: false, engine: true);
+                rig.Turn(play: true);
+                Assert.True(rig.Sessions.On);
+                rig.Until(() => rig.Server?.IsRunning == true && rig.Opened.Length == 1);
+                Assert.Equal(ServedPages.Play, rig.Server.Pages);
+                Assert.Same(rig.Sessions, rig.Server.Play.Sessions);
+                Assert.Equal(new[] { Port }, rig.Opened);
+                rig.Pump();
+                Assert.Equal((false, 0, Strings.Instance.Common_Stopped, (string)null),
+                    (rig.Vm.Dashboard.IsWebControllerRunning, rig.Vm.Dashboard.WebControllerClientCount, rig.Vm.Dashboard.WebControllerStatus, rig.Vm.Dashboard.WebControllerUrl));
+
+                // A language change leaves the card as it is.
+                Call(rig.Service, "RefreshServerStatusStrings");
+                Assert.Equal((Strings.Instance.Common_Stopped, (string)null), (rig.Vm.Dashboard.WebControllerStatus, rig.Vm.Dashboard.WebControllerUrl));
+
+                rig.Turn(play: false);
+                Assert.False(rig.Sessions.On);
+                Assert.Null(rig.Server);
+            });
+        }
+
+        /// <summary>While somebody watches, the web controller's switch, which
+        /// a profile carries, comes and goes without a new listener. So does
+        /// Remote Play's beside a connected web controller.</summary>
+        [Fact]
+        public void EitherSwitch_LeavesTheOthersConnectionsAlone()
+        {
+            Run(rig =>
+            {
+                rig.Turn(play: true);
+                rig.Until(() => rig.Server?.IsRunning == true);
+                var server = rig.Server;
+                rig.Watch();
+
+                rig.Turn(controls: true);
+                rig.Until(() => rig.Vm.Dashboard.IsWebControllerRunning);
+                Assert.Equal(ServedPages.Controls | ServedPages.Play, server.Pages);
+                Assert.Equal(server.Url, rig.Vm.Dashboard.WebControllerUrl);
+
+                rig.Turn(controls: false);
+                Assert.Equal(ServedPages.Play, server.Pages);
+                rig.Pump();
+                Assert.Equal((false, Strings.Instance.Common_Stopped, (string)null),
+                    (rig.Vm.Dashboard.IsWebControllerRunning, rig.Vm.Dashboard.WebControllerStatus, rig.Vm.Dashboard.WebControllerUrl));
+                Assert.Same(server, rig.Server);
+                Assert.Equal(RemotePlayState.Allowed, Assert.Single(rig.Sessions.Entries).State);
+                Assert.Single(rig.Opened);
+
+                rig.Turn(controls: true);
+                rig.Until(() => rig.Vm.Dashboard.IsWebControllerRunning);
+                rig.Turn(play: false);
+                Assert.Equal(ServedPages.Controls, server.Pages);
+                rig.Pump();
+                Assert.True(rig.Vm.Dashboard.IsWebControllerRunning);
+                rig.Turn(play: true);
+                Assert.Equal(ServedPages.Controls | ServedPages.Play, server.Pages);
+                rig.Until(() => rig.Opened.Length == 2);
+                Assert.Same(server, Assert.Single(rig.Made));
+            });
+        }
+
+        /// <summary>A switch turned while the listener still starts counts
+        /// once it runs.</summary>
+        [Fact]
+        public void ASwitchTurnedDuringTheStart_CountsOnceTheListenerRuns()
+        {
+            using var starts = new ManualResetEventSlim();
+            Run(rig =>
+            {
+                rig.Lease = () => starts.Wait(TimeSpan.FromSeconds(10));
+                rig.Turn(play: true);
+                rig.Turn(controls: true);
+                Assert.False(rig.Server.IsRunning);
+                starts.Set();
+                rig.Until(() => rig.Vm.Dashboard.IsWebControllerRunning);
+                Assert.Equal(ServedPages.Controls | ServedPages.Play, rig.Server.Pages);
+                Assert.Single(rig.Made);
+            });
+        }
+
+        /// <summary>The web controller's plain address is served with a start
+        /// alone, so a new one follows its switch then. Who came by it is
+        /// stopped when it goes, and by this PC Only, since no page finds its
+        /// picture again. Who came by the main address goes on.</summary>
+        [Fact]
+        public void ThePlainAddress_TakesItsViewersWithIt()
+        {
+            Run(rig =>
+            {
+                var dash = rig.Vm.Dashboard;
+                dash.WebControllerAccessCode = WebControllerAccess.Generate();
+                dash.EnableWebControllerPlainHttp = true;
+                dash.WebControllerPlainHttpPort = Port + 1;
+                rig.Turn(play: true);
+                rig.Until(() => rig.Server?.IsRunning == true);
+                Assert.False(rig.Server.IsPlainServing);
+                rig.Watch();
+
+                rig.Turn(controls: true);
+                rig.Until(() => rig.Server?.IsPlainServing == true && dash.IsWebControllerRunning);
+                Assert.Equal(2, rig.Made.Count);
+                rig.Watch(plain: true);
+                Assert.Equal(2, rig.Sessions.Entries.Count);
+
+                // A new start for another reason ends nobody.
+                Call(rig.Service, "StopWebServer");
+                Call(rig.Service, "StartWebServerIfEnabled");
+                Assert.Equal(2, rig.Sessions.Entries.Count);
+
+                rig.Change(d => d.WebControllerPlainHttpLocalOnly = true, nameof(DashboardViewModel.WebControllerPlainHttpLocalOnly));
+                Assert.Single(rig.Sessions.Entries);
+                rig.Change(d => d.WebControllerPlainHttpLocalOnly = false, nameof(DashboardViewModel.WebControllerPlainHttpLocalOnly));
+                rig.Watch(plain: true);
+                rig.Turn(controls: false);
+                Assert.Single(rig.Sessions.Entries);
+
+                // A new code with no listener there.
+                rig.Turn(controls: true);
+                rig.Watch(plain: true);
+                Call(rig.Service, "StopWebServer");
+                Assert.Equal(2, rig.Sessions.Entries.Count);
+                rig.Change(d => d.WebControllerAccessCode = WebControllerAccess.Generate(), nameof(DashboardViewModel.WebControllerAccessCode));
+                Assert.Single(rig.Sessions.Entries);
+            });
+        }
+
+        /// <summary>Turned off while somebody watches, the listener stays long
+        /// enough for the pages to hear it. Turned on again meanwhile, it stays
+        /// for good.</summary>
+        [Fact]
+        public void TurnedOff_ThePagesHearItBeforeTheListenerGoes()
+        {
+            Run(rig =>
+            {
+                rig.Turn(play: true);
+                rig.Until(() => rig.Server?.IsRunning == true);
+                var server = rig.Server;
+                rig.Watch();
+                rig.Turn(play: false);
+                Assert.False(rig.Sessions.On);
+                Assert.Empty(rig.Sessions.Entries);
+                Assert.True(rig.Server?.IsRunning);
+                rig.Turn(play: true);
+                Thread.Sleep(700);
+                rig.Pump();
+                Assert.Same(server, rig.Server);
+
+                rig.Watch();
+                rig.Turn(play: false);
+                Assert.Same(server, rig.Server);
+                rig.Until(() => rig.Server == null);
+                Assert.False(server.IsRunning);
+            });
+        }
+
+        /// <summary>The answer page (#600) has the listener alone while Remote
+        /// Play is off, gives it up for Remote Play's run, which serves it too,
+        /// and gets it back.</summary>
+        [Fact]
+        public void TheAnswerPage_GivesTheListenerUp_AndGetsItBack()
+        {
+            Run(rig =>
+            {
+                rig.Answers.StartPairing();
+                rig.Service.ApplyAnswerRoute();
+                rig.Until(() => rig.Server?.IsRunning == true);
+                Assert.Equal(ServedPages.None, rig.Server.Pages);
+
+                rig.Turn(play: true);
+                rig.Until(() => rig.Server?.IsRunning == true);
+                Assert.Equal(ServedPages.Play, rig.Server.Pages);
+                Assert.Same(rig.Answers, rig.Server.Answers);
+                // Its state changes nothing while Remote Play runs.
+                rig.Answers.CancelPairing();
+                rig.Service.ApplyAnswerRoute();
+                Assert.Equal(ServedPages.Play, rig.Server.Pages);
+
+                rig.Answers.StartPairing();
+                rig.Turn(play: false);
+                rig.Until(() => rig.Server?.IsRunning == true && rig.Server.Pages == ServedPages.None);
+                Assert.Equal(3, rig.Made.Count);
+            });
+        }
+
+        /// <summary>The engine's stop ends every picture, which has ports of
+        /// its own and would go on without the listener.</summary>
+        [Fact]
+        public void TheEnginesStop_EndsEveryPicture()
+        {
+            Run(rig =>
+            {
+                rig.Turn(play: true);
+                rig.Until(() => rig.Server?.IsRunning == true);
+                rig.Watch();
+                rig.Service.Stop();
+                Assert.False(rig.Sessions.On);
+                Assert.Empty(rig.Sessions.Entries);
+                Assert.Null(rig.Server);
+            });
+        }
+
+        /// <summary>Another program has the port. The web controller's card,
+        /// whose switch is off, says nothing of it, and the listener comes once
+        /// the port is free.</summary>
+        [Fact]
+        public void AHeldPort_IsTriedAgain_AndLeavesTheOtherCardAlone()
+        {
+            Run(rig =>
+            {
+                bool held = true;
+                rig.Refuses = () => held;
+                rig.Service.WebPortProbe = _ => !held;
+                rig.Turn(play: true);
+                rig.Until(() => rig.Server == null && Get<bool>(rig.Service, "_webPortInUse"));
+                Call(rig.Service, "RefreshServerStatusStrings");
+                Assert.Equal(Strings.Instance.Common_Stopped, rig.Vm.Dashboard.WebControllerStatus);
+
+                held = false;
+                Set(rig.Service, "_webFailedMs", Environment.TickCount64 - InputService.PortInUseRetryMs);
+                Call(rig.Service, "RetryWebServerOnPortInUse");
+                rig.Until(() => rig.Server?.IsRunning == true);
+                Assert.Equal(ServedPages.Play, rig.Server.Pages);
+            });
+        }
+
+        /// <summary>A phone that plays with its picture is no phone of the web
+        /// controller: its card does not list it.</summary>
+        [Fact]
+        public void APadOfRemotePlay_IsNotOnTheWebControllersCard()
+        {
+            Run(rig =>
+            {
+                rig.Turn(play: true, controls: true);
+                rig.Until(() => rig.Server?.IsRunning == true);
+                var came = (Action<WebControllerDevice>)typeof(WebControllerServer)
+                    .GetField(nameof(WebControllerServer.DeviceConnected), BindingFlags.Instance | BindingFlags.NonPublic).GetValue(rig.Server);
+                came(new WebControllerDevice("play:p1", "Remote Play: Pixel 9", layoutKey: WebControllerServer.PlayLayout));
+                came(new WebControllerDevice("c1", "Pixel 9", layoutKey: "xbox360"));
+                rig.Pump();
+                Assert.Equal("Pixel 9", Assert.Single(rig.Vm.Dashboard.WebControllerPhones).Name);
+            });
+        }
+
+        /// <summary>Linked PCs are heard from the start of Remote Link on, so
+        /// one that asks while Remote Play is off is told so.</summary>
+        [Fact]
+        public void LinkedPcs_AreHeardBeforeTheLinkStarts()
+        {
+            Run(rig =>
+            {
+                var trust = new PeerTrustStore();
+                using var link = new LinkServer(PeerIdentity.Generate(), trust, _ => true);
+                Call(rig.Service, "HearLinkedPcs", link, trust);
+                Assert.NotNull(link.TalkOpened);
+            });
+            string start = FenceSource.Body(OffLimitsSource.Read("PadForge.App/Services/InputService.cs"), "private void StartRemoteLinkIfEnabled()");
+            int heard = start.IndexOf("HearLinkedPcs(origin, trust);", StringComparison.Ordinal);
+            Assert.InRange(heard, 0, start.IndexOf(".Start(", heard, StringComparison.Ordinal));
+        }
+
+        // ─────────────────────────────────────────────
+        //  What stays
+        // ─────────────────────────────────────────────
+
+        /// <summary>The switch, the devices and a pause come back from
+        /// PadForge.xml, and a file without them names none of
+        /// them.</summary>
+        [Fact]
+        public void TheSwitch_TheDevices_AndThePause_ComeBackFromTheFile()
+        {
+            var play = RemotePlaySessions.Shared;
+            var added = new DateTime(2026, 12, 20, 9, 30, 0, DateTimeKind.Utc);
+            play.Store.Load(null);
+            var (vm, settings) = Arrange();
+            string bare = Saved(settings);
+            Assert.DoesNotContain("RemotePlayDevices", File.ReadAllText(bare));
+            Assert.DoesNotContain("RemotePlayPausedUntil", File.ReadAllText(bare));
+            Assert.False(Read(bare).AppSettings.EnableRemotePlay);
+
+            play.Store.Load(new[]
+            {
+                new RemotePlayDeviceData
+                {
+                    Id = "d1", Name = "Pixel 9", KeyHash = new string('a', 64), Permission = RemotePlayPermission.Never, Added = added,
+                    View = new RemotePlayView { Quality = RemotePlayQuality.Best, Sound = false },
+                },
+                new RemotePlayDeviceData { Id = "d2", Name = "Gaming PC", Peer = "AB12", Added = added, LastWatched = added.AddDays(1) },
+            });
+            play.Pause(TimeSpan.FromHours(4));
+            var until = play.SavedPause;
+            vm.Dashboard.EnableRemotePlay = true;
+            string path = Saved(settings);
+
+            play.Store.Load(null);
+            play.Resume();
+            var (vm2, settings2) = Arrange();
+            settings2.LoadFromFile(path);
+            Assert.True(vm2.Dashboard.EnableRemotePlay);
+            Assert.Equal((until, DateTimeKind.Utc), (play.SavedPause, play.SavedPause.Kind));
+            Assert.Equal(new[] { ("d1", "Pixel 9", (string)null), ("d2", "Gaming PC", "AB12") }, play.Store.Devices.Select(d => (d.Id, d.Name, d.Peer)));
+            var phone = play.Store.Devices[0];
+            Assert.Equal((new string('a', 64), RemotePlayPermission.Never, (DateTimeOffset)added), (phone.KeyHash, phone.Permission, phone.Added));
+            Assert.Equal((RemotePlayQuality.Best, false), (phone.View.Quality, phone.View.Sound));
+            Assert.Equal((DateTimeOffset)added.AddDays(1), play.Store.Devices[1].LastWatched);
+        }
+
+        /// <summary>The address the phones know stays while Remote Play is on:
+        /// a profile that names another port does not move it, at a switch or
+        /// at the start. With Remote Play off the profile's port counts, as it
+        /// always did.</summary>
+        [Theory]
+        [InlineData(true, 18099)]
+        [InlineData(false, 18098)]
+        public void AProfilesPort_DoesNotMoveItsAddress(bool on, int port)
+        {
+            var (vm, settings) = Arrange();
+            vm.Dashboard.EnableRemotePlay = on;
+            vm.Dashboard.WebControllerPort = 18099;
+            var game = new ProfileData { Id = "game", Name = "Game", EnableWebController = true, WebControllerPort = 18098 };
+
+            using (var service = new InputService(vm) { SettingsService = settings })
+                service.ApplyProfile(game);
+            Assert.Equal((true, port), (vm.Dashboard.EnableWebController, vm.Dashboard.WebControllerPort));
+
+            // The profile was in use when PadForge closed.
+            vm.Dashboard.WebControllerPort = 18099;
+            var file = Read(Saved(settings));
+            file.AppSettings.WebControllerPort = 18099;
+            file.AppSettings.ActiveProfileId = "game";
+            file.Profiles = new[] { game };
+            string path = NewFile();
+            using (var writer = File.Create(path)) new XmlSerializer(typeof(SettingsFileData)).Serialize(writer, file);
+            var (vm2, settings2) = Arrange();
+            settings2.LoadFromFile(path);
+            Assert.Equal("game", SettingsManager.ActiveProfileId);
+            Assert.Equal((on, true, port), (vm2.Dashboard.EnableRemotePlay, vm2.Dashboard.EnableWebController, vm2.Dashboard.WebControllerPort));
+        }
+
+        // ─────────────────────────────────────────────
+        //  The card's buttons
+        // ─────────────────────────────────────────────
+
+        /// <summary>A phone's pad can move the pointer and press keys here.
+        /// While one is on this PC, the buttons that answer a question refuse
+        /// PadForge's own clicks and keys, and take the user's.</summary>
+        [Fact]
+        public void APhonesPad_CannotAnswerForItself()
+        {
+            var play = RemotePlaySessions.Shared;
+            string key = WebSecrets.New();
+            ProgramInputGate.InForceSeam = () => false;
+            ProgramInputGate.ExtraInfoSeam = () => PadForge.Engine.Common.InputHookManager.OutputTag;
+            try
+            {
+                play.On = true;
+                play.Ask(new RemotePlayAsk("Pixel 9", "192.168.1.30", key));
+                Assert.True(play.Answer(play.Entries.Single().Id, allow: true, remember: false));
+                Assert.False(ProgramInputGate.RefusesOwnOutputNow());
+                var pad = play.OpenPad(play.Store.Devices.Single().Id, key);
+                Assert.True(ProgramInputGate.RefusesOwnOutputNow());
+                ProgramInputGate.ExtraInfoSeam = () => IntPtr.Zero;
+                Assert.False(ProgramInputGate.RefusesOwnOutputNow());
+                ProgramInputGate.ExtraInfoSeam = () => PadForge.Engine.Common.InputHookManager.OutputTag;
+                play.ClosePad(pad);
+                Assert.False(ProgramInputGate.RefusesOwnOutputNow());
+            }
+            finally
+            {
+                ProgramInputGate.InForceSeam = null;
+                ProgramInputGate.ExtraInfoSeam = null;
+            }
+        }
+
+        // ── Helpers ──
+
+        private const int Port = 18097;
+
+        /// <summary>A service with an engine that does nothing, listeners that
+        /// take every address, and Remote Play's sessions of its own.</summary>
+        private sealed class Rig(Dispatcher dispatcher)
+        {
+            public readonly MainViewModel Vm = new();
+            public InputService Service;
+            public readonly RemotePlaySessions Sessions = new(new RemotePlayStore());
+            public readonly WebAnswer Answers = new() { RowShows = () => true };
+            public readonly List<WebControllerServer> Made = new();
+            /// <summary>Runs before a server binds.</summary>
+            public Action Lease = () => { };
+            /// <summary>Whether another program holds the port.</summary>
+            public Func<bool> Refuses = () => false;
+            private readonly List<int> _opened = new();
+
+            /// <summary>The ports the firewall was opened at.</summary>
+            public int[] Opened { get { lock (_opened) return _opened.ToArray(); } }
+            public void Open(int port) { lock (_opened) _opened.Add(port); }
+
+            public WebControllerServer Server => Get<WebControllerServer>(Service, "_webServer");
+
+            public void Change(Action<DashboardViewModel> change, string property)
+            {
+                change(Vm.Dashboard);
+                Call(Service, "OnDashboardPropertyChanged", Vm.Dashboard, new System.ComponentModel.PropertyChangedEventArgs(property));
+            }
+
+            public void Turn(bool? play = null, bool? controls = null, bool? engine = null)
+            {
+                if (engine is { } runs) Set(Service, "_inputManager", runs ? new InputManager() : null);
+                if (play is { } on) Change(d => d.EnableRemotePlay = on, nameof(DashboardViewModel.EnableRemotePlay));
+                if (controls is { } serve) Change(d => d.EnableWebController = serve, nameof(DashboardViewModel.EnableWebController));
+            }
+
+            /// <summary>A phone the user allowed. Its line stays open.</summary>
+            public void Watch(bool plain = false)
+            {
+                Sessions.Ask(new RemotePlayAsk("Pixel 9", "192.168.1.30", plain ? null : WebSecrets.New(), Pad: plain ? "p1" : null, Plain: plain));
+                Assert.True(Sessions.Answer(Sessions.Entries.Last().Id, allow: true, remember: false));
+            }
+
+            public void Pump() => AnswerFromAnotherDeviceTests.Pump(dispatcher);
+            public void Until(Func<bool> done) => PumpUntil(dispatcher, done);
+        }
+
+        private static void Run(Action<Rig> body) => RunSta(dispatcher =>
+        {
+            var rig = new Rig(dispatcher);
+            using var service = rig.Service = new InputService(rig.Vm)
+            {
+                Answers = rig.Answers, PlaySessions = rig.Sessions, PlayFirewall = rig.Open,
+                WebServerFactory = () =>
+                {
+                    var server = new WebControllerServer(_ => { rig.Lease(); return null; }, () => new Listener(rig.Refuses), plainFirewall: _ => { });
+                    rig.Made.Add(server);
+                    return server;
+                },
+            };
+            rig.Vm.Dashboard.WebControllerPort = Port;
+            rig.Turn(engine: true);
+            try { body(rig); }
+            finally
+            {
+                Call(service, "StopWebServer");
+                Set(service, "_inputManager", null);
+            }
+        });
+
+        /// <summary>Takes every address, or refuses the first one as a held
+        /// port is refused.</summary>
+        private sealed class Listener(Func<bool> refuses) : IWebControllerListener
+        {
+            private readonly IdleListener _idle = new();
+            public bool IsListening => _idle.IsListening;
+            public void Start(string prefix)
+            {
+                if (refuses()) throw new HttpListenerException(183);
+                _idle.Start(prefix);
+            }
+            public void AddPrefix(string prefix) => _idle.AddPrefix(prefix);
+            public HttpListenerContext GetContext() => _idle.GetContext();
+            public void Stop() => _idle.Stop();
+            public void Close() => _idle.Close();
+        }
+
+        private static (MainViewModel Vm, SettingsService Settings) Arrange()
+        {
+            SettingsManager.UserSettings = new SettingsCollection();
+            SettingsManager.UserDevices = new DeviceCollection();
+            SettingsManager.Profiles = new List<ProfileData>();
+            SettingsManager.ActiveProfileId = null;
+            SettingsManager.PendingDefaultSnapshot = null;
+            SettingsManager.SlotCreated = new bool[InputManager.MaxPads];
+            SettingsManager.SlotEnabled = new bool[InputManager.MaxPads];
+            SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+            var vm = new MainViewModel();
+            var settings = new SettingsService(vm);
+            _ = new InputService(vm) { SettingsService = settings };
+            return (vm, settings);
+        }
+
+        private string NewFile()
+        {
+            string path = Path.Combine(Path.GetTempPath(), "PadForgeRemotePlay_" + Guid.NewGuid().ToString("N") + ".xml");
+            _files.Add(path);
+            return path;
+        }
+
+        private string Saved(SettingsService settings)
+        {
+            string path = NewFile();
+            Assert.True(settings.SaveToFile(path));
+            return path;
+        }
+
+        private static SettingsFileData Read(string path)
+        {
+            using var file = File.OpenRead(path);
+            return (SettingsFileData)new XmlSerializer(typeof(SettingsFileData)).Deserialize(file);
+        }
+    }
+}

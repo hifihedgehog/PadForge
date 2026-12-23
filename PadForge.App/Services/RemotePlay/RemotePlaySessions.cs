@@ -314,6 +314,9 @@ namespace PadForge.Services.RemotePlay
         private ITimer _pauseClock;
         private int _lastId;
 
+        /// <summary>The app's own, with the devices of PadForge.xml.</summary>
+        internal static RemotePlaySessions Shared { get; } = new(new RemotePlayStore());
+
         internal RemotePlaySessions(RemotePlayStore store, TimeProvider time = null)
         {
             _store = store ?? throw new ArgumentNullException(nameof(store));
@@ -559,6 +562,10 @@ namespace PadForge.Services.RemotePlay
         {
             lock (_sync) _pads.Remove(pad);
         }
+
+        /// <summary>Whether a device far from this PC has a pad on it
+        /// now.</summary>
+        internal bool AnyPad { get { lock (_sync) return _pads.Count > 0; } }
 
         private void EndPads(Predicate<RemotePlayPad> which)
         {

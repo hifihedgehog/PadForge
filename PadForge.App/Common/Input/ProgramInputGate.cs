@@ -182,13 +182,15 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Whether the message the interface's thread handles now
-        /// is PadForge's own output while a program drives PadForge, or while
+        /// is PadForge's own output while a program drives PadForge, while
         /// a slot's output still carries a program's mark
-        /// (<see cref="MarksKept"/>). The Allow and Don't Allow buttons ignore
-        /// such a click or key.</summary>
+        /// (<see cref="MarksKept"/>), or while a device of Remote Play has a
+        /// pad here. The Allow and Don't Allow buttons ignore such a click or
+        /// key. A phone's pad can move the pointer, and must not answer for
+        /// itself.</summary>
         internal static bool RefusesOwnOutputNow()
         {
-            if (!InForce && !MarksKept) return false;
+            if (!InForce && !MarksKept && !PadForge.Services.RemotePlay.RemotePlaySessions.Shared.AnyPad) return false;
             var seam = ExtraInfoSeam;
             IntPtr extra = seam != null ? seam() : GetMessageExtraInfo();
             return IsOwnOutput(extra);

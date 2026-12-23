@@ -506,5 +506,21 @@ namespace PadForge.Tests
             wait.Until(MediaClock.Now + 20 * MediaClock.Second);
             Assert.True(woken.Elapsed.TotalSeconds < 10);
         }
+
+        /// <summary>A wait ends too for as long as something else is set, such as
+        /// the event a graphics card sets when it has finished.</summary>
+        [Fact]
+        public void AWait_EndsWithAnEventToo()
+        {
+            using var done = new ManualResetEvent(true);
+            using var wait = new MediaWait(done);
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            for (int i = 0; i < 3; i++) wait.Until(MediaClock.Now + 20 * MediaClock.Second);
+            Assert.True(clock.Elapsed.TotalSeconds < 10);
+            done.Reset();
+            long until = MediaClock.Now + 3 * MediaClock.Millisecond;
+            wait.Until(until);
+            Assert.True(MediaClock.Now > until - MediaClock.Millisecond / 10);
+        }
     }
 }

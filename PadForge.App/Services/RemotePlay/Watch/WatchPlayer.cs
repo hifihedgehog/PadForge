@@ -1,0 +1,346 @@
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using PadForge.Common.Input.ScreenColor;
+using PadForge.Engine;
+using PadForge.Engine.RemotePlay.Link;
+using PadForge.Engine.RemotePlay.Media;
+using MediaClock = PadForge.Engine.RemotePlay.Media.MediaClock;
+
+namespace PadForge.Services.RemotePlay.Watch
+{
+    /// <summary>
+    /// The picture of a <see cref="LinkWatch"/> on this PC. It takes the watch's
+    /// pictures and turns its <see cref="LinkWatch.Tick"/>, on a thread of its
+    /// own that also decodes them and shows them in <see cref="Element"/>. The
+    /// interface's thread waits for nothing here but <see cref="Still"/>.
+    ///
+    /// <para>While the window is minimized the other PC is asked to rest. What
+    /// goes on then is the watch's Tick, 20 times a second, which keeps the
+    /// connection.</para>
+    /// </summary>
+    internal sealed class WatchPlayer : IDisposable
+    {
+        /// <summary>Pictures that wait for the decoder. When a lost packet comes
+        /// after all, everything behind it comes with it, 48 pictures at a round
+        /// trip of 400 ms.</summary>
+        internal const int MostWaiting = 64;
+
+        /// <summary>That many failures in a row, a second apart, and there will
+        /// be no picture. A graphics driver is updated in less.</summary>
+        private const int MostFailures = 10;
+
+        private const long Quick = 5 * MediaClock.Millisecond, Slow = 50 * MediaClock.Millisecond;
+
+        private readonly LinkWatch _watch;
+        private readonly WatchHost _host;
+        private readonly WatchDecoder _decoder;
+        private readonly Func<nint, IWatchDisplay> _find;
+        private readonly ManualResetEvent _done = new(false); // the card has done the picture it was given
+        private readonly MediaWait _wait;
+
+        /// <summary>Guards the queue. The watch is never called under it, because
+        /// it hands pictures over under a lock of its own.</summary>
+        private readonly object _gate = new();
+        private readonly Queue<LinkPicture> _waiting = new();
+        private TaskCompletionSource<(uint[] Pixels, int Width, int Height)> _still;
+        private volatile bool _over;
+
+        // The rest belongs to the picture's thread.
+        private LinkWatchState _state;
+        private IWatchDisplay _display;
+        private WatchBeat _beat;
+        private WatchCard _card, _former;
+        private WatchPace _pace;
+        private bool _minimized, _rests, _awake, _busy, _asked, _current, _told, _failed;
+        private long _nextTick, _nextLook, _decoded, _shown;
+        private int _changes, _failures;
+
+        /// <param name="find">Test seam: finds the display that a window is
+        /// on.</param>
+        /// <param name="open">Test seam: what opens the decoders.</param>
+        internal WatchPlayer(LinkWatch watch, Func<nint, IWatchDisplay> find = null, DecoderMaker open = null)
+        {
+            _watch = watch;
+            _find = find ?? (window => new WatchDisplay(window));
+            _decoder = new WatchDecoder(NeedKeyFrame, open);
+            _wait = new MediaWait(_done);
+            _host = new WatchHost(_wait.Wake);
+            watch.PictureReady = OnPicture;
+            new Thread(Run) { IsBackground = true, Name = "Remote Play watch", Priority = ThreadPriority.Highest }.Start();
+        }
+
+        /// <summary>The picture, black where it does not fill the place. It is a
+        /// window of its own, over everything that WPF draws there. So whoever
+        /// has something else to show hides it, and does not collapse it, because
+        /// the next picture is drawn at its size.</summary>
+        internal FrameworkElement Element => _host;
+
+        /// <summary>The first picture is in <see cref="Element"/>, after a start
+        /// or after the watch was in another state than
+        /// <see cref="LinkWatchState.Watching"/>. On the interface's
+        /// thread.</summary>
+        internal event Action Shows;
+
+        /// <summary>This PC cannot decode the picture. It comes once, on the
+        /// interface's thread.</summary>
+        internal event Action Fails;
+
+        /// <summary>The last picture in a small size, for the interface's thread.
+        /// It waits a tenth of a second at most, and is null when there is
+        /// none.</summary>
+        internal BitmapSource Still()
+        {
+            var asked = new TaskCompletionSource<(uint[] Pixels, int Width, int Height)>();
+            Volatile.Write(ref _still, asked);
+            _wait.Wake();
+            if (_over || !asked.Task.Wait(100) || asked.Task.Result.Pixels == null) return null;
+            var (pixels, width, height) = asked.Task.Result;
+            var still = BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgr32, null, pixels, width * 4);
+            still.Freeze();
+            return still;
+        }
+
+        /// <summary>Ends the watch too. It returns at once, and
+        /// <see cref="Element"/> goes a moment later.</summary>
+        public void Dispose()
+        {
+            _over = true;
+            _wait.Wake();
+        }
+
+        // ─────────────────────────────────────────────
+        //  The network's side
+        // ─────────────────────────────────────────────
+
+        private void OnPicture(LinkPicture picture)
+        {
+            lock (_gate)
+            {
+                if (_waiting.Count < MostWaiting && !_over)
+                {
+                    _waiting.Enqueue(picture);
+                    picture = null;
+                }
+            }
+            _wait.Wake();
+            if (picture == null) return;
+            picture.Dispose();
+            _watch.NeedKeyFrame(); // the ones behind it build on it
+        }
+
+        private LinkPicture Next()
+        {
+            lock (_gate) return _waiting.TryDequeue(out var picture) ? picture : null;
+        }
+
+        private int Waiting { get { lock (_gate) return _waiting.Count; } }
+
+        /// <summary>The decoder begins anew. When the other PC was quicker than
+        /// this one's graphics card, its key frame waits here
+        /// already.</summary>
+        private void NeedKeyFrame()
+        {
+            lock (_gate) if (_waiting.Any(p => p.IsKeyFrame)) return;
+            _watch.NeedKeyFrame();
+        }
+
+        // ─────────────────────────────────────────────
+        //  The picture's thread
+        // ─────────────────────────────────────────────
+
+        private void Run()
+        {
+            while (!_over)
+            {
+                try { Turn(); }
+                catch (Exception e)
+                {
+                    SdlDiagLog.WriteLine("REMOTE PLAY watch: " + e);
+                    LetGoOfAll();
+                    _nextLook = MediaClock.Now + MediaClock.Second;
+                    if (++_failures >= MostFailures) Fail();
+                    Thread.Sleep(50);
+                }
+            }
+            _watch.Dispose();
+            DropWaiting();
+            LetGoOfAll();
+            _beat?.Dispose();
+            _host.Dispatcher.InvokeAsync(_host.Dispose); // not before the swap chain has left the window
+            _wait.Dispose();
+            _done.Dispose();
+            SdlDiagLog.WriteLine($"REMOTE PLAY watch: {_shown} pictures shown, {_decoded - _shown} left out");
+        }
+
+        /// <summary>Everything of one device, which works or fails
+        /// together.</summary>
+        private void LetGoOfAll()
+        {
+            if (_busy) _done.WaitOne(1000); // the card is about to set it, and it goes when the player does
+            _busy = false;
+            _decoder.Dispose();
+            LetGo(ref _former);
+            LetGo(ref _card);
+        }
+
+        private static void LetGo(ref WatchCard card)
+        {
+            card?.Dispose();
+            card = null;
+        }
+
+        private void DropWaiting()
+        {
+            while (Next() is { } picture) picture.Dispose();
+        }
+
+        private void Turn()
+        {
+            long now = MediaClock.Now;
+            if (now >= _nextTick)
+            {
+                _nextTick = now + (_state is LinkWatchState.Asking or LinkWatchState.Interrupted
+                    || _state is LinkWatchState.Starting or LinkWatchState.Watching && !_rests ? Quick : Slow);
+                _watch.Tick(now);
+                Follow(_watch.State);
+                if (now >= _nextLook)
+                {
+                    _nextLook = now + Slow;
+                    Look(now);
+                }
+            }
+            bool done = _done.WaitOne(0), plays = _card != null && _card.Window == _host.Window;
+            if (done) _done.Reset();
+            if (plays) Play(done);
+            // The first ones wait half a second for the window and the card. After that the decoder has to begin with a new key frame.
+            else if (Waiting > MostWaiting / 2) DropWaiting();
+            if (Interlocked.Exchange(ref _still, null) is { } asked) asked.TrySetResult((_former ?? _card) is { Shows: true } glass ? glass.Small(480) : default);
+            _wait.Until(plays && !_busy && Waiting > 0 ? 0 : _state == LinkWatchState.Ended ? now + 3600 * MediaClock.Second : _nextTick);
+        }
+
+        /// <summary>Does what a state of the watch asks for.</summary>
+        private void Follow(LinkWatchState state)
+        {
+            if (state != _state)
+            {
+                // Another request has begun, and the other PC does not know yet that nobody looks.
+                if (state == LinkWatchState.Waiting || state == LinkWatchState.Starting && _state != LinkWatchState.Waiting) _rests = false;
+                _state = state;
+                _nextLook = 0;
+            }
+            if (_minimized != _rests && _watch.Say(_minimized ? "{\"type\":\"rest\",\"on\":true}" : "{\"type\":\"rest\",\"on\":false}")) _rests = _minimized;
+            if (state is not (LinkWatchState.Watching or LinkWatchState.Interrupted)) _current = false;
+            if (state != LinkWatchState.Watching) _told = false;
+            else if (_current && !_told)
+            {
+                _told = true;
+                Tell(() => Shows?.Invoke());
+            }
+        }
+
+        private void Tell(Action what) => _host.Dispatcher.BeginInvoke(() => { if (!_over) what(); });
+
+        private void Fail()
+        {
+            if (_failed) return;
+            _failed = true;
+            Tell(() => Fails?.Invoke());
+        }
+
+        /// <summary>Follows the window: to the taskbar, to another display and
+        /// to another graphics card.</summary>
+        private void Look(long now)
+        {
+            const uint Root = 2; // GA_ROOT
+            nint window = _host.Window;
+            bool minimized = window != 0 && IsIconic(GetAncestor(window, Root));
+            if (minimized != _minimized) (_minimized, _nextTick) = (minimized, now); // the other PC hears of it at once
+            bool plays = _state is LinkWatchState.Watching or LinkWatchState.Interrupted;
+            // Nobody may touch this PC while they watch or play with a controller.
+            bool awake = plays && !minimized && !_failed;
+            if (awake != _awake) _display?.StayOn(_awake = awake);
+            if (_card?.Gpu.Ended == true) throw new InvalidOperationException("the driver ended the device");
+            if (minimized || _failed || window == 0 || !plays && _state is not (LinkWatchState.Asking or LinkWatchState.Waiting or LinkWatchState.Starting)) return;
+            if (_card?.Window == window && _display.Holds(window)) return;
+
+            try { _display = _find(window); }
+            catch (ScreenGrabberUnavailable)
+            {
+                _nextLook = now + MediaClock.Second; // no display is on, and nobody sees the picture
+                return;
+            }
+            _beat?.Dispose();
+            _beat = new WatchBeat(_display, _wait.Wake);
+            _asked = false;
+            if (_card?.Window == window && _card.Gpu.Luid == _display.Card) return;
+            var card = new WatchCard(_display.Open(), window);
+            // The last picture stays in the window until the new card has one.
+            if (_card?.Shows == true) (_former, _card) = (_card, null);
+            LetGo(ref _card);
+            if (_former?.Window != window) LetGo(ref _former);
+            _card = card;
+            _pace = default;
+            _busy = false;
+            _decoder.Use(card.Gpu, now);
+        }
+
+        /// <param name="done">The card has finished the picture it was
+        /// given.</param>
+        private void Play(bool done)
+        {
+            int changes = _host.Changes;
+            if (changes != _changes && (_former ?? _card) is { Shows: true } glass)
+            {
+                var (width, height) = _host.Size;
+                glass.Draw(width, height);
+                glass.Present();
+            }
+            _changes = changes;
+            if (done && _busy)
+            {
+                _busy = false;
+                _card.Keep();
+                if (_pace.Ready(MediaClock.Now)) Show();
+            }
+            if (_beat.Take() is not 0 and var at)
+            {
+                _asked = false;
+                if (_pace.Refreshed(at, MediaClock.Now)) Show();
+            }
+            if (!_busy && Next() is { } picture)
+                using (picture)
+                {
+                    if (_decoder.Decode(picture.Data.Span, picture.IsKeyFrame, _card.Coming, MediaClock.Now))
+                    {
+                        _card.Signal(_done);
+                        _busy = true;
+                        _decoded++;
+                    }
+                    else if (_decoder.Failed) Fail();
+                }
+            if (_pace.WantsRefresh && !_asked)
+            {
+                _asked = true;
+                _beat.Ask();
+            }
+        }
+
+        private void Show()
+        {
+            LetGo(ref _former); // a window has one swap chain at a time
+            var (width, height) = _host.Size;
+            _card.Show(width, height);
+            _current = true;
+            _failures = 0;
+            _shown++;
+        }
+
+        [DllImport("user32.dll")]
+        private static extern nint GetAncestor(nint window, uint which);
+
+        [DllImport("user32.dll")]
+        private static extern bool IsIconic(nint window);
+    }
+}

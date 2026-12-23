@@ -12,9 +12,10 @@ public sealed class MediaWait : IDisposable
 {
     private readonly AutoResetEvent _woken = new(false);
     private readonly WaitableTimer _timer = new();
-    private readonly WaitHandle[] _either;
+    private readonly WaitHandle[] _any;
 
-    public MediaWait() => _either = [_woken, _timer];
+    /// <param name="also">Ends a wait too, for as long as it is set.</param>
+    public MediaWait(WaitHandle also = null) => _any = also == null ? [_woken, _timer] : [_woken, _timer, also];
 
     /// <summary>Ends the wait that runs, or the next one.</summary>
     public void Wake()
@@ -29,7 +30,7 @@ public sealed class MediaWait : IDisposable
         long left = time - MediaClock.Now;
         if (left <= 0) return;
         SetWaitableTimer(_timer.SafeWaitHandle, -left, 0, 0, 0, false);
-        WaitHandle.WaitAny(_either, (int)(left / MediaClock.Millisecond) + 20);          // a timer that could not be set ends late, and still ends
+        WaitHandle.WaitAny(_any, (int)(left / MediaClock.Millisecond) + 20);          // a timer that could not be set ends late, and still ends
     }
 
     /// <summary>Returns when somebody wakes it.</summary>

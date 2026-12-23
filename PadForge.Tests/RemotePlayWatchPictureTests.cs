@@ -26,7 +26,7 @@ namespace PadForge.Tests
 
         /// <summary>The colors of the screen's 32 patches: black, white, the
         /// pure ones, and others.</summary>
-        private static readonly uint[] s_colors =
+        internal static readonly uint[] s_colors =
         [
             0x000000, 0xFFFFFF, 0xFF0000, 0x00FF00, 0x0000FF, 0xFFFF00, 0x00FFFF, 0xFF00FF,
             0x808080, 0x400000, 0x004000, 0x000040, 0xC08040, 0x40C080, 0x8040C0, 0xE0E0E0,
@@ -36,7 +36,7 @@ namespace PadForge.Tests
 
         /// <summary>The patches, and under them the picture's number in white
         /// and black blocks.</summary>
-        private const int NumberRows = 32, NumberBits = 8;
+        internal const int NumberRows = 32, NumberBits = 8;
 
         private static uint[] Screen(int width, int height, int number)
         {
@@ -51,7 +51,7 @@ namespace PadForge.Tests
 
         /// <summary>What the other PC sends of so many pictures, the first a key
         /// frame.</summary>
-        private static List<byte[]> Stream(Card card, int width, int height, int pictures)
+        internal static List<byte[]> Stream(Card card, int width, int height, int pictures)
         {
             const int Rate = 20_000_000;
             var sent = new List<byte[]>();
@@ -72,6 +72,12 @@ namespace PadForge.Tests
             Assert.True(Until(() => { lock (sent) return sent.Count == pictures; }), encoder.Fault);
             return sent;
         }
+
+        /// <summary>The number of a picture as a window shows it, in any
+        /// size.</summary>
+        /// <param name="height">How many lines the picture had.</param>
+        internal static int NumberOf(uint[] pixels, int across, int down, int height)
+            => Enumerable.Range(0, NumberBits).Sum(bit => (pixels[(down - NumberRows * down / height / 2) * across + (bit * 2 + 1) * across / (2 * NumberBits)] & 0xFF) > 126 ? 1 << bit : 0);
 
         /// <summary>A picture's number, and how far the color farthest off is
         /// from what was on the made-up screen, of 255.</summary>
@@ -297,6 +303,377 @@ namespace PadForge.Tests
             int given = 0;
             while (!decoder.Decode([1], true, picture, 1)) Assert.InRange(++given, 1, 2 * (WatchDecoder.MostSilent + 1));
             Assert.True(decoder.OnProcessor);
+        }
+
+        // ─────────────────────────────────────────────
+        //  The drawing
+        // ─────────────────────────────────────────────
+
+        /// <summary>A window that is never shown, for a swap chain.</summary>
+        private sealed class Window : IDisposable
+        {
+            private const uint Popup = 0x80000000; // WS_POPUP, without WS_VISIBLE
+
+            public readonly nint Handle = CreateWindowExW(0, "STATIC", null, Popup, 0, 0, 64, 64, 0, 0, 0, 0);
+
+            public void Dispose() => DestroyWindow(Handle);
+
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+            private static extern nint CreateWindowExW(uint extended, string name, string title, uint style, int x, int y, int width, int height, nint parent, nint menu, nint program, nint parameter);
+
+            [DllImport("user32.dll")]
+            [return: MarshalAs(UnmanagedType.Bool)]
+            private static extern bool DestroyWindow(nint window);
+        }
+
+        /// <summary>How far two colors are apart in the channel that differs the
+        /// most, of 255.</summary>
+        internal static int Apart(uint one, uint other)
+            => new[] { 0, 8, 16 }.Max(shift => Math.Abs((int)(one >> shift & 0xFF) - (int)(other >> shift & 0xFF)));
+
+        /// <summary>The patch of the made-up screen that is farthest from its
+        /// color, in a picture of any size.</summary>
+        internal static int Worst(uint[] pixels, int across, (int X, int Y, int Width, int Height) at, int height)
+            => Enumerable.Range(0, s_colors.Length).Max(n =>
+            {
+                int x = at.X + (n % 8 * 2 + 1) * at.Width / 16, y = at.Y + (n / 8 * 2 + 1) * (height - NumberRows) * at.Height / height / 8;
+                return Apart(pixels[y * across + x], s_colors[n]);
+            });
+
+        /// <summary>Has the next picture of a watch show a screen, as if it had
+        /// just been decoded.</summary>
+        private static void Give(Card card, WatchCard watch, uint[] screen, int width, int height)
+        {
+            nint nv12 = card.Texture(width, height, format: StreamGpu.FormatNv12);
+            card.Work.ToNv12(card.Texture(width, height, screen), nv12, width, height);
+            watch.Coming.Fit(watch.Gpu, width, height, PictureColors.Bt709);
+            card.Gpu.Copy(nv12, watch.Coming.Texture);
+            watch.Keep();
+        }
+
+        /// <summary>What is in the window. The display has the picture itself, so
+        /// it is drawn once more, as after a change of the window's
+        /// size.</summary>
+        private static uint[] Shown(Card card, WatchCard watch, int across, int down)
+        {
+            watch.Draw(across, down);
+            return card.Read(watch.Back, across, down);
+        }
+
+        /// <summary>The window has the colors of the other PC's screen in any
+        /// size, larger, smaller, and in another shape, with black beside the
+        /// picture. No new picture has to come for that. The next one may have
+        /// another size.</summary>
+        [Fact]
+        public void AtEverySizeOfTheWindow_ThePictureHasItsColors()
+        {
+            using var card = new Card();
+            using var window = new Window();
+            using var watch = new WatchCard(card.Gpu.Share(), window.Handle);
+            Assert.False(watch.Shows);
+            foreach (var (width, height) in new[] { (640, 360), (362, 642) })
+            {
+                Give(card, watch, Screen(width, height, 0xA5), width, height);
+                watch.Show(width, height);
+                Assert.True(watch.Shows);
+                foreach (var (across, down) in new[] { (width, height), (1000, 500), (400, 700), (250, 140) })
+                {
+                    uint[] got = Shown(card, watch, across, down);
+                    var at = WatchCard.Place(width, height, across, down);
+                    Assert.InRange(Worst(got, across, at, height), 0, 3);
+                    for (int i = 0; i < got.Length; i++)
+                        if (i % across < at.X || i % across >= at.X + at.Width || i / across < at.Y || i / across >= at.Y + at.Height) Assert.Equal(0xFF000000, got[i]);
+                }
+            }
+        }
+
+        /// <summary>A picture is as large as it fits, in the middle. The other PC
+        /// makes it for this window, with even sides, and a window with odd ones
+        /// does not blur it.</summary>
+        [Theory]
+        [InlineData(1920, 1080, 1920, 1080, 0, 0, 1920, 1080)]
+        [InlineData(1918, 1078, 1919, 1079, 0, 0, 1918, 1078)]
+        [InlineData(1280, 720, 1920, 1200, 0, 60, 1920, 1080)]
+        [InlineData(1080, 1920, 1920, 1080, 656, 0, 608, 1080)]
+        [InlineData(256, 128, 100, 100, 0, 25, 100, 50)]
+        public void ThePlace_IsTheMiddle(int width, int height, int across, int down, int x, int y, int right, int bottom)
+            => Assert.Equal((x, y, right, bottom), WatchCard.Place(width, height, across, down));
+
+        /// <summary>NV12 has one color for each four pixels. Where red text ends
+        /// on blue, the edge stays where it was on the other PC, and is as sharp
+        /// as that allows.</summary>
+        [Fact]
+        public void TheEdgeOfAColor_StaysInItsPlace()
+        {
+            const int w = 256, h = 128, Edge = 100;
+            const uint Red = 0xFFFF0000, Blue = 0xFF0000FF;
+            using var card = new Card();
+            using var window = new Window();
+            using var watch = new WatchCard(card.Gpu.Share(), window.Handle);
+            Give(card, watch, Enumerable.Range(0, w * h).Select(i => i % w < Edge ? Red : Blue).ToArray(), w, h);
+            watch.Show(w, h);
+            uint[] row = Shown(card, watch, w, h).Skip(h / 2 * w).Take(w).ToArray();
+            for (int x = 0; x < w; x++)
+                if (x is <= Edge - 2 or >= Edge + 2) Assert.InRange(Apart(row[x], x < Edge ? Red : Blue), 0, 3);
+        }
+
+        /// <summary>The same screen comes out the same, whichever way the other
+        /// PC's encoder writes its colors.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public void EveryWayToWriteColors_IsRead(bool bt601, bool whole)
+        {
+            const int w = 256, h = 128;
+            const uint Staging = 3, ProcessorWrites = 0x10000;
+            var colors = (bt601 ? PictureColors.Bt601 : PictureColors.Bt709) with { Whole = whole };
+            using var card = new Card();
+            using var window = new Window();
+            using var watch = new WatchCard(card.Gpu.Share(), window.Handle);
+            nint planes = card.Gpu.Texture(w, h, StreamGpu.FormatNv12, 0, usage: Staging, access: ProcessorWrites);
+            Assert.Equal(0, card.Gpu.Map(planes, StreamGpu.MapWrite, 0, out var mapped));
+            for (int y = 0; y < h * 3 / 2; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    uint color = s_colors[(y < h ? y : (y - h) * 2) * 4 / h * 8 + x * 8 / w];
+                    double r = (color >> 16) / 255.0, g = (color >> 8 & 0xFF) / 255.0, b = (color & 0xFF) / 255.0;
+                    double light = colors.Red * r + (1 - colors.Red - colors.Blue) * g + colors.Blue * b;
+                    double value = y < h ? (whole ? 255 * light : 16 + 219 * light)
+                        : 128 + (whole ? 255 : 224) * (x % 2 == 0 ? (b - light) / (2 - 2 * colors.Blue) : (r - light) / (2 - 2 * colors.Red));
+                    mapped.Row(y, w)[x] = (byte)Math.Clamp(Math.Round(value), 0, 255);
+                }
+            card.Gpu.Unmap(planes);
+            watch.Coming.Fit(watch.Gpu, w, h, colors);
+            card.Gpu.Copy(planes, watch.Coming.Texture);
+            Marshal.Release(planes);
+            watch.Keep();
+            watch.Show(w, h);
+            uint[] got = Shown(card, watch, w, h);
+            for (int n = 0; n < s_colors.Length; n++) Assert.InRange(Apart(got[(n / 8 * 2 + 1) * h / 8 * w + (n % 8 * 2 + 1) * w / 16], s_colors[n]), 0, 3);
+        }
+
+        /// <summary>The last picture for a background: smaller, in its colors,
+        /// and never larger than it was.</summary>
+        [Fact]
+        public void TheBackground_IsTheLastPicture()
+        {
+            using var card = new Card();
+            using var window = new Window();
+            using var watch = new WatchCard(card.Gpu.Share(), window.Handle);
+            foreach (var (width, height, right, down) in new[] { (640, 360, 480, 270), (256, 128, 256, 128) })
+            {
+                Give(card, watch, Screen(width, height, 1), width, height);
+                watch.Show(100, 100);
+                var small = watch.Small(480);
+                Assert.Equal((right, down), (small.Width, small.Height));
+                Assert.InRange(Worst(small.Pixels, right, (0, 0, right, down), height), 0, 3);
+            }
+        }
+
+        /// <summary>When the window goes to another graphics card's display, or
+        /// the driver was updated, a second swap chain takes the window. Windows
+        /// refuses it while anything is left of the first.</summary>
+        [Fact]
+        public void ANewCard_TakesTheWindowOver()
+        {
+            using var window = new Window();
+            for (int turn = 1; turn <= 3; turn++)
+            {
+                using var gpu = Card.Renderer();
+                using var watch = new WatchCard(gpu.Share(), window.Handle);
+                foreach (var (across, down) in new[] { (300, 200), (200, 300) })
+                {
+                    watch.Coming.Fit(gpu, 256, 128, PictureColors.Bt709);
+                    watch.Keep();
+                    watch.Show(across, down);
+                    Assert.True(watch.Shows);
+                }
+            }
+        }
+
+        /// <summary>The picture's thread hears when the card has finished, and
+        /// does not wait for it.</summary>
+        [Fact]
+        public void TheCard_SaysWhenItIsDone()
+        {
+            using var card = new Card();
+            using var window = new Window();
+            using var watch = new WatchCard(card.Gpu.Share(), window.Handle);
+            using var done = new ManualResetEvent(true);
+            Give(card, watch, Screen(640, 360, 1), 640, 360);
+            watch.Signal(done);
+            Assert.True(done.WaitOne(TimeSpan.FromSeconds(20)));
+        }
+
+        // ─────────────────────────────────────────────
+        //  When a picture is shown
+        // ─────────────────────────────────────────────
+
+        /// <summary>What a display shows of pictures that are ready at these
+        /// times, in milliseconds. It takes what comes up to 0.65 ms before a
+        /// refresh, and the program hears of the refresh 0.1 ms after
+        /// it.</summary>
+        /// <returns>How often a picture was shown for longer than its share, how
+        /// many were left out, and how long each that was shown had to
+        /// wait.</returns>
+        private static (int Repeats, int LeftOut, double[] Waited) Display(double hertz, double[] ready)
+        {
+            const double Takes = 0.65, Late = 0.1;
+            static long Time(double ms) => MediaClock.Second + (long)(ms * MediaClock.Millisecond);
+            double period = 1000 / hertz;
+            var pace = new WatchPace();
+            var went = new Queue<(double At, int Picture)>();
+            var waited = new List<double>();
+            int waiting = 0, on = -1, repeats = 0;
+            for (int next = 0, refresh = 1; next < ready.Length || pace.WantsRefresh || went.Count > 0;)
+            {
+                double at = refresh * period;
+                if (next < ready.Length && ready[next] <= at + Late)
+                {
+                    if (pace.Ready(Time(ready[next]))) went.Enqueue((ready[next], next));
+                    else waiting = next;
+                    next++;
+                    continue;
+                }
+                refresh++;
+                int before = on;
+                while (went.TryPeek(out var one) && one.At <= at - Takes)
+                {
+                    Assert.True(one.Picture > on);
+                    on = went.Dequeue().Picture;
+                }
+                if (on != before) waited.Add(at - ready[on]);
+                else if (on >= 0) repeats++;
+                if (pace.WantsRefresh && pace.Refreshed(Time(at), Time(at + Late))) went.Enqueue((at + Late, waiting));
+            }
+            Assert.Equal(ready.Length - 1, on); // the last one is what a screen that has come to rest looks like
+            return (repeats, ready.Length - waited.Count, [.. waited]);
+        }
+
+        private static double[] Times(double perSecond, double seconds, Func<double> late)
+            => [.. Enumerable.Range(0, (int)(perSecond * seconds)).Select(i => 5 + i * 1000 / perSecond + late())];
+
+        /// <summary>60 pictures a second on a 60 Hz display, and their clocks are
+        /// not the same. One picture is left out, or shown twice, when a whole
+        /// one has piled up or is missing, and none besides.</summary>
+        [Theory]
+        [InlineData(60.06, 1, 9, 11)]
+        [InlineData(59.94, 11, 0, 0)]
+        public void TwoClocks_CostOnePictureNowAndThen(double perSecond, int mostRepeats, int leastLeftOut, int mostLeftOut)
+        {
+            var random = new Random(1);
+            foreach (double jitter in new[] { 0, 1.5 })
+            {
+                var (repeats, leftOut, _) = Display(60.0005, Times(perSecond, 167, () => jitter * random.NextDouble()));
+                Assert.InRange(repeats, 0, mostRepeats);
+                Assert.InRange(leftOut, leastLeftOut, mostLeftOut);
+            }
+        }
+
+        /// <summary>Large pictures take the decoder longer, 26 ms where the usual
+        /// one takes 19. With two clocks that are almost the same, that made one
+        /// picture after another come late for ten minutes. Over 47 minutes it
+        /// costs a few.</summary>
+        [Theory]
+        [InlineData(60.00036)]
+        [InlineData(59.99964)]
+        public void LargePictures_CostAFewInAnHour(double perSecond)
+        {
+            var random = new Random(5);
+            double Decoding()
+            {
+                double normal = Math.Sqrt(-2 * Math.Log(1 - random.NextDouble())) * Math.Cos(2 * Math.PI * random.NextDouble());
+                return 16 + Math.Min(10, Math.Exp(1.16 + 0.40 * normal));
+            }
+            double[] ready = Times(perSecond, 47 * 60, Decoding);
+            for (int i = 1; i < ready.Length; i++) ready[i] = Math.Max(ready[i], ready[i - 1] + 0.3); // one at a time
+            var (repeats, leftOut, _) = Display(60, ready);
+            Assert.InRange(repeats, 0, 6);
+            Assert.InRange(leftOut, 0, 6);
+        }
+
+        /// <summary>The network stood still for 0.8 seconds, and 48 pictures come
+        /// at once. The newest is on the display one refresh after the first of
+        /// them. The delay is one refresh longer from then on, and for ten
+        /// seconds.</summary>
+        [Fact]
+        public void APileBehindAGap_CostsOneRefresh()
+        {
+            const double Refresh = 1000 / 60.0;
+            const int Gap = 600, Pile = 48;
+            double[] ready = Times(60, 60, () => 0);
+            for (int i = Gap; i < Gap + Pile; i++) ready[i] = ready[Gap + Pile] - 8 + (i - Gap) * 0.1;
+            var (repeats, leftOut, waited) = Display(60, ready);
+            Assert.InRange(repeats, Pile - 2, Pile + 1);
+            Assert.InRange(leftOut, Pile - 1, Pile + 1);
+            Assert.All(waited, w => Assert.InRange(w, 0, 2 * Refresh));
+            Assert.All(waited.Take(Gap - 1), w => Assert.InRange(w, 0, Refresh));
+            Assert.All(waited.Skip(Gap + WatchPace.Patience + 5), w => Assert.InRange(w, 0, Refresh));
+        }
+
+        /// <summary>A faster display shows every picture at its next refresh, and
+        /// a slower one the newest at each of its own. The last one waits a
+        /// refresh more when it is one that was to be left out for the next, and
+        /// none comes.</summary>
+        [Theory]
+        [InlineData(60, 144, 0)]
+        [InlineData(60, 75, 0)]
+        [InlineData(24, 60, 0)]
+        [InlineData(60, 30, 900)]
+        [InlineData(120, 60, 1800)]
+        public void EveryDisplay_GetsWhatItCanShow(double perSecond, double hertz, int leftOut)
+        {
+            var random = new Random(2);
+            var (_, left, waited) = Display(hertz, Times(perSecond, 30, () => random.NextDouble()));
+            Assert.InRange(left, leftOut * 0.98, leftOut * 1.02);
+            Assert.InRange(waited[..^1].Max(), 0, 2000 / hertz);
+            Assert.InRange(waited[^1], 0, 3000 / hertz);
+        }
+
+        /// <summary>A display that the test turns.</summary>
+        private sealed class MadeUpDisplay : IWatchDisplay
+        {
+            public readonly SemaphoreSlim Refreshes = new(0);
+            public volatile int Waits;
+            public volatile bool Gone;
+            public bool Holds(nint window) => true;
+            public long Card => 0;
+            public StreamGpu Open() => null;
+            public void WaitForRefresh() { Waits++; Refreshes.Wait(); }
+            public void StayOn(bool on) { }
+            public void Dispose() => Gone = true;
+        }
+
+        /// <summary>The display's refresh is waited for when a picture needs it,
+        /// and never while the other PC's screen stands still. The display is
+        /// given back when the last wait has ended.</summary>
+        [Fact]
+        public void ARefresh_IsWaitedForOnlyWhenAPictureNeedsIt()
+        {
+            var display = new MadeUpDisplay();
+            int came = 0;
+            var beat = new WatchBeat(display, () => Interlocked.Increment(ref came));
+            void Until(Func<bool> done) => Assert.True(SpinWait.SpinUntil(done, TimeSpan.FromSeconds(20)));
+            for (int i = 1; i <= 3; i++)
+            {
+                long before = MediaClock.Now;
+                beat.Ask();
+                Until(() => display.Waits == i);
+                Assert.Equal(0, beat.Take());
+                display.Refreshes.Release();
+                Until(() => Volatile.Read(ref came) == i);
+                Assert.InRange(beat.Take(), before, MediaClock.Now);
+                Assert.Equal(0, beat.Take());
+            }
+            beat.Ask();
+            Until(() => display.Waits == 4);
+            beat.Dispose();
+            Assert.False(display.Gone);
+            display.Refreshes.Release();
+            Until(() => display.Gone);
+            Assert.Equal(4, display.Waits);
         }
     }
 }

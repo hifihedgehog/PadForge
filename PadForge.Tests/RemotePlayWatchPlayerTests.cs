@@ -1,0 +1,603 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Runtime.ExceptionServices;
+using System.Runtime.InteropServices;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Threading;
+using System.Windows;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using PadForge.Engine.RemotePlay.Link;
+using PadForge.Engine.RemotePlay.Media;
+using PadForge.Services.RemotePlay.Picture;
+using PadForge.Services.RemotePlay.Watch;
+using Card = PadForge.Tests.RemotePlayPictureTests.Card;
+using MediaClock = PadForge.Engine.RemotePlay.Media.MediaClock;
+using Screens = PadForge.Tests.RemotePlayWatchPictureTests;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// Another PC's picture from the link to the window of this one. No socket
+    /// lies between the two PCs, the clock is the real one, the window is never
+    /// shown, and its display is made up.
+    /// </summary>
+    public class RemotePlayWatchPlayerTests
+    {
+        private static readonly TimeSpan s_patience = TimeSpan.FromSeconds(20);
+
+        // ─────────────────────────────────────────────
+        //  Two PCs
+        // ─────────────────────────────────────────────
+
+        /// <summary>What lies between them. It brings everything in order on one
+        /// thread, as a receive loop does.</summary>
+        private sealed class Wire : IDisposable
+        {
+            private readonly BlockingCollection<Action> _way = new();
+            public volatile bool Cut;
+
+            public Wire() => new Thread(() => { foreach (var arrive in _way.GetConsumingEnumerable()) arrive(); }) { IsBackground = true }.Start();
+
+            public bool Empty => _way.Count == 0;
+
+            public void Carry(Action arrive)
+            {
+                try { if (!Cut) _way.Add(arrive); }
+                catch (InvalidOperationException) { } // the test is over
+            }
+
+            public void Dispose() => _way.CompleteAdding();
+        }
+
+        private sealed class Pc : ILinkHost
+        {
+            private sealed record End(LinkCarrier Carrier, LinkPacket Received);
+
+            private readonly End[] _streams = new End[256];
+            private readonly Wire _wire;
+            private int _next;
+            public readonly LinkTalks Talks;
+            public Pc Other;
+            public Action<LinkTalk> Opened;
+
+            public Pc(Wire wire) => (_wire, Talks) = (wire, new LinkTalks(this, () => Opened));
+
+            public string PeerFingerprint => "";
+            public byte[] DataKey => new byte[32];
+            public bool IsDirect => true;
+            public long Now => MediaClock.Now;
+            public TimeProvider Timers => TimeProvider.System;
+            public void OnPool(Action call) => ThreadPool.UnsafeQueueUserWorkItem(_ => call(), null);
+            public void SendTalk(byte[] message) => _wire.Carry(() => Other.Talks.Receive(message));
+
+            public bool SendStream(ReadOnlySpan<byte> datagram)
+            {
+                byte[] d = datagram.ToArray();
+                _wire.Carry(() =>
+                {
+                    if (Volatile.Read(ref Other._streams[d[1]]) is { } end && end.Carrier.Open(d, out var packet)) end.Received(packet);
+                });
+                return true;
+            }
+
+            public void OfferPath() { }
+            public int TakeNumber() => Interlocked.Increment(ref _next) & 255;
+            public void Attach(int number, LinkCarrier carrier, LinkPacket received, bool watching) => Volatile.Write(ref _streams[number], new End(carrier, received));
+            public void GiveBack(int number) => Volatile.Write(ref _streams[number], null);
+        }
+
+        /// <summary>The PC that is watched. It allows every request at once and
+        /// sends the pictures the test gives it.</summary>
+        private sealed class OtherPc
+        {
+            private MediaSender _sender;
+            public readonly ConcurrentQueue<string> Heard = new();
+            public volatile bool WantsKey;
+            public volatile int Asks, Reports;
+
+            public OtherPc(Pc pc) => pc.Opened = talk =>
+            {
+                talk.MessageArrived = json =>
+                {
+                    Heard.Enqueue(json);
+                    var message = JsonDocument.Parse(json).RootElement;
+                    switch (message.GetProperty("type").GetString())
+                    {
+                        case "ask": Allow(talk, LinkStreamWish.Read(message).Value.Slot); break;
+                        case "leave": talk.End(); break;
+                    }
+                };
+                talk.Closed = _ => Interlocked.Exchange(ref _sender, null)?.Dispose();
+            };
+
+            private void Allow(LinkTalk talk, int slot)
+            {
+                const int Rate = 100_000_000;
+                Asks++;
+                var stream = talk.OpenStream(slot);
+                var sender = new MediaSender(stream, stream.Plan, new RateControl(Rate, Rate)) { KeyFrameWanted = () => WantsKey = true };
+                stream.RtcpArrived = packet =>
+                {
+                    Reports++;
+                    sender.OnRtcp(packet);
+                };
+                talk.Say(new JsonObject { ["type"] = "allowed", ["stream"] = stream.Terms }.ToJsonString(), () =>
+                {
+                    sender.Start();
+                    WantsKey = true;
+                    Volatile.Write(ref _sender, sender);
+                });
+            }
+
+            /// <summary>True when everything has left.</summary>
+            public bool Idle => Volatile.Read(ref _sender) is not { Waiting: > 0 };
+
+            /// <summary>Sends a picture. False while nobody watches.</summary>
+            public bool Send(byte[] picture)
+            {
+                if (Volatile.Read(ref _sender) is not { } sender) return false;
+                sender.SendVideo(picture, MediaClock.Now);
+                return true;
+            }
+
+            /// <summary>Sends a made-up picture, which <see cref="MadeUpDecoder"/>
+            /// knows, and a key frame when one is wanted. Its number is in the
+            /// last two bytes, none of them 0.</summary>
+            public bool Send(int number)
+            {
+                bool key = WantsKey;
+                byte[] slice = [0, 0, 0, 1, key ? (byte)0x65 : (byte)0x41, .. Enumerable.Repeat((byte)7, 600), (byte)(0x80 | number >> 7), (byte)(0x80 | number & 0x7F)];
+                if (!Send(key ? [0, 0, 0, 1, 0x67, 1, 2, 3, 0, 0, 0, 1, 0x68, 4, .. slice] : slice)) return false;
+                if (key) WantsKey = false;
+                return true;
+            }
+        }
+
+        // ─────────────────────────────────────────────
+        //  This PC
+        // ─────────────────────────────────────────────
+
+        /// <summary>A display that takes a picture every 5 ms.</summary>
+        private sealed class MadeUpDisplay(Func<StreamGpu> open, long card) : IWatchDisplay
+        {
+            public volatile bool Left, On, Gone;
+            public bool Holds(nint window) => !Left;
+            public long Card => card;
+            public StreamGpu Open() => open();
+            public void WaitForRefresh() => Thread.Sleep(5);
+            public void StayOn(bool on) => On = on;
+            public void Dispose() => Gone = true;
+        }
+
+        /// <summary>Knows a made-up picture by its number, and makes a gray one
+        /// of that brightness.</summary>
+        private sealed class MadeUpDecoder(ThisPc pc, StreamGpu gpu) : IPictureDecoder
+        {
+            public const int Width = 64, Height = 32;
+            public volatile bool Gone;
+
+            public bool Decode(ReadOnlySpan<byte> bytes, WatchPicture into)
+            {
+                const uint Staging = 3, ProcessorWrites = 0x10000;
+                pc.MayDecode.Wait();
+                int number = (bytes[^2] & 0x7F) << 7 | bytes[^1] & 0x7F;
+                pc.Decoded.Enqueue((number, bytes[..8].Contains((byte)0x67)));
+                nint planes = gpu.Texture(Width, Height, StreamGpu.FormatNv12, 0, usage: Staging, access: ProcessorWrites);
+                Assert.Equal(0, gpu.Map(planes, StreamGpu.MapWrite, 0, out var mapped));
+                for (int y = 0; y < Height * 3 / 2; y++) mapped.Row(y, Width).Fill((byte)(y < Height ? number : 128));
+                gpu.Unmap(planes);
+                into.Fit(gpu, Width, Height, PictureColors.Bt709 with { Whole = true });
+                gpu.Copy(planes, into.Texture);
+                Marshal.Release(planes);
+                return true;
+            }
+
+            public void Dispose() => Gone = true;
+        }
+
+        /// <summary>This PC: a window that is never shown, with the player in
+        /// it.</summary>
+        private sealed class ThisPc : IDisposable
+        {
+            public const int Popup = unchecked((int)0x80000000); // WS_POPUP, without WS_VISIBLE
+            private readonly Wire _wire = new();
+            public readonly HwndSource Window = new(new HwndSourceParameters("PadForge test") { WindowStyle = Popup, Width = 320, Height = 180 });
+            public readonly ManualResetEventSlim MayDecode = new(true);
+            public readonly ConcurrentQueue<(int Number, bool Key)> Decoded = new();
+            public readonly ConcurrentQueue<MadeUpDisplay> Displays = new();
+            public readonly ConcurrentQueue<MadeUpDecoder> Decoders = new();
+            public readonly ConcurrentQueue<LinkWatchState> States = new();
+            public readonly OtherPc There;
+            public readonly LinkWatch Watch;
+            public readonly WatchPlayer Player;
+            public int Shows, Fails;
+
+            /// <param name="open">Opens a device for a display.</param>
+            /// <param name="card">Names the graphics card of the display that is
+            /// looked for.</param>
+            /// <param name="decoder">Opens a decoder, or null for the made-up
+            /// one.</param>
+            public ThisPc(Func<StreamGpu> open, Func<long> card = null, DecoderMaker decoder = null)
+            {
+                Pc here = new(_wire), there = new(_wire);
+                (here.Other, there.Other) = (there, here);
+                There = new OtherPc(there);
+                Watch = new LinkWatch((out LinkTalks talks) => { talks = here.Talks; return true; }, 320, 180, 60) { StateChanged = States.Enqueue };
+                Player = new WatchPlayer(Watch, _ =>
+                {
+                    var display = new MadeUpDisplay(open, card?.Invoke() ?? 1);
+                    Displays.Enqueue(display);
+                    return display;
+                }, decoder ?? ((gpu, _) =>
+                {
+                    var made = new MadeUpDecoder(this, gpu);
+                    Decoders.Enqueue(made);
+                    return made;
+                }));
+                int thread = Environment.CurrentManagedThreadId;
+                Player.Shows += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Shows++; };
+                Player.Fails += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Fails++; };
+                Window.RootVisual = Player.Element;
+            }
+
+            public MadeUpDisplay Display => Displays.Last();
+
+            public int KeyFrames => Decoded.Count(d => d.Key);
+
+            /// <summary>The number of the picture in the window, or -1.</summary>
+            public int Number()
+            {
+                if (Player.Still() is not { } still) return -1;
+                return (int)(Pixels(still)[0] & 0xFF);
+            }
+
+            /// <summary>Has the other PC send a picture, and waits until it is in
+            /// the window. One that is wanted anew goes again.</summary>
+            public void See(int number)
+            {
+                bool sent = false;
+                Until(() =>
+                {
+                    if (!sent || There.WantsKey) sent = There.Send(number);
+                    return Number() == number;
+                }, $"picture {number} is not in the window");
+            }
+
+            public bool Everything => There.Idle && _wire.Empty;
+
+            public void Network(bool on) => _wire.Cut = !on;
+
+            public void Dispose()
+            {
+                MayDecode.Set();
+                Player.Dispose();
+                nint picture = ((HwndHost)Player.Element).Handle;
+                Until(() => !IsWindow(picture), "the picture's window is still there");
+                Window.Dispose();
+                _wire.Dispose();
+            }
+        }
+
+        private static uint[] Pixels(BitmapSource picture)
+        {
+            var pixels = new uint[picture.PixelWidth * picture.PixelHeight];
+            picture.CopyPixels(pixels, picture.PixelWidth * 4, 0);
+            return pixels;
+        }
+
+        /// <summary>Lets the interface's thread do its work until something is
+        /// true.</summary>
+        private static void Until(Func<bool> done, string what)
+        {
+            for (var clock = Stopwatch.StartNew(); !done(); Thread.Sleep(1))
+            {
+                Assert.True(clock.Elapsed < s_patience, what);
+                Turn();
+            }
+        }
+
+        private static void Turn() => Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+
+        /// <summary>Runs a test on an interface's thread of its own.</summary>
+        private static void OnSta(Action body)
+        {
+            Exception error = null;
+            var thread = new Thread(() =>
+            {
+                try { body(); }
+                catch (Exception e) { error = e; }
+                finally { Dispatcher.CurrentDispatcher.InvokeShutdown(); }
+            });
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            Assert.True(thread.Join(TimeSpan.FromSeconds(120)), "the test did not finish");
+            if (error != null) ExceptionDispatchInfo.Capture(error).Throw();
+        }
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool IsWindow(nint window);
+
+        [DllImport("user32.dll")]
+        private static extern nint GetWindowLongPtrW(nint window, int what);
+
+        [DllImport("user32.dll")]
+        private static extern nint SetWindowLongPtrW(nint window, int what, nint value);
+
+        private const int Style = -16, ExtendedStyle = -20;
+
+        // ─────────────────────────────────────────────
+        //  The picture's place
+        // ─────────────────────────────────────────────
+
+        /// <summary>The picture's window takes no mouse and no focus, and has its
+        /// size in pixels before anybody sees it, because the first picture is
+        /// drawn while PadForge still shows its own words. In a window that is
+        /// written from right to left it is not mirrored.</summary>
+        [Theory]
+        [InlineData(0)]
+        [InlineData(0x00400000)] // WS_EX_LAYOUTRTL
+        public void ThePlaceOfThePicture_IsThereBeforeItIsSeen(int extended) => OnSta(() =>
+        {
+            const long Child = 0x40000000, Disabled = 0x08000000, Visible = 0x10000000;
+            int changed = 0;
+            var host = new WatchHost(() => changed++) { Visibility = Visibility.Hidden };
+            using (var window = new HwndSource(new HwndSourceParameters("PadForge test") { WindowStyle = ThisPc.Popup, ExtendedWindowStyle = extended, Width = 300, Height = 200 }))
+            {
+                window.RootVisual = host;
+                Until(() => host.Size == (300, 200), "the picture's window has no size");
+                Assert.NotEqual(0, host.Window);
+                Assert.Equal(Child | Disabled, GetWindowLongPtrW(host.Window, Style) & (Child | Disabled | Visible));
+                Assert.Equal(0, GetWindowLongPtrW(host.Window, ExtendedStyle));
+                Assert.True(changed > 0);
+
+                int before = host.Changes;
+                host.Height = 100;
+                int lower = (int)Math.Round(100 * VisualTreeHelper.GetDpi(host).DpiScaleY);
+                Until(() => host.Size == (300, lower), "the picture's window keeps its old size");
+                Assert.NotEqual(before, host.Changes);
+
+                nint picture = host.Window;
+                host.Dispose();
+                Assert.Equal(0, host.Window);
+                Assert.False(IsWindow(picture));
+            }
+        });
+
+        // ─────────────────────────────────────────────
+        //  From the link to the window
+        // ─────────────────────────────────────────────
+
+        /// <summary>The whole way with a real stream: the other PC's screen is in
+        /// the window and in its colors, the pictures are never shown in another
+        /// order, and the window is told once.</summary>
+        [Fact]
+        public void AnotherPcsScreen_ComesUpInTheWindow() => OnSta(() =>
+        {
+            const int Width = 640, Height = 360, Pictures = 40;
+            using var card = new Card();
+            var sent = Screens.Stream(card, Width, Height, Pictures);
+            using var pc = new ThisPc(card.Gpu.Share, () => card.Gpu.Luid, (gpu, processor) => new WindowsDecoder(gpu, processor));
+            Assert.Null(pc.Player.Still());
+            Until(() => !pc.Displays.IsEmpty, "the display was not looked for"); // from here on the pictures wait for the decoder
+            int last = 0;
+            foreach (byte[] picture in sent)
+            {
+                Until(() => pc.There.Send(picture), "the other PC was not asked");
+                if (pc.Player.Still() is not { } now) continue;
+                int number = Screens.NumberOf(Pixels(now), 480, 270, Height);
+                Assert.InRange(number, last, Pictures);
+                last = number;
+            }
+            BitmapSource still = null;
+            Until(() => (still = pc.Player.Still()) != null && Screens.NumberOf(Pixels(still), 480, 270, Height) == Pictures, "the last picture is not in the window");
+            Assert.Equal((480, 270), (still.PixelWidth, still.PixelHeight));
+            Assert.InRange(Screens.Worst(Pixels(still), 480, (0, 0, 480, 270), Height), 0, 6);
+            Until(() => pc.Shows > 0, "the window was not told");
+            Assert.Equal((1 + pc.States.Count(s => s == LinkWatchState.Interrupted), 0), (pc.Shows, pc.Fails));
+            Until(() => pc.Display.On, "the display may go off");
+        });
+
+        /// <summary>The other PC is quicker than this one's graphics card. Its
+        /// first pictures wait for the card, and nothing has to be sent
+        /// again.</summary>
+        [Fact]
+        public void PicturesThatComeBeforeTheCard_WaitForIt() => OnSta(() =>
+        {
+            using var card = new Card();
+            using var opens = new ManualResetEventSlim();
+            using var pc = new ThisPc(() =>
+            {
+                opens.Wait(s_patience);
+                return card.Gpu.Share();
+            });
+            int number = 0;
+            Until(() => pc.There.Send(number + 1) && ++number == 5, "the other PC was not asked");
+            Until(() => pc.Everything, "the pictures are still on their way");
+            opens.Set();
+            Until(() => pc.Number() == 5, "the last picture is not in the window");
+            Assert.Equal(new[] { (1, true), (2, false), (3, false), (4, false), (5, false) }, pc.Decoded);
+            Assert.False(pc.There.WantsKey);
+        });
+
+        /// <summary>The network stands still for more than a second, and so does
+        /// the other PC's screen. When it is back, the window is told to show the
+        /// picture again, although no new one comes.</summary>
+        [Fact]
+        public void AfterAGap_TheWindowIsToldAgain() => OnSta(() =>
+        {
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share);
+            pc.See(10);
+            Until(() => pc.Shows > 0, "the window was not told");
+            pc.Network(false);
+            Until(() => pc.States.Contains(LinkWatchState.Interrupted), "nobody noticed");
+            int shows = pc.Shows;
+            pc.Network(true);
+            Until(() =>
+            {
+                if (pc.There.WantsKey) pc.There.Send(10); // when it took so long that it was asked for anew
+                return pc.Shows > shows;
+            }, "the window was not told again");
+            Until(() => pc.Number() == 10, "it is another picture");
+        });
+
+        /// <summary>The decoder stands still while pictures go on coming. Those
+        /// there is room for are decoded in order. After the first that had none,
+        /// nothing is shown before the other PC sends a key frame, because it
+        /// would come out torn.</summary>
+        [Fact]
+        public void PicturesWithoutRoom_LeadToAKeyFrame() => OnSta(() =>
+        {
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share);
+            pc.See(1);
+            int before = pc.Decoded.Count, keys = pc.KeyFrames, number = 1;
+            pc.MayDecode.Reset();
+            while (number <= WatchPlayer.MostWaiting + 20) pc.There.Send(++number);
+            Until(() => pc.Everything, "the pictures are still on their way");
+            pc.MayDecode.Set();
+            Until(() =>
+            {
+                pc.There.Send(++number);
+                return pc.KeyFrames > keys;
+            }, "no key frame was asked for");
+            var decoded = pc.Decoded.ToArray();
+            for (int i = 1; i < decoded.Length; i++) Assert.True(decoded[i].Key || decoded[i].Number == decoded[i - 1].Number + 1);
+            Assert.InRange(decoded.Skip(before).TakeWhile(d => !d.Key).Count(), WatchPlayer.MostWaiting, WatchPlayer.MostWaiting + 1);
+        });
+
+        /// <summary>The window goes to a display of another graphics card. The
+        /// picture stays in it until the new card has a whole one. A display of
+        /// the same card changes nothing about the picture.</summary>
+        [Fact]
+        public void AnotherDisplay_TakesThePictureAlong() => OnSta(() =>
+        {
+            using var card = new Card();
+            long onCard = card.Gpu.Luid;
+            using var pc = new ThisPc(card.Gpu.Share, () => onCard);
+            pc.See(10);
+            int keys = pc.KeyFrames;
+
+            var first = pc.Display;
+            first.Left = true;
+            Until(() => pc.Displays.Count == 2 && first.Gone, "the other display was not looked for");
+            pc.See(11);
+            Assert.Single(pc.Decoders);
+            Assert.Equal(keys, pc.KeyFrames);
+
+            onCard++;
+            pc.Display.Left = true;
+            Until(() => pc.Decoders.Count == 2, "the other card has no decoder");
+            Assert.True(pc.Decoders.First().Gone);
+            Until(() => pc.Number() == 11, "the last picture is gone");
+            pc.See(12);
+            Assert.Equal((12, true), pc.Decoded.Last());
+            Assert.Equal(0, pc.Fails);
+        });
+
+        /// <summary>This PC cannot decode the picture in either way. The window
+        /// hears of it once, and the connection goes on, because the sound
+        /// does.</summary>
+        [Fact]
+        public void APictureThatCannotBeDecoded_IsSaidOnce() => OnSta(() =>
+        {
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share, decoder: (_, _) => throw new InvalidOperationException("none"));
+            int number = 0;
+            Until(() =>
+            {
+                pc.There.Send(++number);
+                return pc.Fails > 0;
+            }, "the window was not told");
+            int reports = pc.There.Reports;
+            Until(() => pc.There.Reports > reports + 3, "the connection does not go on");
+            Assert.Equal((0, 1), (pc.Shows, pc.Fails));
+            Until(() => !pc.Display.On, "the display is kept on for nothing");
+        });
+
+        /// <summary>Nobody sees a minimized window, so the other PC is asked to
+        /// send nothing, and to go on when it is back. The display may go off
+        /// meanwhile.</summary>
+        [Fact]
+        public void AMinimizedWindow_LetsTheOtherPcRest() => OnSta(() =>
+        {
+            const nint Minimized = 0x20000000;
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share);
+            string Rest() => pc.There.Heard.LastOrDefault(m => m.Contains("rest"));
+            pc.See(10);
+            Until(() => pc.Display.On, "the display may go off");
+            Assert.Null(Rest());
+            nint style = GetWindowLongPtrW(pc.Window.Handle, Style);
+            SetWindowLongPtrW(pc.Window.Handle, Style, style | Minimized); // it is not shown, and only its word for it changes
+            Until(() => Rest() == "{\"type\":\"rest\",\"on\":true}" && !pc.Display.On, "the other PC does not rest");
+            // Windows takes that bit back only from a window that it shows. So the picture goes to another one.
+            using var other = new HwndSource(new HwndSourceParameters("PadForge test") { WindowStyle = ThisPc.Popup, Width = 320, Height = 180 });
+            pc.Window.RootVisual = null;
+            other.RootVisual = pc.Player.Element;
+            Until(() => Rest() == "{\"type\":\"rest\",\"on\":false}" && pc.Display.On, "the other PC still rests");
+        });
+
+        /// <summary>The window closes while pictures come. The interface's thread
+        /// waits for nothing, the other PC hears of it, and everything
+        /// goes.</summary>
+        [Fact]
+        public void ClosingWhilePicturesCome_LeavesNothing() => OnSta(() =>
+        {
+            using var card = new Card();
+            bool over = false;
+            Thread sending;
+            nint picture;
+            ThisPc pc;
+            using (pc = new ThisPc(card.Gpu.Share))
+            {
+                pc.See(1);
+                sending = new Thread(() =>
+                {
+                    for (int number = 2; !Volatile.Read(ref over); Thread.Sleep(1)) pc.There.Send(number++);
+                });
+                sending.Start();
+                Until(() => pc.Decoded.Count > 20, "no pictures come");
+                picture = ((HwndHost)pc.Player.Element).Handle;
+            }
+            Volatile.Write(ref over, true);
+            sending.Join();
+            Assert.False(IsWindow(picture));
+            Assert.All(pc.Decoders, d => Assert.True(d.Gone));
+            Until(() => pc.Displays.All(d => d.Gone), "the display is still held");
+            Until(() => pc.There.Heard.Contains("{\"type\":\"leave\"}"), "the other PC was not told");
+            Assert.Null(pc.Player.Still());
+            pc.Player.Dispose(); // a second time, and nothing happens
+        });
+
+        /// <summary>Somebody who watches again and again does not fill the
+        /// graphics card's memory: nothing holds the device after the last
+        /// time.</summary>
+        [Fact]
+        public void ManyTimes_LeaveNothing() => OnSta(() =>
+        {
+            using var card = new Card();
+            int Holders()
+            {
+                card.Gpu.Flush();
+                Marshal.AddRef(card.Gpu.Device);
+                return Marshal.Release(card.Gpu.Device);
+            }
+            int before = 0;
+            for (int time = 1; time <= 12; time++)
+            {
+                using (var pc = new ThisPc(card.Gpu.Share)) pc.See(time);
+                if (time == 2) before = Holders();
+            }
+            Assert.Equal(before, Holders());
+        });
+    }
+}

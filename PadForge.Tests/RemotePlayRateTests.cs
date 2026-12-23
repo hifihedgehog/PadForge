@@ -152,6 +152,50 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>A line of about one megabit carries a small picture, whether
+        /// it lets what is too much wait or throws it away.</summary>
+        [Theory]
+        [InlineData(0.8, 50_000)]
+        [InlineData(1.1, 68_000)]
+        [InlineData(0.7, 6 * 1024)]
+        public void ASlowLine_CarriesASmallPicture(double mbit, int buffer)
+        {
+            foreach (var net in Runs(30, seed => new Net(seed) { Mbit = _ => mbit, TripMs = 20, Buffer = buffer }))
+                Assert.InRange(Net.Share(net.WholeMs, 0.9), 0, 100);
+        }
+
+        /// <summary>A radio link that loses one packet in five is not such a
+        /// line. A lower rate does not help it, so it keeps what it
+        /// has.</summary>
+        [Fact]
+        public void AVeryPoorRadioLink_IsNoSlowLine()
+        {
+            foreach (var net in Runs(30, seed => new Net(seed) { Mbit = _ => 100, TripMs = 20, Loss = _ => 0.2 }))
+                Assert.InRange(net.Rate(10, 30), 0.8, 20.1);
+        }
+
+        /// <summary>The second viewer comes ten seconds after the first one,
+        /// which has the whole line by then. After a minute they share it, and
+        /// little of it is left over.</summary>
+        [Theory]
+        [InlineData(20)]
+        [InlineData(40)]
+        public void TwoViewersOnOneLine_ShareIt(int mbit)
+        {
+            double share = 0, both = 0;
+            for (int seed = 1; seed <= 5; seed++)
+            {
+                var first = new Net(seed, 50_000_000) { Mbit = _ => mbit, TripMs = 4, Buffer = 256 * 1024 };
+                var second = new Net(seed + 100, 50_000_000, beside: first) { From = 10 };
+                first.Run(90);
+                double one = first.Rate(60, 90), other = second.Rate(60, 90);
+                share += Math.Min(one, other) / Math.Max(one, other) / 5;
+                both += (one + other) / 5;
+            }
+            Assert.InRange(share, 0.6, 1);
+            Assert.InRange(both, 0.7 * mbit, mbit);
+        }
+
         /// <summary>A way that is closed gets less and less, until somebody
         /// hears it again.</summary>
         [Fact]
@@ -231,11 +275,12 @@ namespace PadForge.Tests
         }
 
         /// <summary>One network with a viewer at its end, who reports what
-        /// arrived 20 times a second and asks for what is missing.</summary>
+        /// arrived 20 times a second and asks for what is missing. Another one
+        /// can come beside it, behind the same narrow place.</summary>
         internal sealed class Net
         {
             private const long Ms = MediaClock.Millisecond, Second = MediaClock.Second, Interval = Second / 60;
-            private const int Wire = 58, Packet = 1200;
+            private const int Wire = 58, Packet = 1200, Head = 22;
 
             // The network, by second where it changes.
             public Func<double, double> Mbit = _ => 940;
@@ -247,6 +292,8 @@ namespace PadForge.Tests
             /// <summary>How much faster the viewer's clock runs, as a share.</summary>
             public double Drift;
             public int Buffer = 1024 * 1024;
+            /// <summary>The second at which the viewer comes.</summary>
+            public double From;
             // The picture.
             public Func<double, bool> Still = _ => false;
             public bool Sound = true, AtOnce;
@@ -260,27 +307,40 @@ namespace PadForge.Tests
 
             private sealed class Picture { public long Time, Done; public int Left; }
 
-            private readonly PriorityQueue<Action, (long, long)> _events = new();
+            /// <summary>What two viewers share: the time, the PC's own port, and the buffer in front of the narrowest place.</summary>
+            private sealed class Place
+            {
+                public readonly List<Net> Viewers = new();
+                public readonly PriorityQueue<Action, (long, long)> Events = new();
+                public readonly Queue<(long Leaves, int Bytes)> Held = new();
+                public long Now = Second, Order, Nic, Link, BytesHeld;
+            }
+
+            private readonly Place _place;
             private readonly Random _random;
             private readonly RateControl _rate;
             private readonly PacketLine _line;
             private readonly List<Picture> _pictures = new();
-            private readonly Queue<(long Leaves, int Bytes)> _held = new();
             private readonly Dictionary<ushort, long> _arrived = new();
             private readonly byte[] _direct = new byte[Packet];
-            private long _now = Second, _order, _nic, _link, _last, _drive = long.MaxValue, _bytesHeld, _wave;
+            private long _last, _drive = long.MaxValue, _wave;
             private ushort _running, _next;
             private double _seconds;
 
-            public Net(int seed, int most = 20_000_000, int start = 8_000_000)
+            /// <param name="beside">The viewer whose network this one shares. They run together.</param>
+            public Net(int seed, int most = 20_000_000, int start = 8_000_000, Net beside = null)
             {
+                _place = beside?._place ?? new Place();
+                _place.Viewers.Add(this);
+                if (beside != null) (Mbit, Buffer, TripMs) = (beside.Mbit, beside.Buffer, beside.TripMs);
                 _random = new Random(seed);
                 _rate = new RateControl(Most = most, Start = start);
                 _line = new PacketLine(_rate, Packet, (packet, length, _) => Leave(packet, length));
             }
 
-            private double Now => _now / (double)Second - 1;
-            private void At(long time, Action what) => _events.Enqueue(what, (Math.Max(time, _now), _order++));
+            private long Time => _place.Now;
+            private double Now => Time / (double)Second - 1;
+            private void At(long time, Action what) => _place.Events.Enqueue(what, (Math.Max(time, Time), _place.Order++));
 
             /// <summary>The mean rate between two seconds.</summary>
             public double Rate(double from, double to) => _rates.Skip((int)(from * 10)).Take((int)((to - from) * 10)).Average();
@@ -296,54 +356,66 @@ namespace PadForge.Tests
 
             public Net Run(double seconds)
             {
+                foreach (var viewer in _place.Viewers) viewer.Come(seconds);
+                while (_place.Events.TryDequeue(out var what, out var when)) { _place.Now = when.Item1; what(); }
+                foreach (var viewer in _place.Viewers) viewer.Count();
+                return this;
+            }
+
+            private void Come(double seconds)
+            {
                 _seconds = seconds;
-                At(_now, Watch); At(_now, Frame); At(_now + 3 * Ms, Hear); At(_now + 50 * Ms, Report);
-                while (_events.TryDequeue(out var what, out var when)) { _now = when.Item1; what(); }
+                for (int i = 0; i < From * 10; i++) _rates.Add(0);
+                long from = Time + (long)(From * Second);
+                At(from, Watch); At(from, Frame); At(from + 3 * Ms, Hear); At(from + 50 * Ms, Report);
+            }
+
+            private void Count()
+            {
                 long shown = 0;
                 foreach (var p in _pictures)
                 {
-                    if (p.Time < 3 * Second) { shown = Math.Max(shown, p.Done); continue; }
+                    if (p.Time < (From + 3) * Second) { shown = Math.Max(shown, p.Done); continue; }
                     long now = Math.Max(shown, p.Done);
                     WholeMs.Add((now - p.Time) / (double)Ms - TripMs / 2);
                     double gap = (now - shown) / (double)Ms;
                     if (gap > 2000 / 60.0) (Pauses, LongestMs) = (Pauses + 1, Math.Max(LongestMs, gap));
                     shown = now;
                 }
-                return this;
             }
 
             private void Watch()
             {
                 _rates.Add(_rate.Target / 1e6);
-                if (Now < _seconds) At(_now + Second / 10, Watch);
+                if (Now < _seconds) At(Time + Second / 10, Watch);
             }
 
             private void Frame()
             {
                 if (Now >= _seconds) return;
-                At(_now + Interval, Frame);
+                At(Time + Interval, Frame);
                 if (WaveMs > 0) _wave = (long)(-Math.Log(1 - _random.NextDouble()) * WaveMs * Ms);
                 if (Still(Now)) return;
                 if (!AtOnce && _line.Seconds > 1 / 60.0) { Skipped++; return; }
                 double bytes = _rate.Target / 8.0 / 60 * (_pictures.Count == 0 ? 3 : 0.7 + 0.6 * _random.NextDouble());
-                var picture = new Picture { Time = _now, Left = (int)Math.Ceiling(bytes / 1178) };
+                var picture = new Picture { Time = Time, Left = (int)Math.Ceiling(bytes / (Packet - Head)) };
                 _pictures.Add(picture);
-                for (int i = picture.Left; i > 0; i--) Send(_pictures.Count - 1, false);
+                for (int left = (int)Math.Ceiling(bytes); left > 0; left -= Packet - Head) Send(_pictures.Count - 1, Math.Min(left + Head, Packet), false);
             }
 
-            private void Send(int picture, bool again)
+            private void Send(int picture, int length, bool again)
             {
                 var packet = AtOnce ? _direct : _line.Rent();
                 BinaryPrimitives.WriteInt32LittleEndian(packet, picture);
                 packet[4] = (byte)(again ? 1 : 0);
-                if (AtOnce) { Leave(packet, Packet); return; }
-                _line.Add(packet, Packet, null, again);
+                if (AtOnce) { Leave(packet, length); return; }
+                _line.Add(packet, length, null, again);
                 Drive();
             }
 
             private void Drive()
             {
-                long next = _line.Send(_now);
+                long next = _line.Send(Time);
                 if (next >= _drive) return;
                 _drive = next;
                 At(next, () => { _drive = long.MaxValue; Drive(); });
@@ -352,7 +424,7 @@ namespace PadForge.Tests
             private void Hear()
             {
                 if (Now >= _seconds) return;
-                At(_now + 10 * Ms, Hear);
+                At(Time + 10 * Ms, Hear);
                 if (!Sound) return;
                 BinaryPrimitives.WriteInt32LittleEndian(_direct, -1);
                 Leave(_direct, 200);
@@ -365,36 +437,36 @@ namespace PadForge.Tests
             {
                 int index = BinaryPrimitives.ReadInt32LittleEndian(packet), wire = length + Wire;
                 ushort number = _running++;
-                _rate.OnSent(number, length, packet[4] == 1 && index >= 0, _now);
-                _nic = Math.Max(_nic, _now) + wire * 8L * Second / 1_000_000_000;
-                while (_held.TryPeek(out var first) && first.Leaves <= _nic) _bytesHeld -= _held.Dequeue().Bytes;
-                bool fits = _bytesHeld + wire <= Buffer;
+                _rate.OnSent(number, length, packet[4] == 1 && index >= 0, Time);
+                _place.Nic = Math.Max(_place.Nic, Time) + wire * 8L * Second / 1_000_000_000;
+                while (_place.Held.TryPeek(out var first) && first.Leaves <= _place.Nic) _place.BytesHeld -= _place.Held.Dequeue().Bytes;
+                bool fits = _place.BytesHeld + wire <= Buffer;
                 if (fits)
                 {
-                    _link = Math.Max(_link, _nic) + (long)(wire * 8 * Second / (Mbit(Now) * 1e6));
-                    _held.Enqueue((_link, wire));
-                    _bytesHeld += wire;
-                    QueueMs.Add((_link - _nic) / (double)Ms);
+                    _place.Link = Math.Max(_place.Link, _place.Nic) + (long)(wire * 8 * Second / (Mbit(Now) * 1e6));
+                    _place.Held.Enqueue((_place.Link, wire));
+                    _place.BytesHeld += wire;
+                    QueueMs.Add((_place.Link - _place.Nic) / (double)Ms);
                 }
                 else Dropped++;
                 if (!fits || _random.NextDouble() < Loss(Now))
                 {
                     // The viewer sees the gap when the next packet is there, and asks.
-                    if (index >= 0) At(Math.Max(_last, _now) + (long)((TripMs + 1) * Ms), () => Send(index, true));
+                    if (index >= 0) At(Math.Max(_last, Time) + (long)((TripMs + 1) * Ms), () => Send(index, length, true));
                     return;
                 }
-                _last = Math.Max(_last, _link + (long)(TripMs / 2 * Ms) + _wave);
+                _last = Math.Max(_last, _place.Link + (long)(TripMs / 2 * Ms) + _wave);
                 if (Now >= Stop.From && Now < Stop.To) _last = Math.Max(_last, (long)((Stop.To + 1) * Second));
                 At(_last, () =>
                 {
-                    _arrived[number] = _now;
-                    if (index >= 0 && --_pictures[index].Left == 0) _pictures[index].Done = _now;
+                    _arrived[number] = Time;
+                    if (index >= 0 && --_pictures[index].Left == 0) _pictures[index].Done = Time;
                 });
             }
 
             private void Report()
             {
-                if (_now < (_seconds + 2) * Second) At(_now + 50 * Ms, Report);
+                if (Time < (_seconds + 2) * Second) At(Time + 50 * Ms, Report);
                 if (_arrived.Count == 0) return;
                 var list = new List<PacketArrival>();
                 for (int left = _arrived.Count; left > 0; _next++)
@@ -403,7 +475,7 @@ namespace PadForge.Tests
                     if (came) left--;
                     list.Add(new(_next, came, (uint)((long)(time * (1 + Drift)) / 2500 + 1_000_000)));
                 }
-                At(_now + (long)(TripMs / 2 * Ms), () => _rate.OnArrivals(list, _now));
+                At(Time + (long)(TripMs / 2 * Ms), () => _rate.OnArrivals(list, Time));
             }
         }
     }

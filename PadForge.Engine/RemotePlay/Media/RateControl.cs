@@ -19,6 +19,8 @@ public sealed class RateControl
     private const double AgainWindow = 0.25 * MediaClock.Second;
     /// <summary>What the sound takes, and the share of the headers.</summary>
     private const double Sound = 150_000, Headers = 1.05;
+    /// <summary>Nearly every network carries this much. Only a queue, or the loss of most packets, shows one that does not.</summary>
+    private const double Plain = 1_000_000 * Headers + Sound;
     /// <summary>Bytes on the wire around a plain packet: its protection, UDP and IP.</summary>
     internal const int Wrapping = 58;
 
@@ -52,7 +54,8 @@ public sealed class RateControl
 
     /// <param name="most">Bits per second the encoder may use at most.</param>
     /// <param name="start">What it begins with. 8 Mbit/s is right for a home network.</param>
-    public RateControl(int most, int start, int least = 1_000_000)
+    /// <param name="least">What it never goes below: the smallest picture's own need.</param>
+    public RateControl(int most, int start, int least = 300_000)
     {
         _most = most * Headers + Sound;
         _least = Math.Min(least, most) * Headers + Sound;
@@ -101,7 +104,7 @@ public sealed class RateControl
             if (now - _lastSent > MediaClock.Second / 4) _lastFeedback = now;
             _lastSent = now;
             // Nothing heard for a second: the way there or back is closed. Send less until it opens (RFC 8083 4.1).
-            if (_runs && now - _lastFeedback > MediaClock.Second) { _rate = Math.Max(_least, _rate / 2); _lastFeedback = now; }
+            if (_runs && now - _lastFeedback > MediaClock.Second) { _rate = Lowered(Math.Max(_least, _rate / 2)); _lastFeedback = now; }
         }
     }
 
@@ -181,11 +184,12 @@ public sealed class RateControl
             if (!full)
             {
                 // Its losses say little about the rate, so that gives way slowly (pion-interceptor pkg/gcc/loss_based_bwe.go).
-                if (now - _lastLoss > 300 * MediaClock.Millisecond) (_lastLoss, _rate) = (now, Math.Max(_least, _rate * (1 - loss / 2)));
+                if (now - _lastLoss > 300 * MediaClock.Millisecond) (_lastLoss, _rate) = (now, Lowered(Math.Max(_least, _rate * (1 - loss / 2))));
                 return;
             }
         }
         double lower = arrived * Math.Clamp(1 - queue / 400, 0.5, 0.9);
+        if (!full && loss < 0.5) lower = Lowered(lower);
         if (now - _lastFall > 400 * MediaClock.Millisecond)
         {
             // Full again at the same rate: the network is as it was, so wait longer before the next try.
@@ -215,6 +219,9 @@ public sealed class RateControl
         _rate = Math.Clamp(_rate, _least, _most);
     }
 
+    /// <summary>A fall that no queue asked for ends at what nearly every network carries. A radio link that loses much would only get a worse picture below that.</summary>
+    private double Lowered(double to) => Math.Max(to, Math.Min(_rate, Plain));
+
     /// <summary>The rate fell because this share got lost. The packets that leave from now on show whether that helps.</summary>
     private void Try(double loss, long now)
         => (_lossAtFall, _trialFrom, _trialPackets, _trialLost) = (loss, now + 50 * MediaClock.Millisecond, 0, 0);
@@ -238,7 +245,10 @@ public sealed class RateControl
     /// <summary>
     /// The rate goes up while no queue stands: more than twofold in a second
     /// up to what the network carried last, then on after a wait. It goes on
-    /// slowly when the last try found the network as it was before.
+    /// slowly when the last try found the network as it was before. Slowly
+    /// means by the same number of bits for every viewer, so two that share a
+    /// line come to share it evenly (the additive increase of libwebrtc
+    /// modules/remote_bitrate_estimator/aimd_rate_control.cc).
     /// </summary>
     private void Rise(double queue, double sent, double loss, double since, long now)
     {
@@ -253,7 +263,7 @@ public sealed class RateControl
             if (loss <= _lossHere + 0.05)
             {
                 if (_capacity == 0 || _rate < 0.89 * _capacity) _rate *= 1 + since;
-                else if (now >= _tryAgain) _rate *= 1 + (_patience > PatienceLeast ? 0.15 : 1) * since;
+                else if (now >= _tryAgain) _rate += (_patience > PatienceLeast ? Math.Min(_rate, 1_500_000) : _rate) * since;
                 if (_rate > 1.15 * _capacity) _capacity = 0;
             }
         }

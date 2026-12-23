@@ -291,6 +291,9 @@ namespace PadForge.Services.RemotePlay
         /// <summary>How long an address keeps its count of noes.</summary>
         internal static readonly TimeSpan NoLife = TimeSpan.FromHours(1);
 
+        /// <summary>How many stopped pages are remembered.</summary>
+        internal const int MostStopped = 16;
+
         /// <summary>The longest name a page may give its pad, or a linked PC one
         /// of its places.</summary>
         internal const int LongestName = 40;
@@ -301,6 +304,8 @@ namespace PadForge.Services.RemotePlay
         private readonly List<RemotePlaySession> _sessions = new();
         private readonly List<RemotePlayPad> _pads = new();
         private readonly Dictionary<string, Noes> _noes = new(StringComparer.OrdinalIgnoreCase);
+        /// <summary>The tokens of the sessions the user stopped.</summary>
+        private readonly Queue<string> _stopped = new();
         private readonly RemotePlayStore _store;
         private readonly TimeProvider _time;
         private readonly long _made;
@@ -384,6 +389,8 @@ namespace PadForge.Services.RemotePlay
                 string who = WhoIs(ask);
                 var device = _store.Find(ask.Key, ask.Peer);
                 if (!_on) { line = Refuse(RemotePlayEnd.Off); changed = false; }
+                // It was away when the user pressed Stop, and comes back by itself. It has forgotten the token when its user asks again.
+                else if (_stopped.Any(token => Same(ask.Resume, token))) { line = Refuse(RemotePlayEnd.Stopped); changed = false; }
                 else if (Going(ask, who) is { } going)
                 {
                     line = Take(going, ask);
@@ -511,6 +518,13 @@ namespace PadForge.Services.RemotePlay
         /// <summary>There can be no picture for the session this stream belongs
         /// to. One that another stream has replaced ends nothing.</summary>
         internal void End(IRemotePlayStream stream, RemotePlayEnd why) => End(s => ReferenceEquals(s.Stream, stream), why);
+
+        /// <summary>This stream's connection never came up. That ends the
+        /// session of a page somebody looks at. One that rests, or whose line
+        /// dropped, cannot finish a connection and makes another once it is
+        /// back.</summary>
+        internal void Unconnected(IRemotePlayStream stream, RemotePlayEnd why)
+            => End(s => ReferenceEquals(s.Stream, stream) && s.Line is { Resting: false }, why);
 
         // ─────────────────────────────────────────────
         //  Pads
@@ -877,6 +891,11 @@ namespace PadForge.Services.RemotePlay
         {
             _sessions.Remove(session);
             SetClock(session, null);
+            if (why == RemotePlayEnd.Stopped)
+            {
+                _stopped.Enqueue(session.Resume);
+                if (_stopped.Count > MostStopped) _stopped.Dequeue();
+            }
             // The user's no to a device is one to its pad.
             if (why is RemotePlayEnd.Refused or RemotePlayEnd.Stopped or RemotePlayEnd.Blocked) EndPads(p => p.Id == session.Pad);
             session.Stream?.End();

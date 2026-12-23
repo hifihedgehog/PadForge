@@ -305,8 +305,9 @@ namespace PadForge.Tests
 
         /// <summary>By the plain address a page has no key, whatever cookie it
         /// sends, so the card offers no box. A new access code ends the talk and
-        /// the picture, and the page's token brings the picture back by neither
-        /// address.</summary>
+        /// the picture. The page's token brings the picture back by neither
+        /// address: a page that comes with it hears that it was stopped. Asked
+        /// anew it waits on a card.</summary>
         [Fact]
         public async Task ByThePlainAddress_ThePageHasNoKey_AndANewCodeEndsIt()
         {
@@ -337,7 +338,10 @@ namespace PadForge.Tests
             Assert.True(watched.Viewer.Ended);
             using var again = await run.Open("/play/socket");
             await Say(again, JsonSerializer.Serialize(new { type = "ask", name = "Tab", pad = "ptablet", resume = token }));
-            Assert.Equal("waiting", Text(await Hear(again), "type"));
+            Assert.Equal("stopped", Text(await Hear(again), "why"));
+            using var anew = await run.Open("/play/socket");
+            await Say(anew, """{"type":"ask","name":"Tab","pad":"ptablet"}""");
+            Assert.Equal("waiting", Text(await Hear(anew), "type"));
         }
 
         // ─────────────────────────────────────────────

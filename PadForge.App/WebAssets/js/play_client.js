@@ -177,6 +177,7 @@
     // ── Asking ──
     var talk = null, heard = false, tries = 0, retry = null, askedAt = 0, droppedAt = 0;
     var pending = {};        // picked while no line could carry it
+    var told = {};           // picked and told since the PC last said what it has: the line may have been dead already
     var offered = null;      // what the menu offers: the PC's built pads
     var displays = [];       // and its displays
 
@@ -250,10 +251,12 @@
                 if (news.pc) kept.pc = news.pc;
                 try { sessionStorage.setItem(RESUME, news.resume); } catch (e) { }
                 take(news.view);
-                if (Object.keys(pending).length) {
-                    take(pending);
-                    tell({ type: "view", view: pending });
-                    pending = {};
+                for (var name in pending) told[name] = pending[name];
+                pending = {};
+                for (name in told) if (news.view && news.view[name] === told[name]) delete told[name];
+                if (Object.keys(told).length) {
+                    take(told);
+                    tell({ type: "view", view: told });
                 }
                 if (news.pad) { kept.pad = news.pad; openPad(news.pad); }
                 if (news.displays) displays = news.displays;
@@ -329,6 +332,7 @@
         picture.stop();
         starts = 0;
         hangUp();
+        if (reason !== "lost") told = {};      // the line was up, so the PC has it, or another page's pick is newer
         try { sessionStorage.removeItem(RESUME); } catch (e) { }
         if (ENDS_PAD[reason]) closePad();
         show(reason === "left" ? "idle" : "ended", seconds, reason);
@@ -347,7 +351,7 @@
         view[name] = value;
         if (heard) {
             var change = {};
-            change[name] = value;
+            change[name] = told[name] = value;
             tell({ type: "view", view: change });
         } else pending[name] = value;
         keep();
@@ -825,7 +829,8 @@
             if (pad.ws) watchPad(); else dialPad();
             // A phone ends the connection of a page it has put to sleep.
             if (heard && state !== "waiting") { if (Date.now() - leftAt > 5000) { starts = 0; startPicture(); } else picture.seen(); }
-            if (!talk && (state === "asking" || state === "lost")) dial();
+            // Its two minutes start now: nothing was tried while it was hidden.
+            if (!talk && (state === "asking" || state === "lost")) { droppedAt = 0; dial(); }
             stayAwake();
         });
 

@@ -130,18 +130,30 @@ namespace PadForge.Tests
 
         /// <summary>Nothing of the browser's arrives: a firewall holds it back,
         /// or the phone is on another network. After eight seconds the page is
-        /// told so.</summary>
+        /// told so. A phone in a pocket and one whose line dropped do not finish
+        /// their connection either. They offer again when they are back, so
+        /// their sessions stay.</summary>
         [Fact]
         public void APictureThatDoesNotGetThrough_SaysSo()
         {
             var rig = new Rig();
-            using var browser = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
-            var line = rig.Allowed("192.168.1.30");
-            Assert.NotNull(rig.Answer(line, browser.Offer));
-            Assert.True(SpinWait.SpinUntil(() => rig.Sessions.Entries.Count == 0, Soon));
-            Assert.Equal(RemotePlayEnd.Unreachable, End(line));
-            Assert.True(rig.Viewers.Single().Ended);
-            Assert.True(rig.PortIsFree);
+            var browsers = Enumerable.Range(0, 3).Select(_ => new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm)).ToArray();
+            RemotePlayLine Offers(int i, string from)
+            {
+                var line = rig.Allowed(from);
+                Assert.NotNull(rig.Answer(line, browsers[i].Offer));
+                return line;
+            }
+            RemotePlayLine rests = Offers(0, "192.168.1.3"), away = Offers(1, "192.168.1.30"), seen = Offers(2, "192.168.1.130");
+            rig.Sessions.Rest(rests, true);
+            rig.Sessions.Lost(away);
+            Assert.True(SpinWait.SpinUntil(() => rig.Sessions.Entries.Count < 3 && rig.Viewers.All(v => v.Ended), Soon));
+            Assert.Equal(new[] { ("192.168.1.3", RemotePlayState.Allowed), ("192.168.1.30", RemotePlayState.Interrupted) },
+                rig.Sessions.Entries.Select(e => (e.Address, e.State)));
+            Assert.Equal(RemotePlayEnd.Unreachable, End(seen));
+            Assert.Null(End(rests));
+            Assert.True(SpinWait.SpinUntil(() => rig.PortIsFree, Soon));
+            foreach (var browser in browsers) browser.Dispose();
         }
     }
 }

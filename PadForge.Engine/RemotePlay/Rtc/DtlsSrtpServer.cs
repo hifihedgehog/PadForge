@@ -32,12 +32,11 @@ internal sealed class DtlsSrtpServer : DefaultTlsServer
 
     protected override ProtocolVersion[] GetSupportedVersions() => ProtocolVersion.DTLSv12.Only();
 
-    /// <summary>The first is the one RFC 8827 6.5 makes every browser have.</summary>
+    /// <summary>The first is the one RFC 8827 6.5 makes every browser have. A record of either has 8 bytes of nonce and 16 of tag, which <see cref="DtlsPipe"/> counts on.</summary>
     protected override int[] GetSupportedCipherSuites() =>
     [
         CipherSuite.TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,
         CipherSuite.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,
-        CipherSuite.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,
     ];
 
     public override bool RequiresExtendedMasterSecret() => true;

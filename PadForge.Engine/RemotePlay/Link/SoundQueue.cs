@@ -16,6 +16,11 @@ namespace PadForge.Engine.RemotePlay.Link;
 /// a network needs, and brings it down again when the network is quiet. The
 /// step is the one PadForge's Bluetooth sound was tuned to by ear
 /// (AudioPassthroughService.BtMaxTrimFrames).</para>
+///
+/// <para>Only a standstill leaves more than 70 ms to spare in every packet.
+/// Then it takes 490 samples for 480 until that is gone, a third of a semitone
+/// higher for a few seconds, and not half a minute or more of late
+/// sound.</para>
 /// </summary>
 public sealed class SoundQueue
 {
@@ -30,6 +35,9 @@ public sealed class SoundQueue
     private const int Around = 3;
     private const double Spare = 3 * MediaClock.Millisecond, Slack = 1.5 * MediaClock.Millisecond;
     private const int Memory = 30;                                     // seconds
+    /// <summary>So much to spare in all of the last seconds is what a standstill left behind. A Wi-Fi that stands still for 60 ms now and then needs 64.</summary>
+    private const double MuchSpare = 70 * MediaClock.Millisecond;
+    private const int Lately = 3, Hurry = 10;
     /// <summary>Frames the decoder makes up while nothing comes. By then its guess has faded, and silence costs nothing.</summary>
     private const int MostMadeUp = 20;
 
@@ -163,9 +171,16 @@ public sealed class SoundQueue
             Later(-_trim * want / (double)Frame * Sample);
         }
 
-        double least = double.PositiveInfinity;
+        double least = double.PositiveInfinity, lately = double.PositiveInfinity;
         foreach (double early in _least) least = Math.Min(least, early);
+        for (int i = 0; i < Lately; i++) lately = Math.Min(lately, SecondAgo(i));
         if (double.IsInfinity(least) || _waited > 0) _trim = 0;        // a packet that is waited for may be lost, and then nothing is later
+        else if (lately > MuchSpare && !double.IsInfinity(lately))
+        {
+            // The seconds before the standstill had less to spare. They would slow the sound down again.
+            for (int i = Lately; i < Memory; i++) SecondAgo(i) = double.PositiveInfinity;
+            _trim = Hurry;
+        }
         else if (_trim > 0) _trim = least > Spare ? 1 : 0;             // once it trims, it goes all the way
         else if (_trim < 0) _trim = least < Spare ? -1 : 0;
         else _trim = least > Spare + Slack ? 1 : least < Spare - Slack ? -1 : 0;
@@ -176,6 +191,8 @@ public sealed class SoundQueue
         _second = (_second + 1) % Memory;
         _least[_second] = double.PositiveInfinity;
     }
+
+    private ref double SecondAgo(int seconds) => ref _least[(_second + Memory - seconds) % Memory];
 
     /// <summary>Everything that waits now waits this much longer. What was measured before is told in those terms.</summary>
     private void Later(double time)

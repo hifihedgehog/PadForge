@@ -16,7 +16,7 @@ namespace PadForge.Engine.RemotePlay.Rtc;
 /// </summary>
 public sealed class RtcSocket : IDisposable
 {
-    private const int DisableConnectionReset = unchecked((int)0x9800000C);          // SIO_UDP_CONNRESET
+    private const int ConnectionReset = unchecked((int)0x9800000C), NetworkReset = unchecked((int)0x9800000F);      // SIO_UDP_CONNRESET, SIO_UDP_NETRESET
 
     private readonly Socket _socket;
     private readonly ConcurrentDictionary<string, RtcPeer> _byFragment = new();
@@ -34,8 +34,9 @@ public sealed class RtcSocket : IDisposable
         _socket = new Socket(local.AddressFamily, SocketType.Dgram, ProtocolType.Udp);
         try
         {
-            // Without this an unreachable answer to one viewer ends the next receive with an error.
-            _socket.IOControl(DisableConnectionReset, new byte[4], null);
+            // Without these two, a viewer that cannot be reached any more ends the next receive with an error.
+            _socket.IOControl(ConnectionReset, new byte[4], null);
+            _socket.IOControl(NetworkReset, new byte[4], null);
             _socket.SendBufferSize = 1 << 20;                                        // a key frame at once
             _socket.ReceiveBufferSize = 1 << 18;
             _socket.Bind(local);

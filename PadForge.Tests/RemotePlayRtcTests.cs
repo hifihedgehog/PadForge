@@ -451,6 +451,37 @@ namespace PadForge.Tests
             Assert.False(browser.Check(nominate: true));
         }
 
+        /// <summary>A record that is too short to be a protected one is nobody's.
+        /// Anybody who can write from the browser's address can send one, so it
+        /// is dropped, and so is one that stands behind another in its
+        /// datagram.</summary>
+        [Fact]
+        public void AShortRecord_EndsNothing()
+        {
+            using var socket = Socket();
+            using var browser = new Browser(SrtpKeys.AeadAes128Gcm);
+            using var peer = RtcPeer.Make(socket, new DtlsIdentity(), browser.Offer);
+            var ends = new BlockingCollection<RtcEnd>();
+            var heard = new BlockingCollection<byte[]>();
+            var connected = new ManualResetEventSlim();
+            peer.Connected = connected.Set;
+            peer.Closed = ends.Add;
+            peer.RtcpArrived = heard.Add;
+            browser.Take(peer.Answer.Text);
+            browser.Shake();
+            Assert.True(connected.Wait(Soon));
+            static byte[] Record(int type, int length) => [(byte)type, 0xfe, 0xfd, 0, 1, 0, 0, 0, 0, 3, 0xe8, 0, (byte)length, .. new byte[length]];
+            for (int type = 20; type <= 24; type++)
+                foreach (int length in new[] { 0, 8, 23 }) browser.SendRaw(Record(type, length));
+            browser.SendRaw([.. Record(23, 24), .. Record(23, 8)]);
+            Assert.False(ends.TryTake(out var why, 200), $"it ended: {why}");
+            var asks = Hex("81ce0002 00000001 01020304");
+            browser.Say(asks);
+            Assert.Equal(asks, Within(heard));
+            browser.Goodbye();
+            Assert.Equal(RtcEnd.Left, Within(ends));
+        }
+
         /// <summary>The fingerprint in the offer came over the page's own
         /// connection. A handshake with another certificate is somebody
         /// else's.</summary>

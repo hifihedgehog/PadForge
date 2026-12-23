@@ -472,6 +472,50 @@ namespace PadForge.Tests
             Assert.False(rig.Sessions.Stop(1));
         }
 
+        /// <summary>A page whose connection had dropped when the user pressed
+        /// Stop hears of it when it is back, also on a device that is always
+        /// allowed. It does not take over what another page of the same phone
+        /// watches since. Asked anew it is as any other.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void StopReachesAPageThatWasAway(bool always)
+        {
+            var rig = new Rig();
+            var line = rig.Ask(rig.Key);
+            string word = News(line).Resume;
+            rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: always);
+            rig.Sessions.Lost(line);
+            Assert.True(rig.Sessions.Stop(rig.Entry.Id));
+            Ended(rig.Ask(rig.Key, word), RemotePlayEnd.Stopped);
+            Assert.Empty(rig.Sessions.Entries);
+
+            var other = rig.Ask(rig.Key);
+            Assert.Equal(always ? RemotePlayState.Allowed : RemotePlayState.Waiting, News(other).State);
+            if (!always) rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false);
+            while (other.News.TryRead(out _)) { }
+            Ended(rig.Ask(rig.Key, word), RemotePlayEnd.Stopped);
+            Assert.True(Quiet(other));
+            Assert.Equal(RemotePlayState.Allowed, rig.Entry.State);
+        }
+
+        /// <summary>The words of stopped pages are not kept for ever: the last
+        /// sixteen count.</summary>
+        [Fact]
+        public void TheWordsOfStoppedPages_AreFew()
+        {
+            var rig = new Rig();
+            var words = new List<string>();
+            for (int i = 0; i < 17; i++)
+            {
+                var line = rig.Ask(rig.Key);
+                words.Add(News(line).Resume);
+                rig.Sessions.Stop(rig.Entry.Id);
+            }
+            Ended(rig.Ask(rig.Key, words[1]), RemotePlayEnd.Stopped);
+            Assert.Equal(RemotePlayState.Waiting, News(rig.Ask(rig.Key, words[0])).State);
+        }
+
         /// <summary>Stop and Block works on a phone nothing is kept of
         /// yet.</summary>
         [Fact]
@@ -510,7 +554,8 @@ namespace PadForge.Tests
             Assert.True(pad.Ended.IsCancellationRequested);
             Assert.Equal(RemotePlayState.Allowed, rig.Entry.State);
             Assert.True(Quiet(own));
-            Assert.Equal(RemotePlayState.Waiting, News(rig.Ask(resume: token, from: Other, plain: true)).State);
+            Ended(rig.Ask(resume: token, from: Other, plain: true), RemotePlayEnd.Stopped);
+            Assert.Equal(RemotePlayState.Waiting, News(rig.Ask(from: Other, plain: true)).State);
         }
 
         /// <summary>Always, on a card or in the list, answers every card of

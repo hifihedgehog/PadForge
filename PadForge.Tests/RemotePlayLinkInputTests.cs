@@ -67,12 +67,24 @@ namespace PadForge.Tests
             public readonly List<byte[]> Messages = new();
             public readonly List<long> SentAt = new();
             public bool Dead, DeadBack;
+            private List<byte[]> _kept;
             public long Now = 100 * Second;
 
             public Pair(bool allowed = true)
             {
                 Receiver = new PlayInputReceiver { Output = allowed ? Notes : null };
-                Sender = new PlayInputSender(m => { Messages.Add(m.ToArray()); SentAt.Add(Now); if (!Dead) Arrive(m); });
+                Sender = new PlayInputSender(m => { Messages.Add(m.ToArray()); SentAt.Add(Now); if (_kept != null) _kept.Add(m.ToArray()); else if (!Dead) Arrive(m); });
+            }
+
+            /// <summary>A network that stands still keeps what is sent, and hands it over at once when it goes on.</summary>
+            public bool Still
+            {
+                set
+                {
+                    var kept = _kept;
+                    _kept = value ? new() : null;
+                    if (!value) foreach (var m in kept) Arrive(m);
+                }
             }
 
             public void Arrive(ReadOnlySpan<byte> m)
@@ -227,6 +239,58 @@ namespace PadForge.Tests
             Assert.Equal(0, pair.Notes.UpsWithoutADown);
         }
 
+        /// <summary>W is held when the network stands still for longer than a key stays down by itself. Meanwhile the user lets go of W (-),
+        /// presses it (+), or holds on so that it repeats (r). All of that arrives at once. W goes down again only when it still is, or
+        /// when it was pressed again. Otherwise the program would see a key press nobody made.</summary>
+        [Theory]
+        [InlineData("", "W+ W- W+")]
+        [InlineData("-", "W+ W-")]
+        [InlineData("-+", "W+ W- W+")]
+        [InlineData("rr", "W+ W- W+")]
+        [InlineData("rr-", "W+ W-")]
+        [InlineData("-+-", "W+ W- W+ W-")]
+        public void AfterAStandstill_NoKeyIsPressedThatIsUp(string meanwhile, string said)
+        {
+            foreach (int beat in Enumerable.Range(0, 20))              // at any moment of the receiver's clock
+            {
+                var pair = new Pair();
+                pair.Event(KeyDown('W'));
+                pair.Turn((50 + 5 * beat) * Ms);
+                pair.Still = true;
+                pair.Turn(300 * Ms);
+                foreach (char what in meanwhile)
+                {
+                    pair.Event(what == '-' ? KeyUp('W') : KeyDown('W'));
+                    pair.Turn(30 * Ms);
+                }
+                pair.Turn(400 * Ms);
+                Assert.Equal("W+ W-", pair.Notes.Said);
+                pair.Still = false;
+                pair.Turn(Second);
+                Assert.Equal(said, pair.Notes.Said);
+            }
+        }
+
+        /// <summary>The receiver's clock beats between two of the messages that arrive at once. The first says that W is held, and the
+        /// second that it went up.</summary>
+        [Fact]
+        public void ABeatBetweenTwoLateMessages_PressesNothing()
+        {
+            var pair = new Pair();
+            pair.Event(KeyDown('W'));
+            pair.Turn(100 * Ms);
+            pair.Dead = true;
+            pair.Turn(Second);
+            byte[] held = pair.Messages[^1];
+            pair.Event(KeyUp('W'));
+            byte[] up = pair.Messages[^1];
+            pair.Arrive(held);
+            pair.Receiver.Tick(pair.Now);
+            pair.Arrive(up);
+            pair.Receiver.Tick(pair.Now);
+            Assert.Equal("W+ W-", pair.Notes.Said);
+        }
+
         /// <summary>The user holds one key or one button and moves nothing. It stays down for as long as that lasts. Afterward nothing is sent.</summary>
         [Theory]
         [InlineData(false)]
@@ -328,6 +392,7 @@ namespace PadForge.Tests
             pair.Turn(Second);
             pair.Dead = false;
             pair.Event(changed);
+            pair.Turn(200 * Ms);
             pair.Event(changedUp);
             Assert.Equal([down, up, changed, changedUp], pair.Notes.Events.Select(e => e.Input));
             pair.HoldsNothing();
@@ -566,6 +631,7 @@ namespace PadForge.Tests
             // The stream's end lets go as well, once.
             pair.Event(KeyDown('E'));
             pair.Receiver.Close();
+            pair.Receiver.Tick(pair.Now);
             pair.Receiver.Close();
             pair.Event(KeyDown('F'));
             pair.Turn(Second);

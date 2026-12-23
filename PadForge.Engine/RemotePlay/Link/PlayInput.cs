@@ -218,6 +218,8 @@ internal sealed class PlayInputReceiver
 {
     /// <summary>After so long without a message, nothing stays held: the way is gone, and the user cannot let go of a key any more.</summary>
     private const long MostSilent = 500 * MediaClock.Millisecond;
+    /// <summary>What a network kept while it stood still has arrived so long after the first of it.</summary>
+    private const long Settles = 50 * MediaClock.Millisecond;
 
     private readonly object _gate = new();
     private readonly Dictionary<int, PlayInputEvent> _held = new();    // what the other PC holds
@@ -225,7 +227,7 @@ internal sealed class PlayInputReceiver
     private IPlayInputOutput _output;
     private uint _next = 1, _newest;
     private int _x, _y;
-    private long _cameAt;
+    private long _cameAt, _backAt;                                     // the last message, and the first one after a silence
     private bool _closed;
 
     /// <summary>
@@ -258,6 +260,7 @@ internal sealed class PlayInputReceiver
         lock (_gate)
         {
             if (_closed) return false;
+            if (now - _cameAt >= MostSilent) _backAt = now;
             _cameAt = now;
             for (var e = m[PlayInputWire.Head..]; e.Length > 0; e = e[PlayInputWire.EventSize..], n++)
             {
@@ -272,8 +275,6 @@ internal sealed class PlayInputReceiver
                 _newest = number;
                 MoveTo(m[10..]);
             }
-            foreach (var (key, input) in _held)
-                if (_down.Add(key)) Apply(input);                      // it went up in a silence, and is still held
             if (_output == null || events == 0) return false;
             answer[0] = PlayInputWire.Answer;
             answer[1] = 0;
@@ -282,12 +283,21 @@ internal sealed class PlayInputReceiver
         }
     }
 
-    /// <summary>Lets go of everything after half a second of silence.</summary>
+    /// <summary>
+    /// Lets go of everything after half a second of silence. What is still
+    /// held after it goes down again, once everything the network kept has
+    /// arrived: the key may have gone up meanwhile, and nobody pressed it a
+    /// second time.
+    /// </summary>
     public void Tick(long now)
     {
         lock (_gate)
         {
+            if (_closed) return;
             if (now - _cameAt >= MostSilent) LetGo();
+            else if (now - _backAt >= Settles)
+                foreach (var (key, input) in _held)
+                    if (_down.Add(key)) Apply(input);
         }
     }
 
@@ -313,8 +323,10 @@ internal sealed class PlayInputReceiver
                 break;
             case PlayInputKind.KeyDown or PlayInputKind.ButtonDown:
                 // Its repeat may come as another virtual key. The one that is down would stay down beside it.
-                if (_held.TryGetValue(key, out var before) && before.Code != input.Code && _down.Contains(key)) GoesUp(before);
+                bool isDown = _down.Contains(key), again = _held.TryGetValue(key, out var before);
+                if (isDown && before.Code != input.Code) GoesUp(before);
                 _held[key] = input;
+                if (again && !isDown) break;                           // a repeat after a silence says that it is held, and Tick presses it
                 _down.Add(key);
                 Apply(input);                                          // a second one is the key's own repeat
                 break;

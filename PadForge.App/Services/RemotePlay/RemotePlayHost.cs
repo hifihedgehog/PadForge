@@ -139,8 +139,8 @@ namespace PadForge.Services.RemotePlay
                 Close(local);
                 stream.End();
                 // A browser that left or fell silent may come back with another offer.
-                if (why == RtcEnd.Unreachable) _sessions.End(stream, RemotePlayEnd.Unreachable);
-                else if (why == RtcEnd.NotSecured) _sessions.End(stream, RemotePlayEnd.Failed);
+                if (why == RtcEnd.Unreachable) _sessions.Unconnected(stream, RemotePlayEnd.Unreachable);
+                else if (why == RtcEnd.NotSecured) _sessions.Unconnected(stream, RemotePlayEnd.Failed);
             };
             if (_sessions.Show(line, stream)) return peer.Answer.Text;
             stream.End();

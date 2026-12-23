@@ -281,6 +281,25 @@ namespace PadForge.Tests
             Assert.Equal((dropped, empty), (way.Queue.Dropped, way.Queue.Empty));
         }
 
+        /// <summary>A standstill that is too short to drop anything leaves the sound as much later as it was long. Ten seconds after it
+        /// that is mostly gone.</summary>
+        [Theory]
+        [InlineData(100)]
+        [InlineData(150)]
+        [InlineData(500)]
+        public void AfterAStandstill_TheSoundHurries(int standsFor)
+        {
+            var way = new Way { Takes = t => t >= 5000 && t < 5000 + standsFor ? 5000 + standsFor - t : 0.3 };
+            way.Run(6);
+            Assert.InRange(way.Early[^1], 80, 150);
+            int dropped = way.Queue.Dropped, empty = way.Queue.Empty;
+            way.Run(9);
+            Assert.InRange(way.Early[^1], 1, 80);
+            way.Run(60);
+            Assert.InRange(way.Early[^1], 1, 8);
+            Assert.Equal((dropped, empty), (way.Queue.Dropped, way.Queue.Empty));
+        }
+
         /// <summary>The other PC falls silent and sends nothing. After 200 ms this one does nothing for it, and the next sound is heard at once.</summary>
         [Fact]
         public void APause_IsSilence()

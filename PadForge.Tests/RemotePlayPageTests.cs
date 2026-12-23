@@ -152,6 +152,19 @@ namespace PadForge.Tests
             Assert.Equal(last, page.Number("sockets.length"));
         }
 
+        /// <summary>The line of a phone in a pocket drops at once. When the page
+        /// is seen again an hour later, its two minutes begin then.</summary>
+        [Fact]
+        public void APhoneThatWasPutAway_HasItsTwoMinutes()
+        {
+            var page = Playing().Run("hide(true); emit(0, 'close'); advance(3600000); hide(false)");
+            Assert.Equal(("lost", 2), (page.Card.State, page.Number("sockets.length")));
+            page.Run("emit(1, 'close')");
+            Assert.Equal(("lost", "Reconnecting", "The connection to STUDY dropped.", "Cancel"), page.Card);
+            page.Run("advance(500); emit(2, 'open')");
+            Assert.Equal("r1", page.Text("sockets[2].sent[0].resume"));
+        }
+
         /// <summary>A PC that does not answer at all is not called dropped. The
         /// page says so after five seconds, also while its first try still
         /// hangs, and goes on trying.</summary>
@@ -469,6 +482,38 @@ namespace PadForge.Tests
                 page.Json("sockets[0].sent.slice(2).map(function (m) { return m.view; })"));
             var kept = page.Read("JSON.parse(localStorage.getItem('padforge_play')).view");
             Assert.Equal(("fastest", true, 2.5), (kept.GetProperty("quality").GetString(), kept.GetProperty("sound").GetBoolean(), kept.GetProperty("pointer").GetDouble()));
+        }
+
+        /// <summary>What was picked on a line that was dead already, which a
+        /// phone notices late, is told again once the PC says that it has
+        /// something else.</summary>
+        [Theory]
+        [InlineData("balanced", true)]
+        [InlineData("fastest", false)]
+        public void WhatWasPickedOnADeadLine_IsToldAgain(string has, bool again)
+        {
+            var page = Playing().Pick("quality", "fastest");
+            Assert.Equal("fastest", page.Text("sockets[0].sent[sockets[0].sent.length - 1].view.quality"));
+            page.Run("emit(0, 'close'); advance(500); emit(1, 'open')");
+            string allowed = "emit(1, 'message', { type: 'allowed', pc: 'STUDY', resume: 'r1', pad: null, view: { quality: '" + has + "' } })";
+            page.Run(allowed);
+            Assert.Equal("fastest", page.Checked("quality"));
+            Assert.Equal(again ? """[{"type":"view","view":{"quality":"fastest"}}]""" : "[]", page.Json(Views));
+        }
+
+        /// <summary>What the page told on its second line about what is picked.</summary>
+        private const string Views = "sockets[1].sent.filter(function (m) { return m.type === 'view'; })";
+
+        /// <summary>Another page of the same phone took the picture over, and
+        /// the user picked something else there. That is newer than what this
+        /// page told, so it counts when this one plays again.</summary>
+        [Fact]
+        public void WhatAnotherPagePicked_IsNewer()
+        {
+            var page = Playing().Pick("quality", "fastest").Hear("""{"type":"ended","why":"replaced"}""");
+            Assert.Equal("ended", page.Card.State);
+            page.Click("act").Run("emit(1, 'open'); emit(1, 'message', { type: 'allowed', pc: 'STUDY', resume: 'r2', pad: null, view: { quality: 'best' } })");
+            Assert.Equal(("best", "[]"), (page.Checked("quality"), page.Json(Views)));
         }
 
         /// <summary>A phone that does not play as its page opens keeps its pad.

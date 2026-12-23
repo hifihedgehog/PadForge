@@ -130,6 +130,10 @@ namespace PadForge.Services.RemotePlay
         /// was refused at once.</summary>
         internal RemotePlaySession Session { get; init; }
 
+        /// <summary>Nobody looks at the page on this connection now. Changed
+        /// under the lock its sessions change under.</summary>
+        internal bool Resting { get; set; }
+
         /// <summary>Tells the device where its session stands. Called under
         /// the lock its sessions change under.</summary>
         internal void Tell(TimeSpan left = default)
@@ -179,7 +183,8 @@ namespace PadForge.Services.RemotePlay
         /// <summary>The kept device, or null while none is kept.</summary>
         internal string DeviceId { get; set; }
 
-        /// <summary>What names its pad.</summary>
+        /// <summary>What names its pad. Each place at a linked PC has one of
+        /// its own.</summary>
         internal string Pad { get; set; }
 
         /// <summary>A device kept from an earlier answer has its pad while
@@ -424,8 +429,8 @@ namespace PadForge.Services.RemotePlay
         /// <summary>The device stopped, on purpose.</summary>
         internal void Leave(RemotePlayLine line) => End(s => ReferenceEquals(s.Line, line) && line != null, RemotePlayEnd.Left);
 
-        /// <summary>This PC cannot make the picture for a device.</summary>
-        internal void Fail(RemotePlayLine line) => End(s => ReferenceEquals(s.Line, line) && line != null, RemotePlayEnd.Failed);
+        /// <summary>This PC has no picture for a device.</summary>
+        internal void Fail(RemotePlayLine line, RemotePlayEnd why = RemotePlayEnd.Failed) => End(s => ReferenceEquals(s.Line, line) && line != null, why);
 
         /// <summary>A device picked something else for its picture, its sound
         /// or its pad. A kept device keeps it, unless a linked PC does that for
@@ -465,15 +470,23 @@ namespace PadForge.Services.RemotePlay
                 if (!MayWatch(line)) return false;
                 line.Session.Stream?.End();
                 line.Session.Stream = stream;
+                if (line.Resting) stream.Rest(true);
                 stream.See(line.Session.View);
                 return true;
             }
         }
 
-        /// <summary>The device's page was left or is seen again.</summary>
+        /// <summary>The device's page was left or is seen again. A page that is
+        /// left while its card waits, or before its picture is there, starts
+        /// resting.</summary>
         internal void Rest(RemotePlayLine line, bool on)
         {
-            lock (_sync) if (MayWatch(line)) line.Session.Stream?.Rest(on);
+            lock (_sync)
+            {
+                if (line?.Session is not { } session || !ReferenceEquals(session.Line, line)) return;
+                line.Resting = on;
+                session.Stream?.Rest(on);
+            }
         }
 
         /// <summary>There can be no picture for the session this stream belongs
@@ -556,8 +569,8 @@ namespace PadForge.Services.RemotePlay
                 {
                     if (kept != null)
                     {
-                        session.DeviceId = session.Pad = kept.Id;
-                        if (session.Viewer == null) session.View = kept.View.Clone();
+                        session.DeviceId = kept.Id;
+                        if (session.Viewer == null) (session.Pad, session.View) = (kept.Id, kept.View.Clone());
                     }
                     _noes.Remove(address);
                     Start(session, now);
@@ -760,7 +773,7 @@ namespace PadForge.Services.RemotePlay
                 Name = device?.Name ?? WebAnswer.CleanName(ask.Name),
                 Address = ask.Address,
                 DeviceId = device?.Id,
-                Pad = device?.Id ?? (IsMadeName(ask.Pad) ? ask.Pad : WebSecrets.New(9)),
+                Pad = (ask.Viewer == null ? device?.Id : null) ?? (IsMadeName(ask.Pad) ? ask.Pad : ask.Viewer ?? WebSecrets.New(9)),
                 View = ((ask.Viewer == null ? device?.View : null) ?? ask.View ?? new RemotePlayView()).Clone().Normalize(),
                 State = RemotePlayState.Waiting,
                 Resume = WebSecrets.New(),

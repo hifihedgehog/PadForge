@@ -496,8 +496,6 @@ namespace PadForge.Tests
         //  The picture
         // ─────────────────────────────────────────────
 
-        /// <summary>What goes to a device. It writes down what it is
-        /// told.</summary>
         /// <summary>A linked PC with a television and a phone has two places
         /// that watch. Each has a card, a picture and picks of its own, and
         /// that PC keeps the picks. What the user decides holds for the whole
@@ -549,6 +547,24 @@ namespace PadForge.Tests
             Ended(Ask("tv"), RemotePlayEnd.Blocked);
         }
 
+        /// <summary>The pad of a place belongs to its own PC. It keeps the name
+        /// it has there, or the place's, whether or not this PC keeps that PC,
+        /// so two phones behind one PC never share one.</summary>
+        [Fact]
+        public void EachPlaceAtALinkedPc_KeepsItsOwnPad()
+        {
+            var rig = new Rig();
+            RemotePlayLine Ask(string viewer, string pad) => rig.Sessions.Ask(new RemotePlayAsk("Phone", "Living Room", Peer: "AB12", Pad: pad, Viewer: viewer));
+            RemotePlayLine one = Ask("one", "pad1"), two = Ask("two", null), third = Ask("three", "no name/");
+            Assert.Equal(new[] { RemotePlayState.Waiting, RemotePlayState.Waiting, RemotePlayState.Waiting }, rig.Sessions.Entries.Select(e => e.State));
+            for (int i = 0; i < 3; i++) Assert.True(rig.Sessions.Answer(rig.Sessions.Entries[i].Id, true, remember: i == 0));
+            Assert.Equal(("pad1", "two", "three"), (News(one).Pad, News(two).Pad, News(third).Pad));
+            Assert.Single(rig.Store.Devices);
+            // Now that the PC is kept, a place has its own from the start as well.
+            rig.Sessions.StopAll();
+            Assert.Equal(("pad1", "two"), (News(Ask("one", "pad1")).Pad, News(Ask("two", null)).Pad));
+        }
+
         /// <summary>Never on one place's card answers the other's.</summary>
         [Fact]
         public void NeverForOnePlace_IsNeverForItsPc()
@@ -562,6 +578,8 @@ namespace PadForge.Tests
             Assert.Empty(rig.Sessions.Entries);
         }
 
+        /// <summary>What goes to a device. It writes down what it is
+        /// told.</summary>
         private sealed class Stream : IRemotePlayStream
         {
             public readonly List<string> Told = new();
@@ -608,6 +626,27 @@ namespace PadForge.Tests
             Ended(next, RemotePlayEnd.Unreachable);
             Assert.Equal(new[] { "Fastest", "end" }, second.Told);
             Assert.Empty(rig.Sessions.Entries);
+        }
+
+        /// <summary>A page that is left while its card waits is a page nobody
+        /// looks at when the user allows it. Its picture rests from the start,
+        /// and goes on when the page is seen again. The next page has not been
+        /// left.</summary>
+        [Fact]
+        public void APageThatWasLeftWhileItWaits_StartsResting()
+        {
+            var rig = new Rig();
+            var line = rig.Ask(rig.Key);
+            rig.Sessions.Rest(line, true);
+            rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false);
+            Stream first = new(), second = new();
+            Assert.True(rig.Sessions.Show(line, first));
+            rig.Sessions.Rest(line, false);
+            Assert.Equal(new[] { "rest", "Balanced", "go on" }, first.Told);
+            rig.Sessions.Rest(line, true);
+            var next = rig.Ask(rig.Key);
+            Assert.True(rig.Sessions.Show(next, second));
+            Assert.Equal(new[] { "Balanced" }, second.Told);
         }
 
         /// <summary>However a session ends, its picture ends with it, once, and

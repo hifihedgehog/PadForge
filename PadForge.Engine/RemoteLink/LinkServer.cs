@@ -1773,6 +1773,13 @@ namespace PadForge.Engine.RemoteLink
                     .Where(f => !string.IsNullOrEmpty(f)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         }
 
+        /// <summary>The address at which a linked PC is reached now, or null while it is not connected or only a relay carries it.</summary>
+        public IPAddress PeerAddress(string fingerprint)
+        {
+            lock (_lock)
+                return _connections.FirstOrDefault(c => string.Equals(c.PeerFingerprintHex, fingerprint, StringComparison.OrdinalIgnoreCase))?.PeerUdpEndpoint?.Address;
+        }
+
         /// <summary>Sever any live session with a peer (called on revocation). Its
         /// devices go offline and its UDP datagrams stop routing (no session opens them).</summary>
         public void RevokePeer(string fingerprintHex)

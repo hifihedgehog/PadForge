@@ -348,6 +348,7 @@ namespace PadForge.Tests
                 // No listener: a UDP socket that is connected to read this
                 // PC's own address and closed at once.
                 ["PadForge.App/Services/WebControllerServer.cs"] = 1,
+                ["PadForge.Engine/RemotePlay/Rtc/HostAddress.cs"] = 1,
             };
             const string opens = @"\.Bind\s*\(\s*new\s+IPEndPoint\s*\(|new\s+(Socket|TcpListener|UdpClient|HttpListener)\s*\("
                 + @"|\b(Socket|TcpListener|UdpClient|HttpListener)\s+\w+\s*=\s*new\s*\(|TcpListener\.Create\s*\(";

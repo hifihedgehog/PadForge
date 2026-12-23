@@ -83,6 +83,20 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>A browser whose page came from another PC is told the
+        /// address that leads to it. For one of this PC's own addresses that is
+        /// the address itself.</summary>
+        [Fact]
+        public void TheAddressTowardADevice_IsTheOneWindowsAnswersFrom()
+        {
+            Assert.Equal(IPAddress.Loopback, HostAddress.Toward(IPAddress.Loopback));
+            Assert.Equal(IPAddress.Loopback, HostAddress.Toward(IPAddress.Parse("::ffff:127.0.0.1")));
+            Assert.Null(HostAddress.Toward(IPAddress.Parse("0.0.0.0")));
+            foreach (var card in NetworkInterface.GetAllNetworkInterfaces().Where(c => c.OperationalStatus == OperationalStatus.Up))
+                foreach (var own in card.GetIPProperties().UnicastAddresses.Select(a => a.Address).Where(a => a.AddressFamily == AddressFamily.InterNetwork))
+                    Assert.Equal(own, HostAddress.Toward(own));
+        }
+
         // ─────────────────────────────────────────────
         //  Protection
         // ─────────────────────────────────────────────

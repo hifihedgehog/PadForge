@@ -1,0 +1,87 @@
+using System.Net;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+
+namespace PadForge.Services.RemotePlay
+{
+    /// <summary>
+    /// What a device that watches and this PC say to each other, in JSON text.
+    /// A browser's page says it over its socket (<see cref="RemotePlayWeb"/>),
+    /// a linked PC over Remote Link (<see cref="RemotePlayLink"/>).
+    ///
+    /// <para>The device speaks first:
+    /// <c>{type:"ask", name, resume, pad, view}</c>, then
+    /// <c>{type:"view", view}</c> for each change and <c>{type:"leave"}</c> to
+    /// stop. It hears <c>waiting</c>, <c>allowed</c> and <c>ended</c>, each once
+    /// it is so. Once a browser is allowed it makes a WebRTC offer,
+    /// <c>{type:"offer", turn, sdp, width, height, fps}</c>, and hears
+    /// <c>{type:"answer", turn, sdp}</c>. The picture goes past the talk from
+    /// then on. <c>{type:"rest", on}</c> says that nobody looks at the picture,
+    /// or somebody does again. <c>{type:"held", on}</c> tells the device that
+    /// Windows keeps the desktop to itself, or no longer.</para>
+    /// </summary>
+    internal sealed class RemotePlayTalk(RemotePlaySessions sessions, RemotePlayHost host)
+    {
+        /// <summary>One message, or null for what is not a JSON
+        /// object.</summary>
+        internal static JsonElement? Read(ReadOnlyMemory<byte> json)
+        {
+            try
+            {
+                using var message = JsonDocument.Parse(json);
+                return message.RootElement.ValueKind == JsonValueKind.Object ? message.RootElement.Clone() : null;
+            }
+            catch (JsonException) { return null; }
+        }
+
+        internal static string Text(JsonElement message, string name)
+            => message.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
+
+        private static int Whole(JsonElement message, string name)
+            => message.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out int n) ? n : 0;
+
+        /// <summary>The line of a device whose message asks to watch.</summary>
+        internal RemotePlayLine Ask(JsonElement message, string address, string key = null, string peer = null)
+            => sessions.Ask(new RemotePlayAsk(Text(message, "name"), address, key, peer, Text(message, "resume"), Text(message, "pad"),
+                new RemotePlayView().With(message.TryGetProperty("view", out var view) ? view : default), Text(message, "viewer")));
+
+        /// <summary>Does what a device says after that.</summary>
+        /// <param name="local">Where the browser that makes this offer reaches
+        /// the PC for its picture, or null when nothing leads there.</param>
+        internal void Hear(RemotePlayLine line, JsonElement message, Func<JsonElement, IPEndPoint> local)
+        {
+            switch (Text(message, "type"))
+            {
+                case "offer":
+                    if (host.Answer(line, local(message), Text(message, "sdp") ?? "", Whole(message, "width"), Whole(message, "height"), Whole(message, "fps")) is { } sdp)
+                        line.Tell(new RemotePlayAnswer(Whole(message, "turn"), sdp));
+                    break;
+                case "view" when message.TryGetProperty("view", out var view): sessions.Look(line, v => v.With(view)); break;
+                case "rest": sessions.Rest(line, message.TryGetProperty("on", out var on) && on.ValueKind == JsonValueKind.True); break;
+                case "leave": sessions.Leave(line); break;
+            }
+        }
+
+        /// <summary>One news as the device reads it. It calls this PC by its
+        /// name, and offers its displays.</summary>
+        internal JsonObject Words(RemotePlayNews news)
+        {
+            if (news.Answer is { } answer) return new() { ["type"] = "answer", ["turn"] = answer.Turn, ["sdp"] = answer.Sdp };
+            if (news.Held is { } held) return new() { ["type"] = "held", ["on"] = held };
+            int seconds = (int)Math.Ceiling(news.Left.TotalSeconds);
+            if (news.End is { } end)
+            {
+                string why = end.ToString();
+                return new() { ["type"] = "ended", ["why"] = char.ToLowerInvariant(why[0]) + why.Substring(1), ["seconds"] = seconds };
+            }
+            bool allowed = news.State != RemotePlayState.Waiting;
+            return new()
+            {
+                ["type"] = allowed ? "allowed" : "waiting",
+                ["pc"] = Environment.MachineName, ["seconds"] = seconds, ["resume"] = news.Resume, ["pad"] = news.Pad,
+                ["view"] = JsonSerializer.SerializeToNode(news.View.ForPage()),
+                ["displays"] = allowed ? JsonSerializer.SerializeToNode(host.Displays().Select(d => new { id = d.Id, width = d.Width, height = d.Height, main = d.Main })) : null,
+            };
+        }
+    }
+}

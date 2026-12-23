@@ -70,7 +70,10 @@ namespace PadForge.Services.RemotePlay
         {
             Sessions = sessions ?? throw new ArgumentNullException(nameof(sessions));
             Host = host ?? new RemotePlayHost(sessions);
+            _words = new RemotePlayTalk(Sessions, Host);
         }
+
+        private readonly RemotePlayTalk _words;
 
         internal RemotePlaySessions Sessions { get; }
         internal RemotePlayHost Host { get; }
@@ -136,20 +139,10 @@ namespace PadForge.Services.RemotePlay
         //  The page's socket
         // ─────────────────────────────────────────────
 
-        /// <summary>
-        /// One page's talk, from its request to watch to the end of it. The
-        /// page speaks first:
-        /// <c>{type:"ask", name, resume, pad, view}</c>, then
-        /// <c>{type:"view", view}</c> for each change and <c>{type:"leave"}</c>
-        /// to stop. It hears <c>waiting</c>, <c>allowed</c> and
-        /// <c>ended</c>, each once it is so, and once, when it may have a pad,
-        /// the <c>choices</c> its menu offers. Once it is allowed it makes a
-        /// WebRTC offer, <c>{type:"offer", turn, sdp, width, height, fps}</c>,
-        /// and hears <c>{type:"answer", turn, sdp}</c>. The picture goes past
-        /// this socket from then on. <c>{type:"rest", on}</c> says that the
-        /// page is hidden, or seen again. <c>{type:"held", on}</c> tells it
-        /// that Windows keeps the desktop to itself, or no longer.
-        /// </summary>
+        /// <summary>One page's talk, from its request to watch to the end of
+        /// it. Beside the words of <see cref="RemotePlayTalk"/> the page hears
+        /// once, when it may have a pad, the <c>choices</c> its menu
+        /// offers.</summary>
         /// <param name="local">The address the page came in on, with the port
         /// for the picture.</param>
         internal async Task TalkAsync(WebSocket socket, IPEndPoint local, IPAddress remote, string key, CancellationToken stop)
@@ -161,22 +154,11 @@ namespace PadForge.Services.RemotePlay
             {
                 var buffer = new byte[LongestMessage];
                 over.CancelAfter(Patience);
-                if (await HearAsync(socket, buffer, over.Token).ConfigureAwait(false) is not { } ask || Text(ask, "type") != "ask") return;
+                if (await HearAsync(socket, buffer, over.Token).ConfigureAwait(false) is not { } ask || RemotePlayTalk.Text(ask, "type") != "ask") return;
                 over.CancelAfter(Timeout.InfiniteTimeSpan);
-                line = Sessions.Ask(new RemotePlayAsk(Text(ask, "name"), Written(remote), key,
-                    Resume: Text(ask, "resume"), Pad: Text(ask, "pad"), View: new RemotePlayView().With(View(ask))));
+                line = _words.Ask(ask, Written(remote), key);
                 telling = TellAsync(socket, line, over);
-                while (await HearAsync(socket, buffer, over.Token).ConfigureAwait(false) is { } message)
-                    switch (Text(message, "type"))
-                    {
-                        case "offer":
-                            if (Host.Answer(line, local, Text(message, "sdp") ?? "", Whole(message, "width"), Whole(message, "height"), Whole(message, "fps")) is { } sdp)
-                                line.Tell(new RemotePlayAnswer(Whole(message, "turn"), sdp));
-                            break;
-                        case "view": Sessions.Look(line, v => v.With(View(message))); break;
-                        case "rest": Sessions.Rest(line, message.TryGetProperty("on", out var on) && on.ValueKind == JsonValueKind.True); break;
-                        case "leave": Sessions.Leave(line); break;
-                    }
+                while (await HearAsync(socket, buffer, over.Token).ConfigureAwait(false) is { } message) _words.Hear(line, message, _ => local);
             }
             catch (Exception e) when (e is OperationCanceledException or WebSocketException or ObjectDisposedException)
             {
@@ -201,7 +183,7 @@ namespace PadForge.Services.RemotePlay
                 bool offered = false;
                 await foreach (var news in line.News.ReadAllAsync(over.Token).ConfigureAwait(false))
                 {
-                    await SayAsync(socket, Words(news), over.Token).ConfigureAwait(false);
+                    await SayAsync(socket, _words.Words(news), over.Token).ConfigureAwait(false);
                     if (!offered && news.Pad != null)
                     {
                         offered = true;
@@ -227,27 +209,6 @@ namespace PadForge.Services.RemotePlay
         private static object Choices()
             => new { type = "choices", pads = JsonSerializer.Deserialize<JsonElement>(WebCustomLayoutStore.Json) };
 
-        /// <summary>One news as the page reads it. The page calls this PC by
-        /// its name, and offers its displays.</summary>
-        private object Words(RemotePlayNews news)
-        {
-            if (news.Answer is { } answer) return new { type = "answer", turn = answer.Turn, sdp = answer.Sdp };
-            if (news.Held is { } held) return new { type = "held", on = held };
-            int seconds = (int)Math.Ceiling(news.Left.TotalSeconds);
-            if (news.End is { } end)
-            {
-                string why = end.ToString();
-                return new { type = "ended", why = char.ToLowerInvariant(why[0]) + why.Substring(1), seconds };
-            }
-            bool allowed = news.State != RemotePlayState.Waiting;
-            return new
-            {
-                type = allowed ? "allowed" : "waiting",
-                pc = Environment.MachineName, seconds, resume = news.Resume, pad = news.Pad, view = news.View.ForPage(),
-                displays = allowed ? Host.Displays().Select(d => new { id = d.Id, width = d.Width, height = d.Height, main = d.Main }) : null,
-            };
-        }
-
         /// <summary>The page's next message, or null once it closed or sent
         /// more than a message may hold. What is not a JSON object is
         /// skipped.</summary>
@@ -265,23 +226,9 @@ namespace PadForge.Services.RemotePlay
                     length += part.Count;
                 }
                 while (!part.EndOfMessage);
-                if (part.MessageType != WebSocketMessageType.Text) continue;
-                try
-                {
-                    using var message = JsonDocument.Parse(buffer.AsMemory(0, length));
-                    if (message.RootElement.ValueKind == JsonValueKind.Object) return message.RootElement.Clone();
-                }
-                catch (JsonException) { }
+                if (part.MessageType == WebSocketMessageType.Text && RemotePlayTalk.Read(buffer.AsMemory(0, length)) is { } message) return message;
             }
         }
-
-        private static string Text(JsonElement message, string name)
-            => message.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
-
-        private static int Whole(JsonElement message, string name)
-            => message.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out int n) ? n : 0;
-
-        private static JsonElement View(JsonElement message) => message.TryGetProperty("view", out var v) ? v : default;
 
         private static string Written(IPAddress address)
             => (address is { IsIPv4MappedToIPv6: true } ? address.MapToIPv4() : address)?.ToString();

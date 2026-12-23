@@ -6,7 +6,8 @@ namespace PadForge.Engine.RemotePlay.Rtc;
 
 /// <summary>
 /// Which address of this PC a browser is told: the one its own page came in
-/// on, because it has just reached the PC there.
+/// on, because it has just reached the PC there. A browser whose page came
+/// from another PC is told the one that leads to it.
 /// </summary>
 public static class HostAddress
 {
@@ -28,5 +29,24 @@ public static class HostAddress
                 return addresses.Find(a => a.AddressFamily == AddressFamily.InterNetwork) ?? local;
         }
         return local;
+    }
+
+    /// <summary>
+    /// The address from which Windows would answer a device at
+    /// <paramref name="there"/>, or null when no network leads there. A UDP
+    /// socket that is connected knows it, and nothing is sent. libwebrtc finds
+    /// a PC's default address the same way (rtc_base/network.cc,
+    /// QueryDefaultLocalAddress).
+    /// </summary>
+    public static IPAddress Toward(IPAddress there)
+    {
+        if (there.IsIPv4MappedToIPv6) there = there.MapToIPv4();
+        try
+        {
+            using var socket = new Socket(there.AddressFamily, SocketType.Dgram, ProtocolType.Udp);
+            socket.Connect(new IPEndPoint(there, 9));
+            return ((IPEndPoint)socket.LocalEndPoint).Address;
+        }
+        catch (SocketException) { return null; }
     }
 }

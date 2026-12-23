@@ -33,7 +33,8 @@ namespace PadForge.Services.RemotePlay
         private readonly MediaSender _sender;
         private readonly Action _hangUp;
         private readonly string _profile;
-        private readonly int _width, _height, _fps;
+        private readonly int _fps;
+        private int _width, _height;
         private StreamViewer _viewer;
         private RemotePlayView _view;
         private string _display;
@@ -91,6 +92,17 @@ namespace PadForge.Services.RemotePlay
             {
                 _resting = on;
                 if (_viewer != null) _viewer.Resting = on;
+            }
+        }
+
+        /// <summary>The device's room for the picture is another one
+        /// now.</summary>
+        internal void Fit(int width, int height)
+        {
+            lock (_gate)
+            {
+                (_width, _height) = (width, height);
+                if (_view != null) Look();
             }
         }
 

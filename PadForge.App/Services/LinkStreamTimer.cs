@@ -14,7 +14,7 @@ namespace PadForge.Services
 
         private readonly object _sync = new();
         private readonly Func<bool> _anyone;
-        private readonly Action _begin, _send;
+        private readonly Action _begin, _send, _changed;
         private readonly ITimer _timer;
         private volatile bool _runs;
         private bool _ended;
@@ -23,18 +23,19 @@ namespace PadForge.Services
         /// <param name="anyone">whether a PC is connected</param>
         /// <param name="begin">runs before each start, with the timer at rest</param>
         /// <param name="send">sends what the devices show now</param>
-        internal LinkStreamTimer(Func<bool> anyone, Action begin, Action send, TimeProvider time = null)
+        /// <param name="changed">runs after each start and each rest</param>
+        internal LinkStreamTimer(Func<bool> anyone, Action begin, Action send, Action changed, TimeProvider time = null)
         {
-            (_anyone, _begin, _send) = (anyone, begin, send);
+            (_anyone, _begin, _send, _changed) = (anyone, begin, send, changed);
             _timer = (time ?? TimeProvider.System).CreateTimer(_ => Tick(), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
         }
 
         /// <summary>The timer for what goes out through that server. It looks
         /// at every PC that connects. That the last one left it sees at its
         /// next tick.</summary>
-        internal static LinkStreamTimer For(LinkServer server, Action begin, Action send)
+        internal static LinkStreamTimer For(LinkServer server, Action begin, Action send, Action changed)
         {
-            var timer = new LinkStreamTimer(() => server.HasConnections, begin, send);
+            var timer = new LinkStreamTimer(() => server.HasConnections, begin, send, changed);
             server.StatusChanged += status => { if (status.Kind == LinkServer.LinkStatusKind.PeerConnected) timer.Follow(); };
             timer.Follow();
             return timer;
@@ -58,6 +59,7 @@ namespace PadForge.Services
                 var every = runs ? Period : Timeout.InfiniteTimeSpan;
                 _timer.Change(every, every);
             }
+            _changed();
         }
 
         private void Tick()

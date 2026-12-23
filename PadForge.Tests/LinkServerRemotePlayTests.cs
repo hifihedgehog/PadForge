@@ -47,8 +47,9 @@ namespace PadForge.Tests
         public async Task TheStreamsTimer_FollowsTheLinkedPcs()
         {
             using var listener = PlayServer();
-            int begun = 0, sent = 0;
-            using var timer = PadForge.Services.LinkStreamTimer.For(listener, () => Interlocked.Increment(ref begun), () => Interlocked.Increment(ref sent));
+            int begun = 0, sent = 0, changed = 0;
+            using var timer = PadForge.Services.LinkStreamTimer.For(listener, () => Interlocked.Increment(ref begun), () => Interlocked.Increment(ref sent),
+                () => Interlocked.Increment(ref changed));
             Assert.False(timer.Runs);
             using (var dialer = PlayServer())
             {
@@ -59,7 +60,8 @@ namespace PadForge.Tests
                 Assert.True(timer.Runs);
             }
             listener.Stop();
-            Assert.True(await WaitUntil(() => !timer.Runs, 5000));
+            Assert.True(await WaitUntil(() => Volatile.Read(ref changed) == 2, 5000));
+            Assert.False(timer.Runs);
             int then = Volatile.Read(ref sent);
             await Task.Delay(100);
             Assert.Equal((1, then), (begun, Volatile.Read(ref sent)));

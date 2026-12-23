@@ -13344,7 +13344,9 @@ namespace PadForge.Services
 
             // Stream exposed devices at ~125 Hz off the hot path, while a PC is connected.
             _remoteLinkStream?.Dispose();
-            _remoteLinkStream = LinkStreamTimer.For(origin, RemoteLinkStreamBegins, RemoteLinkStreamTick);
+            // The interface's timer rests with it, so a PC that comes or
+            // leaves asks for a pass, which the engine's idle rule needs.
+            _remoteLinkStream = LinkStreamTimer.For(origin, RemoteLinkStreamBegins, RemoteLinkStreamTick, RequestUiPass);
 
             // Live device sync (#138): every 2s re-publish OUR current shareable set to peers
             // so a controller plugged in after connect appears (and one unplugged disappears)

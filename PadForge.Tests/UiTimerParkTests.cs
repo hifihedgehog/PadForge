@@ -215,6 +215,7 @@ namespace PadForge.Tests
                 ("_mcuPadOnline", true, false),
                 ("_idleTeardownPending", true, false),
                 ("_oskOwnerSlot", 0, -1),
+                ("_remoteLinkStream", Stream(connected: true), Stream(connected: false)),
             })
             {
                 Set(service, field, on);
@@ -222,6 +223,15 @@ namespace PadForge.Tests
                 Set(service, field, off);
                 Assert.False(service.UiDutyLive(), field);
             }
+        }
+
+        /// <summary>Remote Link's stream with a PC connected or none, on a
+        /// clock that stands still.</summary>
+        private static LinkStreamTimer Stream(bool connected)
+        {
+            var stream = new LinkStreamTimer(() => connected, () => { }, () => { }, () => { }, new TurnedClock());
+            stream.Follow();
+            return stream;
         }
 
         [Fact]

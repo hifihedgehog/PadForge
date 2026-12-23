@@ -165,9 +165,9 @@ namespace PadForge.Services
             if (ProblemRecorder.Instance.IsCapturing) return true;
             // The engine's idle rule: a Nintendo pad online (the NFC reader
             // and the Joy-Con camera arm and disarm on demand windows), a
-            // virtual controller waiting for its teardown, a Remote Link
-            // server that may share devices.
-            if (_mcuPadOnline || _idleTeardownPending || (_linkServer?.IsRunning ?? false)) return true;
+            // virtual controller waiting for its teardown, a linked PC that
+            // is connected and may get this PC's devices.
+            if (_mcuPadOnline || _idleTeardownPending || _remoteLinkStream is { Runs: true }) return true;
             // The gravity low-pass that Player and World Space gyro, shake,
             // lean, tilt and the compass read is no term: while the timer is
             // parked the poll thread steps it on the timer's cadence

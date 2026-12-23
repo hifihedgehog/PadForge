@@ -10,10 +10,10 @@ namespace PadForge.Tests
     {
         private readonly TurnedClock _clock = new();
         private Func<bool> _anyone = () => false;
-        private int _begun, _sent;
+        private int _begun, _sent, _changed;
 
         private LinkStreamTimer Made(Action send = null)
-            => new(() => _anyone(), () => _begun++, () => { _sent++; send?.Invoke(); }, _clock);
+            => new(() => _anyone(), () => _begun++, () => { _sent++; send?.Invoke(); }, () => _changed++, _clock);
 
         /// <summary>With nobody connected no timer is set, so nothing
         /// wakes.</summary>
@@ -25,12 +25,13 @@ namespace PadForge.Tests
             Assert.Equal(0, _clock.Timers);
             _clock.Turn(10);
             Assert.False(timer.Runs);
-            Assert.Equal((0, 0), (_begun, _sent));
+            Assert.Equal((0, 0, 0), (_begun, _sent, _changed));
         }
 
         /// <summary>It sends every 8 ms from the first PC to the last. Another
         /// PC that connects meanwhile changes nothing, and after the last one
-        /// left it rests at its next tick.</summary>
+        /// left it rests at its next tick. Each start and each rest is
+        /// told.</summary>
         [Fact]
         public void ItRuns_FromTheFirstPcToTheLast()
         {
@@ -43,19 +44,19 @@ namespace PadForge.Tests
 
             timer.Follow();
             _clock.Turn(0.080);
-            Assert.Equal((1, 20), (_begun, _sent));
+            Assert.Equal((1, 20, 1), (_begun, _sent, _changed));
 
             _anyone = () => false;
             _clock.Turn(0.008);
             Assert.False(timer.Runs);
             Assert.Equal(0, _clock.Timers);
             _clock.Turn(1);
-            Assert.Equal((1, 20), (_begun, _sent));
+            Assert.Equal((1, 20, 2), (_begun, _sent, _changed));
 
             _anyone = () => true;
             timer.Follow();
             _clock.Turn(0.008);
-            Assert.Equal((2, 21), (_begun, _sent));
+            Assert.Equal((2, 21, 3), (_begun, _sent, _changed));
         }
 
         /// <summary>A PC connects between the tick's look, which saw nobody,
@@ -117,7 +118,7 @@ namespace PadForge.Tests
         {
             string service = OffLimitsSource.Read("PadForge.App/Services/InputService.cs");
             string start = FenceSource.Body(service, "private void StartRemoteLinkIfEnabled()");
-            Assert.Contains("_remoteLinkStream = LinkStreamTimer.For(origin, RemoteLinkStreamBegins, RemoteLinkStreamTick);", start);
+            Assert.Contains("_remoteLinkStream = LinkStreamTimer.For(origin, RemoteLinkStreamBegins, RemoteLinkStreamTick, RequestUiPass);", start);
             FenceSource.AsksFirst("PadForge.App/Services/InputService.cs", "private void RemoteLinkPollAccumulate()",
                 "if (_remoteLinkStream is not { Runs: true }) return;");
             string stop = FenceSource.Body(service, "private void StopRemoteLink()");

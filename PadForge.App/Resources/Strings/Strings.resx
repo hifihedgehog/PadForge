@@ -7339,7 +7339,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Looking for {0}</value></data>
   <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>This PC has no connection to {0} right now. PadForge keeps looking.</value></data>
   <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} Needs a Newer PadForge</value></data>
-  <data name="Watch_Unsupported_Line_Format" xml:space="preserve"><value>The PadForge there does not have Remote Play yet. Update PadForge on {0}.</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>The version there does not have Remote Play yet.</value></data>
   <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Looking for a direct connection to {0}.</value></data>
   <data name="Watch_NoPath_Title" xml:space="preserve"><value>No Direct Connection</value></data>
   <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>The picture needs a direct connection to {0}, and there is none yet. PadForge keeps looking. A VPN that both PCs are on gives them one.</value></data>
@@ -7383,4 +7383,17 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>To use your keyboard and mouse here, turn on Control This PC on PadForge’s Remote Play page on {0}.</value></data>
   <data name="Watch_Display_Primary" xml:space="preserve"><value>Primary Display</value></data>
   <data name="Watch_Display_Format" xml:space="preserve"><value>Display {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Sound</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Picture Settings</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Leave Full Screen</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Quality</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Least Delay</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balanced</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Best Picture</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Display</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Picture</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Whole</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Fill the Window</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Pointer Size</value></data>
 </root>

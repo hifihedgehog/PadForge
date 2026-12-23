@@ -97,11 +97,11 @@ namespace PadForge.Tests
             rig.Is(LinkWatchState.Waiting);
             rig.Goes(F(S.Watch_Waiting_Title_Format, Pc), asks);
             rig.Says("""{"type":"waiting","seconds":60}""");
-            rig.Goes(F(S.Watch_Waiting_Title_Format, Pc), asks + " " + F(S.Watch_Waiting_Left_Format, "1:00"));
+            rig.Goes(F(S.Watch_Waiting_Title_Format, Pc), asks + "\n" + F(S.Watch_Waiting_Left_Format, "1:00"));
             rig.Clock.Turn(1);
-            rig.Goes(F(S.Watch_Waiting_Title_Format, Pc), asks + " " + F(S.Watch_Waiting_Left_Format, "0:59"));
+            rig.Goes(F(S.Watch_Waiting_Title_Format, Pc), asks + "\n" + F(S.Watch_Waiting_Left_Format, "0:59"));
             rig.Clock.Turn(70);
-            rig.Goes(F(S.Watch_Waiting_Title_Format, Pc), asks + " " + F(S.Watch_Waiting_Left_Format, "0:00"));
+            rig.Goes(F(S.Watch_Waiting_Title_Format, Pc), asks + "\n" + F(S.Watch_Waiting_Left_Format, "0:00"));
             Assert.Equal(0, rig.Clock.Timers);
 
             rig.Says("""{"type":"allowed","input":false}""");
@@ -171,7 +171,7 @@ namespace PadForge.Tests
         {
             var rig = new Rig();
             rig.Is(LinkWatchState.Unsupported);
-            Assert.Equal(new WatchPanel(F(S.Watch_Unsupported_Title_Format, Pc), F(S.Watch_Unsupported_Line_Format, Pc), S.Common_Close), rig.Panel);
+            Assert.Equal(new WatchPanel(F(S.Watch_Unsupported_Title_Format, Pc), S.Watch_Unsupported_Line, S.Common_Close), rig.Panel);
             rig.Session.PanelCommand.Execute(null);
             Assert.Equal(1, rig.Left);
         }
@@ -208,7 +208,7 @@ namespace PadForge.Tests
         {
             var rig = new Rig().Playing();
             string dropped = F(S.Watch_Dropped_Line_Format, Pc);
-            void Tries(string left) => rig.Goes(S.Watch_Reconnecting, dropped + " " + F(S.Watch_Dropped_Left_Format, left));
+            void Tries(string left) => rig.Goes(S.Watch_Reconnecting, dropped + "\n" + F(S.Watch_Dropped_Left_Format, left));
             rig.Is(LinkWatchState.Interrupted);
             Tries("2:00");
             rig.Clock.Turn(20);
@@ -548,6 +548,25 @@ namespace PadForge.Tests
             Assert.Equal((false, 0, @"\\.\DISPLAY12"), (rig.Session.HasDisplays, rig.Session.Display, rig.Session.View.Display));
             rig.Session.Display = 0;
             Assert.Equal(@"\\.\DISPLAY12", rig.Session.View.Display);
+        }
+
+        /// <summary>The window takes the shape of the display that shows in it:
+        /// the picked one, else the other PC's primary one. It is not known
+        /// before that PC has said it.</summary>
+        [Fact]
+        public void TheWindowsShape_IsTheShownDisplays()
+        {
+            var rig = new Rig();
+            Assert.Null(rig.Session.Proportions);
+            rig.Says("""{"type":"allowed","displays":[{"id":"\\\\.\\DISPLAY1","width":3440,"height":1440},{"id":"\\\\.\\DISPLAY2","width":1600,"height":1000,"main":true}]}""");
+            Assert.Equal(1.6, rig.Session.Proportions);
+            rig.Session.Display = 1;
+            Assert.Equal(3440.0 / 1440, rig.Session.Proportions);
+            // A size that makes no sense, and a list that does not say which is the primary one.
+            rig.Says("""{"type":"allowed","displays":[{"id":"\\\\.\\DISPLAY1","width":3440,"height":0},{"id":"\\\\.\\DISPLAY2","width":1600,"height":1000}]}""");
+            Assert.Null(rig.Session.Proportions);
+            rig.Session.Display = 0;
+            Assert.Null(rig.Session.Proportions);
         }
 
         /// <summary>The words follow the language at once, with the time that is

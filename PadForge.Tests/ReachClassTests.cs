@@ -190,6 +190,7 @@ namespace PadForge.Tests
                 "Views/SettingsPage.xaml <SettingItem WhatToRecord>",   // what a recording holds, Activity among it
                 "Views/SettingsPage.xaml <SettingItem ControllerDatabaseFrom>", // Download From, where the controller database comes from (#600 item 49)
                 "Views/DownloadFromDialog.xaml <DialogWindow>",           // its address box
+                "Views/WatchWindow.xaml <Button Picture>",                // the click that hands the keyboard and the mouse to another PC
             };
             var found = new List<string>();
             foreach (string file in ReachMarkup.Files())
@@ -242,7 +243,8 @@ namespace PadForge.Tests
             // layer tab's Paste and Clear ask as the controller's Paste and
             // Clear All's confirm do. The Touch Controller's page asks for a
             // pad's Remove, behind its question, and for Windows' Touch
-            // settings, a place (#599).
+            // settings, a place (#599). A watching window's Try Again asks,
+            // since it shows a card on the other PC.
             Assert.Equal(new[]
             {
                 "AboutPage.xaml OpensPlace x1", "CommunityConfigsPanel.xaml OpensPlace x1", "ConfirmDialog.xaml - x1",
@@ -251,7 +253,7 @@ namespace PadForge.Tests
                 "KeepDriverDialog.xaml Drivers x1", "PadPage.xaml - x30", "PadPage.xaml ImportsProfile x2", "PadPage.xaml RunsProgram x1", "PadPage.xaml SendsInput x31",
                 "ProfileDialog.xaml Network x1", "ProfilesPage.xaml ImportsProfile x1", "ProfilesPage.xaml Network x1",
                 "SettingsPage.xaml - x1", "SettingsPage.xaml Drivers x3", "SettingsPage.xaml OpensPlace x4", "SettingsPage.xaml RunsProgram x8",
-                "UninstallBthPS3Dialog.xaml Drivers x1", "UninstallHIDMaestroDialog.xaml Drivers x1",
+                "UninstallBthPS3Dialog.xaml Drivers x1", "UninstallHIDMaestroDialog.xaml Drivers x1", "WatchWindow.xaml - x1",
             }, found.GroupBy(x => x).Select(g => g.Key + " x" + g.Count()).OrderBy(x => x, StringComparer.Ordinal));
         }
 

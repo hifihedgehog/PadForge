@@ -1,0 +1,458 @@
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Threading;
+using PadForge.Common.Crosshairs;
+using PadForge.Engine.RemotePlay.Link;
+using PadForge.Services.RemotePlay;
+using PadForge.Services.RemotePlay.Watch;
+using PadForge.Services.TouchController;
+using Wpf.Ui.Controls;
+
+namespace PadForge.Views
+{
+    /// <summary>
+    /// The window in which the user watches another PC and plays on it. What it
+    /// says and offers is its <see cref="WatchSession"/>'s. The window has the
+    /// picture's place, full screen, and the keyboard and mouse that go over.
+    ///
+    /// <para>The picture is a window of its own that Windows draws over all that
+    /// WPF draws here. So the bar has a strip of its own above the picture, and
+    /// in full screen it is a popup, which is a window too.</para>
+    /// </summary>
+    public partial class WatchWindow : FluentWindow
+    {
+        /// <summary>Set by the test host: no window, no popup and no player. A
+        /// test's window counts as the one in front.</summary>
+        internal static bool OffLimitsForTest;
+
+        /// <summary>The shape of most displays, until the other PC has said its
+        /// own.</summary>
+        private const double Usual = 16.0 / 9;
+
+        /// <summary>So near the display's top edge, in DIPs, the pointer brings
+        /// the bar.</summary>
+        private const double TopEdge = 2;
+
+        private const int WM_SYSCOMMAND = 0x0112, SC_SCREENSAVE = 0xF140;
+        private const uint SWP_NOZORDER = 0x0004, SWP_NOACTIVATE = 0x0010;
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RECT { public int Left, Top, Right, Bottom; }
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint uFlags);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+
+        private readonly WatchCapture _capture;
+        /// <summary>Runs in full screen until the pointer has rested for so
+        /// long.</summary>
+        private readonly DispatcherTimer _rest = new() { Interval = TimeSpan.FromSeconds(3) };
+
+        private WatchPlayer _player;
+        /// <summary>Where the window put itself, until the other PC has said the
+        /// shape of its display.</summary>
+        private WatchPlace? _first;
+        private bool _fullScreen, _barShows;
+        /// <summary>What the window was before full screen.</summary>
+        private WindowState _before;
+        private Point _pointer;
+
+        /// <param name="name">The other PC, as the user knows it.</param>
+        /// <param name="view">What the user picked for it before.</param>
+        /// <param name="volume">0 to 100.</param>
+        /// <param name="watch">Makes a watch for a picture of that width and
+        /// height, in pixels, on a display of that refresh rate.</param>
+        internal WatchWindow(string name, RemotePlayView view, int volume, Func<int, int, double, LinkWatch> watch)
+        {
+            InitializeComponent();
+            Session = new WatchSession(name, view, volume, () => watch(Room().Width, Room().Height, Rate()), action => Dispatcher.BeginInvoke(action));
+            _capture = new WatchCapture(() => Session.Watch is { State: LinkWatchState.Watching } running ? running.Input : null);
+            Title = Session.Name + " - PadForge";
+            HeadName.Text = Session.Name;
+            Root.DataContext = Session;
+
+            Session.PropertyChanged += Follow;
+            Session.Leaves += Close;
+            // A new one may run already when the end of the last one is told.
+            _capture.Ended += _ => Session.Captured = _capture.Runs;
+            Stage.SizeChanged += (_, _) => TellRoom();
+            Strip.FullScreenAsked += () => IsFullScreen = true;
+            Bar.FullScreenAsked += () => IsFullScreen = false;
+            // In the middle of the top edge. From right to left, a target's
+            // corner is its right one.
+            FullScreenBar.CustomPopupPlacementCallback = (bar, stage, _) =>
+                [new(new Point((FlowDirection == FlowDirection.RightToLeft ? -stage.Width - bar.Width : stage.Width - bar.Width) / 2, 0), PopupPrimaryAxis.None)];
+            _rest.Tick += (_, _) => Rests();
+        }
+
+        internal WatchSession Session { get; }
+
+        private IntPtr Handle => new WindowInteropHelper(this).Handle;
+
+        // ─────────────────────────────────────────────
+        //  Open and close
+        // ─────────────────────────────────────────────
+
+        /// <summary>Shows the window on the display of the window whose button
+        /// was pressed, and asks the other PC.</summary>
+        internal void Open(Window beside)
+        {
+            if (!OffLimitsForTest)
+            {
+                new WindowInteropHelper(this).EnsureHandle();
+                Head.Measure(new Size(MinWidth, double.PositiveInfinity));
+                var area = FlyoutPlacement.Of(beside);
+                PutFirst(area, Usual);
+                Show();
+                // On a display of another scale Windows gives the window another
+                // size on its way there.
+                PutFirst(area, Usual);
+            }
+            Session.Begin();
+        }
+
+        private void PutFirst(FlyoutPlacement.WorkArea area, double shape)
+        {
+            var place = WatchPlace.First(area, shape, Head.DesiredSize.Height, new Size(MinWidth, MinHeight));
+            SetWindowPos(Handle, IntPtr.Zero, place.Left, place.Top, place.Width, place.Height, SWP_NOZORDER | SWP_NOACTIVATE);
+            _first = Stands();
+        }
+
+        private WatchPlace Stands()
+        {
+            GetWindowRect(Handle, out RECT r);
+            return new WatchPlace(r.Left, r.Top, r.Right - r.Left, r.Bottom - r.Top);
+        }
+
+        /// <summary>The window takes the shape of the other PC's display, once
+        /// that is known, unless the user has given it another place or
+        /// size.</summary>
+        private void TakeShape()
+        {
+            if (_first == null || Session.Proportions is not { } shape) return;
+            if (!_fullScreen && _first == Stands()) PutFirst(FlyoutPlacement.Of(this), shape);
+            _first = null;
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            base.OnClosed(e);
+            Session.PropertyChanged -= Follow;
+            _rest.Stop();
+            FullScreenBar.IsOpen = false;
+            _capture.Dispose();
+            Session.End();
+            _player?.Dispose();
+        }
+
+        // ─────────────────────────────────────────────
+        //  The picture
+        // ─────────────────────────────────────────────
+
+        private void Follow(object sender, PropertyChangedEventArgs e)
+        {
+            switch (e.PropertyName)
+            {
+                case nameof(WatchSession.Watch): TakeWatch(); break;
+                case nameof(WatchSession.Panel): TakePanel(); break;
+                case nameof(WatchSession.CanControl): if (!Session.CanControl) _capture.End(); break;
+                case nameof(WatchSession.Captured): ShowBar(); break;
+                case nameof(WatchSession.Sound) or nameof(WatchSession.Volume) or nameof(WatchSession.Fit): Tune(); break;
+                case nameof(WatchSession.Displays): TakeShape(); break;
+            }
+        }
+
+        /// <summary>Another watch, or none after an end. The last picture stays
+        /// behind the panel.</summary>
+        private void TakeWatch()
+        {
+            if (_player != null)
+            {
+                Behind.Source = _player.Still() ?? Behind.Source;
+                _player.Dispose();
+                _player = null;
+            }
+            if (Session.Watch is not { } watch || OffLimitsForTest) return;
+            Behind.Source = null;
+            _player = new WatchPlayer(watch);
+            _player.Shows += Session.PictureShows;
+            _player.Fails += Session.PictureFails;
+            Tune();
+            Screen.Child = _player.Element;
+        }
+
+        private void Tune()
+        {
+            if (_player == null) return;
+            _player.Sound = Session.Sound;
+            _player.Volume = Session.Volume / 100.0;
+            _player.Fill = Session.Fit == RemotePlayFit.Fill;
+        }
+
+        private void TakePanel()
+        {
+            if (Session.Panel == null)
+            {
+                Screen.Visibility = Visibility.Visible;
+                return;
+            }
+            if (Screen.Visibility != Visibility.Visible) return;
+            Behind.Source = _player?.Still() ?? Behind.Source;
+            Stage.Cursor = null;
+            // The picture lies over the panel until that is drawn. The window
+            // would be black for a moment otherwise.
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () => { if (Session.Panel != null) Screen.Visibility = Visibility.Hidden; });
+        }
+
+        /// <summary>The room for the picture, in the display's pixels.</summary>
+        private (int Width, int Height) Room()
+        {
+            var dpi = VisualTreeHelper.GetDpi(this);
+            return ((int)Math.Round(Stage.ActualWidth * dpi.DpiScaleX), (int)Math.Round(Stage.ActualHeight * dpi.DpiScaleY));
+        }
+
+        private void TellRoom() => Session.Watch?.Resize(Room().Width, Room().Height);
+
+        private double Rate()
+        {
+            var (left, top, width, height) = Stands();
+            return TouchControllerOverlay.RefreshAt(left, top, width, height);
+        }
+
+        protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+        {
+            base.OnDpiChanged(oldDpi, newDpi);
+            TellRoom();
+        }
+
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+            HwndSource.FromHwnd(Handle)?.AddHook((IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled) =>
+            {
+                handled |= HoldsOff(message, wParam);
+                return IntPtr.Zero;
+            });
+        }
+
+        /// <summary>Windows asks the window in front before it starts the screen
+        /// saver. While the picture shows, the answer is no.</summary>
+        internal bool HoldsOff(int message, IntPtr command)
+            => message == WM_SYSCOMMAND && (command.ToInt64() & 0xFFF0) == SC_SCREENSAVE && Session.Panel == null;
+
+        // ─────────────────────────────────────────────
+        //  Keyboard and mouse
+        // ─────────────────────────────────────────────
+
+        private void Picture_Click(object sender, RoutedEventArgs e) => Session.Captured = _capture.Start(Handle);
+
+        protected override void OnDeactivated(EventArgs e)
+        {
+            base.OnDeactivated(e);
+            _capture.End();
+            BarShows = false;
+        }
+
+        /// <summary>A finger or a pen on the picture takes no keyboard and no
+        /// mouse. In full screen it brings the bar, since it cannot rest at the
+        /// top edge.</summary>
+        protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)
+        {
+            base.OnPreviewMouseLeftButtonDown(e);
+            if (e.StylusDevice == null || Session.Panel != null || !Stage.IsMouseOver) return;
+            ShowBar();
+            e.Handled = true;
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            PointerAt(e.GetPosition(Stage));
+        }
+
+        protected override void OnPreviewKeyDown(KeyEventArgs e)
+        {
+            base.OnPreviewKeyDown(e);
+            if (Press(e.Key == Key.System ? e.SystemKey : e.Key, Keyboard.Modifiers, e.IsRepeat)) e.Handled = true;
+        }
+
+        /// <summary>A key while this PC has its keyboard. True for the window's
+        /// own keys.</summary>
+        internal bool Press(Key key, ModifierKeys with = ModifierKeys.None, bool again = false)
+        {
+            if ((key, with) is (Key.F11, ModifierKeys.None) or (Key.Enter, ModifierKeys.Alt))
+            {
+                if (!again) IsFullScreen = !IsFullScreen;
+                return true;
+            }
+            if (!_fullScreen) return false;
+            bool atBar = BarShows && Bar.IsKeyboardFocusWithin;
+            if (key == Key.Escape)
+            {
+                if (atBar) BarShows = false;
+                else IsFullScreen = false;
+                return true;
+            }
+            if (key != Key.Tab || Session.Panel != null || atBar) return false;
+            ShowBar();
+            Dispatcher.BeginInvoke(DispatcherPriority.Input, () => { Bar.MoveFocus(new TraversalRequest(FocusNavigationDirection.First)); });
+            return true;
+        }
+
+        // ─────────────────────────────────────────────
+        //  Full screen
+        // ─────────────────────────────────────────────
+
+        /// <summary>The picture alone, on all of the display the window is
+        /// on.</summary>
+        internal bool IsFullScreen
+        {
+            get => _fullScreen;
+            set
+            {
+                if (value == _fullScreen) return;
+                if (value)
+                {
+                    _before = WindowState;
+                    WindowStyle = WindowStyle.None;
+                    foreach (var state in MainWindow.FullScreenEnterPath(WindowState)) WindowState = state;
+                    _fullScreen = true;
+                }
+                else
+                {
+                    _fullScreen = false;
+                    WindowStyle = WindowStyle.SingleBorderWindow;
+                    // Through Normal, as on the way in: a maximized window would
+                    // keep the place it had over the taskbar.
+                    WindowState = WindowState.Normal;
+                    WindowState = _before;
+                }
+                Head.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
+                // wpf-ui's title bar takes the pointer where it was, even while
+                // it is collapsed.
+                HeadBar.IsHitTestVisible = !value;
+                LieOnDisplay();
+                if (value)
+                {
+                    // The bar's popup takes its place once, when it opens.
+                    UpdateLayout();
+                    ShowBar();
+                    return;
+                }
+                BarShows = false;
+                _rest.Stop();
+                Stage.Cursor = null;
+            }
+        }
+
+        protected override void OnStateChanged(EventArgs e)
+        {
+            base.OnStateChanged(e);
+            if (_fullScreen && WindowState == WindowState.Normal)
+            {
+                // Windows took the window out of full screen, as the Windows key
+                // with Down does.
+                _before = WindowState.Normal;
+                IsFullScreen = false;
+            }
+            else LieOnDisplay();
+        }
+
+        protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
+        {
+            base.OnRenderSizeChanged(sizeInfo);
+            LieOnDisplay();
+        }
+
+        /// <summary>Lays the picture on the display's own pixels. The frame of a
+        /// maximized window hangs over the display's edges, and wpf-ui keeps the
+        /// content on the display by numbers for the main display's scale, which
+        /// can be a pixel off on another one.</summary>
+        private void LieOnDisplay()
+        {
+            if (!_fullScreen) return;
+            var window = Stands();
+            var over = Overhang(window, DisplayBounds.At(window.Left + window.Width / 2, window.Top + window.Height / 2), VisualTreeHelper.GetDpi(this).DpiScaleX);
+            for (var above = VisualTreeHelper.GetParent(Root); above != null; above = VisualTreeHelper.GetParent(above))
+            {
+                if (above is not ClientAreaBorder frame) continue;
+                // Windows 10 draws a line around the window. It lies on the part
+                // that hangs over.
+                var line = frame.BorderThickness;
+                frame.SetCurrentValue(Border.PaddingProperty, new Thickness(Math.Max(0, over.Left - line.Left), Math.Max(0, over.Top - line.Top),
+                    Math.Max(0, over.Right - line.Right), Math.Max(0, over.Bottom - line.Bottom)));
+                return;
+            }
+        }
+
+        /// <summary>How far a window hangs over its display on each side, in
+        /// DIPs.</summary>
+        internal static Thickness Overhang(WatchPlace window, Int32Rect display, double scale) => new(
+            Math.Max(0, display.X - window.Left) / scale,
+            Math.Max(0, display.Y - window.Top) / scale,
+            Math.Max(0, window.Left + window.Width - display.X - display.Width) / scale,
+            Math.Max(0, window.Top + window.Height - display.Y - display.Height) / scale);
+
+        /// <summary>The bar is there in full screen.</summary>
+        internal bool BarShows
+        {
+            get => _barShows;
+            private set
+            {
+                if (value == _barShows) return;
+                _barShows = value;
+                if (!value && Bar.IsKeyboardFocusWithin) Focus();
+                FullScreenBar.IsOpen = value && !OffLimitsForTest;
+            }
+        }
+
+        /// <summary>Brings the bar for as long as the user needs it. It says how
+        /// to get the keyboard and the mouse back, too, so it also comes when
+        /// they go over.</summary>
+        private void ShowBar()
+        {
+            if (!_fullScreen || !(IsActive || OffLimitsForTest)) return;
+            BarShows = true;
+            Moves();
+        }
+
+        /// <summary>The pointer is there now. WPF says so after a change of the
+        /// layout as well, so the same place is no move.</summary>
+        internal void PointerAt(Point place)
+        {
+            if (!_fullScreen || place == _pointer) return;
+            _pointer = place;
+            if (place.Y < TopEdge) ShowBar();
+            else Moves();
+        }
+
+        private void Moves()
+        {
+            Stage.Cursor = null;
+            _rest.Stop();
+            _rest.Start();
+        }
+
+        /// <summary>The pointer has not moved for a while. The bar goes, unless
+        /// the user is at it, and the pointer goes from the picture. While the
+        /// keyboard and the mouse work on the other PC, the pointer may stand
+        /// on the bar and nobody is at it.</summary>
+        internal void Rests()
+        {
+            if (Bar.InUse && !Session.Captured) return;
+            _rest.Stop();
+            BarShows = false;
+            if (Session.Panel == null) Stage.Cursor = Cursors.None;
+        }
+    }
+}

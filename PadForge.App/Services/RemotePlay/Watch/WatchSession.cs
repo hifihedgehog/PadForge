@@ -67,7 +67,7 @@ namespace PadForge.Services.RemotePlay.Watch
         private string _why;
         private bool _held, _input, _captured, _canControl;
         private int _volume;
-        private (string Id, int Width, int Height)[] _displays = [];
+        private (string Id, int Width, int Height, bool Main)[] _displays = [];
         private WatchPanel _panel;
         private string _note;
 
@@ -233,7 +233,7 @@ namespace PadForge.Services.RemotePlay.Watch
 
         /// <summary>A click into the picture takes the keyboard and the mouse
         /// there.</summary>
-        internal bool CanControl
+        public bool CanControl
         {
             get => _canControl;
             private set => SetProperty(ref _canControl, value);
@@ -278,14 +278,14 @@ namespace PadForge.Services.RemotePlay.Watch
             bool comes = _state is LinkWatchState.Starting or LinkWatchState.Watching;
             if (_state == LinkWatchState.Ended) return Ends(s);
             if (_state == LinkWatchState.Unsupported)
-                return new(F(s.Watch_Unsupported_Title_Format, Name), F(s.Watch_Unsupported_Line_Format, Name), s.Common_Close);
+                return new(F(s.Watch_Unsupported_Title_Format, Name), s.Watch_Unsupported_Line, s.Common_Close);
             if (_state == LinkWatchState.Waiting)
                 return Goes(F(s.Watch_Waiting_Title_Format, Name), F(s.Watch_Waiting_Line_Format, Name)
-                    + (_until is { } answer ? " " + F(s.Watch_Waiting_Left_Format, Left(answer)) : ""));
+                    + (_until is { } answer ? "\n" + F(s.Watch_Waiting_Left_Format, Left(answer)) : ""));
             if (comes && _held) return Goes(s.Watch_Held_Title, F(s.Watch_Held_Line_Format, Name));
             if (_droppedAt is { } dropped)
                 return Goes(s.Watch_Reconnecting, F(s.Watch_Dropped_Line_Format, Name)
-                    + (comes ? "" : " " + F(s.Watch_Dropped_Left_Format, Left(dropped + GivesUp))));
+                    + (comes ? "" : "\n" + F(s.Watch_Dropped_Left_Format, Left(dropped + GivesUp))));
             if (comes) return Goes(s.Watch_Starting);
             if (_state == LinkWatchState.Searching) return Goes(s.Watch_Connecting, F(s.Watch_Searching_Line_Format, Name));
             if (_state == LinkWatchState.NoPath) return Goes(s.Watch_NoPath_Title, F(s.Watch_NoPath_Line_Format, Name));
@@ -326,7 +326,8 @@ namespace PadForge.Services.RemotePlay.Watch
         }
 
         /// <summary>The time until then, as "1:05". Its next second wakes the
-        /// words.</summary>
+        /// words. A sentence with it has a line of its own, so the words before
+        /// it stay where they are.</summary>
         private string Left(TimeSpan until)
         {
             var left = until - Now;
@@ -405,6 +406,18 @@ namespace PadForge.Services.RemotePlay.Watch
             }
         }
 
+        /// <summary>The width of the display that shows here by its height, or
+        /// null until the other PC has said it.</summary>
+        internal double? Proportions
+        {
+            get
+            {
+                int picked = Display;
+                var shown = picked > 0 ? _displays[picked - 1] : _displays.FirstOrDefault(d => d.Main);
+                return shown.Width > 0 && shown.Height > 0 ? (double)shown.Width / shown.Height : null;
+            }
+        }
+
         private void Pick(string name, bool isNew, Action<RemotePlayView> change)
         {
             if (!isNew) return;
@@ -429,7 +442,8 @@ namespace PadForge.Services.RemotePlay.Watch
         {
             if (!message.TryGetProperty("displays", out var all) || all.ValueKind != JsonValueKind.Array) return;
             _displays = all.EnumerateArray().Where(d => d.ValueKind == JsonValueKind.Object).Take(MostDisplays)
-                .Select(d => (Id: RemotePlayTalk.Text(d, "id"), Whole(d, "width"), Whole(d, "height"))).Where(d => !string.IsNullOrEmpty(d.Id)).ToArray();
+                .Select(d => (Id: RemotePlayTalk.Text(d, "id"), Whole(d, "width"), Whole(d, "height"), IsOn(d, "main")))
+                .Where(d => !string.IsNullOrEmpty(d.Id)).ToArray();
             OnPropertyChanged(nameof(Displays));
             OnPropertyChanged(nameof(Display));
             OnPropertyChanged(nameof(HasDisplays));

@@ -7094,7 +7094,7 @@ public class Strings : INotifyPropertyChanged
     public string Watch_Unlinked_Title_Format => Get("Watch_Unlinked_Title_Format");
     public string Watch_Unlinked_Line_Format => Get("Watch_Unlinked_Line_Format");
     public string Watch_Unsupported_Title_Format => Get("Watch_Unsupported_Title_Format");
-    public string Watch_Unsupported_Line_Format => Get("Watch_Unsupported_Line_Format");
+    public string Watch_Unsupported_Line => Get("Watch_Unsupported_Line");
     public string Watch_Searching_Line_Format => Get("Watch_Searching_Line_Format");
     public string Watch_NoPath_Title => Get("Watch_NoPath_Title");
     public string Watch_NoPath_Line_Format => Get("Watch_NoPath_Line_Format");
@@ -7138,4 +7138,17 @@ public class Strings : INotifyPropertyChanged
     public string Watch_Note_NotAllowed_Format => Get("Watch_Note_NotAllowed_Format");
     public string Watch_Display_Primary => Get("Watch_Display_Primary");
     public string Watch_Display_Format => Get("Watch_Display_Format");
+    public string Watch_Sound => Get("Watch_Sound");
+    public string Watch_Volume => Get("Watch_Volume");
+    public string Watch_Settings => Get("Watch_Settings");
+    public string Watch_LeaveFullScreen => Get("Watch_LeaveFullScreen");
+    public string Watch_Quality => Get("Watch_Quality");
+    public string Watch_Quality_LeastDelay => Get("Watch_Quality_LeastDelay");
+    public string Watch_Quality_Balanced => Get("Watch_Quality_Balanced");
+    public string Watch_Quality_Best => Get("Watch_Quality_Best");
+    public string Watch_Display => Get("Watch_Display");
+    public string Watch_Fit => Get("Watch_Fit");
+    public string Watch_Fit_Whole => Get("Watch_Fit_Whole");
+    public string Watch_Fit_Fill => Get("Watch_Fit_Fill");
+    public string Watch_Pointer => Get("Watch_Pointer");
 }

@@ -11,6 +11,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using PadForge.Engine;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Services;
 using PadForge.ViewModels;
 using PadForge.Views;
@@ -893,6 +894,120 @@ namespace PadForge.Tests
                 sessions.Pause(TimeSpan.FromHours(4));
                 drawing.Picture(ground, "remoteplay-paused.png", Board, 1100, () => page.Show("RemotePlay"));
             });
+        }
+
+        /// <summary>The window that shows another PC, out of its window: the
+        /// steps to the picture, each end, the picture with each note, then the
+        /// bar of full screen and the flyout. At the size it opens with on a
+        /// display of 1920 by 1080, and at its least.</summary>
+        [Fact]
+        public void DrawWatchWindow()
+        {
+            Run("watch", drawing =>
+            {
+                const string Pc = "Living Room PC", LongName = "Alexandra’s Desktop in the Upstairs Office";
+                const string Displays = """ "displays":[{"id":"\\\\.\\DISPLAY1","width":2560,"height":1440,"main":true},{"id":"\\\\.\\DISPLAY2","width":1920,"height":1080,"main":false}]""";
+                var picture = AnotherDesktop();
+
+                WatchWindow Open(string name = Pc)
+                {
+                    var window = new WatchWindow(name, new PadForge.Services.RemotePlay.RemotePlayView(), 80,
+                        (width, height, rate) => new LinkWatch(() => null, "aa", width, height, rate));
+                    window.Open(null);
+                    return window;
+                }
+                void Draw(string file, WatchWindow window, bool least = true)
+                {
+                    var root = (FrameworkElement)window.Content;
+                    window.Content = null;
+                    var ground = drawing.Ground(root);
+                    // The title bar's buttons take their color when they load,
+                    // which nothing does here.
+                    ground.Measure(new Size(1321, 832));
+                    foreach (var button in Descendants<Wpf.Ui.Controls.TitleBarButton>(ground)) button.RenderButtonsForeground = (Brush)drawing.App.FindResource("TextFillColorSecondaryBrush");
+                    drawing.Picture(ground, "watch-" + file + ".png", 1321, 832);
+                    if (least) drawing.Picture(ground, "watch-" + file + "-least.png", window.MinWidth, window.MinHeight);
+                    window.Close();
+                }
+                void State(string file, LinkWatchState state, string says = null, string name = Pc, bool least = true)
+                {
+                    var window = Open(name);
+                    window.Session.Follow(state);
+                    if (says != null) window.Session.Hear(says);
+                    Draw(file, window, least);
+                }
+                void Playing(string file, bool input, Action<WatchWindow> then = null, string name = Pc)
+                {
+                    var window = Open(name);
+                    window.Session.Hear("{\"type\":\"allowed\",\"input\":" + (input ? "true" : "false") + "," + Displays + "}");
+                    window.Session.Follow(LinkWatchState.Watching);
+                    window.Session.PictureShows();
+                    window.Screen.Child = new Image { Source = picture };
+                    window.Behind.Source = picture;
+                    then?.Invoke(window);
+                    Draw(file, window);
+                }
+                void End(string why, int seconds = 0) => Playing("end-" + why, false,
+                    window => window.Session.Follow(LinkWatchState.Ended, why, seconds));
+
+                State("connecting", LinkWatchState.Asking);
+                State("waiting", LinkWatchState.Waiting, "{\"type\":\"waiting\",\"seconds\":60}");
+                State("waiting-long-name", LinkWatchState.Waiting, "{\"type\":\"waiting\",\"seconds\":60}", LongName);
+                State("no-path", LinkWatchState.NoPath);
+                State("unsupported", LinkWatchState.Unsupported);
+                State("starting", LinkWatchState.Starting, least: false);
+
+                Playing("playing", true);
+                Playing("playing-captured", true, window => window.Session.Captured = true);
+                Playing("playing-not-allowed", false);
+                Playing("playing-long-name", false, name: LongName);
+                Playing("playing-no-sound", true, window => window.Session.Sound = false);
+                Playing("held", true, window => window.Session.Hear("{\"type\":\"held\",\"on\":true}"));
+                Playing("reconnecting", true, window => window.Session.Follow(LinkWatchState.Interrupted));
+                foreach (string why in new[] { "refused", "noAnswer", "blocked", "full", "busy", "stopped", "lost", "off", "noScreen", "failed" }) End(why);
+                End("tooSoon", 60);
+                End("paused", 3600);
+                Playing("end-no-decoder", false, window => window.Session.PictureFails());
+
+                // The bar and the flyout, which are windows of their own.
+                var full = Open();
+                full.Session.Hear("{\"type\":\"allowed\",\"input\":true," + Displays + "}");
+                full.Session.Follow(LinkWatchState.Watching);
+                full.Session.PictureShows();
+                var bar = (FrameworkElement)full.FullScreenBar.Child;
+                full.FullScreenBar.Child = null;
+                bar.DataContext = full.Session;
+                bar.Width = 980;
+                drawing.PictureControl(bar, "watch-bar.png");
+                drawing.PictureControl(new WatchPictureSettings { DataContext = full.Session }, "watch-settings.png");
+                full.Close();
+                var one = Open();
+                var settings = new WatchPictureSettings { DataContext = one.Session };
+                // The row for the display goes when the data is there.
+                settings.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                PageRenderDump.Settle(drawing.App.Dispatcher);
+                drawing.PictureControl(settings, "watch-settings-one-display.png");
+                one.Close();
+            });
+        }
+
+        /// <summary>Something like another PC's desktop with a game on it, to
+        /// see the window's own parts against.</summary>
+        private static BitmapSource AnotherDesktop()
+        {
+            var drawing = new DrawingVisual();
+            using (var context = drawing.RenderOpen())
+            {
+                context.DrawRectangle(new LinearGradientBrush(Color.FromRgb(0x2E, 0x6B, 0xA8), Color.FromRgb(0xF2, 0xB2, 0x6B), 90), null, new Rect(0, 0, 1280, 720));
+                context.DrawEllipse(Brushes.LightYellow, null, new Point(980, 300), 60, 60);
+                context.DrawRectangle(new SolidColorBrush(Color.FromRgb(0x2F, 0x5D, 0x3A)), null, new Rect(0, 520, 1280, 200));
+                context.DrawRectangle(new SolidColorBrush(Color.FromRgb(0xC2, 0x3B, 0x2A)), null, new Rect(300, 420, 260, 130));
+                context.DrawRectangle(Brushes.White, null, new Rect(40, 40, 300, 60));
+            }
+            var picture = new RenderTargetBitmap(1280, 720, 96, 96, PixelFormats.Pbgra32);
+            picture.Render(drawing);
+            picture.Freeze();
+            return picture;
         }
 
         /// <summary>Get Profiles on each tab, drawn from a window shown off

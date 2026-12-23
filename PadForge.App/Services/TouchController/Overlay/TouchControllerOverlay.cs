@@ -805,7 +805,14 @@ namespace PadForge.Services.TouchController
         internal int RefreshOf(TouchControllerDisplay display)
         {
             if (RefreshForTest != null) return Math.Max(1, RefreshForTest());
-            var rect = new RECT { Left = display.Left, Top = display.Top, Right = display.Left + display.Width, Bottom = display.Top + display.Height };
+            return RefreshAt(display.Left, display.Top, display.Width, display.Height);
+        }
+
+        /// <summary>The refresh rate of the display that holds most of a
+        /// rectangle, in hertz (<see cref="RefreshOf"/>).</summary>
+        internal static int RefreshAt(int left, int top, int width, int height)
+        {
+            var rect = new RECT { Left = left, Top = top, Right = left + width, Bottom = top + height };
             var monitor = MonitorFromRect(ref rect, MONITOR_DEFAULTTONEAREST);
             var info = new MONITORINFOEX { cbSize = Marshal.SizeOf<MONITORINFOEX>() };
             if (monitor == IntPtr.Zero || !GetMonitorInfoEx(monitor, ref info)) return DefaultRefreshHz;

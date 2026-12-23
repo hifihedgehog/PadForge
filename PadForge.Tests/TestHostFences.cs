@@ -174,6 +174,15 @@ namespace PadForge.Tests
         internal static void Set() => PadForge.Views.TouchControllerArrangeWindow.OffLimitsForTest = true;
     }
 
+    /// <summary>A window that watches another PC is made and never shown, and
+    /// neither are its flyout and its bar. It opens no speaker and takes no
+    /// keyboard and no mouse.</summary>
+    internal static class WatchWindowOffLimits
+    {
+        [ModuleInitializer]
+        internal static void Set() => PadForge.Views.WatchWindow.OffLimitsForTest = true;
+    }
+
     /// <summary>No touch window of the Touch Controller a test puts up lies
     /// on a monitor, where the desktop's touches and clicks would reach it
     /// (#599).</summary>

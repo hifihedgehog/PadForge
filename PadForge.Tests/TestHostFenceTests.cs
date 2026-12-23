@@ -234,6 +234,7 @@ namespace PadForge.Tests
         private const string RecorderReadersFile = "PadForge.App/Common/Recording/RecorderReaders.cs";
         private const string DialogWindowFile = "PadForge.App/Views/DialogWindow.cs";
         private const string ArrangeWindowFile = "PadForge.App/Views/TouchControllerArrangeWindow.xaml.cs";
+        private const string WatchWindowFile = "PadForge.App/Views/WatchWindow.xaml.cs";
         private const string TouchOverlayFile = Services + "TouchController/Overlay/TouchControllerOverlay.cs";
         private const string TouchpadReaderFile = "PadForge.Engine/Common/PrecisionTouchpadReader.cs";
         private const string RawInputListenerFile = "PadForge.Engine/Common/RawInputListener.cs";
@@ -295,6 +296,7 @@ namespace PadForge.Tests
             (RecorderReadersFile, "RecorderReaders"),
             (DialogWindowFile, "DialogWindow"),
             (ArrangeWindowFile, "TouchControllerArrangeWindow"),
+            (WatchWindowFile, "WatchWindow"),
             (TouchOverlayFile, "TouchControllerOverlay"),
             (TouchpadReaderFile, "PrecisionTouchpadReader"),
             (RawInputListenerFile, "RawInputListener"),
@@ -365,6 +367,7 @@ namespace PadForge.Tests
             Assert.True(PadForge.Common.Recording.RecorderReaders.OffLimitsForTest);
             Assert.True(PadForge.Views.DialogWindow.OffLimitsForTest);
             Assert.True(PadForge.Views.TouchControllerArrangeWindow.OffLimitsForTest);
+            Assert.True(PadForge.Views.WatchWindow.OffLimitsForTest);
             Assert.True(PadForge.Services.TouchController.TouchControllerOverlay.OffLimitsForTest);
             Assert.True(PadForge.Engine.PrecisionTouchpadReader.OffLimitsForTest);
             Assert.True(PadForge.Engine.RawInputListener.OffLimitsForTest);

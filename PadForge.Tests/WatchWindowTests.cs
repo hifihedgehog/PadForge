@@ -1,0 +1,454 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Automation.Peers;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Threading;
+using PadForge.Common;
+using PadForge.Engine.RemotePlay.Link;
+using PadForge.Services.RemotePlay;
+using PadForge.Services.RemotePlay.Watch;
+using PadForge.Views;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// The window that shows another PC, made and never shown: its keys, full
+    /// screen and its bar, its place, and its end. What it says is in
+    /// <see cref="WatchSessionTests"/>.
+    /// </summary>
+    [Collection("WpfApplicationSingleton")]
+    public class WatchWindowTests
+    {
+        private static WatchWindow Open()
+        {
+            var window = new WatchWindow("Living Room", new RemotePlayView(), 100, (width, height, rate) => new LinkWatch(() => null, "aa", width, height, rate));
+            window.Open(null);
+            return window;
+        }
+
+        private static void Run(Action<WatchWindow, Dispatcher> test) => PageRenderDumpPages.WithApp((_, dispatcher) =>
+        {
+            var window = Open();
+            try { test(window, dispatcher); }
+            finally { window.Close(); }
+        }, TimeSpan.FromMinutes(2), "the test of the watching window timed out");
+
+        private static void Play(WatchWindow window)
+        {
+            window.Session.Hear("""{"type":"allowed","input":true,"displays":[{"id":"\\\\.\\DISPLAY1","width":2560,"height":1440,"main":true},{"id":"\\\\.\\DISPLAY2","width":1920,"height":1080}]}""");
+            window.Session.Follow(LinkWatchState.Watching);
+            window.Session.PictureShows();
+            Assert.Null(window.Session.Panel);
+        }
+
+        // ─────────────────────────────────────────────
+        //  Full screen
+        // ─────────────────────────────────────────────
+
+        /// <summary>F11 goes into full screen and back, and so does Alt with
+        /// Enter. Escape goes back. A key that is held down counts once, and all
+        /// other keys are left alone.</summary>
+        [Fact]
+        public void TheKeys_OfFullScreen() => Run((window, _) =>
+        {
+            Assert.False(window.Press(Key.Escape));
+            Assert.False(window.Press(Key.Tab));
+            Assert.False(window.Press(Key.Enter));
+            Assert.False(window.Press(Key.F11, ModifierKeys.Control));
+            foreach (var (key, with) in new[] { (Key.F11, ModifierKeys.None), (Key.Enter, ModifierKeys.Alt) })
+            {
+                Assert.True(window.Press(key, with));
+                Assert.True(window.IsFullScreen);
+                Assert.True(window.Press(key, with, again: true));
+                Assert.True(window.IsFullScreen);
+                Assert.True(window.Press(key, with));
+                Assert.False(window.IsFullScreen);
+            }
+            window.Press(Key.F11);
+            Assert.False(window.Press(Key.A));
+            Assert.True(window.Press(Key.Escape));
+            Assert.False(window.IsFullScreen);
+        });
+
+        /// <summary>In full screen the picture is all there is. Afterward the
+        /// window is what it was before, with its title bar and its
+        /// strip.</summary>
+        [Theory]
+        [InlineData(WindowState.Normal)]
+        [InlineData(WindowState.Maximized)]
+        public void FullScreen_GoesBackToWhatTheWindowWas(WindowState before) => Run((window, _) =>
+        {
+            window.WindowState = before;
+            void Is(bool full, WindowStyle style, WindowState state) => Assert.Equal((full, style, state, full ? Visibility.Collapsed : Visibility.Visible, !full, full),
+                (window.IsFullScreen, window.WindowStyle, window.WindowState, window.Head.Visibility, window.HeadBar.IsHitTestVisible, window.BarShows));
+            Is(false, WindowStyle.SingleBorderWindow, before);
+            Click(window.Strip, "Watch_FullScreen");
+            Is(true, WindowStyle.None, WindowState.Maximized);
+            Click(window.Bar, "Watch_LeaveFullScreen");
+            Is(false, WindowStyle.SingleBorderWindow, before);
+        });
+
+        /// <summary>The Windows key with Down takes the window out of full
+        /// screen without asking. It gets its title bar back. A minimized window
+        /// stays in full screen, and is there again when the user comes
+        /// back.</summary>
+        [Fact]
+        public void WindowsTakesItOutOfFullScreen_AndTheTitleBarIsBack() => Run((window, _) =>
+        {
+            window.WindowState = WindowState.Maximized;
+            window.IsFullScreen = true;
+            // A window without a handle hears of no change by itself.
+            void Windows(WindowState state)
+            {
+                window.WindowState = state;
+                typeof(Window).GetMethod("OnStateChanged", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(window, [EventArgs.Empty]);
+            }
+            Windows(WindowState.Minimized);
+            Assert.True(window.IsFullScreen);
+            Windows(WindowState.Maximized);
+            Assert.True(window.IsFullScreen);
+            Windows(WindowState.Normal);
+            Assert.Equal((false, WindowStyle.SingleBorderWindow, WindowState.Normal, Visibility.Visible),
+                (window.IsFullScreen, window.WindowStyle, window.WindowState, window.Head.Visibility));
+        });
+
+        /// <summary>The bar is there when full screen begins, so the user sees
+        /// the way out. It goes when the pointer rests, and the pointer with it.
+        /// A move brings the pointer, and the top edge brings the bar.</summary>
+        [Fact]
+        public void TheBar_ComesAtTheTopEdge_AndGoesWhenThePointerRests() => Run((window, _) =>
+        {
+            Play(window);
+            void Is(bool bar, Cursor pointer) => Assert.Equal((bar, pointer), (window.BarShows, window.Stage.Cursor));
+            window.PointerAt(new Point(300, 0));
+            Is(false, null);
+            window.IsFullScreen = true;
+            Is(true, null);
+            window.Rests();
+            Is(false, Cursors.None);
+            window.PointerAt(new Point(300, 200));
+            Is(false, null);
+            window.Rests();
+            // WPF says the same place again after a change of the layout.
+            window.PointerAt(new Point(300, 200));
+            Is(false, Cursors.None);
+            window.PointerAt(new Point(300, 1));
+            Is(true, null);
+            window.Rests();
+            window.IsFullScreen = false;
+            Is(false, null);
+        });
+
+        /// <summary>The bar also comes when the keyboard and the mouse go over
+        /// or come back, since it says how to get them back.</summary>
+        [Fact]
+        public void TheBar_ComesWithTheCapture() => Run((window, _) =>
+        {
+            Play(window);
+            window.Session.Captured = true;
+            Assert.False(window.BarShows);
+            window.IsFullScreen = true;
+            window.Rests();
+            window.Session.Captured = false;
+            Assert.True(window.BarShows);
+            window.Rests();
+            window.Session.Captured = true;
+            Assert.True(window.BarShows);
+        });
+
+        /// <summary>A panel in full screen has a button, so the pointer comes
+        /// back with it and stays.</summary>
+        [Fact]
+        public void ThePointerStays_WhileThePanelShows() => Run((window, _) =>
+        {
+            Play(window);
+            window.IsFullScreen = true;
+            window.Rests();
+            Assert.Equal(Cursors.None, window.Stage.Cursor);
+            window.Session.Follow(LinkWatchState.Ended, "stopped");
+            Assert.Null(window.Stage.Cursor);
+            window.Rests();
+            Assert.Equal((false, null), (window.BarShows, window.Stage.Cursor));
+        });
+
+        /// <summary>Without a mouse: Tab brings the bar, and Tab goes through it
+        /// and begins again. It stays as long as the keyboard is in it, and not
+        /// while the keyboard works on the other PC. Escape puts it away, and
+        /// the next one ends full screen.</summary>
+        [Fact]
+        public void TheBar_WorksWithTheKeyboard() => Run((window, dispatcher) =>
+        {
+            Play(window);
+            window.IsFullScreen = true;
+            window.Rests();
+            Assert.True(window.Press(Key.Tab));
+            Assert.True(window.BarShows);
+
+            // The popup stays closed here, so its content gets a window that lies
+            // off every monitor and is not activated.
+            var content = (FrameworkElement)window.FullScreenBar.Child;
+            window.FullScreenBar.Child = null;
+            content.DataContext = window.Session;
+            var host = new Window { Content = content, Width = 960, Height = 100, Left = -32000, Top = -32000, ShowActivated = false, ShowInTaskbar = false };
+            KeyboardPopup.FromKeyboardForTest = () => true;
+            try
+            {
+                host.Show();
+                PageRenderDump.Settle(dispatcher);
+                var order = new List<string>();
+                window.Bar.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+                for (int i = 0; i < 6; i++)
+                {
+                    var at = (UIElement)FocusManager.GetFocusedElement(host);
+                    order.Add(AutomationProperties.GetAutomationId(at));
+                    at.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+                }
+                Assert.Equal(new[] { "Watch_Sound", "Watch_Volume", "Watch_Settings", "Watch_LeaveFullScreen", "Watch_Stop", "Watch_Sound" }, order);
+                Assert.True(window.Bar.IsKeyboardFocusWithin);
+                Assert.False(window.Press(Key.Tab));
+                window.Rests();
+                Assert.True(window.BarShows);
+                window.Session.Captured = true;
+                window.Rests();
+                Assert.False(window.BarShows);
+                window.Session.Captured = false;
+                window.Bar.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+                Assert.True(window.Press(Key.Escape));
+                Assert.Equal((false, true), (window.BarShows, window.IsFullScreen));
+            }
+            finally
+            {
+                KeyboardPopup.FromKeyboardForTest = null;
+                host.Close();
+            }
+            Assert.True(window.Press(Key.Escape));
+            Assert.False(window.IsFullScreen);
+        });
+
+        // ─────────────────────────────────────────────
+        //  The picture
+        // ─────────────────────────────────────────────
+
+        /// <summary>The picture is hidden until it is drawn, and again when the
+        /// panel has been drawn under it. It stays when it is back before that.
+        /// Hidden, it keeps its size, so its first frame fits.</summary>
+        [Fact]
+        public void ThePicture_IsHiddenWhileThePanelShows() => Run((window, dispatcher) =>
+        {
+            void Is(Visibility picture) => Assert.Equal(picture, window.Screen.Visibility);
+            Is(Visibility.Hidden);
+            Play(window);
+            Is(Visibility.Visible);
+            window.Session.Hear("""{"type":"held","on":true}""");
+            Is(Visibility.Visible);
+            window.Session.Hear("""{"type":"held","on":false}""");
+            PageRenderDump.Settle(dispatcher);
+            Is(Visibility.Visible);
+            window.Session.Hear("""{"type":"held","on":true}""");
+            PageRenderDump.Settle(dispatcher);
+            Is(Visibility.Hidden);
+            window.Session.Hear("""{"type":"held","on":false}""");
+            Is(Visibility.Visible);
+        });
+
+        /// <summary>Windows asks before it starts the screen saver. The answer is
+        /// no as long as the picture shows, and only then.</summary>
+        [Fact]
+        public void TheScreenSaver_WaitsForThePicture() => Run((window, _) =>
+        {
+            const int Command = 0x0112;
+            Assert.False(window.HoldsOff(Command, 0xF140));
+            Play(window);
+            Assert.True(window.HoldsOff(Command, 0xF140));
+            // Windows uses the last four bits for itself.
+            Assert.True(window.HoldsOff(Command, 0xF143));
+            Assert.False(window.HoldsOff(Command, 0xF060));
+            Assert.False(window.HoldsOff(0x0111, 0xF140));
+            window.Session.Follow(LinkWatchState.Ended, "stopped");
+            Assert.False(window.HoldsOff(Command, 0xF140));
+        });
+
+        /// <summary>A click into the picture asks for the keyboard and the mouse.
+        /// It cannot be made without the right.</summary>
+        [Fact]
+        public void ThePicture_CanBeClickedWithTheRightOnly() => Run((window, dispatcher) =>
+        {
+            void Is(bool there, bool works)
+            {
+                PageRenderDump.Settle(dispatcher);
+                Assert.Equal((there ? Visibility.Visible : Visibility.Collapsed, works), (window.Picture.Visibility, window.Picture.IsEnabled));
+            }
+            Is(false, false);
+            Play(window);
+            Is(true, true);
+            Assert.Equal(window.Session.Note, AutomationProperties.GetName(window.Picture));
+            window.Session.Hear("""{"type":"input","on":false}""");
+            Is(true, false);
+            window.Session.Follow(LinkWatchState.Interrupted);
+            Is(false, false);
+        });
+
+        // ─────────────────────────────────────────────
+        //  The controls
+        // ─────────────────────────────────────────────
+
+        /// <summary>A screen reader and an assistant find each control by its
+        /// name, and an assistant by its ID.</summary>
+        [Fact]
+        public void EveryControl_HasANameAndAnId() => Run((window, dispatcher) =>
+        {
+            void Named(DependencyObject root, int least)
+            {
+                PageRenderDump.Settle(dispatcher);
+                var controls = Controls(root).Where(c => c.Visibility == Visibility.Visible).ToList();
+                Assert.True(controls.Count >= least, controls.Count + " controls");
+                Assert.Empty(controls.Where(c => string.IsNullOrEmpty(UIElementAutomationPeer.CreatePeerForElement(c)?.GetName())).Select(AutomationProperties.GetAutomationId));
+                var ids = controls.Select(AutomationProperties.GetAutomationId).ToList();
+                Assert.All(ids, id => Assert.StartsWith("Watch_", id));
+                Assert.Equal(ids.Distinct(), ids);
+            }
+            Named(window.Root, 5);
+            Play(window);
+            Named(window.Root, 6);
+            Named(window.Bar, 5);
+            Named(new WatchPictureSettings { DataContext = window.Session }, 7);
+        });
+
+        /// <summary>What is picked in the flyout reaches the session, and the
+        /// flyout shows what was picked before.</summary>
+        [Fact]
+        public void TheFlyout_ShowsAndTakesThePicks() => Run((window, dispatcher) =>
+        {
+            Play(window);
+            window.Session.Quality = RemotePlayQuality.Best;
+            var flyout = new WatchPictureSettings { DataContext = window.Session };
+            PageRenderDump.Settle(dispatcher);
+            RadioButton Radio(string id) => (RadioButton)Find(flyout, id);
+            Assert.True(Radio("Watch_Quality_Best").IsChecked);
+            Assert.True(Radio("Watch_Fit_Whole").IsChecked);
+            Radio("Watch_Quality_LeastDelay").IsChecked = true;
+            Radio("Watch_Fit_Fill").IsChecked = true;
+            Assert.Equal((RemotePlayQuality.Fastest, RemotePlayFit.Fill), (window.Session.Quality, window.Session.Fit));
+            Assert.False(Radio("Watch_Quality_Best").IsChecked);
+
+            var displays = (ComboBox)Find(flyout, "Watch_Display");
+            Assert.Equal((Visibility.Visible, 3, 0), (displays.Visibility, displays.Items.Count, displays.SelectedIndex));
+            displays.SelectedIndex = 2;
+            Assert.Equal(2, window.Session.Display);
+        });
+
+        /// <summary>The button of the settings makes its flyout, and the sound's
+        /// button and slider are the session's.</summary>
+        [Fact]
+        public void TheStrip_IsTheSessions() => Run((window, dispatcher) =>
+        {
+            Play(window);
+            PageRenderDump.Settle(dispatcher);
+            Click(window.Strip, "Watch_Settings");
+            var sound = (ToggleButton)Find(window.Strip, "Watch_Sound");
+            var volume = (Slider)Find(window.Strip, "Watch_Volume");
+            Assert.Equal((true, 100.0, true), (sound.IsChecked, volume.Value, volume.IsEnabled));
+            sound.IsChecked = false;
+            volume.Value = 40;
+            PageRenderDump.Settle(dispatcher);
+            Assert.Equal((false, 40, false), (window.Session.Sound, window.Session.Volume, volume.IsEnabled));
+        });
+
+        // ─────────────────────────────────────────────
+        //  The end
+        // ─────────────────────────────────────────────
+
+        /// <summary>Whatever happens at the moment, closing the window ends
+        /// it.</summary>
+        [Fact]
+        public void TheWindow_ClosesInEachState() => PageRenderDumpPages.WithApp((_, dispatcher) =>
+        {
+            var ways = new List<(string What, Action<WatchWindow> Do)>
+            {
+                ("title bar", window => window.Close()),
+                ("Stop", window => { Play(window); PageRenderDump.Settle(dispatcher); Click(window.Strip, "Watch_Stop"); }),
+                ("Cancel", window => { PageRenderDump.Settle(dispatcher); Click(window.Cover, "Watch_Close"); }),
+                ("full screen", window => { Play(window); window.IsFullScreen = true; window.Close(); }),
+                ("no decoder", window => { window.Session.PictureFails(); PageRenderDump.Settle(dispatcher); Click(window.Cover, "Watch_Close"); }),
+            };
+            foreach (var state in Enum.GetValues<LinkWatchState>())
+                ways.Add((state.ToString(), window => { window.Session.Follow(state); window.Close(); }));
+            foreach (var (what, close) in ways)
+            {
+                var window = Open();
+                int closed = 0;
+                window.Closed += (_, _) => closed++;
+                close(window);
+                Assert.True((closed, window.Session.Watch, window.BarShows && window.FullScreenBar.IsOpen) is (1, null, false), what);
+                // What was on its way comes to a window that is gone.
+                window.Session.PictureShows();
+                window.Session.Captured = true;
+                PageRenderDump.Settle(dispatcher);
+            }
+        }, TimeSpan.FromMinutes(2), "the test of the watching window's end timed out");
+
+        // ─────────────────────────────────────────────
+        //  The place
+        // ─────────────────────────────────────────────
+
+        /// <summary>The first window is in the middle of the display, has the
+        /// shape of the picture without bars, and is never larger than the
+        /// display. The title bar and the strip take 89 above the
+        /// picture.</summary>
+        [Theory]
+        // 1920 by 1080 with a taskbar: 16:9, 16:10, two displays wide, a display that stands.
+        [InlineData(0, 0, 1920, 1032, 1.0, 16.0 / 9, 1310, 826)]
+        [InlineData(0, 0, 1920, 1032, 1.0, 16.0 / 10, 1179, 826)]
+        [InlineData(0, 0, 1920, 1032, 1.0, 32.0 / 9, 1536, 521)]
+        [InlineData(0, 0, 1920, 1032, 1.0, 9.0 / 16, 720, 826)]
+        // 3840 by 2160 at 150 %, to the left of the main display.
+        [InlineData(-3840, -200, 0, 1888, 1.5, 16.0 / 9, 2732, 1670)]
+        // Less room than the window's least size.
+        [InlineData(0, 0, 640, 360, 1.0, 16.0 / 9, 640, 360)]
+        public void TheFirstPlace_HasThePicturesShape(int left, int top, int right, int bottom, double scale, double shape, int width, int height)
+        {
+            var area = new FlyoutPlacement.WorkArea(left, top, right, bottom, scale);
+            var place = WatchPlace.First(area, shape, 89, new Size(720, 400));
+            Assert.Equal((width, height), (place.Width, place.Height));
+            Assert.Equal((left + (right - left - width) / 2, top + (bottom - top - height) / 2), (place.Left, place.Top));
+        }
+
+        /// <summary>A maximized window hangs over the display by its frame. The
+        /// picture is moved in by just as much, so each of its pixels is one of
+        /// the display's.</summary>
+        [Fact]
+        public void ThePicture_IsMovedInByWhatHangsOver()
+        {
+            Assert.Equal(new Thickness(8, 8, 8, 8), WatchWindow.Overhang(new WatchPlace(-8, -8, 1936, 1096), new Int32Rect(0, 0, 1920, 1080), 1));
+            Assert.Equal(new Thickness(8.8, 8.8, 8.8, 8.8), WatchWindow.Overhang(new WatchPlace(1909, -11, 2582, 1462), new Int32Rect(1920, 0, 2560, 1440), 1.25));
+            Assert.Equal(default, WatchWindow.Overhang(new WatchPlace(0, 0, 1920, 1080), new Int32Rect(0, 0, 1920, 1080), 1));
+            // Windows may leave a row free for a taskbar that hides.
+            Assert.Equal(default, WatchWindow.Overhang(new WatchPlace(0, 0, 1920, 1079), new Int32Rect(0, 0, 1920, 1080), 1));
+        }
+
+        private static IEnumerable<FrameworkElement> Controls(DependencyObject root)
+        {
+            foreach (var child in LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>())
+            {
+                if (child is Popup) continue;
+                if (child is ButtonBase or Slider or ComboBox) yield return (FrameworkElement)child;
+                else foreach (var below in Controls(child)) yield return below;
+            }
+        }
+
+        private static FrameworkElement Find(DependencyObject root, string id) => Controls(root).Single(c => AutomationProperties.GetAutomationId(c) == id);
+
+        private static void Click(DependencyObject root, string id)
+        {
+            var button = (ButtonBase)Find(root, id);
+            if (button.Command != null) button.Command.Execute(null);
+            else button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        }
+    }
+}

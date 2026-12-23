@@ -2316,10 +2316,8 @@ namespace PadForge.Tests
             var keyboard = Device(A, InputDeviceType.Keyboard);
             Device(B);
             Set("LeftThumbAxisX", Ramp(B, "Button 65", A, "Button 66", B));
-            var collect = typeof(InputService).GetMethod("CollectSuppressedInputs", BindingFlags.NonPublic | BindingFlags.Static);
-            Assert.NotNull(collect);
             var keys = new HashSet<int>();
-            collect.Invoke(null, new object[] { keyboard, keys, new HashSet<int>(), new List<InputManager.HookRowKey>() });
+            InputService.CollectSuppressedInputs(keyboard, keys, new HashSet<int>(), new List<InputManager.HookRowKey>());
             Assert.Contains(65, keys);
             Assert.DoesNotContain(66, keys);
         }
@@ -2355,10 +2353,8 @@ namespace PadForge.Tests
         {
             var keyboard = Device(A, InputDeviceType.Keyboard);
             Set(target, new MappingSource { Kind = kind, DeviceGuid = A, Descriptor = "Button 65", ParamYDescriptor = "Button 66" });
-            var collect = typeof(InputService).GetMethod("CollectSuppressedInputs", BindingFlags.NonPublic | BindingFlags.Static);
-            Assert.NotNull(collect);
             var keys = new HashSet<int>();
-            collect.Invoke(null, new object[] { keyboard, keys, new HashSet<int>(), new List<InputManager.HookRowKey>() });
+            InputService.CollectSuppressedInputs(keyboard, keys, new HashSet<int>(), new List<InputManager.HookRowKey>());
             Assert.Equal(descriptor, keys.Contains(65));
             Assert.Equal(paramY, keys.Contains(66));
         }

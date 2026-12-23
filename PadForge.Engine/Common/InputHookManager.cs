@@ -8,8 +8,13 @@ namespace PadForge.Engine.Common
 {
     /// <summary>
     /// Manages WH_KEYBOARD_LL and WH_MOUSE_LL low-level hooks for suppressing
-    /// mapped inputs from keyboards and mice. Only suppresses inputs that are
-    /// in the active suppression sets — non-mapped keys/buttons pass through normally.
+    /// mapped inputs from keyboards and mice: the keys and buttons in the
+    /// active suppression sets, and the movement and wheel turns
+    /// <see cref="MouseMotionConsume"/> holds. All other input passes through.
+    ///
+    /// <para>A key the hook eats reaches no program. A mouse event it eats
+    /// still reaches the programs that read Raw Input
+    /// (<see cref="MouseMotionConsume"/>).</para>
     ///
     /// Hooks require a thread with a message pump. This class creates its own
     /// dedicated thread with a GetMessage loop.
@@ -136,14 +141,17 @@ namespace PadForge.Engine.Common
         private const int WM_SYSKEYUP = 0x0105;
 
         // Mouse messages
+        private const int WM_MOUSEMOVE = 0x0200;
         private const int WM_LBUTTONDOWN = 0x0201;
         private const int WM_LBUTTONUP = 0x0202;
         private const int WM_RBUTTONDOWN = 0x0204;
         private const int WM_RBUTTONUP = 0x0205;
         private const int WM_MBUTTONDOWN = 0x0207;
         private const int WM_MBUTTONUP = 0x0208;
+        private const int WM_MOUSEWHEEL = 0x020A;
         private const int WM_XBUTTONDOWN = 0x020B;
         private const int WM_XBUTTONUP = 0x020C;
+        private const int WM_MOUSEHWHEEL = 0x020E;
 
         [StructLayout(LayoutKind.Sequential)]
         private struct MSG
@@ -215,10 +223,10 @@ namespace PadForge.Engine.Common
         // thread (ConsumePaused), read before each set lookup.
         private static volatile bool _consumePaused = true;
 
-        // Key/button state captured from suppressed inputs. WH_KEYBOARD_LL and
-        // WH_MOUSE_LL run in the RIT before WM_INPUT is generated — suppressed
-        // inputs never reach RawInputListener. These arrays bridge that gap so
-        // the polling loop still sees the input.
+        // Key/button state captured from suppressed inputs. A key the
+        // keyboard hook eats never reaches RawInputListener, and its array
+        // bridges that gap so the polling loop still sees it. A mouse button
+        // the mouse hook eats does reach it (MouseMotionConsume).
         private static readonly bool[] _hookedKeyState = new bool[256];
         private static volatile bool _hasHookedKeys;
         private static readonly bool[] _hookedMouseState = new bool[5]; // L, M, R, X1, X2 (MouseMessageToButtonId)
@@ -343,7 +351,7 @@ namespace PadForge.Engine.Common
 
         private const uint LLKHF_EXTENDED = 0x01;
         private const uint LLKHF_INJECTED = 0x10;
-        private const uint LLMHF_INJECTED = 0x01;
+        internal const uint LLMHF_INJECTED = 0x01;
 
         /// <summary>Injects one key or mouse-button event with the replay
         /// tag. <paramref name="code"/> is a VK code, or
@@ -589,12 +597,6 @@ namespace PadForge.Engine.Common
         }
 
         /// <summary>
-        /// Returns true if any keys or mouse buttons are being suppressed.
-        /// </summary>
-        public bool HasAnySuppression =>
-            _suppressedVKeys.Count > 0 || _suppressedMouseButtons.Count > 0;
-
-        /// <summary>
         /// Merges suppressed-key state into a destination boolean array.
         /// Called by keyboard wrappers to recover input that WH_KEYBOARD_LL
         /// prevented from reaching Raw Input (WM_INPUT is not generated for
@@ -624,7 +626,8 @@ namespace PadForge.Engine.Common
 
         /// <summary>
         /// Merges suppressed mouse-button state into a destination boolean array.
-        /// Same principle as <see cref="MergeHookedKeyState"/> but for WH_MOUSE_LL.
+        /// Raw Input reports a suppressed button as well, where a suppressed
+        /// key (<see cref="MergeHookedKeyState"/>) is seen by the hook alone.
         /// Button IDs: 0=Left, 1=Middle, 2=Right, 3=X1, 4=X2.
         /// </summary>
         public static void MergeHookedMouseState(bool[] dest, int count)
@@ -789,9 +792,26 @@ namespace PadForge.Engine.Common
                     if (HandleMouseButton(buttonId, IsMouseDown(msg), ms.dwExtraInfo, ms.flags))
                         return (IntPtr)1; // Suppress
                 }
+                else if (MouseMotionConsume.Mice.Length != 0
+                         && msg is WM_MOUSEMOVE or WM_MOUSEWHEEL or WM_MOUSEHWHEEL)
+                {
+                    // Read in place: a mouse can send 8,000 of these a second.
+                    MSLLHOOKSTRUCT ms;
+                    unsafe { ms = *(MSLLHOOKSTRUCT*)lParam; }
+                    if (HandleMouseMotion(msg, ms.pt_x, ms.pt_y, ms.mouseData, ms.dwExtraInfo, ms.flags))
+                        return (IntPtr)1; // Suppress
+                }
             }
             return CallNextHookEx(_mouseHook, nCode, wParam, lParam);
         }
+
+        /// <summary>The mouse hook's decision for a move or a wheel turn:
+        /// true when the hook swallows it. A wheel message carries its signed
+        /// distance in the high word of <paramref name="mouseData"/>.</summary>
+        internal static bool HandleMouseMotion(int msg, int x, int y, uint mouseData, IntPtr extraInfo, uint flags)
+            => msg == WM_MOUSEMOVE
+                ? MouseMotionConsume.HandleMove(x, y, flags, extraInfo)
+                : MouseMotionConsume.HandleWheel((short)(mouseData >> 16), msg == WM_MOUSEHWHEEL, flags, extraInfo);
 
         /// <summary>The mouse hook's decision for one button event: true when
         /// the hook swallows it. Split from the callback so it runs without a
@@ -823,7 +843,7 @@ namespace PadForge.Engine.Common
                 if (isDown) _passedMouseDown[buttonId] = true;
                 return false;
             }
-            // Capture button state before suppressing (same reason as keyboard).
+            // Kept so the button's up goes the way its down went.
             _hookedMouseState[buttonId] = isDown;
             _hasHookedMouse = true;
             return true;

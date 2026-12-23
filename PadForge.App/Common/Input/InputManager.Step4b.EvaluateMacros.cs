@@ -1145,8 +1145,12 @@ namespace PadForge.Common.Input
         /// <summary>A layer macro's trigger key (keyboard state index) or
         /// mouse button (0=L, 1=M, 2=R, 3=X1, 4=X2) that the low-level hooks
         /// eat while the macro's layer gate is open
-        /// (InputService.CollectMacroTriggerKeys).</summary>
-        internal readonly record struct HookTriggerKey(MacroItem Macro, int Index, bool Mouse);
+        /// (InputService.CollectMacroTriggerKeys). A mouse's movement or wheel
+        /// has no index and names its mouse and the parts the trigger takes
+        /// instead.</summary>
+        internal readonly record struct HookTriggerKey(MacroItem Macro, int Index, bool Mouse,
+            PadForge.Engine.Common.ConsumedMouse Motion = null,
+            PadForge.Engine.Common.MouseParts Parts = PadForge.Engine.Common.MouseParts.None);
 
         private static volatile HookTriggerKey[] _layerGatedHookKeys = Array.Empty<HookTriggerKey>();
 
@@ -1164,8 +1168,12 @@ namespace PadForge.Common.Input
         /// <summary>A key (keyboard state index) or mouse button that a
         /// mapping row reads and the low-level hooks eat only while the
         /// engine evaluates that row (<see cref="RowReadsUnder"/>), from
-        /// InputService.CollectSuppressedInputs.</summary>
-        internal readonly record struct HookRowKey(int Slot, MappingSet Set, MappingRow Row, int Index, bool Mouse);
+        /// InputService.CollectSuppressedInputs. A mouse's movement or wheel
+        /// has no index and names its mouse and the parts the row reads
+        /// instead.</summary>
+        internal readonly record struct HookRowKey(int Slot, MappingSet Set, MappingRow Row, int Index, bool Mouse,
+            PadForge.Engine.Common.ConsumedMouse Motion = null,
+            PadForge.Engine.Common.MouseParts Parts = PadForge.Engine.Common.MouseParts.None);
 
         private static volatile HookRowKey[] _layerGatedHookRows = Array.Empty<HookRowKey>();
         private static volatile bool _hookRowsChanged;
@@ -1220,10 +1228,14 @@ namespace PadForge.Common.Input
             Array.Clear(_hookRowKeyBits);
             _hookRowMouseBits = 0;
             for (int i = 0; i < rows.Length; i++)
+                if (rows[i].Motion != null) rows[i].Motion.RowsNow = PadForge.Engine.Common.MouseParts.None;
+            for (int i = 0; i < rows.Length; i++)
             {
                 var e = rows[i];
                 if ((uint)e.Slot >= MaxPads || !RowReadsUnder(e.Set, e.Row, _hookRowLayers[e.Slot])) continue;
-                if (e.Mouse)
+                if (e.Motion != null)
+                    e.Motion.RowsNow |= e.Parts;
+                else if (e.Mouse)
                 {
                     if ((uint)e.Index < 5) _hookRowMouseBits |= 1 << e.Index;
                 }
@@ -1231,6 +1243,30 @@ namespace PadForge.Common.Input
                 {
                     _hookRowKeyBits[e.Index >> 6] |= 1UL << (e.Index & 63);
                 }
+            }
+        }
+
+        /// <summary>Poll thread, with the row bits current: the movement and
+        /// wheel turns each consumed mouse has held on the layers engaged now,
+        /// and whether a mapping reads the pointer. One length check while no
+        /// mouse is consumed.</summary>
+        private static void PublishConsumedMice(bool evaluating, HookTriggerKey[] macros)
+        {
+            var mice = PadForge.Engine.Common.MouseMotionConsume.Mice;
+            if (mice.Length == 0) return;
+            bool pointerRead = evaluating && PadForge.Services.CursorControlService.PointerReadLately;
+            if (PadForge.Engine.Common.MouseMotionConsume.PointerRead != pointerRead)
+                PadForge.Engine.Common.MouseMotionConsume.PointerRead = pointerRead;
+            foreach (var mouse in mice)
+            {
+                var now = PadForge.Engine.Common.MouseParts.None;
+                if (evaluating && mouse.OnLayers != PadForge.Engine.Common.MouseParts.None)
+                {
+                    now = mouse.RowsNow;
+                    for (int i = 0; i < macros.Length; i++)
+                        if (macros[i].Motion == mouse && MacroLayerGateOpen(macros[i].Macro)) now |= macros[i].Parts;
+                }
+                if (mouse.OnLayersNow != now) mouse.OnLayersNow = now;
             }
         }
 
@@ -1270,7 +1306,7 @@ namespace PadForge.Common.Input
                 for (int i = 0; i < entries.Length; i++)
                 {
                     var e = entries[i];
-                    if (e.Macro == null || !MacroLayerGateOpen(e.Macro)) continue;
+                    if (e.Macro == null || e.Motion != null || !MacroLayerGateOpen(e.Macro)) continue;
                     if (e.Mouse)
                     {
                         if ((uint)e.Index < 5) mouseBits |= 1 << e.Index;
@@ -1281,6 +1317,7 @@ namespace PadForge.Common.Input
                     }
                 }
             }
+            PublishConsumedMice(evaluating, entries);
 
             if (mouseBits == _gatedMouseBitsPublished
                 && keyBits.AsSpan().SequenceEqual(_gatedKeyBitsPublished))
@@ -2443,7 +2480,7 @@ namespace PadForge.Common.Input
         /// <summary>Maps a <see cref="MacroAxisTarget"/> to a raw-device axis
         /// index using the standard SDL gamepad layout (X/Y/Z = LX/LY/LT,
         /// rotZ/rotZ' approximated by rotX/rotY for RX/RY/RT).</summary>
-        private static int AxisTargetToDeviceIndex(MacroAxisTarget t) => t switch
+        internal static int AxisTargetToDeviceIndex(MacroAxisTarget t) => t switch
         {
             MacroAxisTarget.LeftStickX  => 0,
             MacroAxisTarget.LeftStickY  => 1,

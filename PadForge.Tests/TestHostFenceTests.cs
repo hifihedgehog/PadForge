@@ -155,6 +155,7 @@ namespace PadForge.Tests
         private const string VirtualController = Input + "HMaestroVirtualController.cs";
         private const string HeadTracker = Input + "HeadTrackerDevice.cs";
         private const string Hooks = "PadForge.Engine/Common/InputHookManager.cs";
+        private const string MouseMotion = "PadForge.Engine/Common/MouseMotionConsume.cs";
         private const string Startup = "PadForge.App/Common/StartupHelper.cs";
         private const string GiveBack = Services + "GiveBackTask.cs";
         private const string Ds3Driver = Services + "Ds3DriverInstaller.cs";
@@ -508,6 +509,8 @@ namespace PadForge.Tests
             new object[] { Kbm, "private static bool SetCursorPos(int x, int y, OutputCause cause)", "!PadForge.Engine.Common.InputHookManager.DesktopInputOffLimits && !ProgramInputGate.HoldsKeys(cause) && SetCursorPosNative(x, y);" },
             new object[] { Cursor, "private static bool SetCursorPos(int X, int Y, OutputCause cause)", "!PadForge.Engine.Common.InputHookManager.DesktopInputOffLimits && !PadForge.Common.Input.ProgramInputGate.HoldsKeys(cause) && SetCursorPosNative(X, Y);" },
 
+            new object[] { MouseMotion, "private static bool SetCursorPos(int x, int y)", "!InputHookManager.DesktopInputOffLimits && SetCursorPosNative(x, y);" },
+
             // The logon task.
             new object[] { Startup, "private static void DeleteLegacyRunEntry()", "if (OffLimitsForTest) return;" },
             new object[] { Startup, "private static int RunSchtasks(string arguments)", "if (OffLimitsForTest) return -1;" },
@@ -842,7 +845,7 @@ namespace PadForge.Tests
         {
             // The Keyboard + Mouse controller and the On-Screen Keyboard
             // queue their keys and buttons for the macros' wrapper to send.
-            var imports = Map((Hooks, 2), (Macros, 1), (Kbm, 1), (Cursor, 1));
+            var imports = Map((Hooks, 2), (MouseMotion, 1), (Macros, 1), (Kbm, 1), (Cursor, 1));
             Assert.Equal(imports, FenceSource.Census(@"\bextern\b.*\b(SendInput|SetCursorPos|SetWindowsHookEx|keybd_event|mouse_event)[A-Za-z]*\("));
             Assert.Equal(imports, FenceSource.Census(@"\bextern\b.*\b(SendInputNative|SetCursorPosNative|SetWindowsHookExNative)\("));
             Assert.Equal(imports, FenceSource.Census(@"(=>|\?|:|&&)[^;]*\b(SendInputNative|SetCursorPosNative|SetWindowsHookExNative)\("));

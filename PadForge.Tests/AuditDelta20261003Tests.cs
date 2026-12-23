@@ -1307,9 +1307,6 @@ namespace PadForge.Tests
         [Fact]
         public void TheConsumedKeys_SkipAModifiersOldDescriptor()
         {
-            var collect = typeof(InputService).GetMethod("CollectSuppressedInputs",
-                BindingFlags.NonPublic | BindingFlags.Static);
-            Assert.NotNull(collect);
             var g = Guid.NewGuid();
             var ud = new UserDevice();
             ud.LoadInstance(g, "Keyboard", g, "Keyboard");
@@ -1333,7 +1330,7 @@ namespace PadForge.Tests
             SettingsManager.SlotMappingSets[Slot] = ms;
 
             var keys = new HashSet<int>();
-            collect.Invoke(null, new object[] { ud, keys, new HashSet<int>(), new List<InputManager.HookRowKey>() });
+            InputService.CollectSuppressedInputs(ud, keys, new HashSet<int>(), new List<InputManager.HookRowKey>());
             Assert.Contains(65, keys);
             Assert.Contains(67, keys);
             Assert.Contains(70, keys);

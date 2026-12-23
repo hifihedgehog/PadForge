@@ -16948,6 +16948,7 @@ namespace PadForge.Services
             var suppressedMouse = new HashSet<int>();
             var layerGated = new List<InputManager.HookTriggerKey>();
             var rowGated = new List<InputManager.HookRowKey>();
+            var consumedMice = new List<ConsumedMouse>();
 
             foreach (var ud in snapshot)
             {
@@ -16958,14 +16959,17 @@ namespace PadForge.Services
                 // would be swallowed on every other keyboard instead (#549).
                 if (ServedByPadForgeDriver(ud)) continue;
 
-                // Collect all mapped virtual key codes / mouse buttons from this device's mappings.
-                CollectSuppressedInputs(ud, suppressedKeys, suppressedMouse, rowGated);
+                // Collect all mapped virtual key codes / mouse buttons from this device's mappings,
+                // and a mouse's movement and wheels.
+                var mouse = ud.IsMouse ? new ConsumedMouse(ud) : null;
+                CollectSuppressedInputs(ud, suppressedKeys, suppressedMouse, rowGated, mouse);
                 CollectMacroTriggerKeys(ud,
                     slot => (uint)slot < (uint)_mainVm.Pads.Count ? _mainVm.Pads[slot].Macros : null,
-                    suppressedKeys, suppressedMouse, layerGated);
+                    suppressedKeys, suppressedMouse, layerGated, mouse);
+                if (mouse != null && (mouse.Always | mouse.OnLayers) != MouseParts.None) consumedMice.Add(mouse);
             }
 
-            ApplyInputHooks(suppressedKeys, suppressedMouse, layerGated, rowGated);
+            ApplyInputHooks(suppressedKeys, suppressedMouse, layerGated, rowGated, consumedMice);
         }
 
         /// <summary>Installs or removes the low-level keyboard and mouse
@@ -16980,18 +16984,21 @@ namespace PadForge.Services
         /// layer gate is open (InputManager.PublishLayerGatedHookKeys), and
         /// <paramref name="rowGated"/> the inputs of mapping rows that run on
         /// some layers only, handed over while the engine evaluates the row.
-        /// None when omitted.</summary>
+        /// <paramref name="consumedMice"/> are the mice whose movement or
+        /// wheels are mapped (MouseMotionConsume). None when omitted.</summary>
         private void ApplyInputHooks(HashSet<int> suppressedKeys, HashSet<int> suppressedMouse,
-            List<InputManager.HookTriggerKey> layerGated = null, List<InputManager.HookRowKey> rowGated = null)
+            List<InputManager.HookTriggerKey> layerGated = null, List<InputManager.HookRowKey> rowGated = null,
+            List<ConsumedMouse> consumedMice = null)
         {
             bool chordHooks = PadForge.Common.Input.HandheldChordRuntime.NeedsHooks;
             var gated = layerGated?.ToArray() ?? Array.Empty<InputManager.HookTriggerKey>();
             var gatedRows = rowGated?.ToArray() ?? Array.Empty<InputManager.HookRowKey>();
             InputManager.SetLayerGatedHookKeys(gated);
             InputManager.SetLayerGatedHookRows(gatedRows);
+            MouseMotionConsume.Mice = consumedMice?.ToArray();
 
             if (suppressedKeys.Count > 0 || suppressedMouse.Count > 0 || gated.Length > 0
-                || gatedRows.Length > 0 || chordHooks)
+                || gatedRows.Length > 0 || MouseMotionConsume.Mice.Length > 0 || chordHooks)
             {
                 EnsureHookManager();
                 _hookManager.SetSuppressedKeys(suppressedKeys);
@@ -17218,6 +17225,7 @@ namespace PadForge.Services
             // ── Input hooks ──
             InputManager.SetLayerGatedHookKeys(Array.Empty<InputManager.HookTriggerKey>());
             InputManager.SetLayerGatedHookRows(Array.Empty<InputManager.HookRowKey>());
+            MouseMotionConsume.Mice = null;
             if (_hookManager != null)
             {
                 _hookManager.Stop();
@@ -17247,8 +17255,9 @@ namespace PadForge.Services
             => ud != null && ud.HidHideEnabled && !string.IsNullOrEmpty(ud.DevicePath)
                && !ServedByPadForgeDriver(ud) && !ud.IsTouchpad && !IsTouchpadMouseRow(ud);
 
-        /// <summary>Adds the keys and buttons of this device that alone
-        /// trigger a macro on one of its slots (<see cref="MacroTriggerConsumesKey"/>).
+        /// <summary>Adds the keys, buttons and wheel turns of this device that
+        /// alone trigger a macro on one of its slots
+        /// (<see cref="MacroTriggerConsumesKey"/>, <see cref="MacroTriggerWheel"/>).
         /// Consume Trigger Buttons promises the trigger input is eaten, and a
         /// keyboard key reaches programs through Windows, so only the hook
         /// eats it. Before, a macro pad key typed itself and then ran its
@@ -17264,7 +17273,8 @@ namespace PadForge.Services
         /// layer ate its key on every layer, and the key typed nowhere where
         /// the macro could not fire.</para></summary>
         internal static void CollectMacroTriggerKeys(UserDevice ud, Func<int, IEnumerable<MacroItem>> macrosOfSlot,
-            HashSet<int> keys, HashSet<int> mouseButtons, List<InputManager.HookTriggerKey> layerGated)
+            HashSet<int> keys, HashSet<int> mouseButtons, List<InputManager.HookTriggerKey> layerGated,
+            ConsumedMouse mouse = null)
         {
             if (!ud.IsKeyboard && !ud.IsMouse) return;
             var slots = SettingsManager.GetAssignedSlots(ud.InstanceGuid);
@@ -17275,6 +17285,17 @@ namespace PadForge.Services
                 if (macros == null) continue;
                 foreach (var macro in macros)
                 {
+                    var wheel = mouse != null ? MacroTriggerWheel(macro, ud.InstanceGuid) : MouseParts.None;
+                    if (wheel != MouseParts.None)
+                    {
+                        if (string.IsNullOrEmpty(macro.LayerMask)) mouse.Always |= wheel;
+                        else
+                        {
+                            mouse.OnLayers |= wheel;
+                            layerGated.Add(new InputManager.HookTriggerKey(macro, -1, Mouse: true, mouse, wheel));
+                        }
+                        continue;
+                    }
                     if (!MacroTriggerConsumesKey(macro, ud.InstanceGuid, out int index)) continue;
                     if (!string.IsNullOrEmpty(macro.LayerMask))
                         layerGated.Add(new InputManager.HookTriggerKey(macro, index, Mouse: !ud.IsKeyboard));
@@ -17294,16 +17315,43 @@ namespace PadForge.Services
         internal static bool MacroTriggerConsumesKey(MacroItem macro, Guid device, out int index)
         {
             index = -1;
-            if (macro == null || !macro.IsEnabled || !macro.ConsumeTriggerButtons) return false;
-            if (macro.TriggerMode is MacroTriggerMode.Always or MacroTriggerMode.CustomExpression) return false;
-            if (macro.TriggerButtons != 0 || macro.UsesPovTrigger || macro.UsesAxisTrigger) return false;
-            var entries = macro.GetTriggerInputEntries();
-            if (entries.Count != 1) return false;
-            var e = entries[0];
-            if (e.RawButton < 0 || e.DeviceGuid != device) return false;
-            if (!string.IsNullOrEmpty(e.Pov) || !string.IsNullOrEmpty(e.SourceDescriptor)) return false;
+            var e = OnlyTriggerEntry(macro, device);
+            if (e == null || e.RawButton < 0 || e.AxisTarget != MacroAxisTarget.None
+                || !string.IsNullOrEmpty(e.SourceDescriptor)) return false;
             index = e.RawButton;
             return true;
+        }
+
+        /// <summary>The wheel turns of the mouse <paramref name="device"/>
+        /// that alone trigger a macro, by the rules of
+        /// <see cref="MacroTriggerConsumesKey"/>. The editor saves a wheel
+        /// trigger as the axis in the wheel's place (InputManager
+        /// AxisTargetToDeviceIndex), an import as "Axis 2". Movement is left
+        /// to the pointer: a macro that fires on it watches the mouse, as a
+        /// mouse gesture does, and holding it would stop the mouse for one
+        /// press. The travel names read at rest in a macro.</summary>
+        internal static MouseParts MacroTriggerWheel(MacroItem macro, Guid device)
+        {
+            var e = OnlyTriggerEntry(macro, device);
+            if (e == null || e.RawButton >= 0) return MouseParts.None;
+            string input = e.AxisTarget == MacroAxisTarget.None ? e.SourceDescriptor
+                : "Axis " + InputManager.AxisTargetToDeviceIndex(e.AxisTarget);
+            if (PadForge.Engine.Common.Mapping.SourceCoercion.IsMouseTravelDescriptor(input)) return MouseParts.None;
+            return MouseMotionConsume.PartsRead(input, press: true, e.HalfAxis, e.Invert, e.Bidirectional) & MouseParts.Wheels;
+        }
+
+        /// <summary>The one input of <paramref name="device"/> that is a
+        /// macro's whole trigger, where the macro consumes it, or
+        /// null.</summary>
+        private static MacroItem.TriggerInputEntry OnlyTriggerEntry(MacroItem macro, Guid device)
+        {
+            if (macro == null || !macro.IsEnabled || !macro.ConsumeTriggerButtons) return null;
+            if (macro.TriggerMode is MacroTriggerMode.Always or MacroTriggerMode.CustomExpression) return null;
+            if (macro.TriggerButtons != 0 || macro.UsesPovTrigger || macro.TriggerAxisTargets.Length != 0) return null;
+            var entries = macro.GetTriggerInputEntries();
+            if (entries.Count != 1) return null;
+            var e = entries[0];
+            return e.DeviceGuid == device && string.IsNullOrEmpty(e.Pov) ? e : null;
         }
 
         /// <summary>
@@ -17328,9 +17376,16 @@ namespace PadForge.Services
         /// evaluates that row (InputManager.RowReadsUnder). Before, every
         /// row of every layer went into the static sets, so a key only a
         /// layer row read was dead on Base, where no row reads it.</para>
+        ///
+        /// <para>The movement and wheel turns the rows read go to
+        /// <paramref name="mouse"/> by the same rule, where the hook decides
+        /// them for that mouse alone (MouseMotionConsume).</para>
+        ///
+        /// <para>A slot switched off sends nothing, so nothing is held back
+        /// for it.</para>
         /// </summary>
         internal static void CollectSuppressedInputs(UserDevice ud, HashSet<int> keys, HashSet<int> mouseButtons,
-            List<InputManager.HookRowKey> layerGated)
+            List<InputManager.HookRowKey> layerGated, ConsumedMouse mouse = null)
         {
             var assignedSlots = SettingsManager.GetAssignedSlots(ud.InstanceGuid);
             if (assignedSlots == null) return;
@@ -17367,18 +17422,42 @@ namespace PadForge.Services
                 else mouseButtons.Add(index);
             }
 
+            // The movement and wheel turns one read takes from this mouse.
+            void AddParts(MouseParts parts)
+            {
+                if (mouse == null || parts == MouseParts.None) return;
+                if (gateRow == null) { mouse.Always |= parts; return; }
+                mouse.OnLayers |= parts;
+                layerGated.Add(new InputManager.HookRowKey(gateSlot, gateSet, gateRow, -1, Mouse: true, mouse, parts));
+            }
+
+            // A gate or a modifier is read as held or not, whatever it is.
+            void AddHeld(string descriptor, bool anyDevice)
+            {
+                AddDescriptor(descriptor);
+                AddParts(MouseMotionConsume.PartsRead(descriptor, press: true, anyDevice: anyDevice));
+            }
+
             // A key reads the controller it names, or any controller when it
             // names none (SourceKindRuntime.KeyDevice), so it is consumed
-            // there, whatever device its source names.
+            // there, whatever device its source names. It is a button or a
+            // key: no axis is read there (SourceKindRuntime.ReadKey).
             void AddKey(string descriptor, string keyDeviceGuid, MappingSource src)
             {
+                if (ReadsHere(keyDeviceGuid, src, out _)) AddDescriptor(descriptor);
+            }
+
+            bool ReadsHere(string keyDeviceGuid, MappingSource src, out bool anyDevice)
+            {
                 string dev = PadForge.Engine.Common.Mapping.SourceKindRuntime.KeyDevice(keyDeviceGuid, src);
-                if (dev.Length == 0 || string.Equals(dev, deviceGuidStr, StringComparison.OrdinalIgnoreCase))
-                    AddDescriptor(descriptor);
+                anyDevice = dev.Length == 0;
+                return anyDevice || string.Equals(dev, deviceGuidStr, StringComparison.OrdinalIgnoreCase);
             }
 
             foreach (int slotIndex in assignedSlots)
             {
+                if ((uint)slotIndex >= (uint)SettingsManager.SlotEnabled.Length || !SettingsManager.SlotEnabled[slotIndex]) continue;
+
                 // Authoritative per-slot MappingSet: every source on every row.
                 // The legacy PadSetting cannot encode Ramp/Incremental up/down
                 // keys (they live in ParamUp/ParamDown, not SourceDescriptor) or
@@ -17413,7 +17492,8 @@ namespace PadForge.Services
                                 // keys no mapping used.
                                 if (string.Equals(src.Kind, "InvertOnHold", StringComparison.Ordinal))
                                 {
-                                    AddKey(src.ParamModifier, src.ParamModifierDeviceGuid, src);
+                                    if (ReadsHere(src.ParamModifierDeviceGuid, src, out bool anyModifier))
+                                        AddHeld(src.ParamModifier, anyModifier);
                                     continue;
                                 }
                                 if (PadForge.Engine.Common.Mapping.SourceEvaluator.UsesUpDownKeys(src))
@@ -17439,8 +17519,9 @@ namespace PadForge.Services
                                 // suppressed source stayed unconsumed and leaked
                                 // to the foreground app. The touchpad auto-arm
                                 // classifier already walks both of them.
-                                if (src.ParamTravelSteerDeviceGuid == null) AddDescriptor(src.GateDescriptor);
-                                AddDescriptor(src.Gate2Descriptor);
+                                bool anyDevice = string.IsNullOrEmpty(src.DeviceGuid);
+                                if (src.ParamTravelSteerDeviceGuid == null) AddHeld(src.GateDescriptor, anyDevice);
+                                AddHeld(src.Gate2Descriptor, anyDevice);
 
                                 // Then exactly the descriptors each kind reads
                                 // on the row, by the rule its lanes apply
@@ -17464,9 +17545,17 @@ namespace PadForge.Services
                                 bool otherLane = rowKind != PadForge.Engine.Common.Mapping.TargetKind.BipolarAxis;
                                 if ((otherLane && InputManager.KindReadsDescriptor(src.Kind, stickRead: false))
                                     || (stickLane && InputManager.KindReadsDescriptor(src.Kind, stickRead: true)))
+                                {
                                     AddDescriptor(src.Descriptor);
+                                    AddParts(MouseMotionConsume.PartsRead(src.Descriptor,
+                                        press: MappingItem.IsDiscreteTarget(row.Target) && !MappingItem.IsTouchpadAxis(row.Target),
+                                        src.HalfAxis, src.Invert, src.Bidirectional, anyDevice));
+                                }
                                 if (stickLane && InputManager.ReadsStickPair(src.Kind))
+                                {
                                     AddDescriptor(src.ParamYDescriptor);
+                                    AddParts(MouseMotionConsume.PartsRead(src.ParamYDescriptor, press: false, anyDevice: anyDevice));
+                                }
                             }
                         }
                     }
@@ -17480,7 +17569,9 @@ namespace PadForge.Services
                 // where the slot has no row for its target, so one a row of
                 // a slot with rows reads already follows that row's layer.
                 // The rest stay as the fallback for configs not resaved
-                // since the MappingSet UI shipped.
+                // since the MappingSet UI shipped. Movement and the wheels
+                // come from the rows alone: a load builds rows for a file
+                // without them (MappingSetMigrator.BuildFromLegacy).
                 var us = SettingsManager.FindSettingByInstanceGuidAndSlot(ud.InstanceGuid, slotIndex);
                 var ps = us?.GetPadSetting();
                 if (ps != null)

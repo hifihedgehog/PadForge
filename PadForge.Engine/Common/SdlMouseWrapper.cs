@@ -184,8 +184,7 @@ namespace PadForge.Engine
             state.Axis[2] = Math.Clamp(AxisCenter + (int)(scrollSum * ScrollScale), 0, 65535);
 
             RawInputListener.GetMouseButtons(_rawInputHandle, _mouseButtonBuffer);
-            // Merge buttons captured by the low-level mouse hook (same reason
-            // as keyboard — WH_MOUSE_LL suppression blocks WM_INPUT).
+            // The buttons the low-level mouse hook holds back.
             InputHookManager.MergeHookedMouseState(_mouseButtonBuffer, 5);
             state.Buttons[0] = _mouseButtonBuffer[0]; // Left
             state.Buttons[1] = _mouseButtonBuffer[1]; // Middle

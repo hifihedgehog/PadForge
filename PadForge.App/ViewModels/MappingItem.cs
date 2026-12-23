@@ -235,24 +235,25 @@ namespace PadForge.ViewModels
         /// axis-source row targeting a stick axis does not. Pushed to
         /// each ExtraSource so the per-source deadzone visibility on
         /// extras matches.</summary>
-        public bool IsTargetDiscrete
+        public bool IsTargetDiscrete => IsDiscreteTarget(TargetSettingName);
+
+        /// <summary><see cref="IsTargetDiscrete"/> by the target's
+        /// name.</summary>
+        internal static bool IsDiscreteTarget(string target)
         {
-            get
-            {
-                var t = TargetSettingName ?? "";
-                if (t.Contains("ThumbAxis", StringComparison.Ordinal)
-                    || t.StartsWith("RawAxis", StringComparison.Ordinal)
-                    || t.StartsWith("KbmMouse", StringComparison.Ordinal)
-                    || t.StartsWith("KbmScroll", StringComparison.Ordinal)
-                    || t.StartsWith("MidiCC", StringComparison.Ordinal)
-                    || IsVrAxisTarget(t)
-                    || Engine.Data.MappingSetMigrator.IsMotionAxisTarget(t))
-                    return false;
-                if (t == "LeftTrigger" || t == "RightTrigger") return false;
-                // Button pressure (discussion #476) reads like a trigger.
-                if (Engine.Data.MappingSetMigrator.IsPressureTarget(t)) return false;
-                return true;
-            }
+            var t = target ?? "";
+            if (t.Contains("ThumbAxis", StringComparison.Ordinal)
+                || t.StartsWith("RawAxis", StringComparison.Ordinal)
+                || t.StartsWith("KbmMouse", StringComparison.Ordinal)
+                || t.StartsWith("KbmScroll", StringComparison.Ordinal)
+                || t.StartsWith("MidiCC", StringComparison.Ordinal)
+                || IsVrAxisTarget(t)
+                || Engine.Data.MappingSetMigrator.IsMotionAxisTarget(t))
+                return false;
+            if (t == "LeftTrigger" || t == "RightTrigger") return false;
+            // Button pressure (discussion #476) reads like a trigger.
+            if (Engine.Data.MappingSetMigrator.IsPressureTarget(t)) return false;
+            return true;
         }
 
         /// <summary>True on the virtual controller's two trigger rows. Rapid
@@ -1991,11 +1992,12 @@ namespace PadForge.ViewModels
         /// only on these rows — for every other target the touchpad-
         /// passthrough gated evaluator never runs and aD-style references
         /// would always resolve to 0, so the chips would just be confusing.</summary>
-        public bool IsTouchpadAxisTarget =>
-            string.Equals(TargetSettingName, "TouchpadX1", StringComparison.Ordinal)
-         || string.Equals(TargetSettingName, "TouchpadY1", StringComparison.Ordinal)
-         || string.Equals(TargetSettingName, "TouchpadX2", StringComparison.Ordinal)
-         || string.Equals(TargetSettingName, "TouchpadY2", StringComparison.Ordinal);
+        public bool IsTouchpadAxisTarget => IsTouchpadAxis(TargetSettingName);
+
+        /// <summary><see cref="IsTouchpadAxisTarget"/> by the target's
+        /// name.</summary>
+        internal static bool IsTouchpadAxis(string target)
+            => target is "TouchpadX1" or "TouchpadY1" or "TouchpadX2" or "TouchpadY2";
 
         /// <summary>True when this is a bipolar axis row with exactly one
         /// button-class primary source set to Invert=false (i.e. only

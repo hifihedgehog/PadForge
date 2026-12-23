@@ -111,6 +111,14 @@ namespace PadForge.Services
         /// fresh engine start idles immediately.</summary>
         private long _lastProviderReadMs;
 
+        /// <summary>Whether something read the pointer in the last quarter
+        /// second. A live Mouse Position mapping reads it on every pass, and
+        /// Consume Mapped Inputs leaves the pointer moving for it
+        /// (MouseMotionConsume.PointerRead).</summary>
+        internal static bool PointerReadLately
+            => Active is { } service
+               && Environment.TickCount64 - System.Threading.Volatile.Read(ref service._lastProviderReadMs) <= 250;
+
         /// <summary>Ticks with no provider read after which the sampler
         /// idles. The first read after an idle stretch sees at most one
         /// stale sample (the next 5 ms tick refreshes), which matches

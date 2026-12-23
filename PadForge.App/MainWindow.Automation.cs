@@ -395,7 +395,7 @@ namespace PadForge
                 if (SettingsManager.SlotEnabled[i] == on) continue;
                 _deviceService.SetSlotEnabled(i, on);
             }
-            RefreshSlotPowerViews();
+            AfterSlotPowerChange();
         }
 
         /// <summary>Bulk VC enable/disable from a profile-shortcut combo
@@ -478,7 +478,7 @@ namespace PadForge
                 int padIndex = SettingsManager.SlotOrders.PadIndexForGlobalSlotNumber(number);
                 if (padIndex < 0) return false;
                 _window._deviceService.SetSlotEnabled(padIndex, on);
-                _window.RefreshSlotPowerViews();
+                _window.AfterSlotPowerChange();
                 return true;
             }
 

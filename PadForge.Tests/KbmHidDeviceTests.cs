@@ -1069,6 +1069,41 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>The sender tells the hook of each movement and turn before
+        /// its report goes out, while a consumed mouse could have it
+        /// held.</summary>
+        [Fact]
+        public void TheVirtualMousesMotion_IsKnownToTheHook()
+        {
+            OwnHidOutput.ResetForTests();
+            MouseMotionConsume.ResetForTests();
+            MouseMotionConsume.Mice = new[] { new ConsumedMouse(null) };
+            var sink = new FakeSink();
+            var mouse = new KbmHidMouse(sink, KbmDeviceCaps.For(Profile("logitech-g502-hero")), "g502", 0);
+            // The records wait for their events however long this host takes.
+            OwnHidOutput.Clock = () => 0;
+            try
+            {
+                Assert.False(OwnHidOutput.IsOwnMove(3, 4));
+                mouse.AddMotion(3, 4, OutputCause.Own);
+                sink.WaitFor(1);
+                Assert.False(OwnHidOutput.IsOwnMove(-3, -4));
+                Assert.True(OwnHidOutput.IsOwnMove(3, 4));
+                Assert.False(OwnHidOutput.IsOwnMove(3, 4));
+                mouse.AddWheel(1, OutputCause.Own);
+                sink.WaitFor(2);
+                Assert.False(OwnHidOutput.IsOwnWheel(sideways: true));
+                Assert.True(OwnHidOutput.IsOwnWheel(sideways: false));
+                Assert.False(OwnHidOutput.AwaitsMotion);
+            }
+            finally
+            {
+                mouse.Dispose();
+                MouseMotionConsume.ResetForTests();
+                OwnHidOutput.ResetForTests();
+            }
+        }
+
         /// <summary>Raw Input records of a device PadForge made reach no
         /// keyboard or mouse state, and a real device's reach its own, in the
         /// same window.</summary>

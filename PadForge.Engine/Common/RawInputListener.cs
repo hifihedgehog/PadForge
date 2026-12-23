@@ -1911,6 +1911,11 @@ namespace PadForge.Engine
             // else in this structure.
             bool absoluteMove = (usFlags & 1) != 0;
 
+            // The mouse hook is told no device, so it asks who moved last and
+            // whose wheel turned.
+            if (absoluteMove || lastX != 0 || lastY != 0)
+                MouseMotionConsume.NoteMove(hDevice, absoluteMove);
+
             MouseDeviceState state = _mouseStates.GetOrAdd(hDevice, _ => new MouseDeviceState());
             if (_mouseStatesValues.Length != _mouseStates.Count)
                 _mouseStatesValues = System.Linq.Enumerable.ToArray(_mouseStates.Values);
@@ -1952,6 +1957,8 @@ namespace PadForge.Engine
                 Interlocked.Add(ref state.ScrollDelta, delta);
                 Interlocked.Add(ref _aggregateMouseState.ScrollDelta, delta);
                 Interlocked.Add(ref _tapWheel, delta);
+                MouseMotionConsume.NoteWheel(hDevice, delta > 0
+                    ? MouseParts.WheelUp : MouseParts.WheelDown);
             }
             // The sideways wheel (or a tilted wheel), right positive. The
             // report's usButtonData holds the delta of the wheel it flags.
@@ -1961,6 +1968,8 @@ namespace PadForge.Engine
                 Interlocked.Add(ref state.ScrollDeltaH, delta);
                 Interlocked.Add(ref _aggregateMouseState.ScrollDeltaH, delta);
                 Interlocked.Add(ref _tapWheelH, delta);
+                MouseMotionConsume.NoteWheel(hDevice, delta > 0
+                    ? MouseParts.WheelRight : MouseParts.WheelLeft);
             }
         }
 

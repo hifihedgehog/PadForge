@@ -847,6 +847,7 @@ namespace PadForge.Common.Input
                         taken |= (byte)(1 << bit);
                 _sentButtons = buttons;
             }
+            OwnHidOutput.NoteMotion(dx, dy, wheel, pan);
             try
             {
                 _sink.SubmitMouse(new HMMouseState

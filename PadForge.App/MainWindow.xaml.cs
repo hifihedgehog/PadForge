@@ -2480,7 +2480,7 @@ namespace PadForge
             HomePageView.SlotEnabledToggled += (s, args) =>
             {
                 _deviceService.SetSlotEnabled(args.SlotIndex, args.IsEnabled);
-                RefreshSlotPowerViews();
+                AfterSlotPowerChange();
             };
 
             // The pad page's header carries the same switch (#574), and its
@@ -2489,7 +2489,7 @@ namespace PadForge
             PadPageView.SlotEnabledToggled += (s, args) =>
             {
                 _deviceService.SetSlotEnabled(args.SlotIndex, args.IsEnabled);
-                RefreshSlotPowerViews();
+                AfterSlotPowerChange();
             };
             PadPageView.AddDeviceRequested += (s, e) => SelectNavItemByTag("Devices");
             // The X on a device's pill under Driven by, confirmed (#611): the
@@ -4828,20 +4828,25 @@ namespace PadForge
             {
                 bool newState = !SettingsManager.SlotEnabled[padIndex];
                 _deviceService.SetSlotEnabled(padIndex, newState);
-                RefreshSlotPowerViews();
+                AfterSlotPowerChange();
             }
         }
 
-        /// <summary>Redraws both cards after slots are turned on or off. The
-        /// sidebar card rebuilds from its nav item. The Home card's flame
-        /// reads its slot summary, which the engine's display timer refreshes,
-        /// so with the engine stopped it kept the old state until the engine
-        /// started (discussion #543). UpdatePadDeviceInfo refreshes the
-        /// summaries after a slot is created for the same reason.</summary>
-        private void RefreshSlotPowerViews()
+        /// <summary>Every way of turning slots on or off ends here. Redraws
+        /// both cards. The sidebar card rebuilds from its nav item. The Home
+        /// card's flame reads its slot summary, which the engine's display
+        /// timer refreshes, so with the engine stopped it kept the old state
+        /// until the engine started (discussion #543). UpdatePadDeviceInfo
+        /// refreshes the summaries after a slot is created for the same
+        /// reason. The mappings of a slot that is off read nothing, so the
+        /// keys and mouse they held go back to Windows here, ahead of the
+        /// automatic save (InputService.CollectSuppressedInputs). Its macros
+        /// go on running and keep their trigger keys.</summary>
+        private void AfterSlotPowerChange()
         {
             _viewModel.RefreshNavControllerItems();
             _inputService.RefreshSlotSummaryProperties();
+            _inputService.ApplyAutomaticDeviceHiding();
         }
 
         /// <summary>The HIDMaestro profile id to auto-map AGAINST when a slot is

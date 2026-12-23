@@ -30,6 +30,11 @@ namespace PadForge.Engine.Common
     /// release Windows has not delivered in two seconds is taken as lost. A
     /// physical press of a key PadForge holds reads as PadForge's, and leaves
     /// the key down on screen, as it already is.</para>
+    ///
+    /// <para>A virtual mouse's movement and wheel turns are recorded while a
+    /// consumed mouse could have them held (<see cref="MouseMotionConsume"/>).
+    /// Windows makes one event of each, which uses up the oldest record that
+    /// fits it.</para>
     /// </summary>
     public static class OwnHidOutput
     {
@@ -217,6 +222,78 @@ namespace PadForge.Engine.Common
             }
         }
 
+        private enum Motion : byte { Move, Wheel, SidewaysWheel }
+
+        // In the order they were sent.
+        private static readonly List<(Motion Kind, int Dx, int Dy, long At)> s_motion = new();
+        private static int s_motionCount;
+
+        /// <summary>How long a sent movement or wheel turn waits for its
+        /// event. A report the device refused makes none, and its record
+        /// lapses here.</summary>
+        internal const long MotionWindowMs = 100;
+
+        /// <summary>True while an event of a virtual mouse's movement or wheel
+        /// may be on its way, so the hook pays for no lock
+        /// otherwise.</summary>
+        internal static bool AwaitsMotion => Volatile.Read(ref s_motionCount) != 0;
+
+        /// <summary>A sender is about to report movement in counts and turns
+        /// of the two wheels. Nothing is recorded while no mouse is
+        /// consumed.</summary>
+        public static void NoteMotion(int dx, int dy, int wheel, int pan)
+        {
+            if (MouseMotionConsume.Mice.Length == 0) return;
+            lock (s_lock)
+            {
+                long now = Clock();
+                PruneMotion(now);
+                if (dx != 0 || dy != 0) s_motion.Add((Motion.Move, dx, dy, now));
+                if (wheel != 0) s_motion.Add((Motion.Wheel, 0, 0, now));
+                if (pan != 0) s_motion.Add((Motion.SidewaysWheel, 0, 0, now));
+                Volatile.Write(ref s_motionCount, s_motion.Count);
+            }
+        }
+
+        /// <summary>The mouse hook's question for a move of the pointer by
+        /// (<paramref name="x"/>, <paramref name="y"/>). Windows scales a
+        /// report's counts, so only the direction is compared.</summary>
+        internal static bool IsOwnMove(int x, int y) => TakeMotion(Motion.Move, x, y);
+
+        /// <summary>The mouse hook's question for a wheel turn.</summary>
+        internal static bool IsOwnWheel(bool sideways)
+            => TakeMotion(sideways ? Motion.SidewaysWheel : Motion.Wheel, 0, 0);
+
+        private static bool TakeMotion(Motion kind, int x, int y)
+        {
+            static bool Fits(int sent, int seen) => sent == 0 || seen == 0 || (sent > 0) == (seen > 0);
+
+            lock (s_lock)
+            {
+                PruneMotion(Clock());
+                for (int i = 0; i < s_motion.Count; i++)
+                {
+                    var m = s_motion[i];
+                    if (m.Kind != kind || !Fits(m.Dx, x) || !Fits(m.Dy, y)) continue;
+                    s_motion.RemoveAt(i);
+                    Volatile.Write(ref s_motionCount, s_motion.Count);
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        /// <summary>Drops the records no event came for. Caller holds the
+        /// lock.</summary>
+        private static void PruneMotion(long now)
+        {
+            int lapsed = 0;
+            while (lapsed < s_motion.Count && now - s_motion[lapsed].At > MotionWindowMs) lapsed++;
+            if (lapsed == 0) return;
+            s_motion.RemoveRange(0, lapsed);
+            Volatile.Write(ref s_motionCount, s_motion.Count);
+        }
+
         /// <summary>Forgets everything. For the tests only: a sender that
         /// goes away records its releases instead, since other slots may still
         /// hold keys.</summary>
@@ -229,6 +306,8 @@ namespace PadForge.Engine.Common
                 Array.Clear(s_buttonHeld);
                 Array.Clear(s_buttonPendingUps);
                 Array.Clear(s_buttonPendingUntil);
+                s_motion.Clear();
+                Volatile.Write(ref s_motionCount, 0);
                 Volatile.Write(ref s_any, 0);
             }
         }

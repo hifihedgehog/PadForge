@@ -16,7 +16,7 @@ namespace PadForge.Tests;
 /// reads its slot summary, which the engine's display timer refreshes, so a
 /// toggle made with the engine stopped changed the sidebar card and left the
 /// Dashboard card showing the old state until the engine started. Every on/off
-/// path now ends in MainWindow.RefreshSlotPowerViews, which refreshes both.
+/// path now ends in MainWindow.AfterSlotPowerChange, which refreshes both.
 /// </summary>
 // Builds an InputService, which reaches the statics the AudioProfileLifecycle
 // collection keeps apart from every other class (see its definition).

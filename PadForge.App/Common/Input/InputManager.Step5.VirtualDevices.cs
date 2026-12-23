@@ -3637,7 +3637,19 @@ namespace PadForge.Common.Input
             // async connect task and the list is the UI thread's to mutate.
             return new HMaestroVirtualController(_hmaestroContext, effectiveProfile, type,
                 HMaestroVirtualController.IdentityKeyForPad(padIndex, type,
-                    SettingsManager.SlotOrders.GetOrderSnapshotFor(type)));
+                    SettingsManager.SlotOrders.GetOrderSnapshotFor(type), IdentityKeysOfOthers(padIndex)));
+        }
+
+        /// <summary>The identity keys the other pads' controllers have. Pass 2
+        /// waits for a retiring one and creates one at a time, so nobody else
+        /// has any.</summary>
+        private HashSet<string> IdentityKeysOfOthers(int padIndex)
+        {
+            var keys = new HashSet<string>(StringComparer.Ordinal);
+            lock (_vcLifecycleLock)
+                for (int i = 0; i < _virtualControllers.Length; i++)
+                    if (i != padIndex && _virtualControllers[i] is HMaestroVirtualController { IdentityKey: { } key }) keys.Add(key);
+            return keys;
         }
 
         /// <summary>The usage a trigger past the SDK's four-slot pool is

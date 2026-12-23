@@ -273,21 +273,31 @@ namespace PadForge.Common.Input
         /// anchor. It falls back to a key of its own namespace rather than to
         /// its pad index, because a pad index spent as a position number would
         /// collide with whichever pad actually sits at that position.</para>
+        ///
+        /// <para>A controller keeps its key while it runs. One that ran when a
+        /// slot was moved, deleted or given another type can hold the key of a
+        /// position that is another pad's now, and HIDMaestro refuses a key in
+        /// use. That pad takes the first position's key that nobody holds. At
+        /// the next start of PadForge every pad has its own again.</para>
         /// </summary>
+        /// <param name="held">The keys the other pads' controllers have
+        /// now.</param>
         internal static string IdentityKeyForPad(int padIndex, VirtualControllerType type,
-            IReadOnlyList<int> groupOrder)
+            IReadOnlyList<int> groupOrder, IReadOnlyCollection<string> held = null)
         {
-            if (groupOrder != null)
-            {
-                for (int v = 0; v < groupOrder.Count; v++)
-                    if (groupOrder[v] == padIndex) return IdentityKeyFor(v, type);
-            }
-            return "padforge:pad"
-                   + padIndex.ToString(System.Globalization.CultureInfo.InvariantCulture)
-                   + ":" + type.ToString();
+            string key = "padforge:pad"
+                         + padIndex.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                         + ":" + type.ToString();
+            for (int v = 0; groupOrder != null && v < groupOrder.Count; v++)
+                if (groupOrder[v] == padIndex) { key = IdentityKeyFor(v, type); break; }
+            for (int v = 0; held != null && held.Contains(key); v++) key = IdentityKeyFor(v, type);
+            return key;
         }
 
         private readonly string _identityKey;
+
+        /// <summary>The key HIDMaestro was given, null for none.</summary>
+        internal string IdentityKey => _identityKey;
 
         /// <summary>The Switch 2 Pro family's row map, null on every other
         /// profile. See <see cref="Switch2ProStateMap"/>.</summary>

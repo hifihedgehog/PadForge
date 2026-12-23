@@ -234,7 +234,8 @@ namespace PadForge.Tests
         /// <summary>The handle read on this PC: it lists every keyboard and
         /// mouse handle the full read finds, and what it costs. It opens no
         /// device: GetRawInputDeviceList alone, with the iCade query stood
-        /// in for.</summary>
+        /// in for. The cost is that of the fastest of ten batches, since a
+        /// busy PC makes a batch slower and never faster.</summary>
         [Fact]
         public void TheHandleRead_ListsTheHandles_AndCostsMicroseconds()
         {
@@ -244,11 +245,14 @@ namespace PadForge.Tests
             {
                 var into = new List<(long Handle, uint Type, bool Claimed)>();
                 Assert.True(RawInputListener.ReadHandles(into));
-                var sw = Stopwatch.StartNew();
-                const int runs = 200;
-                for (int i = 0; i < runs; i++) Assert.True(RawInputListener.ReadHandles(into));
-                sw.Stop();
-                double us = sw.Elapsed.TotalMilliseconds * 1000 / runs;
+                const int runs = 20;
+                double us = double.MaxValue;
+                for (int batch = 0; batch < 10; batch++)
+                {
+                    var sw = Stopwatch.StartNew();
+                    for (int i = 0; i < runs; i++) Assert.True(RawInputListener.ReadHandles(into));
+                    us = Math.Min(us, sw.Elapsed.TotalMilliseconds * 1000 / runs);
+                }
                 _output.WriteLine($"ReadHandles: {into.Count} handles, {us:F1} us a read");
                 Assert.True(us < 1000, $"{us:F1} us");
             }

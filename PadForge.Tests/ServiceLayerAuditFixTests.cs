@@ -125,24 +125,5 @@ namespace PadForge.Tests
             Assert.Equal(1, anyGlobal);
             Assert.Contains("_inputManager?.ResetMenuRuntime();", src);
         }
-
-        // C105: gate legs escaped the suppression set.
-
-        /// <summary>A per-source gate is read as input on the same device,
-        /// whatever the source kind, and the suppression set never collected
-        /// it, so a key used to gate a suppressed source stayed unconsumed and
-        /// leaked to the foreground application.</summary>
-        [Fact]
-        public void TheSuppressionSetCollectsBothGateLegs()
-        {
-            string src = InputService();
-            int i = src.IndexOf("Collect exactly the descriptors each kind reads", StringComparison.Ordinal);
-            if (i < 0) i = src.IndexOf("Then exactly the descriptors each kind reads", StringComparison.Ordinal);
-            Assert.True(i > 0, "the suppression collector is gone");
-
-            string before = src.Substring(Math.Max(0, i - 900), Math.Min(900, i));
-            Assert.Contains("AddDescriptor(src.GateDescriptor);", before);
-            Assert.Contains("AddDescriptor(src.Gate2Descriptor);", before);
-        }
     }
 }

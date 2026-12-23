@@ -1322,10 +1322,10 @@ namespace PadForge.Tests
                 Descriptor = "Button 66", Kind = "InvertOnHold", ParamModifier = "Button 67", DeviceGuid = g.ToString(),
                 GateDescriptor = "Button 68", Gate2Descriptor = "Button 69",
             }));
-            // A Direct source's gate is its input, and stays consumed.
+            // A Direct source's two gates are its input, and stay consumed.
             ms.Rows.Add(Row("ButtonB", new MappingSource
             {
-                Descriptor = "Button 71", GateDescriptor = "Button 70", DeviceGuid = g.ToString(),
+                Descriptor = "Button 71", GateDescriptor = "Button 70", Gate2Descriptor = "Button 72", DeviceGuid = g.ToString(),
             }));
             SettingsManager.SlotMappingSets[Slot] = ms;
 
@@ -1335,6 +1335,7 @@ namespace PadForge.Tests
             Assert.Contains(67, keys);
             Assert.Contains(70, keys);
             Assert.Contains(71, keys);
+            Assert.Contains(72, keys);
             Assert.DoesNotContain(66, keys);
             Assert.DoesNotContain(68, keys);
             Assert.DoesNotContain(69, keys);

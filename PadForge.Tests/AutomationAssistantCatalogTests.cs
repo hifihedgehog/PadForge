@@ -270,8 +270,9 @@ namespace PadForge.Tests
                     Assert.True(device.Shown);
                     // A device's row on a page no window shows is looked for a
                     // moment, then the callout stands at the top of the window.
+                    // The bound only ends a hang: a busy PC took more than 4 s.
                     var clock = System.Diagnostics.Stopwatch.StartNew();
-                    while (p.Pointer.Callout?.Words != "Your pad." && clock.ElapsedMilliseconds < 4000)
+                    while (p.Pointer.Callout?.Words != "Your pad." && clock.ElapsedMilliseconds < 30_000)
                     {
                         System.Threading.Thread.Sleep(50);
                         PageRenderDump.Settle(window.Dispatcher);

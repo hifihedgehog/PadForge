@@ -310,18 +310,17 @@ namespace PadForge.Tests
         {
             var (vm, r) = Setup();
             bool[] created = (bool[])SettingsManager.SlotCreated.Clone();
-            var xboxOrder = SettingsManager.XboxSlotOrder;
+            using var orders = new SavedSlotOrders();
             try
             {
                 Array.Clear(SettingsManager.SlotCreated, 0, SettingsManager.SlotCreated.Length);
-                SettingsManager.XboxSlotOrder = new List<int>();
                 vm.SetPicked(new[] { r[1], r[2] });
                 vm.RefreshSlotButtons();
                 Assert.Empty(vm.BatchSlotItems);
 
                 // A controller is made, and the two devices are dropped on it.
                 SettingsManager.SlotCreated[0] = true;
-                SettingsManager.XboxSlotOrder = new List<int> { 0 };
+                SettingsManager.XboxSlotOrder.Add(0);
                 lock (SettingsManager.UserSettings.SyncRoot)
                 {
                     SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = r[1].InstanceGuid, MapTo = 0 });
@@ -336,7 +335,6 @@ namespace PadForge.Tests
             finally
             {
                 Array.Copy(created, SettingsManager.SlotCreated, created.Length);
-                SettingsManager.XboxSlotOrder = xboxOrder;
             }
         }
 

@@ -39,6 +39,7 @@ namespace PadForge.Tests
         private readonly bool[] _created = SettingsManager.SlotCreated;
         private readonly bool[] _enabled = SettingsManager.SlotEnabled;
         private readonly MappingSet[] _sets = SettingsManager.SlotMappingSets;
+        private readonly SavedSlotOrders _orders = new();
         private readonly List<string> _files = new();
 
         public void Dispose()
@@ -51,6 +52,7 @@ namespace PadForge.Tests
             SettingsManager.SlotCreated = _created;
             SettingsManager.SlotEnabled = _enabled;
             SettingsManager.SlotMappingSets = _sets;
+            _orders.Dispose();
             foreach (string file in _files)
                 try { File.Delete(file); } catch { }
         }

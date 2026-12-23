@@ -32,7 +32,8 @@ namespace PadForge.Engine.Common
     /// the key down on screen, as it already is.</para>
     ///
     /// <para>A virtual mouse's movement and wheel turns are recorded while a
-    /// consumed mouse could have them held (<see cref="MouseMotionConsume"/>).
+    /// consumed mouse could have them held (<see cref="MouseMotionConsume"/>),
+    /// and while another PC has the mouse (<see cref="InputCapture"/>).
     /// Windows makes an event of each report, so a sender records what each
     /// report carries, and an event uses up the oldest record that fits
     /// it.</para>
@@ -241,10 +242,10 @@ namespace PadForge.Engine.Common
 
         /// <summary>A sender is about to send one report with movement in
         /// counts and turns of the two wheels. Nothing is recorded while no
-        /// mouse is consumed.</summary>
+        /// mouse is consumed and none works on another PC.</summary>
         public static void NoteMotion(int dx, int dy, int wheel, int pan)
         {
-            if (MouseMotionConsume.Mice.Length == 0) return;
+            if (MouseMotionConsume.Mice.Length == 0 && !InputHookManager.Capture.Runs) return;
             lock (s_lock)
             {
                 long now = Clock();

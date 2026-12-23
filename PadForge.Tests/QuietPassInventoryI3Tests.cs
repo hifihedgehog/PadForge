@@ -257,6 +257,8 @@ namespace PadForge.Tests
             new("PadForge.Engine/Common/InputHookManager.cs", "ReplayKey", "MapVirtualKeyW(", "(ushort)MapVirtualKeyW((uint)code, MAPVK_VK_TO_VSC);", 1, "keyboard layout at a chord replay, hook side"),
             new("PadForge.Engine/Common/InputHookManager.cs", "ChordSwallows", "Environment.TickCount64", "engine.OnEvent(code, isDown, Environment.TickCount64, ident);", 1, "chord clock on the hook thread"),
             new("PadForge.Engine/Common/InputHookManager.cs", "Dispose", "GC.SuppressFinalize(", "GC.SuppressFinalize(this);", 1, "not a read"),
+            new("PadForge.Engine/Common/InputHookManager.cs", "GetAsyncKeyState", "GetAsyncKeyState", "private static extern short GetAsyncKeyState(int vKey);", 1, "held keys at the hooks' start and at a desktop switch, hook thread"),
+            new("PadForge.Engine/Common/InputHookManager.cs", "IsHeldNow", "GetAsyncKeyState", "(GetAsyncKeyState(vk) & 0x8000) != 0;", 1, "held keys at the hooks' start and at a desktop switch, hook thread"),
             new("Step4b.EvaluateMacros.cs", "GetDefaultAudioEndpoint", "GetDefaultAudioEndpoint(", "int GetDefaultAudioEndpoint(int dataFlow, int", 1, "UI thread audio session list"),
             new("Step4b.EvaluateMacros.cs", "GetActiveAudioProcessNames", "GetDefaultAudioEndpoint(", "enumerator.GetDefaultAudioEndpoint(0, 1, out var device);", 1, "UI thread audio session list"),
             new("Step4b.EvaluateMacros.cs", "GetActiveAudioProcessNames", "ProcessImage.NameOf(", "string name = PadForge.Common.Input.ProcessImage.NameOf(pid);", 1, "UI thread audio session list"),

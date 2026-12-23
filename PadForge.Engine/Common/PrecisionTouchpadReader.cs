@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
+using PadForge.Engine.Common;
 using PadForge.Engine.Tablets;
 using PadForge.Engine.Touchpads;
 
@@ -756,12 +757,14 @@ namespace PadForge.Engine
                 state.Touchpads = new[] { new TouchpadInputState(PtpMaxFingers) };
             }
             var tp = state.Touchpads[0];
+            // A touchpad that moves Windows' pointer moves another PC's while
+            // that one has the mouse (InputCapture), and does nothing here.
+            bool elsewhere = !ds.FeedsPointer && InputHookManager.Capture.Runs;
 
             for (int i = 0; i < PtpMaxFingers; i++)
             {
                 tp.FingerX[i] = ds.X[i];
                 tp.FingerY[i] = ds.Y[i];
-                tp.FingerPressure[i] = ds.Down[i] ? 1f : 0f;
 
                 // Transition test reads ds.LastFrameDown (persistent across
                 // ticks), NOT tp.FingerDown (allocated fresh every tick and
@@ -770,7 +773,8 @@ namespace PadForge.Engine
                 // gesture engine sees N single-point paths instead of one
                 // growing path — no gesture ever recognizes on PTP.
                 bool wasDown = ds.LastFrameDown[i];
-                bool isDown  = ds.Down[i];
+                bool isDown  = ds.Down[i] && !elsewhere;
+                tp.FingerPressure[i] = isDown ? 1f : 0f;
 
                 if (isDown && !wasDown)
                     ds.CurrentContactId[i] = _ptpContactIdNext++;

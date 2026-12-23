@@ -16,6 +16,10 @@ namespace PadForge.Engine.Common
     /// still reaches the programs that read Raw Input
     /// (<see cref="MouseMotionConsume"/>).</para>
     ///
+    /// <para>While another PC is watched and has this one's keyboard and mouse
+    /// (<see cref="Capture"/>), the same two hooks keep all of it from this
+    /// PC.</para>
+    ///
     /// Hooks require a thread with a message pump. This class creates its own
     /// dedicated thread with a GetMessage loop.
     /// </summary>
@@ -72,6 +76,11 @@ namespace PadForge.Engine.Common
         [DllImport("kernel32.dll")]
         private static extern uint GetCurrentThreadId();
 
+        // The clock of Windows' messages. Environment.TickCount leaves the time
+        // out that the PC slept, from .NET 11 on.
+        [DllImport("kernel32.dll")]
+        private static extern uint GetTickCount();
+
         [DllImport("user32.dll", SetLastError = true, EntryPoint = "SendInput")]
         private static extern uint SendInputNative(uint nInputs, INPUT[] pInputs, int cbSize);
 
@@ -83,6 +92,20 @@ namespace PadForge.Engine.Common
 
         [DllImport("user32.dll")]
         private static extern uint MapVirtualKeyW(uint uCode, uint uMapType);
+
+        [DllImport("user32.dll")]
+        private static extern short GetAsyncKeyState(int vKey);
+
+        private delegate void WinEventProc(IntPtr hook, uint evt, IntPtr hwnd, int idObject, int idChild, uint thread, uint time);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr SetWinEventHook(uint min, uint max, IntPtr module, WinEventProc proc, uint process, uint thread, uint flags);
+
+        [DllImport("user32.dll")]
+        private static extern bool UnhookWinEvent(IntPtr hook);
+
+        private const uint EVENT_SYSTEM_DESKTOPSWITCH = 0x0020;
+        private const uint WINEVENT_OUTOFCONTEXT = 0;
 
         private const uint INPUT_MOUSE = 0;
         private const uint INPUT_KEYBOARD = 1;
@@ -201,6 +224,7 @@ namespace PadForge.Engine.Common
         // Keep delegates alive to prevent GC collection.
         private LowLevelHookProc _keyboardProc;
         private LowLevelHookProc _mouseProc;
+        private WinEventProc _desktopProc;
 
         // Suppression sets the hooks read: volatile reference swap for
         // thread safety. Static so MergeHookedKeyState/MergeHookedMouseState
@@ -244,6 +268,23 @@ namespace PadForge.Engine.Common
         // Hook thread only, cleared with the hooked state.
         private static readonly bool[] _passedKeyDown = new bool[256];
         private static readonly bool[] _passedMouseDown = new bool[5];
+
+        /// <summary>Gives the keyboard and the mouse to another PC while that
+        /// one is watched in PadForge's window. One for the process, as the
+        /// rest of what the hooks know.</summary>
+        public static InputCapture Capture { get; } = new(key => _hookedKeyState[key] || _passedKeyDown[key], OnCapture);
+
+        // When each hook saw an event last while a capture runs, in the time of
+        // Windows' messages, and whether an event went past them (Reached).
+        private static volatile uint _keyboardSawAt, _mouseSawAt;
+        private static volatile bool _lost;
+
+        /// <summary>A capture begins or is over.</summary>
+        private static void OnCapture(bool runs)
+        {
+            if (runs) _keyboardSawAt = _mouseSawAt = GetTickCount();
+            RawInputListener.ListenForCapture(runs);
+        }
 
         /// <summary>A new manager has seen no event, so no key is held
         /// through its hooks. The hook state is static, and what a stopped
@@ -498,6 +539,7 @@ namespace PadForge.Engine.Common
         {
             if (_running) return;
             _running = true;
+            _lost = false;
 
             // Not disposed via `using`: the hook thread captures this MRES
             // and calls `Set()` once SetWindowsHookExW returns. If `Wait` times
@@ -512,7 +554,10 @@ namespace PadForge.Engine.Common
             _hookThread = new Thread(() => HookThreadProc(ready))
             {
                 Name = "InputHookManager",
-                IsBackground = true
+                IsBackground = true,
+                // Every key and every move of the mouse waits for this thread,
+                // and Windows takes the hooks away when it is late too often.
+                Priority = ThreadPriority.Highest
             };
             _hookThread.Start();
 
@@ -528,6 +573,7 @@ namespace PadForge.Engine.Common
         {
             if (!_running) return;
             _running = false;
+            Capture.Lose(WatchCaptureEnd.HookGone);
 
             // Post WM_QUIT to the hook thread's message loop.
             if (_hookThreadId != 0)
@@ -540,6 +586,33 @@ namespace PadForge.Engine.Common
             // Clear hooked state so stale keys/buttons don't persist.
             ClearHookedState();
         }
+
+        /// <summary>Whether both hooks are in. Windows says nothing when it
+        /// takes one away, so this holds until an event went past it
+        /// (<see cref="Reached"/>).</summary>
+        public bool IsWhole => _keyboardHook != IntPtr.Zero && _mouseHook != IntPtr.Zero && !_lost;
+
+        /// <summary>
+        /// A key or a button has reached PadForge's window. Windows takes a
+        /// hook away that was too slow, and tells nobody. While a capture runs,
+        /// the user would then type here and move the mouse there. An event
+        /// carries the same time in the hook as in the message (KBDLLHOOKSTRUCT),
+        /// so one that is younger than all the hook has seen went past it.
+        /// </summary>
+        /// <param name="keyboard">Which of the two hooks it belongs to. One can
+        /// be gone alone.</param>
+        /// <param name="time">The message's time.</param>
+        public static void Reached(bool keyboard, uint time)
+        {
+            uint saw = keyboard ? _keyboardSawAt : _mouseSawAt;
+            if (!Capture.Runs || unchecked((int)(time - saw)) <= LostMs) return;
+            _lost = true;
+            Capture.Lose(WatchCaptureEnd.HookGone);
+        }
+
+        /// <summary>Room for a clock that went on between the hook and the
+        /// message.</summary>
+        internal const int LostMs = 100;
 
         /// <summary>
         /// Updates the static set of keys to suppress from keyboard hooks, as
@@ -680,6 +753,16 @@ namespace PadForge.Engine.Common
             if (_mouseHook == IntPtr.Zero)
                 Debug.WriteLine($"InputHookManager: Failed to install mouse hook (error {Marshal.GetLastWin32Error()})");
 
+            // From here on every event waits for the loop below, so no key goes
+            // down or up unseen after this look at them.
+            IntPtr desktopHook = IntPtr.Zero;
+            if (_keyboardHook != IntPtr.Zero)
+            {
+                NoteHeldKeys(IsHeldNow);
+                _desktopProc = (hook, evt, hwnd, idObject, idChild, thread, time) => OnDesktopSwitch(IsHeldNow);
+                desktopHook = SetWinEventHook(EVENT_SYSTEM_DESKTOPSWITCH, EVENT_SYSTEM_DESKTOPSWITCH, IntPtr.Zero, _desktopProc, 0, 0, WINEVENT_OUTOFCONTEXT);
+            }
+
             ready.Set();
 
             // Run message pump until WM_QUIT.
@@ -689,6 +772,7 @@ namespace PadForge.Engine.Common
             }
 
             // Clean up hooks.
+            if (desktopHook != IntPtr.Zero) UnhookWinEvent(desktopHook);
             if (_keyboardHook != IntPtr.Zero)
             {
                 UnhookWindowsHookEx(_keyboardHook);
@@ -699,6 +783,32 @@ namespace PadForge.Engine.Common
                 UnhookWindowsHookEx(_mouseHook);
                 _mouseHook = IntPtr.Zero;
             }
+        }
+
+        private static bool IsHeldNow(int vk) => (GetAsyncKeyState(vk) & 0x8000) != 0;
+
+        /// <summary>The keys that are held while the hooks see nothing yet.
+        /// Their presses went to Windows, so their repeats and ups do
+        /// too.</summary>
+        internal static void NoteHeldKeys(Func<int, bool> isHeld)
+        {
+            // From Backspace on. Shift, Ctrl and Alt have a code for each side,
+            // and the hook names no key by the code for both.
+            for (int vk = 0x08; vk < 0xFF; vk++)
+                _passedKeyDown[vk] = vk is < 0x10 or > 0x12 && isHeld(vk);
+            // Windows has one code for the two Enter keys.
+            _passedKeyDown[RawInputListener.NumpadEnterKey] = _passedKeyDown[0x0D];
+            Capture.NoteHeld(key => _passedKeyDown[key]);
+        }
+
+        /// <summary>Windows went to another desktop or came back: the lock
+        /// screen, a security prompt. The hooks see nothing of what is pressed
+        /// and released there, so all they know of held keys is old.</summary>
+        internal static void OnDesktopSwitch(Func<int, bool> isHeld)
+        {
+            Capture.Lose(WatchCaptureEnd.OtherDesktop);
+            ClearHookedState();
+            NoteHeldKeys(isHeld);
         }
 
         // ─────────────────────────────────────────────
@@ -714,7 +824,8 @@ namespace PadForge.Engine.Common
                 {
                     var kb = Marshal.PtrToStructure<KBDLLHOOKSTRUCT>(lParam);
                     bool isDown = (msg == WM_KEYDOWN || msg == WM_SYSKEYDOWN);
-                    if (HandleKeyboardEvent((int)kb.vkCode, kb.scanCode, kb.flags, kb.dwExtraInfo, isDown))
+                    _keyboardSawAt = kb.time;
+                    if (HandleKeyboardEvent((int)kb.vkCode, kb.scanCode, kb.flags, kb.dwExtraInfo, isDown, kb.time))
                         return (IntPtr)1; // Suppress
                 }
             }
@@ -724,7 +835,7 @@ namespace PadForge.Engine.Common
         /// <summary>The keyboard hook's whole decision for one event: true
         /// when the hook swallows it. Split from the callback so it runs
         /// without a hook.</summary>
-        internal static bool HandleKeyboardEvent(int vk, uint scanCode, uint flags, IntPtr extraInfo, bool isDown)
+        internal static bool HandleKeyboardEvent(int vk, uint scanCode, uint flags, IntPtr extraInfo, bool isDown, uint time = 0)
         {
             // PadForge's own output is no physical key (OutputTag): it passes
             // before anything below can count it as one.
@@ -732,12 +843,15 @@ namespace PadForge.Engine.Common
 
             // Nor is a key PadForge's own virtual HID keyboard sends, which
             // arrives with no tag and no injected flag (OwnHidOutput).
-            if ((flags & LLKHF_INJECTED) == 0)
-            {
-                bool e0 = (flags & LLKHF_EXTENDED) != 0;
-                if (OwnHidOutput.IsOwnKey(RawInputListener.KeyIndex(vk, (int)scanCode, e0), (int)scanCode, e0, isDown))
-                    return false;
-            }
+            bool e0 = (flags & LLKHF_EXTENDED) != 0;
+            if ((flags & LLKHF_INJECTED) == 0
+                && OwnHidOutput.IsOwnKey(RawInputListener.KeyIndex(vk, (int)scanCode, e0), (int)scanCode, e0, isDown))
+                return false;
+
+            // Ctrl+Alt+Shift+Z gives the keyboard and the mouse back to this
+            // PC. Nothing below may hold one of its keys before that. A
+            // replayed key was asked about when the user pressed it.
+            if (extraInfo != ReplayTag && Capture.Shortcut(vk, scanCode, e0, isDown, time)) return true;
 
             // Handheld chords (#343) decide before consumption: a
             // swallowed chord key never reaches the shell, and a held
@@ -747,6 +861,13 @@ namespace PadForge.Engine.Common
             if (ChordSwallows(vk, isDown, extraInfo, (flags & LLKHF_INJECTED) != 0,
                     ReplayIdentity(scanCode, flags)))
                 return true;
+
+            // A key that works on another PC is no mapped key of this one. What
+            // another program sends counts as the user's too: a remote control
+            // program, an on-screen keyboard. Passed, it would type into the
+            // window that watches.
+            var verdict = Capture.Key(vk, scanCode, e0, isDown, time);
+            if (verdict != CaptureVerdict.NotMine) return verdict == CaptureVerdict.Swallow;
 
             return ConsumeKey(vk, scanCode, flags, isDown);
         }
@@ -803,15 +924,17 @@ namespace PadForge.Engine.Common
                 if (buttonId >= 0)
                 {
                     var ms = Marshal.PtrToStructure<MSLLHOOKSTRUCT>(lParam);
+                    _mouseSawAt = ms.time;
                     if (HandleMouseButton(buttonId, IsMouseDown(msg), ms.dwExtraInfo, ms.flags))
                         return (IntPtr)1; // Suppress
                 }
-                else if (MouseMotionConsume.Mice.Length != 0
+                else if ((MouseMotionConsume.Mice.Length != 0 || Capture.Runs)
                          && msg is WM_MOUSEMOVE or WM_MOUSEWHEEL or WM_MOUSEHWHEEL)
                 {
                     // Read in place: a mouse can send 8,000 of these a second.
                     MSLLHOOKSTRUCT ms;
                     unsafe { ms = *(MSLLHOOKSTRUCT*)lParam; }
+                    _mouseSawAt = ms.time;
                     if (HandleMouseMotion(msg, ms.pt_x, ms.pt_y, ms.mouseData, ms.dwExtraInfo, ms.flags))
                         return (IntPtr)1; // Suppress
                 }
@@ -823,9 +946,20 @@ namespace PadForge.Engine.Common
         /// true when the hook swallows it. A wheel message carries its signed
         /// distance in the high word of <paramref name="mouseData"/>.</summary>
         internal static bool HandleMouseMotion(int msg, int x, int y, uint mouseData, IntPtr extraInfo, uint flags)
-            => msg == WM_MOUSEMOVE
+        {
+            bool isMove = msg == WM_MOUSEMOVE, sideways = msg == WM_MOUSEHWHEEL;
+            int units = (short)(mouseData >> 16);
+            // PadForge's own mouse output and a finger or a pen on this PC's
+            // screen go on working here while another PC has the mouse.
+            if (Capture.Runs && extraInfo != OutputTag && !OwnTouch.IsTouch(extraInfo))
+            {
+                if (isMove ? MouseMotionConsume.IsOwnMove(x, y, flags) : MouseMotionConsume.IsOwnWheel(sideways, flags)) return false;
+                if (isMove ? Capture.Move() : Capture.Wheel(units, sideways)) return true;
+            }
+            return isMove
                 ? MouseMotionConsume.HandleMove(x, y, flags, extraInfo)
-                : MouseMotionConsume.HandleWheel((short)(mouseData >> 16), msg == WM_MOUSEHWHEEL, flags, extraInfo);
+                : MouseMotionConsume.HandleWheel(units, sideways, flags, extraInfo);
+        }
 
         /// <summary>The mouse hook's decision for one button event: true when
         /// the hook swallows it. Split from the callback so it runs without a
@@ -846,6 +980,11 @@ namespace PadForge.Engine.Common
             if (_chordEngine != null
                 && ChordSwallows(HandheldChordDefinition.MouseCode + buttonId, isDown, extraInfo, (flags & LLMHF_INJECTED) != 0))
                 return true;
+            if (!OwnTouch.IsTouch(extraInfo))
+            {
+                var verdict = Capture.Button(buttonId, isDown);
+                if (verdict != CaptureVerdict.NotMine) return verdict == CaptureVerdict.Swallow;
+            }
             if (buttonId < 0 || buttonId >= 5) return !_consumePaused && _suppressedMouseButtons.Contains(buttonId);
             // A button's up goes the way its down went, as a key's does
             // (ConsumeKey).

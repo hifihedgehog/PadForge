@@ -539,8 +539,10 @@ namespace PadForge.Common.Input
             lock (_stateLock)
             {
                 // A route whose depths expire by wall clock publishes nothing
-                // while a pass has been stuck past its limit.
-                if (_staleAfterMs > 0 && _live.Count > 0
+                // while a pass has been stuck past its limit. No keyboard does
+                // while its keys work on another PC (InputCapture).
+                if (InputHookManager.Capture.Runs
+                    || _staleAfterMs > 0 && _live.Count > 0
                     && Environment.TickCount64 - _lastSetTick > _staleAfterMs)
                     s.AnalogKeys.ResetForReuse();
                 else

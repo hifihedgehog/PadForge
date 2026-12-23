@@ -524,6 +524,11 @@ namespace PadForge.Engine
 
         private static volatile bool _mouseListening = true;
 
+        // Another PC has the mouse and wants its counts (InputCapture).
+        private static volatile bool _captureListening;
+
+        private static bool ListensToMice => _mouseListening || _captureListening;
+
         /// <summary>Whether the mouse usage stands registered. Written on the
         /// pump thread, and by Stop once the pump is gone. Read by
         /// <see cref="SetMouseListening"/> on any thread.</summary>
@@ -543,8 +548,24 @@ namespace PadForge.Engine
         /// Windows refused is tried again. Any thread.</summary>
         public static void SetMouseListening(bool listening)
         {
-            if (_mouseListening == listening && _mouseRegistered == listening) return;
+            if (_mouseListening == listening && _mouseRegistered == ListensToMice) return;
             _mouseListening = listening;
+            AskForMice();
+        }
+
+        /// <summary>Takes the mice's input while another PC has the mouse, also
+        /// when nothing here reads one. It does not wait for the engine's next
+        /// pass, since the user moves the mouse right away. Any thread.</summary>
+        internal static void ListenForCapture(bool on)
+        {
+            // Where the pointer was before says nothing about a move from now on.
+            _isPlaced = false;
+            _captureListening = on;
+            if (_mouseRegistered != ListensToMice) AskForMice();
+        }
+
+        private static void AskForMice()
+        {
             var post = MouseListenPostSeam;
             if (post != null) { post(); return; }
             IntPtr hwnd = _hwnd;
@@ -579,7 +600,7 @@ namespace PadForge.Engine
         /// as a record and lets the button go.</summary>
         internal static void ApplyMouseListening(IntPtr hwnd)
         {
-            bool listen = _mouseListening;
+            bool listen = ListensToMice;
             if (listen == _mouseRegistered) return;
             uint flags = listen ? RIDEV_INPUTSINK : RIDEV_REMOVE;
             int error = (MouseRegisterSeam ?? RegisterUsage)(HID_USAGE_PAGE_GENERIC, HID_USAGE_GENERIC_MOUSE,
@@ -1914,6 +1935,16 @@ namespace PadForge.Engine
                 || IsOwnVirtualDevice(hDevice))
                 return;
 
+            // While another PC has the mouse, it moves, turns and presses
+            // nothing here. What was held before still comes up.
+            if (InputHookManager.Capture.Runs)
+            {
+                // A finger or a pen on this PC's screen is no mouse.
+                if (!OwnTouch.IsTouch(extraInformation)) MoveThere(usFlags, lastX, lastY);
+                buttonFlags &= RI_MOUSE_LEFT_BUTTON_UP | RI_MOUSE_RIGHT_BUTTON_UP | RI_MOUSE_MIDDLE_BUTTON_UP | RI_MOUSE_BUTTON_4_UP | RI_MOUSE_BUTTON_5_UP;
+                (usFlags, lastX, lastY) = (0, 0, 0);
+            }
+
             // Skip the motion of absolute-mode reports. Per the
             // Raw Input spec, MOUSE_MOVE_ABSOLUTE (usFlags bit 0)
             // means lLastX/lLastY are absolute coordinates in
@@ -1995,6 +2026,40 @@ namespace PadForge.Engine
             }
         }
 
+        // Where a pointer that reports places was last, in pixels. Pump thread.
+        private static volatile bool _isPlaced;
+        private static int _placeX, _placeY;
+
+        /// <summary>Hands a mouse's motion to the PC that has it. A remote
+        /// control program, a tablet and a virtual PC's mouse report places, 0
+        /// to 65535 across the screen (RAWMOUSE). What the other PC gets of them
+        /// is the way between two places in this screen's pixels, as SDL makes
+        /// it (SDL_windowsevents.c, WIN_HandleRawMouseInput).</summary>
+        private static void MoveThere(ushort usFlags, int x, int y)
+        {
+            if ((usFlags & MOUSE_MOVE_ABSOLUTE) != 0)
+            {
+                bool all = (usFlags & MOUSE_VIRTUAL_DESKTOP) != 0;
+                (x, y) = (Pixels(x, all ? SM_CXVIRTUALSCREEN : SM_CXSCREEN), Pixels(y, all ? SM_CYVIRTUALSCREEN : SM_CYSCREEN));
+                (int fromX, int fromY) = _isPlaced ? (_placeX, _placeY) : (x, y);
+                (_placeX, _placeY, _isPlaced) = (x, y, true);
+                (x, y) = (x - fromX, y - fromY);
+            }
+            if (x != 0 || y != 0) InputHookManager.Capture.Moved(x, y);
+
+            static int Pixels(int at, int metric) => (int)((long)at * (ScreenSizeSeam ?? GetSystemMetrics)(metric) / 65535);
+        }
+
+        /// <summary>Test seam: the screen's size by the number of its metric.
+        /// Null asks Windows.</summary>
+        internal static Func<int, int> ScreenSizeSeam;
+
+        [DllImport("user32.dll")]
+        private static extern int GetSystemMetrics(int index);
+
+        private const ushort MOUSE_MOVE_ABSOLUTE = 1, MOUSE_VIRTUAL_DESKTOP = 2;
+        private const int SM_CXSCREEN = 0, SM_CYSCREEN = 1, SM_CXVIRTUALSCREEN = 78, SM_CYVIRTUALSCREEN = 79;
+
         /// <summary>The make code of a keyboard overrun record (RAWKEYBOARD).</summary>
         private const ushort KeyboardOverrunMakeCode = 0xFF;
 
@@ -2025,6 +2090,9 @@ namespace PadForge.Engine
             int vk = vKey;
             bool isDown = (flags & RI_KEY_BREAK) == 0;
             bool isE0 = (flags & RI_KEY_E0) != 0;
+            // Num Lock alone gets here while another PC has the keyboard
+            // (InputCapture), and it is not pressed for a mapping either.
+            if (isDown && InputHookManager.Capture.Runs) return;
             bool[] state = _keyboardStates.GetOrAdd(hDevice, _ => new bool[256]);
             if (_keyboardStatesValues.Length != _keyboardStates.Count)
                 _keyboardStatesValues = System.Linq.Enumerable.ToArray(_keyboardStates.Values);
@@ -2162,6 +2230,9 @@ namespace PadForge.Engine
                 }
 
                 System.Array.Clear(state, 0, state.Length);
+                // The media keys are the other PC's too while it has the
+                // keyboard.
+                if (InputHookManager.Capture.Runs) continue;
                 for (int i = 0; i < (int)usageCount; i++)
                 {
                     int slot = ResolveConsumerSlot(_consumerUsageBuffer[i]);

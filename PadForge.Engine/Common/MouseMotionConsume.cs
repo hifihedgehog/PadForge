@@ -175,10 +175,7 @@ namespace PadForge.Engine.Common
         internal static bool HandleMove(int x, int y, uint flags, IntPtr extraInfo)
         {
             var mice = s_mice;
-            if (mice.Length == 0 || !MayHold(flags, extraInfo)) return false;
-            if (!Injected(flags) && OwnHidOutput.AwaitsMotion && CursorPos(out int ownX, out int ownY)
-                && OwnHidOutput.IsOwnMove(x - ownX, y - ownY))
-                return false;
+            if (mice.Length == 0 || !MayHold(flags, extraInfo) || IsOwnMove(x, y, flags)) return false;
 
             nint mover = Volatile.Read(ref s_mover);
             if (mover == NoMouse || s_pointerRead) return false;
@@ -207,8 +204,7 @@ namespace PadForge.Engine.Common
         internal static bool HandleWheel(int delta, bool sideways, uint flags, IntPtr extraInfo)
         {
             var mice = s_mice;
-            if (mice.Length == 0 || !MayHold(flags, extraInfo)) return false;
-            if (!Injected(flags) && OwnHidOutput.AwaitsMotion && OwnHidOutput.IsOwnWheel(sideways)) return false;
+            if (mice.Length == 0 || !MayHold(flags, extraInfo) || IsOwnWheel(sideways, flags)) return false;
 
             var wheel = sideways ? MouseParts.SidewaysWheel : MouseParts.UprightWheel;
             var held = MouseParts.None;
@@ -257,6 +253,16 @@ namespace PadForge.Engine.Common
         }
 
         private static bool Injected(uint flags) => (flags & InputHookManager.LLMHF_INJECTED) != 0;
+
+        /// <summary>Whether PadForge's own virtual HID mouse moved the pointer
+        /// to that place. A yes uses up what its sender noted.</summary>
+        internal static bool IsOwnMove(int x, int y, uint flags)
+            => !Injected(flags) && OwnHidOutput.AwaitsMotion && CursorPos(out int fromX, out int fromY)
+               && OwnHidOutput.IsOwnMove(x - fromX, y - fromY);
+
+        /// <summary>The same for a wheel it turned.</summary>
+        internal static bool IsOwnWheel(bool sideways, uint flags)
+            => !Injected(flags) && OwnHidOutput.AwaitsMotion && OwnHidOutput.IsOwnWheel(sideways);
 
         /// <summary>False for an event that is never held: PadForge's own
         /// output (InputHookManager.OutputTag), one that comes while the

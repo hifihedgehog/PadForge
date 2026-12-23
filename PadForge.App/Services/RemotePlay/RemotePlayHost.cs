@@ -4,6 +4,7 @@ using PadForge.Engine;
 using PadForge.Engine.RemotePlay.Media;
 using PadForge.Engine.RemotePlay.Rtc;
 using PadForge.Services.RemotePlay.Picture;
+using PadForge.Services.RemotePlay.Sound;
 
 namespace PadForge.Services.RemotePlay
 {
@@ -12,20 +13,21 @@ namespace PadForge.Services.RemotePlay
     internal sealed record RemotePlayDisplay(string Id, int Width, int Height, bool Main);
 
     /// <summary>
-    /// Where the pictures of everyone who watches come from. There is one
-    /// stream for each display somebody looks at, and one UDP port on each
-    /// address of this PC that a browser came in on. Both are there while
-    /// somebody needs them.
+    /// Where the pictures and the sound of everyone who watches come from.
+    /// There is one stream for each display somebody looks at, one for the
+    /// sound, and one UDP port on each address of this PC that a browser came
+    /// in on. Each is there while somebody needs it.
     ///
     /// <para>Locks are taken in one order: the sessions', a
-    /// <see cref="RemotePlayStream"/>'s, this one's. Nothing here calls the
-    /// sessions with its own lock held.</para>
+    /// <see cref="RemotePlayStream"/>'s, this one's or the sound's. Nothing
+    /// here calls the sessions with its own lock held.</para>
     /// </summary>
     internal sealed class RemotePlayHost
     {
         private readonly RemotePlaySessions _sessions;
         private readonly Func<IReadOnlyList<RemotePlayDisplay>> _displays;
         private readonly Action<string, StreamViewer> _watch;
+        private readonly PcSound _sound;
         private readonly Lazy<DtlsIdentity> _identity = new(() => new DtlsIdentity());
         private readonly object _gate = new();
         private readonly Dictionary<IPEndPoint, (RtcSocket Socket, int Viewers)> _ports = new();
@@ -34,11 +36,14 @@ namespace PadForge.Services.RemotePlay
         /// <param name="displays">Test seam: the PC's displays.</param>
         /// <param name="watch">Test seam: what takes a viewer to a
         /// display.</param>
-        internal RemotePlayHost(RemotePlaySessions sessions, Func<IReadOnlyList<RemotePlayDisplay>> displays = null, Action<string, StreamViewer> watch = null)
+        /// <param name="sound">Test seam: what opens the PC's sound.</param>
+        internal RemotePlayHost(RemotePlaySessions sessions, Func<IReadOnlyList<RemotePlayDisplay>> displays = null, Action<string, StreamViewer> watch = null,
+            Func<ISoundCapture> sound = null)
         {
             _sessions = sessions ?? throw new ArgumentNullException(nameof(sessions));
             _displays = displays ?? Attached;
             _watch = watch ?? Watch;
+            _sound = new PcSound(sound);
         }
 
         /// <summary>What a viewer can pick from now, by number.</summary>
@@ -71,6 +76,9 @@ namespace PadForge.Services.RemotePlay
                 stream.Add(viewer);
             }
         }
+
+        /// <summary>Starts or ends the PC's sound for one viewer.</summary>
+        internal void Listen(MediaSender viewer, bool on) => _sound.Listen(viewer, on);
 
         /// <summary>The stream of a device over one way to it. The sessions
         /// hear when it can show nothing, and the device when Windows keeps the

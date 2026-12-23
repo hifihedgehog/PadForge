@@ -585,6 +585,8 @@ namespace PadForge.Tests
             new object[] { Passthrough, "public static bool TrySetDefaultEndpoint(string endpointId)", "if (AudioEndpointAccess.Refuses) return false;" },
             new object[] { Macros, "private void SetSystemVolume(float volume, bool showOsd = true)", "if (AudioEndpointAccess.Refuses) return;" },
             new object[] { Macros, "internal static bool TrySetSessionVolume(IntPtr pSession, float volume)", "if (AudioEndpointAccess.Refuses) return false;" },
+            // Remote Play's silent stream on the default output, which keeps its loopback going.
+            new object[] { Services + "RemotePlay/Sound/SoundCapture.cs", "internal static ISoundCapture Open()", "if (AudioEndpointAccess.Refuses) throw new InvalidOperationException(" },
             new object[] { AudioAccess, "internal static bool Refuses", "OffLimitsForTest;" },
 
             // The programs other vendors run on the PC.

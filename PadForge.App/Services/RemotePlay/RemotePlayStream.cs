@@ -19,8 +19,9 @@ namespace PadForge.Services.RemotePlay
     }
 
     /// <summary>
-    /// One connection of a device: the sender on it, and the viewer at the
-    /// display the device picked. A device that comes back gets another one.
+    /// One connection of a device: the sender on it, the viewer at the display
+    /// the device picked, and its share of the PC's sound. A device that comes
+    /// back gets another one.
     /// </summary>
     internal sealed class RemotePlayStream : IRemotePlayStream
     {
@@ -34,11 +35,12 @@ namespace PadForge.Services.RemotePlay
         private readonly Action _hangUp;
         private readonly string _profile;
         private readonly int _fps;
+        private readonly bool _hears;
         private int _width, _height;
         private StreamViewer _viewer;
         private RemotePlayView _view;
         private string _display;
-        private bool _connected, _resting, _ended;
+        private bool _connected, _resting, _listens, _ended;
 
         /// <summary>There is no picture for it, and why. Called with no lock
         /// held.</summary>
@@ -60,6 +62,7 @@ namespace PadForge.Services.RemotePlay
         {
             (_host, _hangUp, _profile, _width, _height, _fps) = (host, hangUp, profile, width, height, fps);
             _sender = new MediaSender(path, plan, new RateControl(FirstRate, FirstRate));
+            _hears = plan.Audio >= 0;
         }
 
         /// <summary>Takes one RTCP packet of the device's.</summary>
@@ -74,6 +77,7 @@ namespace PadForge.Services.RemotePlay
                 _connected = true;
                 _sender.Start();
                 _viewer?.Connected();
+                Listen();
             }
         }
 
@@ -83,6 +87,7 @@ namespace PadForge.Services.RemotePlay
             {
                 _view = view;
                 Look();
+                Listen();
             }
         }
 
@@ -92,6 +97,7 @@ namespace PadForge.Services.RemotePlay
             {
                 _resting = on;
                 if (_viewer != null) _viewer.Resting = on;
+                Listen();
             }
         }
 
@@ -104,6 +110,16 @@ namespace PadForge.Services.RemotePlay
                 (_width, _height) = (width, height);
                 if (_view != null) Look();
             }
+        }
+
+        /// <summary>Takes the PC's sound while the device wants it and somebody
+        /// is at its page.</summary>
+        private void Listen()
+        {
+            bool on = _hears && _connected && !_resting && !_ended && _view is { Sound: true };
+            if (on == _listens) return;
+            _listens = on;
+            _host.Listen(_sender, on);
         }
 
         /// <summary>Has a viewer at the display that the pick stands for
@@ -136,6 +152,7 @@ namespace PadForge.Services.RemotePlay
             {
                 if (_ended) return;
                 _ended = true;
+                Listen();
                 _viewer?.End();
                 _sender.Dispose();
             }

@@ -4,17 +4,19 @@ namespace PadForge.Common.Input
     /// Whether this process may play sound on an audio endpoint of the PC or
     /// change one of its sound settings. PadForge plays in three places: a
     /// sound macro on the default output, rumble on a chosen endpoint, and a
-    /// controller's own speaker over USB. It changes a setting in four: the
-    /// master volume and a program's volume in the mixer, both from a macro,
-    /// an endpoint it switches on, and the default output it puts back.
-    /// Always yes in the app, where nothing sets the flag.
+    /// controller's own speaker over USB. While somebody listens over Remote
+    /// Play it also holds a silent stream open on the default output. It
+    /// changes a setting in four: the master volume and a program's volume in
+    /// the mixer, both from a macro, an endpoint it switches on, and the
+    /// default output it puts back. Always yes in the app, where nothing sets
+    /// the flag.
     ///
     /// <para>The test host says no for its whole life (AudioEndpointOffLimits
     /// in PadForge.Tests). A test hands a service a player of its own. A
     /// test, or a build of the code with one of its checks removed, that
     /// reaches a real endpoint plays nothing and changes nothing, so the
-    /// bench stays as quiet and as loud as its owner left it. Captures only
-    /// listen and are not asked about. An endpoint's mute, which a mic light
+    /// bench stays as quiet and as loud as its owner left it. A capture that
+    /// only listens is not asked about. An endpoint's mute, which a mic light
     /// can follow, is not read either (AudioMuteService).</para>
     /// </summary>
     internal static class AudioEndpointAccess

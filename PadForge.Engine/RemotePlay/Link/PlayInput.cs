@@ -121,6 +121,10 @@ public sealed class PlayInputSender
     private const long BetweenMotions = 4 * MediaClock.Millisecond;
     /// <summary>While something is held, the other PC hears that this one is there.</summary>
     private const long WhileHeld = 100 * MediaClock.Millisecond;
+    /// <summary>With so many unheard events what the wheel turns is added up, and goes out as one event once there is room again, or
+    /// when something else comes after it. A wheel that spins freely has 63 events in half a second, so a link that stands still for
+    /// that long would end the capture.</summary>
+    private const int MostOfAWheel = 32;
 
     private readonly object _gate = new();
     private readonly LinkPacket _send;
@@ -135,6 +139,8 @@ public sealed class PlayInputSender
     private (int X, int Y)? _pointer;
     /// <summary>Where the fingers are that are down.</summary>
     private readonly (int X, int Y)?[] _fingers = new (int, int)?[PlayTouch.MostFingers];
+    private readonly int[] _turned = new int[2];                       // what the wheel has, up and sideways, and no event says yet
+    private bool _isRefused;                                           // the last answer said that nobody takes the events
     private bool _moved;                                               // something has, since the last message
     private bool _untold;                                              // the mouse has, since the last event that says how far
     private bool _together, _waits;                                    // see Together
@@ -147,7 +153,8 @@ public sealed class PlayInputSender
     internal PlayInputSender(LinkPacket send) => _send = send;
 
     /// <summary>One event, which goes out at once. False when the stream is over, or when 63 events have not been heard. The capture
-    /// is over then, and the other PC lets go of everything as soon as it hears again.</summary>
+    /// is over then, and the other PC lets go of everything as soon as it hears again. A wheel does not fill the list: its turns come
+    /// together in one event while 32 have not been heard.</summary>
     /// <param name="x">The running total of the mouse's motion to the right at this moment, in its own counts. It may start anywhere, and
     /// may go on while no capture runs: the first call of a stream and the first one after <see cref="PlayInputKind.ReleaseAll"/>
     /// say where it stands, and move nothing.</param>
@@ -217,7 +224,11 @@ public sealed class PlayInputSender
             if (IsOver || _pointer == at) return;
             // An event at a place does not say how far the mouse had come. What the other PC has not heard of that would move the pointer
             // from the new place later on.
-            if (_untold && !Add(new PlayInputEvent(PlayInputKind.Turns, false, 0, 0), false, _x, _y)) { Send(now); return; }
+            if (_pointer == null && !AddWheel() || _untold && !Add(new PlayInputEvent(PlayInputKind.Turns, false, 0, 0), false, _x, _y))
+            {
+                Send(now);
+                return;
+            }
             _pointer = at;
             _moved = true;
             SendMotion(now);
@@ -244,13 +255,48 @@ public sealed class PlayInputSender
 
     private bool Say(in PlayInputEvent input, bool isAtAPlace, int x, int y, long now)
     {
+        if (IsAddedUp(input)) return true;
         bool fits = Add(input, isAtAPlace, x, y);
         Send(now);
         return fits;
     }
 
+    /// <summary>A turn of the wheel waits with those before it. An event that went out cannot take it, because the other PC may have
+    /// made that one already.</summary>
+    private bool IsAddedUp(in PlayInputEvent input)
+    {
+        if (input.Kind is not (PlayInputKind.Wheel or PlayInputKind.WheelSideways) || _unheard.Count < MostOfAWheel || _isRefused) return false;
+        ref int turned = ref _turned[input.Kind - PlayInputKind.Wheel];
+        int all = turned + (short)input.Code;
+        if (all is < short.MinValue or > short.MaxValue) return false; // then it is an event of its own, behind the others
+        turned = all;
+        return true;
+    }
+
+    private bool WheelWaits => _turned[0] != 0 || _turned[1] != 0;
+
+    /// <summary>What the wheel has turned goes in front of what comes now, at the place where the pointer is by now: the other PC has seen
+    /// it move on, and it must not go back. False when that found the list full.</summary>
+    private bool AddWheel()
+    {
+        for (int i = 0; i < _turned.Length; i++)
+        {
+            if (_turned[i] == 0) continue;
+            var turn = new PlayInputEvent((PlayInputKind)((int)PlayInputKind.Wheel + i), false, (ushort)_turned[i], 0);
+            _turned[i] = 0;
+            var (isAtAPlace, x, y) = Here;
+            if (!Add(turn, isAtAPlace, x, y)) return false;
+        }
+        return true;
+    }
+
+    /// <summary>Where the pointer is, as an event has it.</summary>
+    private (bool IsAtAPlace, int X, int Y) Here => _pointer is { } at ? (true, at.X, at.Y) : (false, _x, _y);
+
     private bool Add(in PlayInputEvent input, bool isAtAPlace, int x, int y)
     {
+        // Without room for the wheel everything has ended, and that may be what the input is.
+        if (!AddWheel()) return input.Kind == PlayInputKind.ReleaseAll;
         // The last place is for the end of the capture. Otherwise a key whose up finds no place would stay down over there.
         bool fits = _unheard.Count < PlayInputWire.MostEvents - 1 || input.Kind == PlayInputKind.ReleaseAll;
         var said = fits ? input : new PlayInputEvent(PlayInputKind.ReleaseAll, false, 0, 0);
@@ -260,7 +306,7 @@ public sealed class PlayInputSender
         {
             _held.Clear();
             Array.Clear(_fingers);
-            if (!fits) (isAtAPlace, x, y) = _pointer is { } at ? (true, at.X, at.Y) : (false, _x, _y);
+            if (!fits) (isAtAPlace, x, y) = Here;
             (_zero, _pointer) = (null, null);                          // what the mouse does until the next capture stays here
         }
         _unheard.Add((said, isAtAPlace, x, y));
@@ -284,7 +330,7 @@ public sealed class PlayInputSender
     }
 
     /// <summary>Nothing waits, nothing is repeated and nothing is held, so <see cref="Tick"/> has nothing to do until the next call.</summary>
-    internal bool IsIdle { get { lock (_gate) return _closed || !_moved && _unheard.Count == 0 && _again >= s_again.Length - 1 && !Holds; } }
+    internal bool IsIdle { get { lock (_gate) return _closed || !_moved && _unheard.Count == 0 && _again >= s_again.Length - 1 && !Holds && !WheelWaits; } }
 
     private bool Holds => _held.Count > 0 || Array.Exists(_fingers, at => at != null);
 
@@ -293,7 +339,14 @@ public sealed class PlayInputSender
     {
         lock (_gate)
         {
-            if (_closed || SendMotion(now)) return;
+            if (_closed) return;
+            if (WheelWaits && _unheard.Count < MostOfAWheel)
+            {
+                AddWheel();
+                Send(now);
+                return;
+            }
+            if (SendMotion(now)) return;
             long since = now - _sentAt;
             if ((_unheard.Count > 0 || _again < s_again.Length - 1) && since >= s_again[Math.Min(_again, s_again.Length - 1)])
             {
@@ -313,15 +366,18 @@ public sealed class PlayInputSender
     {
         if (m.Length != PlayInputWire.AnswerSize) return false;
         int mark = m[1] & PlayInputWire.Mark, takenAway = m[1] & ~PlayInputWire.Mark;
-        if (mark == PlayInputWire.NobodyTakes && !alsoNotTaken) return false;
         uint next = BinaryPrimitives.ReadUInt32LittleEndian(m[2..]);
         lock (_gate)
         {
             int heard = (int)(next - _first);
-            if (heard <= 0 || heard > _unheard.Count) return false;
+            if (heard < 0 || heard > _unheard.Count) return false;
+            _isRefused = mark == PlayInputWire.NobodyTakes;
+            bool isAnother = _takenAway is { } before && before != takenAway;
+            // The wheel turned while nobody took it, or may have.
+            if (mark != 0 || isAnother) Array.Clear(_turned);
+            if (heard == 0 || _isRefused && !alsoNotTaken) return false;
             _unheard.RemoveRange(0, heard);
             _first = next;
-            bool isAnother = _takenAway is { } before && before != takenAway;
             _takenAway = takenAway;
             return mark != 0 || goesOn && isAnother;
         }

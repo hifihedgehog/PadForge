@@ -1290,6 +1290,130 @@ namespace PadForge.Tests
             Assert.Empty(pair.Notes.Down);                             // the silence let go of it
         }
 
+        private static PlayInputEvent Wheel(int units, bool sideways = false) =>
+            new(sideways ? PlayInputKind.WheelSideways : PlayInputKind.Wheel, false, unchecked((ushort)units), 0);
+
+        private static int Turned(IEnumerable<(PlayInputEvent Input, int X, int Y, long Time)> events, PlayInputKind kind = PlayInputKind.Wheel) =>
+            events.Where(e => e.Input.Kind == kind).Sum(e => (short)e.Input.Code);
+
+        /// <summary>A wheel spins freely while the way stands still, and the hand on it moves the mouse. The capture goes on, the whole turn
+        /// arrives in few events, the button that is held stays held, and the pointer never goes back.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        [InlineData(true, true)]
+        public void AWheelThatSpinsFreely_EndsNoCapture(bool atAPlace, bool lost)
+        {
+            var pair = new Pair();
+            if (atAPlace) pair.Sender.Point(1000, 1000, pair.Now);
+            Assert.True(pair.Event(Button(1, true)));
+            pair.Turn(100 * Ms);
+            pair.Notes.Events.Clear();
+            if (lost) pair.Dead = true; else pair.Still = true;
+            int up = 0, right = 0, x = 0;
+            for (int i = 0; i < 600; i++)
+            {
+                if (atAPlace) pair.Sender.Point(1000 + i, 1000, pair.Now); else pair.Sender.Motion(++x, 0, pair.Now);
+                int units = i < 400 ? 120 : -40;
+                bool sideways = i % 5 == 4;
+                Assert.True(pair.Event(Wheel(units, sideways), x));
+                if (sideways) right += units; else up += units;
+                pair.Turn(5 * Ms);
+            }
+            Assert.InRange(pair.Sender.Unheard, 32, 40);
+            if (lost) pair.Dead = false; else pair.Still = false;
+            pair.Turn(Second);
+            Assert.Equal((up, right), (Turned(pair.Notes.Events), Turned(pair.Notes.Events, PlayInputKind.WheelSideways)));
+            Assert.InRange(pair.Notes.Events.Count(e => e.Input.Kind is PlayInputKind.Wheel or PlayInputKind.WheelSideways), 32, 40);
+            Assert.Equal(pair.Notes.Events.Select(e => e.X).Order(), pair.Notes.Events.Select(e => e.X));
+            if (atAPlace) Assert.Equal((1599, 1000), pair.Notes.At); else Assert.Equal(600, pair.Notes.X);
+            Assert.Single(pair.Notes.Down);
+            Assert.Equal(0, pair.Sender.Unheard);
+            Assert.True(pair.Event(Button(1, false), x));
+            pair.HoldsNothing();
+        }
+
+        /// <summary>What comes after a turn that waits comes after it on the other PC too: a key, a finger, a pointer that is put somewhere, and
+        /// the end of the capture.</summary>
+        [Theory]
+        [InlineData("key")]
+        [InlineData("finger")]
+        [InlineData("place")]
+        [InlineData("end")]
+        [InlineData("nothing")]
+        public void WhatComesAfterATurn_ComesOutAfterIt(string next)
+        {
+            var pair = new Pair();
+            pair.Event(KeyDown('W'));
+            pair.Dead = true;
+            for (int i = 0; i < 100; i++) Assert.True(pair.Event(Wheel(120), 5, 5));
+            switch (next)
+            {
+                case "key": Assert.True(pair.Event(KeyDown('A'), 5, 5)); break;
+                case "finger": Assert.True(pair.Sender.Touch(0, PlayTouchPhase.Down, 7, 7, pair.Now)); break;
+                case "place": pair.Sender.Point(9, 9, pair.Now); break;
+                case "end": Assert.True(pair.Event(new PlayInputEvent(PlayInputKind.ReleaseAll, false, 0, 0), 5, 5)); break;
+            }
+            if (next is "key" or "finger" or "end") for (int i = 0; i < 3; i++) pair.Event(Wheel(-120), 5, 5);
+            pair.Dead = false;
+            pair.Turn(200 * Ms);
+            var turns = pair.Notes.Events.Where(e => e.Input.Kind == PlayInputKind.Wheel).ToList();
+            Assert.Equal(next is "key" or "finger" or "end" ? 97 * 120 : 100 * 120, Turned(turns));
+            Assert.Equal((5, 5), (turns[^1].X, turns[^1].Y));
+            if (next == "key") Assert.Equal(100 * 120, Turned(pair.Notes.Events.TakeWhile(e => e.Input != KeyDown('A'))));
+            if (next == "finger") Assert.Equal("0+7,7", pair.Notes.Touched);
+            if (next == "place") Assert.Equal((9, 9), pair.Notes.At);
+            if (next == "end") Assert.Equal(100 * 120, Turned(pair.Notes.Events.TakeWhile(e => e.Input.Kind != PlayInputKind.KeyUp)));
+            Assert.Equal(next == "end" ? 0 : next == "key" ? 2 : 1, pair.Notes.Down.Count);
+        }
+
+        /// <summary>A turn is one number of 16 bits. One that has more goes in several events, and the capture still ends when nobody hears of
+        /// so many.</summary>
+        [Fact]
+        public void ATurnThatFitsInNoEvent_GoesInSeveral()
+        {
+            var pair = new Pair { Dead = true };
+            int all = 0;
+            for (int i = 0; i < 300; i++, all += 1200) Assert.True(pair.Event(Wheel(1200)));
+            pair.Dead = false;
+            pair.Turn(200 * Ms);
+            Assert.Equal(all, Turned(pair.Notes.Events));
+            pair.Dead = true;
+            int taken = 0;
+            while (taken < 1_000_000 && pair.Event(Wheel(-32768))) taken++;
+            Assert.InRange(taken, 60, 70);
+            pair.Dead = false;
+            pair.Turn(200 * Ms);
+            Assert.True(pair.Event(KeyDown('A')));
+            Assert.Equal(KeyDown('A'), pair.Notes.Events[^1].Input);
+        }
+
+        /// <summary>The permission is taken away, or taken away and given again, while a turn waits. The rest of it does not come out later, and
+        /// a program that turns the wheel where nobody takes it hears so.</summary>
+        [Fact]
+        public void ATurnThatWaits_EndsWithThePermission()
+        {
+            foreach (bool again in new[] { false, true })
+            {
+                var pair = new Pair();
+                pair.Event(Wheel(120));
+                pair.Dead = true;
+                for (int i = 0; i < 100; i++) pair.Event(Wheel(120));
+                pair.Receiver.Output = null;
+                if (again) pair.Receiver.Output = pair.Notes;
+                pair.Notes.Events.Clear();
+                pair.Dead = false;
+                pair.Turn(200 * Ms);
+                Assert.Equal(again ? 32 * 120 : 0, Turned(pair.Notes.Events));
+                if (again) { pair.Event(Wheel(7)); Assert.Equal(32 * 120 + 7, Turned(pair.Notes.Events)); continue; }
+                int taken = 0;
+                while (taken < 1000 && pair.Event(Wheel(120))) { taken++; pair.Turn(20 * Ms); }
+                Assert.InRange(taken, 1, 63);
+                Assert.Empty(pair.Notes.Events);
+            }
+        }
+
         /// <summary>What was typed before the user of the streaming PC allowed it never comes out, and what is held goes up when it is taken back.</summary>
         [Fact]
         public void WithoutPermission_NothingComesOut()

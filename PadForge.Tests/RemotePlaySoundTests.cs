@@ -33,9 +33,12 @@ namespace PadForge.Tests
             /// <summary>It is quiet up to that moment, as one that was just
             /// opened.</summary>
             internal long ReadyAt;
-            /// <summary>How many milliseconds its thread stands still in one
-            /// read, right before it takes the sound and right after.</summary>
-            internal int Before, After;
+            /// <summary>How many milliseconds its thread stands still in the
+            /// tenth read, right before it takes the sound and right after,
+            /// and in how many reads from there on.</summary>
+            internal int Before, After, Stalls = 1;
+            /// <summary>It is quiet after those.</summary>
+            internal bool Ends;
 
             public bool Changed => IsChanged;
             public bool WithoutPadForge { get; init; }
@@ -46,11 +49,12 @@ namespace PadForge.Tests
                 Assert.False(Closed);
                 if (Broken) throw new InvalidOperationException("the output was unplugged");
                 Thread.Sleep(millis);
-                bool stalls = Interlocked.Increment(ref Reads) == 10;
+                int read = Interlocked.Increment(ref Reads);
+                bool stalls = read >= 10 && read < 10 + Stalls;
                 TakenAt = MediaClock.Now;
                 if (stalls) Thread.Sleep(Before);
                 long now = MediaClock.Now, packets = (now - _taken) / (10 * Millisecond);
-                bool quiet = Quiet || now < ReadyAt;
+                bool quiet = Quiet || now < ReadyAt || (Ends && read >= 10 + Stalls);
                 _taken = quiet ? now : _taken + packets * 10 * Millisecond;
                 if (quiet) return default;
                 // What there is no room for is lost.
@@ -277,15 +281,18 @@ namespace PadForge.Tests
         }
 
         /// <summary>On a busy PC the sound's thread stands still for a moment
-        /// while it takes the sound. Each packet still has the time at which its
-        /// sound was heard. A browser plays one with another time in the wrong
-        /// place, and drops those whose time it has passed.</summary>
+        /// while it takes the sound, once or twice in a row. Each packet still
+        /// has the time at which its sound was heard, and so has the silence when
+        /// the sound ends there. A browser plays one with another time in the
+        /// wrong place, and drops those whose time it has passed.</summary>
         [Theory]
-        [InlineData(75, 0)]
-        [InlineData(0, 75)]
-        public void AStallWhileTheSoundIsTaken_MovesNoPacket(int before, int after)
+        [InlineData(75, 0, 1, false)]
+        [InlineData(0, 75, 1, false)]
+        [InlineData(75, 0, 2, false)]
+        [InlineData(75, 0, 1, true)]
+        public void AStallWhileTheSoundIsTaken_MovesNoPacket(int before, int after, int stalls, bool ends)
         {
-            var ear = new Ear { Before = before, After = after };
+            var ear = new Ear { Before = before, After = after, Stalls = stalls, Ends = ends };
             var sound = new PcSound(() => ear);
             using var viewer = new Viewer();
             sound.Listen(viewer.Sender, true);

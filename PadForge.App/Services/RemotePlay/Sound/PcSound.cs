@@ -317,9 +317,10 @@ namespace PadForge.Services.RemotePlay.Sound
             }
             if (!sound.IsEmpty)
             {
-                // Some of it may have come after that moment. It begins where the last ended all the same.
-                _opus.Push(sound, Math.Max(_until, now - Length(sound.Length)));
-                (_until, _fills) = (now, false);
+                // After a stall some of it is from after that moment, but none is from after this one.
+                long length = Length(sound.Length), begin = Math.Max(_until, now - length);
+                (_until, _fills) = (Math.Min(begin + length, MediaClock.Now), false);
+                _opus.Push(sound, begin);
             }
             else if (_until != 0 && now - _until >= (_fills ? Packet : Gap))
             {

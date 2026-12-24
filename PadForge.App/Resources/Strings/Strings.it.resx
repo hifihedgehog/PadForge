@@ -2542,7 +2542,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Crossfeed da stereofonico a binaurale di Bauer per l’uscita cuffie.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder Opus in C# puro che alimenta l'audio dell'altoparlante DualSense via Bluetooth. Di Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder e decoder Opus per l'audio DualSense via Bluetooth e per il suono di Riproduzione remota. Di Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Riferimenti mirino e lente d'ingrandimento</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>La Croce e il suo punto da CSGOCrosshair di Skarbo (nessuna licenza pubblicata), gli stili Cerchio, immagine e con contorno da Crosshair-Overlay (MIT), e la modalità Lente e lo zoom a schermo intero della lente d'ingrandimento da Windows-classic-samples di Microsoft (MIT). Solo documentazione, nessun codice incluso.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -3660,7 +3660,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Riconoscimento vocale offline per le frasi delle macro vocali. Di Alpha Cephei. Il modello è incluso in PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Crittografia per l'abbinamento e il trasporto di Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Abbinamento e trasporto di Remote Link, e crittografia di Riproduzione remota.</value></data>
   <data name="Status_RecordKindUp_Format" xml:space="preserve"><value>Registrazione "{0}": premi l'ingresso per la direzione Su…</value></data>
   <data name="Status_RecordKindDown_Format" xml:space="preserve"><value>Registrazione "{0}": ora premi l'ingresso per la direzione Giù…</value></data>
   <data name="Common_Duplicate" xml:space="preserve"><value>Duplica</value></data>
@@ -4085,8 +4085,9 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Associazione non completata. Il passaggio non riuscito è indicato sopra.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows non è riuscito a ricaricare il suo driver Bluetooth, perché un dispositivo Bluetooth rimosso è ancora tenuto aperto da: {0}. Chiudi o riavvia ognuno, poi riprova.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows non è riuscito a ricaricare il suo driver Bluetooth, perché un programma tiene ancora aperto un dispositivo Bluetooth rimosso. Chiudi i programmi che riproducono audio o usano il Bluetooth, poi riprova.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows non ha riavviato il Bluetooth, quindi l'associazione non è completata. Chiudi gli altri programmi che usano il Bluetooth, poi fai di nuovo clic su Associa.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Impossibile installare il driver Bluetooth per i controller PlayStation.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Collega il DualShock 3 con un cavo USB, poi fai clic su Associa. PadForge scrive questo PC nel controller e lo registra. Al termine, scollega il controller e premi il pulsante PS per connetterti tramite Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Collega il DualShock 3 con un cavo USB, poi fai clic su Associa. PadForge scrive questo PC nel controller e lo registra. Durante l'operazione, i dispositivi Bluetooth si disconnettono per qualche secondo e l'audio potrebbe interrompersi per un momento. Al termine, scollega il controller e premi il pulsante PS per connetterti tramite Bluetooth.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Nessun DualShock 3 trovato su USB. Collegalo con un cavo USB e riprova.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows non installerà il driver USB di PadForge per il DualShock 3, perché il suo certificato di firma non è attendibile su questo PC.</value></data>
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows ha rifiutato il driver USB di PadForge su questo PC e nemmeno il driver WinUSB incluso in Windows ha preso in carico il controller.</value></data>
@@ -4587,7 +4588,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Aggiunto il radiocomando all'indirizzo {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Inserisci un indirizzo IPv4 come 192.168.1.20, con la porta dopo i due punti se non è 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge legge fino a 8 radiocomandi in rete. Rimuovine uno per aggiungerne un altro.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Collega il controller PlayStation Move o Navigation con un cavo USB, poi fai clic su Associa. PadForge scrive questo PC nel controller, salva la calibrazione di movimento del Move e lo registra. Al termine, scollega il controller e premi il suo pulsante PS per connetterlo via Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Collega il controller PlayStation Move o Navigation con un cavo USB, poi fai clic su Associa. PadForge scrive questo PC nel controller, salva la calibrazione di movimento del Move e lo registra. Durante l'operazione, i dispositivi Bluetooth si disconnettono per qualche secondo e l'audio potrebbe interrompersi per un momento. Al termine, scollega il controller e premi il suo pulsante PS per connetterlo via Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Nessun controller PlayStation Move o Navigation trovato su USB. Collegalo con un cavo USB e riprova.</value></data>
   <data name="Pad_ExtendedCloneDevice" xml:space="preserve"><value>Clona dispositivo 1:1</value></data>
   <data name="Pad_ExtendedCloneDeviceTooltip" xml:space="preserve"><value>Mappa ogni asse, pulsante e pad direzionale del dispositivo selezionato direttamente sull'uscita virtuale con lo stesso numero. Adatta il layout al dispositivo e sostituisce le righe di questo dispositivo sullo slot con un passthrough 1:1.</value></data>
@@ -4977,6 +4978,8 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Il server e il client Model Context Protocol dietro la connessione degli assistenti e PadForge.exe --mcp, di Model Context Protocol a Series of LF Projects, LLC. I contributi fatti prima del passaggio ad Apache 2.0 e il codice di mcpdotnet da cui è nato sono sotto MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions e DependencyInjection.Abstractions, su cui si basa MCP C# SDK, di Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Riferimenti per Riproduzione remota</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Il modo in cui Riproduzione remota invia l'immagine e il suono, riceve l'input e si connette, letto da Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) e il suo nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) e ZeroTier (MPL-2.0). Solo documentazione, nessun codice incluso.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Riferimenti RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Gli overlay mostrati tramite RivaTuner Statistics Server, scritti nel layout di RTSSSharedMemory.h del RivaTuner SDK (nessuna licenza pubblicata) come lo scrivono CapFrameX (MIT) e RTSSSharedMemoryNET (LGPL-3.0), e come lo usano Handheld Companion e steam-deck-tools (CC BY-NC-SA 4.0). Solo documentazione, nessun codice incluso.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Riferimenti sul firmatario dei programmi</value></data>
@@ -6496,6 +6499,7 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Barra luminosa di {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Avvia programma</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Intervallo di {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Blocca {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Profilo importato</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Macro importata</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Preset {0}</value></data>
@@ -7262,7 +7266,7 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Nessuna risposta</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Nessuno ha risposto alla richiesta su {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Non ancora</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Poco fa {0} non ha dato il consenso a questo PC.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} non accetta ancora una nuova richiesta da questo PC.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Riproduzione remota è in pausa</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Torna disponibile {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Quattro dispositivi stanno guardando</value></data>

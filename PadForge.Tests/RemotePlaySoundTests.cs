@@ -428,7 +428,8 @@ namespace PadForge.Tests
         }
 
         /// <summary>One that breaks while it gets ready takes over nothing. It is
-        /// closed.</summary>
+        /// closed. That is no answer about this Windows, and the mute may try
+        /// again.</summary>
         [Fact]
         public void OneThatBreaksBeforeTheMute_TakesOverNothing()
         {
@@ -437,11 +438,16 @@ namespace PadForge.Tests
             using var viewer = new Viewer();
             sound.Listen(viewer.Sender, true);
             viewer.Hears(10);
-            Assert.False(sound.PassMute());
+            Assert.Throws<InvalidOperationException>(() => sound.PassMute());
             Assert.Equal((false, true), (former.Closed, past.Closed));
             sound.Listen(viewer.Sender, false);
             Until(() => former.Closed);
         }
+
+        /// <summary>Windows gives no answer in time. That is not a no.</summary>
+        [Fact]
+        public void WithoutAnAnswer_TheWayPastAMuteIsNotRefused()
+            => Assert.Throws<TimeoutException>(() => new PcSound(() => new Ear(), () => throw new TimeoutException("no answer")).PassMute());
 
         /// <summary>Nobody listens yet. A device that asks for the sound later
         /// would hear nothing, so it is tried all the same.</summary>

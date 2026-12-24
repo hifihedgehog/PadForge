@@ -1472,7 +1472,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>تغذية متقاطعة بطريقة Bauer لتحويل الستيريو إلى صوت ثنائي الأذن لإخراج سماعات الرأس.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>مرمز Opus مكتوب بلغة C# خالصة يشغّل صوت مكبر الصوت في DualSense عبر Bluetooth. من إعداد Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>مرمز ومفكك ترميز Opus لصوت DualSense عبر Bluetooth ولصوت «اللعب عن بعد». من إعداد Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>مراجع مؤشر التصويب والمكبر</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>«الصليب» ونقطته من CSGOCrosshair لدى Skarbo (بلا ترخيص منشور)، وأنماط «الدائرة» والصورة والمحيط من Crosshair-Overlay (MIT)، و«العدسة» وتكبير «ملء الشاشة» في المكبر من Windows-classic-samples لدى Microsoft (MIT). للتوثيق فقط، ولا يتضمن البرنامج أي شيفرة.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4467,7 +4467,7 @@
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>أداة تعرف على الكلام تعمل دون اتصال وتسمع عبارات الماكرو الصوتي. من إعداد Alpha Cephei. النموذج مضمن داخل PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>التشفير لإقران الربط عن بعد ونقله (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>إقران الربط عن بعد ونقله، وتشفير «اللعب عن بعد».</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>برنامجا تشغيل مرفقان من إعداد nefarius، لملف تعريف Bluetooth ولتصفية PSM، يتيحان اتصال DualShock 3 عبر الراديو المشترك. يتم تثبيتهما من داخل التطبيق عند الإقران.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4510,6 +4510,8 @@
   <data name="About_McpSdkDesc" xml:space="preserve"><value>خادم Model Context Protocol وعميله وراء اتصال المساعدين وأمر PadForge.exe --mcp، من Model Context Protocol a Series of LF Projects, LLC. المساهمات التي سبقت انتقاله إلى Apache 2.0، وشيفرة mcpdotnet التي نشأ منها، مرخصة بموجب MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions وLogging.Abstractions وDependencyInjection.Abstractions، وهي التي يقوم عليها MCP C# SDK، من Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>مراجع اللعب عن بعد</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>طريقة «اللعب عن بعد» في إرسال الصورة والصوت واستقبال الإدخال والاتصال، تمت قراءتها من Android (Apache-2.0) وBoringSSL (Apache-2.0) وChromium (BSD-3-Clause) وdisplayrecorder (MIT) وFFmpeg (LGPL-2.1-or-later) وFirefox (MPL-2.0) وnICEr التابع له (BSD-3-Clause) وlibdatachannel (MPL-2.0) وlibinput (MIT) وlibjuice (MPL-2.0) وlibpeer (MIT) وlibsrtp (BSD-3-Clause) وlibwebrtc (BSD-3-Clause) وMoonlight (GPL-3.0) وnoVNC (MPL-2.0) وOBS Studio (GPL-2.0-or-later) وPion Interceptor (MIT) وQEMU (GPL-2.0) وSelkies (MPL-2.0) وSharpSRTP (MIT) وspice-gtk (LGPL-2.1-or-later) وSunshine (GPL-3.0) وZeroTier (MPL-2.0). للتوثيق فقط، ولا يتضمن البرنامج أي شيفرة.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>مراجع RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>التراكبات المعروضة عبر RivaTuner Statistics Server، مكتوبة بتخطيط ملف RTSSSharedMemory.h في RivaTuner SDK (بلا ترخيص منشور) كما تكتبه CapFrameX (MIT) وRTSSSharedMemoryNET (LGPL-3.0)، وكما تشغّلها Handheld Companion وsteam-deck-tools (CC BY-NC-SA 4.0). للتوثيق فقط، ولا يتضمن البرنامج أي شيفرة.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>مراجع الجهة الموقِّعة للبرامج</value></data>
@@ -4580,9 +4582,9 @@
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>تمت إضافة جهاز التحكم عن بعد على العنوان {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>أدخل عنوان IPv4 مثل 192.168.1.20، مع المنفذ بعد نقطتين إذا لم يكن 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>يقرأ PadForge ما يصل إلى 8 أجهزة تحكم عن بعد عبر الشبكة. أزل واحدا لإضافة آخر.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>وصّل وحدة تحكم PlayStation Move أو Navigation بكبل USB، ثم انقر «إقران». يكتب PadForge هذا الكمبيوتر في وحدة التحكم، ويحفظ معايرة الحركة لوحدة Move، ويسجلها. عند الانتهاء، افصل وحدة التحكم واضغط زر PS فيها للاتصال عبر Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>وصّل وحدة تحكم PlayStation Move أو Navigation بكبل USB، ثم انقر «إقران». يكتب PadForge هذا الكمبيوتر في وحدة التحكم، ويحفظ معايرة الحركة لوحدة Move، ويسجلها. أثناء ذلك، ينقطع اتصال أجهزة Bluetooth لبضع ثوان، وقد يتوقف الصوت للحظة. عند الانتهاء، افصل وحدة التحكم واضغط زر PS فيها للاتصال عبر Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>لم يتم العثور على وحدة تحكم PlayStation Move أو Navigation على USB. وصّلها بكبل USB وحاول مرة أخرى.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>وصّل DualShock 3 بكبل USB، ثم انقر «إقران». يكتب PadForge هذا الكمبيوتر في وحدة التحكم ويسجلها. عند الانتهاء، افصل وحدة التحكم واضغط زر PS للاتصال عبر Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>وصّل DualShock 3 بكبل USB، ثم انقر «إقران». يكتب PadForge هذا الكمبيوتر في وحدة التحكم ويسجلها. أثناء ذلك، ينقطع اتصال أجهزة Bluetooth لبضع ثوان، وقد يتوقف الصوت للحظة. عند الانتهاء، افصل وحدة التحكم واضغط زر PS للاتصال عبر Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>جارٍ إعداد وحدة التحكم. أبقها موصولة عبر USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>جاهز. افصل وحدة التحكم واضغط زر PS. ستظهر في قائمة أجهزتك.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>لم يتم العثور على DualShock 3 على USB. وصّله بكبل USB وحاول مرة أخرى.</value></data>
@@ -4593,6 +4595,7 @@
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>لم يكتمل الإقران. الخطوة التي فشلت معروضة أعلاه.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>تعذر على Windows إعادة تحميل برنامج تشغيل Bluetooth، لأن جهاز Bluetooth تمت إزالته لا يزال مفتوحا لدى: {0}. أغلق كلا منها أو أعد تشغيله، ثم حاول مرة أخرى.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>تعذر على Windows إعادة تحميل برنامج تشغيل Bluetooth، لأن أحد البرامج لا يزال يبقي جهاز Bluetooth تمت إزالته مفتوحا. أغلق البرامج التي تشغّل الصوت أو تستخدم Bluetooth، ثم حاول مرة أخرى.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>لم يقم Windows بإعادة تشغيل Bluetooth، لذا لم يكتمل الإقران. أغلق البرامج الأخرى التي تستخدم Bluetooth، ثم انقر «إقران» مرة أخرى.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>إغلاق</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>علامات NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>قرّب علامة من القارئ وسمّها. تصبح زرا يمكنك تعيينه.</value></data>
@@ -6509,6 +6512,7 @@
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>شريط إضاءة {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>تشغيل برنامج</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>نطاق {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>حظر {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>ملف تعريف مستورد</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>ماكرو مستورد</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>إعداد مسبق {0}</value></data>
@@ -7169,7 +7173,7 @@
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>لا رد</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>لم يرد أحد على الرسالة الظاهرة على {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ليس بعد</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>لم يسمح {0} لهذا الكمبيوتر قبل لحظات.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>لا يقبل {0} طلبا جديدا من هذا الكمبيوتر بعد.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>اللعب عن بعد متوقف مؤقتا</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>يعود {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>أربعة أجهزة تشاهد</value></data>

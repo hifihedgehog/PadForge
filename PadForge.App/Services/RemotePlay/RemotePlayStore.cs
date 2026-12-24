@@ -99,7 +99,8 @@ namespace PadForge.Services.RemotePlay
 
         /// <summary>Keeps the user's answer for a device, in the entry it has
         /// or a new one. Null for a device with neither a key nor a
-        /// fingerprint, which cannot be known again.</summary>
+        /// fingerprint, which cannot be known again, and for a new one while the
+        /// list is full of devices the user decided for.</summary>
         /// <param name="permission">What it may do from now on, or null to
         /// leave that as it is: a new entry then asks each time.</param>
         /// <param name="input">Whether it may control this PC, or null to leave

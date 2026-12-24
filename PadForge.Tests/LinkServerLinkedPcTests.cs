@@ -403,6 +403,52 @@ namespace PadForge.Tests
             Assert.Single(pc.Sessions.Entries);
         }
 
+        /// <summary>A window at a linked PC closes while it has no way for a
+        /// picture. It says so in a talk of its own, with the token it had, and is
+        /// out of Watching Now at once, or its card is gone. That raises no question
+        /// on this PC. A token that is wrong, none, or another PC's ends
+        /// nothing.</summary>
+        [Fact]
+        public async Task AWordOfLeave_InATalkOfItsOwn_EndsItsSession()
+        {
+            using var pc = new Shown(_ => null);
+            var relay = new Relayed();
+            var talks = relay.Talks = new LinkTalks(relay, () => pc.Link.Open);
+            UInt128 next = 0;
+            async Task Leaves(string resume)
+            {
+                var talk = ++next;
+                var words = new JsonObject { ["type"] = "leave" };
+                if (resume != null) words["resume"] = resume;
+                talks.Receive(LinkTalks.WriteMessage(talk, 1, Encoding.UTF8.GetBytes(words.ToJsonString())));
+                Assert.True(await WaitUntil(() => relay.Over(talk), 5000), "the talk goes on");
+                Assert.Empty(relay.Said(talk));
+            }
+            string Asks(string peer, string viewer, bool allow, out RemotePlayLine line)
+            {
+                line = pc.Sessions.Ask(new RemotePlayAsk("Den", "Den", Peer: peer, Viewer: viewer));
+                Assert.True(line.News.TryRead(out var news));
+                if (allow) pc.Allow();
+                return news.Resume;
+            }
+            string mine = Asks("AB12", "tv", true, out var watching), other = Asks("CD34", "tv", true, out _), card = Asks("AB12", "phone", false, out var asking);
+            pc.Sessions.Lost(watching);
+            Assert.Equal(3, pc.Sessions.Entries.Count);
+            foreach (string wrong in new[] { null, "", "token", other })
+            {
+                await Leaves(wrong);
+                Assert.Equal(3, pc.Sessions.Entries.Count);
+            }
+            await Leaves(mine);
+            Assert.Equal(new[] { "CD34", "AB12" }, pc.Sessions.Entries.Select(e => e.Peer));
+            await Leaves(mine);
+            Assert.Equal(2, pc.Sessions.Entries.Count);
+            pc.Sessions.Lost(asking);
+            await Leaves(card);
+            Assert.Equal("CD34", Assert.Single(pc.Sessions.Entries).Peer);
+            talks.Close();
+        }
+
         /// <summary>The PC slept for a moment while a page behind a linked PC
         /// watched it. The talk from before ends, so that the other PC begins a new
         /// one, and the page goes on without a card.</summary>
@@ -481,7 +527,11 @@ namespace PadForge.Tests
         private sealed class Relayed : ILinkHost
         {
             private readonly List<(UInt128 Talk, string Text)> _said = new();
+            private readonly HashSet<UInt128> _over = new();
             public LinkTalks Talks;
+
+            /// <summary>This PC's end of that talk is gone.</summary>
+            public bool Over(UInt128 talk) { lock (_said) return _over.Contains(talk); }
 
             public string[] Said(UInt128 talk) { lock (_said) return _said.Where(s => s.Talk == talk).Select(s => s.Text).ToArray(); }
 
@@ -495,6 +545,7 @@ namespace PadForge.Tests
             public void SendTalk(byte[] m)
             {
                 if (m[1] == 2) return;                                 // that a message of the other PC's was heard
+                if (m[1] == 3) lock (_said) _over.Add(BinaryPrimitives.ReadUInt128BigEndian(m.AsSpan(2)));
                 if (m[1] == 1) lock (_said) _said.Add((BinaryPrimitives.ReadUInt128BigEndian(m.AsSpan(2)), Encoding.UTF8.GetString(m, LinkTalks.Header, m.Length - LinkTalks.Header)));
                 var heard = m[..LinkTalks.Header];
                 heard[1] = 2;

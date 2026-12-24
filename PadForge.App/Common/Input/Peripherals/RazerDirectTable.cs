@@ -5,7 +5,8 @@
 // and OpenRGB 01bd77c, with the rows of #557 read out of OpenRGB c6fc8016. 274 rows, 222 of them
 // with a color path: 135 extended matrix, 65 standard matrix, 11 classic LED, 7
 // extended one-row frame, 2 mouse extended matrix, 2 extended matrix frame. The
-// comment on a row says how far the two projects agree on it.
+// comment on a row says how far the two projects agree on it. The Mouse Dock V2
+// Pro's row was read out of OpenRGB 252dbed4 and openrazer 8523c5e3.
 
 using System.Collections.Generic;
 

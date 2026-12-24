@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay.Sound;
 
 namespace PadForge.Tests
@@ -43,7 +44,7 @@ namespace PadForge.Tests
             internal Func<bool> Saves = () => true;
             /// <summary>Whether those who listen can be taken past a
             /// mute.</summary>
-            internal bool Passes = true;
+            internal Func<bool> Passes = () => true;
             /// <summary>What the settings file has.</summary>
             internal string[] File = [];
             /// <summary>What was done, in its order.</summary>
@@ -64,7 +65,7 @@ namespace PadForge.Tests
                 (Opened, Closed) = (0, 0);
                 Muted = new MutedOutputs(() => { });
                 Muted.Add(File);
-                Mute = new PcMute(() => Watched, Muted, Save, () => { Done.Add("asked to pass"); return Passes; }, news => new Seen(this, news));
+                Mute = new PcMute(() => Watched, Muted, Save, () => { Done.Add("asked to pass"); return Passes(); }, news => new Seen(this, news));
             }
 
             private bool Save()
@@ -635,7 +636,7 @@ namespace PadForge.Tests
         [Fact]
         public void WithoutAWayPastIt_NothingIsMute()
         {
-            var pc = new Pc { Passes = false, Speakers = { MutesItself = false } };
+            var pc = new Pc { Passes = () => false, Speakers = { MutesItself = false } };
             pc.Watch(true);
             pc.Settles();
             Assert.Equal(new[] { "asked to pass" }, pc.Done);
@@ -643,6 +644,77 @@ namespace PadForge.Tests
             Assert.Empty(pc.Muted.Ids);
             pc.Plays("headphones");
             Until(() => pc.Headphones.Mute);
+        }
+
+        /// <summary>The PC's only output goes while the way past its mute is
+        /// looked for, as when a display with speakers switches off. So there is
+        /// none for the moment. The output is mute when it is back.</summary>
+        [Fact]
+        public void AnOutputThatGoesMeanwhile_IsMuteWhenItIsBack()
+        {
+            var pc = new Pc { Speakers = { MutesItself = false } };
+            pc.Passes = () =>
+            {
+                (pc.Speakers.Gone, pc.Default) = (true, null);
+                return false;
+            };
+            pc.Watch(true);
+            Assert.Equal(new[] { "asked to pass" }, pc.Done);
+            pc.Passes = () => true;
+            pc.Default = "speakers";
+            pc.PlugIn("speakers");
+            pc.Settles();
+            Assert.True(pc.Speakers.Mute);
+            pc.Watch(false);
+            Assert.False(pc.Speakers.Mute);
+            Assert.Empty(pc.Muted.Ids);
+        }
+
+        /// <summary>Somebody starts to watch while the PC's output still opens,
+        /// which takes a Bluetooth headset a second and more. The sound's thread
+        /// takes nothing over until it has. Once it has, the PC is mute, without
+        /// any other news.</summary>
+        [Fact]
+        public void AWayPastThatComesLate_IsTriedAgain()
+        {
+            var heard = new RemotePlaySoundTests.MadeUpPc();
+            using var opens = new ManualResetEventSlim();
+            int tries = 0;
+            heard.Opening = (what, _) =>
+            {
+                if (what == RemotePlaySoundTests.MadeUpPc.Output) opens.Wait(10_000);
+                else if (Interlocked.Increment(ref tries) == 2) opens.Set();
+            };
+            using var sender = new MediaSender(new RemotePlayPictureTests.NoPath(), new MediaPlan { Video = 96, Audio = 111, VideoSsrc = 1, AudioSsrc = 2 }, new RateControl(8_000_000, 8_000_000));
+            heard.Sound.Listen(sender, true);
+            heard.Has(RemotePlaySoundTests.MadeUpPc.Output);
+            var pc = new Pc { Speakers = { MutesItself = false }, Passes = heard.Sound.PassMute };
+            pc.Watch(true);
+            bool mute = pc.Speakers.Mute;
+            opens.Set();
+            pc.Watch(false);
+            heard.Sound.Listen(sender, false);
+            Until(() => heard.Captures.Split(' ').All(c => c[0] == '['));
+            Assert.True(mute);
+            Assert.InRange(tries, 2, 5);
+            Assert.False(pc.Speakers.Mute);
+            Assert.Empty(pc.Muted.Ids);
+        }
+
+        /// <summary>A way that never comes to it leaves the sound on, and the
+        /// next news tries again.</summary>
+        [Fact]
+        public void AWayPastThatBreaks_IsTriedWithTheNextNews()
+        {
+            var pc = new Pc { Speakers = { MutesItself = false }, Passes = () => throw new InvalidOperationException("the output was unplugged") };
+            pc.Watch(true);
+            Assert.All(pc.Done, done => Assert.Equal("asked to pass", done));
+            Assert.InRange(pc.Done.Count, 2, 5);
+            Assert.False(pc.Speakers.Mute);
+            Assert.Empty(pc.Muted.Ids);
+            pc.Passes = () => true;
+            pc.Settles();
+            Assert.True(pc.Speakers.Mute);
         }
 
         /// <summary>This test host opens none of the PC's outputs.</summary>

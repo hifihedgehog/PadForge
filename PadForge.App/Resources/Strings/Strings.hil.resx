@@ -683,7 +683,7 @@
   <data name="About_TestimonyInvite" xml:space="preserve"><value>Ginaagda ka gid nga magbisita sa ComeUntoChrist.org kag magtuon pa parte sa Iya kag sa Ang Simbahan ni Jesucristo sang mga Santos sa Ulihi nga mga Adlaw.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Puro nga C# Opus encoder nga nagapadalagan sang audio sang speaker sang DualSense paagi sa Bluetooth. Ni Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder kag decoder para sa audio sang DualSense paagi sa Bluetooth kag para sa tunog sang Remote Play. Ni Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Mga reperensya sang crosshair kag magnifier</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Ang Cross kag ang iya tuldok halin sa CSGOCrosshair ni Skarbo (wala sing lisensya nga ginpublikar), ang Circle, litrato kag mga outlined nga estilo halin sa Crosshair-Overlay (MIT), kag ang Lens sang magnifier kag full-screen zoom halin sa Windows-classic-samples sang Microsoft (MIT). Dokumentasyon lamang, wala sing code nga ginaupod.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -2815,7 +2815,7 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Offline nga speech recognizer nga nagapamati sang mga phrase sang voice macro. Ni Alpha Cephei. Ara ang model sa sulod sang PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Cryptography para sa pairing kag transport sang Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Pairing kag transport sang Remote Link, kag encryption sang Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -2889,9 +2889,9 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Gindugang ang remote sa {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Magbutang sang IPv4 address pareho sang 192.168.1.20, upod ang port pagkatapos sang colon kon indi ini 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>Tubtob 8 ka remote lang ang mabasa sang PadForge paagi sa network. Kuhaa ang isa para makadugang sang iban.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Ikonekta ang PlayStation Move ukon Navigation controller paagi sa USB cable, dayon i-click ang Pair. Ginasulat sang PadForge ini nga PC sa controller, ginatipig ang motion calibration sang Move, kag ginarehistro ini. Kon matapos na, i-unplug ang controller kag pinduta ang iya PS button para magkonekta paagi sa Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Ikonekta ang PlayStation Move ukon Navigation controller paagi sa USB cable, dayon i-click ang I-pair. Ginasulat sang PadForge ini nga PC sa controller, ginatipig ang motion calibration sang Move, kag ginarehistro ini. Samtang nagadalagan ini, madiskonekta ang mga Bluetooth device sa sulod sang pila ka segundo, kag mahimo nga mag-untat sing makadali ang tunog. Kon matapos na, i-unplug ang controller kag pinduta ang iya PS button para magkonekta paagi sa Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Wala sang PlayStation Move ukon Navigation controller nga nakit-an sa USB. Ikonekta ini paagi sa USB cable kag tilawi liwat.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ikonekta ang DualShock 3 paagi sa USB cable, dayon i-click ang Pair. Ginasulat sang PadForge ini nga PC sa controller kag ginarehistro ini. Kon matapos na, i-unplug ang controller kag pinduta ang PS button para magkonekta paagi sa Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ikonekta ang DualShock 3 paagi sa USB cable, dayon i-click ang I-pair. Ginasulat sang PadForge ini nga PC sa controller kag ginarehistro ini. Samtang nagadalagan ini, madiskonekta ang mga Bluetooth device sa sulod sang pila ka segundo, kag mahimo nga mag-untat sing makadali ang tunog. Kon matapos na, i-unplug ang controller kag pinduta ang PS button para magkonekta paagi sa Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Ginaset-up ang controller. Ipabilin ini nga nakakonekta sa USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Handa na. I-unplug ang controller kag pinduta ang PS button. Magapakita ini sa imo listahan sang device.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Wala sang DualShock 3 nga nakit-an sa USB. Ikonekta ini paagi sa USB cable kag tilawi liwat.</value></data>
@@ -2902,6 +2902,7 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Wala natapos ang pairing. Ang hakbang nga napaslawan ginapakita sa ibabaw.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Indi ma-load liwat sang Windows ang iya Bluetooth driver, kay ang isa ka ginkuha nga Bluetooth device ginauyatan pa nga bukas sang: {0}. Isira ukon i-restart ang tagsa sini, dayon tilawi liwat.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Indi ma-load liwat sang Windows ang iya Bluetooth driver, kay may programa nga nagauyat pa nga bukas sang isa ka ginkuha nga Bluetooth device. Isira ang mga programa nga nagapatunog ukon nagagamit sang Bluetooth, dayon tilawi liwat.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Wala gin-restart sang Windows ang Bluetooth, gani wala pa natapos ang pairing. Isira ang iban nga mga programa nga nagagamit sang Bluetooth, dayon i-click liwat ang I-pair.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Sirhi</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Mga NFC tag</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>I-tap ang tag sa reader kag hatagi ini sang ngalan. Mangin button ini nga mahimo mo i-map.</value></data>
@@ -4936,6 +4937,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Lightbar sang {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Padalagana ang programa</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Range sang {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>I-block ang {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Gin-import nga profile</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Gin-import nga macro</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Preset {0}</value></data>
@@ -5816,6 +5818,8 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Ang Model Context Protocol server kag client sa likod sang koneksyon sang assistant kag PadForge.exe --mcp, sang Model Context Protocol a Series of LF Projects, LLC. Ang mga kontribusyon nga ginhimo antes ini naglipat sa Apache 2.0, kag ang code sang mcpdotnet nga ginhalinan sini, yara sa idalom sang MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions kag DependencyInjection.Abstractions, nga ginpasad-an sang MCP C# SDK, sang Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Mga reperensya sa Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kon paano ginapadala sang Remote Play ang imahe kag ang tunog, ginabaton ang input kag nagakonekta, ginbasa halin sa Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) kag ang nICEr sini (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) kag ZeroTier (MPL-2.0). Dokumentasyon lamang, wala sing code nga ginaupod.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Mga reperensya sang RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ang mga overlay nga ginapakita paagi sa RivaTuner Statistics Server, ginsulat sa layout sang RTSSSharedMemory.h sang RivaTuner SDK (wala sing lisensya nga ginpublikar) pareho sang pagsulat sini sang CapFrameX (MIT) kag RTSSSharedMemoryNET (LGPL-3.0), kag pareho sang paggamit sini sang Handheld Companion kag steam-deck-tools (CC BY-NC-SA 4.0). Dokumentasyon lang, wala sing code nga ginaupod.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Mga reperensya sang nagpirma sang programa</value></data>
@@ -6420,7 +6424,7 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Wala sing sabat</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Wala sing nagsabat sa pamangkot sa {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Indi pa subong</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Bag-o lang wala gintugutan sang {0} ini nga PC.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Wala pa nagabaton ang {0} sang bag-o nga request halin sa sini nga PC.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Naka-pause ang Remote Play</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Magabalik ini {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Apat ka device ang nagatan-aw</value></data>

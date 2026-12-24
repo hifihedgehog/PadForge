@@ -48,6 +48,18 @@ namespace PadForge.Tests
                 for (var k in values) e[k] = values[k];
                 return fire(stage, "wheel", e);
             }
+            // Firefox on a Mac counts a wheel in lines of 18 pixels. Whoever reads a length before the unit gets pixels from both.
+            var inLines = null;
+            function wheelInLines(x, y) {
+                inLines = null;
+                window.addEventListener("wheel", function (e) {
+                    var length = function (lines) { return { get: function () { inLines = !!inLines; return inLines ? lines / 2 : lines * 18; } }; };
+                    Object.defineProperty(e, "deltaX", length(x));
+                    Object.defineProperty(e, "deltaY", length(y));
+                    Object.defineProperty(e, "deltaMode", { get: function () { if (inLines === null) inLines = true; return inLines ? 1 : 0; } });
+                }, { capture: true, once: true });
+                return wheel({ wheelDeltaX: x * -54, wheelDeltaY: y * -54 });
+            }
             function key(name, code, more) {
                 var e = { code: code, ctrlKey: false, repeat: false };
                 for (var k in more || {}) e[k] = more[k];
@@ -96,6 +108,13 @@ namespace PadForge.Tests
         /// press in the picture.</summary>
         private static PageScript Game(string device = "") =>
             Stage(device).Run("move(400, 250); hide(); press(0, 400, 250); grant(); release(0, 400, 250); advance(1000); news();");
+
+        private const string Mac = "navigator.platform = 'MacIntel'; navigator.maxTouchPoints = 0; window.devicePixelRatio = 2;";
+        private const string Safari = Mac + "navigator.vendor = 'Apple Computer, Inc.';";
+        private const string ChromeOnAMac = Mac + "navigator.vendor = 'Google Inc.';";
+        private const string FirefoxOnLinux = "navigator.platform = 'Linux x86_64'; navigator.userAgent = 'Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0';";
+        private const string FirefoxOnAndroid = "navigator.maxTouchPoints = 5; navigator.platform = 'Linux armv81'; navigator.userAgent = 'Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0';";
+        private const string IPad = "navigator.platform = 'MacIntel'; navigator.maxTouchPoints = 5; navigator.vendor = 'Apple Computer, Inc.';";
 
         private static string Said(PageScript page) => page.Json("news()");
 
@@ -334,15 +353,21 @@ namespace PadForge.Tests
             Assert.Equal(All(At(0, 0), Button(2, true)), Said(page));
         }
 
-        /// <summary>A finger or a pen on the picture is no mouse, since
-        /// js/play_input.js has them. A phone is never asked to tell of its
-        /// fingers before the frame.</summary>
+        /// <summary>A finger or a pen on the picture is no mouse where the
+        /// browser makes touches of it, since js/play_input.js has them. A phone
+        /// is never asked to tell of its fingers before the frame. Firefox on
+        /// Android says that it is on a Linux PC when the user asks for the
+        /// desktop's page.</summary>
         [Theory]
-        [InlineData("touch")]
-        [InlineData("pen")]
-        public void AFingerAndAPen_AreNoMouse(string kind)
+        [InlineData("touch", "")]
+        [InlineData("pen", "")]
+        [InlineData("pen", "navigator.platform = 'Win32'; navigator.userAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0';")]
+        [InlineData("pen", FirefoxOnAndroid)]
+        [InlineData("pen", IPad)]
+        [InlineData("touch", FirefoxOnLinux)]
+        public void AFingerAndAPen_AreNoMouse(string kind, string device)
         {
-            var page = new PageScript("play_mouse.js").Run(Browser + Made + $$"""
+            var page = new PageScript("play_mouse.js").Run(Browser + device + Made + $$"""
                 ["pointerdown", "pointermove", "pointerup"].forEach(function (name) {
                     mouse(name, 400, 250, { pointerType: "{{kind}}", button: 0, buttons: 1 });
                     advance(100);
@@ -353,6 +378,22 @@ namespace PadForge.Tests
             Assert.True(page.Run("move(400, 250)").Is("stage.listeners.some(function (l) { return l.name === 'pointerrawupdate'; })"));
             page.Run("advance(1000); news(); mouse('pointerrawupdate', 300, 250, { pointerType: 'touch', buttons: 1 }); advance(1000)");
             Assert.Equal("[]", Said(page));
+        }
+
+        /// <summary>On a Mac and in Firefox on Linux no touches come of a pen.
+        /// The browser tells of it as of a mouse, so it points and clicks as one.</summary>
+        [Theory]
+        [InlineData(ChromeOnAMac)]
+        [InlineData(Mac)]
+        [InlineData(FirefoxOnLinux)]
+        public void APenWithoutTouches_IsAMouse(string device)
+        {
+            var page = Stage(device).Run("function pen(name, x, y, buttons, button) { mouse(name, x, y, { pointerType: 'pen', buttons: buttons, button: button }); } pen('pointermove', 0, 25, 0, -1)");
+            Assert.Equal(All(At(0, 0)), Said(page));
+            page.Run("advance(10); pen('pointerdown', 0, 25, 1, 0); advance(10); pen('pointerrawupdate', 799, 25, 1, -1)");
+            Assert.Equal(All(At(0, 0), Button(0, true), At(65535, 0)), Said(page));
+            page.Run("pen('pointermove', 799, 25, 1, -1); advance(10); pen('pointerup', 799, 25, 0, 0)");
+            Assert.Equal(All(Button(0, false)), Said(page));
         }
 
         // ─────────────────────────────────────────────
@@ -408,7 +449,6 @@ namespace PadForge.Tests
         [InlineData("0", "deltaY: 4.000244140625, wheelDeltaY: -12", -120)]     // Safari, a slow one
         [InlineData("0", "deltaY: 380.0244140625, wheelDeltaY: -1140", -120)]   // Safari, a fast one
         [InlineData("0", "deltaY: -4.000244140625, wheelDeltaY: 120", 120)]     // Chrome
-        [InlineData("0", "deltaY: 64, wheelDeltaY: -480", -120)]                // Firefox
         [InlineData("0", "deltaY: 5, wheelDeltaY: -15", -6)]
         [InlineData("5", "deltaY: 5.000244140625, wheelDeltaY: -15", -6)]
         public void AMacsWheel_IsOneNotchAtATime(string fingers, string values, int y)
@@ -416,6 +456,33 @@ namespace PadForge.Tests
             var page = Stage($"navigator.platform = 'MacIntel'; navigator.maxTouchPoints = {fingers}; window.devicePixelRatio = 2;");
             page.Run("move(400, 250); advance(10); news(); wheel({" + values + "})");
             Assert.Equal(All(Wheel(0, y)), Said(page));
+        }
+
+        /// <summary>Firefox on a Mac says nothing of notches. It counts a wheel
+        /// in lines, more of them when it was fast, and a trackpad in
+        /// pixels.</summary>
+        [Theory]
+        [InlineData(0, 1, 0, -120)]
+        [InlineData(0, -1, 0, 120)]
+        [InlineData(0, 7, 0, -120)]
+        [InlineData(1, 0, 120, 0)]
+        public void AMacsWheelInFirefox_IsOneNotchAtATime(int linesX, int linesY, int x, int y)
+        {
+            var page = Stage(Mac).Run($"move(400, 250); advance(10); news(); wheelInLines({linesX}, {linesY})");
+            Assert.Equal(All(Wheel(x, y)), Said(page));
+        }
+
+        /// <summary>Everywhere else the page reads how far the wheel turned
+        /// before it reads the unit, and gets pixels from Firefox.</summary>
+        [Theory]
+        [InlineData("navigator.platform = 'Win32';")]
+        [InlineData(FirefoxOnLinux)]
+        [InlineData(FirefoxOnAndroid)]
+        [InlineData(IPad)]
+        public void OnlyAMac_IsAskedForTheUnitFirst(string device)
+        {
+            var page = Stage(device).Run("move(400, 250); wheelInLines(0, 1)");
+            Assert.True(page.Is("inLines === false"));
         }
 
         /// <summary>A trackpad sends many small steps, each less than the PC can
@@ -510,19 +577,41 @@ namespace PadForge.Tests
         }
 
         /// <summary>Safari joins several moves into one event, and gives it the
-        /// distance of the last one alone. Other browsers give it the distance of
-        /// them all.</summary>
-        [Theory]
-        [InlineData(4, 1)]
-        [InlineData(7, 3)]
-        public void MovesTheBrowserJoined_AllCount(int dx, int dy)
+        /// distance of the last one alone. The parts have the system's
+        /// acceleration in them, whatever the page asked for, and the event has
+        /// it only when the page did not ask for motion without it.</summary>
+        [Fact]
+        public void MovesThatSafariJoined_AllCount()
         {
-            var page = Game().Run($$"""
-                mouse("pointermove", 400, 250, { movementX: {{dx}}, movementY: {{dy}}, getCoalescedEvents: function () {
+            var page = Game(Safari).Run("""
+                var without = requests[0].raw;
+                mouse("pointermove", 400, 250, { movementX: without ? 2 : 4, movementY: without ? 0 : 1, getCoalescedEvents: function () {
                     return [{ movementX: 3, movementY: 2 }, { movementX: 4, movementY: 1 }];
                 } });
                 """);
             Assert.Equal(All(By(7, 3)), Said(page));
+        }
+
+        /// <summary>Chrome and Firefox give a joined event the distance of all
+        /// its moves, and the parts do not count again. Over plain HTTP Chrome
+        /// has no parts. The motion comes without the system's acceleration, on a
+        /// Mac too.</summary>
+        [Theory]
+        [InlineData("navigator.platform = 'Win32'; navigator.vendor = 'Google Inc.';")]
+        [InlineData(ChromeOnAMac)]
+        [InlineData(Mac)]
+        [InlineData(FirefoxOnLinux)]
+        public void MovesThatOthersJoined_CountOnce(string device)
+        {
+            var page = Game(device).Run("""
+                mouse("pointermove", 400, 250, { movementX: 7, movementY: 3, getCoalescedEvents: function () {
+                    return [{ movementX: 3, movementY: 2 }, { movementX: 4, movementY: 1 }];
+                } });
+                """);
+            Assert.True(page.Is("requests[0].raw"));
+            Assert.Equal(All(By(7, 3)), Said(page));
+            page.Run("advance(10); move(400, 250, 5, -3)");
+            Assert.Equal(All(By(5, -3)), Said(page));
         }
 
         /// <summary>Firefox 140 to 147 tells of a move before the frame, and says

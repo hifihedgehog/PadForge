@@ -1573,7 +1573,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Krossblöndun Bauers úr steríóhljóði í tvíeyrnahljóð fyrir heyrnartól.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus-kóðari skrifaður alfarið í C# sem knýr hljóð í hátalara DualSense yfir Bluetooth. Eftir Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus-kóðari og -afkóðari fyrir hljóð DualSense yfir Bluetooth og fyrir hljóðið í Fjarspilun. Eftir Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Heimildir um miðunarkross og skjástækkara</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Krossinn og depillinn hans úr CSGOCrosshair eftir Skarbo (ekkert leyfi birt), stílarnir Hringur, mynd og útlínur úr Crosshair-Overlay (MIT) og linsan og aðdráttur á öllum skjánum í skjástækkaranum úr Windows-classic-samples frá Microsoft (MIT). Aðeins skjölun, enginn kóði fylgir.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Talgreinir án nettengingar sem greinir setningar raddfjölva. Eftir Alpha Cephei. Líkanið fylgir með inni í PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Dulkóðun fyrir pörun og flutning Fjartengingar (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Pörun og flutningur Fjartengingar og dulkóðunin í Fjarspilun.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Meðfylgjandi Bluetooth-sniðs- og PSM-síureklar eftir nefarius sem leyfa DualShock 3 að tengjast um sameiginlega sendinn. Settir upp úr forritinu við pörun.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol þjónninn og biðlarinn á bak við tengingu aðstoðarforrita og PadForge.exe --mcp, frá Model Context Protocol a Series of LF Projects, LLC. Framlög sem voru gerð áður en það færðist yfir í Apache 2.0, og mcpdotnet kóðinn sem það óx úr, falla undir MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions og DependencyInjection.Abstractions, sem MCP C# SDK er byggt á, frá Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Viðmiðanir fyrir Fjarspilun</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hvernig Fjarspilun sendir mynd og hljóð, tekur við inntaki og tengist, lesið úr Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) og nICEr-hluta hans (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) og ZeroTier (MPL-2.0). Aðeins skjölun, enginn kóði fylgir.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Heimildir um RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Yfirlögin sem birtast í gegnum RivaTuner Statistics Server, skrifuð í uppsetningu RTSSSharedMemory.h úr RivaTuner SDK (ekkert leyfi birt) eins og CapFrameX (MIT) og RTSSSharedMemoryNET (LGPL-3.0) skrifa hana, og eins og Handheld Companion og steam-deck-tools (CC BY-NC-SA 4.0) stjórna henni. Aðeins skjölun, enginn kóði fylgir.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Heimildir um undirritun forrita</value></data>
@@ -4700,9 +4702,9 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Fjarstýringunni á {0} bætt við.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Sláðu inn IPv4-vistfang eins og 192.168.1.20, með gáttinni á eftir tvípunkti ef hún er ekki 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge les allt að 8 fjarstýringar yfir netið. Fjarlægðu eina til að bæta annarri við.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Tengdu PlayStation Move- eða Navigation-leikjastýringuna með USB-snúru og smelltu svo á „Para“. PadForge skrifar þessa tölvu inn í leikjastýringuna, vistar hreyfikvörðun Move og skráir hana. Þegar því lýkur skaltu taka leikjastýringuna úr sambandi og ýta á PS-hnappinn hennar til að tengjast með Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Tengdu PlayStation Move- eða Navigation-leikjastýringuna með USB-snúru og smelltu svo á „Para“. PadForge skrifar þessa tölvu inn í leikjastýringuna, vistar hreyfikvörðun Move og skráir hana. Á meðan á þessu stendur aftengjast Bluetooth-tæki í nokkrar sekúndur og hljóð getur stöðvast augnablik. Þegar því lýkur skaltu taka leikjastýringuna úr sambandi og ýta á PS-hnappinn hennar til að tengjast með Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Engin PlayStation Move- eða Navigation-leikjastýring fannst á USB. Tengdu hana með USB-snúru og reyndu aftur.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Tengdu DualShock 3 með USB-snúru og smelltu svo á „Para“. PadForge skrifar þessa tölvu inn í leikjastýringuna og skráir hana. Þegar því lýkur skaltu taka leikjastýringuna úr sambandi og ýta á PS-hnappinn til að tengjast með Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Tengdu DualShock 3 með USB-snúru og smelltu svo á „Para“. PadForge skrifar þessa tölvu inn í leikjastýringuna og skráir hana. Á meðan á þessu stendur aftengjast Bluetooth-tæki í nokkrar sekúndur og hljóð getur stöðvast augnablik. Þegar því lýkur skaltu taka leikjastýringuna úr sambandi og ýta á PS-hnappinn til að tengjast með Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Setur upp leikjastýringuna. Hafðu hana tengda með USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Tilbúið. Taktu leikjastýringuna úr sambandi og ýttu á PS-hnappinn. Hún birtist í tækjalistanum þínum.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Engin DualShock 3 fannst á USB. Tengdu hana með USB-snúru og reyndu aftur.</value></data>
@@ -4713,6 +4715,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Pörun lauk ekki. Skrefið sem mistókst er sýnt hér fyrir ofan.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows gat ekki endurhlaðið Bluetooth-rekil sinn, því fjarlægt Bluetooth-tæki er enn haldið opnu af: {0}. Lokaðu eða endurræstu hvert þeirra og reyndu aftur.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows gat ekki endurhlaðið Bluetooth-rekil sinn, því forrit heldur enn fjarlægðu Bluetooth-tæki opnu. Lokaðu forritum sem spila hljóð eða nota Bluetooth og reyndu aftur.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows endurræsti ekki Bluetooth, svo pöruninni er ekki lokið. Lokaðu öðrum forritum sem nota Bluetooth og smelltu svo aftur á „Para“.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Loka</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-merki</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Berðu merki að lesaranum og nefndu það. Það verður að hnappi sem þú getur varpað.</value></data>
@@ -6519,6 +6522,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} ljósrönd</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Ræsa forrit</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} svið</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Útiloka {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Innflutt snið</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Innfluttur fjölvi</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Forstilling {0}</value></data>
@@ -7285,7 +7289,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Ekkert svar</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Enginn svaraði glugganum á {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ekki strax</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} leyfði þessari tölvu þetta ekki rétt áðan.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} tekur ekki enn við nýrri beiðni frá þessari tölvu.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Fjarspilun er í hléi</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Hún verður aftur í boði {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Fjögur tæki eru að horfa</value></data>

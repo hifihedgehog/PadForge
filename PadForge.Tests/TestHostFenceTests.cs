@@ -535,7 +535,7 @@ namespace PadForge.Tests
             new object[] { Ds3Driver, "private static (int Code, string Output) RunTool(string exe, string args, string workingDir, int timeoutMs = 120000)", "if (OffLimitsForTest)" },
             new object[] { Ds3Driver, "public static bool EnsureWinUsbBound(\n", "if (OffLimitsForTest) return false;" },
             new object[] { Ds3Driver, "internal static int RemoveStaleBthPs3Children(Action<string> log)", "if (OffLimitsForTest) return 0;" },
-            new object[] { Ds3Driver, "public static void CycleBluetoothRadio(Action<string> log)", "if (OffLimitsForTest) return;" },
+            new object[] { Ds3Driver, "public static bool CycleBluetoothRadio(Action<string> log)", "if (OffLimitsForTest) return false;" },
             new object[] { Ds3Driver, "public static bool WriteRememberedDeviceRecord(byte[] radioMacBigEndian, string deviceMacHex,\n", "if (OffLimitsForTest) return false;" },
             new object[] { Ds3Driver, "public static bool EnsureMoveFamilySupportEnabled(Action<string> log)", "if (OffLimitsForTest) return false;" },
             new object[] { Ds3Driver, "private static bool WriteDeviceNameRecord(string deviceMacHex, string remoteName, int pid, Action<string> log)", "if (OffLimitsForTest) return false;" },
@@ -565,6 +565,7 @@ namespace PadForge.Tests
             // Bluetooth enumerator stuck.
             new object[] { Services + "Ds3DriverInstaller.Enumerator.cs", "internal static bool EnsureEnumeratorLoaded(Action<string> log)", "if (OffLimitsForTest) return true;" },
             new object[] { Services + "Ds3DriverInstaller.Enumerator.cs", "private static void ReloadEnumeratorAfterRestart(Action<string> log)", "if (OffLimitsForTest) return;" },
+            new object[] { Services + "Ds3DriverInstaller.Enumerator.cs", "internal static void CheckEnumeratorOnArrivedRadio(Action<string> log)", "if (OffLimitsForTest) return;" },
             new object[] { Services + "Ds3PairingService.cs", "private static IntPtr CreateFile(string n, uint a, uint s, IntPtr sa, uint d, uint f, IntPtr t)", "Ds3DriverInstaller.OffLimitsForTest ? INVALID_HANDLE : CreateFileNative(n, a, s, sa, d, f, t);" },
 
             // Force Dimension's Falcon driver (#521), which stocks and forces

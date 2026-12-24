@@ -598,6 +598,32 @@ namespace PadForge.Tests
             Assert.Equal("+CapsLock -CapsLock", Told(page, "lift('CapsLock')"));
         }
 
+        /// <summary>Safari on a Mac tells of the first of two held Shift, Ctrl,
+        /// Option or Cmd keys that goes up as of one that goes down. Both are up
+        /// on the PC after the second one.</summary>
+        [Theory]
+        [InlineData("Shift", "Shift", "Left", "Right")]
+        [InlineData("Shift", "Shift", "Right", "Left")]
+        [InlineData("Control", "Control", "Left", "Right")]
+        [InlineData("Alt", "Alt", "Left", "Right")]
+        [InlineData("Meta", "Meta", "Left", "Right")]
+        public void BothKeysOfAPairOnAMac_GoUp(string name, string key, string first, string second)
+        {
+            var page = Page("MacIntel").Run($"hit('{name}{first}', '{key}'); hit('{name}{second}', '{key}'); hit('{name}{first}', '{key}'); news()");
+            Assert.Equal($"-{name}{first} -{name}{second}", Told(page, $"lift('{name}{second}', '{key}'); advance(5000)"));
+        }
+
+        /// <summary>Another modifier stays down when a key goes up on a
+        /// Mac.</summary>
+        [Fact]
+        public void AModifierThatIsHeldOnAMac_StaysDown()
+        {
+            var page = Page("MacIntel").Run("hit('ShiftLeft', 'Shift'); hit('ControlLeft', 'Control'); hit('KeyW', 'w'); news()");
+            Assert.Equal("-KeyW", Told(page, "lift('KeyW', 'w')"));
+            Assert.Equal("-ControlLeft", Told(page, "lift('ControlLeft', 'Control')"));
+            Assert.Equal("-ShiftLeft", Told(page, "lift('ShiftLeft', 'Shift')"));
+        }
+
         /// <summary>Windows says ControlLeft before AltGr. The PC gets AltGr
         /// alone, also when the two came far apart. A real Ctrl waits a
         /// moment that nobody feels, and never behind the next key.</summary>
@@ -851,6 +877,21 @@ namespace PadForge.Tests
             Assert.Equal("", Told(page, "tap('Esc'); add('x'); strike('KeyA', 'a')"));
             Assert.True(page.Is("keys.toggle(); row.hidden"));
             Assert.Equal("+KeyA -KeyA", Told(page, "counts = true; hit('KeyA', 'a'); counts = false; lift('KeyA', 'a')"));
+        }
+
+        /// <summary>A game that crouches with Ctrl and walks with W would close
+        /// the page. The browser asks first, but only while Ctrl is down and the
+        /// picture plays.</summary>
+        [Fact]
+        public void ClosingThePageWithCtrlDown_AsksFirst()
+        {
+            var page = Page("Win32");
+            Assert.False(page.Is("fire(window, 'beforeunload').defaultPrevented"));
+            Assert.True(page.Is("hit('ControlLeft', 'Control'); advance(30); fire(window, 'beforeunload').defaultPrevented"));
+            Assert.Equal("playing", page.Text("fire(window, 'beforeunload').returnValue"));
+            Assert.False(page.Is("plays = false; fire(window, 'beforeunload').defaultPrevented"));
+            Assert.False(page.Is("plays = true; lift('ControlLeft', 'Control'); fire(window, 'beforeunload').defaultPrevented"));
+            Assert.True(page.Is("hit('ControlRight', 'Control'); fire(window, 'beforeunload').defaultPrevented"));
         }
 
         // ─────────────────────────────────────────────

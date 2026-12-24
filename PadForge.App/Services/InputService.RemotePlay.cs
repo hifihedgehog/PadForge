@@ -66,8 +66,9 @@ namespace PadForge.Services
             news => PlayOutputs(news)));
 
         /// <summary>Whether Remote Play runs: its switch is on and the engine
-        /// runs, whose devices its pads are.</summary>
-        private bool RemotePlayWanted => _mainVm.Dashboard.EnableRemotePlay && _inputManager != null;
+        /// runs, whose devices its pads are. An engine that is stopping counts as
+        /// stopped, though it can be there for seconds more.</summary>
+        private bool RemotePlayWanted => _mainVm.Dashboard.EnableRemotePlay && _inputManager != null && Volatile.Read(ref _stopped) == 0;
 
         /// <summary>Lets devices ask to watch, or ends every picture and every
         /// pad.</summary>
@@ -134,7 +135,17 @@ namespace PadForge.Services
         /// <summary>Lets linked PCs ask to watch this one. While Remote Play is
         /// off they are told so at once.</summary>
         private void HearLinkedPcs(LinkServer server, PeerTrustStore trust)
-            => server.TalkOpened = new RemotePlayLink(Play.Sessions, Play.Host, trust.ResolvePeerLabel, server.PeerAddress, () => WebPort).Open;
+            => server.TalkOpened = new RemotePlayLink(Play.Sessions, Play.Host, trust.ResolvePeerLabel, server.PeerAddress, () => WebPort,
+                peer => trust.Peers.Any(p => string.Equals(p.FingerprintHex, peer, StringComparison.OrdinalIgnoreCase))).Open;
+
+        /// <summary>The user removed a linked PC, which is no longer trusted by
+        /// now. Its connection ends first, and then what it watches. A request of
+        /// it that is read after that is refused.</summary>
+        private void EndRemovedPc(string fingerprint)
+        {
+            _linkServer?.RevokePeer(fingerprint);
+            PlaySessions.StopPeer(fingerprint);
+        }
 
         // ─────────────────────────────────────────────
         //  The controllers of those who watch

@@ -848,7 +848,7 @@ Kopi ya verisiyo ibanza iri muri ubu bubiko: {1}</value></data>
   <data name="About_TestimonyInvite" xml:space="preserve"><value>Uratumiwe gusura ComeUntoChrist.org kugira ngo umenye byinshi kuri We no ku Itorero rya Yesu Kristo ry'Abera b'Iminsi ya Nyuma.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder ya Opus yanditse muri C# gusa, ikoresha amajwi ya speaker ya DualSense binyuze kuri Bluetooth. Yakozwe na Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder na decoder za Opus z'amajwi ya DualSense binyuze kuri Bluetooth n'ijwi rya Gukinira kure. Yakozwe na Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -2367,6 +2367,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Guhuza PC no kohereza amakuru by'Ihuza rya kure, na encryption ya Gukinira kure.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -2425,8 +2426,9 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Remote iri kuri {0} yongewemo.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Andika aderesi ya IPv4 nka 192.168.1.20, ushyireho port nyuma y'utudomo tubiri iyo itari 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge isoma remote zigera kuri 8 binyuze ku muyoboro. Kuraho imwe kugira ngo wongeremo indi.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Huza kontorola ya PlayStation Move cyangwa Navigation ukoresheje umugozi wa USB, hanyuma ukande Huza. PadForge yandika iyi PC muri kontorola, ikabika calibration y'imigendere ya Move, maze ikayandikisha. Mu gihe bikorwa, ibikoresho bya Bluetooth bitakaza ihuza mu masegonda make, kandi amajwi ashobora guhagarara akanya gato. Nibirangira, kuramo umugozi wa kontorola maze ukande buto yayo ya PS kugira ngo ihuze kuri Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Nta kontorola ya PlayStation Move cyangwa Navigation ibonetse kuri USB. Yihuze ukoresheje umugozi wa USB wongere ugerageze.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Huza DualShock 3 ukoresheje umugozi wa USB, hanyuma ukande Huza. PadForge yandika iyi PC muri kontorola maze ikayandikisha. Nibirangira, kuramo umugozi wa kontorola maze ukande buto ya PS kugira ngo ihuze kuri Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Huza DualShock 3 ukoresheje umugozi wa USB, hanyuma ukande Huza. PadForge yandika iyi PC muri kontorola maze ikayandikisha. Mu gihe bikorwa, ibikoresho bya Bluetooth bitakaza ihuza mu masegonda make, kandi amajwi ashobora guhagarara akanya gato. Nibirangira, kuramo umugozi wa kontorola maze ukande buto ya PS kugira ngo ihuze kuri Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Kontorola irimo gutegurwa. Komeza kuyihuza na USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Byiteguye. Kuramo umugozi wa kontorola maze ukande buto ya PS. Izagaragara ku rutonde rw'ibikoresho byawe.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Nta DualShock 3 ibonetse kuri USB. Yihuze ukoresheje umugozi wa USB wongere ugerageze.</value></data>
@@ -2437,6 +2439,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Guhuza ntibyarangiye. Intambwe yanze igaragara hejuru.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ntiyashoboye kongera gutangiza driver yayo ya Bluetooth, kuko igikoresho cya Bluetooth cyakuweho kigifunguwe na: {0}. Funga cyangwa wongere utangize buri kimwe, hanyuma wongere ugerageze.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ntiyashoboye kongera gutangiza driver yayo ya Bluetooth, kuko hari porogaramu igifunguye igikoresho cya Bluetooth cyakuweho. Funga porogaramu zicuranga amajwi cyangwa zikoresha Bluetooth, hanyuma wongere ugerageze.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ntiyongeye gutangiza Bluetooth, bityo guhuza ntibyarangiye. Funga izindi porogaramu zikoresha Bluetooth, hanyuma wongere ukande Huza.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Funga</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag za NFC</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Izina</value></data>
@@ -4086,6 +4089,8 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Seriveri n'umukiriya ba Model Context Protocol bikoreshwa n'ihuza ry'abafasha na PadForge.exe --mcp, byakozwe na Model Context Protocol a Series of LF Projects, LLC. Ibyatanzwe mbere y'uko yimukira kuri Apache 2.0, na code ya mcpdotnet yakomotseho, biri munsi ya MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, MCP C# SDK yubakiyeho, byakozwe na Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ibyifashishijwe kuri Gukinira kure</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Uko Gukinira kure kohereza ishusho n'ijwi, uko kwakira ibyo ukoresha ukina n'uko kwihuza, byasomwe muri Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) na nICEr yayo (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) na ZeroTier (MPL-2.0). Inyandiko gusa, nta code ishyirwamo.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ibyifashishijwe kuri RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Overlays zerekanwa binyuze kuri RivaTuner Statistics Server, zanditswe mu buryo bwa RTSSSharedMemory.h ya RivaTuner SDK (nta ruhushya rwatangajwe) nk'uko bwanditswe na CapFrameX (MIT) na RTSSSharedMemoryNET (LGPL-3.0), kandi nk'uko bukoreshwa na Handheld Companion na steam-deck-tools (CC BY-NC-SA 4.0). Inyandiko gusa, nta code ishyirwamo.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Ibyifashishijwe ku basinya porogaramu</value></data>
@@ -4549,7 +4554,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Nta gisubizo</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Nta muntu wasubije ubutumwa buri kuri {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Igihe ntikiragera</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} yanze iyi PC mu kanya gashize.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ntiyakira ubundi busabe bw'iyi PC muri aka kanya.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Gukinira kure kwahagaritswe by'agateganyo</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Kuragaruka {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Ibikoresho bine birareba</value></data>
@@ -4619,4 +4624,5 @@ Urashaka ko PadForge izikuramo ubu? Ibi bisaba uburenganzira bw'umuyobozi kandi 
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ibyinjizwa wahuje gusa ni byo bibuzwa kugera ku zindi porogaramu. Ibindi byose birahita.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Niba uhuje ibyinjizwa bya ngombwa mu gukoresha sisitemu (urugero, gukanda ibumoso/iburyo, kugenda kwa X/Y), ushobora gutakaza ubushobozi bwo kugenzura sisitemu yawe. Komeza gusa niba ufite ikindi gikoresho cyo kwinjiza. Umukino usoma imbeba mu buryo butaziguye ukomeza kuyibona. Imbeba ya USB ishobora gukurwa kuri Windows ukoresheje {0}.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Uyu muyoboro ntushobora gukora amahuza ataziguye (usa na hotspot ya telefone cyangwa carrier-grade NAT). Icyo gihe ihuza rinyura kuri seriveri yo hagati, kandi ibyo byongera gutinda. VPN nka ZeroTier, cyangwa interineti yo mu rugo, ishobora kubyirinda.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Kumira {0}</value></data>
 </root>

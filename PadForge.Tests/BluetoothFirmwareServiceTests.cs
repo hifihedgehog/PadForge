@@ -48,7 +48,8 @@ namespace PadForge.Tests
 
         /// <summary>The identity struct the service asks through
         /// (XInputSlotIdentity) matches OpenXInput's static asserts
-        /// (OpenXinput.cpp:4178-4179): 24 bytes, generation at offset 8.</summary>
+        /// (OpenXinput.cpp:4402-4403 at 359dfbc): 24 bytes, generation at
+        /// offset 8.</summary>
         [Fact]
         public void IdentityStruct_MatchesOpenXInputsLayout()
         {

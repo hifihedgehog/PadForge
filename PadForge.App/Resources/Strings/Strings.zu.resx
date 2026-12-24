@@ -961,7 +961,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nefi 25:26</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>I-encoder ye-Opus ebhalwe nge-C# kuphela elawula umsindo wesipikha se-DualSense nge-Bluetooth. Ngu-Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>I-encoder ne-decoder ye-Opus yomsindo we-DualSense nge-Bluetooth nomsindo wokudlala ukude. Ngu-Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Izinkomba ze-crosshair nezesikhulisi</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
@@ -3650,7 +3650,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Isiqapheli senkulumo esisebenza ngaphandle kwe-inthanethi esizwa imisho yama-macro ezwi. Ngu-Alpha Cephei. Imodeli iza ngaphakathi kwe-PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>I-cryptography yokubhangqa nokuthutha kweSixhumanisi sakude (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Ukubhangqa nokuthutha kweSixhumanisi sakude, nokubethelwa kokudlala ukude.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -3716,9 +3716,9 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Kungezwe i-remote ku-{0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Faka ikheli le-IPv4 elifana no-192.168.1.20, nembobo ngemva kwekholoni uma ingeyona u-40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>I-PadForge ifunda ama-remote angafika ku-8 kunethiwekhi. Susa eyodwa ukuze wengeze enye.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Xhuma isilawuli se-PlayStation Move noma se-Navigation ngekhebula le-USB, bese uchofoza okuthi Bhangqa. I-PadForge ibhala le PC esilawulini, ilondoloze ukulinganiswa kokunyakaza kwe-Move, futhi isibhalise. Uma iqedile, khipha isilawuli bese ucindezela inkinobho yaso ye-PS ukuze uxhume nge-Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Xhuma isilawuli se-PlayStation Move noma se-Navigation ngekhebula le-USB, bese uchofoza okuthi Bhangqa. I-PadForge ibhala le PC esilawulini, ilondoloze ukulinganiswa kokunyakaza kwe-Move, futhi isibhalise. Ngenkathi kubhangqwa, amadivayisi e-Bluetooth ayanqamuka imizuzwana embalwa, futhi umsindo ungase ume isikhashana. Uma iqedile, khipha isilawuli bese ucindezela inkinobho yaso ye-PS ukuze uxhume nge-Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Asikho isilawuli se-PlayStation Move noma se-Navigation esitholakele ku-USB. Sixhume ngekhebula le-USB bese uzama futhi.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Xhuma i-DualShock 3 ngekhebula le-USB, bese uchofoza okuthi Bhangqa. I-PadForge ibhala le PC esilawulini futhi isibhalise. Uma iqedile, khipha isilawuli bese ucindezela inkinobho ye-PS ukuze uxhume nge-Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Xhuma i-DualShock 3 ngekhebula le-USB, bese uchofoza okuthi Bhangqa. I-PadForge ibhala le PC esilawulini futhi isibhalise. Ngenkathi kubhangqwa, amadivayisi e-Bluetooth ayanqamuka imizuzwana embalwa, futhi umsindo ungase ume isikhashana. Uma iqedile, khipha isilawuli bese ucindezela inkinobho ye-PS ukuze uxhume nge-Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Kusethwa isilawuli. Sigcine sixhunyiwe nge-USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Kulungile. Khipha isilawuli bese ucindezela inkinobho ye-PS. Sizovela ohlwini lwakho lwamadivayisi.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Ayikho i-DualShock 3 etholakele ku-USB. Ixhume ngekhebula le-USB bese uzama futhi.</value></data>
@@ -3729,6 +3729,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Ukubhangqa akuphothulwanga. Isinyathelo esehlulekile siboniswe ngenhla.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>I-Windows ayikwazanga ukulayisha kabusha i-driver yayo ye-Bluetooth, ngoba idivayisi ye-Bluetooth ekhishiwe isabanjwe ivuliwe yilezi: {0}. Vala noma uqale kabusha ngakunye, bese uzama futhi.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>I-Windows ayikwazanga ukulayisha kabusha i-driver yayo ye-Bluetooth, ngoba uhlelo oluthile lusabambe idivayisi ye-Bluetooth ekhishiwe ivuliwe. Vala izinhlelo ezidlala umsindo noma ezisebenzisa i-Bluetooth, bese uzama futhi.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>I-Windows ayiyiqalanga kabusha i-Bluetooth, ngakho ukubhangqa akuphothulwanga. Vala ezinye izinhlelo ezisebenzisa i-Bluetooth, bese uphinda uchofoza okuthi Bhangqa.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Vala</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Amathegi e-NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Thepha ithegi esifundini bese uyiqamba igama. Iba inkinobho ongayimepha.</value></data>
@@ -5686,6 +5687,8 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Iseva neklayenti le-Model Context Protocol elingemuva koxhumano lomsizi ne-PadForge.exe --mcp, ngu-Model Context Protocol a Series of LF Projects, LLC. Iminikelo eyenziwe ngaphambi kokuthi ithuthele ku-Apache 2.0, nekhodi ye-mcpdotnet ekhule kuyo, ingaphansi kwe-MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>I-Microsoft.Extensions.AI.Abstractions, i-Logging.Abstractions ne-DependencyInjection.Abstractions, okwakhelwe phezu kwazo i-MCP C# SDK, ngu-Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Izinkomba zokudlala ukude</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Indlela Ukudlala ukude okuthumela ngayo isithombe nomsindo, okwamukela ngayo okokufaka nokuxhuma ngayo, kufundwe ku-Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ne-nICEr yayo (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) naku-ZeroTier (MPL-2.0). Imibhalo kuphela, ayikho ikhodi efakiwe.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Izinkomba ze-RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Izembozo eziboniswa nge-RivaTuner Statistics Server, ezibhalwe ngohlaka lwe-RTSSSharedMemory.h ye-RivaTuner SDK (ayikho ilayisensi eshicilelwe) njengoba i-CapFrameX (MIT) ne-RTSSSharedMemoryNET (LGPL-3.0) zilubhala, nanjengoba i-Handheld Companion ne-steam-deck-tools (CC BY-NC-SA 4.0) zilusebenzisa. Imibhalo kuphela, ayikho ikhodi efakiwe.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Izinkomba zabasayini bezinhlelo</value></data>
@@ -6187,7 +6190,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Ayikho impendulo</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Akekho ophendule umlayezo ku-{0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Akukabi yisikhathi</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} isanda kwenqaba le PC.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ayamukeli isicelo esisha esivela kule PC okwamanje.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Ukudlala ukude kumisiwe okwesikhashana</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Kuzobuya {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Amadivayisi amane ayabuka</value></data>
@@ -6551,4 +6554,5 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Kuvula noma kuvala imenyu lapho okuthi Okuvula kucindezelwa kabili ngaphakathi kwesikhathi sokucindezela.</value></data>
   <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Kuvula noma kuvala imenyu lapho okuthi Okuvula kucindezelwa kathathu ngaphakathi kwesikhathi sokucindezela.</value></data>
   <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Kuvula noma kuvala imenyu lapho isikhathi sokucindezela siphela ngemva kokucindezela okukodwa kokuthi Okuvula. Ukucindezela kwesibili ngaphakathi kwaleso sikhathi kuyakukhansela.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Vimba {0}</value></data>
 </root>

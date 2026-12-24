@@ -95,7 +95,8 @@ Bouncy Castle (bc-csharp)
   Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc.
   (https://www.bouncycastle.org)
   Cryptography for Remote Link pairing and transport: X25519 key agreement,
-  Ed25519 signatures, and ChaCha20-Poly1305.
+  Ed25519 signatures, and ChaCha20-Poly1305. Also the DTLS that sets up
+  Remote Play's encryption.
   Licensed under the MIT License
 
 bs2b
@@ -122,8 +123,9 @@ Concentus
   By Logan Stromberg. Copyright (c) by various holding parties, including
   Skype Limited, Xiph.Org Foundation, CSIRO, Microsoft Corporation,
   Jean-Marc Valin, Gregory Maxwell, Mark Borgerding, Timothy B. Terriberry
-  and Logan Stromberg. Encodes the Opus frames for DualSense speaker audio
-  over Bluetooth. Ships unmodified inside the executable as Concentus.dll.
+  and Logan Stromberg. Encodes and decodes the Opus frames of DualSense
+  audio over Bluetooth and of Remote Play's sound. Ships unmodified inside
+  the executable as Concentus.dll.
   Licensed under the Opus license, BSD 3-Clause terms whose third condition
   names the Internet Society, IETF and IETF Trust (notice at the end of this
   file)
@@ -1182,6 +1184,34 @@ Protocol documentation references (no code from these projects ships)
   (https://github.com/vazhure/vAzhureRacingHub, GPL-3.0). The RPM lights'
   Assetto Corsa layout comes from assettocorsasharedmemory, credited in its
   own entry above.
+  Remote Play references: how Remote Play sends the picture and the sound,
+  takes input and connects, read from Android
+  (https://github.com/aosp-mirror/platform_frameworks_base, Apache-2.0),
+  BoringSSL (https://github.com/google/boringssl, Apache-2.0, Copyright
+  2005-2016 The OpenSSL Project Authors), Chromium
+  (https://github.com/chromium/chromium, BSD-3-Clause), displayrecorder
+  (https://github.com/robmikh/displayrecorder, MIT), FFmpeg
+  (https://github.com/FFmpeg/FFmpeg, LGPL-2.1-or-later), Firefox
+  (https://github.com/mozilla-firefox/firefox, MPL-2.0) and its nICEr
+  (BSD-3-Clause), libdatachannel
+  (https://github.com/paullouisageneau/libdatachannel, MPL-2.0), libinput
+  (https://gitlab.freedesktop.org/libinput/libinput, MIT), libjuice
+  (https://github.com/paullouisageneau/libjuice, MPL-2.0), libpeer
+  (https://github.com/sepfy/libpeer, MIT), libsrtp
+  (https://github.com/cisco/libsrtp, BSD-3-Clause), libwebrtc
+  (https://webrtc.googlesource.com/src, BSD-3-Clause), Moonlight
+  (https://github.com/moonlight-stream/moonlight-qt, GPL-3.0), noVNC
+  (https://github.com/novnc/noVNC, MPL-2.0), OBS Studio
+  (https://github.com/obsproject/obs-studio, GPL-2.0-or-later), Pion
+  Interceptor (https://github.com/pion/interceptor, MIT), QEMU
+  (https://gitlab.com/qemu-project/qemu, GPL-2.0, its ps2.c MIT, Copyright
+  (c) 2003 Fabrice Bellard), Selkies
+  (https://github.com/selkies-project/selkies, MPL-2.0), SharpSRTP
+  (https://github.com/jimm98y/SharpSRTP, MIT), spice-gtk
+  (https://gitlab.freedesktop.org/spice/spice-gtk, LGPL-2.1-or-later,
+  Copyright (C) 2010 Red Hat, Inc.), Sunshine
+  (https://github.com/LizardByte/Sunshine, GPL-3.0) and ZeroTier
+  (https://github.com/zerotier/ZeroTierOne, MPL-2.0).
   RetroArch (https://github.com/libretro/RetroArch, GPL-3.0-or-later): a
   custom web pad keeping each cluster's distance from the nearer edge of a
   wider screen, as its overlays move their two halves, and the Touch

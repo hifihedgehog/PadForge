@@ -41,7 +41,7 @@ namespace PadForge.Services.RemotePlay
         private readonly TouchOutput _touch;
         private readonly RemotePlayDesktop _desktop;
         private readonly TimeProvider _time;
-        private readonly OutputCause _cause = OutputCause.Watching(Interlocked.Increment(ref s_devices));
+        private readonly OutputCause _cause;
         private string _display;
         private Int32Rect _bounds, _whole;
         private long? _looked;
@@ -68,16 +68,27 @@ namespace PadForge.Services.RemotePlay
         /// wait.</summary>
         internal Action Released;
 
+        /// <summary>A mark for the output of one more device, by which
+        /// <see cref="Revoke"/> finds what still waits of it.</summary>
+        internal static OutputCause NewCause() => OutputCause.Watching(Interlocked.Increment(ref s_devices));
+
         /// <param name="touch">What touches the screen.</param>
         /// <param name="desktop">Test seam: what Windows says of the
         /// desktop.</param>
-        internal RemotePlayInput(TouchOutput touch, RemotePlayDesktop desktop = null, TimeProvider time = null)
+        /// <param name="cause">The mark of its session, which all connections of
+        /// the session share, or null for one of its own.</param>
+        internal RemotePlayInput(TouchOutput touch, RemotePlayDesktop desktop = null, TimeProvider time = null, OutputCause? cause = null)
         {
+            _cause = cause ?? NewCause();
             _touch = touch;
             _desktop = desktop ?? new RemotePlayDesktop();
             _time = time ?? TimeProvider.System;
         }
 
+        /// <summary>Whether what the device does counts. Off lets go of what it
+        /// holds. The text it sent before goes on, since its page may only have
+        /// been left: a phone's keyboard hands over the last word in the moment it
+        /// closes. <see cref="Revoke"/> ends that too.</summary>
         internal bool On
         {
             get { lock (_gate) return _on; }
@@ -87,7 +98,7 @@ namespace PadForge.Services.RemotePlay
                 {
                     if (value == _on || _over) return;
                     _on = value;
-                    if (!value) Stop();
+                    if (!value) ReleaseAll();
                 }
             }
         }
@@ -341,17 +352,30 @@ namespace PadForge.Services.RemotePlay
             }
         }
 
-        /// <summary>The page was left. What it said before that still counts: a
-        /// phone's keyboard hands over the last word in the moment it
-        /// closes.</summary>
+        /// <summary>The page was left. What it said before that still
+        /// counts.</summary>
         public void LetGo()
         {
             lock (_gate) ReleaseAll();
         }
 
-        /// <summary>The user stopped the device, or it fell silent. What it said
-        /// is taken back as far as Windows has not got it.</summary>
-        private void Stop()
+        /// <summary>The user stopped the device, or its session is over. Nothing
+        /// it does counts any more, and what waits of it is taken back. That holds
+        /// also for one that is off or whose picture has ended, and for the text of
+        /// its session's earlier connections.</summary>
+        internal void Revoke()
+        {
+            lock (_gate)
+            {
+                _on = false;
+                TakeBack();
+            }
+        }
+
+        /// <summary>What the device said is taken back as far as Windows has not
+        /// got it, and what it holds goes up. In that order: letting go of Alt taps
+        /// Ctrl, and that has to stay.</summary>
+        private void TakeBack()
         {
             InputManager.TakeBack(_cause);
             ReleaseAll();
@@ -387,13 +411,13 @@ namespace PadForge.Services.RemotePlay
                     _clock.Change(left, Timeout.InfiniteTimeSpan);
                     return;
                 }
-                Stop();
+                TakeBack();
                 Released?.Invoke();
             }
         }
 
-        /// <summary>Its picture ended. Nothing it says counts any
-        /// more.</summary>
+        /// <summary>Its picture ended. Nothing it says counts any more. What it
+        /// said before still does, until <see cref="Revoke"/>.</summary>
         public void Dispose()
         {
             lock (_gate)

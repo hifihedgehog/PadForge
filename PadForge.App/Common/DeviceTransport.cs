@@ -87,9 +87,9 @@ namespace PadForge.Common
                 // so SDL_GetJoystickConnectionState always answers UNKNOWN
                 // there. XINPUT_CAPS_WIRELESS cannot answer either: xinputhid,
                 // the driver of these pads, answers XUSB 1.3, so OpenXInput
-                // takes the 1.2 capability reply (OpenXinput.cpp:2700-2709,
-                // its Flags read at 1058-1091), and xinputhid leaves those
-                // Flags at 0 unless the pad's device object has no device
+                // takes the 1.2 capability reply (OpenXinput.cpp:2919-2928
+                // at 359dfbc, its Flags read at 1275-1308), and xinputhid
+                // leaves those Flags at 0 unless the pad's device object has no device
                 // node, which a Plug and Play HID device always has. The
                 // Bluetooth answer for these pads is the VID/PID check
                 // above. An XInput pad reaching

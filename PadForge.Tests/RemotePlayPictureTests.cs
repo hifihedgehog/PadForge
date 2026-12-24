@@ -123,8 +123,9 @@ namespace PadForge.Tests
 
         /// <summary>An encoder that sends half as much again as it was asked for
         /// is asked for less, until what comes out is what the network carries.
-        /// A picture after a pause gets twice its usual share at
-        /// most.</summary>
+        /// A picture after a pause gets what the network carries in a
+        /// thirtieth of a second at most, so a game at 30 pictures a second has
+        /// the whole rate, whatever the viewer asked for.</summary>
         [Fact]
         public void TheRate_IsWhatComesOut()
         {
@@ -132,6 +133,11 @@ namespace PadForge.Tests
             var rate = new PictureRate();
             Assert.Equal((Target, Target * 2), (rate.Ask(Target, Fps, 0), rate.Ask(Target, Fps, 10 * Second)));
             Assert.InRange(rate.Ask(Target, Fps, Second / 40), Target * 1.49, Target * 1.51);
+            foreach (int most in new[] { 30, 60, 90, 120 })
+            {
+                Assert.InRange(rate.Ask(Target, most, Second / 30) * 30.0 / most, Target * 0.99, Target * 1.01);
+                Assert.Equal(Target * Math.Max(2, most / 30), rate.Ask(Target, most, 10 * Second));
+            }
             long now = Second;
             for (int i = 0; i < 10 * Fps; i++, now += Second / Fps)
             {
@@ -141,6 +147,23 @@ namespace PadForge.Tests
             Assert.InRange(rate.Over, 1.49, 1.51);
             Assert.InRange(rate.Lately(now), Target * 0.97, Target * 1.03);
             Assert.InRange(rate.Lately(now + 5 * Second), 0, Target * 0.01);
+            Assert.InRange(rate.Often(now), Fps * 0.97, Fps * 1.03);
+            Assert.InRange(rate.Often(now + 5 * Second), 0, Fps * 0.01);
+        }
+
+        /// <summary>The card's encoder has room for the largest picture it may
+        /// be asked for, and for nothing larger. That one would only stand on
+        /// the network for longer.</summary>
+        [Theory]
+        [InlineData(30)]
+        [InlineData(60)]
+        [InlineData(90)]
+        [InlineData(120)]
+        public void TheEncodersBuffer_HoldsTheLargestPicture(int fps)
+        {
+            var plan = new EncoderPlan(1920, 1080, fps, 50_000_000, "640c");
+            double largest = new PictureRate().Ask(plan.MostRate, fps, 10 * Second) / 8.0 / fps;
+            Assert.InRange(HardwareEncoder.Buffer(plan), largest - 1, largest + 1);
         }
 
         /// <summary>Motion on a slow network gets fewer lines a second later,
@@ -439,6 +462,30 @@ namespace PadForge.Tests
                 Thread.Sleep(5);
                 return false;
             }, TimeSpan.FromSeconds(20)));
+        }
+
+        /// <summary>The graphics card lets PadForge's work ahead of the game's
+        /// only while somebody looks. A phone can lie in the dark for hours, and
+        /// then the game comes first, as it does when nobody watches.</summary>
+        [Fact]
+        public void WhileNobodyLooks_TheGameComesFirst()
+        {
+            static bool Hurries() => (int)typeof(DisplayStream).GetField("s_running", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null) > 0;
+            static void Until(Func<bool> done) => Assert.True(SpinWait.SpinUntil(done, 10_000));
+            using var sender = new MediaSender(new NoPath(), new MediaPlan { Video = 96, VideoExtensions = new RtpExtensions(1, 0, 0, null) }, new RateControl(8_000_000, 8_000_000));
+            var viewer = new StreamViewer(sender, "640c", new StreamWish(RemotePlayQuality.Balanced, 1920, 1080, 60, 1));
+            Until(() => !Hurries());
+            Assert.True(new DisplayStream("").Add(viewer));
+            try
+            {
+                Until(Hurries);
+                viewer.Resting = true;
+                Until(() => !Hurries());
+                viewer.Resting = false;
+                Until(Hurries);
+            }
+            finally { viewer.End(); }
+            Until(() => !Hurries());
         }
 
         /// <summary>No test has the PC's graphics card encode or decode. What

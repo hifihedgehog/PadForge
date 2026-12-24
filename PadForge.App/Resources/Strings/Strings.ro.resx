@@ -1573,7 +1573,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Crossfeed Bauer de la stereofonic la binaural pentru ieșirea în căști.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Codificator Opus scris integral în C#, care trimite sunetul către difuzorul DualSense prin Bluetooth. De Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Codificator și decodificator Opus pentru sunetul DualSense prin Bluetooth și pentru sunetul din Remote Play. De Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Referințe pentru reticul și lupă</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Crucea și punctul ei din CSGOCrosshair de la Skarbo (fără licență publicată), stilurile Cerc, imagine și conturat din Crosshair-Overlay (MIT), precum și zoomul Lentilă și pe ecran complet al lupei din Windows-classic-samples de la Microsoft (MIT). Doar documentație, nu este inclus niciun cod.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Recunoaștere vocală offline care aude frazele macrocomenzilor vocale. De Alpha Cephei. Modelul este inclus în PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Criptografie pentru asocierea și transportul Legăturii la distanță (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Asocierea și transportul Legăturii la distanță, precum și criptarea din Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Drivere incluse de profil Bluetooth și de filtrare PSM, de nefarius, care permit unui DualShock 3 să se conecteze prin radioul partajat. Se instalează din aplicație la asociere.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Serverul și clientul Model Context Protocol din spatele conexiunii cu asistenții și al PadForge.exe --mcp, de Model Context Protocol a Series of LF Projects, LLC. Contribuțiile de dinainte de trecerea la Apache 2.0 și codul mcpdotnet din care a crescut sunt sub MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions și DependencyInjection.Abstractions, pe care este construit MCP C# SDK, de Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referințe pentru Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cum trimite Remote Play imaginea și sunetul, cum preia comenzile și cum se conectează, citit din Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) și nICEr al său (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) și ZeroTier (MPL-2.0). Doar documentație, nu este inclus niciun cod.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referințe pentru RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Suprapunerile afișate prin RivaTuner Statistics Server, scrise în structura din RTSSSharedMemory.h al RivaTuner SDK (fără licență publicată), așa cum le scriu CapFrameX (MIT) și RTSSSharedMemoryNET (LGPL-3.0) și așa cum le folosesc Handheld Companion și steam-deck-tools (CC BY-NC-SA 4.0). Doar documentație, nu este inclus niciun cod.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referințe pentru semnatarii programelor</value></data>
@@ -4700,9 +4702,9 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Telecomanda de la {0} a fost adăugată.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Introduceți o adresă IPv4, de exemplu 192.168.1.20, cu portul după două puncte când nu este 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge citește până la 8 telecomenzi prin rețea. Eliminați una pentru a adăuga alta.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Conectați controlerul PlayStation Move sau Navigation printr-un cablu USB, apoi faceți clic pe Asociere. PadForge scrie acest PC în controler, salvează calibrarea de mișcare a controlerului Move și îl înregistrează. După terminare, deconectați controlerul și apăsați butonul său PS pentru a-l conecta prin Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Conectați controlerul PlayStation Move sau Navigation printr-un cablu USB, apoi faceți clic pe Asociere. PadForge scrie acest PC în controler, salvează calibrarea de mișcare a controlerului Move și îl înregistrează. În timpul acestui proces, dispozitivele Bluetooth se deconectează pentru câteva secunde, iar sunetul se poate opri pentru un moment. După terminare, deconectați controlerul și apăsați butonul său PS pentru a-l conecta prin Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Nu s-a găsit niciun controler PlayStation Move sau Navigation pe USB. Conectați-l printr-un cablu USB și încercați din nou.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Conectați DualShock 3 printr-un cablu USB, apoi faceți clic pe Asociere. PadForge scrie acest PC în controler și îl înregistrează. După terminare, deconectați controlerul și apăsați butonul PS pentru a-l conecta prin Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Conectați DualShock 3 printr-un cablu USB, apoi faceți clic pe Asociere. PadForge scrie acest PC în controler și îl înregistrează. În timpul acestui proces, dispozitivele Bluetooth se deconectează pentru câteva secunde, iar sunetul se poate opri pentru un moment. După terminare, deconectați controlerul și apăsați butonul PS pentru a-l conecta prin Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Se configurează controlerul. Mențineți-l conectat prin USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Gata. Deconectați controlerul și apăsați butonul PS. Va apărea în lista de dispozitive.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Nu s-a găsit niciun DualShock 3 pe USB. Conectați-l printr-un cablu USB și încercați din nou.</value></data>
@@ -4713,6 +4715,7 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Asocierea nu s-a finalizat. Pasul care a eșuat este afișat mai sus.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows nu a putut reîncărca driverul său Bluetooth, deoarece un dispozitiv Bluetooth eliminat este încă ținut deschis de: {0}. Închideți sau reporniți fiecare dintre ele, apoi încercați din nou.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows nu a putut reîncărca driverul său Bluetooth, deoarece un program încă ține deschis un dispozitiv Bluetooth eliminat. Închideți programele care redau sunete sau folosesc Bluetooth, apoi încercați din nou.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows nu a repornit Bluetooth, așa că asocierea nu s-a finalizat. Închideți celelalte programe care folosesc Bluetooth, apoi faceți din nou clic pe Asociere.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Închidere</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Etichete NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Atingeți cititorul cu o etichetă și dați-i un nume. Devine un buton pe care îl puteți mapa.</value></data>
@@ -6519,6 +6522,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Bară luminoasă {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Lansare program</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Domeniu {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Blocare {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Profil importat</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Macrocomandă importată</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Presetare {0}</value></data>
@@ -7285,7 +7289,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Niciun răspuns</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Nimeni nu a răspuns la mesajul de pe {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Încă nu</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} nu a dat permisiunea acestui PC cu puțin timp în urmă.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Deocamdată, {0} nu acceptă o cerere nouă de la acest PC.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play este în pauză</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Revine {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Patru dispozitive urmăresc</value></data>

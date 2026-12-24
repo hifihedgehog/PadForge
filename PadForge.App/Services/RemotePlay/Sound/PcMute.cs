@@ -41,8 +41,9 @@ namespace PadForge.Services.RemotePlay.Sound
     /// </summary>
     internal sealed class PcMute
     {
-        /// <summary>An output that was just plugged in refuses for a moment. It
-        /// is asked this often, so many milliseconds apart.</summary>
+        /// <summary>An output that was just plugged in refuses for a moment, and
+        /// one that still opens lets nobody past its mute. It is asked this often,
+        /// so many milliseconds apart.</summary>
         private const int Tries = 5, Apart = 200;
 
         /// <summary>The most milliseconds that PadForge's end waits for the
@@ -71,7 +72,8 @@ namespace PadForge.Services.RemotePlay.Sound
         /// failed.</param>
         /// <param name="pass">Takes those who listen past the mute of an output
         /// that is silent for them too (<see cref="PcSound.PassMute"/>). False
-        /// when there is no way.</param>
+        /// when there is no way. It throws when there may be one a moment later,
+        /// and is asked again as an output that refuses is.</param>
         /// <param name="open">Opens the outputs and tells their news.</param>
         internal PcMute(Func<bool> wanted, MutedOutputs muted, Func<bool> save, Func<bool> pass, Func<Action, IPcOutputs> open)
             => (_wanted, _muted, _save, _pass, _open) = (wanted, muted, save, pass, open);
@@ -105,7 +107,8 @@ namespace PadForge.Services.RemotePlay.Sound
             for (int tries = 1; !Look() && tries < Tries; tries++) Thread.Sleep(Apart);
         }
 
-        /// <summary>False when an output refused.</summary>
+        /// <summary>False when an output refused, or the way past its mute did
+        /// not come in time.</summary>
         private bool Look()
         {
             bool wanted = !_ended && _wanted(), all = true;
@@ -169,7 +172,8 @@ namespace PadForge.Services.RemotePlay.Sound
             // The user muted it, or there is no way past its mute. Both are asked once in a visit.
             if (mute.Value || (!_outputs.MutesItself(id) && !_pass()))
             {
-                _left.Add(id);
+                // Past the mute of one that went meanwhile there is no way either. Its return is news, and it is asked again.
+                if (_outputs.Default == id) _left.Add(id);
                 return;
             }
 

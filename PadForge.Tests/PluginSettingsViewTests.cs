@@ -208,6 +208,41 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>A status that is longer than its row takes more lines and
+        /// stays inside the card. One that fits stands on one line, also when it
+        /// is longer than a slider's row reaches.</summary>
+        [Fact]
+        public void ALongStatus_WrapsInsideTheCard_AndOneThatFitsKeepsItsLine()
+        {
+            WithAppResources(dispatcher =>
+            {
+                var set = new PluginSettingSet();
+                Declare(set, "setting key=short kind=status name=Short");
+                Declare(set, "setting key=wide kind=status name=Wide");
+                Declare(set, "setting key=long kind=status name=Long");
+                string Words(int length) => string.Concat(Enumerable.Repeat("status ", length / 7 + 1)).Substring(0, length).Trim();
+                set.PluginSet(null, "short", "Ready");
+                set.PluginSet(null, "wide", Words(110));
+                set.PluginSet(null, "long", Words(600));
+                var host = new PluginSettingsHost(set, null, "Test", dispatcher);
+                var view = new PluginSettingsView { DataContext = host };
+                Lay(view);
+                System.Windows.Controls.TextBlock Status(string key) => Under(view).OfType<System.Windows.Controls.TextBlock>()
+                    .Single(t => System.Windows.Automation.AutomationProperties.GetAutomationId(t) == host.Item(key).AutomationId);
+                Rect At(string key) => Status(key).TransformToAncestor(view).TransformBounds(new Rect(Status(key).RenderSize));
+                double column = view.LabelWidth + 12, line = At("short").Height;
+
+                Assert.Equal(column, At("short").Left, 1);
+                Assert.InRange(line, 10, 25);
+                var free = new System.Windows.Controls.TextBlock { Text = Status("wide").Text, FontSize = 13, FontFamily = Status("wide").FontFamily };
+                free.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                Assert.InRange(free.DesiredSize.Width, SettingRow.DefaultReach - column + 1, 1100 - column);
+                Assert.Equal((column, line), (Math.Round(At("wide").Left, 1), At("wide").Height));
+                Assert.True(At("long").Right <= 1100.5, $"the status ends at {At("long").Right:0.0}");
+                Assert.True(At("long").Height > 1.5 * line, $"the status is {At("long").Height:0.0} tall");
+            });
+        }
+
         /// <summary>A setting whose value differs from its default shows its
         /// name in ember and says Changed to UI Automation, on a plugin's
         /// card and on a device's, in the full row and in a compact one. It

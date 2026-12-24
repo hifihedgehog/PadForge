@@ -1465,7 +1465,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>ಹೆಡ್‌ಫೋನ್ ಔಟ್‌ಪುಟ್‌ಗಾಗಿ ಬಾಯರ್ ಸ್ಟೀರಿಯೊಫೋನಿಕ್-ಟು-ಬೈನೌರಲ್ ಕ್ರಾಸ್‌ಫೀಡ್.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>ಬ್ಲೂಟೂತ್ ಮೂಲಕ DualSense ಸ್ಪೀಕರ್ ಆಡಿಯೊವನ್ನು ನಡೆಸುವ ಶುದ್ಧ C# Opus ಎನ್‌ಕೋಡರ್. Logan Stromberg ಅವರಿಂದ.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>ಬ್ಲೂಟೂತ್ ಮೂಲಕ DualSense ಆಡಿಯೊ ಮತ್ತು ರಿಮೋಟ್ ಪ್ಲೇ ಧ್ವನಿಗಾಗಿ Opus ಎನ್‌ಕೋಡರ್ ಮತ್ತು ಡಿಕೋಡರ್. Logan Stromberg ಅವರಿಂದ.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>ಕ್ರಾಸ್‌ಹೇರ್ ಮತ್ತು ಮ್ಯಾಗ್ನಿಫೈಯರ್ ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Skarbo ಅವರ CSGOCrosshair ನಿಂದ ಕ್ರಾಸ್ ಮತ್ತು ಅದರ ಚುಕ್ಕೆ (ಪರವಾನಗಿ ಪ್ರಕಟಿಸಿಲ್ಲ), Crosshair-Overlay ನಿಂದ ಸರ್ಕಲ್, ಚಿತ್ರ ಮತ್ತು ಔಟ್‌ಲೈನ್ ಶೈಲಿಗಳು (MIT), ಮತ್ತು Microsoft ನ Windows-classic-samples ನಿಂದ ಮ್ಯಾಗ್ನಿಫೈಯರ್‌ನ ಲೆನ್ಸ್ ಮತ್ತು ಪೂರ್ಣ ಪರದೆಯ ಜೂಮ್ (MIT). ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4458,7 +4458,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>ಧ್ವನಿಯಿಂದ ಚಾಲಿತ ಮ್ಯಾಕ್ರೋ ನುಡಿಗಟ್ಟುಗಳನ್ನು ಕೇಳಿಸಿಕೊಳ್ಳುವ ಆಫ್‌ಲೈನ್ ಭಾಷಣ ಗುರುತಿಸುವಿಕೆ. Alpha Cephei ಅವರಿಂದ. ಮಾದರಿಯು PadForge ಒಳಗೇ ಬರುತ್ತದೆ.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>ರಿಮೋಟ್ ಲಿಂಕ್ ಜೋಡಣೆ ಮತ್ತು ಸಾಗಣೆಗೆ ಕ್ರಿಪ್ಟೋಗ್ರಫಿ (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>ರಿಮೋಟ್ ಲಿಂಕ್ ಜೋಡಣೆ ಮತ್ತು ಸಾಗಣೆ, ಹಾಗೂ ರಿಮೋಟ್ ಪ್ಲೇ ಎನ್‌ಕ್ರಿಪ್ಶನ್.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius ಅವರ ಬಂಡಲ್ ಮಾಡಿದ ಬ್ಲೂಟೂತ್ ಪ್ರೊಫೈಲ್ ಮತ್ತು PSM ಫಿಲ್ಟರ್ ಡ್ರೈವರ್‌ಗಳು, DualShock 3 ಅನ್ನು ಹಂಚಿಕೆಯ ರೇಡಿಯೊ ಮೂಲಕ ಸಂಪರ್ಕಿಸಲು ಅವಕಾಶ ನೀಡುತ್ತವೆ. ಜೋಡಣೆ ಸಮಯದಲ್ಲಿ ಆ್ಯಪ್‌ನೊಳಗೇ ಸ್ಥಾಪಿಸಲಾಗುತ್ತದೆ.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4501,6 +4501,8 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="About_McpSdkDesc" xml:space="preserve"><value>ಸಹಾಯಕ ಸಂಪರ್ಕ ಮತ್ತು PadForge.exe --mcp ಹಿಂದಿರುವ Model Context Protocol ಸರ್ವರ್ ಮತ್ತು ಕ್ಲೈಂಟ್, Model Context Protocol a Series of LF Projects, LLC ಅವರಿಂದ. Apache 2.0 ಗೆ ಬದಲಾಗುವ ಮೊದಲು ಮಾಡಿದ ಕೊಡುಗೆಗಳು ಮತ್ತು ಅದು ಬೆಳೆದ mcpdotnet ಕೋಡ್ MIT ಅಡಿಯಲ್ಲಿವೆ.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ಮತ್ತು DependencyInjection.Abstractions, ಇವುಗಳ ಮೇಲೆ MCP C# SDK ನಿರ್ಮಿತವಾಗಿದೆ, Microsoft ಅವರಿಂದ.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>ರಿಮೋಟ್ ಪ್ಲೇ ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>ರಿಮೋಟ್ ಪ್ಲೇ ಚಿತ್ರ ಮತ್ತು ಧ್ವನಿಯನ್ನು ಹೇಗೆ ಕಳುಹಿಸುತ್ತದೆ, ಇನ್‌ಪುಟ್ ಹೇಗೆ ಪಡೆಯುತ್ತದೆ ಮತ್ತು ಹೇಗೆ ಸಂಪರ್ಕಿಸುತ್ತದೆ ಎಂಬುದನ್ನು Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ಮತ್ತು ಅದರ nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ಮತ್ತು ZeroTier (MPL-2.0) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server ಮೂಲಕ ತೋರಿಸುವ ಓವರ್ಲೇಗಳು, RivaTuner SDK ಯ RTSSSharedMemory.h (ಪರವಾನಗಿ ಪ್ರಕಟಿಸಿಲ್ಲ) ವಿನ್ಯಾಸದಲ್ಲಿ ಬರೆಯಲಾಗಿದೆ, CapFrameX (MIT) ಮತ್ತು RTSSSharedMemoryNET (LGPL-3.0) ಅದನ್ನು ಬರೆಯುವಂತೆ, ಮತ್ತು Handheld Companion ಹಾಗೂ steam-deck-tools (CC BY-NC-SA 4.0) ಅದನ್ನು ನಡೆಸುವಂತೆ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>ಪ್ರೋಗ್ರಾಮ್ ಸಹಿದಾರರ ಉಲ್ಲೇಖಗಳು</value></data>
@@ -4571,9 +4573,9 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0} ನಲ್ಲಿರುವ ರಿಮೋಟ್ ಸೇರಿಸಲಾಗಿದೆ.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 ನಂತಹ IPv4 ವಿಳಾಸ ನಮೂದಿಸಿ. ಪೋರ್ಟ್ 40007 ಅಲ್ಲದಿದ್ದರೆ ಅದನ್ನು ಕೊಲೊನ್ ನಂತರ ಬರೆಯಿರಿ.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge ನೆಟ್‌ವರ್ಕ್ ಮೂಲಕ 8 ರಿಮೋಟ್‌ಗಳವರೆಗೆ ಓದುತ್ತದೆ. ಇನ್ನೊಂದನ್ನು ಸೇರಿಸಲು ಒಂದನ್ನು ತೆಗೆದುಹಾಕಿ.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>USB ಕೇಬಲ್‌ನಿಂದ PlayStation Move ಅಥವಾ Navigation ಕಂಟ್ರೋಲರ್ ಸಂಪರ್ಕಿಸಿ, ನಂತರ ಜೋಡಿಸು ಕ್ಲಿಕ್ ಮಾಡಿ. PadForge ಈ PC-ಯನ್ನು ಕಂಟ್ರೋಲರ್‌ಗೆ ಬರೆಯುತ್ತದೆ, Move-ನ ಚಲನೆ ಕ್ಯಾಲಿಬ್ರೇಶನ್ ಉಳಿಸುತ್ತದೆ ಮತ್ತು ಅದನ್ನು ನೋಂದಾಯಿಸುತ್ತದೆ. ಮುಗಿದ ಮೇಲೆ ಕಂಟ್ರೋಲರ್ ಅನ್‌ಪ್ಲಗ್ ಮಾಡಿ, ಬ್ಲೂಟೂತ್ ಮೂಲಕ ಸಂಪರ್ಕಿಸಲು ಅದರ PS ಬಟನ್ ಒತ್ತಿ.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>USB ಕೇಬಲ್‌ನಿಂದ PlayStation Move ಅಥವಾ Navigation ಕಂಟ್ರೋಲರ್ ಸಂಪರ್ಕಿಸಿ, ನಂತರ ಜೋಡಿಸು ಕ್ಲಿಕ್ ಮಾಡಿ. PadForge ಈ PC-ಯನ್ನು ಕಂಟ್ರೋಲರ್‌ಗೆ ಬರೆಯುತ್ತದೆ, Move-ನ ಚಲನೆ ಕ್ಯಾಲಿಬ್ರೇಶನ್ ಉಳಿಸುತ್ತದೆ ಮತ್ತು ಅದನ್ನು ನೋಂದಾಯಿಸುತ್ತದೆ. ಇದು ನಡೆಯುತ್ತಿರುವಾಗ, ಬ್ಲೂಟೂತ್ ಸಾಧನಗಳ ಸಂಪರ್ಕ ಕೆಲವು ಸೆಕೆಂಡುಗಳ ಕಾಲ ಕಡಿತಗೊಳ್ಳುತ್ತದೆ, ಮತ್ತು ಧ್ವನಿ ಒಂದು ಕ್ಷಣ ನಿಲ್ಲಬಹುದು. ಮುಗಿದ ಮೇಲೆ ಕಂಟ್ರೋಲರ್ ಅನ್‌ಪ್ಲಗ್ ಮಾಡಿ, ಬ್ಲೂಟೂತ್ ಮೂಲಕ ಸಂಪರ್ಕಿಸಲು ಅದರ PS ಬಟನ್ ಒತ್ತಿ.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB-ಯಲ್ಲಿ ಯಾವುದೇ PlayStation Move ಅಥವಾ Navigation ಕಂಟ್ರೋಲರ್ ಕಂಡುಬಂದಿಲ್ಲ. USB ಕೇಬಲ್‌ನಿಂದ ಸಂಪರ್ಕಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>USB ಕೇಬಲ್‌ನಿಂದ DualShock 3 ಸಂಪರ್ಕಿಸಿ, ನಂತರ ಜೋಡಿಸು ಕ್ಲಿಕ್ ಮಾಡಿ. PadForge ಈ PC-ಯನ್ನು ಕಂಟ್ರೋಲರ್‌ಗೆ ಬರೆದು ಅದನ್ನು ನೋಂದಾಯಿಸುತ್ತದೆ. ಮುಗಿದ ಮೇಲೆ ಕಂಟ್ರೋಲರ್ ಅನ್‌ಪ್ಲಗ್ ಮಾಡಿ, ಬ್ಲೂಟೂತ್ ಮೂಲಕ ಸಂಪರ್ಕಿಸಲು PS ಬಟನ್ ಒತ್ತಿ.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>USB ಕೇಬಲ್‌ನಿಂದ DualShock 3 ಸಂಪರ್ಕಿಸಿ, ನಂತರ ಜೋಡಿಸು ಕ್ಲಿಕ್ ಮಾಡಿ. PadForge ಈ PC-ಯನ್ನು ಕಂಟ್ರೋಲರ್‌ಗೆ ಬರೆದು ಅದನ್ನು ನೋಂದಾಯಿಸುತ್ತದೆ. ಇದು ನಡೆಯುತ್ತಿರುವಾಗ, ಬ್ಲೂಟೂತ್ ಸಾಧನಗಳ ಸಂಪರ್ಕ ಕೆಲವು ಸೆಕೆಂಡುಗಳ ಕಾಲ ಕಡಿತಗೊಳ್ಳುತ್ತದೆ, ಮತ್ತು ಧ್ವನಿ ಒಂದು ಕ್ಷಣ ನಿಲ್ಲಬಹುದು. ಮುಗಿದ ಮೇಲೆ ಕಂಟ್ರೋಲರ್ ಅನ್‌ಪ್ಲಗ್ ಮಾಡಿ, ಬ್ಲೂಟೂತ್ ಮೂಲಕ ಸಂಪರ್ಕಿಸಲು PS ಬಟನ್ ಒತ್ತಿ.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ. ಅದನ್ನು USB ಮೂಲಕ ಸಂಪರ್ಕದಲ್ಲಿಡಿ.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>ಸಿದ್ಧ. ಕಂಟ್ರೋಲರ್ ಅನ್‌ಪ್ಲಗ್ ಮಾಡಿ ಮತ್ತು PS ಬಟನ್ ಒತ್ತಿ. ಅದು ನಿಮ್ಮ ಸಾಧನ ಪಟ್ಟಿಯಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-ಯಲ್ಲಿ ಯಾವುದೇ DualShock 3 ಕಂಡುಬಂದಿಲ್ಲ. USB ಕೇಬಲ್‌ನಿಂದ ಸಂಪರ್ಕಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value></data>
@@ -4584,6 +4586,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ಜೋಡಣೆ ಪೂರ್ಣಗೊಳ್ಳಲಿಲ್ಲ. ವಿಫಲವಾದ ಹಂತವನ್ನು ಮೇಲೆ ತೋರಿಸಲಾಗಿದೆ.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ತನ್ನ ಬ್ಲೂಟೂತ್ ಡ್ರೈವರ್ ಅನ್ನು ಮರುಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಏಕೆಂದರೆ ತೆಗೆದುಹಾಕಿದ ಬ್ಲೂಟೂತ್ ಸಾಧನವನ್ನು ಇನ್ನೂ ಇವು ತೆರೆದಿಟ್ಟುಕೊಂಡಿವೆ: {0}. ಪ್ರತಿಯೊಂದನ್ನೂ ಮುಚ್ಚಿ ಅಥವಾ ಮರುಪ್ರಾರಂಭಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ತನ್ನ ಬ್ಲೂಟೂತ್ ಡ್ರೈವರ್ ಅನ್ನು ಮರುಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಏಕೆಂದರೆ ಒಂದು ಪ್ರೋಗ್ರಾಂ ಇನ್ನೂ ತೆಗೆದುಹಾಕಿದ ಬ್ಲೂಟೂತ್ ಸಾಧನವನ್ನು ತೆರೆದಿಟ್ಟುಕೊಂಡಿದೆ. ಧ್ವನಿ ಪ್ಲೇ ಮಾಡುವ ಅಥವಾ ಬ್ಲೂಟೂತ್ ಬಳಸುವ ಪ್ರೋಗ್ರಾಂಗಳನ್ನು ಮುಚ್ಚಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ಬ್ಲೂಟೂತ್ ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಜೋಡಣೆ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ. ಬ್ಲೂಟೂತ್ ಬಳಸುವ ಇತರ ಪ್ರೋಗ್ರಾಂಗಳನ್ನು ಮುಚ್ಚಿ, ನಂತರ ಮತ್ತೆ ಜೋಡಿಸು ಕ್ಲಿಕ್ ಮಾಡಿ.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>ಮುಚ್ಚು</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ಟ್ಯಾಗ್‌ಗಳು</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>ರೀಡರ್ ಮೇಲೆ ಟ್ಯಾಗ್ ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು ಅದಕ್ಕೆ ಹೆಸರಿಡಿ. ಅದು ನೀವು ಮ್ಯಾಪ್ ಮಾಡಬಹುದಾದ ಬಟನ್ ಆಗುತ್ತದೆ.</value></data>
@@ -6498,6 +6501,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} ಲೈಟ್ ಬಾರ್</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>ಪ್ರೋಗ್ರಾಂ ಪ್ರಾರಂಭಿಸಿ</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} ವ್ಯಾಪ್ತಿ</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} ನಿರ್ಬಂಧಿಸಿ</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>ಆಮದು ಮಾಡಿದ ಪ್ರೊಫೈಲ್</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>ಆಮದು ಮಾಡಿದ ಮ್ಯಾಕ್ರೋ</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>ಪ್ರಿಸೆಟ್ {0}</value></data>
@@ -7157,7 +7161,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>ಉತ್ತರವಿಲ್ಲ</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} ನಲ್ಲಿನ ಪ್ರಶ್ನೆಗೆ ಯಾರೂ ಉತ್ತರಿಸಲಿಲ್ಲ.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ಇನ್ನೂ ಸಮಯವಾಗಿಲ್ಲ</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ಸ್ವಲ್ಪ ಹೊತ್ತಿನ ಹಿಂದೆ ಈ PC ಗೆ ಅನುಮತಿ ನೀಡಲಿಲ್ಲ.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ಈ PC ಯಿಂದ ಇನ್ನೂ ಹೊಸ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸುತ್ತಿಲ್ಲ.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>ರಿಮೋಟ್ ಪ್ಲೇ ವಿರಾಮದಲ್ಲಿದೆ</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>ಅದು ಮತ್ತೆ ಲಭ್ಯವಾಗುವುದು {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>ನಾಲ್ಕು ಸಾಧನಗಳು ವೀಕ್ಷಿಸುತ್ತಿವೆ</value></data>

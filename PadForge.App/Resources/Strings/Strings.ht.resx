@@ -1119,7 +1119,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Crossfeed Bauer ki konvèti stereyo an binoral pou sòti kas ekoutè.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Ankodè Opus ekri an C# sèlman ki fè odyo opalè DualSense la mache sou Bluetooth. Pa Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Ankodè ak dekodè Opus pou odyo DualSense sou Bluetooth ak pou son Remote Play. Pa Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Referans viz ak loup</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Kwa a ak pwen li soti nan CSGOCrosshair Skarbo (okenn lisans pa pibliye), Sèk la, estil imaj ak estil ak kontou yo soti nan Crosshair-Overlay (MIT), epi Lantiy loup la ak zoom plen ekran li soti nan Windows-classic-samples Microsoft (MIT). Dokimantasyon sèlman, okenn kòd pa enkli.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4073,7 +4073,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Rekonesans vwa san entènèt ki tande fraz makwo vokal yo. Pa Alpha Cephei. Modèl la vini anndan PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kriptografi pou apariman ak transpò Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Apariman ak transpò Remote Link, ak chifreman Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Drayvè pwofil Bluetooth ak filt PSM nefarius ki vini ak li, ki pèmèt yon DualShock 3 konekte sou radyo pataje a. Enstale nan aplikasyon an lè w ap fè apariman.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4162,9 +4162,9 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Telekòmand nan {0} ajoute.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Antre yon adrès IPv4 tankou 192.168.1.20, ak pò a apre de pwen si li pa 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge li jiska 8 telekòmand sou rezo a. Retire youn pou ajoute yon lòt.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Konekte kontwolè PlayStation Move oswa Navigation lan ak yon kab USB, epi klike sou Asosye. PadForge ekri PC sa a nan kontwolè a, anrejistre kalibrasyon mouvman Move la, epi enskri l. Lè li fini, dekonekte kontwolè a epi peze bouton PS li pou konekte sou Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Konekte kontwolè PlayStation Move oswa Navigation lan ak yon kab USB, epi klike sou Asosye. PadForge ekri PC sa a nan kontwolè a, anrejistre kalibrasyon mouvman Move la, epi enskri l. Pandan sa ap fèt, aparèy Bluetooth yo ap dekonekte pou kèk segonn, epi son an ka kanpe yon ti moman. Lè li fini, dekonekte kontwolè a epi peze bouton PS li pou konekte sou Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Pa gen kontwolè PlayStation Move oswa Navigation sou USB. Konekte l ak yon kab USB epi eseye ankò.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Konekte DualShock 3 la ak yon kab USB, epi klike sou Asosye. PadForge ekri PC sa a nan kontwolè a epi enskri l. Lè li fini, dekonekte kontwolè a epi peze bouton PS la pou konekte sou Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Konekte DualShock 3 la ak yon kab USB, epi klike sou Asosye. PadForge ekri PC sa a nan kontwolè a epi enskri l. Pandan sa ap fèt, aparèy Bluetooth yo ap dekonekte pou kèk segonn, epi son an ka kanpe yon ti moman. Lè li fini, dekonekte kontwolè a epi peze bouton PS la pou konekte sou Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Ap konfigire kontwolè a. Kenbe l konekte ak USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Pare. Dekonekte kontwolè a epi peze bouton PS la. L ap parèt nan lis aparèy ou.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Pa gen DualShock 3 sou USB. Konekte l ak yon kab USB epi eseye ankò.</value></data>
@@ -4175,6 +4175,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Asosyasyon an pa t fini. Etap ki echwe a parèt anlè a.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows pa t ka rechaje pilòt Bluetooth li a, paske yon aparèy Bluetooth ki te retire toujou louvri, e se sa yo ki kenbe l: {0}. Fèmen oswa redemare chak ladan yo, epi eseye ankò.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows pa t ka rechaje pilòt Bluetooth li a, paske yon pwogram toujou kenbe yon aparèy Bluetooth ki te retire louvri. Fèmen pwogram ki jwe son oswa ki sèvi ak Bluetooth, epi eseye ankò.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows pa t redemare Bluetooth, kidonk asosyasyon an poko fini. Fèmen lòt pwogram ki sèvi ak Bluetooth, epi klike sou Asosye ankò.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Fèmen</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Etikèt NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tape yon etikèt sou lektè a epi ba l yon non. Li vin yon bouton ou ka asiyen.</value></data>
@@ -6167,6 +6168,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Ba limyè {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Lanse pwogram</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Plaj {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Bloke {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Pwofil enpòte</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Makwo enpòte</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Prereglaj {0}</value></data>
@@ -6436,6 +6438,8 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Sèvè ak kliyan Model Context Protocol ki dèyè koneksyon asistan an ak PadForge.exe --mcp, pa Model Context Protocol a Series of LF Projects, LLC. Kontribisyon yo te fè anvan li te pase sou Apache 2.0, ak kòd mcpdotnet li soti ladan l lan, anba MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ak DependencyInjection.Abstractions, ke MCP C# SDK la bati sou yo, pa Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referans Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Fason Remote Play voye imaj la ak son an, resevwa kòmand yo epi konekte, li nan Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ak nICEr li a (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ak ZeroTier (MPL-2.0). Dokimantasyon sèlman, okenn kòd pa enkli.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referans RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Kouvèti yo montre atravè RivaTuner Statistics Server, ekri nan dispozisyon RTSSSharedMemory.h RivaTuner SDK a (okenn lisans pa pibliye) jan CapFrameX (MIT) ak RTSSSharedMemoryNET (LGPL-3.0) ekri l, epi jan Handheld Companion ak steam-deck-tools (CC BY-NC-SA 4.0) itilize l. Dokimantasyon sèlman, okenn kòd pa enkli.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referans siyatè pwogram</value></data>
@@ -7080,7 +7084,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Pa gen repons</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Pèsonn pa t reponn mesaj ki sou {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Poko lè</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} te refize PC sa a gen yon ti moman.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} poko aksepte nouvo demann nan men PC sa a.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play sou poz</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>L ap retounen {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Kat aparèy ap gade</value></data>

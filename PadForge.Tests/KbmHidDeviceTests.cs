@@ -946,6 +946,87 @@ namespace PadForge.Tests
             Assert.DoesNotContain(KbmDeviceCatalog.MouseOptions(scimitar), o => o.Name == Strings.Instance.Pad_Kbm_Device_SameAsKeyboard);
         }
 
+        /// <summary>A profile of the user's own with a mouse in it, and with a
+        /// keyboard too when it is one.</summary>
+        private static HMProfile UsersMouse(string id, string type, bool absolute)
+        {
+            var layout = new HidDescriptorBuilder();
+            if (type == "keyboard") layout.Keyboard(reportId: 1);
+            layout.Mouse(absolute: absolute, reportId: 2);
+            return new HMProfileBuilder().Id(id).Name(id).Vendor("Test").Vid(0xCAFE).Pid(1).ProductString(id)
+                .ManufacturerString("Test").Type(type).Connection("usb").FromDescriptorBuilder(layout).Build();
+        }
+
+        /// <summary>PadForge's mouse half sends movement. A mouse that reports
+        /// places on the screen would jump to a corner with each of its
+        /// reports, so no list offers it. A profile file can hold
+        /// one.</summary>
+        [Fact]
+        public void AMouseThatReportsPlaces_IsNotOffered()
+        {
+            var profiles = new[]
+            {
+                UsersMouse("padforge-test-places-user", "mouse", absolute: true),
+                UsersMouse("padforge-test-moves-user", "mouse", absolute: false),
+                UsersMouse("padforge-test-keys-places-user", "keyboard", absolute: true),
+                UsersMouse("padforge-test-keys-moves-user", "keyboard", absolute: false),
+            };
+            var saved = HMaestroProfileCatalog.UserProfilesProvider;
+            HMaestroProfileCatalog.UserProfilesProvider = () => profiles.Select(HMDeviceExtractor.ToJson).ToArray();
+            try
+            {
+                HMaestroProfileCatalog.Reload();
+                Assert.All(profiles, p => Assert.NotNull(HMaestroProfileCatalog.GetProfileById(p.Id)));
+                var mice = KbmDeviceCatalog.MouseOptions(KbmSlotConfig.WindowsInput).Select(o => o.Value).ToList();
+                Assert.Contains("padforge-test-moves-user", mice);
+                Assert.DoesNotContain("padforge-test-places-user", mice);
+                Assert.Contains(KbmDeviceCatalog.MouseOptions("padforge-test-keys-moves-user"), o => o.Value == "padforge-test-keys-moves-user");
+                Assert.DoesNotContain(KbmDeviceCatalog.MouseOptions("padforge-test-keys-places-user"), o => o.Value == "padforge-test-keys-places-user");
+                // The keyboard of that one is as good as any.
+                Assert.Contains(KbmDeviceCatalog.KeyboardOptions(KbmSlotConfig.WindowsInput), o => o.Value == "padforge-test-keys-places-user");
+            }
+            finally
+            {
+                HMaestroProfileCatalog.UserProfilesProvider = saved;
+                HMaestroProfileCatalog.Reload();
+            }
+        }
+
+        /// <summary>A slot that has such a mouse from before does not start, and
+        /// PadForge says so. Its keyboard alone does.</summary>
+        [Fact]
+        public void ASlotWithAMouseThatReportsPlaces_SaysSo()
+        {
+            const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+            var slot = typeof(InputManager).GetField("_hmaestroContext", BindingFlags.Static | BindingFlags.NonPublic);
+            var saved = slot.GetValue(null);
+            // HIDMaestro's catalog with these profiles. It makes no device.
+            var context = (HMContext)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(HMContext));
+            typeof(HMContext).GetField("_lock", Hidden).SetValue(context, new object());
+            typeof(HMContext).GetField("_profilesById", Hidden).SetValue(context, new[]
+            {
+                UsersMouse("places", "mouse", absolute: true), UsersMouse("moves", "mouse", absolute: false),
+                UsersMouse("keys", "keyboard", absolute: true),
+            }.ToDictionary(p => p.Id));
+            slot.SetValue(null, context);
+            try
+            {
+                var im = new InputManager();
+                var said = new List<string>();
+                im.ErrorOccurred += (_, e) => said.Add(e.Message);
+                object Make(string keyboard, string mouse) => typeof(InputManager).GetMethod("CreateKeyboardMouseController", Hidden)
+                    .Invoke(im, [2, new InputManager.KbmBuild(keyboard, mouse)]);
+                Assert.NotNull(Make("", "moves"));
+                Assert.NotNull(Make("keys", ""));
+                Assert.Empty(said);
+                Assert.Null(Make("", "places"));
+                Assert.Null(Make("keys", "keys"));
+                string why = string.Format(Strings.Instance.Status_SlotFailed_Format, string.Format(Strings.Instance.Main_VirtualController_Format, 3));
+                Assert.Equal([why, why], said);
+            }
+            finally { slot.SetValue(null, saved); }
+        }
+
         [Fact]
         public void DropdownEntries_AreEqualByValue()
         {

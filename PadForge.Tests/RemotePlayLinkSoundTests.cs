@@ -65,6 +65,8 @@ namespace PadForge.Tests
             public double Ppm;
             public int Block = Frame;
             public ushort First = 65_000;
+            /// <summary>The next packet to come is the first of its stream.</summary>
+            public bool Begins;
             public readonly SoundQueue Queue = new();
             public readonly List<double> Early = new();
             /// <summary>Every sample that came out, unless it is a long run.</summary>
@@ -93,7 +95,8 @@ namespace PadForge.Tests
                     while (_under.TryPeek(out var next) && next.At <= _reads)
                     {
                         _under.Dequeue();
-                        Queue.Put((ushort)(First + next.Number), Packet(next.Number), (long)(next.At * Ms) + Second);
+                        Queue.Put((ushort)(First + next.Number), Packet(next.Number), (long)(next.At * Ms) + Second, Begins);
+                        Begins = false;
                         Beside?.Put((ushort)(First + next.Number), Packet(next.Number), (long)(next.At * Ms) + Second);
                         Early.Add(Queue.Early / Ms);
                     }
@@ -352,6 +355,9 @@ namespace PadForge.Tests
         [InlineData(65, false)]
         [InlineData(-64, true)]
         [InlineData(-65, false)]
+        [InlineData(-20, false)]
+        [InlineData(-20, true)]
+        [InlineData(20, false)]
         public void AnotherStream_SoundsAsOnANewQueue(int apart, bool afterASilence)
         {
             var way = new Way { First = 25_000, Block = 441, Ppm = 500 }.Run(40);
@@ -363,6 +369,7 @@ namespace PadForge.Tests
             }
             else for (int trimmed = way.Queue.Trimmed; way.Queue.Trimmed == trimmed;) way.Run(0.009);
             way.First = (ushort)(way.First + apart);
+            way.Begins = Math.Abs(apart) < 64;                         // from there on the number alone says it
             int made = 0;
             way.Takes = _ => ++made == 2 ? -1 : 0.3;                   // its second packet is lost
             way.Beside = new SoundQueue();

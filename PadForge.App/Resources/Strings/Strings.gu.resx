@@ -1469,7 +1469,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>હેડફોન આઉટપુટ માટે Bauer stereophonic-to-binaural crossfeed.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>બ્લૂટૂથ પર DualSense સ્પીકર ઑડિયો ચલાવતું શુદ્ધ C# Opus એન્કોડર. Logan Stromberg દ્વારા.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>બ્લૂટૂથ પર DualSense ઑડિયો માટે અને રિમોટ પ્લેના અવાજ માટે Opus એન્કોડર અને ડિકોડર. Logan Stromberg દ્વારા.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>ક્રોસહેર અને મેગ્નિફાયર સંદર્ભો</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Skarbo ના CSGOCrosshair માંથી ક્રોસ અને તેનું બિંદુ (લાઇસન્સ પ્રકાશિત નથી), Crosshair-Overlay માંથી વર્તુળ, ચિત્ર અને રૂપરેખા શૈલીઓ (MIT), અને Microsoft ના Windows-classic-samples માંથી મેગ્નિફાયરનું લેન્સ અને ફુલ સ્ક્રીન ઝૂમ (MIT). માત્ર દસ્તાવેજીકરણ, કોઈ કોડ આવતો નથી.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4461,7 +4461,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>ઑફલાઇન વાણી ઓળખ, જે વૉઇસ મેક્રો શબ્દસમૂહો સાંભળે છે. Alpha Cephei દ્વારા. મૉડેલ PadForge ની અંદર આવે છે.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>રિમોટ લિંક પેરિંગ અને ટ્રાન્સપોર્ટ માટે ક્રિપ્ટોગ્રાફી (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>રિમોટ લિંક પેરિંગ અને ટ્રાન્સપોર્ટ, અને રિમોટ પ્લેનું એન્ક્રિપ્શન.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius દ્વારા બંડલ કરેલા Bluetooth પ્રોફાઇલ અને PSM ફિલ્ટર ડ્રાઇવર, જે DualShock 3 ને વહેંચાયેલા રેડિયો પર જોડાવા દે છે. પેરિંગ સમયે ઍપમાં ઇન્સ્ટૉલ થાય છે.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4504,6 +4504,8 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="About_McpSdkDesc" xml:space="preserve"><value>સહાયક જોડાણ અને PadForge.exe --mcp પાછળનો Model Context Protocol સર્વર અને ક્લાયન્ટ, Model Context Protocol a Series of LF Projects, LLC દ્વારા. Apache 2.0 પર જતા પહેલાં થયેલા યોગદાનો, અને જેમાંથી તે વિકસ્યો તે mcpdotnet કોડ, MIT હેઠળ છે.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions અને DependencyInjection.Abstractions, જેના પર MCP C# SDK બનેલું છે, Microsoft દ્વારા.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>રિમોટ પ્લે સંદર્ભો</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>રિમોટ પ્લે ચિત્ર અને અવાજ કેવી રીતે મોકલે છે, ઇનપુટ લે છે અને જોડાય છે તે Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) અને તેના nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) અને ZeroTier (MPL-2.0) માંથી વાંચ્યું. માત્ર દસ્તાવેજીકરણ, કોઈ કોડ આવતો નથી.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner સંદર્ભો</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server દ્વારા બતાવાતા ઓવરલે, RivaTuner SDK ના RTSSSharedMemory.h (લાઇસન્સ પ્રકાશિત નથી) ના લેઆઉટમાં લખેલા, જેમ CapFrameX (MIT) અને RTSSSharedMemoryNET (LGPL-3.0) તેને લખે છે, અને જેમ Handheld Companion અને steam-deck-tools (CC BY-NC-SA 4.0) તેને ચલાવે છે. માત્ર દસ્તાવેજીકરણ, કોઈ કોડ આવતો નથી.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>પ્રોગ્રામ સહી કરનાર સંદર્ભો</value></data>
@@ -4574,9 +4576,9 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0} પરનું રિમોટ ઉમેર્યું.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 જેવું IPv4 સરનામું દાખલ કરો, અને પોર્ટ 40007 ન હોય તો કોલન પછી પોર્ટ લખો.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge નેટવર્ક પર 8 સુધી રિમોટ વાંચે છે. બીજું ઉમેરવા એક દૂર કરો.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move અથવા Navigation કંટ્રોલરને USB કેબલથી જોડો, પછી પેર કરો પર ક્લિક કરો. PadForge આ PC ને કંટ્રોલરમાં લખે છે, Move ની મોશન કૅલિબ્રેશન સાચવે છે અને તેને નોંધે છે. પૂર્ણ થાય ત્યારે કંટ્રોલર કાઢી લો અને Bluetooth પર જોડાવા તેનું PS બટન દબાવો.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move અથવા Navigation કંટ્રોલરને USB કેબલથી જોડો, પછી પેર કરો પર ક્લિક કરો. PadForge આ PC ને કંટ્રોલરમાં લખે છે, Move ની મોશન કૅલિબ્રેશન સાચવે છે અને તેને નોંધે છે. તે ચાલતું હોય ત્યારે Bluetooth ઉપકરણો થોડી સેકન્ડ માટે ડિસ્કનેક્ટ થાય છે અને અવાજ ક્ષણભર અટકી શકે છે. પૂર્ણ થાય ત્યારે કંટ્રોલર કાઢી લો અને Bluetooth પર જોડાવા તેનું PS બટન દબાવો.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB પર કોઈ PlayStation Move અથવા Navigation કંટ્રોલર મળ્યું નથી. તેને USB કેબલથી જોડો અને ફરી પ્રયાસ કરો.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 ને USB કેબલથી જોડો, પછી પેર કરો પર ક્લિક કરો. PadForge આ PC ને કંટ્રોલરમાં લખે છે અને તેને નોંધે છે. પૂર્ણ થાય ત્યારે કંટ્રોલર કાઢી લો અને Bluetooth પર જોડાવા PS બટન દબાવો.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 ને USB કેબલથી જોડો, પછી પેર કરો પર ક્લિક કરો. PadForge આ PC ને કંટ્રોલરમાં લખે છે અને તેને નોંધે છે. તે ચાલતું હોય ત્યારે Bluetooth ઉપકરણો થોડી સેકન્ડ માટે ડિસ્કનેક્ટ થાય છે અને અવાજ ક્ષણભર અટકી શકે છે. પૂર્ણ થાય ત્યારે કંટ્રોલર કાઢી લો અને Bluetooth પર જોડાવા PS બટન દબાવો.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>કંટ્રોલર સેટ કરી રહ્યું છે. તેને USB થી જોડાયેલું રાખો.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>તૈયાર. કંટ્રોલર કાઢી લો અને PS બટન દબાવો. તે તમારી ઉપકરણ યાદીમાં દેખાશે.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB પર કોઈ DualShock 3 મળ્યું નથી. તેને USB કેબલથી જોડો અને ફરી પ્રયાસ કરો.</value></data>
@@ -4587,6 +4589,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>પેરિંગ પૂર્ણ થયું નહીં. જે પગલું નિષ્ફળ થયું તે ઉપર બતાવ્યું છે.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows તેનો Bluetooth ડ્રાઇવર ફરી લોડ કરી શક્યું નહીં, કારણ કે દૂર કરેલું Bluetooth ઉપકરણ હજુ પણ આના દ્વારા ખુલ્લું રાખેલું છે: {0}. દરેકને બંધ કરો અથવા ફરી શરૂ કરો, પછી ફરી પ્રયાસ કરો.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows તેનો Bluetooth ડ્રાઇવર ફરી લોડ કરી શક્યું નહીં, કારણ કે કોઈ પ્રોગ્રામ હજુ પણ દૂર કરેલું Bluetooth ઉપકરણ ખુલ્લું રાખે છે. અવાજ વગાડતા અથવા Bluetooth વાપરતા પ્રોગ્રામ બંધ કરો, પછી ફરી પ્રયાસ કરો.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows એ Bluetooth ફરી શરૂ કર્યું નહીં, તેથી પેરિંગ પૂર્ણ થયું નથી. Bluetooth વાપરતા બીજા પ્રોગ્રામ બંધ કરો, પછી ફરી પેર કરો પર ક્લિક કરો.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>બંધ કરો</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ટૅગ</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>રીડર પર ટેગ ટેપ કરો અને તેને નામ આપો. તે મેપ કરી શકાય તેવું બટન બને છે.</value></data>
@@ -6503,6 +6506,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} લાઇટબાર</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>પ્રોગ્રામ શરૂ કરો</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} શ્રેણી</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} અવરોધો</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>આયાત કરેલ પ્રોફાઇલ</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>આયાત કરેલ મેક્રો</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>પ્રીસેટ {0}</value></data>
@@ -7176,7 +7180,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>કોઈ જવાબ નથી</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} પરના પ્રશ્નનો કોઈએ જવાબ આપ્યો નહીં.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>હજી નહીં</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} એ થોડી વાર પહેલાં આ PC ને મંજૂરી આપી ન હતી.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} પર હજી આ PC ની નવી વિનંતી સ્વીકારાતી નથી.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>રિમોટ પ્લે થોભાવેલું છે</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>તે {0} પાછું આવશે.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>ચાર ઉપકરણો જોઈ રહ્યાં છે</value></data>

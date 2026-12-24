@@ -1470,7 +1470,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Bauer-ի ստերեոյէն երկականջային խաչաձեւ փոխանցում՝ ականջակալներու ելքի համար։</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Մաքուր C#-ով գրուած Opus կոդաւորիչ, որ Bluetooth-ով կը վարէ DualSense-ի բարձրախօսի ձայնը։ Հեղինակ՝ Logan Stromberg։</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus կոդաւորիչ եւ վերծանիչ՝ Bluetooth-ով DualSense-ի ձայնին եւ Հեռակայ խաղի ձայնին համար։ Հեղինակ՝ Logan Stromberg։</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Նշանացոյցի եւ խոշորացոյցի աղբիւրներ</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>«Խաչ»-ը եւ անոր կէտը՝ Skarbo-ի CSGOCrosshair-էն (արտօնագիր հրատարակուած չէ), «Շրջան»-ը, նկարի եւ եզրագծուած ոճերը՝ Crosshair-Overlay-էն (MIT), իսկ խոշորացոյցին «Ոսպնեակ»-ը եւ ամբողջ պաստառի խոշորացումը՝ Microsoft-ի Windows-classic-samples-էն (MIT)։ Միայն փաստաթղթաւորում, կոդ չի ներառուիր։</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4439,7 +4439,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Ցանցէն անկախ խօսքի ճանաչիչ, որ կը լսէ ձայնային մաքրօներու արտայայտութիւնները։ Հեղինակ՝ Alpha Cephei։ Մոդելը կը տրամադրուի PadForge-ի մէջ։</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Ծածկագրութիւն Հեռակայ կապի զուգաւորման եւ փոխադրութեան համար (X25519, Ed25519, ChaCha20-Poly1305)։</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Հեռակայ կապի զուգաւորումը եւ փոխադրութիւնը, եւ Հեռակայ խաղի գաղտնագրումը։</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Ներառուած Bluetooth փրոֆիլի եւ PSM զտիչ վարիչներ, հեղինակ՝ nefarius, որոնք կը թոյլատրեն DualShock 3-ին կապուիլ ընդհանուր ռատիոյով։ Կը տեղադրուին ծրագրին մէջէն՝ զուգաւորման պահուն։</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4482,6 +4482,8 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol սպասարկիչն ու սպասառուն, որոնց վրայ հիմնուած են օգնականի միացումը եւ PadForge.exe --mcp, Model Context Protocol a Series of LF Projects, LLC-էն։ Apache 2.0-ի անցնելէն առաջ կատարուած ներդրումները եւ mcpdotnet-ի կոդը, որմէ ան աճեցաւ, MIT-ի ներքեւ են։</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions եւ DependencyInjection.Abstractions, որոնց վրայ կառուցուած է MCP C# SDK-ն, Microsoft-էն։</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Հեռակայ խաղի աղբիւրներ</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ինչպէս Հեռակայ խաղը կը ղրկէ պատկերը եւ ձայնը, կը ստանայ մուտքը եւ կը կապուի, կարդացուած՝ Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) եւ անոր nICEr-ը (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) եւ ZeroTier (MPL-2.0)։ Միայն փաստաթղթաւորում, կոդ չի ներառուիր։</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner-ի աղբիւրներ</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server-ի միջոցով ցուցադրուած վերադիրները, գրուած RivaTuner SDK-ի RTSSSharedMemory.h-ի դասաւորութեամբ (արտօնագիր հրատարակուած չէ), ինչպէս CapFrameX (MIT) եւ RTSSSharedMemoryNET (LGPL-3.0) կը գրեն զայն, եւ ինչպէս Handheld Companion եւ steam-deck-tools (CC BY-NC-SA 4.0) կը գործածեն զայն։ Միայն փաստաթղթաւորում, կոդ չի ներառուիր։</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Ծրագրի ստորագրողի աղբիւրներ</value></data>
@@ -4552,9 +4554,9 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Հեռակառավարիչը աւելցուեցաւ՝ {0}։</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Մուտքագրեցէք IPv4 հասցէ մը, օրինակ՝ 192.168.1.20, եւ փորթը «:» նշանէն ետք, եթէ 40007 չէ։</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge-ը ցանցով կը կարդայ մինչեւ 8 հեռակառավարիչ։ Հեռացուցէք մէկը՝ ուրիշ մը աւելցնելու համար։</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Միացուցէք PlayStation Move կամ Navigation կառավարիչը USB լարով, ապա սեղմեցէք «Զուգաւորել»։ PadForge-ը այս համակարգիչը կը գրէ կառավարիչին մէջ, կը պահէ Move-ի շարժման չափաբերումը եւ կը գրանցէ զայն։ Աւարտելէն ետք անջատեցէք կառավարիչը եւ սեղմեցէք անոր PS կոճակը՝ Bluetooth-ով կապուելու համար։</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Միացուցէք PlayStation Move կամ Navigation կառավարիչը USB լարով, ապա սեղմեցէք «Զուգաւորել»։ PadForge-ը այս համակարգիչը կը գրէ կառավարիչին մէջ, կը պահէ Move-ի շարժման չափաբերումը եւ կը գրանցէ զայն։ Այդ ընթացքին Bluetooth սարքերը քանի մը երկվայրկեան կ'անջատուին, եւ ձայնը կրնայ պահ մը դադրիլ։ Աւարտելէն ետք անջատեցէք կառավարիչը եւ սեղմեցէք անոր PS կոճակը՝ Bluetooth-ով կապուելու համար։</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB-ով PlayStation Move կամ Navigation կառավարիչ չգտնուեցաւ։ Միացուցէք զայն USB լարով եւ նորէն փորձեցէք։</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Միացուցէք DualShock 3-ը USB լարով, ապա սեղմեցէք «Զուգաւորել»։ PadForge-ը այս համակարգիչը կը գրէ կառավարիչին մէջ եւ կը գրանցէ զայն։ Աւարտելէն ետք անջատեցէք կառավարիչը եւ սեղմեցէք PS կոճակը՝ Bluetooth-ով կապուելու համար։</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Միացուցէք DualShock 3-ը USB լարով, ապա սեղմեցէք «Զուգաւորել»։ PadForge-ը այս համակարգիչը կը գրէ կառավարիչին մէջ եւ կը գրանցէ զայն։ Այդ ընթացքին Bluetooth սարքերը քանի մը երկվայրկեան կ'անջատուին, եւ ձայնը կրնայ պահ մը դադրիլ։ Աւարտելէն ետք անջատեցէք կառավարիչը եւ սեղմեցէք PS կոճակը՝ Bluetooth-ով կապուելու համար։</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Կառավարիչը կը կարգաւորուի։ Պահեցէք զայն USB-ով միացուած։</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Պատրաստ է։ Անջատեցէք կառավարիչը եւ սեղմեցէք PS կոճակը։ Անիկա պիտի երեւի ձեր սարքերու ցանկին մէջ։</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-ով DualShock 3 չգտնուեցաւ։ Միացուցէք զայն USB լարով եւ նորէն փորձեցէք։</value></data>
@@ -4565,6 +4567,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Զուգաւորումը չաւարտեցաւ։ Ձախողած քայլը ցուցադրուած է վերեւ։</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows-ը չկրցաւ վերաբեռնել իր Bluetooth վարիչը, որովհետեւ հեռացուած Bluetooth սարք մը տակաւին բաց կը պահուի հետեւեալներուն կողմէ՝ {0}։ Փակեցէք կամ վերագործարկեցէք իւրաքանչիւրը, ապա նորէն փորձեցէք։</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows-ը չկրցաւ վերաբեռնել իր Bluetooth վարիչը, որովհետեւ ծրագիր մը տակաւին բաց կը պահէ հեռացուած Bluetooth սարք մը։ Փակեցէք ձայն նուագող կամ Bluetooth օգտագործող ծրագիրները, ապա նորէն փորձեցէք։</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows-ը չվերագործարկեց Bluetooth-ը, ուստի զուգաւորումը չաւարտեցաւ։ Փակեցէք Bluetooth օգտագործող միւս ծրագիրները, ապա նորէն սեղմեցէք «Զուգաւորել»։</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Գոցել</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC պիտակներ</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Պիտակ մը հպեցէք ընթերցիչին եւ անուանեցէք զայն։ Ան կը դառնայ կոճակ մը, որ կրնաք համապատասխանեցնել։</value></data>
@@ -6469,6 +6472,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} լուսաշերտ</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Գործարկել ծրագիր</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0}՝ միջակայք</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Արգիլել {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Ներածուած փրոֆիլ</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Ներածուած մաքրօ</value></data>
   <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>Շրջանաձեւ ցանկ {0}</value></data>
@@ -7115,7 +7119,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Պատասխան չկայ</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ոչ ոք պատասխանեց {0} համակարգիչին վրայի հարցումին։</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Տակաւին ոչ</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} համակարգիչը քիչ առաջ չթոյլատրեց այս համակարգիչին։</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} համակարգիչը առայժմ նոր խնդրանք չ'ընդունիր այս համակարգիչէն։</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Հեռակայ խաղը դադրեցուած է</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Կը վերսկսի {0}։</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Չորս սարք կը դիտէ</value></data>

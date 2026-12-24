@@ -894,7 +894,7 @@
   <data name="About_TestimonyRef" xml:space="preserve"><value>Seken Nifae 25:26</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus enkoda long C# nomo we i sendem saon blong spika blong DualSense long Bluetooth. Blong Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus enkoda mo dekoda blong saon blong DualSense long Bluetooth mo blong saon blong Remote Play. Blong Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_SAxenseDesc" xml:space="preserve"><value>Risej blong saon blong DualSense long Bluetooth blong egormanga: fasin blong sendem pakete we strim blong spika blong kontrola i yusum. apps.sdore.me/SAxense.</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
@@ -3219,7 +3219,7 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Samting we i save harem toktok blong ol fras blong voes makro, we i no nidim intanet. Blong Alpha Cephei. Model i kam insaed long PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kripto blong joen mo blong sendem data blong Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Joen mo sendem data blong Remote Link, mo enkripsen blong Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Ol Bluetooth profael mo PSM filta draeva blong nefarius we oli kam wetem PadForge, we oli letem wan DualShock 3 i konek long sem radio. Oli instol insaed long app taem yu joenem.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -3302,9 +3302,9 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Yu putum rimot long {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Putum wan IPv4 adres olsem 192.168.1.20, wetem pot afta wan kolon sapos i no 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge i save ridim kasem 8 rimot long netwok. Tekemaot wan blong putum wan narafala.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Konektem PlayStation Move o Navigation kontrola wetem wan USB kebol, afta klik long Joenem. PadForge i raetem PC ia insaed long kontrola, i sevem moson kalibresen blong Move, mo i rejistarem. Taem i finis, tekemaot kebol mo presem PS baton blong hem blong konek long Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Konektem PlayStation Move o Navigation kontrola wetem wan USB kebol, afta klik long Joenem. PadForge i raetem PC ia insaed long kontrola, i sevem moson kalibresen blong Move, mo i rejistarem. Taem i ron, ol Bluetooth divaes oli no moa konek blong sam sekon, mo saon i save stop smoltaem. Taem i finis, tekemaot kebol mo presem PS baton blong hem blong konek long Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>I no faenem PlayStation Move o Navigation kontrola long USB. Konektem wetem wan USB kebol mo traem bakegen.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Konektem DualShock 3 wetem wan USB kebol, afta klik long Joenem. PadForge i raetem PC ia insaed long kontrola mo i rejistarem. Taem i finis, tekemaot kebol mo presem PS baton blong konek long Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Konektem DualShock 3 wetem wan USB kebol, afta klik long Joenem. PadForge i raetem PC ia insaed long kontrola mo i rejistarem. Taem i ron, ol Bluetooth divaes oli no moa konek blong sam sekon, mo saon i save stop smoltaem. Taem i finis, tekemaot kebol mo presem PS baton blong konek long Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>I stap setemap kontrola. Letem i stap konek long USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Hem i redi. Tekemaot kebol mo presem PS baton. Bambae i kamaot long lis blong divaes blong yu.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>I no faenem DualShock 3 long USB. Konektem wetem wan USB kebol mo traem bakegen.</value></data>
@@ -3315,6 +3315,7 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Joenem i no finis. Step we i no wok i stap antap.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows i no save lodem bakegen Bluetooth draeva blong hem, from wan Bluetooth divaes we i aot i stap open yet long: {0}. Klosem o statem bakegen evriwan, afta traem bakegen.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows i no save lodem bakegen Bluetooth draeva blong hem, from wan program i holem yet wan Bluetooth divaes we i aot i stap open. Klosem ol program we oli plei saon o oli yusum Bluetooth, afta traem bakegen.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows i no statem bakegen Bluetooth, taswe joenem i no finis yet. Klosem ol narafala program we oli yusum Bluetooth, afta klik bakegen long Joenem.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Klosem</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ol NFC tag</value></data>
   <data name="Nfc_TapPrompt" xml:space="preserve"><value>Tajem wan tag long rida.</value></data>
@@ -5568,6 +5569,8 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva mo klaen blong Model Context Protocol we i stap biaen long konek blong asistan mo PadForge.exe --mcp, blong Model Context Protocol a Series of LF Projects, LLC. Ol wok we oli givim bifo we hem i muv i go long Apache 2.0, mo kod blong mcpdotnet we hem i gro long hem, oli stap andanit long MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions mo DependencyInjection.Abstractions, we MCP C# SDK i bildim antap long olgeta, blong Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ol referens blong Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Fasin we Remote Play i sendem pikja mo saon, i tekem input mo i konek, we PadForge i ridim long Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) mo nICEr blong hem (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) mo ZeroTier (MPL-2.0). Dokumentesen nomo, i no gat kod i stap insaed.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ol referens blong RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ol ovalei we oli soemaot tru long RivaTuner Statistics Server, we oli raetem folem leaot blong RTSSSharedMemory.h blong RivaTuner SDK (i no gat laesens we oli soemaot), olsem CapFrameX (MIT) mo RTSSSharedMemoryNET (LGPL-3.0) oli raetem, mo olsem Handheld Companion mo steam-deck-tools (CC BY-NC-SA 4.0) oli yusum. Dokumentesen nomo, i no gat kod i stap insaed.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Ol referens blong saen blong program</value></data>
@@ -6262,7 +6265,7 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>I no gat ansa</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>I no gat wan i ansa long kwestin long skrin blong {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>I no taem yet</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} i no letem PC ia smoltaem i pas.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} i no tekem niu rikwes blong PC ia yet.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play i stop smol</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Hem i kambak {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Fo divaes oli stap lukluk</value></data>
@@ -6379,4 +6382,5 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad mo Touch Controller (While Held) oli ol step long seksen [Makro mo menu] blong wan kontrola.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad i soem antap long ol gem long windo mo borderless. Wan gem long exclusive fulskrin i haedem, ale ranem long windo o borderless.</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Saen blong divaes we i no mapim</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Blokem {0}</value></data>
 </root>

@@ -72,6 +72,7 @@ namespace PadForge.Tests
                 Calls.Add($"radio? {timeoutMs}");
                 return timeoutMs == 0 ? RadioOn : RadioOn && RadioComesBack;
             }
+            public void CheckEnumerator(Action<string> log) => Did("check enumerator");
             public void RemoveBthPs3Package(Ds3DriverInstaller.DriverPackage package, Action<string> log) => Did("package " + package.Published);
             public bool DeleteService(string name, Action<string> log) { Did("delete " + name); return ServicePending(name); }
             public bool DeleteDriverFile(string path, Action<string> log) { Did("file " + Path.GetFileName(path)); return FilePending(path); }
@@ -248,7 +249,9 @@ namespace PadForge.Tests
         /// <summary>BthPS3's own order (CustomActions.cs UninstallDrivers):
         /// the filter's registration, the service withdrawn, the radio off,
         /// the radio device restarted, the packages, the radio on. Then what
-        /// that removal leaves. The engine stops before any of it.</summary>
+        /// that removal leaves. The engine stops before any of it. Windows'
+        /// Bluetooth enumerator is checked once the radio is on again, since
+        /// the restart's own check ran with it off.</summary>
         [Fact]
         public void TheSteps_RunInBthPS3sOwnOrder_AfterTheEngineStops()
         {
@@ -258,7 +261,7 @@ namespace PadForge.Tests
             {
                 "stop engine", "filter", "radio? 0", "service off", "radio off", "restart",
                 "package oem10.inf", "package oem11.inf", "package oem12.inf",
-                "radio on", "radio? 20000",
+                "radio on", "radio? 20000", "check enumerator",
                 "delete BthPS3", "delete BthPS3PSM", "file BthPS3.sys", "file BthPS3PSM.sys",
                 "winusb oem98.inf", "certificate",
             }, steps.Calls);
@@ -408,6 +411,7 @@ namespace PadForge.Tests
             var radio = Assert.Single(report.Items, i => i.Kind == ItemKind.Radio);
             Assert.Equal((ItemOutcome.Failed, Strings.Instance.BthPS3Uninstall_RadioOff), (radio.Outcome, radio.Reason));
             Assert.Equal(Strings.Instance.BthPS3Uninstall_KindRadio, KindText(ItemKind.Radio));
+            Assert.DoesNotContain("check enumerator", steps.Calls);
         }
 
         /// <summary>A controller that connected after the preview holds the

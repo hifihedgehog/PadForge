@@ -97,7 +97,7 @@ namespace PadForge.Tests
             "PadForge.Engine.OwnDrops.Settle();", "dev.InstallNullDriver(out _);")]
         [InlineData("PadForge.Engine/Common/Tablets/TabletNative.cs", "internal static void RestartCollection(string instance, CancellationToken stop)",
             "OwnDrops.Every();", "CM_Disable_DevNode(node, 0);")]
-        [InlineData("PadForge.App/Services/Ds3DriverInstaller.cs", "public static void CycleBluetoothRadio(Action<string> log)",
+        [InlineData("PadForge.App/Services/Ds3DriverInstaller.cs", "public static bool CycleBluetoothRadio(Action<string> log)",
             "PadForge.Engine.OwnDrops.Settle();", "RestartRadioStack(radio, log, ")]
         [InlineData("PadForge.App/Services/Ds3DriverInstaller.cs", "internal static void RestartOffRadio(Action<string> log)",
             "PadForge.Engine.OwnDrops.Settle();", "RestartRadioStack(radio, log, ")]

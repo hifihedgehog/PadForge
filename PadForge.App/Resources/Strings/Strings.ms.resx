@@ -1472,7 +1472,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Crossfeed stereofonik-ke-binaural Bauer untuk output fon kepala.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Pengekod Opus C# tulen yang memacu audio pembesar suara DualSense melalui Bluetooth. Oleh Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Pengekod dan penyahkod Opus untuk audio DualSense melalui Bluetooth dan untuk bunyi Main Jarak Jauh. Oleh Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Rujukan garis silang dan pembesar</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Silang dan titiknya daripada CSGOCrosshair oleh Skarbo (tiada lesen diterbitkan), gaya Bulatan, gambar dan berlorek daripada Crosshair-Overlay (MIT), serta Kanta dan zum skrin penuh pembesar daripada Windows-classic-samples oleh Microsoft (MIT). Dokumentasi sahaja, tiada kod disertakan.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4466,7 +4466,7 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Pengecam pertuturan luar talian yang mendengar frasa makro suara. Oleh Alpha Cephei. Model dihantar dalam PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kriptografi untuk penggandingan dan pengangkutan Pautan Jauh (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Penggandingan dan pengangkutan Pautan Jauh, serta penyulitan Main Jarak Jauh.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Pemacu profil Bluetooth dan penapis PSM yang dibundel oleh nefarius yang membolehkan DualShock 3 bersambung melalui radio yang dikongsi. Dipasang dalam aplikasi semasa penggandingan.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4509,6 +4509,8 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Pelayan dan klien Model Context Protocol di sebalik sambungan pembantu dan PadForge.exe --mcp, oleh Model Context Protocol a Series of LF Projects, LLC. Sumbangan yang dibuat sebelum peralihannya kepada Apache 2.0, dan kod mcpdotnet yang menjadi asalnya, di bawah MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions dan DependencyInjection.Abstractions, yang menjadi asas MCP C# SDK, oleh Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Rujukan Main Jarak Jauh</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cara Main Jarak Jauh menghantar gambar dan bunyi, menerima input dan membuat sambungan, dibaca daripada Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) dan nICEr miliknya (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) dan ZeroTier (MPL-2.0). Dokumentasi sahaja, tiada kod disertakan.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Rujukan RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Tindanan yang dipaparkan melalui RivaTuner Statistics Server, ditulis dalam susun atur RTSSSharedMemory.h milik RivaTuner SDK (tiada lesen diterbitkan) seperti yang ditulis oleh CapFrameX (MIT) dan RTSSSharedMemoryNET (LGPL-3.0), dan seperti yang dikendalikan oleh Handheld Companion dan steam-deck-tools (CC BY-NC-SA 4.0). Dokumentasi sahaja, tiada kod disertakan.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Rujukan penandatangan program</value></data>
@@ -4579,9 +4581,9 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Alat kawalan jauh pada {0} ditambah.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Masukkan alamat IPv4 seperti 192.168.1.20, dengan port selepas tanda titik bertindih apabila bukan 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge membaca sehingga 8 alat kawalan jauh melalui rangkaian. Alih keluar satu untuk menambah yang lain.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Sambungkan pengawal PlayStation Move atau Navigation dengan kabel USB, kemudian klik Gandingkan. PadForge menulis PC ini ke dalam pengawal, menyimpan penentukuran gerakan Move, dan mendaftarkannya. Apabila selesai, cabut pengawal dan tekan butang PS untuk bersambung melalui Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Sambungkan pengawal PlayStation Move atau Navigation dengan kabel USB, kemudian klik Gandingkan. PadForge menulis PC ini ke dalam pengawal, menyimpan penentukuran gerakan Move, dan mendaftarkannya. Semasa proses ini berjalan, peranti Bluetooth terputus sambungan selama beberapa saat, dan bunyi mungkin terhenti seketika. Apabila selesai, cabut pengawal dan tekan butang PS untuk bersambung melalui Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Tiada pengawal PlayStation Move atau Navigation ditemui pada USB. Sambungkannya dengan kabel USB dan cuba lagi.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Sambungkan DualShock 3 dengan kabel USB, kemudian klik Gandingkan. PadForge menulis PC ini ke dalam pengawal dan mendaftarkannya. Apabila selesai, cabut pengawal dan tekan butang PS untuk bersambung melalui Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Sambungkan DualShock 3 dengan kabel USB, kemudian klik Gandingkan. PadForge menulis PC ini ke dalam pengawal dan mendaftarkannya. Semasa proses ini berjalan, peranti Bluetooth terputus sambungan selama beberapa saat, dan bunyi mungkin terhenti seketika. Apabila selesai, cabut pengawal dan tekan butang PS untuk bersambung melalui Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Menyediakan pengawal. Pastikan ia bersambung melalui USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Sedia. Cabut pengawal dan tekan butang PS. Ia akan muncul dalam senarai peranti anda.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Tiada DualShock 3 ditemui pada USB. Sambungkannya dengan kabel USB dan cuba lagi.</value></data>
@@ -4592,6 +4594,7 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Penggandingan tidak selesai. Langkah yang gagal ditunjukkan di atas.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows tidak dapat memuatkan semula pemacu Bluetooth miliknya, kerana peranti Bluetooth yang dialih keluar masih dibuka oleh: {0}. Tutup atau mulakan semula setiap satu, kemudian cuba lagi.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows tidak dapat memuatkan semula pemacu Bluetooth miliknya, kerana sesuatu program masih membuka peranti Bluetooth yang dialih keluar. Tutup program yang memainkan bunyi atau menggunakan Bluetooth, kemudian cuba lagi.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows tidak memulakan semula Bluetooth, jadi penggandingan belum selesai. Tutup program lain yang menggunakan Bluetooth, kemudian klik Gandingkan sekali lagi.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tutup</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Ketik tag pada pembaca dan namakannya. Ia menjadi butang yang boleh anda petakan.</value></data>
@@ -6508,6 +6511,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Bar cahaya {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Lancarkan Program</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Julat {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Sekat {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Profil yang diimport</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Makro yang diimport</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Pratetap {0}</value></data>
@@ -7181,7 +7185,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Tiada Jawapan</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Tiada sesiapa menjawab gesaan pada {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Belum Lagi</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} tidak membenarkan PC ini sebentar tadi.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} belum membenarkan permintaan baharu daripada PC ini.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Main Jarak Jauh Dijeda</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ia kembali {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Empat Peranti Sedang Menonton</value></data>

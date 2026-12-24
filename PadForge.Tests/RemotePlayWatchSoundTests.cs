@@ -71,6 +71,7 @@ namespace PadForge.Tests
         {
             private readonly Tone _tone;
             private ushort _number;
+            private bool _begins = true;
             public readonly List<MadeUpSpeaker> Speakers = [];
             public readonly WatchSound Sound;
             public readonly PlayedHere Here;
@@ -92,7 +93,11 @@ namespace PadForge.Tests
                     if (Stops) speaker.Leave();
                     return speaker;
                 }, Here);
-                _tone = new Tone((packet, _) => Sound.Put(new LinkSound(_number, (uint)_number++ * RtpOpus.FrameSamples, packet.ToArray())));
+                _tone = new Tone((packet, _) =>
+                {
+                    Sound.Put(new LinkSound(_number++, packet.ToArray(), _begins));
+                    _begins = false;
+                });
             }
 
             public MadeUpSpeaker Last { get { lock (Speakers) return Speakers.LastOrDefault(); } }
@@ -100,6 +105,10 @@ namespace PadForge.Tests
             public int Opened { get { lock (Speakers) return Speakers.Count; } }
 
             public void Next() => _tone.Next();
+
+            /// <summary>The other PC begins another stream, whose numbers have
+            /// nothing to do with the former one's.</summary>
+            public void Again(int apart) => (_number, _begins) = ((ushort)(_number + apart), true);
 
             /// <summary>Lets the tone come until the open speaker plays it this
             /// loudly.</summary>
@@ -200,6 +209,26 @@ namespace PadForge.Tests
             rig.Hears(Tone.Loud);
             Until(() => rig.Last.Gone, "the speaker is still open");
             rig.Hears(Tone.Loud);
+        }
+
+        /// <summary>The connection dropped for a moment, and the other PC streams
+        /// anew. By chance its numbers begin a little behind the former ones. The
+        /// speaker is still open, and the sound is heard at once.</summary>
+        [Fact]
+        public void AnotherStream_IsHeardAtOnce()
+        {
+            using var rig = new Rig();
+            rig.Hears(Tone.Loud);
+            // What the decoder makes up in place of the missing sound fades away.
+            Until(() => rig.Last.Play() == 0, "it plays without any sound");
+            rig.Again(-20);
+            float loudest = 0;
+            for (int i = 0; i < 5; i++)
+            {
+                rig.Next();
+                loudest = Math.Max(loudest, rig.Last.Play());
+            }
+            Assert.InRange(loudest, 0.2f, 0.6f);
         }
 
         /// <summary>What a window plays is left out of what a linked PC gets of

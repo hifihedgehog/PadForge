@@ -54,6 +54,8 @@ namespace PadForge.Views
 
         /// <summary>Derives a layer's persisted mask from its display
         /// name: the name itself (whitespace-only falls back to "Shift"),
+        /// with an underscore for each character that a text keyed by masks
+        /// splits on (the key colors, the gyro activation and a Cycle queue),
         /// suffixed _2, _3... until it collides with nothing in
         /// <paramref name="reserved"/>. Split out of the OK handler so
         /// the Base reservation above is lockable by a test.</summary>
@@ -65,7 +67,7 @@ namespace PadForge.Views
             // function's entire purpose. A null set therefore fails fast
             // (NullReferenceException at the Contains) instead of
             // succeeding wrongly.
-            string baseMask = string.IsNullOrWhiteSpace(name) ? "Shift" : name;
+            string baseMask = string.IsNullOrWhiteSpace(name) ? "Shift" : string.Join("_", name.Split('|', '>', ',', '=', ';'));
             string mask = baseMask;
             int suffix = 2;
             while (reserved.Contains(mask))
@@ -298,8 +300,7 @@ namespace PadForge.Views
             // #119: include the activator's OWN layer in the cycle queue. A
             // Next/Previous pair walking one queue must each list the SAME set
             // of layers to share a cursor, and a queue can include the walker's
-            // own layer (Custom-jump excludes it, but Cycle is a queue, not a
-            // jump-to-other). Without this the own layer is unreachable and two
+            // own layer. Without this the own layer is unreachable and two
             // buttons can never hold an identical list.
             if (existing != null && !string.IsNullOrEmpty(existing.LayerMask)
                 && !cycleItems.Exists(o => string.Equals(o.LayerMask, existing.LayerMask, StringComparison.Ordinal)))
@@ -833,8 +834,8 @@ namespace PadForge.Views
             CycleBlock.Visibility = isCycle ? Visibility.Visible : Visibility.Collapsed;
 
             // Passive (No Button, #119) layers have no activator at all. They are
-            // reached only by a Cycle queue or a Custom jump, so hide every input
-            // row. Cycle hides the Kind selector (button-driven) and Delay (press-
+            // reached only by a Cycle queue or a macro's Switch Layer action, so
+            // hide every input row. Cycle hides the Kind selector (button-driven) and Delay (press-
             // to-step). The Postpone toggle only makes sense with an own input.
             InputRow.Visibility = isPassive ? Visibility.Collapsed : Visibility.Visible;
             // v9 host-layer condition: Passive has no input to gate.

@@ -526,7 +526,7 @@
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nefi 25:26</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder ya C# yokha yomwe imayendetsa mawu a sipikala ya DualSense kudzera pa Bluetooth. Yolembedwa ndi Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder ndi decoder ya Opus ya mawu a DualSense kudzera pa Bluetooth ndi ya mawu a Kusewera patali. Yolembedwa ndi Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DsBtHapticsDesc" xml:space="preserve"><value>Njira ya sipikala ya Bluetooth ya awalol: Opus framing ndi kalinganizidwe ka packet. Zikomo komanso kwa TechAntohere chifukwa cha zomwe anapeza ndi kuyesa.</value></data>
@@ -2415,6 +2415,7 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Chozindikira mawu cholankhulidwa chopanda intaneti chomwe chimamva mawu a voice macro. Ndi Alpha Cephei. Model imabwera mkati mwa PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kugwirizanitsa ma PC ndi kutumiza deta kwa Ulalo wakutali, ndi encryption ya Kusewera patali.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -2471,9 +2472,9 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="DjiPair_Added" xml:space="preserve"><value>Ma remote owonjezedwa</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Remote ya pa {0} yawonjezedwa.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge imawerenga ma remote mpaka 8 pa netiweki. Chotsani imodzi kuti muwonjezere ina.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Lumikizani kontrola ya PlayStation Move kapena Navigation ndi chingwe cha USB, kenako dinani Lumikizani. PadForge imalemba PC iyi mu kontrola, imasunga calibration ya kayendedwe ka Move, ndi kuilembetsa. Ikamaliza, chotsani chingwe cha kontrola ndipo dinani batani lake la PS kuti mulumikize pa Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Lumikizani kontrola ya PlayStation Move kapena Navigation ndi chingwe cha USB, kenako dinani Lumikizani. PadForge imalemba PC iyi mu kontrola, imasunga calibration ya kayendedwe ka Move, ndi kuilembetsa. Izi zikuchitika, kulumikizana kwa zipangizo za Bluetooth kumaduka kwa masekondi ochepa, ndipo mawu akhoza kuima kwa kanthawi. Ikamaliza, chotsani chingwe cha kontrola ndipo dinani batani lake la PS kuti mulumikize pa Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Palibe kontrola ya PlayStation Move kapena Navigation yomwe yapezeka pa USB. Ilumikizeni ndi chingwe cha USB ndipo yesaninso.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Lumikizani DualShock 3 ndi chingwe cha USB, kenako dinani Lumikizani. PadForge imalemba PC iyi mu kontrola ndi kuilembetsa. Ikamaliza, chotsani chingwe cha kontrola ndipo dinani batani la PS kuti mulumikize pa Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Lumikizani DualShock 3 ndi chingwe cha USB, kenako dinani Lumikizani. PadForge imalemba PC iyi mu kontrola ndi kuilembetsa. Izi zikuchitika, kulumikizana kwa zipangizo za Bluetooth kumaduka kwa masekondi ochepa, ndipo mawu akhoza kuima kwa kanthawi. Ikamaliza, chotsani chingwe cha kontrola ndipo dinani batani la PS kuti mulumikize pa Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Ikukhazikitsa kontrola. Isungeni yolumikizidwa ndi USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Yakonzeka. Chotsani chingwe cha kontrola ndipo dinani batani la PS. Idzaonekera pa mndandanda wa zipangizo zanu.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Palibe DualShock 3 yomwe yapezeka pa USB. Ilumikizeni ndi chingwe cha USB ndipo yesaninso.</value></data>
@@ -2484,6 +2485,7 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Kulumikiza sikunathe. Gawo limene lalephera lasonyezedwa pamwambapa.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows sinathe kuyikanso dalaivala yake ya Bluetooth, chifukwa chipangizo cha Bluetooth chomwe chachotsedwa chikadali chotsegulidwa ndi: {0}. Tsekani kapena yambitsaninso chilichonse, kenako yesaninso.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows sinathe kuyikanso dalaivala yake ya Bluetooth, chifukwa pulogalamu ina ikusungabe chotsegulidwa chipangizo cha Bluetooth chomwe chachotsedwa. Tsekani mapulogalamu omwe akuimba mawu kapena kugwiritsa ntchito Bluetooth, kenako yesaninso.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows sinayambitsenso Bluetooth, choncho kulumikiza sikunathe. Tsekani mapulogalamu ena omwe akugwiritsa ntchito Bluetooth, kenako dinaninso Lumikizani.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tsekani</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ma tag a NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Gwirani tag pa chowerengera ndipo ipatseni dzina. Imakhala batani lomwe mungapange mapu.</value></data>
@@ -4633,6 +4635,8 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva ndi kasitomala wa Model Context Protocol kumbuyo kwa kulumikizana kwa othandizira ndi PadForge.exe --mcp, yolembedwa ndi Model Context Protocol a Series of LF Projects, LLC. Zopereka zomwe zinapangidwa isanasamukire ku Apache 2.0, ndi khodi ya mcpdotnet yomwe inachokera, zili pansi pa MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ndi DependencyInjection.Abstractions, zomwe MCP C# SDK yamangidwapo, zolembedwa ndi Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Magwero a Kusewera patali</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Momwe Kusewera patali kumatumizira chithunzi ndi mawu, kumalandirira zolowetsa ndi kumalumikizirana, zowerengedwa kuchokera ku Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ndi nICEr yake (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ndi ZeroTier (MPL-2.0). Zolemba zokha, palibe khodi yomwe imatumizidwa.</value></data>
   <data name="Macro_ScriptValue" xml:space="preserve"><value>Mtengo wa sikiripiti</value></data>
   <data name="Macro_DeviceConnection" xml:space="preserve"><value>Kulumikizidwa kwa chipangizo</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Chaonjezedwa ndi {0}.</value></data>
@@ -5303,7 +5307,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Palibe yankho</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Palibe amene anayankha funso pa {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Dikirani kaye</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} yangokana kumene kulola PC iyi.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} siikulandira pempho latsopano kuchokera ku PC iyi pakadali pano.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Kusewera patali kwaimitsidwa kaye</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Kudzabwerera {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Zipangizo zinayi zikuonera</value></data>
@@ -5432,4 +5436,5 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Kontrola ya pakompyuta, mawu, poti</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Imaletsa zolowetsa zokhazo zomwe mwazipangira mapping kuti zisafike ku mapulogalamu ena. Zina zonse zimadutsa.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Netiweki iyi singathe kupanga kulumikizana kwachindunji (ikuoneka ngati hotspot ya foni kapena NAT ya kampani ya intaneti). Zikatero ulalo umadutsa pa seva yapakati, yomwe imawonjezera kuchedwa. VPN monga ZeroTier, kapena intaneti ya broadband ya kunyumba, ikhoza kupewa zimenezo.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Kuletsa {0}</value></data>
 </root>

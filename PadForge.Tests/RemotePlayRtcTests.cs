@@ -426,6 +426,43 @@ namespace PadForge.Tests
             Assert.False(ends.TryTake(out _, 50));
         }
 
+        /// <summary>A phone leaves the Wi-Fi in the middle of a session, and its
+        /// browser goes on from another address. The picture follows it there,
+        /// and what it says from there is heard.</summary>
+        [Fact]
+        public void ABrowserThatMoves_KeepsItsSession()
+        {
+            using var socket = Socket();
+            using var browser = new Browser(SrtpKeys.AeadAes128Gcm);
+            using var peer = RtcPeer.Make(socket, new DtlsIdentity(), browser.Offer);
+            var connected = new ManualResetEventSlim();
+            var wanted = new BlockingCollection<bool>();
+            peer.Connected = connected.Set;
+            using var sender = new MediaSender(peer, peer.Answer.Plan, new RateControl(20_000_000, 8_000_000));
+            peer.RtcpArrived = packet => sender.OnRtcp(packet);
+            sender.KeyFrameWanted = () => wanted.Add(true);
+            browser.Take(peer.Answer.Text);
+            browser.Shake();
+            Assert.True(connected.Wait(Soon));
+            sender.Start();
+
+            var plan = peer.Answer.Plan;
+            void Shows(byte seed)
+            {
+                byte[] unit = Enumerable.Range(0, 900).Select(i => (byte)(i % 250 + seed)).Prepend((byte)0x65).ToArray();
+                sender.SendVideo(new byte[] { 0, 0, 0, 1 }.Concat(unit).ToArray(), MediaClock.Now);
+                Assert.Equal(unit, browser.Packet(plan.Video)[(12 + plan.VideoExtensions.Length)..]);
+            }
+            Shows(2);
+            browser.Move();
+            // The answer to the second check says that the first one has been dealt with.
+            Assert.True(browser.Check(nominate: true));
+            Assert.True(browser.Check(nominate: true));
+            Shows(3);
+            browser.Say(Hex("81ce0002 00000001 01020304"));
+            Assert.True(Within(wanted));
+        }
+
         /// <summary>Stop on the PC reaches the browser at once, and nothing
         /// goes out after it.</summary>
         [Fact]
@@ -554,7 +591,7 @@ namespace PadForge.Tests
         /// packets both ways.</summary>
         internal sealed class Browser : IDisposable
         {
-            private readonly Socket _socket = new(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+            private volatile Socket _socket = Bound();
             private readonly DtlsIdentity _identity = new();
             private readonly int _profile;
             private readonly DtlsPipe _pipe;
@@ -575,9 +612,25 @@ namespace PadForge.Tests
             {
                 _profile = profile;
                 Fragment = fragment ?? RandomNumberGenerator.GetString("abcdef", 4);
-                _socket.Bind(new IPEndPoint(IPAddress.Loopback, 0));
                 _pipe = new DtlsPipe(d => _socket.SendTo(d, _host));
                 new Thread(Receive) { IsBackground = true, Name = "test browser" }.Start();
+            }
+
+            private static Socket Bound()
+            {
+                var socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+                socket.Bind(new IPEndPoint(IPAddress.Loopback, 0));
+                return socket;
+            }
+
+            /// <summary>Goes on from another address and hears nothing at the
+            /// old one. The PC learns of it with the next check.</summary>
+            internal void Move()
+            {
+                var old = _socket;
+                _socket = Bound();
+                new Thread(Receive) { IsBackground = true, Name = "test browser" }.Start();
+                old.Dispose();
             }
 
             internal void Take(string answer)
@@ -636,7 +689,7 @@ namespace PadForge.Tests
             {
                 var packet = Within(Media(payloadType));
                 int length = packet.Length - (_profile == SrtpKeys.AeadAes128Gcm ? 16 : 10);
-                var room = new byte[packet.Length + SrtpContext.Overhead];
+                var room = new byte[packet.Length + IRtpPath.Tail];
                 packet.CopyTo(room, 0);
                 _in.ProtectRtp(room, length);
                 return room[..length];
@@ -646,7 +699,7 @@ namespace PadForge.Tests
 
             internal void Say(byte[] rtcp)
             {
-                var b = new byte[rtcp.Length + SrtpContext.Overhead];
+                var b = new byte[rtcp.Length + IRtpPath.Tail];
                 rtcp.CopyTo(b, 0);
                 SendRaw(b[.._out.ProtectRtcp(b, rtcp.Length)]);
             }
@@ -666,11 +719,12 @@ namespace PadForge.Tests
             private void Receive()
             {
                 var b = new byte[2048];
+                var socket = _socket;
                 EndPoint from = new IPEndPoint(IPAddress.Loopback, 0);
                 while (!_closed.IsCancellationRequested)
                     try
                     {
-                        int n = _socket.ReceiveFrom(b, ref from);
+                        int n = socket.ReceiveFrom(b, ref from);
                         if (n == 0) continue;
                         if (b[0] < 4) _checks.Add(b[..n]);
                         else if (b[0] is >= 20 and <= 63) _pipe.Arrived(b.AsSpan(0, n));

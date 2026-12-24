@@ -646,9 +646,12 @@ namespace PadForge.Services
         /// <summary>As above for a named pad. The Navigation controller
         /// (PID_042F) takes the same ceremony as the DualShock 3 because it
         /// is a DS3 in a smaller shell: same 0xF2/0xF5 sixpair reports,
-        /// equally absent from its HID descriptor.</summary>
+        /// equally absent from its HID descriptor. With
+        /// <paramref name="automatic"/>, the bind a plugged-in pad gets on
+        /// its own, a pad Windows' own WinUSB did not take earlier in this
+        /// run is left alone. A Pair click tries it again.</summary>
         public static bool EnsureWinUsbBound(
-            Action<string> log, CancellationToken ct, string pidToken, string padLabel)
+            Action<string> log, CancellationToken ct, string pidToken, string padLabel, bool automatic = false)
         {
             if (OffLimitsForTest) return false;
             try
@@ -697,7 +700,7 @@ namespace PadForge.Services
                 // This PC refused the package earlier in this run, and
                 // nothing about that changes before PadForge restarts.
                 if (s_packageRefused)
-                    return BindInboxWinUsb(nodes, pidToken, padLabel, log, ct);
+                    return BindInboxWinUsb(nodes, padLabel, automatic, log);
 
                 string dir = ExtractDrivers();
                 string winusb = Path.Combine(dir, "WinUSB");
@@ -757,7 +760,7 @@ namespace PadForge.Services
                     {
                         log($"Windows refused PadForge's USB driver package on this PC; binding the {padLabel} "
                             + "to Windows' own WinUSB driver. The package is not offered again until PadForge restarts.");
-                        return BindInboxWinUsb(nodes, pidToken, padLabel, log, ct);
+                        return BindInboxWinUsb(nodes, padLabel, automatic, log);
                     }
                 }
 
@@ -818,54 +821,100 @@ namespace PadForge.Services
         /// the null driver empties the node's setup class, so a class driver
         /// list built from winusb.inf alone lists its models. A node that
         /// takes the null driver and not WinUSB is uninstalled, so it comes
-        /// back on its own driver.</para></summary>
+        /// back on its own driver.</para>
+        ///
+        /// <para>A cancel does not end it once it has begun. The waits are
+        /// short, and only their end tells whether the pad is held from the
+        /// auto-bind or not. <see cref="BindInboxPads"/> has the order, and
+        /// what the answer means with several pads plugged in.</para></summary>
         private static bool BindInboxWinUsb(List<(string InstanceId, string Service)> nodes,
-            string pidToken, string padLabel, Action<string> log, CancellationToken ct)
+            string padLabel, bool automatic, Action<string> log)
         {
             _lastWinUsbFailure = "driver-untrusted";
-            var ids = nodes.Select(n => n.InstanceId).ToList();
+            var service = nodes.ToDictionary(n => n.InstanceId, n => n.Service, StringComparer.OrdinalIgnoreCase);
+            var guid = new Guid(Ds3InterfaceGuid);
+            static bool OnWinUsb(string id)
+                => string.Equals(VendorUsbDriverInstaller.ServiceOf(id), "WINUSB", StringComparison.OrdinalIgnoreCase);
             PadForge.Engine.OwnDrops.Settle();
-            foreach (var n in nodes)
-            {
-                if (BindNodeToInboxWinUsb(n.InstanceId, n.Service, Ds3InterfaceGuid, log)) continue;
-                NoteInboxBind(ids, landed: false);
-                return false;
-            }
-            bool bound = WaitForWinUsbBind(pidToken, padLabel, log, ct);
-            if (!bound && !ct.IsCancellationRequested)
-            {
-                // On WinUSB with no interface: the value is written again and
-                // the pad's port cycled, the "disconnect and reconnect to the
-                // same port" step of Microsoft's procedure, so WinUSB reads it
-                // as it loads.
-                var now = ListSonyUsbNodes(pidToken);
-                if (now.Count > 0 && now.All(n => n.Service.Equals("WINUSB", StringComparison.OrdinalIgnoreCase)))
+            bool bound = BindInboxPads(nodes.Select(n => n.InstanceId).ToList(), automatic,
+                id => BindNodeToInboxWinUsb(id, service[id], Ds3InterfaceGuid, log),
+                id => OnWinUsb(id) && VendorUsbDriverInstaller.HasActiveInterface(id, guid),
+                id =>
                 {
-                    foreach (var n in now)
+                    // On WinUSB with no interface: the value is written again
+                    // and the pad's port cycled, the "disconnect and
+                    // reconnect to the same port" step of Microsoft's
+                    // procedure, so WinUSB reads it as it loads.
+                    if (!OnWinUsb(id) || !WriteInterfaceGuid(id, Ds3InterfaceGuid, out _)) return false;
+                    try { PnPDevice.GetDeviceByInstanceId(id, DeviceLocationFlags.Normal).ToUsbPnPDevice().CyclePort(); }
+                    catch (Exception ex) { log($"Could not cycle the port of {id}: {ex.Message}"); }
+                    return true;
+                },
+                ids =>
+                {
+                    // On WinUSB with no interface neither SDL nor PadForge can
+                    // read the pad, and the auto-bind never offers WINUSB a
+                    // bind, so it goes back to its own driver.
+                    foreach (string id in ids)
                     {
-                        if (!WriteInterfaceGuid(n.InstanceId, Ds3InterfaceGuid, out _)) continue;
-                        try { PnPDevice.GetDeviceByInstanceId(n.InstanceId, DeviceLocationFlags.Normal).ToUsbPnPDevice().CyclePort(); }
-                        catch (Exception ex) { log($"Could not cycle the port of {n.InstanceId}: {ex.Message}"); }
+                        log($"WinUSB bind did not land on the {padLabel} {id}.");
+                        if (!OnWinUsb(id)) continue;
+                        try { PnPDevice.GetDeviceByInstanceId(id, DeviceLocationFlags.Normal).Uninstall(out _); }
+                        catch (Exception ex) { log($"Could not return {id} to its own driver: {ex.Message}"); }
                     }
-                    bound = WaitForWinUsbBind(pidToken, padLabel, log, ct);
-                }
-            }
-            if (!bound && !HasActiveWinUsbInterface(pidToken.ToLowerInvariant()))
+                    try { Devcon.Refresh(); } catch { }
+                },
+                Thread.Sleep);
+            if (bound)
             {
-                // On WinUSB with no interface neither SDL nor PadForge can
-                // read the pad, and the auto-bind never offers WINUSB a bind,
-                // so the nodes go back to their own driver.
-                foreach (var n in ListSonyUsbNodes(pidToken)
-                    .Where(n => n.Service.Equals("WINUSB", StringComparison.OrdinalIgnoreCase)))
-                {
-                    try { PnPDevice.GetDeviceByInstanceId(n.InstanceId, DeviceLocationFlags.Normal).Uninstall(out _); }
-                    catch (Exception ex) { log($"Could not return {n.InstanceId} to its own driver: {ex.Message}"); }
-                }
-                try { Devcon.Refresh(); } catch { }
+                log($"{padLabel} bound to WinUSB.");
+                _lastWinUsbFailure = null;
             }
-            NoteInboxBind(ids, bound);
-            if (bound) _lastWinUsbFailure = null;
             return bound;
+        }
+
+        /// <summary><para>The bind to Windows' own WinUSB over the plugged-in
+        /// pads of one model. A pad that <paramref name="landed"/> says works
+        /// already is not touched, and with <paramref name="automatic"/> one
+        /// that failed earlier in this run is not either. Each other pad is
+        /// bound by itself, so one that does not take the driver keeps no
+        /// other from it.</para>
+        ///
+        /// <para>Only the pads that took the driver are waited for, up to
+        /// 5 seconds, since Windows takes a moment to bring the interface up.
+        /// Those still without it get <paramref name="cycle"/> and one more
+        /// wait. The rest go back to their own driver
+        /// (<paramref name="putBack"/>). Each pad that failed is held from
+        /// the auto-bind, and each that landed is released.</para>
+        ///
+        /// <para>True when a pad of the model works on WinUSB now, whichever
+        /// it is: that is the one the caller opens next.</para></summary>
+        internal static bool BindInboxPads(IReadOnlyList<string> ids, bool automatic, Func<string, bool> bindNode,
+            Func<string, bool> landed, Func<string, bool> cycle, Action<IReadOnlyList<string>> putBack, Action<int> sleep)
+        {
+            var working = ids.Where(landed).ToList();
+            var tried = ids.Where(id => !working.Contains(id) && !(automatic && InboxBindHeld(id))).ToList();
+            var taken = tried.Where(bindNode).ToList();
+            var late = Late(taken);
+            var cycled = late.Where(cycle).ToList();
+            late = late.Except(cycled).Concat(Late(cycled)).ToList();
+            if (late.Count > 0) putBack(late);
+            taken = taken.Except(late).ToList();
+            NoteInboxBind(taken, landed: true);
+            NoteInboxBind(tried.Except(taken), landed: false);
+            return working.Count + taken.Count > 0;
+
+            // The pads that are still not up when the wait ends.
+            List<string> Late(List<string> pads)
+            {
+                for (int i = 0; i < 20; i++)
+                {
+                    pads = pads.Where(id => !landed(id)).ToList();
+                    if (pads.Count == 0) break;
+                    sleep(250);
+                }
+                return pads;
+            }
         }
 
         /// <summary>Puts one node on Windows' own WinUSB driver: the
@@ -1946,6 +1995,11 @@ namespace PadForge.Services
         /// reboot. Returns false when nothing was restarted. Called under
         /// _cycleLock.</para>
         ///
+        /// <para>PadForge's exit waits for it (<see cref="RepairGate"/>), and
+        /// none begins once PadForge is closing: Windows keeps a radio that
+        /// was left disabled off over a restart, and one that was removed
+        /// away until something scans for hardware.</para>
+        ///
         /// <para>A USB radio gets CyclePort (IOCTL_USB_HUB_CYCLE_PORT), and
         /// when the hub refuses it, a disable and enable of the radio's node.
         /// That fallback is real hardware behavior: on a MediaTek MT7925 the
@@ -1962,6 +2016,25 @@ namespace PadForge.Services
         /// device open. The callers check for that once the radio is back
         /// (<see cref="ReloadEnumerator"/>).</para></summary>
         private static bool RestartRadioStack(PnPDevice radio, Action<string> log, string portCycleDone)
+            => RestartRadio(s_repairs, () => RestartRadioNow(radio, log, portCycleDone), log);
+
+        /// <summary>One radio restart inside a stretch of
+        /// <paramref name="gate"/>. False, with none made, once PadForge is
+        /// closing.</summary>
+        internal static bool RestartRadio(RepairGate gate, Func<bool> restart, Action<string> log)
+        {
+            if (!gate.Enter())
+            {
+                log("PadForge is closing, so it does not restart the Bluetooth radio.");
+                return false;
+            }
+            try { return restart(); }
+            finally { gate.Leave(); }
+        }
+
+        /// <summary>The restart itself. Only <see cref="RestartRadioStack"/>
+        /// calls it.</summary>
+        private static bool RestartRadioNow(PnPDevice radio, Action<string> log, string portCycleDone)
         {
             RadioTransport transport = ClassifyRadioTransport(radio);
             if (ChooseRadioRestart(transport) == RadioRestart.RebuildStack)
@@ -1994,10 +2067,14 @@ namespace PadForge.Services
 
         /// <summary>Reboot-free radio re-enumeration, the restart its
         /// transport takes (<see cref="RestartRadioStack"/>), then a wait for
-        /// the radio to answer again.</summary>
-        public static void CycleBluetoothRadio(Action<string> log)
+        /// the radio to answer again. False when no restart was made: Windows
+        /// refused it, it failed, there is no radio, or PadForge is closing.
+        /// True when it was, a radio that is slow to come back
+        /// included.</summary>
+        public static bool CycleBluetoothRadio(Action<string> log)
         {
-            if (OffLimitsForTest) return;
+            if (OffLimitsForTest) return false;
+            bool restarted = false;
             try
             {
                 lock (_cycleLock)
@@ -2005,12 +2082,12 @@ namespace PadForge.Services
                     if (!Devcon.FindByInterfaceGuid(RadioInterface, out PnPDevice radio))
                     {
                         log("No Bluetooth radio to cycle.");
-                        return;
+                        return false;
                     }
                     // Every Bluetooth device drops for seconds: the connection
                     // overlays wait for them to settle (#600 item 42).
                     PadForge.Engine.OwnDrops.Settle();
-                    RestartRadioStack(radio, log, "Bluetooth radio re-enumerated.");
+                    restarted = RestartRadioStack(radio, log, "Bluetooth radio re-enumerated.");
                 }
             }
             catch (Exception ex) { log("Radio cycle failed: " + ex.Message); }
@@ -2045,6 +2122,7 @@ namespace PadForge.Services
                 // no classic Bluetooth device can appear.
                 ReloadEnumeratorAfterRestart(log);
             }
+            return restarted;
         }
 
         /// <summary>Waits for a Bluetooth radio handle to be obtainable. This
@@ -2505,7 +2583,9 @@ namespace PadForge.Services
         /// PSM filter and the profile driver reload on the new binaries. The
         /// install call forces the INF (DIIRFLAG_FORCE_INF), so matching
         /// devices take the package without waiting for a rank decision. A
-        /// failure is logged and the machine keeps the driver it had.</summary>
+        /// failure is logged and the machine keeps the driver it had. When
+        /// Windows refuses the radio restart, the older driver stays in memory
+        /// until the next one, and the log says so.</summary>
         private static void UpgradeInstalledDriversIfOlder(Action<string> log)
         {
             try
@@ -2527,18 +2607,27 @@ namespace PadForge.Services
                 InstallInf(Path.Combine(dir, "BthPS3PSM", "BthPS3PSM.inf"), log);
                 InstallInf(inf, log);
                 InstallInf(Path.Combine(dir, "BthPS3", "BthPS3_PDO_NULL_Device.inf"), log);
-                CycleBluetoothRadio(log);
+                bool restarted = CycleBluetoothRadio(log);
                 EnsureConsumerParams();
-                Version now = InstalledBthPs3Version();
-                string nowText = now?.ToString() ?? "unknown";
-                log(now != null && now >= bundled
-                    ? $"PlayStation Bluetooth drivers are now {now}."
-                    : $"PlayStation Bluetooth drivers still report {nowText}. A restart may finish the update.");
+                log(UpgradeResult(InstalledBthPs3Version(), bundled, restarted));
             }
             catch (Exception ex)
             {
                 log("Could not update the PlayStation Bluetooth drivers: " + ex.Message);
             }
+        }
+
+        /// <summary>The upgrade's last line. <paramref name="now"/> is read
+        /// from the driver's file, so it says nothing of what is loaded until
+        /// the radio has restarted.</summary>
+        internal static string UpgradeResult(Version now, Version bundled, bool restarted)
+        {
+            string nowText = now?.ToString() ?? "unknown";
+            if (now == null || now < bundled)
+                return $"PlayStation Bluetooth drivers still report {nowText}. A restart may finish the update.";
+            return restarted
+                ? $"PlayStation Bluetooth drivers are now {nowText}."
+                : $"PlayStation Bluetooth drivers {nowText} are installed and load at the next Bluetooth restart.";
         }
 
         private static void InstallInf(string infPath, Action<string> log)

@@ -8,6 +8,7 @@ namespace PadForge.Common.Input.Peripherals
     /// The Razer Charging Pad Chroma (0F26), lit as OpenRGB's RazerController
     /// lights it (#557), on the consumer collection of interface 0
     /// (RazerControllerDetect.cpp:465, read into <see cref="RazerHidTable"/>).
+    /// Line numbers of OpenRGB are those of 252dbed4.
     ///
     /// <para>Why a family of the shared worker. The pad takes the 90-byte
     /// report the Razer worker speaks, but both references switch it into
@@ -24,8 +25,8 @@ namespace PadForge.Common.Input.Peripherals
     ///
     /// <para>The device mode. OpenRGB switches the pad into device mode 03,
     /// software, as soon as it opens it: 00/04 [03 00] at size 2 under the
-    /// product's transaction ID 1F (RazerController.cpp:68-77, 832-840 and
-    /// 1572-1576, RazerDevices.cpp:9590-9609). openrazer sends the same mode
+    /// product's transaction ID 1F (RazerController.cpp:68-77, 833-841 and
+    /// 1575-1579, RazerDevices.cpp:9619-9638). openrazer sends the same mode
     /// before each frame, "Must be in driver mode for custom effects"
     /// (razeraccessory_driver.c:1138-1145), under 3F
     /// (razeraccessory_driver.c:112-121). A session sends it once, before
@@ -34,17 +35,17 @@ namespace PadForge.Common.Input.Peripherals
     /// <para>A picture is OpenRGB's Direct mode on an extended matrix
     /// product: the one row of ten colors, 0F/03 [00 00 00 00 09 RGB...] at
     /// size 35, then the custom frame effect 0F/02 [00 00 08] at size 0C,
-    /// 1 ms before each (SetLEDs, RazerController.cpp:207-258, 793-810,
-    /// 931-940 and 1735-1750). openrazer frames the pad's row the same way
+    /// 1 ms before each (SetLEDs, RazerController.cpp:207-258, 794-811,
+    /// 932-941 and 1738-1753). openrazer frames the pad's row the same way
     /// under 1F (razeraccessory_driver.c:1138-1145). The ten lights are the
-    /// LED strip zone (RazerDevices.cpp:9574-9609).</para>
+    /// LED strip zone (RazerDevices.cpp:9603-9638).</para>
     ///
     /// <para>The hand-back is openrazer's: device mode 00, normal, "Must be
     /// in normal mode for hardware effects" (razeraccessory_driver.c:704-707),
     /// 00/04 [00 00] under 3F (lines 112-121, razerchromacommon.c:25-37). The
     /// pad then shows the effect it holds of its own. OpenRGB never sends
     /// it: it leaves the pad in software mode. The frames and the effect
-    /// report store nothing (storage byte 00, RazerController.cpp:931-940).</para>
+    /// report store nothing (storage byte 00, RazerController.cpp:932-941).</para>
     ///
     /// <para>The pad is Razer's, so the linker's Razer row reaches it and
     /// closes its path while Synapse runs
@@ -104,7 +105,7 @@ namespace PadForge.Common.Input.Peripherals
             };
         }
 
-        /// <summary>razer_create_device_mode_report (RazerController.cpp:832-840).</summary>
+        /// <summary>razer_create_device_mode_report (RazerController.cpp:833-841).</summary>
         internal static byte[] DeviceMode(byte transaction, byte mode)
             => RazerDirectProtocol.Report(transaction, 0x00, 0x04, 2, stackalloc byte[] { mode, 0x00 });
 

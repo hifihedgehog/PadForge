@@ -1472,7 +1472,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>ການປະສົມສຽງຂ້າມຊ່ອງຈາກສະເຕຣິໂອເປັນແບບສອງຫູ ຂອງ Bauer ສຳລັບເອົາພຸດຫູຟັງ.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>ຕົວເຂົ້າລະຫັດ Opus ທີ່ຂຽນດ້ວຍ C# ລ້ວນ ເຊິ່ງສົ່ງສຽງລຳໂພງຂອງ DualSense ຜ່ານ Bluetooth. ໂດຍ Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>ຕົວເຂົ້າລະຫັດ ແລະ ຖອດລະຫັດ Opus ສຳລັບສຽງຂອງ DualSense ຜ່ານ Bluetooth ແລະ ສຳລັບສຽງຂອງການຫຼິ້ນທາງໄກ. ໂດຍ Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>ແຫຼ່ງອ້າງອີງເປົ້າເລັງ ແລະ ແວ່ນຂະຫຍາຍ</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>ກາກບາດ ແລະ ຈຸດຂອງມັນຈາກ CSGOCrosshair ຂອງ Skarbo (ບໍ່ໄດ້ເຜີຍແຜ່ໃບອະນຸຍາດ), ຮູບແບບວົງມົນ, ຮູບພາບ ແລະ ເສັ້ນຂອບຈາກ Crosshair-Overlay (MIT) ແລະ ໂໝດເລນ ແລະ ການຊູມເຕັມໜ້າຈໍຂອງແວ່ນຂະຫຍາຍຈາກ Windows-classic-samples ຂອງ Microsoft (MIT) ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4452,7 +4452,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>ຕົວຮັບຮູ້ສຽງເວົ້າແບບອອບລາຍທີ່ຟັງວະລີຂອງມາໂຄຣສຽງເວົ້າ. ໂດຍ Alpha Cephei. ໂມເດລມາພ້ອມຢູ່ໃນ PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>ການເຂົ້າລະຫັດສຳລັບການຈັບຄູ່ ແລະ ການຮັບສົ່ງຂໍ້ມູນຂອງການເຊື່ອມຕໍ່ທາງໄກ (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>ການຈັບຄູ່ ແລະ ການຮັບສົ່ງຂໍ້ມູນຂອງການເຊື່ອມຕໍ່ທາງໄກ, ແລະ ການເຂົ້າລະຫັດຂອງການຫຼິ້ນທາງໄກ.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>ໄດຣເວີໂປຣໄຟລ໌ Bluetooth ແລະ ໄດຣເວີກັ່ນຕອງ PSM ທີ່ມາພ້ອມ ໂດຍ nefarius ເຊິ່ງໃຫ້ DualShock 3 ເຊື່ອມຕໍ່ຜ່ານວິທະຍຸທີ່ໃຊ້ຮ່ວມກັນ. ຕິດຕັ້ງໃນແອັບຕອນຈັບຄູ່.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4495,6 +4495,8 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_McpSdkDesc" xml:space="preserve"><value>ເຊີບເວີ ແລະ ໄຄລເອັນ Model Context Protocol ທີ່ຢູ່ເບື້ອງຫຼັງການເຊື່ອມຕໍ່ຜູ້ຊ່ວຍ ແລະ PadForge.exe --mcp, ໂດຍ Model Context Protocol a Series of LF Projects, LLC. ການປະກອບສ່ວນທີ່ເຮັດກ່ອນມັນຍ້າຍໄປໃຊ້ Apache 2.0 ແລະ ໂຄດ mcpdotnet ທີ່ມັນພັດທະນາມາຈາກ ຢູ່ພາຍໃຕ້ MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ແລະ DependencyInjection.Abstractions, ເຊິ່ງ MCP C# SDK ສ້າງຂຶ້ນເທິງມັນ, ໂດຍ Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>ເອກະສານອ້າງອີງການຫຼິ້ນທາງໄກ</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>ວິທີທີ່ການຫຼິ້ນທາງໄກສົ່ງພາບ ແລະ ສຽງ, ຮັບການປ້ອນຂໍ້ມູນ ແລະ ເຊື່ອມຕໍ່ ອ້າງອີງຈາກ Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ແລະ nICEr ຂອງມັນ (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ແລະ ZeroTier (MPL-2.0). ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>ແຫຼ່ງອ້າງອີງ RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>ໂອເວີເລທີ່ສະແດງຜ່ານ RivaTuner Statistics Server ຂຽນຕາມໂຄງສ້າງຂອງ RTSSSharedMemory.h ຈາກ RivaTuner SDK (ບໍ່ໄດ້ເຜີຍແຜ່ໃບອະນຸຍາດ) ຄືກັບທີ່ CapFrameX (MIT) ແລະ RTSSSharedMemoryNET (LGPL-3.0) ຂຽນມັນ ແລະ ຄືກັບທີ່ Handheld Companion ແລະ steam-deck-tools (CC BY-NC-SA 4.0) ໃຊ້ມັນ. ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>ແຫຼ່ງອ້າງອີງຜູ້ລົງລາຍເຊັນໂປຣແກຣມ</value></data>
@@ -4565,9 +4567,9 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>ເພີ່ມຣີໂມດທີ່ {0} ແລ້ວ.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>ໃສ່ທີ່ຢູ່ IPv4 ເຊັ່ນ 192.168.1.20, ພ້ອມພອດຫຼັງເຄື່ອງໝາຍຈ້ຳສອງເມັດ ເມື່ອພອດບໍ່ແມ່ນ 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge ອ່ານຣີໂມດຜ່ານເຄືອຂ່າຍໄດ້ສູງສຸດ 8 ຕົວ. ເອົາອອກໜຶ່ງຕົວເພື່ອເພີ່ມຕົວອື່ນ.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>ເຊື່ອມຕໍ່ຕົວຄວບຄຸມ PlayStation Move ຫຼື Navigation ດ້ວຍສາຍ USB, ແລ້ວຄລິກ ຈັບຄູ່. PadForge ຈະຂຽນ PC ນີ້ລົງໃນຕົວຄວບຄຸມ, ບັນທຶກການປັບທຽບການເຄື່ອນໄຫວຂອງ Move, ແລະ ລົງທະບຽນມັນ. ເມື່ອສຳເລັດ, ຖອດສາຍຕົວຄວບຄຸມ ແລ້ວກົດປຸ່ມ PS ຂອງມັນເພື່ອເຊື່ອມຕໍ່ຜ່ານ Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>ເຊື່ອມຕໍ່ຕົວຄວບຄຸມ PlayStation Move ຫຼື Navigation ດ້ວຍສາຍ USB, ແລ້ວຄລິກ ຈັບຄູ່. PadForge ຈະຂຽນ PC ນີ້ລົງໃນຕົວຄວບຄຸມ, ບັນທຶກການປັບທຽບການເຄື່ອນໄຫວຂອງ Move, ແລະ ລົງທະບຽນມັນ. ໃນລະຫວ່າງນັ້ນ, ອຸປະກອນ Bluetooth ຈະຕັດການເຊື່ອມຕໍ່ສອງສາມວິນາທີ, ແລະ ສຽງອາດຢຸດໄປຊົ່ວຄາວ. ເມື່ອສຳເລັດ, ຖອດສາຍຕົວຄວບຄຸມ ແລ້ວກົດປຸ່ມ PS ຂອງມັນເພື່ອເຊື່ອມຕໍ່ຜ່ານ Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>ບໍ່ພົບຕົວຄວບຄຸມ PlayStation Move ຫຼື Navigation ທາງ USB. ເຊື່ອມຕໍ່ມັນດ້ວຍສາຍ USB ແລ້ວລອງໃໝ່.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>ເຊື່ອມຕໍ່ DualShock 3 ດ້ວຍສາຍ USB, ແລ້ວຄລິກ ຈັບຄູ່. PadForge ຈະຂຽນ PC ນີ້ລົງໃນຕົວຄວບຄຸມ ແລະ ລົງທະບຽນມັນ. ເມື່ອສຳເລັດ, ຖອດສາຍຕົວຄວບຄຸມ ແລ້ວກົດປຸ່ມ PS ເພື່ອເຊື່ອມຕໍ່ຜ່ານ Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>ເຊື່ອມຕໍ່ DualShock 3 ດ້ວຍສາຍ USB, ແລ້ວຄລິກ ຈັບຄູ່. PadForge ຈະຂຽນ PC ນີ້ລົງໃນຕົວຄວບຄຸມ ແລະ ລົງທະບຽນມັນ. ໃນລະຫວ່າງນັ້ນ, ອຸປະກອນ Bluetooth ຈະຕັດການເຊື່ອມຕໍ່ສອງສາມວິນາທີ, ແລະ ສຽງອາດຢຸດໄປຊົ່ວຄາວ. ເມື່ອສຳເລັດ, ຖອດສາຍຕົວຄວບຄຸມ ແລ້ວກົດປຸ່ມ PS ເພື່ອເຊື່ອມຕໍ່ຜ່ານ Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>ກຳລັງຕັ້ງຄ່າຕົວຄວບຄຸມ. ໃຫ້ມັນເຊື່ອມຕໍ່ທາງ USB ໄວ້.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>ພ້ອມແລ້ວ. ຖອດສາຍຕົວຄວບຄຸມ ແລ້ວກົດປຸ່ມ PS. ມັນຈະປາກົດໃນລາຍການອຸປະກອນຂອງທ່ານ.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>ບໍ່ພົບ DualShock 3 ທາງ USB. ເຊື່ອມຕໍ່ມັນດ້ວຍສາຍ USB ແລ້ວລອງໃໝ່.</value></data>
@@ -4578,6 +4580,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ການຈັບຄູ່ບໍ່ສຳເລັດ. ຂັ້ນຕອນທີ່ລົ້ມເຫຼວສະແດງຢູ່ດ້ານເທິງ.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ບໍ່ສາມາດໂຫຼດໄດຣເວີ Bluetooth ຂອງມັນຄືນໃໝ່ໄດ້, ເພາະອຸປະກອນ Bluetooth ທີ່ຖືກຖອດອອກແລ້ວຍັງຖືກເປີດຄ້າງໄວ້ໂດຍ: {0}. ປິດ ຫຼື ເລີ່ມແຕ່ລະອັນໃໝ່, ແລ້ວລອງໃໝ່.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ບໍ່ສາມາດໂຫຼດໄດຣເວີ Bluetooth ຂອງມັນຄືນໃໝ່ໄດ້, ເພາະມີໂປຣແກຣມໜຶ່ງຍັງເປີດອຸປະກອນ Bluetooth ທີ່ຖືກຖອດອອກແລ້ວຄ້າງໄວ້. ປິດໂປຣແກຣມທີ່ຫຼິ້ນສຽງ ຫຼື ໃຊ້ Bluetooth, ແລ້ວລອງໃໝ່.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ບໍ່ໄດ້ເລີ່ມ Bluetooth ຄືນໃໝ່, ການຈັບຄູ່ຈຶ່ງຍັງບໍ່ສຳເລັດ. ປິດໂປຣແກຣມອື່ນທີ່ໃຊ້ Bluetooth, ແລ້ວຄລິກ ຈັບຄູ່ ອີກຄັ້ງ.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>ປິດ</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>ແທັກ NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>ແຕະແທັກໃສ່ເຄື່ອງອ່ານ ແລະ ຕັ້ງຊື່ມັນ. ມັນຈະກາຍເປັນປຸ່ມທີ່ທ່ານແມັບໄດ້.</value></data>
@@ -6483,6 +6486,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>ແຖບໄຟ {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>ເປີດໂປຣແກຣມ</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>ຂອບເຂດ {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>ບລັອກ {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>ໂປຣໄຟລ໌ທີ່ນຳເຂົ້າ</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>ມາໂຄຣທີ່ນຳເຂົ້າ</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>ພຣີເຊັດ {0}</value></data>
@@ -7121,7 +7125,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>ບໍ່ມີຄຳຕອບ</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>ບໍ່ມີໃຜຕອບຄຳຖາມໃນ {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ຍັງບໍ່ທັນໄດ້</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ບໍ່ໄດ້ອະນຸຍາດໃຫ້ PC ນີ້ເມື່ອບໍ່ດົນມານີ້.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ຍັງບໍ່ຮັບຄຳຂໍໃໝ່ຈາກ PC ນີ້ເທື່ອ.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>ການຫຼິ້ນທາງໄກຢຸດຊົ່ວຄາວຢູ່</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>ມັນຈະກັບມາ {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>ມີສີ່ອຸປະກອນກຳລັງເບິ່ງຢູ່</value></data>

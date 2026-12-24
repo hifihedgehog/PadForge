@@ -1081,6 +1081,42 @@ namespace PadForge.Tests
             Assert.Equal(changes, rig.Changes);
         }
 
+        /// <summary>The user puts an older PadForge.xml back and reloads it. It has
+        /// a browser and a linked PC that watch now under the IDs they had then.
+        /// The list's word counts for them all the same, at once and at the switch
+        /// in the list, and so it does for a card that waits.</summary>
+        [Fact]
+        public void AnOlderList_CountsForADeviceItKnowsByAnotherId()
+        {
+            var rig = new Rig();
+            string[] keys = { WebSecrets.New(), WebSecrets.New() };
+            var lines = keys.Select((key, i) => rig.Ask(key, from: "192.168.1." + (100 + i))).ToList();
+            lines.Add(rig.Sessions.Ask(new RemotePlayAsk("Living Room", "Living Room", Peer: "AB12", Viewer: "tv")));
+            foreach (var entry in rig.Sessions.Entries) Assert.True(rig.Sessions.Answer(entry.Id, allow: true, remember: false, input: true));
+            var card = rig.Ask(rig.Key);
+            var pictures = lines.Select(line =>
+            {
+                var picture = new Stream();
+                Assert.True(rig.Sessions.Show(line, picture));
+                Assert.True(News(line).Input);
+                return picture;
+            }).ToArray();
+
+            var data = rig.Store.Save();
+            for (int i = 0; i < 3; i++) data[i].Id = "older" + i;
+            data[0].Permission = RemotePlayPermission.Never;
+            rig.Store.Load(data.Append(new RemotePlayDeviceData { Id = "older3", KeyHash = WebSecrets.Hash(rig.Key), Permission = RemotePlayPermission.Never }).ToArray());
+
+            Ended(lines[0], RemotePlayEnd.Blocked);
+            Ended(card, RemotePlayEnd.Blocked);
+            Assert.Equal(new[] { ("older1", true), ("older2", true) }, rig.Sessions.Entries.Select(e => (e.DeviceId, e.Input)));
+            Assert.Equal((true, true), (pictures[1].Input.On, pictures[2].Input.On));
+            rig.Sessions.SetInput("older1", false);
+            rig.Sessions.SetPermission("older2", RemotePlayPermission.Never);
+            Assert.Equal((false, false), (pictures[1].Input.On, News(lines[1]).Input));
+            Ended(lines[2], RemotePlayEnd.Blocked);
+        }
+
         /// <summary>A page that is left while its card waits is a page nobody
         /// looks at when the user allows it. Its picture rests from the start,
         /// and goes on when the page is seen again. The next page has not been

@@ -98,7 +98,9 @@ namespace PadForge.Tests
             public readonly List<string> Log = new();
 
             public string PeerFingerprint => Other.Name;
-            public byte[] DataKey => [.. wire.Key];
+            /// <summary>Runs when the key of a stream is taken, once.</summary>
+            public Action KeyTaken;
+            public byte[] DataKey { get { Interlocked.Exchange(ref KeyTaken, null)?.Invoke(); return [.. wire.Key]; } }
             public bool IsDirect { get; set; } = true;
             public long Now => wire.Clock.Now.Ticks;
             public TimeProvider Timers { get; set; } = wire.Clock;
@@ -1051,6 +1053,7 @@ namespace PadForge.Tests
                     () => { foreach (var talk in talks) talk.End(); },
                     () => { foreach (var talk in begun) talk.End(); });
                 Assert.True(SpinWait.SpinUntil(() => a.AllClosed && b.AllClosed, 5000));
+                Assert.Equal((0, 0), (a.Wrong, b.Wrong));
             }));
             await work.WaitAsync(TimeSpan.FromSeconds(60));
         }
@@ -1058,6 +1061,7 @@ namespace PadForge.Tests
         private sealed class Threaded : ILinkHost
         {
             private readonly Dictionary<LinkTalk, int> _closed = new();
+            private int _wrong;
             public Threaded Other;
             public readonly LinkTalks Talks;
             public Action<LinkTalk> Opened;
@@ -1078,12 +1082,14 @@ namespace PadForge.Tests
             public LinkTalk Watch(LinkTalk talk)
             {
                 lock (_closed) _closed.Add(talk, 0);
-                talk.Closed = _ => { lock (_closed) Assert.Equal(1, ++_closed[talk]); };
+                talk.Closed = _ => { lock (_closed) if (++_closed[talk] != 1) _wrong++; };
                 return talk;
             }
 
             public LinkTalk[] Watched { get { lock (_closed) return [.. _closed.Keys]; } }
-            public void Said(LinkTalk talk) { lock (_closed) Assert.Equal(0, _closed[talk]); }
+            public void Said(LinkTalk talk) { lock (_closed) if (_closed[talk] != 0) _wrong++; }
+            /// <summary>Second ends, and what came after an end. A talk catches what its handlers throw, so they are counted.</summary>
+            public int Wrong { get { lock (_closed) return _wrong; } }
             public bool AllClosed { get { lock (_closed) return _closed.Values.All(c => c == 1); } }
         }
 
@@ -1395,6 +1401,24 @@ namespace PadForge.Tests
             Assert.Equal(4, watcher.States.Count);                     // no word after it was let go
         }
 
+        /// <summary>The user of the other PC says yes after half a minute, and the program looks at the request while the stream is being
+        /// opened. That request has its answer, so it is not made again.</summary>
+        [Fact]
+        public void AnAnswerAfterALongTime_IsNoLostRequest()
+        {
+            var (wire, watcher, screen) = Both();
+            screen.Instead = _ => "{\"type\":\"waiting\",\"seconds\":60}";
+            wire.Turn(30);
+            bool looked = false;
+            wire.A.KeyTaken = () => { watcher.Watch.Tick(wire.A.Now); looked = true; };
+            screen.Allow();
+            wire.Turn(3);
+            Assert.True(looked);
+            Assert.Single(screen.Asks);
+            Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
+            Assert.DoesNotContain(LinkWatchState.Interrupted, watcher.Names);
+        }
+
         /// <summary>A no is a no. The reason is the other PC's word, whichever it is.</summary>
         [Theory]
         [InlineData("{\"type\":\"ended\",\"why\":\"refused\",\"seconds\":60}", "refused", 60)]
@@ -1521,6 +1545,70 @@ namespace PadForge.Tests
             Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
             Assert.Equal(["ask", "Lost", "ask"], screen.Heard.Select(h => h[0] == '{' ? Type(h) : h));
             Assert.Equal(1, screen.Running);
+        }
+
+        /// <summary>The direct way breaks and a relay carries the link on, so no request runs. The window closes now. The other PC hears that over the
+        /// relay, with the token of the session it means, and nobody there is asked anything.</summary>
+        [Fact]
+        public void AnEndBetweenTwoRequests_ReachesTheOtherPc()
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(5);
+            wire.A.IsDirect = wire.B.IsDirect = false;
+            wire.Turn(6);
+            Assert.Equal((LinkWatchState.Searching, null, 0), (watcher.Watch.State, watcher.Watch.Input, wire.A.Taken));
+            Assert.Equal("Lost", screen.Heard[^1]);
+            int heard = screen.Heard.Count;
+            watcher.Watch.Dispose();
+            watcher.Watch.Dispose();
+            wire.Turn(1);
+            Assert.Equal(["""{"type":"leave","resume":"token 1"}""", "Ended"], screen.Heard.Skip(heard));
+            Assert.Single(screen.Asks);
+            Assert.Equal((0, 0), (wire.A.Kept, wire.B.Kept));
+        }
+
+        /// <summary>The window closes four seconds earlier, while the next request is on its way and nothing gets through. Once the relay carries
+        /// the link, the other PC hears the end and not the request, which it could only refuse.</summary>
+        [Fact]
+        public void AnEndWhileItAsksAnew_ReachesTheOtherPc()
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(5);
+            wire.LosesStream = _ => true;
+            wire.LosesTalk = (_, _) => true;
+            wire.Turn(3);
+            Assert.Equal((LinkWatchState.Interrupted, 1), (watcher.Watch.State, wire.A.Taken));
+            watcher.Watch.Dispose();
+            wire.Turn(3);
+            wire.A.IsDirect = wire.B.IsDirect = false;
+            wire.LosesTalk = (_, _) => false;
+            wire.Turn(2);
+            Assert.Equal(["ask", "Lost", "leave", "Ended"], screen.Heard.Select(h => h[0] == '{' ? Type(h) : h));
+            Assert.Equal("token 1", JsonDocument.Parse(screen.Heard[2]).RootElement.GetProperty("resume").GetString());
+            Assert.Equal((0, 0, 0), (wire.A.Taken, wire.A.Kept, wire.B.Kept));
+        }
+
+        /// <summary>A watch that nobody has answered, that is over, or whose PC is not linked has nothing to leave.</summary>
+        [Theory]
+        [InlineData("not asked")]
+        [InlineData("ended")]
+        [InlineData("unlinked")]
+        [InlineData("old")]
+        public void AnEndWithNothingToLeave_SaysNothing(string how)
+        {
+            var wire = new Wire();
+            wire.A.IsDirect = how != "not asked";
+            var screen = new Screen(wire, wire.B);
+            var watcher = new Watcher(wire, wire.A);
+            wire.Turn(5);
+            if (how == "ended") screen.Talk.End("{\"type\":\"ended\",\"why\":\"stopped\"}");
+            else if (how != "not asked") wire.A.IsDirect = wire.B.IsDirect = false;
+            wire.Turn(6);
+            (watcher.Linked, watcher.Knows) = (how != "unlinked", how != "old");
+            int heard = screen.Heard.Count;
+            watcher.Watch.Dispose();
+            wire.Turn(1);
+            Assert.Equal(heard, screen.Heard.Count);
         }
 
         /// <summary>A connection that drops takes the talk along at once. The new one is used as soon as it is there.</summary>
@@ -1725,6 +1813,47 @@ namespace PadForge.Tests
             Assert.Empty(screen.Heard);
             Assert.Empty(wire.Talk);
             Assert.Equal((0, 0), (wire.A.Taken, wire.A.Attached));
+        }
+
+        /// <summary>The connection drops when the talk is open and the request is not said yet. The next look finds that out, and it
+        /// asks again over the next connection.</summary>
+        [Fact]
+        public async Task ADropJustBeforeItAsks_IsNoticedAtOnce()
+        {
+            var wire = new Wire();
+            var screen = new Screen(wire, wire.B);
+            var watcher = new Watcher(wire, wire.A, linked: false);
+            object gate = typeof(LinkWatch).GetField("_gate", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(watcher.Watch);
+            Task drops = null;
+            watcher.Watch.Ask = () =>
+            {
+                // Holds what the request is written under, until the talk is open.
+                var held = new ManualResetEventSlim();
+                drops ??= Task.Run(() =>
+                {
+                    lock (gate)
+                    {
+                        held.Set();
+                        var talks = (IDictionary)typeof(LinkTalks).GetField("_talks", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(wire.A.Talks);
+                        Assert.True(SpinWait.SpinUntil(() => { lock (wire.A.Talks.Gate) return talks.Values.Cast<LinkTalk>().Any(t => t.Closed != null); }, 30_000));
+                        wire.Drop();
+                        wire.Turn(0);                                  // the talk says that it is closed
+                    }
+                });
+                if (screen.Asks.Count == 0 && !drops.IsCompleted) held.Wait();
+                return new JsonObject();
+            };
+            watcher.Linked = true;
+            wire.Turn(0.2);                                            // its next look
+            await drops;
+            watcher.Linked = false;
+            wire.Turn(0.5);
+            Assert.Equal(LinkWatchState.Unlinked, watcher.Watch.State);
+            wire.Connect();
+            watcher.Linked = true;
+            wire.Turn(3);
+            Assert.Equal(LinkWatchState.Watching, watcher.Watch.State);
+            Assert.Equal((1, 1), (wire.A.Taken, wire.A.Attached));
         }
 
         /// <summary>A program that wants the state alone gives no handlers.</summary>

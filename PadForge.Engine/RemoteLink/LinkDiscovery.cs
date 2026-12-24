@@ -131,7 +131,10 @@ namespace PadForge.Engine.RemoteLink
             lock (_lock)
                 foreach (var (fingerprint, peer) in _peers)
                     if (IsSilent(peer, now)) dropped |= _peers.Remove(fingerprint);
-            if (dropped) PeersChanged?.Invoke();
+            if (!dropped) return;
+            // On the timer's thread nothing else catches what a listener throws, and it would end PadForge.
+            try { PeersChanged?.Invoke(); }
+            catch (Exception e) { PadForge.Engine.SdlDiagLog.WriteLine("Remote Link discovery, a PC fell silent: " + e); }
         }
 
         // Cap the discovered-peer table so a LAN beacon flood (rotating fingerprints) can't

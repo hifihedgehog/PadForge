@@ -1471,7 +1471,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>ለጆሮ ማዳመጫ ውጽዓት የBauer ስቴሪዮ-ወደ-ባይኖራል ክሮስፊድ።</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>በብሉቱዝ የDualSense ድምጽ ማጉያ ድምጽን የሚያንቀሳቅስ ንጹህ C# Opus ኢንኮደር። በLogan Stromberg የተዘጋጀ።</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>የDualSense ድምጽን በBluetooth እና የርቀት ጨዋታ ድምጽን የሚያስተናግድ የOpus ኢንኮደር እና ዲኮደር። በLogan Stromberg የተዘጋጀ።</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>የማነጣጠሪያ እና የማጉያ ማጣቀሻዎች</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>መስቀሉ እና ነጥቡ ከSkarbo CSGOCrosshair (ምንም ፈቃድ አልታተመም)፣ የክብ፣ የምስል እና የጠርዝ መስመር ቅጦች ከCrosshair-Overlay (MIT)፣ እንዲሁም የማጉያው ሌንስ እና ሙሉ ማያ ገጽ ማጉላት ከMicrosoft Windows-classic-samples (MIT)። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4443,7 +4443,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>የንግግር ማክሮ ሐረጎችን የሚሰማ ከመስመር ውጭ የሚሠራ የንግግር መለያ። በAlpha Cephei። ሞዴሉ በPadForge ውስጥ ተካቶ ይመጣል።</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>ለርቀት ትስስር ማጣመሪያ እና ማጓጓዣ ምስጠራ (X25519, Ed25519, ChaCha20-Poly1305)።</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>የርቀት ትስስር ማጣመሪያ እና ማጓጓዣ፣ እንዲሁም የርቀት ጨዋታ ምስጠራ።</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>DualShock 3 በጋራ ሬዲዮ ላይ እንዲገናኝ የሚያስችሉ፣ በnefarius የተሠሩ የተካተቱ የBluetooth ፕሮፋይል እና የPSM ማጣሪያ አሽከርካሪዎች። በማጣመሪያ ጊዜ በመተግበሪያው ውስጥ ይጫናሉ።</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4486,6 +4486,8 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>ከረዳቱ ግንኙነት እና ከPadForge.exe --mcp በስተጀርባ ያለው የModel Context Protocol አገልጋይ እና ደንበኛ፣ በModel Context Protocol a Series of LF Projects, LLC የተሰራ። ወደ Apache 2.0 ከመዛወሩ በፊት የተደረጉ አስተዋጽኦዎች እና ያደገበት የmcpdotnet ኮድ በMIT ስር ናቸው።</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK የተገነባባቸው Microsoft.Extensions.AI.Abstractions፣ Logging.Abstractions እና DependencyInjection.Abstractions፣ በMicrosoft የተሰሩ።</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>የርቀት ጨዋታ ማጣቀሻዎች</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>የርቀት ጨዋታ ምስሉን እና ድምጹን የሚልክበት፣ ግቤትን የሚቀበልበት እና የሚገናኝበት መንገድ፣ ከAndroid (Apache-2.0)፣ BoringSSL (Apache-2.0)፣ Chromium (BSD-3-Clause)፣ displayrecorder (MIT)፣ FFmpeg (LGPL-2.1-or-later)፣ Firefox (MPL-2.0) እና የእሱ nICEr (BSD-3-Clause)፣ libdatachannel (MPL-2.0)፣ libinput (MIT)፣ libjuice (MPL-2.0)፣ libpeer (MIT)፣ libsrtp (BSD-3-Clause)፣ libwebrtc (BSD-3-Clause)፣ Moonlight (GPL-3.0)፣ noVNC (MPL-2.0)፣ OBS Studio (GPL-2.0-or-later)፣ Pion Interceptor (MIT)፣ QEMU (GPL-2.0)፣ Selkies (MPL-2.0)፣ SharpSRTP (MIT)፣ spice-gtk (LGPL-2.1-or-later)፣ Sunshine (GPL-3.0) እና ZeroTier (MPL-2.0) የተነበበ። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>የRivaTuner ማጣቀሻዎች</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>በRivaTuner Statistics Server በኩል የሚታዩት ተደራቢዎች፣ በRivaTuner SDK RTSSSharedMemory.h (ምንም ፈቃድ አልታተመም) አቀማመጥ የተጻፉ፣ CapFrameX (MIT) እና RTSSSharedMemoryNET (LGPL-3.0) እንደሚጽፉት፣ እንዲሁም Handheld Companion እና steam-deck-tools (CC BY-NC-SA 4.0) እንደሚጠቀሙበት። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>የፕሮግራም ፈራሚ ማጣቀሻዎች</value></data>
@@ -4556,9 +4558,9 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>በ{0} ያለው ሪሞት ታክሏል።</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>እንደ 192.168.1.20 ያለ IPv4 አድራሻ ያስገቡ። ወደቡ 40007 ካልሆነ ከኮሎን በኋላ ወደቡን ይጻፉ።</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge በአውታረ መረብ ላይ እስከ 8 ሪሞቶችን ያነባል። ሌላ ለማከል አንዱን ያስወግዱ።</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>የPlayStation Move ወይም Navigation መቆጣጠሪያውን በUSB ገመድ ያገናኙ፣ ከዚያም «አጣምር»ን ጠቅ ያድርጉ። PadForge ይህን ኮምፒውተር በመቆጣጠሪያው ውስጥ ይጽፋል፣ የMove የእንቅስቃሴ ማስተካከያን ያስቀምጣል፣ እንዲሁም ይመዘግበዋል። ሲጠናቀቅ መቆጣጠሪያውን ይንቀሉና በBluetooth ለመገናኘት የPS አዝራሩን ይጫኑ።</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>የPlayStation Move ወይም Navigation መቆጣጠሪያውን በUSB ገመድ ያገናኙ፣ ከዚያም «አጣምር»ን ጠቅ ያድርጉ። PadForge ይህን ኮምፒውተር በመቆጣጠሪያው ውስጥ ይጽፋል፣ የMove የእንቅስቃሴ ማስተካከያን ያስቀምጣል፣ እንዲሁም ይመዘግበዋል። ይህ በሚከናወንበት ጊዜ የBluetooth መሣሪያዎች ግንኙነት ለጥቂት ሰከንዶች ይቋረጣል፣ ድምጽም ለአፍታ ሊቆም ይችላል። ሲጠናቀቅ መቆጣጠሪያውን ይንቀሉና በBluetooth ለመገናኘት የPS አዝራሩን ይጫኑ።</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>በUSB ላይ ምንም PlayStation Move ወይም Navigation መቆጣጠሪያ አልተገኘም። በUSB ገመድ ያገናኙትና እንደገና ይሞክሩ።</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3ን በUSB ገመድ ያገናኙ፣ ከዚያም «አጣምር»ን ጠቅ ያድርጉ። PadForge ይህን ኮምፒውተር በመቆጣጠሪያው ውስጥ ይጽፋል እንዲሁም ይመዘግበዋል። ሲጠናቀቅ መቆጣጠሪያውን ይንቀሉና በBluetooth ለመገናኘት የPS አዝራሩን ይጫኑ።</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3ን በUSB ገመድ ያገናኙ፣ ከዚያም «አጣምር»ን ጠቅ ያድርጉ። PadForge ይህን ኮምፒውተር በመቆጣጠሪያው ውስጥ ይጽፋል እንዲሁም ይመዘግበዋል። ይህ በሚከናወንበት ጊዜ የBluetooth መሣሪያዎች ግንኙነት ለጥቂት ሰከንዶች ይቋረጣል፣ ድምጽም ለአፍታ ሊቆም ይችላል። ሲጠናቀቅ መቆጣጠሪያውን ይንቀሉና በBluetooth ለመገናኘት የPS አዝራሩን ይጫኑ።</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>መቆጣጠሪያውን በማዋቀር ላይ። በUSB እንደተገናኘ ያቆዩት።</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>ዝግጁ። መቆጣጠሪያውን ይንቀሉና የPS አዝራሩን ይጫኑ። በመሣሪያ ዝርዝርዎ ውስጥ ይታያል።</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>በUSB ላይ ምንም DualShock 3 አልተገኘም። በUSB ገመድ ያገናኙትና እንደገና ይሞክሩ።</value></data>
@@ -4569,6 +4571,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ማጣመሩ አልተጠናቀቀም። ያልተሳካው እርምጃ ከላይ ይታያል።</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows የBluetooth አሽከርካሪውን እንደገና መጫን አልቻለም፣ ምክንያቱም የተወገደ የBluetooth መሣሪያን አሁንም ክፍት አድርገው የያዙት እነዚህ ናቸው: {0}። እያንዳንዳቸውን ይዝጉ ወይም እንደገና ያስጀምሩ፣ ከዚያ እንደገና ይሞክሩ።</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows የBluetooth አሽከርካሪውን እንደገና መጫን አልቻለም፣ ምክንያቱም አንድ ፕሮግራም የተወገደ የBluetooth መሣሪያን አሁንም ክፍት አድርጎ ይዟል። ድምጽ የሚያጫውቱ ወይም Bluetooth የሚጠቀሙ ፕሮግራሞችን ይዝጉ፣ ከዚያ እንደገና ይሞክሩ።</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows Bluetoothን እንደገና አላስጀመረም፣ ስለዚህ ማጣመሩ አልተጠናቀቀም። Bluetooth የሚጠቀሙ ሌሎች ፕሮግራሞችን ይዝጉ፣ ከዚያም «አጣምር»ን እንደገና ጠቅ ያድርጉ።</value></data>
   <data name="Common_Close" xml:space="preserve"><value>ዝጋ</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC መለያዎች</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>መለያን በአንባቢው ላይ መታ ያድርጉና ይሰይሙት። ሊያዛምዱት የሚችሉት አዝራር ይሆናል።</value></data>
@@ -6479,6 +6482,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>የ{0} የብርሃን አሞሌ</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>ፕሮግራም አስጀምር</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>የ{0} ክልል</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} አግድ</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>የገባ መገለጫ</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>የገባ ማክሮ</value></data>
   <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>ክብ ምናሌ {0}</value></data>
@@ -7118,7 +7122,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>መልስ የለም</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>በ{0} ላይ ላለው ጥያቄ ማንም መልስ አልሰጠም።</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ገና ነው</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ከጥቂት ጊዜ በፊት ለዚህ ፒሲ አልፈቀደም።</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ለጊዜው ከዚህ ፒሲ አዲስ ጥያቄ አይቀበልም።</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>የርቀት ጨዋታ ባለበት ቆሟል</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>የሚመለሰው {0} ነው።</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>አራት መሣሪያዎች እየተመለከቱ ነው</value></data>

@@ -74,6 +74,14 @@ namespace PadForge.Services
             };
         }
 
+        /// <summary>The line for a Bluetooth enumerator Windows cannot load
+        /// (Ds3DriverInstaller.EnumeratorHeld), with the programs that hold it
+        /// when they were found. The pairing dialog and the message line show
+        /// it.</summary>
+        internal static string BluetoothHeldText(string heldBy) => string.IsNullOrEmpty(heldBy)
+            ? Strings.Instance.Ds3Pair_BluetoothHeldUnnamed
+            : string.Format(Strings.Instance.Ds3Pair_BluetoothHeld, heldBy);
+
         // Serialize pairing and unpairing sequences that cycle the radio.
         // This gate is part of the mitigation added after the July 9 crash.
         // The dump does not establish the allocation/free sequence.
@@ -305,9 +313,17 @@ namespace PadForge.Services
         /// <summary>A Bluetooth radio arrived (#602). The watch reads the
         /// radio list again off the UI thread, so a radio plugged in after
         /// launch is watched for BthPS3's refusals, and a re-arm that failed
-        /// with no radio present runs again after the grace.</summary>
+        /// with no radio present runs again after the grace. While Windows'
+        /// Bluetooth enumerator is held it is checked again too, so once the
+        /// program that held it is gone, plugging the adapter in again is
+        /// enough.</summary>
         internal static void OnBluetoothRadioArrived()
         {
+            if (Ds3DriverInstaller.EnumeratorHeld(out _))
+            {
+                long arrived = Environment.TickCount64;
+                ThreadPool.QueueUserWorkItem(_ => CheckHeldEnumerator(arrived));
+            }
             var watch = s_patchWatch;
             if (watch == null) return;
             ThreadPool.QueueUserWorkItem(_ => watch.Refresh());
@@ -319,6 +335,16 @@ namespace PadForge.Services
                 s_rearmTries = 0;
             }
             if (owed) ScheduleRearm();
+        }
+
+        /// <summary>Checks a held enumerator again after a radio arrived. The
+        /// arrival can come from a restart of PadForge's own, which holds the
+        /// radio gate and ends with a check. That check is not repeated.</summary>
+        private static void CheckHeldEnumerator(long arrived)
+        {
+            lock (_radioGate)
+                if (Ds3DriverInstaller.EnumeratorHeldSinceBefore(arrived))
+                    Ds3DriverInstaller.CheckEnumeratorOnArrivedRadio(LogLine);
         }
 
         /// <summary>One re-arm: <paramref name="rearm"/> ends the grace and
@@ -352,12 +378,6 @@ namespace PadForge.Services
             return ShouldRearmPsmPatch(true, takeOwnership, wantPatching, Ds3DriverInstaller.PsmEnablingSuspended);
         }
 
-        /// <summary>Tries the re-arm again after the grace while a radio is
-        /// present, at most <see cref="PsmRearmTimerRetries"/> times. With no
-        /// radio, or once those are spent, the next radio's arrival does, so
-        /// a radio removed for good or a control device that never returns
-        /// leaves no timer running. The check runs under the lock the arrival
-        /// takes, so an arrival during it is not missed.</summary>
         /// <summary>How many times a failed re-arm is tried again on the
         /// timer before it waits for a radio's arrival. A reconcile that keeps
         /// failing with a radio present has a PSM control device that does not
@@ -368,6 +388,12 @@ namespace PadForge.Services
         /// radio, the last refusal's grace or the last radio arrival.</summary>
         private static int s_rearmTries;
 
+        /// <summary>Tries the re-arm again after the grace while a radio is
+        /// present, at most <see cref="PsmRearmTimerRetries"/> times. With no
+        /// radio, or once those are spent, the next radio's arrival does, so
+        /// a radio removed for good or a control device that never returns
+        /// leaves no timer running. The check runs under the lock the arrival
+        /// takes, so an arrival during it is not missed.</summary>
         private static void RetryPsmRearm()
             => RetryPsmRearm(() => Ds3DriverInstaller.PsmRadioKeyPaths().Count > 0, ScheduleRearm);
 
@@ -463,7 +489,7 @@ namespace PadForge.Services
             /// <summary>One of: no-radio, no-ds3-usb, winusb-bind-failed, sixpair-failed,
             /// sixpair-not-committed, identity-inject-failed, install-failed,
             /// driver-untrusted, package-refused, psm-filter-missing, psm-arm-failed,
-            /// bluetooth-held, canceled, ok.</summary>
+            /// bluetooth-held, radio-not-restarted, canceled, ok.</summary>
             public string Error { get; set; }
             /// <summary>With bluetooth-held: the programs holding a removed
             /// Bluetooth device, by name, or null when none was found
@@ -672,6 +698,7 @@ namespace PadForge.Services
             // two cycles can't overlap. The pad is on USB here (no live BthPS3 link),
             // so the cycle disconnects nothing.
             _step(Strings.Instance.Ds3Pair_Step_Register);
+            bool restarted;
             lock (_radioGate)
             {
                 if (!Ds3DriverInstaller.WriteRememberedDeviceRecord(radio, r.Ds3Mac, _log))
@@ -680,9 +707,10 @@ namespace PadForge.Services
 
                 // 6. Cycle the radio so the drivers pick up the new record.
                 _step(Strings.Instance.Ds3Pair_Step_Restart);
-                CycleRadio();
+                restarted = CycleRadio();
             }
             if (EnumeratorHeldAfterRestart(r)) return r;
+            if (RestartRefused(r, restarted)) return r;
 
             // 7. The cycle just detached the filter. Do not tell the user to
             // press PS until it is back AND patching is armed on it, because
@@ -958,31 +986,6 @@ namespace PadForge.Services
             }, token);
         }
 
-        /// <summary>Clears the pad's pairing (record + link-key anchor) and cycles the
-        /// radio so a clean dry run (or a user "forget this controller") starts from a
-        /// first-time state. Does not force-remove the PDO node (see the BSOD note).</summary>
-        public void Unpair(string ds3Mac)
-        {
-            lock (_radioGate)
-            {
-                if (!string.IsNullOrEmpty(ds3Mac))
-                {
-                    // The Devices record is SYSTEM-owned, so this takes ownership back before
-                    // deleting, and drops the Keys link-key anchor too (else the pad stays
-                    // half-remembered and a later re-pair is confused).
-                    byte[] radio = ReadRadioMac();
-                    if (radio != null) Ds3DriverInstaller.DeleteRememberedDeviceRecord(radio, ds3Mac, _log);
-                }
-                // Avoid forced PDO removal during unpairing. Leave teardown
-                // to the driver's disconnect path. The July crash analysis
-                // does not establish that a radio cycle protects all callbacks.
-                CycleRadio();
-                _log("Pairing cleared.");
-                // Recheck all PS3-family policy inputs after removing the record.
-                ReconcilePsmPatchForCrashSafety("ds3-unpair");
-            }
-        }
-
         /// <summary>
         /// Clears the Bluetooth pairing for every DS3 record PadForge wrote, so a pad
         /// "forgotten" from the device list won't silently reconnect. Used from the
@@ -1045,7 +1048,7 @@ namespace PadForge.Services
                     Ds3DriverInstaller.DeleteRememberedDeviceRecord(radio, mac, _log);
             // Leave PDO teardown to the driver's disconnect path. Avoid the
             // extra forced-removal operation from the July crash investigation.
-            CycleRadio();
+            if (!CycleRadio()) _log(StaysConnected);
             _log($"Unpaired {macs.Count} DualShock 3 controller(s).");
             // Reconcile the remaining records, durable nodes, and DsHidMini policy.
             ReconcilePsmPatchForCrashSafety("ds3-unpair-all");
@@ -1135,12 +1138,15 @@ namespace PadForge.Services
                     // fix starts connecting without a re-pair.
                     if (Ds3DriverInstaller.EnsureMoveFamilySupportEnabled(_log))
                     {
+                        bool restarted;
                         lock (_radioGate)
                         {
-                            CycleRadio();
+                            restarted = CycleRadio();
                             ReconcilePsmPatchForCrashSafety("move-gate-heal");
                         }
-                        _log("Bluetooth restarted to load Move support. Unplug the pad and press its PS button.");
+                        _log(restarted
+                            ? "Bluetooth restarted to load Move support. Unplug the pad and press its PS button."
+                            : "Bluetooth was not restarted, so Move support loads at the next Bluetooth restart.");
                     }
                     return;
                 }
@@ -1403,13 +1409,15 @@ namespace PadForge.Services
                     // gate was opened is remembered but refused on connect.
                     if (Ds3DriverInstaller.EnsureMoveFamilySupportEnabled(_log))
                     {
+                        bool restarted;
                         lock (_radioGate)
                         {
-                            CycleRadio();
+                            restarted = CycleRadio();
                             ReconcilePsmPatchForCrashSafety("nav-gate-heal");
                         }
-                        _log("Bluetooth restarted to load Navigation support. "
-                             + "Unplug the pad and press its PS button.");
+                        _log(restarted
+                            ? "Bluetooth restarted to load Navigation support. Unplug the pad and press its PS button."
+                            : "Bluetooth was not restarted, so Navigation support loads at the next Bluetooth restart.");
                     }
                     return;
                 }
@@ -1517,6 +1525,7 @@ namespace PadForge.Services
 
             string remoteName = isNav ? "Navigation Controller" : "Motion Controller";
             int recordPid = isNav ? NAV_PID : MOVE_PID;
+            bool restarted;
             lock (_radioGate)
             {
                 // BthPS3 refuses Motion connections while its category gate is
@@ -1527,9 +1536,10 @@ namespace PadForge.Services
                 { _log("Registering the controller failed."); r.Error = "identity-inject-failed"; return r; }
                 _log("Controller registered with the Bluetooth stack.");
                 _step(Strings.Instance.Ds3Pair_Step_Restart);
-                CycleRadio();
+                restarted = CycleRadio();
             }
             if (EnumeratorHeldAfterRestart(r)) return r;
+            if (RestartRefused(r, restarted)) return r;
 
             if (!Ds3DriverInstaller.WaitForPsmControlDevice(20000))
             {
@@ -1947,7 +1957,7 @@ namespace PadForge.Services
                     if (radio != null)
                         foreach (string mac in macs)
                             Ds3DriverInstaller.DeleteRememberedDeviceRecord(radio, mac, _log);
-                    CycleRadio();
+                    if (!CycleRadio()) _log(StaysConnected);
                     _log($"Unpaired {macs.Count} PlayStation Move family controller(s).");
                     ReconcilePsmPatchForCrashSafety("move-unpair-all");
                     return macs.Count;
@@ -2108,8 +2118,26 @@ namespace PadForge.Services
             r.HeldBy = heldBy;
             return true;
         }
+
+        /// <summary>True, with the result filled in, when the ceremony's radio
+        /// restart was not made. The running drivers have not read the new
+        /// record then, so the pairing is not reported as finished. The next
+        /// Pair click writes the record again and tries the restart
+        /// again.</summary>
+        internal static bool RestartRefused(PairResult r, bool restarted)
+        {
+            if (restarted) return false;
+            r.Error = "radio-not-restarted";
+            return true;
+        }
+
+        /// <summary>The log's line when a controller was forgotten and the
+        /// radio was not restarted, which is what disconnects it.</summary>
+        private const string StaysConnected =
+            "Bluetooth was not restarted, so a controller that is connected now stays connected until it is turned off.";
+
         private bool EnsureWinUsbBound(CancellationToken ct) => Ds3DriverInstaller.EnsureWinUsbBound(_log, ct);
-        private void CycleRadio() => Ds3DriverInstaller.CycleBluetoothRadio(_log);
+        private bool CycleRadio() => Ds3DriverInstaller.CycleBluetoothRadio(_log);
 
         // ── helpers ─────────────────────────────────────────────────────────────
 

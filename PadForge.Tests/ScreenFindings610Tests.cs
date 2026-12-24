@@ -419,10 +419,13 @@ namespace PadForge.Tests
     [Collection("WpfApplicationSingleton")]
     public class KeyboardFocusFindings610Tests
     {
-        private static void WithPage(Action<PadViewModel, PadPage, Window, Dispatcher> body)
+        /// <summary>The page in a window that Windows never activates. With
+        /// <paramref name="active"/> it counts as the active one.</summary>
+        private static void WithPage(Action<PadViewModel, PadPage, Window, Dispatcher> body, bool active = true)
         {
             PageRenderDumpPages.WithApp((app, dispatcher) =>
             {
+                if (active) PadPage.WindowIsActiveForTest = () => true;
                 var vm = new PadViewModel(0) { OutputType = PadForge.Engine.VirtualControllerType.Xbox };
                 var page = new PadPage { DataContext = vm };
                 var window = new Window
@@ -439,7 +442,11 @@ namespace PadForge.Tests
                     window.UpdateLayout();
                     body(vm, page, window, dispatcher);
                 }
-                finally { window.Close(); }
+                finally
+                {
+                    PadPage.WindowIsActiveForTest = null;
+                    window.Close();
+                }
             }, TimeSpan.FromMinutes(3), "The keyboard focus test timed out.");
         }
 
@@ -487,6 +494,29 @@ namespace PadForge.Tests
                 var at = FocusManager.GetFocusedElement(window);
                 Assert.True(at is Control { IsTabStop: true } c && c.IsDescendantOf(page), "the focus is on " + Describe(at));
             });
+        }
+
+        /// <summary>A press an assistant makes on a Home card, or on the link
+        /// to Macros &amp; Menus, while another program is in front opens the
+        /// page and moves no focus. Windows activates the window that gets
+        /// the focus, and an assistant must never do that. The two tests of
+        /// an active window show that the same calls move it there.</summary>
+        [Fact]
+        public void InAWindowThatIsNotActive_NoFocusMoves()
+        {
+            WithPage((vm, page, window, dispatcher) =>
+            {
+                Assert.False(window.IsActive);
+                foreach (Action opens in new Action[] { page.TakeFocus, page.TakeSectionFocus })
+                {
+                    FocusManager.SetFocusedElement(window, null);
+                    Keyboard.ClearFocus();
+                    opens();
+                    PageRenderDump.Settle(dispatcher);
+                    var at = FocusManager.GetFocusedElement(window);
+                    Assert.True(at == null, "the focus is on " + Describe(at));
+                }
+            }, active: false);
         }
 
         /// <summary>A control inside a section that opens another section,
@@ -636,6 +666,33 @@ namespace PadForge.Tests
         [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
         private static extern IntPtr GetProp(IntPtr hwnd, string name);
 
+        [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "GetWindowLongW")]
+        private static extern int GetWindowLong(IntPtr hwnd, int index);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll", SetLastError = true)]
+        private static extern bool ChangeWindowMessageFilterEx(IntPtr hwnd, uint message, uint action, ref ChangeFilter status);
+
+        /// <summary>CHANGEFILTERSTRUCT (winuser.h).</summary>
+        private struct ChangeFilter
+        {
+            public uint Size, Status;
+        }
+
+        private const int GWL_EXSTYLE = -20, WS_EX_ACCEPTFILES = 0x10;
+        private const uint MSGFLT_ALLOW = 1, MSGFLT_DISALLOW = 2;
+        private const uint ALREADYALLOWED_FORWND = 1, ALREADYDISALLOWED_FORWND = 2;
+
+        private static bool AcceptsFiles(IntPtr hwnd) => (GetWindowLong(hwnd, GWL_EXSTYLE) & WS_EX_ACCEPTFILES) != 0;
+
+        /// <summary>Asks Windows to allow or refuse a message and returns its
+        /// answer, which says when the window did so already.</summary>
+        private static uint Filter(IntPtr hwnd, int message, uint action)
+        {
+            var status = new ChangeFilter { Size = 8 };
+            Assert.True(ChangeWindowMessageFilterEx(hwnd, (uint)message, action, ref status), "the message filter could not be read");
+            return status.Status;
+        }
+
         private static void Settle(Window window)
         {
             window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
@@ -687,7 +744,10 @@ namespace PadForge.Tests
 
         /// <summary>A drop on a target reaches it, a drop beside it does not,
         /// and the window's OLE drop is off while a target takes the shell's
-        /// drop and back once the last one goes.</summary>
+        /// drop and back once the last one goes. The shell sends its drop
+        /// only to a window that accepts files, and Windows passes it to a
+        /// window with more rights only when the filter allows the three
+        /// messages (GLFW, win32_window.c). Both hold just as long.</summary>
         [Fact]
         public void ADrop_ReachesTheTargetUnderIt_AndTheWindowsOleDropComesBack()
         {
@@ -712,6 +772,9 @@ namespace PadForge.Tests
                     var hwnd = new System.Windows.Interop.WindowInteropHelper(window).Handle;
                     Assert.True(drop.IsTaking);
                     Assert.Equal(IntPtr.Zero, GetProp(hwnd, "OleDropTargetInterface"));
+                    Assert.True(AcceptsFiles(hwnd), "the window does not accept files");
+                    foreach (int message in ShellDrop.ShellDropMessages)
+                        Assert.Equal(ALREADYALLOWED_FORWND, Filter(hwnd, message, MSGFLT_ALLOW));
 
                     DropOn(window, right, Middle(right), file);
                     Assert.Empty(got);
@@ -722,6 +785,11 @@ namespace PadForge.Tests
                     Settle(window);
                     Assert.False(drop.IsTaking);
                     Assert.NotEqual(IntPtr.Zero, GetProp(hwnd, "OleDropTargetInterface"));
+                    // Two calls give these back, and each is reported by itself.
+                    Assert.Multiple(
+                        () => Assert.False(AcceptsFiles(hwnd), "the window still accepts files"),
+                        () => Assert.All(ShellDrop.ShellDropMessages,
+                            message => Assert.Equal(ALREADYDISALLOWED_FORWND, Filter(hwnd, message, MSGFLT_DISALLOW))));
                 }
                 finally { window.Close(); }
             });
@@ -753,6 +821,63 @@ namespace PadForge.Tests
                 }
                 finally { window.Close(); }
             });
+        }
+
+        /// <summary>The Plugins page takes the shell's drop once it is opened
+        /// from the catalog, which takes none.</summary>
+        [Fact]
+        public void ThePluginsPage_TakesTheShellsDrop_WhenOpenedFromTheCatalog()
+        {
+            AsCopyWithRights((dispatcher, file) =>
+            {
+                var actions = new AskedOnly();
+                var page = new ExtrasPage { DataContext = new DashboardViewModel { PluginActions = actions } };
+                var window = new Window
+                {
+                    Content = page, Width = 1456, Height = 985, Left = -10000, Top = -10000,
+                    ShowActivated = false, ShowInTaskbar = false,
+                };
+                try
+                {
+                    window.Show();
+                    Settle(window);
+                    var hwnd = new System.Windows.Interop.WindowInteropHelper(window).Handle;
+                    Assert.False(AcceptsFiles(hwnd), "the catalog takes files");
+                    DropOn(window, page, Middle(page), file);
+                    Assert.Empty(actions.Asked);
+
+                    Assert.True(page.Show("Plugins"));
+                    Settle(window);
+                    Assert.True(AcceptsFiles(hwnd), "the Plugins page takes no files");
+                    DropOn(window, page, Middle(page), file);
+                    Assert.Equal(new[] { file }, actions.Asked);
+                }
+                finally { window.Close(); }
+            });
+        }
+
+        /// <summary>Notes the files the page asks about. The read for the
+        /// confirmation never ends, so no dialog opens.</summary>
+        private sealed class AskedOnly : IPluginsPageActions
+        {
+            public readonly List<string> Asked = new();
+            public bool Has(string path) { Asked.Add(path); return false; }
+            public PluginApproval Describe(string path)
+            {
+                System.Threading.Thread.Sleep(System.Threading.Timeout.Infinite);
+                return null;
+            }
+            public bool Add(PluginApproval approved) => false;
+            public void Remove(PluginRowItem row) { }
+            public void SetEnabled(PluginRowItem row, bool on) { }
+            public void Approve(PluginRowItem row, PluginApproval approved) { }
+            public void StartAgain(PluginRowItem row) { }
+            public void SetTrust(PluginRowItem row, bool on) { }
+            public RecordingRead ReadRecording(string path) => null;
+            public string OpenRecording(RecordingRead read) => null;
+            public void Play() { }
+            public void Stop() { }
+            public System.Threading.Tasks.Task<string> SaveKitAsync(string parent) => System.Threading.Tasks.Task.FromResult<string>(null);
         }
 
         /// <summary>Get Profiles' Import a File drop zone takes the shell's

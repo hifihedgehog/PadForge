@@ -1472,7 +1472,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>ბაუერის სტერეოფონულიდან ბინაურალურზე გადასვლის ჯვარედინი მიწოდება ყურსასმენების გამოსვლისთვის.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>წმინდა C# Opus-ის ენკოდერი, რომელიც DualSense-ის დინამიკის აუდიოს Bluetooth-ით ამოძრავებს. ავტორი Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus-ის ენკოდერი და დეკოდერი DualSense-ის აუდიოსთვის Bluetooth-ით და „დისტანციური თამაშის“ ხმისთვის. ავტორი Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>სამიზნისა და გამადიდებლის წყაროები</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>ჯვარი და მისი წერტილი Skarbo-ს CSGOCrosshair-იდან (ლიცენზია არ არის გამოქვეყნებული), წრე, სურათისა და კონტურული სტილები Crosshair-Overlay-იდან (MIT), ხოლო გამადიდებლის ლინზა და მთელი ეკრანის გადიდება Microsoft-ის Windows-classic-samples-იდან (MIT). მხოლოდ დოკუმენტაცია, კოდი არ შედის.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4464,7 +4464,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>ოფლაინ მეტყველების ამომცნობი, რომელიც მაკროს სამეტყველო ფრაზებს ესმის. ავტორი Alpha Cephei. მოდელი PadForge-შია ჩაშენებული.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>კრიპტოგრაფია დისტანციური კავშირის დაწყვილებისა და გადაცემისთვის (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>დისტანციური კავშირის დაწყვილება და გადაცემა, ასევე „დისტანციური თამაშის“ დაშიფვრა.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>ჩაშენებული Bluetooth პროფილისა და PSM ფილტრის დრაივერები, ავტორი nefarius, რომლებიც DualShock 3-ს საერთო რადიოთი დაკავშირების საშუალებას აძლევს. დაწყვილებისას აპლიკაციაშივე ინსტალირდება.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4507,6 +4507,8 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol სერვერი და კლიენტი ასისტენტის კავშირისა და PadForge.exe --mcp-ის უკან, ავტორი Model Context Protocol a Series of LF Projects, LLC. Apache 2.0-ზე გადასვლამდე შეტანილი წვლილი და mcpdotnet-ის კოდი, რომლისგანაც ის გაიზარდა, MIT-ის ქვეშაა.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions და DependencyInjection.Abstractions, რომლებზეც MCP C# SDK არის აგებული, ავტორი Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>დისტანციური თამაშის წყაროები</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>როგორ აგზავნის „დისტანციური თამაში“ სურათსა და ხმას, იღებს შეყვანას და ამყარებს კავშირს, წაკითხულია შემდეგი წყაროებიდან: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) და მისი nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) და ZeroTier (MPL-2.0). მხოლოდ დოკუმენტაცია, კოდი არ შედის.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner-ის წყაროები</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server-ის მეშვეობით ნაჩვენები გადაფარვები, დაწერილი RivaTuner SDK-ის RTSSSharedMemory.h-ის (ლიცენზია არ არის გამოქვეყნებული) განლაგებით, როგორც მას წერენ CapFrameX (MIT) და RTSSSharedMemoryNET (LGPL-3.0) და როგორც მას მართავენ Handheld Companion და steam-deck-tools (CC BY-NC-SA 4.0). მხოლოდ დოკუმენტაცია, კოდი არ შედის.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>პროგრამის ხელმომწერის წყაროები</value></data>
@@ -4577,9 +4579,9 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>დაემატა პულტი მისამართზე {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>შეიყვანეთ IPv4 მისამართი, მაგალითად 192.168.1.20, პორტი კი ორწერტილის შემდეგ, თუ ის 40007 არ არის.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge-ს ქსელით შეუძლია 8-მდე პულტის წაკითხვა. სხვის დასამატებლად ერთი ამოიღეთ.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>დააკავშირეთ PlayStation Move ან Navigation კონტროლერი USB კაბელით, შემდეგ დააწკაპუნეთ „დაწყვილებას“. PadForge ამ კომპიუტერს კონტროლერში ჩაწერს, შეინახავს Move-ის მოძრაობის კალიბრაციას და დაარეგისტრირებს. დასრულებისას გამოაძვრინეთ კონტროლერი და დააჭირეთ მის PS ღილაკს Bluetooth-ით დასაკავშირებლად.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>დააკავშირეთ PlayStation Move ან Navigation კონტროლერი USB კაბელით, შემდეგ დააწკაპუნეთ „დაწყვილებას“. PadForge ამ კომპიუტერს კონტროლერში ჩაწერს, შეინახავს Move-ის მოძრაობის კალიბრაციას და დაარეგისტრირებს. პროცესის მიმდინარეობისას Bluetooth მოწყობილობები რამდენიმე წამით გაითიშება და ხმა შეიძლება წამიერად შეწყდეს. დასრულებისას გამოაძვრინეთ კონტროლერი და დააჭირეთ მის PS ღილაკს Bluetooth-ით დასაკავშირებლად.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB-ზე PlayStation Move ან Navigation კონტროლერი ვერ მოიძებნა. დააკავშირეთ USB კაბელით და სცადეთ ხელახლა.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>დააკავშირეთ DualShock 3 USB კაბელით, შემდეგ დააწკაპუნეთ „დაწყვილებას“. PadForge ამ კომპიუტერს კონტროლერში ჩაწერს და დაარეგისტრირებს. დასრულებისას გამოაძვრინეთ კონტროლერი და დააჭირეთ PS ღილაკს Bluetooth-ით დასაკავშირებლად.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>დააკავშირეთ DualShock 3 USB კაბელით, შემდეგ დააწკაპუნეთ „დაწყვილებას“. PadForge ამ კომპიუტერს კონტროლერში ჩაწერს და დაარეგისტრირებს. პროცესის მიმდინარეობისას Bluetooth მოწყობილობები რამდენიმე წამით გაითიშება და ხმა შეიძლება წამიერად შეწყდეს. დასრულებისას გამოაძვრინეთ კონტროლერი და დააჭირეთ PS ღილაკს Bluetooth-ით დასაკავშირებლად.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>კონტროლერი მზადდება. შეინარჩუნეთ USB-ით დაკავშირებული.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>მზადაა. გამოაძვრინეთ კონტროლერი და დააჭირეთ PS ღილაკს. ის გამოჩნდება თქვენი მოწყობილობების სიაში.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-ზე DualShock 3 ვერ მოიძებნა. დააკავშირეთ USB კაბელით და სცადეთ ხელახლა.</value></data>
@@ -4590,6 +4592,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>დაწყვილება არ დასრულდა. ვერშესრულებული ნაბიჯი ზემოთ არის ნაჩვენები.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows-მა ვერ ჩატვირთა ხელახლა თავისი Bluetooth დრაივერი, რადგან ამოღებული Bluetooth მოწყობილობა ჯერ კიდევ ღიაა შემდეგის მიერ: {0}. დახურეთ ან გადატვირთეთ თითოეული, შემდეგ სცადეთ ხელახლა.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows-მა ვერ ჩატვირთა ხელახლა თავისი Bluetooth დრაივერი, რადგან რომელიღაც პროგრამა ჯერ კიდევ ღიად ამყოფებს ამოღებულ Bluetooth მოწყობილობას. დახურეთ პროგრამები, რომლებიც ხმას უკრავენ ან Bluetooth-ს იყენებენ, შემდეგ სცადეთ ხელახლა.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows-მა Bluetooth არ გადატვირთა, ამიტომ დაწყვილება დასრულებული არ არის. დახურეთ სხვა პროგრამები, რომლებიც Bluetooth-ს იყენებენ, შემდეგ კვლავ დააწკაპუნეთ „დაწყვილებას“.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>დახურვა</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ტეგები</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>მიადეთ ტეგი მკითხველს და დაარქვით სახელი. ის ხდება ღილაკი, რომლის მიბმაც შეგიძლიათ.</value></data>
@@ -6500,6 +6503,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} შუქის ზოლი</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>პროგრამის გაშვება</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0}: დიაპაზონი</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>დაბლოკვა: {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>იმპორტირებული პროფილი</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>იმპორტირებული მაკრო</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>პრესეტი {0}</value></data>
@@ -7152,7 +7156,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>პასუხი არ არის</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>კომპიუტერზე {0} შეკითხვას არავინ უპასუხა.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ჯერ არა</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>კომპიუტერმა {0} ცოტა ხნის წინ ამ კომპიუტერს ნება არ დართო.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>კომპიუტერი {0} ამ კომპიუტერისგან ახალ მოთხოვნას ჯერ არ იღებს.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>დისტანციური თამაში შეჩერებულია</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>დაბრუნდება {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>ოთხი მოწყობილობა უყურებს</value></data>

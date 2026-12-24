@@ -42,15 +42,19 @@ namespace PadForge.Services
         /// <summary>The app settings whose holder gives them a name of its
         /// own, or keeps them outside the Settings page's view model and the
         /// Dashboard's: the theme, the language, Remote Link's reconnect, the
-        /// chat's claim approval, voice macros, the OpenXR runtime and the
-        /// web controller's layouts built in the browser (as their shape),
-        /// read where SettingsService reads them to save PadForge.xml.</summary>
+        /// Default profile's own web port, the chat's claim approval, voice
+        /// macros, the OpenXR runtime and the web controller's layouts built in
+        /// the browser (as their shape), read where SettingsService reads them
+        /// to save PadForge.xml.</summary>
         private static readonly Dictionary<string, Func<MainViewModel, object>> Renamed = new(StringComparer.Ordinal)
         {
             ["ThemeIndex"] = m => m.Settings.SelectedThemeIndex,
             ["ThemeId"] = m => m.Settings.SelectedThemeId,
             ["Language"] = m => m.Settings.LanguageCode,
             ["RemoteLinkAutoReconnect"] = m => m.Dashboard.AutoReconnect,
+            // 0 while a named profile is in use, or while it is the web address's.
+            ["DefaultProfileWebControllerPort"] = m => string.IsNullOrEmpty(SettingsManager.ActiveProfileId) && m.Dashboard.ProfileWebPort != m.Dashboard.WebControllerPort
+                ? m.Dashboard.ProfileWebPort : 0,
             ["TwitchChatClaimApproval"] = m => m.Dashboard.TwitchChatClaimApprovalIndex,
             ["VoiceMacrosEnabled"] = _ => VoiceMacroService.Enabled,
             ["VoiceMinConfidence"] = _ => VoiceMacroService.MinConfidence,

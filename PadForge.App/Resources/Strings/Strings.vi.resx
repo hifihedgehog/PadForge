@@ -1573,7 +1573,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Trộn chéo kênh (crossfeed) Bauer từ stereo sang binaural cho đầu ra tai nghe.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bộ mã hóa Opus thuần C#, dùng để phát âm thanh loa DualSense qua Bluetooth. Của Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bộ mã hóa và giải mã Opus cho âm thanh DualSense qua Bluetooth và cho âm thanh của Chơi từ xa. Của Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Tài liệu tham chiếu tâm ngắm và kính lúp</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Chữ thập và chấm của nó từ CSGOCrosshair của Skarbo (không công bố giấy phép), các kiểu Vòng tròn, hình ảnh và viền từ Crosshair-Overlay (MIT), cùng chế độ Thấu kính và phóng to toàn màn hình của kính lúp từ Windows-classic-samples của Microsoft (MIT). Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Bộ nhận dạng giọng nói ngoại tuyến, nghe các cụm từ macro bằng giọng nói. Của Alpha Cephei. Mô hình được đóng gói sẵn trong PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Mật mã cho việc ghép đôi và truyền tải của Liên kết từ xa (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Ghép đôi và truyền tải của Liên kết từ xa, cùng việc mã hóa của Chơi từ xa.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Các trình điều khiển profile Bluetooth và bộ lọc PSM đi kèm của nefarius, cho phép DualShock 3 kết nối qua bộ thu phát vô tuyến dùng chung. Được cài đặt ngay trong ứng dụng lúc ghép đôi.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Máy chủ và máy khách Model Context Protocol đằng sau kết nối trợ lý và PadForge.exe --mcp, bởi Model Context Protocol a Series of LF Projects, LLC. Các đóng góp được thực hiện trước khi chuyển sang Apache 2.0, và mã mcpdotnet mà nó phát triển từ đó, thuộc giấy phép MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions và DependencyInjection.Abstractions, nền tảng mà MCP C# SDK được xây dựng trên đó, bởi Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Tài liệu tham chiếu Chơi từ xa</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cách Chơi từ xa gửi hình ảnh và âm thanh, nhận thao tác điều khiển và kết nối, được đọc từ Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) cùng nICEr (BSD-3-Clause) của nó, libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) và ZeroTier (MPL-2.0). Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Tài liệu tham chiếu RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Các lớp phủ hiển thị qua RivaTuner Statistics Server, được ghi theo bố cục của RTSSSharedMemory.h trong RivaTuner SDK (không công bố giấy phép) giống cách CapFrameX (MIT) và RTSSSharedMemoryNET (LGPL-3.0) ghi, và giống cách Handheld Companion và steam-deck-tools (CC BY-NC-SA 4.0) điều khiển. Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Tài liệu tham chiếu người ký chương trình</value></data>
@@ -4700,9 +4702,9 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Đã thêm bộ điều khiển từ xa tại {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Hãy nhập một địa chỉ IPv4 như 192.168.1.20, kèm cổng sau dấu hai chấm nếu cổng không phải 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge đọc tối đa 8 bộ điều khiển từ xa qua mạng. Hãy gỡ một cái để thêm cái khác.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Kết nối tay cầm PlayStation Move hoặc Navigation bằng cáp USB, rồi nhấp Ghép đôi. PadForge ghi thông tin PC này vào tay cầm, lưu dữ liệu hiệu chỉnh chuyển động của Move và đăng ký nó. Khi hoàn tất, hãy rút tay cầm ra rồi nhấn nút PS của nó để kết nối qua Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Kết nối tay cầm PlayStation Move hoặc Navigation bằng cáp USB, rồi nhấp Ghép đôi. PadForge ghi thông tin PC này vào tay cầm, lưu dữ liệu hiệu chỉnh chuyển động của Move và đăng ký nó. Trong lúc quá trình này chạy, các thiết bị Bluetooth sẽ ngắt kết nối trong vài giây và âm thanh có thể dừng trong chốc lát. Khi hoàn tất, hãy rút tay cầm ra rồi nhấn nút PS của nó để kết nối qua Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Không tìm thấy tay cầm PlayStation Move hoặc Navigation nào trên USB. Hãy kết nối nó bằng cáp USB rồi thử lại.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Kết nối DualShock 3 bằng cáp USB, rồi nhấp Ghép đôi. PadForge ghi thông tin PC này vào tay cầm và đăng ký nó. Khi hoàn tất, hãy rút tay cầm ra rồi nhấn nút PS để kết nối qua Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Kết nối DualShock 3 bằng cáp USB, rồi nhấp Ghép đôi. PadForge ghi thông tin PC này vào tay cầm và đăng ký nó. Trong lúc quá trình này chạy, các thiết bị Bluetooth sẽ ngắt kết nối trong vài giây và âm thanh có thể dừng trong chốc lát. Khi hoàn tất, hãy rút tay cầm ra rồi nhấn nút PS để kết nối qua Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Đang thiết lập tay cầm. Hãy giữ nó kết nối qua USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Sẵn sàng. Hãy rút tay cầm ra rồi nhấn nút PS. Nó sẽ xuất hiện trong danh sách thiết bị của bạn.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Không tìm thấy DualShock 3 nào trên USB. Hãy kết nối nó bằng cáp USB rồi thử lại.</value></data>
@@ -4713,6 +4715,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Ghép đôi chưa hoàn tất. Bước bị lỗi được hiển thị ở trên.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows không nạp lại được trình điều khiển Bluetooth, vì một thiết bị Bluetooth đã gỡ vẫn đang bị giữ mở bởi: {0}. Hãy thoát hoặc khởi động lại từng mục, rồi thử lại.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows không nạp lại được trình điều khiển Bluetooth, vì có chương trình vẫn đang giữ mở một thiết bị Bluetooth đã gỡ. Hãy thoát các chương trình phát âm thanh hoặc dùng Bluetooth, rồi thử lại.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows đã không khởi động lại Bluetooth, nên việc ghép đôi chưa hoàn tất. Hãy đóng các chương trình khác đang dùng Bluetooth, rồi nhấp Ghép đôi lần nữa.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Đóng</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Thẻ NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Chạm một thẻ vào đầu đọc và đặt tên cho nó. Thẻ trở thành một nút mà bạn có thể ánh xạ.</value></data>
@@ -6519,6 +6522,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Thanh đèn {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Chạy chương trình</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Phạm vi {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Chặn {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Hồ sơ đã nhập</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Macro đã nhập</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Thiết lập sẵn {0}</value></data>
@@ -7285,7 +7289,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Không có trả lời</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Không ai trả lời hộp thoại trên {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Chưa được</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} vừa mới không cho phép PC này.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} hiện chưa nhận yêu cầu mới từ PC này.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Chơi từ xa đang tạm dừng</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Chơi từ xa sẽ hoạt động lại {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Bốn thiết bị đang xem</value></data>

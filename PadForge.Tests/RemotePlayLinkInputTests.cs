@@ -33,7 +33,8 @@ namespace PadForge.Tests
         /// <summary>What a program would do with the input: it notes it.</summary>
         private sealed class Notes : IPlayInputOutput
         {
-            public readonly List<(PlayInputEvent Input, int X, int Y, long At)> Events = new();
+            /// <summary>With the motion so far, the time, and where the pointer was put, or null after a motion.</summary>
+            public readonly List<(PlayInputEvent Input, int X, int Y, long At, (int X, int Y)? Place)> Events = new();
             public readonly HashSet<(bool IsButton, bool Extended, ushort Code)> Down = new();
             /// <summary>A key as <see cref="Down"/> lists it. One that has its place alone is there with that.</summary>
             public static (bool IsButton, bool Extended, ushort Code) Listed(in PlayInputEvent input)
@@ -46,7 +47,8 @@ namespace PadForge.Tests
             /// <summary>Where the pointer was put, or null after a motion.</summary>
             public (int X, int Y)? At;
             public readonly Dictionary<int, (int X, int Y)> Fingers = new();
-            public readonly List<(int Finger, PlayTouchPhase Phase, int X, int Y, long At)> Touches = new();
+            /// <summary>With the time, and how many events were there before it.</summary>
+            public readonly List<(int Finger, PlayTouchPhase Phase, int X, int Y, long At, int Before)> Touches = new();
             public int Points, TouchesOfNoFinger;
             /// <summary>How many fingers each call was about.</summary>
             public readonly List<int> Moments = new();
@@ -63,7 +65,7 @@ namespace PadForge.Tests
                 Moments.Add(touches.Length);
                 foreach (var (finger, phase, x, y) in touches)
                 {
-                    Touches.Add((finger, phase, x, y, Now));
+                    Touches.Add((finger, phase, x, y, Now, Events.Count));
                     if (Fingers.ContainsKey(finger) == (phase == PlayTouchPhase.Down)) TouchesOfNoFinger++;
                     if (phase is PlayTouchPhase.Down or PlayTouchPhase.Move) Fingers[finger] = (x, y);
                     else Fingers.Remove(finger);
@@ -84,7 +86,7 @@ namespace PadForge.Tests
             public void Apply(in PlayInputEvent input)
             {
                 if (input.Kind == FailsAt) { FailsAt = 0; throw new InvalidOperationException("a fault of the program"); }
-                Events.Add((input, X, Y, Now));
+                Events.Add((input, X, Y, Now, At));
                 var what = Listed(input);
                 if (input.Kind is PlayInputKind.KeyDown or PlayInputKind.ButtonDown)
                 {
@@ -221,7 +223,6 @@ namespace PadForge.Tests
             var fingers = new (int X, int Y, double Until)?[3];
             var pointer = (X: 100, Y: 100);
             int moves = 0;
-            var seen = new List<(int X, int Y)>();
             const double Length = 60_000;
             var answer = new byte[PlayInputWire.AnswerSize];
             double nextClick = 500;
@@ -264,9 +265,7 @@ namespace PadForge.Tests
                 notes.Now = Clock();
                 while (there.TryPeek(out _, out double at) && at <= now)
                 {
-                    int events = notes.Events.Count;
                     if (receiver.OnMessage(there.Dequeue(), Clock(), answer) && random.NextDouble() >= loss) back.Enqueue([.. answer], Arrives());
-                    Assert.True(notes.Events.Count == events || notes.At != null);
                 }
                 while (back.TryPeek(out _, out double at) && at <= now) sender.OnAnswer(back.Dequeue());
             }
@@ -278,7 +277,7 @@ namespace PadForge.Tests
             Assert.Equal((0, 0, 0, 0), (notes.Fingers.Count, notes.TouchesOfNoFinger, notes.X, notes.Y));
             Assert.Equal(pointer, notes.At);
             Assert.InRange(clicks.Count, 200, 400);
-            Assert.Equal(2 * clicks.Count, notes.Events.Count);
+            Assert.Equal(clicks.SelectMany(c => new (int, int)?[] { c, c }), notes.Events.Select(e => e.Place));     // the button's down and its up
         }
 
         /// <summary>The message with the pointer's new place got lost, and the button goes down. The place comes in front of the button,
@@ -682,6 +681,8 @@ namespace PadForge.Tests
             pair.Sender.Touch(0, PlayTouchPhase.Down, 1, 1, pair.Now);
             pair.Still = false;
             Assert.Equal((1, 1), (pair.Notes.Down.Count, pair.Notes.Fingers.Count));
+            Assert.Equal(pair.Notes.Events.Count, Assert.Single(pair.Notes.Touches).Before);
+            Assert.Equal(PlayInputKind.KeyDown, pair.Notes.Events[^1].Input.Kind);
         }
 
         [Fact]
@@ -1293,7 +1294,7 @@ namespace PadForge.Tests
         private static PlayInputEvent Wheel(int units, bool sideways = false) =>
             new(sideways ? PlayInputKind.WheelSideways : PlayInputKind.Wheel, false, unchecked((ushort)units), 0);
 
-        private static int Turned(IEnumerable<(PlayInputEvent Input, int X, int Y, long Time)> events, PlayInputKind kind = PlayInputKind.Wheel) =>
+        private static int Turned(IEnumerable<(PlayInputEvent Input, int X, int Y, long Time, (int X, int Y)? Place)> events, PlayInputKind kind = PlayInputKind.Wheel) =>
             events.Where(e => e.Input.Kind == kind).Sum(e => (short)e.Input.Code);
 
         /// <summary>A wheel spins freely while the way stands still, and the hand on it moves the mouse. The capture goes on, the whole turn
@@ -1363,7 +1364,9 @@ namespace PadForge.Tests
             Assert.Equal((5, 5), (turns[^1].X, turns[^1].Y));
             if (next == "key") Assert.Equal(100 * 120, Turned(pair.Notes.Events.TakeWhile(e => e.Input != KeyDown('A'))));
             if (next == "finger") Assert.Equal("0+7,7", pair.Notes.Touched);
+            if (next == "finger") Assert.Equal(100 * 120, Turned(pair.Notes.Events.Take(pair.Notes.Touches[0].Before)));
             if (next == "place") Assert.Equal((9, 9), pair.Notes.At);
+            if (next == "place") Assert.All(turns, t => Assert.Null(t.Place));
             if (next == "end") Assert.Equal(100 * 120, Turned(pair.Notes.Events.TakeWhile(e => e.Input.Kind != PlayInputKind.KeyUp)));
             Assert.Equal(next == "end" ? 0 : next == "key" ? 2 : 1, pair.Notes.Down.Count);
         }

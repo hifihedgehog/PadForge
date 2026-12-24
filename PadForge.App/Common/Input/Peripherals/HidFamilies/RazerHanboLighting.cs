@@ -30,8 +30,8 @@ namespace PadForge.Common.Input.Peripherals
     /// red and blue for each of the zone's LEDs, and a 2 ms wait after it,
     /// since a color write gets no answer (cpp:133-174). The lights are the
     /// razer_device zones: a pump of 16 and three fans of 18
-    /// (RazerDevices.cpp:9759-9830). OpenRGB never sends the Direct mode's
-    /// brightness (DeviceUpdateMode sends nothing for it), nor does
+    /// (RazerDevices.cpp:9788-9859 at 252dbed4). OpenRGB never sends the
+    /// Direct mode's brightness (DeviceUpdateMode sends nothing for it), nor does
     /// PadForge.</para>
     ///
     /// <para>The hand-back is OpenRGB's Spectrum Cycle, the one effect of the

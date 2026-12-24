@@ -575,9 +575,15 @@ namespace PadForge
             // MainWindow.OnClosing (Environment.Exit, AppDomain unload).
             // ProcessExit does NOT fire after an unhandled exception;
             // the crash handler carries its own invoke for that path.
-            // Idempotent after a clean stop.
+            // Idempotent after a clean stop. Then a restart of the
+            // Bluetooth radio or a repair of Windows' Bluetooth enumerator
+            // that still runs is waited for, which the window's close has
+            // done already on its own path.
             AppDomain.CurrentDomain.ProcessExit += (s2, e2) =>
-            { try { PanicQuiesce?.Invoke(); } catch { } };
+            {
+                try { PanicQuiesce?.Invoke(); } catch { }
+                Services.Ds3DriverInstaller.CloseRepairs(Services.Ds3DriverInstaller.ExitRepairWaitMs);
+            };
             DispatcherUnhandledException += App_DispatcherUnhandledException;
             Dispatcher.UnhandledExceptionFilter += Dispatcher_UnhandledExceptionFilter;
 
@@ -888,12 +894,16 @@ namespace PadForge
             // not wait for the async close that request starts (wpf
             // Application.cs:2125-2127, Window.cs:4408-4412). So a taken touchpad
             // gets its hide off here, and a mute PC its sound, before this
-            // returns.
+            // returns. Last, a Bluetooth radio that is off for its restart
+            // comes back, and a repair that has stopped Windows' audio
+            // services starts them again: they belong to the PC and would
+            // stay off for whoever signs in next.
             if (!e.Cancel)
             {
                 (MainWindow as PadForge.MainWindow)?.ReleaseTouchpadsForSessionEnd();
                 (MainWindow as PadForge.MainWindow)?.EndMuteForSessionEnd();
                 (MainWindow as PadForge.MainWindow)?.PrepareForExit();
+                Services.Ds3DriverInstaller.CloseRepairs(Services.Ds3DriverInstaller.SessionEndRepairWaitMs);
             }
         }
 

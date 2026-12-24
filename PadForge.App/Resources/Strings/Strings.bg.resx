@@ -1573,7 +1573,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Смесване на каналите по Bauer, от стерео към бинаурален звук, за изход към слушалки.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus кодер, написан изцяло на C#, който осигурява звука за високоговорителя на DualSense през Bluetooth. От Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus кодер и декодер за звука на DualSense през Bluetooth и за звука на „Отдалечена игра“. От Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Референции за мерник и лупа</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Кръстът и точката му от CSGOCrosshair на Skarbo (без публикуван лиценз), стиловете „Кръг“, с картина и с контур от Crosshair-Overlay (MIT), както и режимите „Леща“ и „Цял екран“ на лупата от Windows-classic-samples на Microsoft (MIT). Само документация, не е включен код.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Офлайн разпознаване на реч, което чува фразите на гласовите макроси. От Alpha Cephei. Моделът е включен в PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Криптография за сдвояването и транспорта на Отдалечена връзка (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Сдвояването и транспортът на Отдалечена връзка, както и шифроването на „Отдалечена игра“.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Включени драйвери за Bluetooth профил и PSM филтър от nefarius, които позволяват на DualShock 3 да се свързва през общия Bluetooth адаптер. Инсталират се от приложението при сдвояване.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge не можа да запише подробностите в crash.log
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Сървърът и клиентът на Model Context Protocol зад връзката с асистенти и PadForge.exe --mcp, от Model Context Protocol a Series of LF Projects, LLC. Приносите, направени преди преминаването му към Apache 2.0, и кодът на mcpdotnet, от който е израснал, са под MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions и DependencyInjection.Abstractions, върху които е изграден MCP C# SDK, от Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Референции за „Отдалечена игра“</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Как „Отдалечена игра“ изпраща картината и звука, приема входа и се свързва, взето от Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) и неговия nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) и ZeroTier (MPL-2.0). Само документация, не е включен код.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Референции за RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Наслагванията, показвани през RivaTuner Statistics Server, записани в оформлението на RTSSSharedMemory.h от RivaTuner SDK (без публикуван лиценз) така, както ги записват CapFrameX (MIT) и RTSSSharedMemoryNET (LGPL-3.0), и както ги управляват Handheld Companion и steam-deck-tools (CC BY-NC-SA 4.0). Само документация, не е включен код.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Референции за подписващите програми</value></data>
@@ -4700,9 +4702,9 @@ PadForge не можа да запише подробностите в crash.log
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Добавено е дистанционното на {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Въведете IPv4 адрес, например 192.168.1.20, с порт след двоеточие, ако не е 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge чете до 8 дистанционни по мрежата. Премахнете едно, за да добавите друго.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Свържете контролера PlayStation Move или Navigation с USB кабел и щракнете „Сдвои“. PadForge записва този компютър в контролера, запазва калибрирането на движението на Move и го регистрира. Когато приключи, изключете кабела на контролера и натиснете бутона PS, за да се свържете чрез Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Свържете контролера PlayStation Move или Navigation с USB кабел и щракнете „Сдвои“. PadForge записва този компютър в контролера, запазва калибрирането на движението на Move и го регистрира. Докато това се изпълнява, Bluetooth устройствата прекъсват връзката си за няколко секунди и звукът може да спре за момент. Когато приключи, изключете кабела на контролера и натиснете бутона PS, за да се свържете чрез Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Не е намерен контролер PlayStation Move или Navigation, свързан чрез USB. Свържете го с USB кабел и опитайте отново.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Свържете DualShock 3 с USB кабел и щракнете „Сдвои“. PadForge записва този компютър в контролера и го регистрира. Когато приключи, изключете кабела на контролера и натиснете бутона PS, за да се свържете чрез Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Свържете DualShock 3 с USB кабел и щракнете „Сдвои“. PadForge записва този компютър в контролера и го регистрира. Докато това се изпълнява, Bluetooth устройствата прекъсват връзката си за няколко секунди и звукът може да спре за момент. Когато приключи, изключете кабела на контролера и натиснете бутона PS, за да се свържете чрез Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Настройване на контролера. Дръжте го свързан чрез USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Готово. Изключете кабела на контролера и натиснете бутона PS. Той ще се появи в списъка ви с устройства.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Не е намерен DualShock 3, свързан чрез USB. Свържете го с USB кабел и опитайте отново.</value></data>
@@ -4713,6 +4715,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Сдвояването не завърши. Неуспешната стъпка е показана по-горе.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows не успя да презареди своя Bluetooth драйвер, защото премахнато Bluetooth устройство все още се държи отворено от: {0}. Затворете или рестартирайте всяко от тях и опитайте отново.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows не успя да презареди своя Bluetooth драйвер, защото някаква програма все още държи отворено премахнато Bluetooth устройство. Затворете програмите, които възпроизвеждат звук или използват Bluetooth, и опитайте отново.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows не рестартира Bluetooth, затова сдвояването не е завършено. Затворете другите програми, които използват Bluetooth, и след това щракнете отново „Сдвои“.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Затвори</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC етикети</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Докоснете етикет до четеца и му дайте име. Той се превръща в бутон, който можете да съпоставите.</value></data>
@@ -6519,6 +6522,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Светлинна лента за {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Стартиране на програма</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Обхват на {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Блокирай {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Импортиран профил</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Импортиран макрос</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Предварителна настройка {0}</value></data>
@@ -7285,7 +7289,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Няма отговор</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Никой не отговори на въпроса на {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Още не</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} току-що отказа достъп на този компютър.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} все още не приема нова заявка от този компютър.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Отдалечена игра е на пауза</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ще бъде отново достъпна {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Гледат четири устройства</value></data>

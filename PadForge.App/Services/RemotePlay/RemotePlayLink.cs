@@ -35,15 +35,19 @@ namespace PadForge.Services.RemotePlay
         private readonly Func<string, string> _nameOf;
         private readonly Func<string, IPAddress> _addressOf;
         private readonly Func<int> _port;
+        private readonly Func<string, bool> _trusted;
 
         /// <param name="nameOf">The name a linked PC has here, from its
         /// fingerprint.</param>
         /// <param name="addressOf">The address the link reaches that PC at, or
         /// null while only a relay does.</param>
         /// <param name="port">The UDP port of a browser's picture.</param>
-        internal RemotePlayLink(RemotePlaySessions sessions, RemotePlayHost host, Func<string, string> nameOf, Func<string, IPAddress> addressOf, Func<int> port)
+        /// <param name="trusted">Whether the user has not removed the PC with that
+        /// fingerprint. Null when each one counts.</param>
+        internal RemotePlayLink(RemotePlaySessions sessions, RemotePlayHost host, Func<string, string> nameOf, Func<string, IPAddress> addressOf, Func<int> port,
+            Func<string, bool> trusted = null)
         {
-            (_sessions, _host, _nameOf, _addressOf, _port) = (sessions, host, nameOf, addressOf, port);
+            (_sessions, _host, _nameOf, _addressOf, _port, _trusted) = (sessions, host, nameOf, addressOf, port, trusted ?? (_ => true));
             _words = new RemotePlayTalk(sessions, host);
         }
 
@@ -80,7 +84,11 @@ namespace PadForge.Services.RemotePlay
 
             private void Ask(JsonElement message)
             {
-                if (RemotePlayTalk.Text(message, "type") != "ask") { talk.End(); return; }
+                string type = RemotePlayTalk.Text(message, "type");
+                // A window that closed while it had no request. It asks for nothing, so no card comes of it.
+                if (type == "leave") link._sessions.Leave(talk.PeerFingerprint, RemotePlayTalk.Text(message, "resume"));
+                // What a PC said before the user removed it can still arrive.
+                if (type != "ask" || !link._trusted(talk.PeerFingerprint)) { talk.End(); return; }
                 _wish = LinkStreamWish.Read(message);
                 if (_wish != null && !talk.IsDirect)
                 {
@@ -89,6 +97,8 @@ namespace PadForge.Services.RemotePlay
                     return;
                 }
                 _line = link._words.Ask(message, link._nameOf(talk.PeerFingerprint), peer: talk.PeerFingerprint);
+                // The user may have removed it just now, and stopped its places before this one was there.
+                if (!link._trusted(talk.PeerFingerprint)) link._sessions.StopPeer(talk.PeerFingerprint);
                 _ = TellAsync(_line, _wish?.Slot);
             }
 

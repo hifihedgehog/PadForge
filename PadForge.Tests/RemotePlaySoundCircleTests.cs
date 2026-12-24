@@ -66,7 +66,7 @@ namespace PadForge.Tests
 
             public int MaxPacket => 1200;
             public void SendRtp(byte[] packet, int length) => Watcher._window.Put(new LinkSound(
-                BinaryPrimitives.ReadUInt16BigEndian(packet.AsSpan(2)), BinaryPrimitives.ReadUInt32BigEndian(packet.AsSpan(4)), packet[12..length]));
+                BinaryPrimitives.ReadUInt16BigEndian(packet.AsSpan(2)), packet[12..length]));
             public void SendRtcp(byte[] packet, int length) { }
 
             /// <summary>The next 10 ms of the output. Each loopback gets what

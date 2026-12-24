@@ -321,8 +321,8 @@ namespace PadForge.Tests
 
         /// <summary>The Mouse Dock Pro is painted one color by the frame
         /// OpenRGB paints it with: one row of nine and the custom frame
-        /// effect, under ID FF (RazerDevices.cpp:9455-9473), and light by
-        /// light in the same reports.</summary>
+        /// effect, under ID FF (RazerDevices.cpp:9484-9502 at 252dbed4), and
+        /// light by light in the same reports.</summary>
         [Fact]
         public void TheMouseDockPro_IsPaintedByItsFrame()
         {

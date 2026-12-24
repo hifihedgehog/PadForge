@@ -435,6 +435,7 @@
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nefi 25:26</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus codificador ha decodificador DualSense pu Bluetooth rupive ha Remote Play pu peg̃uarã. Logan Stromberg rembiapo.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -1600,6 +1601,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link ñembojoaju ha marandu ñembohasa, ha Remote Play cifrado.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -1646,7 +1648,9 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="DjiPair_Added" xml:space="preserve"><value>Control oñembojoapýva</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Oñembojoapy control {0}-pe.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge olee 8 control peve red rupi. Enohẽ peteĩ embojoapy hag̃ua ambue.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Embojoaju mando PlayStation Move térã Navigation cable USB reheve, upéi eikutu Emparejar. PadForge ohai ko PC mando ryepýpe, oñongatu Move calibración ñemongu'e rehegua, ha omboheraguapy mando. Upéva oiko aja, umi mba'e'oka Bluetooth ojei mbovy segundo aja, ha pu ikatu opyta sapy'ami. Opa vove, eipe'a mando ha ejopy ivotõ PS ojoaju hag̃ua Bluetooth rupive.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Ndojejuhúi mando PlayStation Move térã Navigation USB-pe. Embojoaju cable USB reheve ha eha'ã jey.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Embojoaju DualShock 3 cable USB reheve, upéi eikutu Emparejar. PadForge ohai ko PC mando ryepýpe ha omboheraguapy mando. Upéva oiko aja, umi mba'e'oka Bluetooth ojei mbovy segundo aja, ha pu ikatu opyta sapy'ami. Opa vove, eipe'a mando ha ejopy votõ PS ojoaju hag̃ua Bluetooth rupive.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Oñemboheko hína control. Eheja ojoaju USB rupi.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Oĩma. Eipe'a control ha ejopy votõ PS. Ojehechaukáta ne mba'e'oka lístape.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Ndojejuhúi DualShock 3 USB-pe. Embojoaju cable USB reheve ha eha'ã jey.</value></data>
@@ -2987,6 +2991,8 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol servidor ha cliente oĩva pytyvõhára joaju ha PadForge.exe --mcp rapykuéri, Model Context Protocol a Series of LF Projects, LLC rembiapo. Umi pytyvõ ojejapóva oho mboyve Apache 2.0-pe, ha mcpdotnet código heñóiháguive, oĩ MIT guýpe.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ha DependencyInjection.Abstractions, MCP C# SDK oñemopu'ãva hi'ári, Microsoft rembiapo.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Remote Play referencia kuéra</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Mba'éichapa Remote Play omondo ta'ãnga ha pu, ohupyty jeike ha ojoaju, oñemoñe'ẽva ko'ã proyecto-gui: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ha nICEr ipype oĩva (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ha ZeroTier (MPL-2.0). Documentación ramónte, ndaipóri código oñemondóva.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Omba'apo.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Omba'apo, pópe.</value></data>
   <data name="Plugins_TC_TurnDpad_Help" xml:space="preserve"><value>Upe mba'ére avei.</value></data>
@@ -3534,7 +3540,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Ndaipóri mbohovái</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Avave nombohovái porandu {0} pantállape oĩva.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ani gueteri</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} nomoneĩri ko PC sapy'ami mboyve.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} nomoneĩri gueteri ñemaña pyahu ko PC guive.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play ojejoko sapy'a</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ou jey {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Irundy mba'e'oka ohechahína</value></data>
@@ -3599,4 +3605,6 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Umi jeike remapeáva añoite ndog̃uahẽi ambue programa-pe. Opa ambue mba'e ohasa.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Remapeáramo jeike tekotevẽtereíva sistema jeporurã (techapyrã, clic asu/akatúa, ñemongu'e X/Y), ikatu ndaikatuvéi reisãmbyhy ne sistema. Eho tenonde reguerekóramo añoite ambue mba'e'oka jeike peg̃uarã. Peteĩ ñembosarái oleéva mouse directo ohupyty gueteri. Ikatu ojeipe'a peteĩ mouse USB Windows-gui {0} rupive.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ko red ndaikatúi ojapo joaju directo (ojogua peteĩ punto de acceso móvil térã NAT operador mba'évape). Upérõ joaju ohasa peteĩ relay rupive, ha upéva ombotapykue. Peteĩ VPN ha'eháicha ZeroTier, térã banda ancha ógape, ikatu ojoko upéva.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows nomoñepyrũi jey Bluetooth, upévare ñembojoaju ndopái gueteri. Emboty umi ambue programa oipurúva Bluetooth, upéi eikutu jey Emparejar.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Mbotove {0}</value></data>
 </root>

@@ -1074,10 +1074,6 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>The Sticks and Triggers section of the controller page (#574) alone, at the
-        /// page's width beside the sidebar in a window of the default 1100, of 1280, of 1440 and of
-        /// 1720, and of the least 900. A page in no window has no device, so the two groups are put
-        /// up by hand.</summary>
         /// <summary>The Controller Database row of Settings, General, with its
         /// More open, as the Database board draws it (#600): Download From
         /// naming a mirror, and Your Rows with the line on the rows of the
@@ -1122,6 +1118,10 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>The Sticks and Triggers section of the controller page (#574) alone, at the
+        /// page's width beside the sidebar in a window of the default 1100, of 1280, of 1440 and of
+        /// 1720, and of the least 900. A page in no window has no device, so the two groups are put
+        /// up by hand.</summary>
         private static void DrawSticksSection(App app, Dispatcher dispatcher, string dir, double scale, Action<string> step)
         {
             var vm = new PadViewModel(0);
@@ -1198,12 +1198,6 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>The Devices page (#574) in the states its board draws, at the page's width beside
-        /// the sidebar of a 1280-wide window (1016), of a 1440-wide one (1176) and of a 900-wide one
-        /// (636, where the panel stands under the list). The view model holds the board's rows, made here, and the
-        /// slots' chips are put in after each pick, since a pick builds them again from the slot
-        /// statics, which nothing here touches. A picture with a fold open closes it again after,
-        /// since its state is the app's.</summary>
         /// <summary>Mouse steering (#600): a Left Stick X row whose source is
         /// Mouse Travel X with its line as the Mouse board draws it, the same
         /// row on Mouse Speed, Mouse Position and a spinner's axis marked as
@@ -1313,6 +1307,12 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>The Devices page (#574) in the states its board draws, at the page's width beside
+        /// the sidebar of a 1280-wide window (1016), of a 1440-wide one (1176) and of a 900-wide one
+        /// (636, where the panel stands under the list). The view model holds the board's rows, made here, and the
+        /// slots' chips are put in after each pick, since a pick builds them again from the slot
+        /// statics, which nothing here touches. A picture with a fold open closes it again after,
+        /// since its state is the app's.</summary>
         private static void DrawDevicesPage(App app, Dispatcher dispatcher, string dir, double scale, Action<string> step)
         {
             const double PageWidth = 1016, Narrow = 636;

@@ -347,9 +347,10 @@ namespace PadForge.Tests
 
         /// <summary>By the plain address a page has no key, whatever cookie it
         /// sends, so the card offers no box. A new access code ends the talk and
-        /// the picture. The page's token brings the picture back by neither
-        /// address: a page that comes with it hears that it was stopped. Asked
-        /// anew it waits on a card.</summary>
+        /// the picture, and the page hears so before its line goes. The page's
+        /// token brings the picture back by neither address: a page that comes
+        /// with it hears that it was stopped. Asked anew it waits on a
+        /// card.</summary>
         [Fact]
         public async Task ByThePlainAddress_ThePageHasNoKey_AndANewCodeEndsIt()
         {
@@ -378,15 +379,117 @@ namespace PadForge.Tests
             browser.Take(Text(await Hear(talk), "sdp"));
             Assert.True(run.Watched.TryDequeue(out var watched));
 
+            // What the page asks after its Play Again: nothing is refused yet.
+            async Task<HttpStatusCode> Asked()
+            {
+                using var head = new HttpRequestMessage(HttpMethod.Head, run.Plain + "/play");
+                head.Headers.Add("Cookie", WebControllerAccess.CookieName + "=" + run.Code);
+                using var reply = await run.Http.SendAsync(head, run.Stop.Token);
+                return reply.StatusCode;
+            }
+            Assert.Equal(HttpStatusCode.MethodNotAllowed, await Asked());
+
             run.Server.SetPlainAccessCode(WebControllerAccess.Generate());
-            await Gone(talk);
+            Assert.Equal(("ended", "stopped"), Of(await Hear(talk)));
+            Assert.Null(await Closed(talk));
             Assert.True(watched.Viewer.Ended);
+            Assert.Equal(HttpStatusCode.Forbidden, await Asked());
             using var again = await run.Open("/play/socket");
             await Say(again, JsonSerializer.Serialize(new { type = "ask", name = "Tab", pad = "ptablet", resume = token }));
             Assert.Equal("stopped", Text(await Hear(again), "why"));
             using var anew = await run.Open("/play/socket");
             await Say(anew, """{"type":"ask","name":"Tab","pad":"ptablet"}""");
             Assert.Equal("waiting", Text(await Hear(anew), "type"));
+        }
+
+        /// <summary>A page that came in with a replaced code and has not asked
+        /// yet puts up no card. Its line is cut at once, while a page that
+        /// watches still hears why it ends.</summary>
+        [Fact]
+        public async Task AReplacedCode_PutsUpNoCard()
+        {
+            using var run = new Run(ServedPages.Play, plain: true);
+            int changes = 0;
+            run.Sessions.Changed += (_, _) => Interlocked.Increment(ref changes);
+            using var talk = new ClientWebSocket();
+            talk.Options.SetRequestHeader("Cookie", WebControllerAccess.CookieName + "=" + run.Code);
+            await talk.ConnectAsync(new Uri(run.Plain.Replace("http:", "ws:") + "/play/socket"), run.Stop.Token);
+            run.Server.SetPlainAccessCode(WebControllerAccess.Generate());
+            try { await Say(talk, """{"type":"ask","name":"Tab","pad":"ptablet"}"""); }
+            catch (WebSocketException) { }
+            await Gone(talk);
+            Assert.Equal((0, 0), (Volatile.Read(ref changes), run.Sessions.Entries.Count));
+        }
+
+        /// <summary>The code can be replaced while an ask is taken, after the
+        /// stop that goes with the new one looked for whom to stop. That ask's
+        /// card goes again, and its page hears so.</summary>
+        [Fact]
+        public async Task ACodeReplacedDuringTheAsk_StopsIt()
+        {
+            var sessions = new RemotePlaySessions(new RemotePlayStore()) { On = true };
+            using var replaced = new CancellationTokenSource();
+            sessions.Changed += (_, _) => replaced.Cancel();
+            var page = new AskingPage();
+            await new RemotePlayWeb(sessions, new RemotePlayHost(sessions, () => [], (_, _) => { })).TalkAsync(page,
+                new RemotePlayRequest("GET", RemotePlayWeb.TalkPath, "pc", null, null, Socket: true, Secure: false, Plain: true),
+                new IPEndPoint(IPAddress.Loopback, 1), IPAddress.Loopback, CancellationToken.None, replaced.Token).WaitAsync(Soon);
+            Assert.Equal(new[] { "waiting", "ended stopped" }, page.Heard);
+            Assert.Empty(sessions.Entries);
+        }
+
+        /// <summary>A page that asks, hears, and closes when the PC
+        /// does.</summary>
+        private sealed class AskingPage : WebSocket
+        {
+            private readonly TaskCompletionSource _closed = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            private bool _asked;
+            public readonly List<string> Heard = new();
+
+            public override async Task<WebSocketReceiveResult> ReceiveAsync(ArraySegment<byte> buffer, CancellationToken stop)
+            {
+                if (_asked)
+                {
+                    await _closed.Task.WaitAsync(stop);
+                    return new WebSocketReceiveResult(0, WebSocketMessageType.Close, true);
+                }
+                _asked = true;
+                return new WebSocketReceiveResult(Encoding.UTF8.GetBytes("""{"type":"ask"}""", buffer), WebSocketMessageType.Text, true);
+            }
+
+            public override Task SendAsync(ArraySegment<byte> buffer, WebSocketMessageType type, bool last, CancellationToken stop)
+            {
+                var message = JsonSerializer.Deserialize<JsonElement>(buffer);
+                string kind = Text(message, "type");
+                if (kind != "choices") Heard.Add(kind == "ended" ? kind + " " + Text(message, "why") : kind);
+                return Task.CompletedTask;
+            }
+
+            public override Task CloseOutputAsync(WebSocketCloseStatus status, string why, CancellationToken stop) { _closed.TrySetResult(); return Task.CompletedTask; }
+            public override Task CloseAsync(WebSocketCloseStatus status, string why, CancellationToken stop) => CloseOutputAsync(status, why, stop);
+            public override void Abort() { }
+            public override void Dispose() { }
+            public override WebSocketState State => WebSocketState.Open;
+            public override WebSocketCloseStatus? CloseStatus => null;
+            public override string CloseStatusDescription => null;
+            public override string SubProtocol => null;
+        }
+
+        /// <summary>The bare plain address with its code leads to Remote Play
+        /// while that is the only page, and the browser has the code from then
+        /// on, since the address it is sent to has none.</summary>
+        [Fact]
+        public async Task TheBarePlainAddress_KeepsItsCodeOnTheWay()
+        {
+            using var run = new Run(ServedPages.Play, plain: true);
+            using var http = new HttpClient(new HttpClientHandler { UseCookies = false, AllowAutoRedirect = false }) { Timeout = Soon };
+            using var sent = await http.GetAsync(run.Plain + "/?code=" + run.Code);
+            Assert.Equal((HttpStatusCode.Found, "/play"), (sent.StatusCode, sent.Headers.Location.ToString()));
+            Assert.True(sent.Headers.TryGetValues("Set-Cookie", out var cookies), "the code is lost on the way");
+            using var next = new HttpRequestMessage(HttpMethod.Get, run.Plain + "/play");
+            next.Headers.Add("Cookie", cookies.Single().Split(';')[0]);
+            using var page = await http.SendAsync(next);
+            Assert.Equal(HttpStatusCode.OK, page.StatusCode);
         }
 
         // ─────────────────────────────────────────────
@@ -647,6 +750,7 @@ namespace PadForge.Tests
             var device = Assert.Single(run.Connected);
             // Whose pad it is, for its virtual controller.
             Assert.Equal(WebControllerServer.PlayPath(id), device.DevicePath);
+            Assert.True(WebControllerServer.IsPlayPad(device));
             Assert.True(device.HasTouchpad);
             Assert.Equal(new[] { 11, 12, 13, 14, 15, 17, 18, 19, 20, 21 },
                 device.GetDeviceObjects().Where(o => o.IsButton && o.InputIndex > 10 && o.InputIndex != 16).Select(o => o.InputIndex).Distinct().OrderBy(i => i));
@@ -717,6 +821,7 @@ namespace PadForge.Tests
             Assert.DoesNotContain("Remote Play", Text(await Hear(page), "name"));
             Assert.Equal(1, run.Server.ClientCount);
             Assert.False(run.Connected.Single().HasTouchpad);
+            Assert.False(WebControllerServer.IsPlayPad(run.Connected.Single()));
         }
 
         /// <summary>A pad whose phone fell silent lets go of everything, the

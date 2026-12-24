@@ -214,8 +214,7 @@ namespace PadForge.Common.Input.Peripherals
     /// The Razer feature report as PadForge speaks it to light one device
     /// with no vendor software (#494). Pure: every method builds or reads
     /// bytes, and none touches a device. Line numbers are those of openrazer
-    /// 477f4d6d and OpenRGB 01bd77c, the revisions the product table was
-    /// read from.
+    /// 477f4d6d and OpenRGB c6fc8016.
     ///
     /// <para>One report carries every command: 90 bytes, sent and read back
     /// as a HID feature report with report ID 0 (openrazer

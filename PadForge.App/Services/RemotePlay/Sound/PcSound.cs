@@ -155,20 +155,25 @@ namespace PadForge.Services.RemotePlay.Sound
 
         /// <summary>The PC's output is about to be muted, and its sound is
         /// silent for the viewers then too. A capture that hears past the mute
-        /// takes the present one's place first. False when there is
-        /// none.</summary>
+        /// takes the present one's place first. False when Windows has none.
+        /// Throws when it only did not come to it this time: the new one broke,
+        /// Windows gave no answer, or the sound's thread was still opening
+        /// another.</summary>
         internal bool PassMute()
         {
             lock (_bringing)
             {
                 // The one without PadForge hears past it too. When the circle is over, the output's own is on its way back.
                 if (Circle && _capture is { WithoutPadForge: true }) return true;
-                try { return Bring(_openPast()); }
-                catch (Exception e)
+                ISoundCapture past;
+                try { past = _openPast(); }
+                catch (Exception e) when (e is not TimeoutException)
                 {
                     SdlDiagLog.WriteLine("REMOTE PLAY sound: no way past a mute: " + e.Message);
                     return false;
                 }
+                if (!Bring(past)) throw new TimeoutException("the sound that hears past a mute was not taken over in time");
+                return true;
             }
         }
 

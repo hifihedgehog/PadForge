@@ -657,7 +657,7 @@ namespace PadForge.Tests
             rig.Session.Display = 1;
             Assert.Equal(3440.0 / 1440, rig.Session.Proportions);
             // A size that makes no sense, and a list that does not say which is the primary one.
-            rig.Says("""{"type":"allowed","displays":[{"id":"\\\\.\\DISPLAY1","width":3440,"height":0},{"id":"\\\\.\\DISPLAY2","width":1600,"height":1000}]}""");
+            rig.Says("""{"type":"allowed","displays":[{"id":"\\\\.\\DISPLAY2","width":1600,"height":1000},{"id":"\\\\.\\DISPLAY1","width":3440,"height":0}]}""");
             Assert.Null(rig.Session.Proportions);
             rig.Session.Display = 0;
             Assert.Null(rig.Session.Proportions);

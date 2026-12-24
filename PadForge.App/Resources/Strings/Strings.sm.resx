@@ -512,7 +512,7 @@
   <data name="About_TestimonyInvite" xml:space="preserve"><value>Ua valaʻaulia ma le faʻaaloalo oe e asiasi i le ComeUntoChrist.org ma aʻoaʻo atili e uiga ia te Ia ma Le Ekalesia a Iesu Keriso o le Au Paia o Aso e Gata Ai.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder Opus i le C# atoa e faʻagaoioia ai le leo o le speaker DualSense e ala i le Bluetooth. Na saunia e Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder ma le decoder Opus mo le leo o le DualSense e ala i le Bluetooth ma le leo o le Taʻalo Mamao. Na saunia e Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_SAxenseDesc" xml:space="preserve"><value>Suʻesuʻega o le leo Bluetooth DualSense a egormanga: le auala e feaveaʻi ai packet e alu ai le leo o le speaker o le controller. apps.sdore.me/SAxense.</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
@@ -1782,7 +1782,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Masini iloa tautala e aunoa ma le initaneti e faʻalogo i fuaitau o macro tautala. Saunia e Alpha Cephei. O le model o loʻo i totonu o PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Faʻalilolilo mo le pair ma le felauaiga a le Fesoʻotaʻiga Mamao (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Le pair ma le felauaiga a le Fesoʻotaʻiga Mamao, ma le faʻalilolilo o le Taʻalo Mamao.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -1847,9 +1847,9 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="DjiPair_Added" xml:space="preserve"><value>Remote ua faʻaopoopo</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Ua faʻaopoopo le remote i {0}.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>E oʻo i le 8 remote e faitau e PadForge i le fesoʻotaʻiga. Aveese se tasi e faʻaopoopo ai se isi.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Faʻafesoʻotaʻi le controller PlayStation Move po o Navigation i se uaea USB, ona kiliki lea o Pair. E tusi e PadForge lenei PC i totonu o le controller, faʻasao le calibration o gaioiga a le Move, ma resitala. A uma, aveese le uaea o le controller ma ʻoʻomi lona faʻamau PS e fesoʻotaʻi ai i le Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Faʻafesoʻotaʻi le controller PlayStation Move po o Navigation i se uaea USB, ona kiliki lea o Pair. E tusi e PadForge lenei PC i totonu o le controller, faʻasao le calibration o gaioiga a le Move, ma resitala. Aʻo faʻagasolo, e motu le fesoʻotaʻiga o masini Bluetooth mo ni nai sekone, ma e ono taofi le leo mo sina taimi puupuu. A uma, aveese le uaea o le controller ma ʻoʻomi lona faʻamau PS e fesoʻotaʻi ai i le Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>E leai se controller PlayStation Move po o Navigation na maua i le USB. Faʻafesoʻotaʻi i se uaea USB ma toe taumafai.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Faʻafesoʻotaʻi le DualShock 3 i se uaea USB, ona kiliki lea o Pair. E tusi e PadForge lenei PC i totonu o le controller ma resitala. A uma, aveese le uaea o le controller ma ʻoʻomi le faʻamau PS e fesoʻotaʻi ai i le Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Faʻafesoʻotaʻi le DualShock 3 i se uaea USB, ona kiliki lea o Pair. E tusi e PadForge lenei PC i totonu o le controller ma resitala. Aʻo faʻagasolo, e motu le fesoʻotaʻiga o masini Bluetooth mo ni nai sekone, ma e ono taofi le leo mo sina taimi puupuu. A uma, aveese le uaea o le controller ma ʻoʻomi le faʻamau PS e fesoʻotaʻi ai i le Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>O loʻo seti le controller. Tuʻu pea ia fesoʻotaʻi i le USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Ua sauni. Aveese le uaea o le controller ma ʻoʻomi le faʻamau PS. O le a faʻaali i lau lisi o masini.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>E leai se DualShock 3 na maua i le USB. Faʻafesoʻotaʻi i se uaea USB ma toe taumafai.</value></data>
@@ -1860,6 +1860,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Na lē uma le pair. O loʻo faʻaali i luga le laasaga na lē manuia.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Na lē mafai e Windows ona toe utaina lona driver Bluetooth, ona o loʻo tatala pea se masini Bluetooth ua aveʻese e: {0}. Tapuni pe toe amata taʻitasi, ona toe taumafai lea.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Na lē mafai e Windows ona toe utaina lona driver Bluetooth, ona o loʻo tatala pea e se polokalame se masini Bluetooth ua aveʻese. Tapuni polokalame e taina ai leo pe faʻaaogā le Bluetooth, ona toe taumafai lea.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Na lē toe amataina e Windows le Bluetooth, o lea e leʻi uma ai le pair. Tapuni isi polokalame o loʻo faʻaaogā le Bluetooth, ona toe kiliki lea o Pair.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tapuni</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Paʻi se tag i le reader ma faʻaigoa. E avea ma faʻamau e mafai ona e faʻafanua.</value></data>
@@ -3589,6 +3590,8 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Le server ma le client Model Context Protocol i tua o le fesoʻotaʻiga ma fesoasoani ma PadForge.exe --mcp, saunia e Model Context Protocol a Series of LF Projects, LLC. O sao na faia aʻo leʻi siitia atu i le Apache 2.0, ma le code mcpdotnet na tupu mai ai, o loʻo i lalo o le MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ma DependencyInjection.Abstractions, lea ua fausia ai le MCP C# SDK, saunia e Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Punaoa mo le Taʻalo Mamao</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>O le auala e auina atu ai e le Taʻalo Mamao le ata ma le leo, talia ai faʻatonuga a le tagata taʻalo, ma fesoʻotaʻi ai, na faitau mai Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ma lona nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ma ZeroTier (MPL-2.0). Na o faʻamatalaga, e leai se code e aofia ai.</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay o le Motusia o se Masini</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay o le Fesoʻotaʻi o se Masini</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay o se Masini e leʻi Tofia</value></data>
@@ -4222,7 +4225,7 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Leai se tali</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>E leai se tasi na tali i le fesili i le lau o {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>E leʻi oʻo i le taimi</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>E leʻi leva ona teʻena e {0} lenei PC.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>E leʻo talia e {0} se talosaga fou mai lenei PC i le taimi nei.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Ua taofi mo se taimi le Taʻalo Mamao</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>E toe faʻaauau {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>E fa masini o loʻo matamata</value></data>
@@ -4364,4 +4367,5 @@ E te manaʻo e aveʻese e PadForge i latou nei? E manaʻomia ai le faʻatagaga a
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>E taofia naʻo input ua e tofia ina ia lē oʻo atu i isi polokalame. O isi mea uma e oʻo atu pea.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Afai e te tofia input e tāua mo le faʻaaogāina o le PC (mo se faʻataʻitaʻiga, kiliki agavale/taumatau, gaioiga X/Y), e ono lē mafai ona e toe pulea lau PC. Faʻaauau naʻo pe afai e i ai sau isi masini input e mafai ona faʻaaogā. O se taʻaloga e faitau saʻo le mouse e maua pea ana faʻaoga. E mafai ona aveʻese se mouse USB mai Windows e ala i le {0}.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>E lē mafai e lenei fesoʻotaʻiga initaneti ona faia ni fesoʻotaʻiga tuʻusaʻo (e foliga mai o se hotspot telefoni poʻo se NAT a le kamupani o fesoʻotaʻiga). Ona ui atu lea o le fesoʻotaʻiga i se relay, ma e faʻateleina ai le faʻatuai. E mafai ona ʻalofia lena mea i se VPN e pei o ZeroTier, poʻo se initaneti broadband i le fale.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Poloka {0}</value></data>
 </root>

@@ -1573,7 +1573,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Bauer унакрсно мешање канала, из стереофонског у бинаурални звук, за излаз на слушалице.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus енкодер у чистом C# коду који шаље звук на звучник DualSense контролера преко Bluetooth везе. Аутор: Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus енкодер и декодер за DualSense звук преко Bluetooth везе и за звук функције Играње на даљину. Аутор: Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Референце за нишан и лупу</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Крст и његова тачка из CSGOCrosshair аутора Skarbo (лиценца није објављена), стилови Круг, слика и контура из Crosshair-Overlay (MIT), и Сочиво и зумирање преко целог екрана за лупу из Windows-classic-samples компаније Microsoft (MIT). Само документација, не испоручује се код.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Препознавање говора без интернета које чује фразе гласовних макроа. Аутор: Alpha Cephei. Модел се испоручује унутар програма PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Криптографија за упаривање и пренос Удаљене везе (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Упаривање и пренос Удаљене везе, као и шифровање функције Играње на даљину.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Приложени Bluetooth профил и PSM филтер драјвери аутора nefarius који омогућавају да се DualShock 3 повеже преко заједничког радија. Инсталирају се у апликацији приликом упаривања.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol сервер и клијент иза везе са асистентима и PadForge.exe --mcp, аутор Model Context Protocol a Series of LF Projects, LLC. Доприноси дати пре преласка на Apache 2.0 и mcpdotnet код из којег је настао су под MIT лиценцом.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions и DependencyInjection.Abstractions, на којима је изграђен MCP C# SDK, аутор Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Референце за Играње на даљину</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Како Играње на даљину шаље слику и звук, прима унос и повезује се, прочитано из Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) и његовог nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) и ZeroTier (MPL-2.0). Само документација, не испоручује се код.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Референце за RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Преклопи приказани преко RivaTuner Statistics Server, записани у распореду датотеке RTSSSharedMemory.h из RivaTuner SDK (лиценца није објављена) онако како их записују CapFrameX (MIT) и RTSSSharedMemoryNET (LGPL-3.0) и како њима управљају Handheld Companion и steam-deck-tools (CC BY-NC-SA 4.0). Само документација, не испоручује се код.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Референце за потписнике програма</value></data>
@@ -4700,9 +4702,9 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Додат је даљински управљач на адреси {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Унесите IPv4 адресу, на пример 192.168.1.20, са портом после двотачке ако није 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge очитава до 8 даљинских управљача преко мреже. Уклоните један да бисте додали други.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Повежите PlayStation Move или Navigation контролер USB каблом, а затим кликните на „Упари“. PadForge уписује овај рачунар у контролер, чува калибрацију покрета за Move и региструје га. Када заврши, искључите контролер и притисните његово PS дугме да бисте се повезали преко Bluetooth везе.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Повежите PlayStation Move или Navigation контролер USB каблом, а затим кликните на „Упари“. PadForge уписује овај рачунар у контролер, чува калибрацију покрета за Move и региструје га. Док то траје, Bluetooth уређаји губе везу на неколико секунди, а звук може накратко да престане. Када заврши, искључите контролер и притисните његово PS дугме да бисте се повезали преко Bluetooth везе.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Није пронађен PlayStation Move или Navigation контролер на USB вези. Повежите га USB каблом и покушајте поново.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Повежите DualShock 3 USB каблом, а затим кликните на „Упари“. PadForge уписује овај рачунар у контролер и региструје га. Када заврши, искључите контролер и притисните PS дугме да бисте се повезали преко Bluetooth везе.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Повежите DualShock 3 USB каблом, а затим кликните на „Упари“. PadForge уписује овај рачунар у контролер и региструје га. Док то траје, Bluetooth уређаји губе везу на неколико секунди, а звук може накратко да престане. Када заврши, искључите контролер и притисните PS дугме да бисте се повезали преко Bluetooth везе.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Подешавање контролера. Држите га повезаним преко USB кабла.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Спремно. Искључите контролер и притисните PS дугме. Појавиће се на листи уређаја.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Није пронађен DualShock 3 на USB вези. Повежите га USB каблом и покушајте поново.</value></data>
@@ -4713,6 +4715,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Упаривање није довршено. Корак који није успео приказан је изнад.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows није могао поново да учита Bluetooth драјвер, јер уклоњени Bluetooth уређај још увек држе отвореним: {0}. Затворите или поново покрените сваки од њих, па покушајте поново.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows није могао поново да учита Bluetooth драјвер, јер неки програм још увек држи отвореним уклоњени Bluetooth уређај. Затворите програме који пуштају звук или користе Bluetooth, па покушајте поново.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows није поново покренуо Bluetooth, па упаривање није довршено. Затворите друге програме који користе Bluetooth, а затим поново кликните на „Упари“.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Затвори</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ознаке</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Прислоните ознаку на читач и дајте јој назив. Постаје дугме које можете мапирати.</value></data>
@@ -6519,6 +6522,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} светлосна трака</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Покрени програм</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Опсег: {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Блокирај {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Увезени профил</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Увезени макро</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Шаблон {0}</value></data>
@@ -7285,7 +7289,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Нема одговора</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Нико није одговорио на упит на рачунару {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Још не</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Рачунар {0} малопре није дозволио овом рачунару.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Рачунар {0} још не прима нови захтев од овог рачунара.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Играње на даљину је паузирано</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Поново ће бити доступно {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Гледају четири уређаја</value></data>

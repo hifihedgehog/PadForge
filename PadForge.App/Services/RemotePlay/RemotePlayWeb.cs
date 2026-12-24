@@ -154,7 +154,13 @@ namespace PadForge.Services.RemotePlay
         /// <param name="request">The one that opened the socket.</param>
         /// <param name="local">The address the page came in on, with the port
         /// for the picture.</param>
-        internal async Task TalkAsync(WebSocket socket, RemotePlayRequest request, IPEndPoint local, IPAddress remote, CancellationToken stop)
+        /// <param name="codeReplaced">Canceled when the access code the page
+        /// came in with is replaced, before
+        /// <see cref="RemotePlaySessions.StopPlain"/>. A page that has not
+        /// asked yet is cut then. One that has is stopped, and hears
+        /// so.</param>
+        internal async Task TalkAsync(WebSocket socket, RemotePlayRequest request, IPEndPoint local, IPAddress remote, CancellationToken stop,
+            CancellationToken codeReplaced = default)
         {
             RemotePlayLine line = null;
             var telling = Task.CompletedTask;
@@ -163,9 +169,14 @@ namespace PadForge.Services.RemotePlay
             {
                 var buffer = new byte[LongestMessage];
                 over.CancelAfter(Patience);
-                if (await HearAsync(socket, buffer, over.Token).ConfigureAwait(false) is not { } ask || RemotePlayTalk.Text(ask, "type") != "ask") return;
+                using var asking = CancellationTokenSource.CreateLinkedTokenSource(over.Token, codeReplaced);
+                if (await HearAsync(socket, buffer, asking.Token).ConfigureAwait(false) is not { } ask || RemotePlayTalk.Text(ask, "type") != "ask") return;
+                asking.Token.ThrowIfCancellationRequested();
                 over.CancelAfter(Timeout.InfiniteTimeSpan);
                 line = _words.Ask(ask, Written(remote), KeyOf(request), plain: request.Plain);
+                // The stop that came with the new code may have been before this ask.
+                if (codeReplaced.IsCancellationRequested) Sessions.Fail(line, RemotePlayEnd.Stopped);
+                using var end = codeReplaced.Register(() => over.CancelAfter(Farewell));
                 telling = TellAsync(socket, line, over);
                 while (await HearAsync(socket, buffer, over.Token).ConfigureAwait(false) is { } message) _words.Hear(line, message, _ => local);
             }

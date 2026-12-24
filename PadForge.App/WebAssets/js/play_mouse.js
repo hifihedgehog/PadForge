@@ -17,8 +17,9 @@
 // further than a window is wide. So a press in the picture locks the mouse
 // then. It is free again when the PC shows its pointer, or after Esc.
 //
-// Fingers and pens belong to js/play_input.js. Every browser makes touches of
-// a pen's tip.
+// Fingers belong to js/play_input.js, and so does a pen where the browser makes
+// touches of its tip, as on Windows, Android and an iPad. On a Mac, and in
+// Firefox on Linux, the browser tells of a pen as of a mouse, and it is one here.
 var PlayMouse = function (stage, on) {
     "use strict";
     var STEP_MS = 4;             // at most 250 messages a second
@@ -33,10 +34,14 @@ var PlayMouse = function (stage, on) {
     var BITS = [1, 4, 2, 8, 16]; // a button in "buttons" of an event, by the button's number
     var FREE = 0, ASKED = 1, LOCKED = 2;
     var MAC = /^Mac/.test(navigator.platform) && !navigator.maxTouchPoints;      // an iPad says that it is one too
+    // No touches come of a pen here. Firefox on Android makes them. It can call itself one on Linux, but its platform is always ARM.
+    var PENS = MAC || (/^Linux x86/.test(navigator.platform) && /Firefox/.test(navigator.userAgent));
 
     function now() { return performance.now(); }
 
     function counting() { return on.plays() && on.counts(); }
+
+    function points(e) { return e.pointerType === "mouse" || (PENS && e.pointerType === "pen"); }
 
     // ── The PC's pointer ──
     var shown = true, since = 0;                // as the PC said last, and since when
@@ -74,7 +79,10 @@ var PlayMouse = function (stage, on) {
     }
 
     // Safari joins moves into one event, and gives it the distance of the last
-    // of them alone. The others stand in its parts.
+    // of them alone. The others stand in its parts, with the system's
+    // acceleration in them. So the page does not ask Safari for motion without
+    // it, or the last part would not be the event's. Over plain HTTP Safari
+    // keeps the parts to itself, and only the last move counts.
     function add(e) {
         var parts = e.getCoalescedEvents ? e.getCoalescedEvents() : [], end = parts[parts.length - 1];
         if (!end || end.movementX !== e.movementX || end.movementY !== e.movementY) parts = [e];
@@ -122,7 +130,7 @@ var PlayMouse = function (stage, on) {
     // says there that every move went nowhere. The buttons are read from the
     // second, which has their changes too.
     function onRaw(e) {
-        if (e.pointerType !== "mouse" || own || !counting()) return;
+        if (!points(e) || own || !counting()) return;
         askFirst();
         if (e.movementX || e.movementY) raw = true;
         if (turns()) { dx += e.movementX; dy += e.movementY; }
@@ -152,7 +160,7 @@ var PlayMouse = function (stage, on) {
     // picture is not the PC's. One that went up where the page does not hear
     // of it is up with the next event.
     function onPointer(e) {
-        if (e.pointerType !== "mouse") return;
+        if (!points(e)) return;
         var fresh = e.type === "pointerdown" ? e.buttons : e.button < 0 ? 0 : e.buttons & ~seen;
         seen = e.buttons;
         if (e.type === "pointerdown") own = !e.button && on.keeps();
@@ -188,7 +196,7 @@ var PlayMouse = function (stage, on) {
     // ── The lock ──
     var lock = FREE;
     var ours = false;                           // the page ends it, and not the user
-    var plain = false;                          // here is no motion without the system's acceleration
+    var plain = MAC && /^Apple/.test(navigator.vendor);     // the lock keeps the system's acceleration, always in Safari
     var promised = false;                       // the browser answers a request by a promise
     var resumes = false;                        // it ended because the PC showed its pointer
     var pressedAt = -Infinity, freedAt = -Infinity;
@@ -209,7 +217,7 @@ var PlayMouse = function (stage, on) {
     }
 
     // The PC adds an acceleration of its own, so the one of this system stays
-    // out where the browser can do that.
+    // out where the browser can do that for every move.
     function ask() {
         if (lock !== FREE || !stage.requestPointerLock) return;
         lock = ASKED;
@@ -295,7 +303,8 @@ var PlayMouse = function (stage, on) {
 
     // How far a wheel turned on one axis, 120 to a notch. A browser counts
     // whole notches in wheelDelta, and there it does not matter how far one
-    // scrolls on this device. Chrome divides them by the zoom of the page, and
+    // scrolls on this device. Only Firefox on a Mac does not, and onWheel knows
+    // a wheel there by its unit. Chrome divides them by the zoom of the page, and
     // the window is wider than the page by about as much. A trackpad has
     // lengths, with a wheelDelta that is three times as long on a Mac and in
     // Firefox. A Mac makes a notch as long as it was fast, down to a tenth of a
@@ -318,8 +327,11 @@ var PlayMouse = function (stage, on) {
         track(e);
         if (lock !== LOCKED && !on.place(x, y, false)) return;
         // The lengths are read first. Firefox counts in lines for a script that
-        // looks at the unit before them.
-        var down = turned(e.deltaY, e.wheelDeltaY, e.deltaMode), across = turned(e.deltaX, e.wheelDeltaX, e.deltaMode);
+        // looks at the unit before them. On a Mac the unit comes first, because
+        // only a wheel has lines there. An event of it is one notch.
+        var lines = MAC && e.deltaMode === 1;
+        function way(length, delta) { return lines ? Math.sign(length) * NOTCH : turned(length, delta, e.deltaMode); }
+        var down = way(e.deltaY, e.wheelDeltaY), across = way(e.deltaX, e.wheelDeltaX);
         // A Mac turns the wheel sideways while Shift is down. That is up to the
         // PC, which has the key too.
         if (e.shiftKey && !down) { down = across; across = 0; }

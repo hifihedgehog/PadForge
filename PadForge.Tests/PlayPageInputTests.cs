@@ -211,12 +211,8 @@ namespace PadForge.Tests
         [InlineData("ContextMenu", 0xE05D)]
         [InlineData("MediaTrackPrevious", 0xE010)]
         [InlineData("MediaTrackNext", 0xE019)]
-        [InlineData("AudioVolumeMute", 0xE020)]
         [InlineData("MediaPlayPause", 0xE022)]
         [InlineData("MediaStop", 0xE024)]
-        [InlineData("AudioVolumeDown", 0xE02E)]
-        [InlineData("AudioVolumeUp", 0xE030)]
-        [InlineData("VolumeUp", 0xE030)] // Firefox
         [InlineData("BrowserHome", 0xE032)]
         [InlineData("BrowserBack", 0xE06A)]
         [InlineData("Sleep", 0)]

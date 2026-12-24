@@ -283,7 +283,7 @@ public sealed class RateControl
             if (now - _lastFall < MediaClock.Second) _rate = Math.Max(_rate, 0.9 * _capacity);       // drained
             _limit -= (_limit - QueueLeast) * 0.2 * since;
         }
-        if (sent > 0.7 * _rate)                                              // a still picture proves nothing
+        if (sent > 0.7 * (_rate - Sound))                                    // a still picture proves nothing, and Firefox's sound has no number to count it by
         {
             if (loss < _lossHere / 2) _lossHere -= _lossHere * 0.2 * since;  // it loses less than it did
             if (loss <= _lossHere + 0.05)

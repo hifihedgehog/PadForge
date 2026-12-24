@@ -390,6 +390,11 @@ namespace PadForge
             Views.PadPage.InputService = _inputService;
             _deviceService = new DeviceService(_viewModel, _settingsService);
             _inputService.DeviceAssignments = _deviceService;
+            // A Bluetooth enumerator Windows cannot load is said here whatever
+            // restarted the radio. Read once as well: the startup's driver
+            // update can end before this window is made.
+            Ds3DriverInstaller.EnumeratorHeldChanged += PostBluetoothHeld;
+            PostBluetoothHeld();
             // Per-device calibrate-gyro button on the Devices page goes
             // through this static reference to reach the shared
             // GyroCalibratorService.
@@ -3786,6 +3791,10 @@ namespace PadForge
                     _recorderService?.Dispose();
                     _inputService?.Dispose();
                     Common.Input.MidiVirtualController.ShutdownForExit();
+                    // A restart of the Bluetooth radio or a repair of Windows'
+                    // Bluetooth enumerator that runs now gives back what it
+                    // took before PadForge ends.
+                    Ds3DriverInstaller.CloseRepairs(Ds3DriverInstaller.ExitRepairWaitMs);
                 });
 
                 // All done — close for real.
@@ -9424,8 +9433,32 @@ namespace PadForge
             BthPS3Removal.Log(report);
             string line = BthPS3Removal.StatusLine(report);
             _viewModel.SetStatus(line, persist: true);
+            // A removal that ran restarted the radio. An enumerator that did
+            // not load after it keeps every classic Bluetooth device away, so
+            // that is what the line says then.
+            if (report.Status is not (BthPS3Removal.RemovalStatus.Blocked or BthPS3Removal.RemovalStatus.Nothing))
+                SayBluetoothHeld();
             if (report.Status == BthPS3Removal.RemovalStatus.Failed)
                 Views.UninstallBthPS3Dialog.ShowReport(this, report, line);
+        }
+
+        /// <summary>The held enumerator's line, while it was the last thing
+        /// this window said of it. Null while the enumerator runs.</summary>
+        private string _bluetoothHeldLine;
+
+        /// <summary>Posted, never waited for: the change comes from a thread
+        /// that holds the radio's locks.</summary>
+        private void PostBluetoothHeld() => Dispatcher.BeginInvoke(SayBluetoothHeld);
+
+        /// <summary>Puts the held enumerator's line on the message line, and
+        /// takes it off once the enumerator runs, unless something else has
+        /// been said since.</summary>
+        private void SayBluetoothHeld()
+        {
+            string shown = _bluetoothHeldLine;
+            _bluetoothHeldLine = Ds3DriverInstaller.EnumeratorHeld(out string heldBy) ? Ds3PairingService.BluetoothHeldText(heldBy) : null;
+            if (_bluetoothHeldLine != null) _viewModel.SetStatus(_bluetoothHeldLine, persist: true);
+            else if (shown != null && _viewModel.StatusText == shown) _viewModel.StatusText = string.Empty;
         }
 
         /// <summary>Lights the Settings card's BthPS3 status from the two

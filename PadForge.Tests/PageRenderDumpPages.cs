@@ -2368,14 +2368,6 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>Runs <paramref name="body"/> beside the app's resources
-        /// and theme, and draws into the folder PADFORGE_PAGE_RENDER_DIR
-        /// names. Without that folder it does nothing.</summary>
-        /// <summary>The question card's three kinds (#600): a program's first
-        /// connection with both answers alike, a change that asks with its
-        /// ember Allow, and a show while the window is behind with Not Now
-        /// and Show. Then the guided pointer's callout beside a setting of the
-        /// Settings page, held by its ring.</summary>
         /// <summary>Reach PadForge From the Web (#600 item 11): the
         /// Assistants card's More with the switch on, the Assistants on the
         /// Web card under it with ngrok running, the armed window, one web
@@ -2508,6 +2500,11 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>The question card's three kinds (#600): a program's first
+        /// connection with both answers alike, a change that asks with its
+        /// ember Allow, and a show while the window is behind with Not Now
+        /// and Show. Then the guided pointer's callout beside a setting of the
+        /// Settings page, held by its ring.</summary>
         [Fact]
         public void DrawAssistantCardsAndPointer()
         {
@@ -2674,6 +2671,9 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>Runs <paramref name="body"/> beside the app's resources
+        /// and theme, and draws into the folder PADFORGE_PAGE_RENDER_DIR
+        /// names. Without that folder it does nothing.</summary>
         private static void Run(string what, Action<Drawing> body)
         {
             string dir = Environment.GetEnvironmentVariable("PADFORGE_PAGE_RENDER_DIR");

@@ -693,14 +693,14 @@ namespace PadForge.Tests
             rig.Takes = int.MaxValue;
             Assert.Equal("11/1D+ 11/1D- 38-", rig.Sent());
 
-            // Its up waits already as the user stops the device.
+            // Its up waits already as the user stops the device. It is said once.
             rig.Input.On = true;
             rig.Key(0x11, true);
             Assert.Equal("11+", rig.Sent());
             rig.Takes = 0;
             rig.Key(0x11, false);
             Assert.Equal("", rig.Sent());
-            rig.Input.On = false;
+            rig.Input.Revoke();
             rig.Takes = int.MaxValue;
             Assert.Equal("11-", rig.Sent());
         }
@@ -919,9 +919,11 @@ namespace PadForge.Tests
 
         /// <summary>The user stops a device in the middle of a long text or of
         /// more clicks than Windows takes, or it falls silent: what Windows has
-        /// not got yet is taken back, and what may be down goes up. What another
-        /// device does goes on.</summary>
+        /// not got yet is taken back, and what may be down goes up. The stop counts
+        /// also for a device that is away already or whose picture has ended. What
+        /// another device does goes on.</summary>
         [Theory]
+        [InlineData("stop")]
         [InlineData("off")]
         [InlineData("end")]
         [InlineData("silence")]
@@ -945,7 +947,8 @@ namespace PadForge.Tests
             Rig.Type(tablet, "c");
             if (how == "off") rig.Input.On = false;
             else if (how == "end") rig.Input.Dispose();
-            else rig.Clock.Turn(1);
+            if (how == "silence") rig.Clock.Turn(1);
+            else rig.Input.Revoke();
             Assert.Equal("'b'+ 'b'- left- 1E- 'c'+ 'c'- 2A-", rig.Sent());
         }
 
@@ -978,7 +981,7 @@ namespace PadForge.Tests
             Assert.Equal(full, InputManager.QueuedEvents);
             rig.Key(0x1E, false);
             Assert.Equal(full + 1, InputManager.QueuedEvents);
-            rig.Input.On = false;
+            rig.Input.Revoke();
             Assert.Equal("1E-", rig.Sent());
         }
     }

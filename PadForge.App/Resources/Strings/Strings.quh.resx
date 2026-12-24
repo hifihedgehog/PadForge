@@ -512,7 +512,7 @@
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nefi 25:26</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>DualSense parlantepa audionta Bluetooth-wan apachiq Pure C# Opus encoder. Logan Stromberg-pa.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>DualSense audiota Bluetooth-wan apachinapaq, Remote Play-pa sonidonpaqpas Opus encoder, decoder ima. Logan Stromberg-pa.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -2280,7 +2280,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Mana internetniyuq rimay riqsiq, voz macro rimaykunata uyarin. Alpha Cephei ruwasqan. Modeloqa PadForge ukhupi hamun.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link emparejaypaq apaypaqpas criptografía (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link emparejaypaq apaypaqpas, Remote Play-pa cifradonpaqpas.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius ruwasqan Bluetooth perfil, PSM filtro driverkuna, DualShock 3 nisqata rakinakusqa radiowan tinkichinku. Emparejay pachapi aplicación ukhumanta churakun.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -2360,9 +2360,9 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0} nisqapi kaq remote yapasqa.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 hina IPv4 direccionta qillqay, puertotaq iskay puntowan qhipanpi, 40007 mana kaptin.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge redpi 8 remotekunakama ñawinchan. Hukta qhichuy wakta yapanaykipaq.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move utaq Navigation controlta USB cablewan tinkichiy, chaymanta Emparejay nisqata ñit'iy. PadForge kay PC-ta controlman qillqan, Movepa kuyuy calibracionninta waqaychan, registrantaq. Tukukuptin, controlta hurquy, PS botónnintataq ñit'iy Bluetooth-wan tinkinapaq.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move utaq Navigation controlta USB cablewan tinkichiy, chaymanta Emparejay nisqata ñit'iy. PadForge kay PC-ta controlman qillqan, Movepa kuyuy calibracionninta waqaychan, registrantaq. Kay ruwakuchkaptin, Bluetooth dispositivokuna pisi segundokunapaq t'aqakunku, sonidopas huk ratu sayanman. Tukukuptin, controlta hurquy, PS botónnintataq ñit'iy Bluetooth-wan tinkinapaq.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Mana PlayStation Move utaq Navigation control USB-pi tarikunchu. USB cablewan tinkichiy, watiqmanta ruway.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 nisqata USB cablewan tinkichiy, chaymanta Emparejay nisqata ñit'iy. PadForge kay PC-ta controlman qillqan, registrantaq. Tukukuptin, controlta hurquy, PS botóntataq ñit'iy Bluetooth-wan tinkinapaq.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 nisqata USB cablewan tinkichiy, chaymanta Emparejay nisqata ñit'iy. PadForge kay PC-ta controlman qillqan, registrantaq. Kay ruwakuchkaptin, Bluetooth dispositivokuna pisi segundokunapaq t'aqakunku, sonidopas huk ratu sayanman. Tukukuptin, controlta hurquy, PS botóntataq ñit'iy Bluetooth-wan tinkinapaq.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Controlta allichachkan. USB-wan tinkisqata hap'iy.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Allinña. Controlta hurquy, PS botónta ñit'iy. Dispositivokuna listaykipi rikhurinqa.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Mana DualShock 3 USB-pi tarikunchu. USB cablewan tinkichiy, watiqmanta ruway.</value></data>
@@ -2373,6 +2373,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Emparejayqa mana tukukurqanchu. Pantasqa ruwayqa hanaqpi rikuchisqa.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows-qa Bluetooth driverninta mana watiqmanta cargayta atirqanchu, urqhusqa Bluetooth dispositivota kaykuna kichasqallaraq hap'ichkasqankurayku: {0}. Sapankata wichq'ay utaq watiqmanta qallarichiy, chaymanta watiqmanta ruway.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows-qa Bluetooth driverninta mana watiqmanta cargayta atirqanchu, huk programa urqhusqa Bluetooth dispositivota kichasqallaraq hap'ichkasqanrayku. Audiota tocaq utaq Bluetooth-ta llamk'achiq programakunata wichq'ay, chaymanta watiqmanta ruway.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows-qa Bluetooth-ta mana watiqmanta qallarichirqanchu, chayrayku emparejayqa mana tukukurqanchu. Bluetooth-ta llamk'achiq huk programakunata wichq'ay, chaymanta Emparejay nisqata watiqmanta ñit'iy.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Wisq'ay</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC etiquetakuna</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Huk tagta lectorpi llamiy, sutinta churay. Asignayta atinayki botonman tukun.</value></data>
@@ -4507,6 +4508,8 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol servidor cliente ima, asistente tinkiypa PadForge.exe --mcp nisqapa qhipanpi, Model Context Protocol a Series of LF Projects, LLC ruwasqan. Apache 2.0-man manaraq astakuchkaspa ruwasqa yanapakuykuna, mayqinmanta wiñasqan mcpdotnet códigopas, MIT ukhupi kachkanku.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions ima, MCP C# SDK nisqap tiyanan, Microsoft ruwasqan.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Remote Play referenciakuna</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Remote Play rikch'ayta sonidotapas imayna kachasqan, entradata chaskisqan, tinkikusqan ima, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0), Firefox-pa nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), ZeroTier (MPL-2.0) ima nisqakunamanta ñawirisqa. Documentaciónlla, mana ima códigotapas apachinchu.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner referenciakuna</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server nisqawan rikuchisqa overlaykuna, RivaTuner SDK-pa RTSSSharedMemory.h (mana licencia publicasqachu) layoutninpi qillqasqa, CapFrameX (MIT), RTSSSharedMemoryNET (LGPL-3.0) ima qillqasqankuman hina, Handheld Companion, steam-deck-tools (CC BY-NC-SA 4.0) ima llamk'achisqankuman hina. Documentaciónlla, mana ima códigotapas apachinchu.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Programa firmaq referenciakuna</value></data>
@@ -4628,6 +4631,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Gatillokuna: {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Programata qallarichiy</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} rango</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} hark'ay</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Importasqa perfil</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Importasqa macro</value></data>
   <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
@@ -5184,7 +5188,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Mana kutichiy kanchu</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Mana pipas {0} nisqapi willayman kutichirqanchu.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Manaraq</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} huk ratu ñawpaqta kay PC-ta mana saqirqanchu.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} kay PC-manta musuq mañakuyta manaraq chaskinchu.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play sayachisqa kachkan</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Kutimunqa {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Tawa dispositivokuna qhawachkanku</value></data>

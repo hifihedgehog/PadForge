@@ -8,8 +8,12 @@ namespace PadForge.Services.RemotePlay.Picture
 {
     /// <summary>What an encoder is opened for.</summary>
     /// <param name="Fps">The most pictures a second it will get.</param>
-    /// <param name="MostRate">The highest bit rate it will ever be asked
-    /// for.</param>
+    /// <param name="MostRate">The highest bit rate that the network will get
+    /// from it. For a picture that comes later than <paramref name="Fps"/> says
+    /// it is asked for up to <see cref="PictureRate.MostShares"/> times as much.
+    /// NVIDIA's follows that also over the rate it was opened with. Held at
+    /// 50 Mbit/s under a plan of 120, it gives a game at 30 pictures a second
+    /// 12.</param>
     /// <param name="Profile">The first four digits of the H.264 profile the
     /// viewer takes.</param>
     internal sealed record EncoderPlan(int Width, int Height, int Fps, int MostRate, string Profile);
@@ -116,9 +120,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 if (_codec == 0) throw new NotSupportedException("the encoder has no ICodecAPI");
                 _rate = _told = Math.Clamp(rate, LeastRate, plan.MostRate);
                 SetProperties();
-                // Naming the colors is new for encoders, and one that refuses it does so here.
-                if (SetTypes(_transform, _outStream, _inStream, plan, Profiles, _rate, colors: true) < 0)
-                    Com.Check(SetTypes(_transform, _outStream, _inStream, plan, Profiles, _rate, colors: false), "SetOutputType and SetInputType");
+                TakeTypes(_transform, _outStream, _inStream, plan, _rate);
                 for (int i = 0; i < _textures.Length; i++)
                     _textures[i] = gpu.Texture(plan.Width, plan.Height, StreamGpu.FormatNv12, StreamGpu.ShaderDraws | StreamGpu.EncoderReads);
 
@@ -138,6 +140,15 @@ namespace PadForge.Services.RemotePlay.Picture
             }
         }
 
+        /// <summary>The bytes the encoder may be ahead of its rate: the largest
+        /// picture it is asked for (<see cref="PictureRate.MostShares"/>) at the
+        /// highest rate this viewer can get. Under a plan of 120 those are four
+        /// shares. With two, NVIDIA's gives a game at 30 pictures a second 20
+        /// Mbit/s on a line of 50, and with four 41. For that the first picture
+        /// of a new scene after a still screen has 159 kB in place of 105, which
+        /// is 159 ms on a line of 8 Mbit/s in place of 105.</summary>
+        internal static uint Buffer(EncoderPlan plan) => (uint)(plan.MostRate / 8.0 / plan.Fps * PictureRate.MostShares(plan.Fps));
+
         /// <summary>The properties go in before the types.</summary>
         private void SetProperties()
         {
@@ -149,9 +160,8 @@ namespace PadForge.Services.RemotePlay.Picture
             // The one mode that follows a new rate on NVIDIA's encoder, and it cannot change later.
             Com.Check(Tell(_codec, RateControlMode, ConstantRate), "AVEncCommonRateControlMode");
             Com.Check(Tell(_codec, MeanBitRate, (uint)_rate), "AVEncCommonMeanBitRate");
-            // In bytes: two pictures at the highest rate this viewer can get. It stays what it is now. One made for a
-            // start at 8 Mbit/s holds the encoder at 14 when 20 are asked for later.
-            Try("BufferSize", Tell(_codec, BufferSize, (uint)(Plan.MostRate / 8 / Plan.Fps * 2)));
+            // It stays what it is now. One made for a start at 8 Mbit/s holds the encoder at 14 when 20 are asked for later.
+            Try("BufferSize", Tell(_codec, BufferSize, Buffer(Plan)));
             // A key frame when one is asked for, and never by the clock.
             Try("GopSize", Tell(_codec, GopSize, NoClock));
             Try("LowLatency", Tell(_codec, LowLatency, true));
@@ -172,9 +182,24 @@ namespace PadForge.Services.RemotePlay.Picture
                 $"{Plan.MostRate / 1e6:0.#} Mbit/s, H.264 {Plan.Profile}{(refused.Count > 0 ? ", refused: " + string.Join(", ", refused) : string.Empty)}");
         }
 
-        /// <summary>eAVEncH264VProfile: constrained high, high, main and
-        /// constrained baseline.</summary>
-        private uint Profiles => Plan.Profile switch { "640c" => 257, "6400" => 100, "4d00" => 77, _ => 256 };
+        /// <summary>Gives an encoder its types. Naming the colors is new for
+        /// encoders, and so are the constrained profiles. One that refuses either
+        /// does so here, and is asked without it.</summary>
+        internal static void TakeTypes(nint transform, uint output, uint input, EncoderPlan plan, int rate)
+        {
+            int hr = 0;
+            foreach (uint profile in Profiles(plan.Profile))
+                foreach (bool colors in (ReadOnlySpan<bool>)[true, false])
+                    if ((hr = SetTypes(transform, output, input, plan, profile, rate, colors)) >= 0) return;
+            Com.Check(hr, "SetOutputType and SetInputType");
+        }
+
+        /// <summary>eAVEncH264VProfile, and what to ask for instead: constrained
+        /// high or high, high, main, and constrained baseline or baseline. A
+        /// decoder of the constrained one takes the plain one too, since the
+        /// pictures here use nothing that it lacks. They are progressive
+        /// (<see cref="MediaFoundation.TypeOf"/>) and none is a B picture.</summary>
+        private static uint[] Profiles(string profile) => profile switch { "640c" => [257, 100], "6400" => [100], "4d00" => [77], _ => [256, 66] };
 
         // ─────────────────────────────────────────────
         //  In, on the capture's thread
@@ -257,6 +282,7 @@ namespace PadForge.Services.RemotePlay.Picture
             lock (_gate)
             {
                 hr = ((delegate* unmanaged[Stdcall]<nint, uint, uint, MftOutput*, uint*, int>)Slot(_transform, 25))(_transform, 0, 1, &output, &status);
+                Release(ref output.Events); // it may hand them over with any answer
                 if (hr == StreamChange)
                 {
                     // It names another output type. Take it, and the picture comes with the next event.
@@ -268,7 +294,6 @@ namespace PadForge.Services.RemotePlay.Picture
                     return;
                 }
             }
-            Release(ref output.Events);
             Com.Check(hr, "ProcessOutput");
             nint buffer = 0;
             try

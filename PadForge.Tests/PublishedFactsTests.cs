@@ -120,6 +120,7 @@ namespace PadForge.Tests
                 "RingConRefs", "Ds3Research", "ScreenColorRefs", "SerialControllerRefs", "SInputRefs", "SpaceMouseRefs",
                 "SpecialtyUsbRefs", "SteamControllerRefs", "SteamKit2", "ThumbstickDeadzones", "TrainControllerRefs",
                 "SteeringRefs", "TritonLib", "WheelRefs", "XboxControllerRefs", "RivaTunerRefs", "TouchControllerRefs", "FlydigiVaderRefs",
+                "RemotePlayRefs",
             }),
         };
 
@@ -789,6 +790,106 @@ namespace PadForge.Tests
                     Assert.True(value.Contains(credit, StringComparison.Ordinal), $"{locale}: {about} does not credit {credit}");
                 }
             }
+        }
+
+        /// <summary>
+        /// Remote Play's sources cite other projects by file and line. Each of
+        /// them is named in the Remote Play entry of the README's two lists,
+        /// of LICENSE and of the About page, and each is still cited. No
+        /// surface had such an entry when Remote Play was written.
+        /// </summary>
+        [Fact]
+        public void TheRemotePlayReferencesAreCredited()
+        {
+            // The source file, what it cites the project as, and the name
+            // the entries carry.
+            var cited = new (string File, string InSource, string Credit)[]
+            {
+                ("PadForge.App/WebAssets/js/play_touchpad.js", "ViewConfiguration", "Android"),
+                ("PadForge.Engine/RemotePlay/Rtc/DtlsPipe.cs", "BoringSSL", "BoringSSL"),
+                ("PadForge.App/Services/RemotePlay/Picture/MediaFoundation.cs", "Chromium", "Chromium"),
+                ("PadForge.App/Services/RemotePlay/Picture/HardwareEncoder.cs", "displayrecorder", "displayrecorder"),
+                ("PadForge.Engine/RemotePlay/Media/RtpH264.cs", "FFmpeg", "FFmpeg"),
+                ("PadForge.App/Services/RemotePlay/Watch/WindowsDecoder.cs", "Firefox", "Firefox"),
+                ("PadForge.Engine/RemotePlay/Rtc/RtcPeer.cs", "nICEr", "nICEr"),
+                ("PadForge.Engine/RemotePlay/Rtc/SdpAnswer.cs", "libdatachannel", "libdatachannel"),
+                ("PadForge.App/WebAssets/js/play_touchpad.js", "libinput", "libinput"),
+                ("PadForge.Engine/RemotePlay/Rtc/StunMessage.cs", "libjuice", "libjuice"),
+                ("PadForge.Engine/RemotePlay/Rtc/StunMessage.cs", "libpeer", "libpeer"),
+                ("PadForge.Engine/RemotePlay/Rtc/SrtpContext.cs", "libsrtp", "libsrtp"),
+                ("PadForge.Engine/RemotePlay/Media/RateControl.cs", "libwebrtc", "libwebrtc"),
+                ("PadForge.App/Services/RemotePlay/Picture/PictureRules.cs", "Moonlight", "Moonlight"),
+                ("PadForge.Engine/Common/InputCapture.cs", "noVNC", "noVNC"),
+                ("PadForge.App/Services/RemotePlay/Sound/SoundCapture.cs", "OBS Studio", "OBS Studio"),
+                ("PadForge.Engine/RemotePlay/Media/RateControl.cs", "pion-interceptor", "Pion Interceptor"),
+                ("PadForge.Engine/Common/InputCapture.cs", "QEMU", "QEMU"),
+                ("PadForge.Engine/RemotePlay/Media/MediaSender.cs", "Selkies", "Selkies"),
+                ("PadForge.Engine/RemotePlay/Rtc/SrtpContext.cs", "SharpSRTP", "SharpSRTP"),
+                ("PadForge.Engine/Common/InputCapture.cs", "spice-gtk", "spice-gtk"),
+                ("PadForge.App/Services/RemotePlay/Picture/PictureFeed.cs", "Sunshine", "Sunshine"),
+                ("PadForge.App/Services/PcAddresses.cs", "ZeroTier", "ZeroTier"),
+            };
+            var entries = new List<(string Where, string Text)>
+            {
+                ("README's credit table", Entry("README.md", @"^\| Remote Play references \|.*$")),
+                ("README's license list", Entry("README.md", @"^- \*\*Remote Play references\*\*.*$")),
+                ("LICENSE", Entry("LICENSE", @"^  Remote Play references:.*?(?=^  RetroArch )")),
+            };
+            // A language that has no translation of the entry yet shows the
+            // English one.
+            foreach (string locale in Locales.Append("Strings.resx").Distinct())
+            {
+                string resx = Text("PadForge.App", "Resources", "Strings", locale);
+                if (locale == "Strings.resx" || resx.Contains("\"About_RemotePlayRefsDesc\"", StringComparison.Ordinal))
+                    entries.Add((locale, ResxValue(resx, "About_RemotePlayRefsDesc")));
+            }
+            foreach (var (file, inSource, credit) in cited)
+            {
+                Assert.True(Text(file.Split('/')).Contains(inSource, StringComparison.Ordinal), $"{file} no longer cites {inSource}");
+                foreach (var (where, text) in entries)
+                    Assert.True(text.Contains(credit, StringComparison.Ordinal), $"{where} does not credit {credit}");
+            }
+        }
+
+        /// <summary>
+        /// Remote Play sends its sound through Concentus and its encryption
+        /// through Bouncy Castle. Every surface that says what the two are for
+        /// names it, and says that Concentus decodes as well as encodes. All
+        /// but BUILD.md still named only what the two did before.
+        /// </summary>
+        [Fact]
+        public void TheLibrariesRemotePlayUsesSayItUsesThem()
+        {
+            string resx = Text("PadForge.App", "Resources", "Strings", "Strings.resx");
+            var concentus = new[]
+            {
+                Entry("LICENSE", @"^Concentus$.*?(?=^\S)"),
+                Entry("README.md", @"^\| \[Concentus\].*$"),
+                Entry("BUILD.md", @"^Concentus 2.*Remote Play.*$"),
+                ResxValue(resx, "About_ConcentusDesc"),
+            };
+            var bouncyCastle = new[]
+            {
+                Entry("LICENSE", @"^Bouncy Castle \(bc-csharp\)$.*?(?=^\S)"),
+                Entry("README.md", @"^\| \[Bouncy Castle\].*$"),
+                Entry("README.md", @"^- \*\*Bouncy Castle\*\*.*$"),
+                Entry("BUILD.md", @"^BouncyCastle.*$"),
+                ResxValue(resx, "About_BouncyCastleDesc"),
+            };
+            Assert.All(concentus, text => Assert.Matches("(?s)decode.*Remote Play", text));
+            Assert.All(bouncyCastle, text => Assert.Contains("Remote Play", text));
+        }
+
+        /// <summary>One entry of a document: the first match of a pattern
+        /// whose ^ and $ are a line's ends, with its line breaks as
+        /// spaces.</summary>
+        private static string Entry(string file, string pattern)
+        {
+            // A dot takes line breaks only in a pattern that stops itself.
+            var options = RegexOptions.Multiline | (pattern.Contains("(?=") ? RegexOptions.Singleline : RegexOptions.None);
+            var m = Regex.Match(Text(file).Replace("\r\n", "\n"), pattern, options);
+            Assert.True(m.Success, $"{file} has no entry like {pattern}");
+            return Regex.Replace(m.Value, @"\s+", " ");
         }
 
         /// <summary>

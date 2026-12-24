@@ -2522,7 +2522,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>헤드폰 출력을 위한 Bauer 스테레오-바이노럴 크로스피드입니다.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth로 DualSense 스피커 오디오를 구동하는 순수 C# Opus 인코더. Logan Stromberg 제작.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth를 통한 DualSense 오디오와 리모트 플레이의 소리에 쓰는 Opus 인코더 및 디코더. Logan Stromberg 제작.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>조준선 및 돋보기 참조</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>십자와 그 점은 Skarbo의 CSGOCrosshair(라이선스 미공개)에서, 원, 그림, 윤곽선 스타일은 Crosshair-Overlay(MIT)에서, 돋보기의 렌즈와 전체 화면 확대는 Microsoft의 Windows-classic-samples(MIT)에서 읽었습니다. 문서만 참고했으며 코드는 포함하지 않습니다.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -3638,7 +3638,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>음성 매크로 문구를 인식하는 오프라인 음성 인식기. Alpha Cephei 제작. 모델은 PadForge에 포함되어 있습니다.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link 페어링 및 전송을 위한 암호화(X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link 페어링 및 전송, 그리고 리모트 플레이의 암호화.</value></data>
   <data name="Status_RecordKindUp_Format" xml:space="preserve"><value>기록 중 "{0}": 위 방향 입력을 누르십시오…</value></data>
   <data name="Status_RecordKindDown_Format" xml:space="preserve"><value>기록 중 "{0}": 이제 아래 방향 입력을 누르십시오…</value></data>
   <data name="Common_Duplicate" xml:space="preserve"><value>복제</value></data>
@@ -4063,8 +4063,9 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>페어링이 완료되지 않았습니다. 실패한 단계는 위에 표시됩니다.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>제거된 Bluetooth 장치를 다음이 계속 열어 두고 있어 Windows가 Bluetooth 드라이버를 다시 불러오지 못했습니다: {0}. 각각 종료하거나 다시 시작한 다음 다시 시도하세요.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>제거된 Bluetooth 장치를 어떤 프로그램이 계속 열어 두고 있어 Windows가 Bluetooth 드라이버를 다시 불러오지 못했습니다. 소리를 재생하거나 Bluetooth를 사용하는 프로그램을 종료한 다음 다시 시도하세요.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows가 Bluetooth를 다시 시작하지 않아 페어링이 끝나지 않았습니다. Bluetooth를 사용하는 다른 프로그램을 종료한 다음 페어링을 다시 클릭하세요.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation 컨트롤러용 Bluetooth 드라이버를 설치할 수 없습니다.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3를 USB 케이블로 연결한 다음 페어링을 클릭하세요. PadForge가 이 PC 정보를 컨트롤러에 기록하고 등록합니다. 완료되면 컨트롤러를 분리하고 PS 버튼을 눌러 Bluetooth로 연결하세요.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3를 USB 케이블로 연결한 다음 페어링을 클릭하세요. PadForge가 이 PC 정보를 컨트롤러에 기록하고 등록합니다. 진행하는 동안 Bluetooth 장치의 연결이 몇 초간 끊기고 소리가 잠시 멈출 수 있습니다. 완료되면 컨트롤러를 분리하고 PS 버튼을 눌러 Bluetooth로 연결하세요.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB에서 DualShock 3를 찾을 수 없습니다. USB 케이블로 연결한 후 다시 시도하세요.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>이 PC에서 서명 인증서를 신뢰하지 않으므로 Windows가 DualShock 3용 PadForge USB 드라이버를 설치하지 않습니다.</value></data>
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows가 이 PC에서 PadForge의 USB 드라이버를 거부했고, Windows의 WinUSB 드라이버도 컨트롤러를 인식하지 못했습니다.</value></data>
@@ -4565,7 +4566,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0}의 조종기를 추가했습니다.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 같은 IPv4 주소를 입력하세요. 포트가 40007이 아니면 콜론 뒤에 입력합니다.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge는 네트워크를 통해 조종기를 최대 8개까지 읽습니다. 다른 조종기를 추가하려면 하나를 제거하세요.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move 또는 네비게이션 컨트롤러를 USB 케이블로 연결한 다음 페어링을 클릭하세요. PadForge가 이 PC를 컨트롤러에 기록하고 Move의 모션 보정을 저장한 뒤 등록합니다. 완료되면 컨트롤러를 분리하고 PS 버튼을 눌러 Bluetooth로 연결하세요.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move 또는 네비게이션 컨트롤러를 USB 케이블로 연결한 다음 페어링을 클릭하세요. PadForge가 이 PC를 컨트롤러에 기록하고 Move의 모션 보정을 저장한 뒤 등록합니다. 진행하는 동안 Bluetooth 장치의 연결이 몇 초간 끊기고 소리가 잠시 멈출 수 있습니다. 완료되면 컨트롤러를 분리하고 PS 버튼을 눌러 Bluetooth로 연결하세요.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB에서 PlayStation Move 또는 네비게이션 컨트롤러를 찾지 못했습니다. USB 케이블로 연결한 후 다시 시도하세요.</value></data>
   <data name="Pad_ExtendedCloneDevice" xml:space="preserve"><value>장치 1:1 복제</value></data>
   <data name="Pad_ExtendedCloneDeviceTooltip" xml:space="preserve"><value>선택한 장치의 모든 축, 버튼, 해트를 같은 번호의 가상 출력으로 그대로 매핑합니다. 레이아웃을 장치 크기에 맞추고 슬롯에서 이 장치의 행을 1:1 패스스루로 대체합니다.</value></data>
@@ -4955,6 +4956,8 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="About_McpSdkDesc" xml:space="preserve"><value>어시스턴트 연결과 PadForge.exe --mcp 뒤에서 작동하는 Model Context Protocol 서버와 클라이언트이며, Model Context Protocol a Series of LF Projects, LLC에서 제공합니다. Apache 2.0으로 옮기기 전에 이루어진 기여와 바탕이 된 mcpdotnet 코드는 MIT 라이선스를 따릅니다.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK의 기반이 되는 Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions이며, Microsoft에서 제공합니다.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>리모트 플레이 참조</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>리모트 플레이가 화면과 소리를 보내고 입력을 받고 연결하는 방식은 Android(Apache-2.0), BoringSSL(Apache-2.0), Chromium(BSD-3-Clause), displayrecorder(MIT), FFmpeg(LGPL-2.1-or-later), Firefox(MPL-2.0)와 그 안의 nICEr(BSD-3-Clause), libdatachannel(MPL-2.0), libinput(MIT), libjuice(MPL-2.0), libpeer(MIT), libsrtp(BSD-3-Clause), libwebrtc(BSD-3-Clause), Moonlight(GPL-3.0), noVNC(MPL-2.0), OBS Studio(GPL-2.0-or-later), Pion Interceptor(MIT), QEMU(GPL-2.0), Selkies(MPL-2.0), SharpSRTP(MIT), spice-gtk(LGPL-2.1-or-later), Sunshine(GPL-3.0), ZeroTier(MPL-2.0)에서 읽었습니다. 문서만 참고했으며 코드는 포함하지 않습니다.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner 참조</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server로 표시되는 오버레이는 RivaTuner SDK의 RTSSSharedMemory.h(라이선스 미공개) 레이아웃으로 기록하며, CapFrameX(MIT)와 RTSSSharedMemoryNET(LGPL-3.0)이 기록하는 방식과 Handheld Companion 및 steam-deck-tools(CC BY-NC-SA 4.0)가 구동하는 방식을 따릅니다. 문서만 참고했으며 코드는 포함하지 않습니다.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>프로그램 서명자 참조</value></data>
@@ -6474,6 +6477,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} 라이트바</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>프로그램 실행</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} 범위</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} 차단</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>가져온 프로필</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>가져온 매크로</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>프리셋 {0}</value></data>
@@ -7240,7 +7244,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>응답 없음</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0}의 확인 창에 아무도 답하지 않았습니다.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>아직 안 됨</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0}에서 조금 전에 이 PC를 허용하지 않았습니다.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0}에서 아직 이 PC의 새 요청을 받지 않습니다.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>리모트 플레이 일시 중지됨</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>{0}에 다시 사용할 수 있습니다.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>네 대의 장치가 보는 중</value></data>

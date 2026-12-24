@@ -58,6 +58,10 @@
         </Style>
 
         <Style x:Key="TileItem" TargetType="ListBoxItem">
+            <!-- The template uses neither. WPF's own style would take them
+                 from the list, and a row that has left it logs two errors. -->
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="AutomationProperties.Name" Value="{Binding SpokenName, TargetNullValue=''}"/>
             <Setter Property="ToolTip" Value="{Binding Tip}"/>
             <Setter Property="Margin" Value="0,0,8,12"/>

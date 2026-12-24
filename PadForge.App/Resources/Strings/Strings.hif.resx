@@ -520,7 +520,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Headphone output ke liye Bauer stereophonic to binaural crossfeed.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Pure C# Opus encoder jon Bluetooth se DualSense speaker audio chalawe hai. Logan Stromberg ke banaa.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth pe DualSense audio aur Remote Play ke awaaz ke liye Opus encoder aur decoder. Logan Stromberg ke banaa.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Crosshair aur magnifier ke reference</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Cross aur uske dot Skarbo ke CSGOCrosshair se (koi license publish nai bhais), Circle, picture aur outline wala style Crosshair-Overlay (MIT) se, aur magnifier ke Lens aur full-screen zoom Microsoft ke Windows-classic-samples (MIT) se. Khaali documentation, koi code saath me nai jaata hai.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -2689,7 +2689,7 @@
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Offline speech recognizer jon voice macro ke phrase sune hai. Alpha Cephei ke banaawa. Model PadForge ke andar aawe hai.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link pairing aur transport ke liye cryptography (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link pairing aur transport, aur Remote Play ke encryption.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius ke saath aawe wala Bluetooth profile aur PSM filter driver, jon DualShock 3 ke shared radio pe connect hoe de hai. Pairing ke time app ke andar install hoe hai.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4469,9 +4469,9 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0} pe remote add hoe gais.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 jaise ek IPv4 address likho, aur agar port 40007 nai hai to colon ke baad port likho.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge network pe 8 remote tak padhe hai. Ego aur add kare ke liye ego hatao.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move nahi to Navigation controller ke USB cable se connect karo, phir Pair karo pe click karo. PadForge ii PC ke controller me likhe hai, Move ke motion calibration save kare hai, aur ise register kare hai. Khatam hoe pe controller ke unplug karo aur Bluetooth pe connect kare ke liye uske PS button dabao.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move nahi to Navigation controller ke USB cable se connect karo, phir Pair karo pe click karo. PadForge ii PC ke controller me likhe hai, Move ke motion calibration save kare hai, aur ise register kare hai. Jab tak ii chale hai, Bluetooth device kuch second ke liye disconnect hoe jaai, aur awaaz thoda der ke liye band hoe sake hai. Khatam hoe pe controller ke unplug karo aur Bluetooth pe connect kare ke liye uske PS button dabao.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB pe koi PlayStation Move nahi to Navigation controller nai mila. Ise USB cable se connect karo aur fir try karo.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 ke USB cable se connect karo, phir Pair karo pe click karo. PadForge ii PC ke controller me likhe hai aur ise register kare hai. Khatam hoe pe controller ke unplug karo aur Bluetooth pe connect kare ke liye PS button dabao.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 ke USB cable se connect karo, phir Pair karo pe click karo. PadForge ii PC ke controller me likhe hai aur ise register kare hai. Jab tak ii chale hai, Bluetooth device kuch second ke liye disconnect hoe jaai, aur awaaz thoda der ke liye band hoe sake hai. Khatam hoe pe controller ke unplug karo aur Bluetooth pe connect kare ke liye PS button dabao.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Controller set up hoe raha hai. Ise USB se connect rakho.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Taiyaar. Controller ke unplug karo aur PS button dabao. Uu tumar device list me dikhaai.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB pe koi DualShock 3 nai mila. Ise USB cable se connect karo aur fir try karo.</value></data>
@@ -4482,6 +4482,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Pairing pura nai hoe sakaa. Jon step fail hoe gais uu upar dikhaa hai.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows apan Bluetooth driver fir se load nai kare sakaa, kaahe ki ek hatawa Bluetooth device abhi bhi inke paas khula pakdaa hai: {0}. Har ek ke band karo ya restart karo, phir fir se try karo.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows apan Bluetooth driver fir se load nai kare sakaa, kaahe ki ek program abhi bhi ek hatawa Bluetooth device ke khula pakad ke rakhe hai. Jon program awaaz bajaawe hai ya Bluetooth use kare hai unke band karo, phir fir se try karo.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows Bluetooth ke restart nai karis, isliye pairing abhi pura nai bhais. Dusra program jon Bluetooth use kare hai unke band karo, phir Pair karo pe fir se click karo.</value></data>
   <data name="Macro_ClearTrigger" xml:space="preserve"><value>Trigger saaf karo</value></data>
   <data name="Macro_AddTriggerFromList_Tooltip" xml:space="preserve"><value>Record kare ke badle slot ke device se ek trigger input chuno. Motion aur Touch me chalu kare wala touchpad gesture hiyan dikhaai.</value></data>
   <data name="Macro_RemoveTriggerInput" xml:space="preserve"><value>Input hatao</value></data>
@@ -5601,6 +5602,8 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol server aur client jon assistant connection aur PadForge.exe --mcp ke peechhe hai, Model Context Protocol a Series of LF Projects, LLC ke banaawa. Apache 2.0 pe jaae se pahile kara contribution, aur mcpdotnet code jisse ii bada bhais, MIT ke neeche hai.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions aur DependencyInjection.Abstractions, jon pe MCP C# SDK banaa hai, Microsoft ke banaawa.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Remote Play reference</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Remote Play kaise picture aur awaaz bheje hai, input lewe hai aur connect kare hai, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) aur uske nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) aur ZeroTier (MPL-2.0) se padha. Khaali documentation, koi code saath me nai jaata hai.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner reference</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server se dikhaawa overlay, RivaTuner SDK ke RTSSSharedMemory.h (koi license publish nai bhais) ke layout me likha, jaise CapFrameX (MIT) aur RTSSSharedMemoryNET (LGPL-3.0) likhe hai, aur jaise Handheld Companion aur steam-deck-tools (CC BY-NC-SA 4.0) chalaawe hai. Khaali documentation, koi code saath nai aawe hai.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Program signer reference</value></data>
@@ -5758,6 +5761,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} ke lightbar</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Program chalao</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} ke range</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} block karo</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Import karaa profile</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Import karaa macro</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Preset {0}</value></data>
@@ -6453,7 +6457,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Koi jawaab nai</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} pe sawaal ke koi jawaab nai dis.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Abhi nai</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} thoda der pahile ii PC ke allow nai karis.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} abhi ii PC se koi naya request nai lewe hai.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play pause hai</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Uu {0} wapas aai.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Chaar device dekhe hai</value></data>

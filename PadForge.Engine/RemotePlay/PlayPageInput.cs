@@ -40,7 +40,7 @@ public interface IPlayPageInput : IPlayInputOutput
 public static class PlayPageInput
 {
     /// <summary>The longest text of one message, in UTF-16 units. A page cuts
-    /// its text after 5,000 of them, which fit into a message of 32 KB whatever
+    /// its text after 500 of them, which fit into a message of 32 KB whatever
     /// they are, and never between the two halves of a surrogate pair.</summary>
     public const int MostText = 16384;
 

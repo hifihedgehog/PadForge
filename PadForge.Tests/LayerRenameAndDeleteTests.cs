@@ -166,6 +166,41 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>A layer's name may hold a character that the texts of the
+        /// key colors and of the gyro activation split on. Its mask holds none,
+        /// so the colors and the activation follow the rename.</summary>
+        [Theory]
+        [InlineData("Aim, Fire")]
+        [InlineData("Aim|Fire")]
+        [InlineData("Aim > Fire")]
+        [InlineData("Aim = Fire")]
+        [InlineData("Aim; Fire")]
+        public void Rename_ToANameWithASeparator_CarriesTheLayersSettings(string name)
+        {
+            var (vm, ss, set0, _) = Slots(new[] { Layer("Shift1") }, Array.Empty<ShiftActivator>());
+            var device = Device(vm, 0, SecondText, Colors, selected: true);
+            RebuildTabs(vm);
+
+            string mask = PadForge.Views.ShiftActivatorDialog.DeriveUniqueMask(name,
+                PadForge.Views.ShiftActivatorDialog.BuildReservedMasks(null));
+            Rename(vm, ss, set0.ShiftActivators[0], mask);
+
+            Assert.Equal(0x00FF00, KeyColor(device.Config, mask, 0x06));
+            Assert.Equal(mask + "=Toggle,Any,Button 2", device.Setting.GyroActivation);
+            Assert.True(KeyLightingSettings.ValidMask(mask));
+        }
+
+        /// <summary>Two names that differ only in such a character still make
+        /// two masks.</summary>
+        [Fact]
+        public void TwoNamesWithSeparators_MakeTwoMasks()
+        {
+            var taken = PadForge.Views.ShiftActivatorDialog.BuildReservedMasks(null);
+            string first = PadForge.Views.ShiftActivatorDialog.DeriveUniqueMask("Aim,Fire", taken);
+            taken.Add(first);
+            Assert.Equal(("Aim_Fire", "Aim_Fire_2"), (first, PadForge.Views.ShiftActivatorDialog.DeriveUniqueMask("Aim|Fire", taken)));
+        }
+
         /// <summary>Delete Layer on slot 0, in ConfirmAndDeleteLayer's order:
         /// the delete, the tabs, then the save. Slot 0's devices lose the
         /// layer's gyro activation and key colors, as the slot loses its

@@ -108,7 +108,7 @@ public sealed class MediaSender : IDisposable
         if (_audio == null) return;
         lock (_gate)
         {
-            // Timestamps count samples. After a pause, or when the sound device's clock has drifted by 20 ms, they catch up with the clock.
+            // Timestamps count samples. After a pause or a jump of more than 20 ms, they catch up with the clock.
             uint expected = _audio.Timestamp(time);
             if (!_audioRuns || Math.Abs((int)(expected - _audioTimestamp)) > 2 * RtpOpus.FrameSamples) _audioTimestamp = expected;
             _audioRuns = true;
@@ -145,7 +145,7 @@ public sealed class MediaSender : IDisposable
     {
         long now = MediaClock.Now;
         var said = RtcpReader.Read(compound, now);
-        foreach (var report in said.Reports) if (report.RoundTrip >= 0) _roundTrip = report.RoundTrip;
+        foreach (long trip in said.RoundTrips) if (trip >= 0) _roundTrip = trip;
         if (said.Arrivals.Count > 0) Rate.OnArrivals(said.Arrivals, now);
         foreach (var (ssrc, sequence) in said.Lost) if (ssrc == _plan.VideoSsrc) Resend(sequence, now);
         if (said.Lost.Count > 0) _wait.Wake();

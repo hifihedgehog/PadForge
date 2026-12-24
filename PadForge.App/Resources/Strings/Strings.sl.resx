@@ -1573,7 +1573,7 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Navzkrižno mešanje kanalov Bauer (iz stereofonskega v binavralni zvok) za izhod na slušalke.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Kodirnik Opus, v celoti napisan v C#, ki poganja zvok zvočnika krmilnika DualSense prek Bluetootha. Avtor: Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Kodirnik in dekodirnik Opus za zvok krmilnika DualSense prek Bluetootha in za zvok funkcije Igranje na daljavo. Avtor: Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Reference za merilni križ in povečevalnik</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Križ in njegova pika iz CSGOCrosshair avtorja Skarbo (brez objavljene licence), slogi Krog, slika in obris iz Crosshair-Overlay (MIT) ter leča in celozaslonsko povečanje povečevalnika iz Windows-classic-samples podjetja Microsoft (MIT). Samo dokumentacija, nobena koda ni vključena.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Prepoznavalnik govora brez povezave, ki prepoznava fraze glasovnih makrov. Avtor: Alpha Cephei. Model je vključen v PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kriptografija za seznanjanje in prenos Oddaljene povezave (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Seznanjanje in prenos Oddaljene povezave ter šifriranje funkcije Igranje na daljavo.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Priloženi gonilniki profila Bluetooth in filtra PSM avtorja nefarius, ki krmilniku DualShock 3 omogočajo povezavo prek skupnega radia. Namestijo se v programu ob seznanjanju.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Strežnik in odjemalec Model Context Protocol za povezavo pomočnika in PadForge.exe --mcp, avtor Model Context Protocol a Series of LF Projects, LLC. Prispevki pred prehodom na Apache 2.0 in koda mcpdotnet, iz katere je zrasel, so pod licenco MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions in DependencyInjection.Abstractions, na katerih temelji MCP C# SDK, avtor Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Reference za Igranje na daljavo</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kako Igranje na daljavo pošilja sliko in zvok, sprejema vnos in se povezuje, je prebrano iz Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) in njegovega nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) in ZeroTier (MPL-2.0). Samo dokumentacija, nobena koda ni vključena.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Reference za RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Prekrivni sloji, prikazani prek RivaTuner Statistics Server, zapisani v razporeditvi datoteke RTSSSharedMemory.h iz RivaTuner SDK (brez objavljene licence), kot jih zapisujeta CapFrameX (MIT) in RTSSSharedMemoryNET (LGPL-3.0) ter kot jih upravljata Handheld Companion in steam-deck-tools (CC BY-NC-SA 4.0). Samo dokumentacija, nobena koda ni vključena.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Reference za podpisnike programov</value></data>
@@ -4700,9 +4702,9 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Dodan je upravljalnik na naslovu {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Vnesite naslov IPv4, na primer 192.168.1.20, in za dvopičjem vrata, če niso 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge prek omrežja bere do 8 upravljalnikov. Za dodajanje novega enega odstranite.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Krmilnik PlayStation Move ali Navigation povežite s kablom USB, nato kliknite „Seznani“. PadForge v krmilnik zapiše ta računalnik, shrani umerjanje gibanja krmilnika Move in ga registrira. Ko konča, izključite krmilnik in pritisnite njegov gumb PS, da se poveže prek Bluetootha.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Krmilnik PlayStation Move ali Navigation povežite s kablom USB, nato kliknite „Seznani“. PadForge v krmilnik zapiše ta računalnik, shrani umerjanje gibanja krmilnika Move in ga registrira. Med postopkom se naprave Bluetooth za nekaj sekund odklopijo, zvok pa se lahko za hip prekine. Ko konča, izključite krmilnik in pritisnite njegov gumb PS, da se poveže prek Bluetootha.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Na USB ni bilo najdenega krmilnika PlayStation Move ali Navigation. Povežite ga s kablom USB in poskusite znova.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Krmilnik DualShock 3 povežite s kablom USB, nato kliknite „Seznani“. PadForge v krmilnik zapiše ta računalnik in ga registrira. Ko konča, izključite krmilnik in pritisnite gumb PS, da se poveže prek Bluetootha.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Krmilnik DualShock 3 povežite s kablom USB, nato kliknite „Seznani“. PadForge v krmilnik zapiše ta računalnik in ga registrira. Med postopkom se naprave Bluetooth za nekaj sekund odklopijo, zvok pa se lahko za hip prekine. Ko konča, izključite krmilnik in pritisnite gumb PS, da se poveže prek Bluetootha.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Nastavljanje krmilnika. Pustite ga povezanega prek USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Pripravljeno. Izključite krmilnik in pritisnite gumb PS. Prikazal se bo na seznamu naprav.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Na USB ni bilo najdenega krmilnika DualShock 3. Povežite ga s kablom USB in poskusite znova.</value></data>
@@ -4713,6 +4715,7 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Seznanjanje se ni dokončalo. Korak, ki ni uspel, je prikazan zgoraj.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ni mogel znova naložiti gonilnika Bluetooth, ker odstranjeno napravo Bluetooth še vedno drži odprto: {0}. Zaprite ali znova zaženite vsakega od njih in poskusite znova.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ni mogel znova naložiti gonilnika Bluetooth, ker neki program še vedno drži odprto odstranjeno napravo Bluetooth. Zaprite programe, ki predvajajo zvok ali uporabljajo Bluetooth, in poskusite znova.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ni znova zagnal Bluetootha, zato seznanjanje ni dokončano. Zaprite druge programe, ki uporabljajo Bluetooth, nato znova kliknite „Seznani“.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Zapri</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Oznake NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Oznako prislonite na bralnik in jo poimenujte. Postane gumb, ki ga lahko preslikate.</value></data>
@@ -6519,6 +6522,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} svetlobni trak</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Zaženi program</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} doseg</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Blokiraj {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Uvožen profil</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Uvožen makro</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Prednastavitev {0}</value></data>
@@ -7285,7 +7289,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Ni odgovora</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Na vprašanje na računalniku {0} ni nihče odgovoril.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Še ne</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Računalnik {0} je pred kratkim zavrnil ta računalnik.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Računalnik {0} od tega računalnika še ne sprejema nove zahteve.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Igranje na daljavo je v pavzi</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Spet bo na voljo {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Gledajo že štiri naprave</value></data>

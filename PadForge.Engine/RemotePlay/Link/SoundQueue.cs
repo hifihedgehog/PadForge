@@ -82,14 +82,16 @@ public sealed class SoundQueue
     /// <summary>Puts one Opus packet of 10 ms in, as it came. One whose moment has passed is dropped, and so is a second copy.</summary>
     /// <param name="sequence">Its number (<see cref="LinkSound.Sequence"/>). A number that was left out is a lost packet.</param>
     /// <param name="now">The media clock's time, as for <see cref="Take"/>.</param>
-    public void Put(ushort sequence, ReadOnlySpan<byte> opus, long now)
+    /// <param name="isFirst">It is the first of another stream (<see cref="LinkSound.IsFirst"/>). By chance its number may lie so near to
+    /// the former stream's that it would count as a late packet, or as one after a loss.</param>
+    public void Put(ushort sequence, ReadOnlySpan<byte> opus, long now, bool isFirst = false)
     {
         if (opus.Length is 0 or > LongestPacket) return;
         lock (_gate)
         {
             long n = _newest < 0 ? 0x10000 + sequence : _newest + (short)(sequence - (ushort)_newest);
             // No network is late by 640 ms and in order again. This is the first packet, or another stream.
-            if (_next < 0 || Math.Abs(n - _next) >= Slots) Begin(0x10000 + sequence, out n);
+            if (isFirst || _next < 0 || Math.Abs(n - _next) >= Slots) Begin(0x10000 + sequence, out n);
             int slot = (int)(n % Slots);
             if (n < _next || _held[slot] == n) return;
             opus.CopyTo(_data.AsSpan(slot * LongestPacket));

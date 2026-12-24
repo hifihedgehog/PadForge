@@ -699,7 +699,7 @@ namespace PadForge.Services
             if (trust == null || string.IsNullOrEmpty(fingerprintHex)) return;
             var entry = trust.Peers.FirstOrDefault(p => string.Equals(p.FingerprintHex, fingerprintHex, StringComparison.OrdinalIgnoreCase));
             if (entry?.PublicKey != null) trust.Revoke(entry.PublicKey);
-            _linkServer?.RevokePeer(fingerprintHex);
+            EndRemovedPc(fingerprintHex);
             try { _settingsService?.Save(); } catch { }
             _mainVm.Settings.RefreshTrustedPeers(trust.Peers, _linkServer?.ConnectedFingerprints());
         }
@@ -806,8 +806,9 @@ namespace PadForge.Services
         {
             var trust = _settingsService?.RemoteLink?.Trust;
             if (trust == null) return;
-            foreach (var p in trust.Peers.ToList()) _linkServer?.RevokePeer(p.FingerprintHex);
+            var removed = trust.Peers;
             trust.RevokeAll();
+            foreach (var p in removed) EndRemovedPc(p.FingerprintHex);
             try { _settingsService?.Save(); } catch { }
             _mainVm.Settings.RefreshTrustedPeers(trust.Peers);
         }
@@ -12984,7 +12985,7 @@ namespace PadForge.Services
             {
                 _inputManager?.RegisterExternalDevice(device);
                 // A pad of Remote Play shows with its picture.
-                if (device.LayoutKey == WebControllerServer.PlayLayout) return;
+                if (WebControllerServer.IsPlayPad(device)) return;
                 // The Phones card (#574). Raised on the socket's thread, and a
                 // stopped server's late session is dropped.
                 _dispatcher.BeginInvoke(new Action(() =>
@@ -13798,7 +13799,8 @@ namespace PadForge.Services
             if (disc == null) return;
             var peers = disc.Peers;
             var trust = _settingsService?.RemoteLink?.Trust;
-            var connectedFps = _linkServer?.ConnectedFingerprints() ?? (IReadOnlyList<string>)System.Array.Empty<string>();
+            var link = _linkServer;                                    // the link may be turned off meanwhile
+            var connectedFps = link?.ConnectedFingerprints() ?? (IReadOnlyList<string>)System.Array.Empty<string>();
 
             // Auto-reconnect (#138): when a paired PC appears on the LAN and we aren't linked,
             // dial it automatically — no click. Only ONE side initiates (the lower fingerprint)
@@ -13814,7 +13816,7 @@ namespace PadForge.Services
                     if (entry == null || !entry.ReconnectEnabled) continue;                                  // not a trusted auto-reconnect peer
                     if (connectedFps.Any(f => string.Equals(f, p.FingerprintHex, StringComparison.OrdinalIgnoreCase))) continue; // already linked
                     if (string.CompareOrdinal(myFp, p.FingerprintHex) >= 0) continue;                        // the lower fingerprint dials; the other listens
-                    if (_linkServer.IsPeerConnecting(p.FingerprintHex)) continue;
+                    if (link?.IsPeerConnecting(p.FingerprintHex) != false) continue;                         // on its way, or no link to dial with
                     if (_autoReconnectCooldown.TryGetValue(p.FingerprintHex, out var last) && now - last < AutoReconnectCooldownMs) continue;
                     _autoReconnectCooldown[p.FingerprintHex] = now;
                     // Marshal the dial to the UI thread: OnConnectToPeerRequested mutates VM
@@ -15947,9 +15949,9 @@ namespace PadForge.Services
                     {
                         // Xbox 360 rings are deliberately NOT repainted here:
                         // the XUSB setter exists (OpenXInput SendLEDState,
-                        // OpenXinput.cpp:2569), but every xinput1_4 instance
+                        // OpenXinput.cpp:2788 at 359dfbc), but every xinput1_4 instance
                         // recovers a pad's port FROM the ring LED on
-                        // enumeration (OpenXinput.cpp:1258-1277), so writing
+                        // enumeration (OpenXinput.cpp:1477-1496 there), so writing
                         // a player number that differs from the port re-seats
                         // the pad on the wrong XInput slot in other processes.
                         w.SetPlayerIndex(n - 1);

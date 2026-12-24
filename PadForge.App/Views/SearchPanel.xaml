@@ -12,6 +12,10 @@
              and the picked one is warm with an ember edge. The edge is there
              at rest too, clear, so nothing moves when the pick does. -->
         <Style x:Key="SearchResultItem" TargetType="ListBoxItem">
+            <!-- The template uses neither. WPF's own style would take them
+                 from the list, and a row that has left it logs two errors. -->
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Focusable" Value="False"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="AutomationProperties.Name" Value="{Binding AutomationName, TargetNullValue='', FallbackValue=''}"/>

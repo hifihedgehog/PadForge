@@ -1573,7 +1573,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Bauer-ristisyöttö (stereosta binauraaliseen) kuulokelähtöön.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Puhtaasti C#:lla toteutettu Opus-kooderi, jolla DualSense-ohjaimen kaiuttimeen lähetetään ääntä Bluetoothin kautta. Tekijä Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus-kooderi ja -dekooderi DualSense-ohjaimen Bluetooth-ääntä ja Etäpelin ääntä varten. Tekijä Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Tähtäimen ja suurennuslasin viitteet</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Risti ja sen piste lähteestä CSGOCrosshair, tekijä Skarbo (lisenssiä ei julkaistu), Rengas-, kuva- ja ääriviivatyylit lähteestä Crosshair-Overlay (MIT) sekä suurennuslasin Linssi ja koko näytön zoom lähteestä Windows-classic-samples, Microsoft (MIT). Vain dokumentaatio, koodia ei toimiteta.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Verkkoyhteydetön puheentunnistin, joka tunnistaa puhemakrojen fraasit. Tekijä Alpha Cephei. Malli sisältyy PadForge-sovellukseen.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Salaus Etälinkin pariliitokselle ja tiedonsiirrolle (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Etälinkin pariliitos ja tiedonsiirto sekä Etäpelin salaus.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Mukana toimitetut Bluetooth-profiili- ja PSM-suodinajurit, tekijä nefarius, joiden avulla DualShock 3 voi muodostaa yhteyden jaetun radion kautta. Asennetaan sovelluksessa pariliitoksen yhteydessä.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol -palvelin ja -asiakas avustajayhteyden ja komennon PadForge.exe --mcp takana, tekijä Model Context Protocol a Series of LF Projects, LLC. Ennen siirtymistä Apache 2.0 -lisenssiin tehdyt kontribuutiot ja mcpdotnet-koodi, josta se kasvoi, ovat MIT-lisenssin alaisia.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ja DependencyInjection.Abstractions, joihin MCP C# SDK perustuu, tekijä Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Etäpelin viitteet</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Se, miten Etäpeli lähettää kuvan ja äänen, ottaa vastaan syötteen ja muodostaa yhteyden, luettu lähteistä Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ja sen nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ja ZeroTier (MPL-2.0). Vain dokumentaatio, koodia ei toimiteta.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner-viitteet</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server -ohjelman kautta näytetyt peitteet, kirjoitettu RivaTuner SDK:n RTSSSharedMemory.h-tiedoston (lisenssiä ei julkaistu) rakenteen mukaan, kuten CapFrameX (MIT) ja RTSSSharedMemoryNET (LGPL-3.0) sen kirjoittavat ja kuten Handheld Companion ja steam-deck-tools (CC BY-NC-SA 4.0) sitä ohjaavat. Vain dokumentaatio, koodia ei toimiteta.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Ohjelman allekirjoittajan viitteet</value></data>
@@ -4700,9 +4702,9 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Lisätty kauko-ohjain osoitteessa {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Kirjoita IPv4-osoite, esimerkiksi 192.168.1.20, ja portti kaksoispisteen jälkeen, jos se ei ole 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge lukee enintään 8 kauko-ohjainta verkon kautta. Poista yksi, jos haluat lisätä toisen.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Yhdistä PlayStation Move- tai Navigation-ohjain USB-kaapelilla ja valitse sitten Muodosta pari. PadForge kirjoittaa tämän tietokoneen tiedot ohjaimeen, tallentaa Move-ohjaimen liikekalibroinnin ja rekisteröi ohjaimen. Kun toiminto on valmis, irrota ohjain ja yhdistä se Bluetoothin kautta painamalla sen PS-painiketta.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Yhdistä PlayStation Move- tai Navigation-ohjain USB-kaapelilla ja valitse sitten Muodosta pari. PadForge kirjoittaa tämän tietokoneen tiedot ohjaimeen, tallentaa Move-ohjaimen liikekalibroinnin ja rekisteröi ohjaimen. Toiminnon aikana Bluetooth-laitteiden yhteys katkeaa muutaman sekunnin ajaksi, ja ääni voi katketa hetkeksi. Kun toiminto on valmis, irrota ohjain ja yhdistä se Bluetoothin kautta painamalla sen PS-painiketta.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB-väylästä ei löytynyt PlayStation Move- tai Navigation-ohjainta. Yhdistä se USB-kaapelilla ja yritä uudelleen.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Yhdistä DualShock 3 USB-kaapelilla ja valitse sitten Muodosta pari. PadForge kirjoittaa tämän tietokoneen tiedot ohjaimeen ja rekisteröi sen. Kun toiminto on valmis, irrota ohjain ja yhdistä se Bluetoothin kautta painamalla PS-painiketta.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Yhdistä DualShock 3 USB-kaapelilla ja valitse sitten Muodosta pari. PadForge kirjoittaa tämän tietokoneen tiedot ohjaimeen ja rekisteröi sen. Toiminnon aikana Bluetooth-laitteiden yhteys katkeaa muutaman sekunnin ajaksi, ja ääni voi katketa hetkeksi. Kun toiminto on valmis, irrota ohjain ja yhdistä se Bluetoothin kautta painamalla PS-painiketta.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Ohjainta määritetään. Pidä se yhdistettynä USB-kaapelilla.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Valmis. Irrota ohjain ja paina PS-painiketta. Se näkyy laiteluettelossasi.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-väylästä ei löytynyt DualShock 3 -ohjainta. Yhdistä se USB-kaapelilla ja yritä uudelleen.</value></data>
@@ -4713,6 +4715,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Pariliitos ei valmistunut. Epäonnistunut vaihe näkyy yllä.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ei voinut ladata Bluetooth-ajuriaan uudelleen, koska poistettu Bluetooth-laite on yhä avoinna seuraavilla: {0}. Sulje tai käynnistä jokainen uudelleen ja yritä sitten uudelleen.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ei voinut ladata Bluetooth-ajuriaan uudelleen, koska jokin ohjelma pitää yhä poistettua Bluetooth-laitetta avoinna. Sulje ohjelmat, jotka toistavat ääntä tai käyttävät Bluetoothia, ja yritä sitten uudelleen.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ei käynnistänyt Bluetoothia uudelleen, joten pariliitos ei ole valmis. Sulje muut ohjelmat, jotka käyttävät Bluetoothia, ja valitse sitten uudelleen Muodosta pari.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Sulje</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-tunnisteet</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Napauta tunnistetta lukijalla ja nimeä se. Siitä tulee painike, jonka voit määrittää.</value></data>
@@ -6519,6 +6522,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Valopalkki ({0})</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Käynnistä ohjelma</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Alue ({0})</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Estä {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Tuotu profiili</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Tuotu makro</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Esiasetus {0}</value></data>
@@ -7285,7 +7289,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Ei vastausta</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Kukaan ei vastannut kysymykseen tietokoneella {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ei vielä</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ei hetki sitten sallinut tätä tietokonetta.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ei vielä ota vastaan uutta pyyntöä tältä tietokoneelta.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Etäpeli on keskeytetty</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Se on taas käytössä {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Neljä laitetta katselee</value></data>

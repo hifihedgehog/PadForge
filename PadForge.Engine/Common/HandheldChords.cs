@@ -129,8 +129,10 @@ namespace PadForge.Engine.Common
         /// changes state.</summary>
         public event Action<int, bool> ButtonChanged;
 
-        /// <summary>Fires on the hook thread when a capture completes with the
-        /// codes pressed, in first-down order. Empty on timeout.</summary>
+        /// <summary>Fires when a capture completes, with the codes pressed in
+        /// first-down order. Fires on the thread that fed the event when the
+        /// last key goes up, and on the host's worker when <see cref="Tick"/>
+        /// ends an idle capture. Empty when no key was pressed.</summary>
         public event Action<int[]> CaptureCompleted;
 
         /// <summary>A capture begins or is over (<see cref="IsCapturing"/>).

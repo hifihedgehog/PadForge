@@ -141,6 +141,24 @@ namespace PadForge.Tests
             Assert.Contains("if (!ShouldUpgrade(installed, bundled)) return;", method);
         }
 
+        /// <summary>The installed version is read from the driver's file. When
+        /// Windows refused the radio restart the older driver still runs, and
+        /// the log does not call the new one loaded.</summary>
+        [Fact]
+        public void AnUpgradeWithoutARadioRestart_IsNotCalledLoaded()
+        {
+            var old = new Version(3, 2, 0, 2107);
+            var bundled = new Version(3, 2, 1, 2117);
+            Assert.Equal("PlayStation Bluetooth drivers are now 3.2.1.2117.", Ds3DriverInstaller.UpgradeResult(bundled, bundled, true));
+            Assert.Equal("PlayStation Bluetooth drivers 3.2.1.2117 are installed and load at the next Bluetooth restart.",
+                Ds3DriverInstaller.UpgradeResult(bundled, bundled, false));
+            foreach (bool restarted in new[] { true, false })
+            {
+                Assert.StartsWith("PlayStation Bluetooth drivers still report 3.2.0.2107.", Ds3DriverInstaller.UpgradeResult(old, bundled, restarted));
+                Assert.StartsWith("PlayStation Bluetooth drivers still report unknown.", Ds3DriverInstaller.UpgradeResult(null, bundled, restarted));
+            }
+        }
+
         [Theory]
         [InlineData(true, false, "3.2.0.2107", true)]
         [InlineData(true, false, "2.12.0.2037", true)]

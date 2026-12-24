@@ -462,6 +462,7 @@
   <data name="About_TestimonyInvite" xml:space="preserve"><value>O laletswa ka lorato go etela ComeUntoChrist.org le go ithuta mo go oketsegileng ka ga Ene le ka ga Kereke ya ga Jesu Keresete ya Baitshepi ba Malatsi a Bofelo.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder le decoder ya Opus ya audio ya DualSense ka Bluetooth le ya modumo wa Motshameko wa kgakala. Ke Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -1951,7 +1952,7 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Selemogi sa puo se se sa tlhokeng inthanete se se utlwang dipolelo tsa dimacro tsa lentswe. Ka Alpha Cephei. Model e tla mo teng ga PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Cryptography ya kgolagano le transport ya Kgolagano ya kgakala (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kgolagano le transport ya Kgolagano ya kgakala, le go sirelediwa ka khoutu ga Motshameko wa kgakala.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -2007,9 +2008,9 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="DjiPair_Address" xml:space="preserve"><value>Aterese</value></data>
   <data name="DjiPair_Added" xml:space="preserve"><value>Remote tse di okeditsweng</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Go okeditswe remote kwa {0}.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Golaganya PlayStation Move kgotsa Navigation controller ka kheibole ya USB, o bo o tobetsa Golaganya. PadForge e kwala PC e mo controller, e boloka calibration ya motsamao ya Move, mme e e kwadise. Fa e fetsa, ntsha controller mme o tobetse konopo ya yone ya PS go golagana ka Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Golaganya PlayStation Move kgotsa Navigation controller ka kheibole ya USB, o bo o tobetsa Golaganya. PadForge e kwala PC e mo controller, e boloka calibration ya motsamao ya Move, mme e e kwadise. Fa e ntse e dira, kgolagano ya didirisiwa tsa Bluetooth e kgaolwa metsotswana e se kae, mme modumo o ka nna wa ema sebakanyana. Fa e fetsa, ntsha controller mme o tobetse konopo ya yone ya PS go golagana ka Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Ga go PlayStation Move kgotsa Navigation controller e e fitlhetsweng mo USB. E golaganye ka kheibole ya USB mme o leke gape.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Golaganya DualShock 3 ka kheibole ya USB, o bo o tobetsa Golaganya. PadForge e kwala PC e mo controller mme e e kwadise. Fa e fetsa, ntsha controller mme o tobetse konopo ya PS go golagana ka Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Golaganya DualShock 3 ka kheibole ya USB, o bo o tobetsa Golaganya. PadForge e kwala PC e mo controller mme e e kwadise. Fa e ntse e dira, kgolagano ya didirisiwa tsa Bluetooth e kgaolwa metsotswana e se kae, mme modumo o ka nna wa ema sebakanyana. Fa e fetsa, ntsha controller mme o tobetse konopo ya PS go golagana ka Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>E baakanya controller. E tlogele e golagane ka USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>E siametse. Ntsha controller mme o tobetse konopo ya PS. E tla bonala mo lenaaneng la gago la didirisiwa.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Ga go DualShock 3 e e fitlhetsweng mo USB. E golaganye ka kheibole ya USB mme o leke gape.</value></data>
@@ -2018,6 +2019,7 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Kgolagano ga e a felela. Kgato e e paletsweng e bontshitswe fa godimo.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ga e a kgona go tsenya driver ya yone ya Bluetooth gape, ka gonne sedirisiwa sa Bluetooth se se tlositsweng se santse se butswe ke: {0}. Tswala kgotsa o simolole gape nngwe le nngwe, mme o leke gape.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ga e a kgona go tsenya driver ya yone ya Bluetooth gape, ka gonne lenaneo le santse le tshwere sedirisiwa sa Bluetooth se se tlositsweng se butswe. Tswala mananeo a a tshamekang modumo kgotsa a dirisang Bluetooth, mme o leke gape.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ga e a simolola Bluetooth gape, ka jalo kgolagano ga e a felela. Tswala mananeo a mangwe a a dirisang Bluetooth, mme o tobetse Golaganya gape.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tswala</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag tsa NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Baya tag mo reader mme o e fe leina. E fetoga konopo e o ka e mapang.</value></data>
@@ -3999,6 +4001,8 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Server le client ya Model Context Protocol tse di fa morago ga kgolagano ya mothusi le PadForge.exe --mcp, ka Model Context Protocol a Series of LF Projects, LLC. Dikabelo tse di dirilweng pele ga e fudugela kwa Apache 2.0, le khoutu ya mcpdotnet e e godileng go tswa mo go yone, di ka fa tlase ga MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions le DependencyInjection.Abstractions, tse MCP C# SDK e agilweng mo go tsone, ka Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ditshupetso tsa Motshameko wa kgakala</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ka fa Motshameko wa kgakala o romelang setshwantsho le modumo ka teng, ka fa o amogelang ditseno ka teng le ka fa o golaganang ka teng, go badilwe go tswa mo Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) le nICEr ya yone (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) le ZeroTier (MPL-2.0). Dikwalo fela, ga go na khoutu e e tsamayang.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ditshupetso tsa RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Di-overlay tse di bontshiwang ka RivaTuner Statistics Server, tse di kwadilweng ka thulaganyo ya RTSSSharedMemory.h ya RivaTuner SDK (ga go na laesense e e phasaladitsweng) jaaka CapFrameX (MIT) le RTSSSharedMemoryNET (LGPL-3.0) di e kwala, le jaaka Handheld Companion le steam-deck-tools (CC BY-NC-SA 4.0) di e dirisa. Dikwalo fela, ga go na khoutu e e tsamayang.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Ditshupetso tsa go saena mananeo</value></data>
@@ -4614,7 +4618,7 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Ga go karabo</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ga go ope yo o arabileng karata mo go {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>E seng jaanong</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ga e a letla PC e sebakanyana se se fetileng.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ga e amogele kopo e ntšha go tswa mo PC e ga jaana.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Motshameko wa kgakala o emisitswe nakwana</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>O boa {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Didirisiwa di le nne di a lebelela</value></data>
@@ -4694,4 +4698,5 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bulela mabokose a mokwalo</value></data>
   <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Tshameka metshameko ya PC e mo founung, mo theboleteng kgotsa mo PC e nngwe.</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controller ya virtual, modumo, port</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Thibela {0}</value></data>
 </root>

@@ -1573,7 +1573,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>teSDu'vaD poS nIH je wab merghmoHmeH Bauer mIw.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>C# neH lo'bogh Opus ngoq chenmoHwI'. Bluetooth lo'taHvIS DualSense rI'wI' wab SeH. Logan Stromberg chenmoH.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus ngoqmoHwI' ngoqHa'moHwI' je. Bluetooth lo'bogh DualSense wabvaD Remote Play wabvaD je lo'lu'. Logan Stromberg chenmoH.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>puSmeH ghaSwI' tInmoHwI' je ghantoHmey</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Skarbo CSGOCrosshair (chaw' 'anglu'be') vo' Cross, Crosshair-Overlay (MIT) vo' Circle, mIllogh, HeH Seghmey je, Microsoft Windows-classic-samples (MIT) vo' tInmoHwI' Lens jIH naQ tInmoHlu'ghach je ghojlu'pu'. De' neH ghojlu', 'ej ngoq ngeHlu'be'.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4601,7 +4601,7 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>SIr'o' poQbe'bogh ghogh ghovwI'. ghogh mIw 'erQenmey Qoy. Alpha Cephei chenmoH. PadForge qoDDaq ghantoH ngeHlu'.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link nelmeH 'ej De' ngeHmeH pegh ngoqmey (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link nelmeH 'ej De' ngeHmeH pegh ngoqmey, Remote Play De' So'meH pegh ngoqmey je.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Bluetooth tu'qom PSM QIbwI' je SeHwI' nIqHommey, PadForge ngaSbogh. Se' HablI' lInlu'bogh lo'taHvIS DualShock 3 rarlu'meH. nefarius chenmoH. nellu'DI' PadForge qoDDaq jomlu'.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4644,6 +4644,8 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="About_McpSdkDesc" xml:space="preserve"><value>QaHwI' rar, PadForge.exe --mcp je QapmoHbogh Model Context Protocol turwI', turwI' lo'wI' je. Model Context Protocol a Series of LF Projects, LLC chenmoH. Apache 2.0 lo'choHpa', MIT chaw' ghaj chellu'pu'bogh ngoq, 'oH taghmoHpu'bogh mcpdotnet ngoq je.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions je, MCP C# SDK chenmoHmeH lo'lu'. Microsoft chenmoH.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Remote Play nompuqmey</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>mIllogh wab je ngeH Remote Play, 'elmoHghach Hev, 'ej rar. mIwmeyvam ghojmeH laDlu'pu'bogh nompuqmey: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0), Firefox 'ay' nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), ZeroTier (MPL-2.0) je. De' neH ghojlu', 'ej ngoq ngeHlu'be'.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner ghantoHmey</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server lo'lu'taHvIS Dung HaStamey 'anglu'. RivaTuner SDK RTSSSharedMemory.h (chaw' 'anglu'be') qal'aq lo'lu'. qal'aqvamDaq ghItlh CapFrameX (MIT) RTSSSharedMemoryNET (LGPL-3.0) je, 'ej qal'aqvam lo' Handheld Companion steam-deck-tools (CC BY-NC-SA 4.0) je. De' neH ghojlu', 'ej ngoq ngeHlu'be'.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>nIqHom tlhI'wI' ghantoHmey</value></data>
@@ -4714,9 +4716,9 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0}Daq Hop SeHjan chellu'pu'.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>IPv4 Daq yIghItlh, 192.168.1.20 rur. 40007 'oHbe'chugh vergh mI', Daq veb : vergh mI' je yIghItlh.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>SIr'o'Daq 8 Hop SeHjan neH laDlaH PadForge. latlh DachelmeH, wa' yIteq.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>USB jaSrob lo'taHvIS PlayStation Move pagh Navigation SeHjan yIrar, ghIq “yInel” yI'uy. SeHjanDaq De'wI'vam ghItlh PadForge, Move vIHtaHghach lughmoHghach pol, 'ej SeHjan qon. rInDI', SeHjan yIrarHa' 'ej Bluetooth lo'taHvIS DararmeH PS leQDaj yI'uy.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>USB jaSrob lo'taHvIS PlayStation Move pagh Navigation SeHjan yIrar, ghIq “yInel” yI'uy. SeHjanDaq De'wI'vam ghItlh PadForge, Move vIHtaHghach lughmoHghach pol, 'ej SeHjan qon. qaStaHvIS mIwvam, lupmey puS rarHa' Bluetooth janmey, 'ej wa' lup mevlaH wab. rInDI', SeHjan yIrarHa' 'ej Bluetooth lo'taHvIS DararmeH PS leQDaj yI'uy.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB lo'lu'taHvIS PlayStation Move pagh Navigation SeHjan tu'lu'be'. USB jaSrob lo'taHvIS yIrar 'ej yInIDqa'.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>USB jaSrob lo'taHvIS DualShock 3 yIrar, ghIq “yInel” yI'uy. SeHjanDaq De'wI'vam ghItlh PadForge 'ej SeHjan qon. rInDI', SeHjan yIrarHa' 'ej Bluetooth lo'taHvIS DararmeH PS leQ yI'uy.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>USB jaSrob lo'taHvIS DualShock 3 yIrar, ghIq “yInel” yI'uy. SeHjanDaq De'wI'vam ghItlh PadForge 'ej SeHjan qon. qaStaHvIS mIwvam, lupmey puS rarHa' Bluetooth janmey, 'ej wa' lup mevlaH wab. rInDI', SeHjan yIrarHa' 'ej Bluetooth lo'taHvIS DararmeH PS leQ yI'uy.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>SeHjan cherlI'. USB jaSrobDaq yIrartaH.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>SuH. SeHjan yIrarHa' 'ej PS leQ yI'uy. jan tetlhlIjDaq nargh.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB lo'lu'taHvIS DualShock 3 tu'lu'be'. USB jaSrob lo'taHvIS yIrar 'ej yInIDqa'.</value></data>
@@ -4727,6 +4729,7 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>nelmeH mIw rInbe'. DungDaq mIw lujbogh 'anglu'.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Bluetooth SeHwI' nIqHomDaj chu'qa'laHbe' Windows, Bluetooth jan teqlu'pu'bogh poSmoHtaHmo' nIqHommeyvam: {0}. Hoch yIbup pagh yItaghqa', ghIq yInIDqa'.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Bluetooth SeHwI' nIqHomDaj chu'qa'laHbe' Windows, Bluetooth jan teqlu'pu'bogh poSmoHtaHmo' nIqHom. wab chu'bogh pagh Bluetooth lo'bogh nIqHommey tIbup, ghIq yInIDqa'.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Bluetooth taghqa'pu'be' Windows, vaj rInbe' nelmeH mIw. Bluetooth lo'bogh latlh nIqHommey tISoQmoH, ghIq “yInel” yI'uyqa'.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>yISoQmoH</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC permey</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>laDwI'Daq per yIHot 'ej yIpong. leQ DanellaHbogh moj.</value></data>
@@ -6614,6 +6617,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} wovmoHwI' naQ</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>nIqHom yItagh</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} yutlhegh</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} yIbot</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>tu'qom qemlu'pu'bogh</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>mIw qemlu'pu'bogh</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>vey ghuS {0}</value></data>
@@ -7361,7 +7365,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>jangbe' vay'</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} De'wI'Daq yu'meH 'echletHom jangbe'pu' vay'.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>wej</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>'eQ De'wI'vamvaD chaw'be' {0}.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>wej De'wI'vamvo' chabal chu' laj {0}.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>yevtaH Remote Play</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>{0} chegh.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>bejtaH loS jan</value></data>

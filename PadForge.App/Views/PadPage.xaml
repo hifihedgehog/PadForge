@@ -2643,6 +2643,10 @@
                     <ListBox.ItemContainerStyle>
                         <Style TargetType="ListBoxItem">
                             <Setter Property="Margin" Value="0,4,10,4"/>
+                            <!-- The template uses neither. WPF's own style would take them
+                                 from the list, and a row that has left it logs two errors. -->
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="VerticalContentAlignment" Value="Center"/>
                             <Setter Property="Cursor" Value="Hand"/>
                             <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
                             <Setter Property="AutomationProperties.Name" Value="{Binding Name, TargetNullValue='', FallbackValue=''}"/>

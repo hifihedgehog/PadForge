@@ -98,8 +98,8 @@ namespace PadForge.Common.Input.Peripherals
         /// and 250). 0x0F21 is no headset here, though line 237 of that file
         /// names it the Kraken Kitty Black Edition: no device of OpenRGB's
         /// table uses that name, the table lists it as the Thunderbolt 4
-        /// Dock Chroma (RazerDevices.cpp:9704), and openrazer agrees
-        /// (driver/razeraccessory_driver.h:34).</summary>
+        /// Dock Chroma (RazerDevices.cpp:9733 at 252dbed4), and openrazer
+        /// agrees (driver/razeraccessory_driver.h:34).</summary>
         internal static readonly ushort[] RazerHeadsets = { 0x0F03, 0x0F19 };
 
         /// <summary>The Aerox, Rival and Sensei detectors in OpenRGB

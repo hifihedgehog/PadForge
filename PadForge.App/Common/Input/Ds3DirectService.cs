@@ -679,7 +679,7 @@ namespace PadForge.Common.Input
                     try
                     {
                         PadForge.Services.Ds3DriverInstaller.EnsureWinUsbBound(
-                            _log, default, PidHwToken, Tag);
+                            _log, default, PidHwToken, Tag, automatic: true);
                     }
                     catch { }
                     path = _winUsbFound = FindWinUsbDs3();

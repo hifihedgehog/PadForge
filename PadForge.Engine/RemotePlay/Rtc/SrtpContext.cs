@@ -13,9 +13,6 @@ namespace PadForge.Engine.RemotePlay.Rtc;
 /// </summary>
 internal sealed class SrtpContext : IDisposable
 {
-    /// <summary>The most bytes a protected packet is longer than the plain one (GCM tag and SRTCP index).</summary>
-    public const int Overhead = 20;
-
     private sealed class Rollover { public uint Count; public ushort Highest; public bool Runs; }
 
     private readonly bool _gcm;
@@ -77,7 +74,7 @@ internal sealed class SrtpContext : IDisposable
         for (int i = words.Length * 8; i < data.Length; i++) data[i] ^= stream[i];
     }
 
-    /// <summary>Protects an RTP packet and returns the new length. The span has <see cref="Overhead"/> bytes behind it.</summary>
+    /// <summary>Protects an RTP packet and returns the new length. The span has <see cref="Media.IRtpPath.Tail"/> bytes behind it. The protection takes 20 of them at most, for the GCM tag and the SRTCP index.</summary>
     public int ProtectRtp(Span<byte> b, int length)
     {
         uint ssrc = BinaryPrimitives.ReadUInt32BigEndian(b[8..]);

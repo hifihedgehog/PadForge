@@ -7,7 +7,8 @@ namespace PadForge.Common.Input.Peripherals
     /// <summary>
     /// The Razer Chroma Addressable RGB Controller (0F1F), lit as OpenRGB's
     /// DetectRazerARGBControllers and RGBController_RazerAddressable light it
-    /// (#557). It sits inside the PC and drives six strips.
+    /// (#557). It sits inside the PC and drives six strips. Line numbers of
+    /// OpenRGB are those of 252dbed4.
     ///
     /// <para>The two collections. The controller takes the 90-byte Razer
     /// report on interface 0 and 320-byte ARGB packets on interface 1
@@ -32,17 +33,17 @@ namespace PadForge.Common.Input.Peripherals
     /// six channels as one ARGB packet, a feature report with report ID 00:
     /// 04, or 84 for the sixth channel, the channel twice, 00, the last
     /// index 79, and 80 colors, red, green and blue, in a packet of 321
-    /// bytes with the ID, 1 ms apart (RazerController.cpp:207-258, 741-775,
-    /// 1474-1499 and 2131-2135, RazerController.h:254-263). openrazer sends
+    /// bytes with the ID, 1 ms apart (RazerController.cpp:207-258, 742-776,
+    /// 1477-1502 and 2134-2138, RazerController.h:254-263). openrazer sends
     /// the same packet as SET_REPORT feature report 00 to interface 1
     /// (razercommon.c:190-232, razercommon.h:138-146). OpenRGB's custom-mode
-    /// step sends nothing for this controller (RazerController.cpp:1752-1753).
+    /// step sends nothing for this controller (RazerController.cpp:1755-1756).
     /// openrazer's daemon follows the frames with the custom frame effect
     /// (razeraccessory_driver.c:584-614). PadForge follows OpenRGB, the
     /// source of truth. Choosing the Direct mode in OpenRGB also sends the
     /// brightness, 255, to each channel's LED, 1A to 1F, not stored
     /// (RGBController_RazerAddressable.cpp:272-282 and 345-348,
-    /// RazerController.cpp:1439-1457 and 719-728), and a session sends
+    /// RazerController.cpp:1442-1460 and 720-729), and a session sends
     /// that with its first picture. Every 90-byte report carries the
     /// transaction ID 3F of the product's razer_device entry
     /// (RazerDevices.cpp:9083-9102, RazerController.cpp:63-66). OpenRGB's
@@ -55,7 +56,7 @@ namespace PadForge.Common.Input.Peripherals
     /// black, and goes out as the size report OpenRGB sends when its user
     /// sizes a channel (DeviceConfigureZone,
     /// RGBController_RazerAddressable.cpp:235-247, RazerController.cpp:172-177
-    /// and 681-708).</para>
+    /// and 682-709).</para>
     ///
     /// <para>The hand-back. The packets and the brightness store nothing.
     /// A session reads each channel's stored brightness at its start, as
@@ -64,8 +65,8 @@ namespace PadForge.Common.Input.Peripherals
     /// read the Razer worker makes (<see cref="RazerDirectProtocol.StoredEffectRead"/>).
     /// It hands back that effect where the reply passes
     /// <see cref="RazerDirectProtocol.TryStoredEffect"/>, else the spectrum
-    /// effect, OpenRGB's Spectrum Cycle on LED 05 (RazerController.cpp:972-981
-    /// and 1893-1909), and then each channel's brightness that was read.
+    /// effect, OpenRGB's Spectrum Cycle on LED 05 (RazerController.cpp:973-982
+    /// and 1896-1912), and then each channel's brightness that was read.
     /// openrazer and the Razer worker reach the reply the same way
     /// (<see cref="RazerFeatureLink"/>).</para>
     ///
@@ -92,7 +93,7 @@ namespace PadForge.Common.Input.Peripherals
         internal const int ChannelLeds = 80;
 
         /// <summary>The packet's report byte below the sixth channel and on
-        /// it (RazerController.cpp:755-762).</summary>
+        /// it (RazerController.cpp:756-763).</summary>
         internal const byte PacketLow = 0x04;
         internal const byte PacketHigh = 0x84;
 
@@ -190,7 +191,7 @@ namespace PadForge.Common.Input.Peripherals
         }
 
         /// <summary>razer_create_addressable_size_report
-        /// (RazerController.cpp:681-708): 0F/08 at size 0D, 06, then per channel
+        /// (RazerController.cpp:682-709): 0F/08 at size 0D, 06, then per channel
         /// 19 and its count, or its number and 0 with no count.</summary>
         internal static byte[] SizeReport(byte transaction, IReadOnlyList<int> counts)
         {
@@ -206,7 +207,7 @@ namespace PadForge.Common.Input.Peripherals
         }
 
         /// <summary>razer_create_custom_frame_argb_report for one channel,
-        /// from column 0 to 79 (RazerController.cpp:741-775), with the report
+        /// from column 0 to 79 (RazerController.cpp:742-776), with the report
         /// ID byte 00 in front. A color the picture lacks is black.</summary>
         internal static byte[] Packet(int channel, IReadOnlyList<int> colors, int first)
         {
@@ -227,12 +228,12 @@ namespace PadForge.Common.Input.Peripherals
         }
 
         /// <summary>0F/04 [storage LED brightness] at size 3, the extended
-        /// matrix brightness (RazerController.cpp:719-728), not stored.</summary>
+        /// matrix brightness (RazerController.cpp:720-729), not stored.</summary>
         internal static byte[] BrightnessWrite(byte transaction, byte led, byte brightness)
             => RazerDirectProtocol.Report(transaction, 0x0F, 0x04, 3, stackalloc byte[] { 0x00, led, brightness });
 
         /// <summary>The brightness of every channel at 255, SetBrightness(255)
-        /// (RazerController.cpp:1439-1457).</summary>
+        /// (RazerController.cpp:1442-1460).</summary>
         internal static byte[][] FullBrightness(byte transaction)
         {
             var reports = new byte[Channels][];

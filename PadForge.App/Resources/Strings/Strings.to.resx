@@ -408,6 +408,7 @@
   <data name="About_TestimonyInvite" xml:space="preserve"><value>ʻOku fakaafeʻi māfana atu koe ke ke ʻaʻahi ki he ComeUntoChrist.org ʻo ako lahi ange fekauʻaki mo Ia mo e Siasi ʻo Sīsū Kalaisi ʻo e Kau Māʻoniʻoni ʻi he Ngaahi ʻAho Kimui Ní.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder mo e decoder Opus ki he leʻo DualSense ʻi he Bluetooth pea ki he leʻo ʻo e Vaʻinga mamaʻo. Naʻe faʻu ʻe Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -1333,6 +1334,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Ko e fakahoko mo e fetuku ʻa e Fehokotaki mamaʻo, mo e fakapulipuliʻi ʻo e Vaʻinga mamaʻo.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -1379,8 +1381,9 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="DjiPair_Added" xml:space="preserve"><value>Ngaahi remote kuo tānaki</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Kuo tānaki ʻa e remote ʻi he {0}.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>ʻOku lau ʻe PadForge ʻa e ngaahi remote ʻo aʻu ki he 8 ʻi he network. Toʻo ha taha ke tānaki ha taha kehe.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Hokotaki ʻa e controller PlayStation Move pe Navigation ʻaki ha uaea USB, pea lomi ʻa e Fakahoko. ʻOku tohi ʻe PadForge ʻa e komipiuta ko ʻeni ki he controller, tauhi ʻa e fakatonutonu ʻo e ngaue ʻa e Move, pea lēsisita ia. Lolotonga ʻene lele, ʻoku motuhi ʻa e ngaahi meʻangāue Bluetooth ʻi ha ngaahi sekoni siʻi, pea ʻe lava ke tuʻu ʻa e leʻo ʻi ha kiʻi taimi. ʻI hono ʻosi, toʻo ʻa e uaea mei he controller pea lomi ʻa ʻene button PS ke hokotaki ʻi he Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>ʻOku ʻikai ha controller PlayStation Move pe Navigation ʻi he USB. Hokotaki ia ʻaki ha uaea USB pea toe feinga.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Hokotaki ʻa e DualShock 3 ʻaki ha uaea USB, pea lomi ʻa e Fakahoko. ʻOku tohi ʻe PadForge ʻa e komipiuta ko ʻeni ki he controller pea lēsisita ia. ʻI hono ʻosi, toʻo ʻa e uaea mei he controller pea lomi ʻa e button PS ke hokotaki ʻi he Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Hokotaki ʻa e DualShock 3 ʻaki ha uaea USB, pea lomi ʻa e Fakahoko. ʻOku tohi ʻe PadForge ʻa e komipiuta ko ʻeni ki he controller pea lēsisita ia. Lolotonga ʻene lele, ʻoku motuhi ʻa e ngaahi meʻangāue Bluetooth ʻi ha ngaahi sekoni siʻi, pea ʻe lava ke tuʻu ʻa e leʻo ʻi ha kiʻi taimi. ʻI hono ʻosi, toʻo ʻa e uaea mei he controller pea lomi ʻa e button PS ke hokotaki ʻi he Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>ʻOku fokotuʻu ʻa e controller. Tauhi ke hokotaki ia ʻaki ʻa e USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Kuo mateuteu. Toʻo ʻa e uaea mei he controller pea lomi ʻa e button PS. ʻE hā ia ʻi hoʻo lisi naunau.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>ʻOku ʻikai ha DualShock 3 ʻi he USB. Hokotaki ia ʻaki ha uaea USB pea toe feinga.</value></data>
@@ -1389,6 +1392,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Naʻe ʻikai kakato ʻa e fakahoko. ʻOku fakahā ʻi ʻolunga ʻa e sitepu naʻe ʻikai lava.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Naʻe ʻikai lava ʻe Windows ke toe fakaheka hono driver Bluetooth, koeʻuhi ʻoku kei fakaava pē ha meʻangāue Bluetooth kuo toʻo ʻe: {0}. Tāpuni pe toe kamata takitaha, pea toe feinga.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Naʻe ʻikai lava ʻe Windows ke toe fakaheka hono driver Bluetooth, koeʻuhi ʻoku kei fakaava pē ʻe ha polokalama ha meʻangāue Bluetooth kuo toʻo. Tāpuni ʻa e ngaahi polokalama ʻoku nau fakaongo leʻo pe ngāueʻaki ʻa e Bluetooth, pea toe feinga.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Naʻe ʻikai toe kamata ʻe Windows ʻa e Bluetooth, ko ia ʻoku teʻeki ʻosi ai ʻa e fakahoko. Tāpuni ʻa e ngaahi polokalama kehe ʻoku nau ngāueʻaki ʻa e Bluetooth, pea toe lomi ʻa e Fakahoko.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tāpuni</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ngaahi tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Pāʻi ha tag ki he reader pea fakahingoa ia. ʻE hoko ia ko ha button te ke lava ʻo mape.</value></data>
@@ -2638,6 +2642,8 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Ko e sēvā mo e kalaieni Model Context Protocol ʻoku ʻi he fakafehokotaki ki he polokalama tokoni mo e PadForge.exe --mcp, ʻe Model Context Protocol a Series of LF Projects, LLC. Ko e ngaahi tokoni naʻe fai kimuʻa pea hiki ia ki he Apache 2.0, mo e kouti mcpdotnet naʻe tupu mei ai, ʻoku ʻi he malumalu ʻo e MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions mo DependencyInjection.Abstractions, ʻa ia kuo langa ai ʻa e MCP C# SDK, ʻe Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ngaahi maʻuʻanga Vaʻinga mamaʻo</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ko e founga ʻoku ʻave ai ʻe he Vaʻinga mamaʻo ʻa e fakatātā mo e leʻo, maʻu ʻa e input pea fehokotaki, naʻe lau mei he Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) mo hono nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) mo ZeroTier (MPL-2.0). Ko e fakamatala pē, ʻoku ʻikai ha kouti ʻe kau mai.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ngaahi maʻuʻanga RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ko e ngaahi overlay ʻoku fakahā ʻo fakafou ʻi he RivaTuner Statistics Server, kuo tohi ʻi he fokotuʻutuʻu ʻo e RTSSSharedMemory.h ʻa e RivaTuner SDK (ʻikai ha laiseni kuo pulusi) ʻo hangē ko e tohi ia ʻe CapFrameX (MIT) mo RTSSSharedMemoryNET (LGPL-3.0), pea hangē ko hono fakaʻaongaʻi ia ʻe Handheld Companion mo steam-deck-tools (CC BY-NC-SA 4.0). Ko e fakamatala pē, ʻoku ʻikai ha kouti ʻe kau mai.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Ngaahi maʻuʻanga ki he fakamoʻoni polokalama</value></data>
@@ -3167,7 +3173,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>ʻIkai ha tali</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Naʻe ʻikai tali ʻe ha taha ʻa e kaati ʻi he {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ʻOku teʻeki</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Naʻe toki ʻikai fakangofua ʻe he {0} ʻa e PC ko ʻeni.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>ʻOku teʻeki ke toe tali ʻe he {0} ha kole foʻou mei he PC ko ʻeni.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Kuo taʻofi fakataimi ʻa e Vaʻinga mamaʻo</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>ʻE foki mai ia {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>ʻOku mamata ha naunau ʻe fā</value></data>
@@ -3312,4 +3318,5 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>ʻOku taʻofi mei he ngaahi polokalama kehe ʻa e ngaahi input pē kuo ke mape. ʻOku fou atu ʻa e meʻa kehe kotoa pē.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Kapau te ke mape ha ngaahi input ʻoku mahuʻinga ki hono ngāueʻaki ʻo e komipiuta (hangē ko e lomi toʻohema/toʻomataʻu, ngaue X/Y), ʻe ala mole meiate koe ʻa e malava ke puleʻi hoʻo komipiuta. Hoko atu pē kapau ʻoku ʻi ai haʻo naunau input kehe. Ko ha vaʻinga ʻoku ne lau hangatonu ʻa e mausi ʻoku ne kei maʻu pē ia. ʻE lava ke toʻo ha mausi USB mei he Windows ʻaki ʻa e {0}.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ʻOku ʻikai lava ʻe he netiueka ko ʻeni ʻo fai ha ngaahi fehokotaki hangatonu (ʻoku hangē ko ha hotspot telefoni pe carrier-grade NAT). ʻOku fou leva ʻa e fehokotaki ʻi ha relay, ʻa ia ʻoku ne fakalahi ʻa e toloi. ʻE lava ke kalofi ia ʻaki ha VPN hangē ko e ZeroTier, pe ko e ʻinitaneti ʻi ʻapi.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Tapui {0}</value></data>
 </root>

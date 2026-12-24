@@ -12,7 +12,9 @@
     "commit": "6820f9da169d354bc7e6e93a0aa8683a6bb75792"
    },
    "uchroma": "uchroma/server/data/*.yaml",
-   "openrgb_557": "c6fc8016"
+   "openrgb_557": "c6fc8016",
+   "openrgb_610": "252dbed4",
+   "openrazer_610": "8523c5e3"
   },
   "counts": {
    "rows": 274,

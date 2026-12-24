@@ -1573,7 +1573,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Διασταυρούμενη τροφοδοσία (crossfeed) Bauer, από στερεοφωνικό σε αμφιωτικό ήχο, για έξοδο ακουστικών.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Κωδικοποιητής Opus γραμμένος εξ ολοκλήρου σε C#, που οδηγεί τον ήχο του ηχείου του DualSense μέσω Bluetooth. Του Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Κωδικοποιητής και αποκωδικοποιητής Opus για τον ήχο του DualSense μέσω Bluetooth και για τον ήχο του Απομακρυσμένου παιχνιδιού. Του Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Αναφορές για το σταυρόνημα και τον μεγεθυντή</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Ο Σταυρός και η τελεία του από το CSGOCrosshair του Skarbo (χωρίς δημοσιευμένη άδεια), οι τύποι Κύκλος, εικόνα και περίγραμμα από το Crosshair-Overlay (MIT), και ο Φακός και η μεγέθυνση πλήρους οθόνης του μεγεθυντή από το Windows-classic-samples της Microsoft (MIT). Μόνο ως τεκμηρίωση, δεν διανέμεται κώδικας.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Αναγνώριση ομιλίας εκτός σύνδεσης, που ακούει τις φράσεις των φωνητικών μακροεντολών. Της Alpha Cephei. Το μοντέλο περιλαμβάνεται στο PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Κρυπτογραφία για τη σύζευξη και τη μεταφορά της Απομακρυσμένης σύνδεσης (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Σύζευξη και μεταφορά της Απομακρυσμένης σύνδεσης, και κρυπτογράφηση του Απομακρυσμένου παιχνιδιού.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Συνοδευτικά προγράμματα οδήγησης του nefarius για προφίλ Bluetooth και φίλτρο PSM, που επιτρέπουν σε ένα DualShock 3 να συνδέεται μέσω του κοινόχρηστου πομποδέκτη. Εγκαθίστανται μέσα από την εφαρμογή κατά τη σύζευξη.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Ο διακομιστής και ο πελάτης Model Context Protocol πίσω από τη σύνδεση βοηθών και το PadForge.exe --mcp, από το Model Context Protocol a Series of LF Projects, LLC. Οι συνεισφορές πριν από τη μετάβασή του στο Apache 2.0 και ο κώδικας mcpdotnet από τον οποίο προήλθε υπόκεινται στην MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Τα Microsoft.Extensions.AI.Abstractions, Logging.Abstractions και DependencyInjection.Abstractions, πάνω στα οποία βασίζεται το MCP C# SDK, από τη Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Αναφορές για το Απομακρυσμένο παιχνίδι</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ο τρόπος με τον οποίο το Απομακρυσμένο παιχνίδι στέλνει την εικόνα και τον ήχο, δέχεται είσοδο και συνδέεται, όπως διαβάστηκε από τα Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) και το nICEr του (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) και ZeroTier (MPL-2.0). Μόνο ως τεκμηρίωση, δεν διανέμεται κώδικας.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Αναφορές για το RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Οι επικαλύψεις που εμφανίζονται μέσω του RivaTuner Statistics Server, γραμμένες στη διάταξη του RTSSSharedMemory.h του RivaTuner SDK (χωρίς δημοσιευμένη άδεια), όπως τη γράφουν τα CapFrameX (MIT) και RTSSSharedMemoryNET (LGPL-3.0) και όπως τη χειρίζονται τα Handheld Companion και steam-deck-tools (CC BY-NC-SA 4.0). Μόνο ως τεκμηρίωση, δεν διανέμεται κώδικας.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Αναφορές για τον υπογράφοντα προγραμμάτων</value></data>
@@ -4700,9 +4702,9 @@
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Προστέθηκε το τηλεχειριστήριο στη διεύθυνση {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Εισαγάγετε μια διεύθυνση IPv4, όπως 192.168.1.20, με τη θύρα μετά από άνω και κάτω τελεία όταν δεν είναι η 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>Το PadForge διαβάζει έως 8 τηλεχειριστήρια μέσω δικτύου. Αφαιρέστε ένα για να προσθέσετε άλλο.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Συνδέστε το χειριστήριο PlayStation Move ή Navigation με καλώδιο USB και έπειτα κάντε κλικ στη «Σύζευξη». Το PadForge γράφει αυτόν τον υπολογιστή στο χειριστήριο, αποθηκεύει τη βαθμονόμηση κίνησης του Move και το καταχωρίζει. Όταν ολοκληρωθεί, αποσυνδέστε το χειριστήριο και πατήστε το κουμπί PS του για να συνδεθεί μέσω Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Συνδέστε το χειριστήριο PlayStation Move ή Navigation με καλώδιο USB και έπειτα κάντε κλικ στη «Σύζευξη». Το PadForge γράφει αυτόν τον υπολογιστή στο χειριστήριο, αποθηκεύει τη βαθμονόμηση κίνησης του Move και το καταχωρίζει. Όσο διαρκεί η διαδικασία, οι συσκευές Bluetooth αποσυνδέονται για λίγα δευτερόλεπτα και ο ήχος μπορεί να διακοπεί για λίγο. Όταν ολοκληρωθεί, αποσυνδέστε το χειριστήριο και πατήστε το κουμπί PS του για να συνδεθεί μέσω Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Δεν βρέθηκε χειριστήριο PlayStation Move ή Navigation σε USB. Συνδέστε το με καλώδιο USB και δοκιμάστε ξανά.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Συνδέστε το DualShock 3 με καλώδιο USB και έπειτα κάντε κλικ στη «Σύζευξη». Το PadForge γράφει αυτόν τον υπολογιστή στο χειριστήριο και το καταχωρίζει. Όταν ολοκληρωθεί, αποσυνδέστε το χειριστήριο και πατήστε το κουμπί PS για να συνδεθεί μέσω Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Συνδέστε το DualShock 3 με καλώδιο USB και έπειτα κάντε κλικ στη «Σύζευξη». Το PadForge γράφει αυτόν τον υπολογιστή στο χειριστήριο και το καταχωρίζει. Όσο διαρκεί η διαδικασία, οι συσκευές Bluetooth αποσυνδέονται για λίγα δευτερόλεπτα και ο ήχος μπορεί να διακοπεί για λίγο. Όταν ολοκληρωθεί, αποσυνδέστε το χειριστήριο και πατήστε το κουμπί PS για να συνδεθεί μέσω Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Γίνεται ρύθμιση του χειριστηρίου. Κρατήστε το συνδεδεμένο μέσω USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Έτοιμο. Αποσυνδέστε το χειριστήριο και πατήστε το κουμπί PS. Θα εμφανιστεί στη λίστα συσκευών σας.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Δεν βρέθηκε DualShock 3 σε USB. Συνδέστε το με καλώδιο USB και δοκιμάστε ξανά.</value></data>
@@ -4713,6 +4715,7 @@
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Η σύζευξη δεν ολοκληρώθηκε. Το βήμα που απέτυχε εμφανίζεται παραπάνω.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Τα Windows δεν μπόρεσαν να φορτώσουν ξανά το πρόγραμμα οδήγησης Bluetooth, επειδή μια αφαιρεμένη συσκευή Bluetooth παραμένει ανοιχτή από: {0}. Κλείστε ή επανεκκινήστε το καθένα και δοκιμάστε ξανά.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Τα Windows δεν μπόρεσαν να φορτώσουν ξανά το πρόγραμμα οδήγησης Bluetooth, επειδή ένα πρόγραμμα κρατά ακόμη ανοιχτή μια αφαιρεμένη συσκευή Bluetooth. Κλείστε τα προγράμματα που αναπαράγουν ήχο ή χρησιμοποιούν Bluetooth και δοκιμάστε ξανά.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Τα Windows δεν επανεκκίνησαν το Bluetooth, οπότε η σύζευξη δεν ολοκληρώθηκε. Κλείστε τα άλλα προγράμματα που χρησιμοποιούν Bluetooth και έπειτα κάντε ξανά κλικ στη «Σύζευξη».</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Κλείσιμο</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ετικέτες NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Ακουμπήστε μια ετικέτα στον αναγνώστη και δώστε της όνομα. Γίνεται ένα κουμπί που μπορείτε να αντιστοιχίσετε.</value></data>
@@ -6519,6 +6522,7 @@
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Φωτεινή μπάρα {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Εκκίνηση προγράμματος</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Εύρος {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Αποκλεισμός {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Εισαγόμενο προφίλ</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Εισαγόμενη μακροεντολή</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Προρύθμιση {0}</value></data>
@@ -7285,7 +7289,7 @@
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Καμία απάντηση</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Κανείς δεν απάντησε στην ερώτηση στον υπολογιστή {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Όχι ακόμη</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} μόλις πριν από λίγο δεν έδωσε άδεια σε αυτόν τον υπολογιστή.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν δέχεται ακόμη νέο αίτημα από αυτόν τον υπολογιστή.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Το Απομακρυσμένο παιχνίδι είναι σε παύση</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Θα είναι ξανά διαθέσιμο {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Παρακολουθούν τέσσερις συσκευές</value></data>

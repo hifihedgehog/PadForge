@@ -1573,7 +1573,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>用於耳機輸出的 Bauer 立體聲轉雙耳交叉饋送。</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>純 C# 的 Opus 編碼器，用來透過藍牙驅動 DualSense 喇叭音訊。作者：Logan Stromberg。</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus 編碼器和解碼器，用於透過藍牙傳輸的 DualSense 音訊以及遠端暢玩的聲音。作者：Logan Stromberg。</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>準星和放大鏡參考資料</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>十字及其圓點來自 Skarbo 的 CSGOCrosshair(未公開授權)，圓環、圖片和外框樣式來自 Crosshair-Overlay(MIT)，放大鏡的鏡片與全螢幕縮放來自 Microsoft 的 Windows-classic-samples(MIT)。僅作為文件參考，未隨附任何程式碼。</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>離線語音辨識器，用來聽取語音巨集的語句。作者：Alpha Cephei。模型隨附在 PadForge 內。</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>用於遠端連結配對和傳輸的密碼編譯(X25519、Ed25519、ChaCha20-Poly1305)。</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>用於遠端連結的配對和傳輸，以及遠端暢玩的加密。</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius 的藍牙設定檔和 PSM 篩選驅動程式(已隨附)，讓 DualShock 3 能透過共用的無線電連線。配對時在應用程式內安裝。</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="About_McpSdkDesc" xml:space="preserve"><value>助理連線與 PadForge.exe --mcp 背後的 Model Context Protocol 伺服器與用戶端，作者為 Model Context Protocol a Series of LF Projects, LLC。改用 Apache 2.0 之前所做的貢獻，以及它由此發展而來的 mcpdotnet 程式碼，皆採用 MIT 授權。</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions、Logging.Abstractions 和 DependencyInjection.Abstractions，MCP C# SDK 以它們為基礎，作者為 Microsoft。</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>遠端暢玩參考資料</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>遠端暢玩傳送畫面和聲音、接收輸入以及建立連線的方式，讀自 Android(Apache-2.0)、BoringSSL(Apache-2.0)、Chromium(BSD-3-Clause)、displayrecorder(MIT)、FFmpeg(LGPL-2.1-or-later)、Firefox(MPL-2.0)及其 nICEr(BSD-3-Clause)、libdatachannel(MPL-2.0)、libinput(MIT)、libjuice(MPL-2.0)、libpeer(MIT)、libsrtp(BSD-3-Clause)、libwebrtc(BSD-3-Clause)、Moonlight(GPL-3.0)、noVNC(MPL-2.0)、OBS Studio(GPL-2.0-or-later)、Pion Interceptor(MIT)、QEMU(GPL-2.0)、Selkies(MPL-2.0)、SharpSRTP(MIT)、spice-gtk(LGPL-2.1-or-later)、Sunshine(GPL-3.0)和 ZeroTier(MPL-2.0)。僅作為文件參考，未隨附任何程式碼。</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner 參考資料</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>透過 RivaTuner Statistics Server 顯示的覆蓋層，依 RivaTuner SDK 的 RTSSSharedMemory.h(未公開授權)的配置寫入，寫法與 CapFrameX(MIT)和 RTSSSharedMemoryNET(LGPL-3.0)相同，也與 Handheld Companion 和 steam-deck-tools(CC BY-NC-SA 4.0)驅動它的方式一致。僅作為文件參考，未隨附任何程式碼。</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>程式簽署者參考資料</value></data>
@@ -4700,9 +4702,9 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>已新增位於 {0} 的遙控器。</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>請輸入 IPv4 位址，例如 192.168.1.20；連接埠不是 40007 時，請在冒號後面加上連接埠。</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge 最多可透過網路讀取 8 個遙控器。請先移除一個，才能再新增。</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>用 USB 傳輸線連接 PlayStation Move 或導航控制器，然後按一下「配對」。PadForge 會將這部電腦寫入控制器、儲存 Move 的體感校正資料，並加以登錄。完成後，請拔下控制器並按下其 PS 按鈕，即可透過藍牙連線。</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>用 USB 傳輸線連接 PlayStation Move 或導航控制器，然後按一下「配對」。PadForge 會將這部電腦寫入控制器、儲存 Move 的體感校正資料，並加以登錄。執行期間，藍牙裝置會中斷連線幾秒鐘，聲音也可能暫時停止。完成後，請拔下控制器並按下其 PS 按鈕，即可透過藍牙連線。</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>在 USB 上找不到 PlayStation Move 或導航控制器。請用 USB 傳輸線連接後再試一次。</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>用 USB 傳輸線連接 DualShock 3，然後按一下「配對」。PadForge 會將這部電腦寫入控制器並加以登錄。完成後，請拔下控制器並按下 PS 按鈕，即可透過藍牙連線。</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>用 USB 傳輸線連接 DualShock 3，然後按一下「配對」。PadForge 會將這部電腦寫入控制器並加以登錄。執行期間，藍牙裝置會中斷連線幾秒鐘，聲音也可能暫時停止。完成後，請拔下控制器並按下 PS 按鈕，即可透過藍牙連線。</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>正在設定控制器。請保持 USB 連接。</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>已就緒。請拔下控制器並按下 PS 按鈕。它會出現在您的裝置清單中。</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>在 USB 上找不到 DualShock 3。請用 USB 傳輸線連接後再試一次。</value></data>
@@ -4713,6 +4715,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>配對未完成。失敗的步驟顯示在上方。</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows 無法重新載入藍牙驅動程式，因為已移除的藍牙裝置仍被下列項目開啟著：{0}。請結束或重新啟動每一項，然後再試一次。</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows 無法重新載入藍牙驅動程式，因為有程式仍開啟著已移除的藍牙裝置。請結束會播放聲音或使用藍牙的程式，然後再試一次。</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows 未重新啟動藍牙，因此配對尚未完成。請關閉其他使用藍牙的程式，然後再按一下「配對」。</value></data>
   <data name="Common_Close" xml:space="preserve"><value>關閉</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC 標籤</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>在讀卡機上輕觸標籤並為它命名。它會成為可對應的按鈕。</value></data>
@@ -6519,6 +6522,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} 燈條</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>啟動程式</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} 範圍</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>封鎖 {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>匯入的設定檔</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>匯入的巨集</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>預設集 {0}</value></data>
@@ -7285,7 +7289,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>沒有回應</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>沒有人回答 {0} 上的詢問視窗。</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>還不行</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} 剛才沒有允許這部電腦。</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} 暫時還不接受這部電腦的新要求。</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>遠端暢玩已暫停</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>它將於 {0} 恢復。</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>已有四部裝置在觀看</value></data>

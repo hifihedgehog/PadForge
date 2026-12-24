@@ -1573,7 +1573,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Covad lhôn Bauer, an etholad na thôl.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Curu C# ero, i echad Opus an lhôn i rom DualSense or Bluetooth. O Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Curu Opus an teithad a hennad lhôn DualSense or Bluetooth a lhôn Remote Play. O Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Parlas an meithad a cenad beleg</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>I Cross a i aeg în o CSGOCrosshair (alnad theinas edannen), curu Skarbo, i Circle a caint em a rib o Crosshair-Overlay (MIT), a i Lens a i cenad beleg an cenedril pant o Windows-classic-samples (MIT), curu Microsoft. Ero parlas, ú-mennen guru.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4601,7 +4601,7 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Lathron glim pen raew i lasta beth carthas glim. O Alpha Cephei. I panu lathron ivil PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Teithad thurin an ialthad a lang Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Ialthad a lang Remote Link, a teithad thurin Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Maeth panu Bluetooth a maeth PSM o nefarius, colannen ah PadForge, i ianna DualShock 3 bo i raew pen-lain senu. Pannen ne PadForge ir i maethron ialtha.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4644,6 +4644,8 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="About_McpSdkDesc" xml:space="preserve"><value>I bethron a i lathron Model Context Protocol nu iannad sadron a PadForge.exe --mcp, o Model Context Protocol a Series of LF Projects, LLC. Ann nui Apache 2.0, a i guru mcpdotnet o i galant, nu MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions a DependencyInjection.Abstractions, i MCP C# SDK adabannen bo hain, o Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Sarth Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sui Remote Play menna i em a i lhôn, nab minnad a ianna, cennen o Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a nICEr în (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) a ZeroTier (MPL-2.0). Sarth ero, curu ú annen.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Parlas RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>I esgail tanannen ah RivaTuner Statistics Server, teithannen sui i gant RTSSSharedMemory.h o RivaTuner SDK (alnad theinas edannen), sui teithar CapFrameX (MIT) a RTSSSharedMemoryNET (LGPL-3.0) hon, a sui maethar Handheld Companion a steam-deck-tools (CC BY-NC-SA 4.0) hon. Ero parlas, ú-mennen guru.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Parlas an ennais curu</value></data>
@@ -4714,9 +4716,9 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>I maethas bo {0} goiannannen.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Teitho sad IPv4 sui 192.168.1.20, gu i fen ab i : ir ú 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge ceth naden 8 maethais DJI bo i raew. Haedo min an goianna egel.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Ianno i maethas PlayStation Move egor Navigation gu lain USB, a nisto Ialtho. PadForge teitha i garf nediad hen mi maethas, haudha genediad mîn i Move, a teitha hon. Ir cranna, dannodo i maethas a nisto i sarn PS dîn an ianna bo Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Ianno i maethas PlayStation Move egor Navigation gu lain USB, a nisto Ialtho. PadForge teitha i garf nediad hen mi maethas, haudha genediad mîn i Move, a teitha hon. Lo i ialthad nor, cerf Bluetooth dennedir an luigig nodui, a i lhôn pol posta an luig. Ir cranna, dannodo i maethas a nisto i sarn PS dîn an ianna bo Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Pen maethas PlayStation Move egor Navigation bo USB. Ianno hon gu lain USB a ritho ad.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ianno i DualShock 3 gu lain USB, a nisto Ialtho. PadForge teitha i garf nediad hen mi maethas a teitha hon. Ir cranna, dannodo i maethas a nisto i sarn PS an ianna bo Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ianno i DualShock 3 gu lain USB, a nisto Ialtho. PadForge teitha i garf nediad hen mi maethas a teitha hon. Lo i ialthad nor, cerf Bluetooth dennedir an luigig nodui, a i lhôn pol posta an luig. Ir cranna, dannodo i maethas a nisto i sarn PS an ianna bo Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Pannad i maethas. Hebo hon iannen bo USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Ferui. Dannodo i maethas a nisto i sarn PS. Nevitha ne narth carf lín.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Pen DualShock 3 bo USB. Ianno hon gu lain USB a ritho ad.</value></data>
@@ -4727,6 +4729,7 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Ialthad ú crannen. I pâd i dhew tanannen or.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ú pol panna nui i maeth Bluetooth în, a chaeth i garf Bluetooth haedannen eno edrannen adh: {0}. Posto egor iesto nui ilphen, a ritho ad.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ú pol panna nui i maeth Bluetooth în, a chaeth curu eno edra carf Bluetooth haedannen. Posto i chyry i leniar egor maethar Bluetooth, a ritho ad.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ú-iestant Bluetooth ad, a i ialthad ú crannen. Holo i chyry egel i maethar Bluetooth, a nisto Ialtho ad.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Holo</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Sarth NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Apho sarth bo i lathron a anno eneth an hon. Nevitha sarn i pol sesta.</value></data>
@@ -6614,6 +6617,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Rib celias {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Iesto Curu</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Raeth {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Bodo {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Panu gedannen</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Carthas gedannen</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Pan ferui {0}</value></data>
@@ -7361,7 +7365,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Alnad dangweth</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Alphen dambedant i ham bo {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ú eno</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ú-davant PC hen gwí.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ú-nab mabedad sain o PC hen eno.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play postannen</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Dandol {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Canad cerf tírar</value></data>

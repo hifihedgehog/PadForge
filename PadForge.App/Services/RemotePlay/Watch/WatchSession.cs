@@ -93,7 +93,17 @@ namespace PadForge.Services.RemotePlay.Watch
         }
 
         /// <summary>The other PC, as the user knows it.</summary>
-        public string Name { get; }
+        public string Name { get; private set; }
+
+        /// <summary>The user gave it another name.</summary>
+        internal void Rename(string name)
+        {
+            name = ShownText.Clean(name);
+            if (name == Name) return;
+            Name = name;
+            OnPropertyChanged(nameof(Name));
+            RefreshText();
+        }
 
         // ─────────────────────────────────────────────
         //  The request
@@ -262,7 +272,8 @@ namespace PadForge.Services.RemotePlay.Watch
             Refresh();
         }
 
-        /// <summary>Everything again, in the language in use now.</summary>
+        /// <summary>Everything again, in the language and with the name in use
+        /// now.</summary>
         internal void RefreshText()
         {
             Refresh();

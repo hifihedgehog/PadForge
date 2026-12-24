@@ -230,7 +230,7 @@ namespace PadForge.Tests
         public void RadioCycle_WaitsForTheRadioAndTheAdvertisementIsChecked()
         {
             string src = Src();
-            int cyc = src.IndexOf("public static void CycleBluetoothRadio", StringComparison.Ordinal);
+            int cyc = src.IndexOf("public static bool CycleBluetoothRadio", StringComparison.Ordinal);
             Assert.True(cyc > 0);
             string cbody = src.Substring(cyc, 2600);
             // The wait lives INSIDE the cycle, so every caller inherits it
@@ -336,14 +336,14 @@ namespace PadForge.Tests
             int secondWait = body.IndexOf("WaitForCondition", cycle, StringComparison.Ordinal);
             Assert.True(secondWait > cycle, "no second wait after the radio cycle");
 
-            int cyc = src.IndexOf("public static void CycleBluetoothRadio", StringComparison.Ordinal);
+            int cyc = src.IndexOf("public static bool CycleBluetoothRadio", StringComparison.Ordinal);
             Assert.True(cyc > 0);
             string cbody = src.Substring(cyc, 1200);
             Assert.Contains("RestartRadioStack(radio, log, ", cbody, StringComparison.Ordinal);
 
             // The restart a USB radio takes: the port cycle, and the adapter
             // toggle when the hub refuses it.
-            int stack = src.IndexOf("private static bool RestartRadioStack(", StringComparison.Ordinal);
+            int stack = src.IndexOf("private static bool RestartRadioNow(", StringComparison.Ordinal);
             Assert.True(stack > 0);
             int usb = src.IndexOf("// RadioRestart.PortCycle: a radio on USB.", stack, StringComparison.Ordinal);
             int armEnd = src.IndexOf("log(\"Bluetooth radio toggled off and on.\");", usb, StringComparison.Ordinal);

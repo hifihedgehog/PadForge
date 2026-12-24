@@ -848,7 +848,7 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nifai 25:26</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder long C# tasol i salim saun bilong spika bilong DualSense long Bluetooth. Logan Stromberg i wokim.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder na decoder bilong saun bilong DualSense long Bluetooth na bilong saun bilong Pilai longwe. Logan Stromberg i wokim.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -2956,7 +2956,7 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Masin bilong save long tok, i no nidim intanet, i harim ol tok bilong voice makro. Alpha Cephei i wokim. Model i stap insait long PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kriptografi bilong pair na salim bilong Konek longwe (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Pair na salim bilong Konek longwe, na kriptografi bilong Pilai longwe.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Bluetooth profail na PSM filta draiva i kam wantaim, nefarius i wokim, ol i larim DualShock 3 i konek long redio olgeta i yusim. PadForge i instolim taim yu pair.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -3034,9 +3034,9 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Putim rimot long {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Raitim wanpela IPv4 adres olsem 192.168.1.20, wantaim pot bihain long kolon taim em i no 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge i ritim inap 8 rimot long netwok. Rausim wanpela long putim narapela.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Konektim PlayStation Move o Navigation kontrola long USB kebol, na klikim Pair. PadForge i raitim dispela PC i go insait long kontrola, i seivim kalibresen bilong muv bilong Move, na rejistaim em. Taim em i pinis, rausim kebol na presim PS baten bilong en long konek long Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Konektim PlayStation Move o Navigation kontrola long USB kebol, na klikim Pair. PadForge i raitim dispela PC i go insait long kontrola, i seivim kalibresen bilong muv bilong Move, na rejistaim em. Taim em i wok yet, konek bilong ol Bluetooth masin i bruk inap sampela sekon, na saun inap stop liklik. Taim em i pinis, rausim kebol na presim PS baten bilong en long konek long Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>I no painim PlayStation Move o Navigation kontrola long USB. Konektim long USB kebol na traim gen.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Konektim DualShock 3 long USB kebol, na klikim Pair. PadForge i raitim dispela PC i go insait long kontrola na rejistaim em. Taim em i pinis, rausim kebol na presim PS baten long konek long Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Konektim DualShock 3 long USB kebol, na klikim Pair. PadForge i raitim dispela PC i go insait long kontrola na rejistaim em. Taim em i wok yet, konek bilong ol Bluetooth masin i bruk inap sampela sekon, na saun inap stop liklik. Taim em i pinis, rausim kebol na presim PS baten long konek long Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>I redim kontrola. Larim em i stap konek long USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Em i redi. Rausim kebol na presim PS baten. Em bai kamap long lis bilong masin bilong yu.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>I no painim DualShock 3 long USB. Konektim long USB kebol na traim gen.</value></data>
@@ -3047,6 +3047,7 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Pairing i no pinis. Step i no wok i stap antap.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows i no inap lodim gen Bluetooth draiva bilong en, long wanem, ol dispela i holim yet wanpela Bluetooth masin ol i rausim i op: {0}. Pasim o statim gen wanwan, na traim gen.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows i no inap lodim gen Bluetooth draiva bilong en, long wanem, wanpela program i holim yet wanpela Bluetooth masin ol i rausim i op. Pasim ol program i pilaim nois o i yusim Bluetooth, na traim gen.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows i no statim gen Bluetooth, olsem na pairing i no pinis yet. Pasim ol narapela program i yusim Bluetooth, na klikim Pair gen.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Pasim</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ol NFC tag</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tap wanpela tag long rida na givim nem. Em i kamap wanpela baten yu inap mapim.</value></data>
@@ -5214,6 +5215,8 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol seva na klaien i stap bihain long konek bilong asistan na PadForge.exe --mcp, long Model Context Protocol a Series of LF Projects, LLC. Ol samting ol i givim paslain long em i go long Apache 2.0, na kod bilong mcpdotnet we em i kamap long en, i stap aninit long MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, we MCP C# SDK i sanap long en, long Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ol referens bilong Pilai longwe</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Pasin bilong Pilai longwe long salim piksa na saun, kisim input na konek, ol i ritim long Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) na nICEr bilong en (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) na ZeroTier (MPL-2.0). Dokumentesen tasol, na i no gat kod i kam wantaim.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ol referens bilong RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ol overlay i kamap long RivaTuner Statistics Server, ol i raitim long layout bilong RTSSSharedMemory.h bilong RivaTuner SDK (i no gat laisens ol i putim ples klia) olsem CapFrameX (MIT) na RTSSSharedMemoryNET (LGPL-3.0) i raitim, na olsem Handheld Companion na steam-deck-tools (CC BY-NC-SA 4.0) i yusim. Pepa tasol, nogat kod i go insait.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Ol referens bilong husat i sainim program</value></data>
@@ -5732,7 +5735,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>I no gat bekim</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>I no gat man i bekim askim long skrin bilong {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>I no taim yet</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} i tok no long dispela PC liklik taim i go pinis.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} i no kisim nupela askim long dispela PC yet.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Pilai longwe i stop liklik</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Em i kam bek {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Fopela masin i lukim nau</value></data>
@@ -6025,4 +6028,5 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Reset strong bilong klik</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Strong bilong wanwan guria liklik. Long 100% wanpela Steam Controller 2026 i guria liklik strong olsem em yet i save mekim. Long DualSense o DualShock 4, guria liklik i serim ol mota wantaim guria bilong gem, na wanpela i strong moa long tupela i pilai.</value></data>
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Tambuim {0}</value></data>
 </root>

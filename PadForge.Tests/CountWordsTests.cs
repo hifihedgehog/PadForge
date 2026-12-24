@@ -98,6 +98,7 @@ namespace PadForge.Tests
             ["Menu_OpensWith_Empty_Push_Format"] = "{0} is the Steer With input's name, and opens is the verb",
             ["Menu_OpensWith_Empty_Press_Format"] = "{0} is the Steer With input's name, and opens is the verb",
             ["Menu_OpensWith_Empty_Touch_Format"] = "{0} is the Steer With input's name, and opens is the verb",
+            ["Watch_TooSoon_Line_Format"] = "{0} is a PC's name, and takes is the verb",
         };
 
         /// <summary>Every English string that puts a count before a plural

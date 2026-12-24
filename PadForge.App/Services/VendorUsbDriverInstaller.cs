@@ -63,7 +63,7 @@ namespace PadForge.Services
 
         /// <summary>The device interface xusb22 registers on each pad or
         /// receiver it serves, the one XInput walks (OpenXInput's
-        /// XUSB_INTERFACE_CLASS_GUID, OpenXinput.cpp:549 and :1135).</summary>
+        /// XUSB_INTERFACE_CLASS_GUID, OpenXinput.cpp:697 and :1352 at 359dfbc).</summary>
         internal static readonly Guid XusbInterfaceGuid = new Guid("EC87F1E3-C13B-4100-B5F7-8B84D54260CB");
 
         /// <summary>The driver a package binds.</summary>
@@ -722,7 +722,7 @@ namespace PadForge.Services
                 PadForge.Engine.OwnDrops.Settle();
 
                 if (route == BindRoute.Inbox)
-                    return BindInboxNow(plan, instanceId, nodes, from, log, ct);
+                    return BindInboxNow(plan, instanceId, nodes, from, log);
 
                 // Each driver's package in its own folder, since the catalog
                 // step catalogs every INF it finds in one.
@@ -773,7 +773,7 @@ namespace PadForge.Services
                             log($"{plan.Name}: Windows refused PadForge's driver package on this PC. "
                                 + "No package is offered again until PadForge restarts.");
                             return RouteFor(plan, kind ?? KindOfId(plan.BindId), true) == BindRoute.Inbox
-                                && BindInboxNow(plan, instanceId, nodes, from, log, ct);
+                                && BindInboxNow(plan, instanceId, nodes, from, log);
                         }
                     }
 
@@ -813,15 +813,16 @@ namespace PadForge.Services
         /// interface of a composite device through the same
         /// DeviceInterfaceGUIDs value (windows_winusb.c get_guid) and the
         /// bind's own proof, the interface active on the node, holds as on
-        /// the package route. Only the nodes the forced update would take:
-        /// those on a driver the bind takes nodes from.</summary>
+        /// the package route. <see cref="InboxNodes"/> says which nodes. A
+        /// bind that has begun is waited out, for the 5 seconds of
+        /// <see cref="BindInbox"/> at most, even when the engine stops
+        /// meanwhile: nobody knows yet whether it worked, and a node left on
+        /// WinUSB with no interface is never offered a bind again.</summary>
         private static bool BindInboxNow(BindPlan plan, string instanceId, IReadOnlyList<UsbNode> nodes,
-            string[] from, Action<string> log, CancellationToken ct)
+            string[] from, Action<string> log)
         {
             if (NoDriverChangesForTest) return false;
-            var named = (nodes ?? Array.Empty<UsbNode>())
-                .Where(n => Names(n, plan.BindId) && from.Any(f => f.Equals(n.Service ?? string.Empty, StringComparison.OrdinalIgnoreCase)))
-                .ToList();
+            var named = InboxNodes(plan, instanceId, nodes, from);
             if (!named.Any(n => string.Equals(n.InstanceId, instanceId, StringComparison.OrdinalIgnoreCase)))
             {
                 log($"{plan.Name}: {instanceId} is not on a driver the bind takes it from, so it stays as it is.");
@@ -831,19 +832,10 @@ namespace PadForge.Services
             try
             {
                 var service = named.ToDictionary(n => n.InstanceId, n => n.Service ?? string.Empty, StringComparer.OrdinalIgnoreCase);
-                bool bound = BindInbox(named.Select(n => n.InstanceId).ToList(),
+                string failed = BindInbox(instanceId, named.Select(n => n.InstanceId).ToList(),
                     id => Ds3DriverInstaller.BindNodeToInboxWinUsb(id, service[id], InterfaceGuidValue, log),
-                    () =>
-                    {
-                        for (int i = 0; i < 20 && !ct.IsCancellationRequested; i++)
-                        {
-                            if (string.Equals(ServiceOf(instanceId), "WINUSB", StringComparison.OrdinalIgnoreCase)
-                                && HasActiveInterface(instanceId, InterfaceGuid))
-                                return true;
-                            Thread.Sleep(250);
-                        }
-                        return false;
-                    },
+                    () => string.Equals(ServiceOf(instanceId), "WINUSB", StringComparison.OrdinalIgnoreCase)
+                        && HasActiveInterface(instanceId, InterfaceGuid),
                     id =>
                     {
                         // A node left on WinUSB goes back to its own driver.
@@ -851,18 +843,32 @@ namespace PadForge.Services
                         if (!string.Equals(ServiceOf(id), "WINUSB", StringComparison.OrdinalIgnoreCase)) return;
                         try { Ds3DriverInstaller.RestoreInboxBinding(id, log); }
                         catch (Exception ex) { log($"Could not return {id} to its own driver: {ex.Message}"); }
-                    });
-                log(bound
+                    },
+                    Thread.Sleep);
+                log(failed == null
                     ? $"{plan.Name} ({instanceId}) is on Windows' own WinUSB driver."
-                    : $"{plan.Name}: Windows' own WinUSB driver did not take {instanceId}, so it is back on its own driver"
+                    : $"{plan.Name}: Windows' own WinUSB driver did not take {failed}, so it is back on its own driver"
                       + " and the automatic bind leaves it until PadForge restarts.");
-                return bound;
+                return failed == null;
             }
             finally
             {
                 foreach (var hold in letGo) hold.Dispose();
             }
         }
+
+        /// <summary>The nodes a bind to Windows' own WinUSB takes: those the
+        /// forced update would, on a driver the bind takes nodes from. A node
+        /// whose inbox bind failed this run is left out unless it is
+        /// <paramref name="instanceId"/>, the one asked for: it is another
+        /// controller of the model, and a try drops it for nothing.</summary>
+        internal static List<UsbNode> InboxNodes(BindPlan plan, string instanceId, IReadOnlyList<UsbNode> nodes, string[] from)
+            => (nodes ?? Array.Empty<UsbNode>())
+                .Where(n => Names(n, plan.BindId)
+                    && from.Any(f => f.Equals(n.Service ?? string.Empty, StringComparison.OrdinalIgnoreCase))
+                    && (string.Equals(n.InstanceId, instanceId, StringComparison.OrdinalIgnoreCase)
+                        || !Ds3DriverInstaller.InboxBindHeld(n.InstanceId)))
+                .ToList();
 
         /// <summary>How a bind is made. Package: PadForge's package, signed
         /// on this PC. Inbox: Windows' own winusb.inf, on a PC that refused
@@ -903,25 +909,36 @@ namespace PadForge.Services
 
         /// <summary>The inbox route over the nodes the plan's ID names, each
         /// put on Windows' own WinUSB by <paramref name="bindNode"/>. Done
-        /// when <paramref name="landed"/> says the chosen node is on WinUSB
-        /// with PadForge's interface active. Otherwise every node goes back
-        /// to its own driver (<paramref name="putBack"/>) and is held from
-        /// the auto-bind for the run. A bind that lands releases them.</summary>
-        internal static bool BindInbox(IReadOnlyList<string> nodeIds, Func<string, bool> bindNode,
-            Func<bool> landed, Action<string> putBack)
+        /// when <paramref name="landed"/> says <paramref name="asked"/>, the
+        /// chosen node, is on WinUSB with PadForge's interface active, which
+        /// Windows takes a moment to do, so it is asked for up to 5 seconds.
+        /// Otherwise every node goes back to its own driver
+        /// (<paramref name="putBack"/>), and the one that failed, which is
+        /// the answer, is held from the auto-bind for the run. The others are
+        /// further controllers of the model and are offered a bind again. A
+        /// bind that lands releases its nodes and answers null.</summary>
+        internal static string BindInbox(string asked, IReadOnlyList<string> nodeIds, Func<string, bool> bindNode,
+            Func<bool> landed, Action<string> putBack, Action<int> sleep)
         {
-            bool bound = nodeIds.Count > 0;
-            foreach (string id in nodeIds)
+            string failed = nodeIds.FirstOrDefault(id => !bindNode(id)) ?? (Landed() ? null : asked);
+            if (failed == null)
             {
-                if (bindNode(id)) continue;
-                bound = false;
-                break;
+                Ds3DriverInstaller.NoteInboxBind(nodeIds, landed: true);
+                return null;
             }
-            if (bound) bound = landed();
-            if (!bound)
-                foreach (string id in nodeIds) putBack(id);
-            Ds3DriverInstaller.NoteInboxBind(nodeIds, bound);
-            return bound;
+            foreach (string id in nodeIds) putBack(id);
+            Ds3DriverInstaller.NoteInboxBind(new[] { failed }, landed: false);
+            return failed;
+
+            bool Landed()
+            {
+                for (int i = 0; i < 20; i++)
+                {
+                    if (landed()) return true;
+                    sleep(250);
+                }
+                return false;
+            }
         }
 
         /// <summary>The GUID the vendor package and the inbox route write,
@@ -1205,7 +1222,7 @@ namespace PadForge.Services
 
         /// <summary>The node's bound service, "" with no driver, or null when
         /// the node cannot be read.</summary>
-        private static string ServiceOf(string instanceId)
+        internal static string ServiceOf(string instanceId)
         {
             try
             {

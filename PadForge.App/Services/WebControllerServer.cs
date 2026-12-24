@@ -407,7 +407,8 @@ namespace PadForge.Services
         /// address, because a new code is how the user shuts out whoever had
         /// the old one. Their browsers hold the old code in a cookie and are
         /// refused until they open the address with the new code. Remote Play's
-        /// pictures end the same way. An invalid code is ignored.</summary>
+        /// pictures end the same way, and their pages hear that they were
+        /// stopped. An invalid code is ignored.</summary>
         public void SetPlainAccessCode(string code)
         {
             string normalized = WebControllerAccess.Normalize(code);
@@ -437,9 +438,8 @@ namespace PadForge.Services
                 try { session.CancellationSource.Cancel(); }
                 catch (ObjectDisposedException) { /* already torn down */ }
             }
-            // A picture goes on without its page's line, and waits for the page
-            // to come back. The code of a listener that was just made replaces
-            // none.
+            // Last, so that a page which asks meanwhile finds its code replaced.
+            // The code of a listener that was just made replaces none.
             if (replaced) Play?.Sessions.StopPlain();
         }
 
@@ -883,6 +883,13 @@ namespace PadForge.Services
                         toldOfOtherSite = true;
                         continue;
                     }
+                    // The page's later requests, its socket included, carry
+                    // the code in this cookie, and so does the page the bare
+                    // address leads to. A socket that named the code in its own
+                    // address needs none.
+                    if (admission == WebControllerAccess.Decision.AllowAndSetCookie
+                        && !ctx.Request.IsWebSocketRequest)
+                        ctx.Response.AppendHeader("Set-Cookie", WebControllerAccess.SetCookieValue(code));
                     if (!Serves(path, ctx.Request.IsWebSocketRequest))
                     {
                         var unknown = ctx;
@@ -892,12 +899,6 @@ namespace PadForge.Services
                         _ = Task.Run(() => { if (play) SendTo(unknown, RemotePlay.RemotePlayWeb.RoutePath); else Refuse(unknown, 404); });
                         continue;
                     }
-                    // The page's later requests, its socket included, carry
-                    // the code in this cookie. A socket that named the code in
-                    // its own address needs none.
-                    if (admission == WebControllerAccess.Decision.AllowAndSetCookie
-                        && !ctx.Request.IsWebSocketRequest)
-                        ctx.Response.AppendHeader("Set-Cookie", WebControllerAccess.SetCookieValue(code));
                 }
                 catch
                 {
@@ -1070,7 +1071,7 @@ namespace PadForge.Services
 
         /// <summary>The socket Remote Play's page asks on. It ends when the page
         /// is taken away, and one that came in by the plain address when its code
-        /// is replaced.</summary>
+        /// is replaced. A page that watches or waits hears why.</summary>
         private async Task TalkAsync(HttpListenerContext ctx, RemotePlay.RemotePlayWeb play, RemotePlay.RemotePlayRequest request,
             CancellationToken lifetime, string code)
         {
@@ -1086,11 +1087,11 @@ namespace PadForge.Services
             try
             {
                 if (Interlocked.Increment(ref _playTalks) > RemotePlay.RemotePlayWeb.MostTalks) { Refuse(ctx, 503); return; }
-                using var over = CancellationTokenSource.CreateLinkedTokenSource(lifetime, served, admitted);
+                using var over = CancellationTokenSource.CreateLinkedTokenSource(lifetime, served);
                 var socket = await PageSocket.AcceptAsync(ctx).ConfigureAwait(false);
                 // The picture has the main address's port number, on UDP.
                 await play.TalkAsync(socket, request, new IPEndPoint(ctx.Request.LocalEndPoint.Address, _port), ctx.Request.RemoteEndPoint?.Address,
-                    over.Token).ConfigureAwait(false);
+                    over.Token, admitted).ConfigureAwait(false);
             }
             finally { Interlocked.Decrement(ref _playTalks); }
         }
@@ -2077,8 +2078,7 @@ namespace PadForge.Services
                     // (handled by the "input" branch above) so this branch
                     // only carries finger position now.
                     // A forwarded pad (#402) has no touch surface: its page never
-                    // sends this, and another client on its session must not
-                    // leave a finger down that the deadline's release cannot lift.
+                    // sends this.
                     if (!acceptInput || device.LayoutKey == "gamepad" || device.IsMenuSurface) return false;
                     device.HasTouchpad = true;
 
@@ -2626,6 +2626,10 @@ namespace PadForge.Services
         /// <summary>The device path of the pad with that name.</summary>
         internal static string PlayPath(string pad) => "web://" + PlayLayout + ":" + pad;
 
+        /// <summary>Whether a device is a Remote Play page's pad. Each has a
+        /// layout key of its own, the type key and the pad's name.</summary>
+        internal static bool IsPlayPad(WebControllerDevice device) => device.LayoutKey.StartsWith(PlayLayout + ":", StringComparison.Ordinal);
+
         private static async Task RunInputDeadline(ClientSession session, CancellationToken ct)
         {
             try
@@ -2650,7 +2654,7 @@ namespace PadForge.Services
                         }
                     }
                     if (fired)
-                        PadForge.Engine.SdlDiagLog.WriteLine($"WEBGP deadline {(session.Device.LayoutKey == PlayLayout ? "Remote Play" : session.Device.Name)} idle={now - session.Freshness.FreshTicks}ms neutralized");
+                        PadForge.Engine.SdlDiagLog.WriteLine($"WEBGP deadline {(IsPlayPad(session.Device) ? "Remote Play" : session.Device.Name)} idle={now - session.Freshness.FreshTicks}ms neutralized");
                     // Never await a send here: a stalled send must not stall the
                     // next check. The ping carries the slot's current rumble.
                     if (session.Socket.State == WebSocketState.Open)

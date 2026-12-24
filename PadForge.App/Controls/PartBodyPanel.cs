@@ -9,7 +9,9 @@ namespace PadForge.Controls
     /// most people change, then the part's live view, what PadForge reads
     /// from it right now. A tuning card reads left to right, set it and
     /// watch it, so in a card at least <see cref="SideBySideWidth"/> wide
-    /// the live view stands beside the settings, which take at most
+    /// that leaves the live view its least width
+    /// (<see cref="LiveLeastWidth"/>), 1000 in all with the defaults, the
+    /// live view stands beside the settings, which take at most
     /// <see cref="SettingsWidth"/>, and fills the rest. In a narrower card,
     /// two of them to a row of the page, the live view stands under the
     /// settings across the card's width. The first child is the settings
@@ -60,7 +62,8 @@ namespace PadForge.Controls
         }
 
         /// <summary>The least width at which the live view stands beside
-        /// the settings.</summary>
+        /// the settings, when the body also leaves it
+        /// <see cref="LiveLeastWidth"/>. The defaults need 1000.</summary>
         public double SideBySideWidth
         {
             get => (double)GetValue(SideBySideWidthProperty);

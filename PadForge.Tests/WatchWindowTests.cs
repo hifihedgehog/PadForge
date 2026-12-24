@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
@@ -564,6 +565,79 @@ namespace PadForge.Tests
             window.IsFullScreen = fullScreen;
             window.Close();
             Assert.Equal(place with { Maximized = maximized }, window.Place);
+        });
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
+
+        private static void MoveTo(WatchWindow window, int left, int top)
+        {
+            const uint NoSize = 0x0001, NoOrder = 0x0004, NoActivate = 0x0010;
+            Assert.True(SetWindowPos(new WindowInteropHelper(window).Handle, IntPtr.Zero, left, top, 0, 0, NoSize | NoOrder | NoActivate));
+        }
+
+        /// <summary>A window nobody sees tells of no change by itself.</summary>
+        private static void Becomes(WatchWindow window, WindowState state)
+        {
+            window.WindowState = state;
+            typeof(Window).GetMethod("OnStateChanged", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(window, [EventArgs.Empty]);
+        }
+
+        /// <summary>The first place, for a picture of 16 by 9, on the display
+        /// that is there.</summary>
+        private static (WatchPlace First, FlyoutPlacement.WorkArea Area) PutFirst(WatchWindow window)
+        {
+            new WindowInteropHelper(window).EnsureHandle();
+            window.Head.Measure(new Size(window.MinWidth, double.PositiveInfinity));
+            var area = FlyoutPlacement.Of(window);
+            window.PutFirst(area, 16.0 / 9);
+            return (First(window, area, 16.0 / 9), area);
+        }
+
+        private static WatchPlace First(WatchWindow window, FlyoutPlacement.WorkArea area, double shape)
+            => WatchPlace.First(area, shape, window.Head.DesiredSize.Height, new Size(window.MinWidth, window.MinHeight));
+
+        /// <summary>The user minimizes or maximizes the window, or takes full
+        /// screen, while somebody at the other PC has yet to press Allow. The
+        /// window takes the shape of that PC's display when it is a window
+        /// again.</summary>
+        [Theory]
+        [InlineData(WindowState.Minimized, false)]
+        [InlineData(WindowState.Maximized, false)]
+        [InlineData(WindowState.Maximized, true)]
+        public void TheShape_WaitsForTheWindow(WindowState meanwhile, bool fullScreen) => Run((window, dispatcher) =>
+        {
+            var (first, area) = PutFirst(window);
+            // Windows keeps a minimized window far off every display.
+            MoveTo(window, -32000, -32000);
+            if (fullScreen) window.IsFullScreen = true;
+            else Becomes(window, meanwhile);
+            window.Session.Hear("""{"type":"allowed","input":true,"displays":[{"id":"\\\\.\\DISPLAY1","width":2560,"height":1600,"main":true}]}""");
+            PageRenderDump.Settle(dispatcher);
+
+            MoveTo(window, first.Left, first.Top);
+            if (fullScreen) window.IsFullScreen = false;
+            Becomes(window, WindowState.Normal);
+            PageRenderDump.Settle(dispatcher);
+            window.Close();
+            Assert.Equal(First(window, area, 1.6), window.Place);
+            Assert.NotEqual(first, window.Place);
+        });
+
+        /// <summary>The window closes while it is minimized. Where it put itself
+        /// is not kept, since the other PC never said its shape. Where the user
+        /// put it is.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AMinimizedWindowThatCloses_KeepsOnlyTheUsersPlace(bool moved) => Run((window, _) =>
+        {
+            var (first, _) = PutFirst(window);
+            if (moved) MoveTo(window, first.Left + 30, first.Top + 20);
+            window.WindowState = WindowState.Minimized;
+            window.Close();
+            Assert.Equal(moved ? first with { Left = first.Left + 30, Top = first.Top + 20 } : (WatchPlace?)null, window.Place);
         });
 
         /// <summary>A maximized window hangs over the display by its frame. The

@@ -1470,7 +1470,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>ഹെഡ്ഫോൺ ഔട്ട്പുട്ടിനുള്ള Bauer സ്റ്റീരിയോഫോണിക്-ടു-ബൈനോറൽ ക്രോസ്ഫീഡ്.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth വഴി DualSense സ്പീക്കർ ഓഡിയോ പ്രവർത്തിപ്പിക്കുന്ന ശുദ്ധ C# Opus എൻകോഡർ. രചയിതാവ് Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth വഴിയുള്ള DualSense ഓഡിയോയ്ക്കും റിമോട്ട് പ്ലേയുടെ ശബ്ദത്തിനുമുള്ള Opus എൻകോഡറും ഡീകോഡറും. രചയിതാവ് Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>ക്രോസ്ഹെയർ, മാഗ്നിഫയർ റഫറൻസുകൾ</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Skarbo-യുടെ CSGOCrosshair-ൽ നിന്ന് ക്രോസും അതിന്റെ ഡോട്ടും (ലൈസൻസ് പ്രസിദ്ധീകരിച്ചിട്ടില്ല), Crosshair-Overlay-യിൽ നിന്ന് വൃത്തം, ചിത്രം, ഔട്ട്‌ലൈൻ ശൈലികളും (MIT), Microsoft-ന്റെ Windows-classic-samples-ൽ നിന്ന് മാഗ്നിഫയറിന്റെ ലെൻസും ഫുൾ സ്ക്രീൻ സൂമും (MIT). ഡോക്യുമെന്റേഷൻ മാത്രം, കോഡ് ഉൾപ്പെടുന്നില്ല.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4457,7 +4457,7 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>വോയ്സ് മാക്രോ വാക്യങ്ങൾ കേൾക്കുന്ന ഓഫ്ലൈൻ സ്പീച്ച് റെക്കഗ്നൈസർ. Alpha Cephei നിർമ്മിച്ചത്. മോഡൽ PadForge-നുള്ളിൽ തന്നെ വരുന്നു.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>റിമോട്ട് ലിങ്ക് ജോടിയാക്കലിനും ട്രാൻസ്പോർട്ടിനുമുള്ള ക്രിപ്റ്റോഗ്രഫി (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>റിമോട്ട് ലിങ്ക് ജോടിയാക്കലും ട്രാൻസ്പോർട്ടും, റിമോട്ട് പ്ലേയുടെ എൻക്രിപ്ഷനും.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius നിർമ്മിച്ച, DualShock 3-നെ പങ്കിട്ട റേഡിയോ വഴി കണക്റ്റ് ചെയ്യാൻ അനുവദിക്കുന്ന ബണ്ടിൽ ചെയ്ത ബ്ലൂടൂത്ത് പ്രൊഫൈൽ, PSM ഫിൽട്ടർ ഡ്രൈവറുകൾ. ജോടിയാക്കുമ്പോൾ ആപ്പിനുള്ളിൽ ഇൻസ്റ്റാൾ ചെയ്യുന്നു.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4500,6 +4500,8 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="About_McpSdkDesc" xml:space="preserve"><value>അസിസ്റ്റന്റ് കണക്ഷനും PadForge.exe --mcp-ക്കും പിന്നിലെ Model Context Protocol സെർവറും ക്ലയന്റും, Model Context Protocol a Series of LF Projects, LLC നിർമ്മിച്ചത്. Apache 2.0-ലേക്ക് മാറുന്നതിന് മുമ്പ് നൽകിയ സംഭാവനകളും അതിന്റെ അടിസ്ഥാനമായ mcpdotnet കോഡും MIT പ്രകാരമാണ്.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions എന്നിവ, MCP C# SDK ഇവയെ അടിസ്ഥാനമാക്കിയാണ് നിർമ്മിച്ചിരിക്കുന്നത്, Microsoft നിർമ്മിച്ചത്.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>റിമോട്ട് പ്ലേ റഫറൻസുകൾ</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>റിമോട്ട് പ്ലേ ചിത്രവും ശബ്ദവും അയയ്ക്കുന്നതും ഇൻപുട്ട് സ്വീകരിക്കുന്നതും കണക്റ്റ് ചെയ്യുന്നതും എങ്ങനെയെന്നത് Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0), അതിന്റെ nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), ZeroTier (MPL-2.0) എന്നിവയിൽ നിന്ന് വായിച്ചത്. ഡോക്യുമെന്റേഷൻ മാത്രം, കോഡ് ഉൾപ്പെടുന്നില്ല.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner റഫറൻസുകൾ</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server വഴി കാണിക്കുന്ന ഓവർലേകൾ, CapFrameX (MIT), RTSSSharedMemoryNET (LGPL-3.0) എന്നിവ എഴുതുന്നതുപോലെയും Handheld Companion, steam-deck-tools (CC BY-NC-SA 4.0) എന്നിവ ഉപയോഗിക്കുന്നതുപോലെയും RivaTuner SDK-യുടെ RTSSSharedMemory.h (ലൈസൻസ് പ്രസിദ്ധീകരിച്ചിട്ടില്ല) ലേഔട്ടിൽ എഴുതിയത്. ഡോക്യുമെന്റേഷൻ മാത്രം, കോഡ് ഉൾപ്പെടുന്നില്ല.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>പ്രോഗ്രാം ഒപ്പിട്ടവരുടെ റഫറൻസുകൾ</value></data>
@@ -4570,9 +4572,9 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0}-ലെ റിമോട്ട് ചേർത്തു.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 പോലുള്ള ഒരു IPv4 വിലാസം നൽകുക. പോർട്ട് 40007 അല്ലെങ്കിൽ, കോളന് ശേഷം പോർട്ട് എഴുതുക.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge നെറ്റ്വർക്ക് വഴി 8 റിമോട്ടുകൾ വരെ വായിക്കും. മറ്റൊന്ന് ചേർക്കാൻ ഒന്ന് നീക്കം ചെയ്യുക.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move അല്ലെങ്കിൽ Navigation കൺട്രോളർ USB കേബിൾ ഉപയോഗിച്ച് ബന്ധിപ്പിച്ച് ജോടിയാക്കുക ക്ലിക്ക് ചെയ്യുക. PadForge ഈ PC-യെ കൺട്രോളറിലേക്ക് എഴുതുകയും Move-ന്റെ മോഷൻ കാലിബ്രേഷൻ സേവ് ചെയ്യുകയും അത് രജിസ്റ്റർ ചെയ്യുകയും ചെയ്യും. പൂർത്തിയാകുമ്പോൾ, കൺട്രോളർ അൺപ്ലഗ് ചെയ്ത് അതിന്റെ PS ബട്ടൺ അമർത്തി ബ്ലൂടൂത്ത് വഴി കണക്റ്റ് ചെയ്യുക.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move അല്ലെങ്കിൽ Navigation കൺട്രോളർ USB കേബിൾ ഉപയോഗിച്ച് ബന്ധിപ്പിച്ച് ജോടിയാക്കുക ക്ലിക്ക് ചെയ്യുക. PadForge ഈ PC-യെ കൺട്രോളറിലേക്ക് എഴുതുകയും Move-ന്റെ മോഷൻ കാലിബ്രേഷൻ സേവ് ചെയ്യുകയും അത് രജിസ്റ്റർ ചെയ്യുകയും ചെയ്യും. ഇത് പ്രവർത്തിക്കുമ്പോൾ, ബ്ലൂടൂത്ത് ഉപകരണങ്ങൾ ഏതാനും സെക്കൻഡ് നേരത്തേക്ക് വിച്ഛേദിക്കപ്പെടും, ശബ്ദം അൽപ്പനേരം നിലച്ചേക്കാം. പൂർത്തിയാകുമ്പോൾ, കൺട്രോളർ അൺപ്ലഗ് ചെയ്ത് അതിന്റെ PS ബട്ടൺ അമർത്തി ബ്ലൂടൂത്ത് വഴി കണക്റ്റ് ചെയ്യുക.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB-യിൽ PlayStation Move അല്ലെങ്കിൽ Navigation കൺട്രോളർ കണ്ടെത്തിയില്ല. USB കേബിൾ ഉപയോഗിച്ച് ബന്ധിപ്പിച്ച് വീണ്ടും ശ്രമിക്കുക.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 USB കേബിൾ ഉപയോഗിച്ച് ബന്ധിപ്പിച്ച് ജോടിയാക്കുക ക്ലിക്ക് ചെയ്യുക. PadForge ഈ PC-യെ കൺട്രോളറിലേക്ക് എഴുതുകയും അത് രജിസ്റ്റർ ചെയ്യുകയും ചെയ്യും. പൂർത്തിയാകുമ്പോൾ, കൺട്രോളർ അൺപ്ലഗ് ചെയ്ത് PS ബട്ടൺ അമർത്തി ബ്ലൂടൂത്ത് വഴി കണക്റ്റ് ചെയ്യുക.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 USB കേബിൾ ഉപയോഗിച്ച് ബന്ധിപ്പിച്ച് ജോടിയാക്കുക ക്ലിക്ക് ചെയ്യുക. PadForge ഈ PC-യെ കൺട്രോളറിലേക്ക് എഴുതുകയും അത് രജിസ്റ്റർ ചെയ്യുകയും ചെയ്യും. ഇത് പ്രവർത്തിക്കുമ്പോൾ, ബ്ലൂടൂത്ത് ഉപകരണങ്ങൾ ഏതാനും സെക്കൻഡ് നേരത്തേക്ക് വിച്ഛേദിക്കപ്പെടും, ശബ്ദം അൽപ്പനേരം നിലച്ചേക്കാം. പൂർത്തിയാകുമ്പോൾ, കൺട്രോളർ അൺപ്ലഗ് ചെയ്ത് PS ബട്ടൺ അമർത്തി ബ്ലൂടൂത്ത് വഴി കണക്റ്റ് ചെയ്യുക.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>കൺട്രോളർ സജ്ജമാക്കുന്നു. USB വഴി ബന്ധിപ്പിച്ചു തന്നെ നിലനിർത്തുക.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>തയ്യാർ. കൺട്രോളർ അൺപ്ലഗ് ചെയ്ത് PS ബട്ടൺ അമർത്തുക. ഇത് നിങ്ങളുടെ ഉപകരണ പട്ടികയിൽ കാണപ്പെടും.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-യിൽ DualShock 3 കണ്ടെത്തിയില്ല. USB കേബിൾ ഉപയോഗിച്ച് ബന്ധിപ്പിച്ച് വീണ്ടും ശ്രമിക്കുക.</value></data>
@@ -4583,6 +4585,7 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ജോടിയാക്കൽ പൂർത്തിയായില്ല. പരാജയപ്പെട്ട ഘട്ടം മുകളിൽ കാണിച്ചിരിക്കുന്നു.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows-ന് അതിന്റെ ബ്ലൂടൂത്ത് ഡ്രൈവർ വീണ്ടും ലോഡ് ചെയ്യാനായില്ല, കാരണം നീക്കം ചെയ്ത ബ്ലൂടൂത്ത് ഉപകരണം ഇപ്പോഴും തുറന്നുവെച്ചിരിക്കുന്നത് ഇവയാണ്: {0}. ഓരോന്നും അടയ്ക്കുകയോ റീസ്റ്റാർട്ട് ചെയ്യുകയോ ചെയ്ത ശേഷം വീണ്ടും ശ്രമിക്കുക.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows-ന് അതിന്റെ ബ്ലൂടൂത്ത് ഡ്രൈവർ വീണ്ടും ലോഡ് ചെയ്യാനായില്ല, കാരണം ഒരു പ്രോഗ്രാം നീക്കം ചെയ്ത ബ്ലൂടൂത്ത് ഉപകരണം ഇപ്പോഴും തുറന്നുവെച്ചിരിക്കുന്നു. ശബ്ദം പ്ലേ ചെയ്യുന്നതോ ബ്ലൂടൂത്ത് ഉപയോഗിക്കുന്നതോ ആയ പ്രോഗ്രാമുകൾ അടച്ച ശേഷം വീണ്ടും ശ്രമിക്കുക.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ബ്ലൂടൂത്ത് റീസ്റ്റാർട്ട് ചെയ്തില്ല, അതിനാൽ ജോടിയാക്കൽ പൂർത്തിയായിട്ടില്ല. ബ്ലൂടൂത്ത് ഉപയോഗിക്കുന്ന മറ്റ് പ്രോഗ്രാമുകൾ അടച്ച ശേഷം ജോടിയാക്കുക വീണ്ടും ക്ലിക്ക് ചെയ്യുക.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>അടയ്ക്കുക</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ടാഗുകൾ</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>റീഡറിൽ ഒരു ടാഗ് ടാപ്പ് ചെയ്ത് അതിന് പേര് നൽകുക. അത് നിങ്ങൾക്ക് മാപ്പ് ചെയ്യാവുന്ന ഒരു ബട്ടണാകും.</value></data>
@@ -6499,6 +6502,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} ലൈറ്റ്ബാർ</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>പ്രോഗ്രാം ആരംഭിക്കുക</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} പരിധി</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} തടയുക</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>ഇമ്പോർട്ട് ചെയ്ത പ്രൊഫൈൽ</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>ഇമ്പോർട്ട് ചെയ്ത മാക്രോ</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>പ്രീസെറ്റ് {0}</value></data>
@@ -7164,7 +7168,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>ഉത്തരമില്ല</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} എന്ന PC യിലെ സന്ദേശത്തിന് ആരും ഉത്തരം നൽകിയില്ല.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ഇപ്പോഴായിട്ടില്ല</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} അൽപ്പം മുമ്പ് ഈ PC യെ അനുവദിച്ചില്ല.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} തൽക്കാലം ഈ PC-യിൽ നിന്ന് പുതിയ അഭ്യർത്ഥന സ്വീകരിക്കുന്നില്ല.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>റിമോട്ട് പ്ലേ താൽക്കാലികമായി നിർത്തി</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>{0} അത് തിരികെ വരും.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>നാല് ഉപകരണങ്ങൾ സ്ക്രീൻ കാണുന്നു</value></data>

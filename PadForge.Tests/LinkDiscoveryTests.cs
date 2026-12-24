@@ -81,6 +81,21 @@ namespace PadForge.Tests
             Assert.Equal(["Attic", "Den"], shown);
         }
 
+        /// <summary>A timer looks for the PCs that fell silent, so a listener
+        /// that fails there would end PadForge.</summary>
+        [Fact]
+        public void AListenerThatFails_EndsNothing()
+        {
+            long now = 1_000_000;
+            using var discovery = new LinkDiscovery(() => now);
+            discovery.Hear(LinkDiscovery.BuildBeacon(27500, "Den", "den"), new System.Net.IPAddress([192, 168, 1, 10]));
+            int said = 0;
+            discovery.PeersChanged += () => { said++; throw new NullReferenceException("a fault of the listener"); };
+            now += 11 * System.Diagnostics.Stopwatch.Frequency;
+            discovery.DropSilent();
+            Assert.Equal((1, 0), (said, discovery.Peers.Count));
+        }
+
         [Fact]
         public void Beacon_RejectsTruncatedNameLength()
         {

@@ -1471,7 +1471,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>හෙඩ්ෆෝන් ප්‍රතිදානය සඳහා Bauer ස්ටීරියෝ-සිට-බයිනෝරල් ක්‍රොස්ෆීඩ්.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth හරහා DualSense ස්පීකර ශ්‍රව්‍ය ධාවනය කරන පිරිසිදු C# Opus කේතකය. Logan Stromberg විසින්.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth හරහා DualSense ශ්‍රව්‍ය සඳහා සහ දුරස්ථ ක්‍රීඩාවේ ශබ්දය සඳහා වන Opus කේතකය සහ විකේතකය. Logan Stromberg විසින්.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>ක්‍රොස්හෙයාර් සහ විශාලක මූලාශ්‍ර</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>හරස් ලකුණ සහ එහි තිත Skarbo හි CSGOCrosshair (බලපත්‍රයක් ප්‍රකාශ කර නැත) වෙතින්, කවය, රූප සහ දළ රේඛා සහිත ශෛලීන් Crosshair-Overlay (MIT) වෙතින්, සහ විශාලකයේ කාචය සහ සම්පූර්ණ තිර විශාලනය Microsoft හි Windows-classic-samples (MIT) වෙතින්. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4451,7 +4451,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>හඬ මැක්‍රෝ වාක්‍ය ඛණ්ඩ හඳුනාගන්නා නොබැඳි කථන හඳුනාගැනීමේ මෙවලම. Alpha Cephei විසිනි. ආකෘතිය PadForge තුළම ඇතුළත්ව එයි.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>දුරස්ථ සබැඳි යුගල කිරීම සහ ප්‍රවාහනය සඳහා ගුප්තකේතනය (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>දුරස්ථ සබැඳි යුගල කිරීම සහ ප්‍රවාහනය, සහ දුරස්ථ ක්‍රීඩාවේ ගුප්තකේතනය.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>හවුල් රේඩියෝව හරහා DualShock 3 එකකට සම්බන්ධ වීමට ඉඩ දෙන, nefarius විසින් සාදන ලද, ඇතුළත් Bluetooth පැතිකඩ සහ PSM පෙරහන් ධාවක. යුගල කරන අවස්ථාවේදී යෙදුම තුළම ස්ථාපනය වේ.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4494,6 +4494,8 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="About_McpSdkDesc" xml:space="preserve"><value>සහායක සම්බන්ධතාවය සහ PadForge.exe --mcp පිටුපස ඇති Model Context Protocol සේවාදායකය සහ සේවාලාභියා, Model Context Protocol a Series of LF Projects, LLC විසින්. Apache 2.0 වෙත මාරු වීමට පෙර කළ දායකත්වයන් සහ එය වර්ධනය වූ mcpdotnet කේතය MIT යටතේ ඇත.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK ගොඩනඟා ඇති Microsoft.Extensions.AI.Abstractions, Logging.Abstractions සහ DependencyInjection.Abstractions, Microsoft විසින්.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව සඳහා මූලාශ්‍ර</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව රූපය සහ ශබ්දය යවන, ආදානය ලබාගන්නා සහ සම්බන්ධ වන ආකාරය, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) සහ එහි nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) සහ ZeroTier (MPL-2.0) වෙතින් කියවන ලදී. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner මූලාශ්‍ර</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server හරහා පෙන්වන උඩැතිරි, CapFrameX (MIT) සහ RTSSSharedMemoryNET (LGPL-3.0) ලියන ආකාරයටත්, Handheld Companion සහ steam-deck-tools (CC BY-NC-SA 4.0) භාවිත කරන ආකාරයටත්, RivaTuner SDK හි RTSSSharedMemory.h (බලපත්‍රයක් ප්‍රකාශ කර නැත) පිරිසැලසුමෙන් ලියා ඇත. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>වැඩසටහන් අත්සන්කරු මූලාශ්‍ර</value></data>
@@ -4564,9 +4566,9 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0} හි දුරස්ථ පාලකය එක් කරන ලදී.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 වැනි IPv4 ලිපිනයක් ඇතුළත් කරන්න. තොට 40007 නොවේ නම්, එය කෝලනයකට පසුව යොදන්න.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge ජාලය හරහා දුරස්ථ පාලක 8 ක් දක්වා කියවයි. තවත් එකක් එක් කිරීමට එකක් ඉවත් කරන්න.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move හෝ Navigation පාලකය USB කේබලයකින් සම්බන්ධ කර, පසුව "යුගල කරන්න" ක්ලික් කරන්න. PadForge මෙම පරිගණකය පාලකයට ලියා, Move හි චලන ක්‍රමාංකනය සුරකින අතර එය ලියාපදිංචි කරයි. එය අවසන් වූ විට, පාලකය ගලවා Bluetooth හරහා සම්බන්ධ වීමට එහි PS බොත්තම ඔබන්න.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move හෝ Navigation පාලකය USB කේබලයකින් සම්බන්ධ කර, පසුව "යුගල කරන්න" ක්ලික් කරන්න. PadForge මෙම පරිගණකය පාලකයට ලියා, Move හි චලන ක්‍රමාංකනය සුරකින අතර එය ලියාපදිංචි කරයි. එය ක්‍රියාත්මක වන අතරතුර, Bluetooth උපාංග තත්පර කිහිපයකට විසන්ධි වන අතර, ශබ්දය මොහොතකට නැවතිය හැක. එය අවසන් වූ විට, පාලකය ගලවා Bluetooth හරහා සම්බන්ධ වීමට එහි PS බොත්තම ඔබන්න.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB මත PlayStation Move හෝ Navigation පාලකයක් හමු නොවීය. එය USB කේබලයකින් සම්බන්ධ කර නැවත උත්සාහ කරන්න.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 USB කේබලයකින් සම්බන්ධ කර, පසුව "යුගල කරන්න" ක්ලික් කරන්න. PadForge මෙම පරිගණකය පාලකයට ලියා එය ලියාපදිංචි කරයි. එය අවසන් වූ විට, පාලකය ගලවා Bluetooth හරහා සම්බන්ධ වීමට PS බොත්තම ඔබන්න.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 USB කේබලයකින් සම්බන්ධ කර, පසුව "යුගල කරන්න" ක්ලික් කරන්න. PadForge මෙම පරිගණකය පාලකයට ලියා එය ලියාපදිංචි කරයි. එය ක්‍රියාත්මක වන අතරතුර, Bluetooth උපාංග තත්පර කිහිපයකට විසන්ධි වන අතර, ශබ්දය මොහොතකට නැවතිය හැක. එය අවසන් වූ විට, පාලකය ගලවා Bluetooth හරහා සම්බන්ධ වීමට PS බොත්තම ඔබන්න.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>පාලකය සකසමින්. එය USB මගින් සම්බන්ධ කර තබන්න.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>සූදානම්. පාලකය ගලවා PS බොත්තම ඔබන්න. එය ඔබේ උපාංග ලැයිස්තුවේ දිස්වනු ඇත.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB මත DualShock 3 එකක් හමු නොවීය. එය USB කේබලයකින් සම්බන්ධ කර නැවත උත්සාහ කරන්න.</value></data>
@@ -4577,6 +4579,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>යුගල කිරීම සම්පූර්ණ නොවීය. අසාර්ථක වූ පියවර ඉහත පෙන්වා ඇත.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows හට එහි Bluetooth ධාවකය නැවත පූරණය කළ නොහැකි විය, මන්ද ඉවත් කළ Bluetooth උපාංගයක් තවමත් මේවා විසින් විවෘතව තබාගෙන ඇත: {0}. එක එකක් වසා දමන්න හෝ නැවත ආරම්භ කරන්න, ඉන්පසු නැවත උත්සාහ කරන්න.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows හට එහි Bluetooth ධාවකය නැවත පූරණය කළ නොහැකි විය, මන්ද වැඩසටහනක් තවමත් ඉවත් කළ Bluetooth උපාංගයක් විවෘතව තබාගෙන ඇත. ශබ්දය වාදනය කරන හෝ Bluetooth භාවිත කරන වැඩසටහන් වසා දමන්න, ඉන්පසු නැවත උත්සාහ කරන්න.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows විසින් Bluetooth නැවත ආරම්භ නොකළ බැවින්, යුගල කිරීම අවසන් වී නැත. Bluetooth භාවිත කරන වෙනත් වැඩසටහන් වසා දමා, පසුව "යුගල කරන්න" නැවත ක්ලික් කරන්න.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>වසන්න</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ටැග්</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>කියවනය මත ටැගයක් තට්ටු කර එයට නමක් දෙන්න. එය ඔබට සිතියම්ගත කළ හැකි බොත්තමක් බවට පත්වේ.</value></data>
@@ -6487,6 +6490,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} ලයිට්බාර්</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>වැඩසටහන දියත් කරන්න</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} පරාසය</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} අවහිර කරන්න</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>ආනයනය කළ පැතිකඩ</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>ආනයනය කළ මැක්‍රෝව</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>පෙරසැකසුම {0}</value></data>
@@ -7141,7 +7145,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>පිළිතුරක් නැත</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} හි පණිවිඩයට කිසිවෙක් පිළිතුරු දුන්නේ නැත.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>තවම නොවේ</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} මොහොතකට පෙර මෙම පරිගණකයට ඉඩ දුන්නේ නැත.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} තවමත් මෙම පරිගණකයෙන් නව ඉල්ලීමක් භාර නොගනී.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව විරාම කර ඇත</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>එය {0} නැවත ආරම්භ වේ.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>උපාංග හතරක් නරඹයි</value></data>

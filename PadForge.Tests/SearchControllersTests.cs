@@ -230,6 +230,7 @@ namespace PadForge.Tests
                 Assert.NotNull(section);
 
                 PadPage.KeyboardWasLastForTest = () => true;
+                PadPage.WindowIsActiveForTest = () => true;
                 try
                 {
                     void Open(SearchResult result)
@@ -257,8 +258,38 @@ namespace PadForge.Tests
                 finally
                 {
                     PadPage.KeyboardWasLastForTest = null;
+                    PadPage.WindowIsActiveForTest = null;
                 }
             }, inWindow: true);
+        }
+
+        /// <summary>Search binds the page to each other controller in turn, so
+        /// the rows of one controller's devices leave the page as soon as they
+        /// are made. None of them looks for its list after that, which put two
+        /// binding errors in the diagnostics log each time.</summary>
+        [Fact]
+        public void ReadingTheOtherControllers_LeavesNoBindingWithoutItsSource()
+        {
+            WithControllers(XboxPad, (main, page, service, lines) =>
+            {
+                for (int i = 0; i < Kinds.Length; i++)
+                    foreach (string name in new[] { "First", "Second" })
+                        main.Pads[i].MappedDevices.Add(new PadViewModel.MappedDeviceInfo { InstanceGuid = Guid.NewGuid(), Name = name + i });
+                Pump(page.Dispatcher, 500);
+                var list = (System.Windows.Controls.ListBox)page.FindName("DrivenByList");
+                Assert.NotNull(list.ItemContainerGenerator.ContainerFromIndex(1));
+
+                var errors = BindingErrors.During(() =>
+                {
+                    bool read = false;
+                    service.RefreshAvailability(otherControllers: false);
+                    service.ReadOtherControllersLater(page.Dispatcher, () => true, () => read = true);
+                    Pump(page.Dispatcher, 1000);
+                    Assert.True(read);
+                });
+                lines.AddRange(errors);
+                Assert.DoesNotContain(errors, line => line.Contains("ContentAlignment"));
+            }, inWindow: true, readFirst: false);
         }
 
         /// <summary>Reading the other controllers leaves the page as it was:

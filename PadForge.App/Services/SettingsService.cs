@@ -2960,6 +2960,9 @@ namespace PadForge.Services
             _mainVm.Dashboard.RemotePlayNewController = appSettings.RemotePlayNewController;
             _mainVm.Dashboard.RemotePlayMute = appSettings.RemotePlayMute;
             _mainVm.Dashboard.EnableRemotePlay = appSettings.EnableRemotePlay;
+            // After Remote Play's switch, which decides whether the web address follows it.
+            if (appSettings.DefaultProfileWebControllerPort != 0)
+                _mainVm.Dashboard.TakeProfileWebPort(appSettings.DefaultProfileWebControllerPort);
             _mainVm.Dashboard.EnableRemoteLink = appSettings.EnableRemoteLink;
             _mainVm.Dashboard.AutoReconnect = appSettings.RemoteLinkAutoReconnect;
             _mainVm.Dashboard.RemoteLinkPort = appSettings.RemoteLinkPort >= 1024 && appSettings.RemoteLinkPort <= 65535
@@ -5606,6 +5609,8 @@ namespace PadForge.Services
                 HeadTrackingRotationRange = _mainVm.Dashboard.HeadTrackingRotationRange,
                 HeadTrackingTranslationRange = _mainVm.Dashboard.HeadTrackingTranslationRange,
                 WebControllerPort = _mainVm.Dashboard.WebControllerPort,
+                DefaultProfileWebControllerPort = isDefault && _mainVm.Dashboard.ProfileWebPort != _mainVm.Dashboard.WebControllerPort
+                    ? _mainVm.Dashboard.ProfileWebPort : 0,
                 EnableWebControllerPlainHttp = _mainVm.Dashboard.EnableWebControllerPlainHttp,
                 WebControllerPlainHttpPort = _mainVm.Dashboard.WebControllerPlainHttpPort,
                 WebControllerPlainHttpLocalOnly = _mainVm.Dashboard.WebControllerPlainHttpLocalOnly,
@@ -7048,15 +7053,6 @@ namespace PadForge.Services
             finally { System.Threading.Interlocked.Decrement(ref _mirrorDepth); }
         }
 
-        /// <summary>
-        /// Marks settings as dirty (unsaved changes) and schedules an autosave
-        /// after a 250 ms debounce period. Safe from any thread: a
-        /// DispatcherTimer constructed on a non-pumping threadpool thread
-        /// never ticks, and the first caller can be a worker (gyro
-        /// auto-calibration persists via this method), which would have left
-        /// autosave dead for the whole session (audit F8). The dirty flags
-        /// are set immediately; the timer work marshals to the UI dispatcher.
-        /// </summary>
         /// <summary>Puts a pick made for this PC into a copy of the app
         /// settings with its level as the rate, a rate no one chose: Reset All
         /// Settings keeps the pick, and a program's undo keeps one the engine
@@ -7073,6 +7069,15 @@ namespace PadForge.Services
             app.PollingRatePickProcessor = pick.Processor;
         }
 
+        /// <summary>
+        /// Marks settings as dirty (unsaved changes) and schedules an autosave
+        /// after a 250 ms debounce period. Safe from any thread: a
+        /// DispatcherTimer constructed on a non-pumping threadpool thread
+        /// never ticks, and the first caller can be a worker (gyro
+        /// auto-calibration persists via this method), which would have left
+        /// autosave dead for the whole session (audit F8). The dirty flags
+        /// are set immediately. The timer work marshals to the UI dispatcher.
+        /// </summary>
         public void MarkDirty() => MarkDirtyCore(viewState: false);
 
         /// <summary>True while everything waiting to be saved is interface
@@ -8447,6 +8452,14 @@ namespace PadForge.Services
 
         [XmlElement]
         public int WebControllerPort { get; set; } = 8080;
+
+        /// <summary>The Default profile's own web port, while Remote Play keeps
+        /// the web address at another one. Written only then. A named profile is
+        /// saved with its own, and the Default profile's is in
+        /// <see cref="DefaultProfileSnapshot"/> meanwhile.</summary>
+        [XmlElement]
+        public int DefaultProfileWebControllerPort { get; set; }
+        public bool ShouldSerializeDefaultProfileWebControllerPort() => DefaultProfileWebControllerPort != 0;
 
         /// <summary>Also serve the web controller over plain HTTP on its own
         /// port, behind the access code. The plain address settings are

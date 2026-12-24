@@ -55,10 +55,10 @@ namespace PadForge.Tests
         public void TheRebuildBranch_RemovesAndEnumeratesTheRadio_AndNeverDisablesIt()
         {
             string src = Src().Replace("\r", "");
-            string method = Body(src, "private static bool RestartRadioStack(");
+            string method = Body(src, "private static bool RestartRadioNow(");
             int rebuild = method.IndexOf("if (ChooseRadioRestart(transport) == RadioRestart.RebuildStack)", StringComparison.Ordinal);
             int usb = method.IndexOf("// RadioRestart.PortCycle: a radio on USB.", StringComparison.Ordinal);
-            Assert.True(rebuild > 0 && usb > rebuild, "the rebuild branch comes first in RestartRadioStack");
+            Assert.True(rebuild > 0 && usb > rebuild, "the rebuild branch comes first in RestartRadioNow");
             string rebuildArm = method.Substring(rebuild, usb - rebuild);
             Assert.Contains("RebuildWithRetry(radio.RemoveAndSetup, IsRemovalVetoed, log, Thread.Sleep)", rebuildArm,
                 StringComparison.Ordinal);
@@ -68,7 +68,7 @@ namespace PadForge.Tests
 
             // Both restarts go through it, and both end by checking Windows'
             // Bluetooth enumerator once the radio is back.
-            foreach (string signature in new[] { "public static void CycleBluetoothRadio(Action<string> log)",
+            foreach (string signature in new[] { "public static bool CycleBluetoothRadio(Action<string> log)",
                                                  "internal static void RestartOffRadio(Action<string> log)" })
             {
                 string body = Body(src, signature);

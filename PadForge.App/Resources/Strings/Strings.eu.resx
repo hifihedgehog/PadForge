@@ -1472,7 +1472,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Bauer-en crossfeed estereofoniko-binaurala, entzungailuen irteerarako.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>C# hutsean idatzitako Opus kodetzailea, DualSense bozgorailuaren audioa Bluetooth bidez elikatzen duena. Egilea: Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus kodetzailea eta deskodetzailea, Bluetooth bidezko DualSense audiorako eta Urruneko jokoaren soinurako. Egilea: Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Ikusmira eta lupa erreferentziak</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Gurutzea eta bere puntua Skarbo-ren CSGOCrosshair proiektutik (lizentziarik argitaratu gabe), Zirkulua, irudi eta ertzdun estiloak Crosshair-Overlay proiektutik (MIT), eta lupako Lentea eta pantaila osoko zooma Microsoft-en Windows-classic-samples proiektutik (MIT). Dokumentazioa soilik, ez da koderik banatzen.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4463,7 +4463,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Lineaz kanpoko hizketa-ezagutzailea, ahots-makroen esaldiak entzuten dituena. Egilea: Alpha Cephei. Eredua PadForge-ren barruan banatzen da.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kriptografia, Urruneko loturaren parekatzerako eta garraiorako (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Urruneko loturaren parekatzea eta garraioa, eta Urruneko jokoaren zifratzea.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius-en Bluetooth profil- eta PSM iragazki-kontrolatzaileak, aplikazioarekin batera datozenak, DualShock 3 bat irrati partekatuaren bidez konektatzeko aukera ematen dutenak. Aplikazioaren barruan instalatzen dira parekatzean.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4506,6 +4506,8 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Laguntzaile-konexioaren eta PadForge.exe --mcp komandoaren atzean dauden Model Context Protocol zerbitzaria eta bezeroa, Model Context Protocol a Series of LF Projects, LLC-k egina. Apache 2.0-ra pasatu aurretik egindako ekarpenak eta sortu zen mcpdotnet kodea MIT lizentziapekoak dira.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions eta DependencyInjection.Abstractions, MCP C# SDK-k oinarri dituenak, Microsoft-ek egina.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Urruneko jokoaren erreferentziak</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Urruneko jokoak irudia eta soinua nola bidaltzen dituen, sarrera nola jasotzen duen eta nola konektatzen den, hauetatik irakurria: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) eta haren nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) eta ZeroTier (MPL-2.0). Dokumentazioa soilik, ez da koderik banatzen.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner erreferentziak</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server bidez erakusten diren gainjarpenak, RivaTuner SDK-ren RTSSSharedMemory.h fitxategiaren diseinuan idatziak (lizentziarik argitaratu gabe), CapFrameX (MIT) eta RTSSSharedMemoryNET (LGPL-3.0) proiektuek idazten duten bezala, eta Handheld Companion eta steam-deck-tools (CC BY-NC-SA 4.0) proiektuek erabiltzen dutenez. Dokumentazioa soilik, ez da koderik banatzen.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Programa-sinatzaileen erreferentziak</value></data>
@@ -4576,9 +4578,9 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Urruneko agintea gehitu da hemen: {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Idatzi IPv4 helbide bat, adibidez 192.168.1.20, eta ataka bi puntuen ondoren, 40007 ez denean.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge-k gehienez 8 urruneko aginte irakurtzen ditu sarearen bidez. Kendu bat beste bat gehitzeko.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Konektatu PlayStation Move edo Navigation kontrolagailua USB kable batekin, eta egin klik Parekatu botoian. PadForge-k PC hau kontrolagailuan idazten du, Move-aren mugimendu-kalibrazioa gordetzen du eta erregistratu egiten du. Amaitzean, deskonektatu kontrolagailua eta sakatu haren PS botoia Bluetooth bidez konektatzeko.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Konektatu PlayStation Move edo Navigation kontrolagailua USB kable batekin, eta egin klik Parekatu botoian. PadForge-k PC hau kontrolagailuan idazten du, Move-aren mugimendu-kalibrazioa gordetzen du eta erregistratu egiten du. Prozesuak dirauen bitartean, Bluetooth gailuak segundo batzuez deskonektatzen dira, eta baliteke soinua une batez etetea. Amaitzean, deskonektatu kontrolagailua eta sakatu haren PS botoia Bluetooth bidez konektatzeko.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Ez da PlayStation Move edo Navigation kontrolagailurik aurkitu USB bidez. Konektatu USB kable batekin eta saiatu berriro.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Konektatu DualShock 3 kontrolagailua USB kable batekin, eta egin klik Parekatu botoian. PadForge-k PC hau kontrolagailuan idazten du eta erregistratu egiten du. Amaitzean, deskonektatu kontrolagailua eta sakatu PS botoia Bluetooth bidez konektatzeko.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Konektatu DualShock 3 kontrolagailua USB kable batekin, eta egin klik Parekatu botoian. PadForge-k PC hau kontrolagailuan idazten du eta erregistratu egiten du. Prozesuak dirauen bitartean, Bluetooth gailuak segundo batzuez deskonektatzen dira, eta baliteke soinua une batez etetea. Amaitzean, deskonektatu kontrolagailua eta sakatu PS botoia Bluetooth bidez konektatzeko.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Kontrolagailua konfiguratzen. Mantendu USB bidez konektatuta.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Prest. Deskonektatu kontrolagailua eta sakatu PS botoia. Zure gailu-zerrendan agertuko da.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Ez da DualShock 3 kontrolagailurik aurkitu USB bidez. Konektatu USB kable batekin eta saiatu berriro.</value></data>
@@ -4589,6 +4591,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Parekatzea ez da osatu. Huts egin duen urratsa goian ageri da.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows-ek ezin izan du bere Bluetooth kontrolatzailea berriro kargatu, kendutako Bluetooth gailu bat oraindik irekita mantentzen dutelako: {0}. Itxi edo berrabiarazi bakoitza, eta saiatu berriro.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows-ek ezin izan du bere Bluetooth kontrolatzailea berriro kargatu, programa batek kendutako Bluetooth gailu bat oraindik irekita mantentzen duelako. Itxi soinua erreproduzitzen duten edo Bluetooth erabiltzen duten programak, eta saiatu berriro.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows-ek ez du Bluetooth berrabiarazi, beraz parekatzea ez da amaitu. Itxi Bluetooth erabiltzen duten beste programak, eta egin klik berriro Parekatu botoian.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Itxi</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC etiketak</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Hurbildu etiketa bat irakurgailura eta eman izena. Esleitu dezakezun botoi bihurtzen da.</value></data>
@@ -6499,6 +6502,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} argi-barra</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Abiarazi programa</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} heina</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} blokeatu</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Inportatutako profila</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Inportatutako makroa</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>{0}. aurrezarpena</value></data>
@@ -7150,7 +7154,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Erantzunik ez</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Inork ez dio erantzun {0} ordenagailuko galderari.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Oraindik ez</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ez dio PC honi baimenik eman duela une bat.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ez du oraindik PC honen eskaera berririk onartzen.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Urruneko jokoa pausatuta dago</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Berriro erabilgarri: {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Lau gailu ari dira ikusten</value></data>

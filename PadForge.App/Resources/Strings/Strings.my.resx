@@ -1472,7 +1472,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>နားကြပ်အထွက်အတွက် Bauer stereophonic-to-binaural crossfeed။</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth မှတစ်ဆင့် DualSense စပီကာ အသံကို မောင်းနှင်သော C# သီးသန့်ဖြင့် ရေးထားသည့် Opus encoder။ Logan Stromberg ရေးသားသည်။</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth မှတစ်ဆင့် DualSense အသံအတွက်နှင့် “အဝေးမှ ကစားခြင်း” ၏ အသံအတွက် Opus encoder နှင့် decoder။ Logan Stromberg ရေးသားသည်။</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>ချိန်ရွယ်အမှတ်နှင့် ချဲ့ကြည့်ကိရိယာ ကိုးကားချက်များ</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>ကြက်ခြေခတ်နှင့် ၎င်း၏ အစက်ကို Skarbo ၏ CSGOCrosshair (လိုင်စင် မထုတ်ပြန်ထားပါ) မှ၊ စက်ဝိုင်း၊ ပုံ နှင့် အနားသတ်ပါသော ပုံစံများကို Crosshair-Overlay (MIT) မှ၊ ချဲ့ကြည့်ကိရိယာ၏ မှန်ဘီလူးနှင့် ဖန်သားပြင်အပြည့် ချဲ့ခြင်းကို Microsoft ၏ Windows-classic-samples (MIT) မှ ယူထားသည်။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4463,7 +4463,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>စကားသံ မက်ခရို စကားစုများကို ကြားသိသော အော့ဖ်လိုင်း စကားပြော မှတ်သားကိရိယာ။ Alpha Cephei မှ။ မော်ဒယ်ကို PadForge အတွင်း ထည့်သွင်းပါရှိသည်။</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>အဝေးချိတ်ဆက်မှု တွဲချိတ်ခြင်း နှင့် ဒေတာပို့ဆောင်မှုအတွက် ကုဒ်ဝှက်စနစ် (X25519, Ed25519, ChaCha20-Poly1305)။</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>အဝေးချိတ်ဆက်မှု တွဲချိတ်ခြင်း နှင့် ဒေတာပို့ဆောင်မှုအတွက်၊ ထို့ပြင် “အဝေးမှ ကစားခြင်း” ၏ ကုဒ်ဝှက်ခြင်းအတွက်။</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>DualShock 3 ကို မျှဝေသုံး ရေဒီယိုပေါ်တွင် ချိတ်ဆက်နိုင်စေသော nefarius ၏ ပါဝင်ပြီး Bluetooth ပရိုဖိုင် နှင့် PSM စစ်ထုတ် ဒရိုက်ဗာများ။ တွဲချိတ်ချိန်တွင် အက်ပ်အတွင်းမှ ထည့်သွင်းသည်။</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4506,6 +4506,8 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="About_McpSdkDesc" xml:space="preserve"><value>အကူအညီပေး ပရိုဂရမ် ချိတ်ဆက်မှုနှင့် PadForge.exe --mcp နောက်ကွယ်ရှိ Model Context Protocol ဆာဗာနှင့် ကလိုင်းယင့်၊ Model Context Protocol a Series of LF Projects, LLC မှ။ Apache 2.0 သို့ မပြောင်းမီ ပြုလုပ်ခဲ့သော ပံ့ပိုးမှုများနှင့် ၎င်း ပေါက်ဖွားလာသည့် mcpdotnet ကုဒ်သည် MIT အောက်တွင် ရှိသည်။</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK တည်ဆောက်ထားသော Microsoft.Extensions.AI.Abstractions၊ Logging.Abstractions နှင့် DependencyInjection.Abstractions၊ Microsoft မှ။</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>အဝေးမှ ကစားခြင်း ကိုးကားချက်များ</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>“အဝေးမှ ကစားခြင်း” က ရုပ်ပုံနှင့် အသံကို ပို့ပုံ၊ ထိန်းချုပ်မှုများကို လက်ခံပုံနှင့် ချိတ်ဆက်ပုံကို Android (Apache-2.0)၊ BoringSSL (Apache-2.0)၊ Chromium (BSD-3-Clause)၊ displayrecorder (MIT)၊ FFmpeg (LGPL-2.1-or-later)၊ Firefox (MPL-2.0) နှင့် ၎င်း၏ nICEr (BSD-3-Clause)၊ libdatachannel (MPL-2.0)၊ libinput (MIT)၊ libjuice (MPL-2.0)၊ libpeer (MIT)၊ libsrtp (BSD-3-Clause)၊ libwebrtc (BSD-3-Clause)၊ Moonlight (GPL-3.0)၊ noVNC (MPL-2.0)၊ OBS Studio (GPL-2.0-or-later)၊ Pion Interceptor (MIT)၊ QEMU (GPL-2.0)၊ Selkies (MPL-2.0)၊ SharpSRTP (MIT)၊ spice-gtk (LGPL-2.1-or-later)၊ Sunshine (GPL-3.0) နှင့် ZeroTier (MPL-2.0) မှ ဖတ်ရှုထားသည်။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner ကိုးကားချက်များ</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server မှတစ်ဆင့် ပြသသော overlay များကို RivaTuner SDK ၏ RTSSSharedMemory.h (လိုင်စင် မထုတ်ပြန်ထားပါ) ၏ ဖွဲ့စည်းပုံအတိုင်း CapFrameX (MIT) နှင့် RTSSSharedMemoryNET (LGPL-3.0) ရေးသကဲ့သို့ ရေးထားပြီး Handheld Companion နှင့် steam-deck-tools (CC BY-NC-SA 4.0) မောင်းနှင်သကဲ့သို့ ဖြစ်သည်။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>ပရိုဂရမ် လက်မှတ်ထိုးသူ ကိုးကားချက်များ</value></data>
@@ -4576,9 +4578,9 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0} ရှိ ရီမုတ်ကို ထည့်ပြီးပါပြီ။</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 ကဲ့သို့ IPv4 လိပ်စာကို ထည့်ပါ။ ပေါ့တ်သည် 40007 မဟုတ်လျှင် အစက်နှစ်စက် (:) ပြီးနောက် ထည့်ပါ။</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge သည် ကွန်ရက်မှ ရီမုတ် 8 ခုအထိ ဖတ်သည်။ နောက်တစ်ခု ထည့်ရန် တစ်ခုကို ဖယ်ရှားပါ။</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move သို့မဟုတ် Navigation ကွန်ထရိုလာကို USB ကြိုးဖြင့် ချိတ်ဆက်ပြီး တွဲချိတ် ကို နှိပ်ပါ။ PadForge သည် ဤ PC ကို ကွန်ထရိုလာထဲသို့ ရေးသွင်းပြီး Move ၏ လှုပ်ရှားမှု ချိန်ညှိခြင်းကို သိမ်းဆည်းကာ ၎င်းကို မှတ်ပုံတင်သည်။ ပြီးဆုံးသောအခါ ကွန်ထရိုလာကို ဖြုတ်ပြီး Bluetooth ဖြင့် ချိတ်ဆက်ရန် ၎င်း၏ PS ခလုတ်ကို နှိပ်ပါ။</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move သို့မဟုတ် Navigation ကွန်ထရိုလာကို USB ကြိုးဖြင့် ချိတ်ဆက်ပြီး တွဲချိတ် ကို နှိပ်ပါ။ PadForge သည် ဤ PC ကို ကွန်ထရိုလာထဲသို့ ရေးသွင်းပြီး Move ၏ လှုပ်ရှားမှု ချိန်ညှိခြင်းကို သိမ်းဆည်းကာ ၎င်းကို မှတ်ပုံတင်သည်။ လုပ်ဆောင်နေစဉ် Bluetooth စက်ပစ္စည်းများ စက္ကန့်အနည်းငယ် ချိတ်ဆက်မှု ပြတ်တောက်မည်ဖြစ်ပြီး အသံလည်း ခဏ ရပ်သွားနိုင်သည်။ ပြီးဆုံးသောအခါ ကွန်ထရိုလာကို ဖြုတ်ပြီး Bluetooth ဖြင့် ချိတ်ဆက်ရန် ၎င်း၏ PS ခလုတ်ကို နှိပ်ပါ။</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB တွင် PlayStation Move သို့မဟုတ် Navigation ကွန်ထရိုလာ မတွေ့ပါ။ ၎င်းကို USB ကြိုးဖြင့် ချိတ်ဆက်ပြီး ထပ်ကြိုးစားပါ။</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 ကို USB ကြိုးဖြင့် ချိတ်ဆက်ပြီး တွဲချိတ် ကို နှိပ်ပါ။ PadForge သည် ဤ PC ကို ကွန်ထရိုလာထဲသို့ ရေးသွင်းပြီး ၎င်းကို မှတ်ပုံတင်သည်။ ပြီးဆုံးသောအခါ ကွန်ထရိုလာကို ဖြုတ်ပြီး Bluetooth ဖြင့် ချိတ်ဆက်ရန် PS ခလုတ်ကို နှိပ်ပါ။</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 ကို USB ကြိုးဖြင့် ချိတ်ဆက်ပြီး တွဲချိတ် ကို နှိပ်ပါ။ PadForge သည် ဤ PC ကို ကွန်ထရိုလာထဲသို့ ရေးသွင်းပြီး ၎င်းကို မှတ်ပုံတင်သည်။ လုပ်ဆောင်နေစဉ် Bluetooth စက်ပစ္စည်းများ စက္ကန့်အနည်းငယ် ချိတ်ဆက်မှု ပြတ်တောက်မည်ဖြစ်ပြီး အသံလည်း ခဏ ရပ်သွားနိုင်သည်။ ပြီးဆုံးသောအခါ ကွန်ထရိုလာကို ဖြုတ်ပြီး Bluetooth ဖြင့် ချိတ်ဆက်ရန် PS ခလုတ်ကို နှိပ်ပါ။</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>ကွန်ထရိုလာကို သတ်မှတ်နေသည်။ USB ဖြင့် ချိတ်ဆက်ထားပါ။</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>အဆင်သင့်ပါ။ ကွန်ထရိုလာကို ဖြုတ်ပြီး PS ခလုတ်ကို နှိပ်ပါ။ ၎င်းသည် သင့်စက်ပစ္စည်း စာရင်းတွင် ပေါ်လာမည်။</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB တွင် DualShock 3 မတွေ့ပါ။ ၎င်းကို USB ကြိုးဖြင့် ချိတ်ဆက်ပြီး ထပ်ကြိုးစားပါ။</value></data>
@@ -4589,6 +4591,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>တွဲချိတ်ခြင်း မပြီးဆုံးပါ။ မအောင်မြင်ခဲ့သော အဆင့်ကို အပေါ်တွင် ပြထားသည်။</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows သည် ၎င်း၏ Bluetooth ဒရိုက်ဗာကို ပြန်လည်တင်၍ မရပါ၊ အကြောင်းမှာ ဖယ်ရှားထားသော Bluetooth စက်ပစ္စည်းတစ်ခုကို အောက်ပါတို့က ဖွင့်ထားဆဲ ဖြစ်သည်: {0}။ တစ်ခုစီကို ပိတ်ပါ သို့မဟုတ် ပြန်စပြီးမှ ထပ်ကြိုးစားပါ။</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows သည် ၎င်း၏ Bluetooth ဒရိုက်ဗာကို ပြန်လည်တင်၍ မရပါ၊ အကြောင်းမှာ ပရိုဂရမ်တစ်ခုက ဖယ်ရှားထားသော Bluetooth စက်ပစ္စည်းတစ်ခုကို ဖွင့်ထားဆဲ ဖြစ်သည်။ အသံဖွင့်သော သို့မဟုတ် Bluetooth သုံးသော ပရိုဂရမ်များကို ပိတ်ပြီးမှ ထပ်ကြိုးစားပါ။</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows က Bluetooth ကို ပြန်မစခဲ့သဖြင့် တွဲချိတ်ခြင်း မပြီးဆုံးသေးပါ။ Bluetooth သုံးသော အခြား ပရိုဂရမ်များကို ပိတ်ပြီး တွဲချိတ် ကို ထပ်နှိပ်ပါ။</value></data>
   <data name="Common_Close" xml:space="preserve"><value>ပိတ်</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC တဂ်များ</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>ဖတ်စက်ပေါ်တွင် တက်ဂ်တစ်ခု ထိပြီး အမည်ပေးပါ။ ၎င်းသည် သင် မက်ပ်လုပ်နိုင်သော ခလုတ်တစ်ခု ဖြစ်လာသည်။</value></data>
@@ -6498,6 +6501,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} အလင်းတန်း</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>ပရိုဂရမ် စတင်ရန်</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} အပိုင်းအခြား</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} ကို ပိတ်ဆို့ရန်</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>တင်သွင်းထားသော ပရိုဖိုင်</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>တင်သွင်းထားသော မက်ခရို</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>ကြိုတင်သတ်မှတ်ချက် {0}</value></data>
@@ -7138,7 +7142,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>အဖြေ မရှိပါ</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} ပေါ်ရှိ မေးခွန်းကို မည်သူမျှ မဖြေခဲ့ပါ။</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>မရသေးပါ</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} က ဤ PC ကို ခုနကပင် ခွင့်မပြုခဲ့ပါ။</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} က ဤ PC ထံမှ တောင်းဆိုမှုအသစ်ကို လက်မခံသေးပါ။</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>အဝေးမှ ကစားခြင်းကို ခဏရပ်ထားသည်</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>{0} ပြန်လည် အသုံးပြုနိုင်မည်။</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>စက်ပစ္စည်း လေးခု ကြည့်ရှုနေသည်</value></data>

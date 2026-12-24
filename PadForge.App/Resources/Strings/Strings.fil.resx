@@ -1472,7 +1472,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Bauer stereophonic-to-binaural crossfeed para sa output ng headphone.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Purong C# na Opus encoder na nagpapatakbo ng audio ng speaker ng DualSense sa Bluetooth. Ni Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder at decoder para sa audio ng DualSense sa Bluetooth at para sa tunog ng Remote Play. Ni Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Mga sanggunian sa Crosshair at Magnifier</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Ang Krus at ang tuldok nito mula sa CSGOCrosshair ni Skarbo (walang nai-publish na lisensya), ang mga istilong Bilog, picture at outlined mula sa Crosshair-Overlay (MIT), at ang Lens at Full Screen zoom ng Magnifier mula sa Windows-classic-samples ng Microsoft (MIT). Dokumentasyon lamang, walang code na kasama.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4289,7 +4289,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Offline na speech recognizer na nakakarinig ng mga parirala ng voice macro. Ni Alpha Cephei. Kasama sa loob ng PadForge ang model.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Cryptography para sa pairing at transport ng Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Pairing at transport ng Remote Link, at encryption ng Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Kasamang Bluetooth profile at PSM filter driver ni nefarius na nagpapakonekta sa DualShock 3 sa shared radio. Ini-install sa loob ng app sa oras ng pairing.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4332,6 +4332,8 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Ang Model Context Protocol server at client sa likod ng koneksyon ng assistant at ng PadForge.exe --mcp, mula sa Model Context Protocol a Series of LF Projects, LLC. Ang mga kontribusyong ginawa bago ito lumipat sa Apache 2.0, at ang code ng mcpdotnet na pinagmulan nito, ay nasa ilalim ng MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions at DependencyInjection.Abstractions, na pinagbabatayan ng MCP C# SDK, mula sa Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Mga reference sa Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kung paano nagpapadala ng larawan at tunog, tumatanggap ng input at kumokonekta ang Remote Play, binasa mula sa Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) at ang nICEr nito (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) at ZeroTier (MPL-2.0). Dokumentasyon lamang, walang code na kasama.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Mga sanggunian sa RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ang mga overlay na ipinapakita sa pamamagitan ng RivaTuner Statistics Server, isinulat sa layout ng RTSSSharedMemory.h ng RivaTuner SDK (walang nai-publish na lisensya) tulad ng pagsulat dito ng CapFrameX (MIT) at RTSSSharedMemoryNET (LGPL-3.0), at tulad ng pagpapatakbo dito ng Handheld Companion at steam-deck-tools (CC BY-NC-SA 4.0). Dokumentasyon lamang, walang code na kasama.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Mga sanggunian sa lumagda ng program</value></data>
@@ -4402,9 +4404,9 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Naidagdag ang remote sa {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Maglagay ng IPv4 address gaya ng 192.168.1.20, na may port pagkatapos ng colon kung hindi ito 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>Nagbabasa ang PadForge ng hanggang 8 remote sa network. Mag-alis ng isa para makapagdagdag ng iba.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Ikonekta ang PlayStation Move o Navigation controller gamit ang USB cable, saka i-click ang I-pair. Isinusulat ng PadForge ang PC na ito sa controller, sine-save ang motion calibration ng Move, at ire-rehistro ito. Kapag tapos na, hugutin ang controller at pindutin ang PS button nito para kumonekta sa Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Ikonekta ang PlayStation Move o Navigation controller gamit ang USB cable, saka i-click ang I-pair. Isinusulat ng PadForge ang PC na ito sa controller, sine-save ang motion calibration ng Move, at ire-rehistro ito. Habang tumatakbo ito, madidiskonekta nang ilang segundo ang mga Bluetooth device, at maaaring sandaling huminto ang tunog. Kapag tapos na, hugutin ang controller at pindutin ang PS button nito para kumonekta sa Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Walang nakitang PlayStation Move o Navigation controller sa USB. Ikonekta ito gamit ang USB cable at subukan ulit.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ikonekta ang DualShock 3 gamit ang USB cable, saka i-click ang I-pair. Isinusulat ng PadForge ang PC na ito sa controller at ire-rehistro ito. Kapag tapos na, hugutin ang controller at pindutin ang PS button para kumonekta sa Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ikonekta ang DualShock 3 gamit ang USB cable, saka i-click ang I-pair. Isinusulat ng PadForge ang PC na ito sa controller at ire-rehistro ito. Habang tumatakbo ito, madidiskonekta nang ilang segundo ang mga Bluetooth device, at maaaring sandaling huminto ang tunog. Kapag tapos na, hugutin ang controller at pindutin ang PS button para kumonekta sa Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Sine-set up ang controller. Panatilihin itong nakakonekta sa USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Handa na. Hugutin ang controller at pindutin ang PS button. Lalabas ito sa iyong listahan ng device.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Walang nakitang DualShock 3 sa USB. Ikonekta ito gamit ang USB cable at subukan ulit.</value></data>
@@ -4415,6 +4417,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Hindi nakumpleto ang pairing. Ipinapakita sa itaas ang hakbang na nabigo.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Hindi ma-reload ng Windows ang Bluetooth driver nito, dahil may tinanggal na Bluetooth device na nakabukas pa rin sa: {0}. I-quit o i-restart ang bawat isa, at subukan ulit.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Hindi ma-reload ng Windows ang Bluetooth driver nito, dahil may program na nakabukas pa rin ang isang tinanggal na Bluetooth device. I-quit ang mga program na nagpapatugtog ng tunog o gumagamit ng Bluetooth, at subukan ulit.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Hindi ni-restart ng Windows ang Bluetooth, kaya hindi pa tapos ang pairing. Isara ang iba pang program na gumagamit ng Bluetooth, saka i-click muli ang I-pair.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Isara</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Mga NFC Tag</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>I-tap ang tag sa reader at pangalanan ito. Magiging button ito na maaari mong i-map.</value></data>
@@ -6344,6 +6347,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Lightbar ng {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Magpatakbo ng Program</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Saklaw ng {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>I-block ang {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Na-import na profile</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Na-import na macro</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Preset {0}</value></data>
@@ -6987,7 +6991,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Walang Sagot</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Walang sumagot sa tanong sa {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Hindi Pa Puwede</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Hindi pinayagan ng {0} ang PC na ito kani-kanina lang.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Hindi pa tumatanggap ang {0} ng bagong request mula sa PC na ito.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Naka-pause ang Remote Play</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Babalik ito {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Apat na Device ang Nanonood</value></data>

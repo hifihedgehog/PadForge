@@ -115,9 +115,7 @@ namespace PadForge.Tests
 
             // The auto-bind judges and binds THIS instance's pad.
             Assert.Contains("IsUsbPadNeedingWinUsb(", src, System.StringComparison.Ordinal);
-            Assert.Contains("_log, default, PidHwToken, Tag);",
-                src, System.StringComparison.Ordinal);
-            Assert.Contains("_log, default, PidHwToken, Tag);",
+            Assert.Contains("_log, default, PidHwToken, Tag, automatic: true);",
                 src, System.StringComparison.Ordinal);
         }
 

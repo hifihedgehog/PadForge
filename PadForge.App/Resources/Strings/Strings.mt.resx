@@ -1472,7 +1472,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Crossfeed stereofoniku għal binawrali ta' Bauer għall-output tal-headphones.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder Opus f'C# pur li jmexxi l-awdjo tal-ispeaker tad-DualSense permezz ta' Bluetooth. Ta' Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder u decoder Opus għall-awdjo tad-DualSense permezz ta' Bluetooth u għall-ħoss tar-Remote Play. Ta' Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Referenzi tal-mira u tat-tkabbir</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Is-Salib u n-nuqqta tiegħu minn CSGOCrosshair ta' Skarbo (l-ebda liċenzja ppubblikata), l-istili Ċirku, stampa u kontorn minn Crosshair-Overlay (MIT), u l-Lenti u ż-zoom tal-iskrin sħiħ tat-tkabbir minn Windows-classic-samples ta' Microsoft (MIT). Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4438,7 +4438,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Rikonoxxitur tad-diskors offline li jisma' l-frażijiet tal-makros bil-vuċi. Minn Alpha Cephei. Il-mudell jiġi inkluż ġewwa PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kriptografija għall-ippearjar u t-trasport tar-Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>L-ippearjar u t-trasport tar-Remote Link, u l-kriptaġġ tar-Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Drivers tal-profil Bluetooth u tal-filtru PSM inklużi, minn nefarius, li jħallu DualShock 3 jikkonnettja permezz tar-radju kondiviż. Jiġu installati mill-app waqt l-ippearjar.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4481,6 +4481,8 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Is-server u l-klijent tal-Model Context Protocol wara l-konnessjoni tal-assistenti u PadForge.exe --mcp, minn Model Context Protocol a Series of LF Projects, LLC. Il-kontribuzzjonijiet magħmula qabel ma għadda għal Apache 2.0, u l-kodiċi ta' mcpdotnet li minnu rtabba, huma taħt MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions u DependencyInjection.Abstractions, li fuqhom hu mibni l-MCP C# SDK, minn Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referenzi tar-Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kif ir-Remote Play jibgħat l-istampa u l-ħoss, jirċievi l-input u jikkonnettja, moqri minn Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) u n-nICEr tiegħu (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) u ZeroTier (MPL-2.0). Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referenzi ta' RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>L-overlays murija permezz ta' RivaTuner Statistics Server, miktuba fl-istruttura ta' RTSSSharedMemory.h tar-RivaTuner SDK (l-ebda liċenzja ppubblikata) kif jiktbuha CapFrameX (MIT) u RTSSSharedMemoryNET (LGPL-3.0), u kif jużawha Handheld Companion u steam-deck-tools (CC BY-NC-SA 4.0). Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referenzi tas-sinjaturi tal-programmi</value></data>
@@ -4551,9 +4553,9 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Żdied it-telekomand f'{0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Daħħal indirizz IPv4 bħal 192.168.1.20, bil-port wara żewġ punti meta ma jkunx 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge jaqra sa 8 telekomandi fuq in-netwerk. Neħħi wieħed biex iżżid ieħor.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Qabbad il-kontrollur PlayStation Move jew Navigation b'kejbil USB, imbagħad ikklikkja Ippeara. PadForge jikteb dan il-PC fil-kontrollur, isalva l-kalibrazzjoni tal-moviment tal-Move, u jirreġistrah. Meta jispiċċa, skonnettja l-kejbil tal-kontrollur u agħfas il-buttuna PS tiegħu biex jikkonnettja permezz ta' Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Qabbad il-kontrollur PlayStation Move jew Navigation b'kejbil USB, imbagħad ikklikkja Ippeara. PadForge jikteb dan il-PC fil-kontrollur, isalva l-kalibrazzjoni tal-moviment tal-Move, u jirreġistrah. Waqt li dan ikun għaddej, l-apparati Bluetooth jiskonnettjaw għal ftit sekondi, u l-ħoss jista' jieqaf għal mument. Meta jispiċċa, skonnettja l-kejbil tal-kontrollur u agħfas il-buttuna PS tiegħu biex jikkonnettja permezz ta' Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Ma nstab l-ebda kontrollur PlayStation Move jew Navigation fuq USB. Qabbdu b'kejbil USB u erġa' pprova.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Qabbad id-DualShock 3 b'kejbil USB, imbagħad ikklikkja Ippeara. PadForge jikteb dan il-PC fil-kontrollur u jirreġistrah. Meta jispiċċa, skonnettja l-kejbil tal-kontrollur u agħfas il-buttuna PS biex jikkonnettja permezz ta' Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Qabbad id-DualShock 3 b'kejbil USB, imbagħad ikklikkja Ippeara. PadForge jikteb dan il-PC fil-kontrollur u jirreġistrah. Waqt li dan ikun għaddej, l-apparati Bluetooth jiskonnettjaw għal ftit sekondi, u l-ħoss jista' jieqaf għal mument. Meta jispiċċa, skonnettja l-kejbil tal-kontrollur u agħfas il-buttuna PS biex jikkonnettja permezz ta' Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Qed jissettja l-kontrollur. Żommu konness bil-USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Lest. Skonnettja l-kejbil tal-kontrollur u agħfas il-buttuna PS. Se jidher fil-lista tal-apparati tiegħek.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Ma nstab l-ebda DualShock 3 fuq USB. Qabbdu b'kejbil USB u erġa' pprova.</value></data>
@@ -4564,6 +4566,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>L-ippearjar ma tlestiex. Il-pass li falla jidher hawn fuq.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ma setax jerġa' jgħabbi d-driver Bluetooth tiegħu, għax apparat Bluetooth li tneħħa għadu miftuħ minn: {0}. Agħlaq jew erġa' ibda kull wieħed, imbagħad erġa' pprova.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ma setax jerġa' jgħabbi d-driver Bluetooth tiegħu, għax programm għadu jżomm miftuħ apparat Bluetooth li tneħħa. Agħlaq il-programmi li jdoqqu ħoss jew jużaw il-Bluetooth, imbagħad erġa' pprova.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ma reġax beda l-Bluetooth, għalhekk l-ippearjar ma tlestiex. Agħlaq programmi oħra li jużaw il-Bluetooth, imbagħad erġa' kklikkja Ippeara.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Agħlaq</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tikketti NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Poġġi tikketta fuq il-qarrej u semmiha. Issir buttuna li tista' timmappja.</value></data>
@@ -6469,6 +6472,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Lightbar {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Ibda programm</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Firxa ta' {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Imblokka {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Profil importat</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Makro importat</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Preset {0}</value></data>
@@ -7113,7 +7117,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>L-ebda tweġiba</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ħadd ma wieġeb il-mistoqsija fuq {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Għadu mhux il-waqt</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ma ppermettiex lil dan il-PC ftit ilu.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} għadu ma jaċċettax talba ġdida minn dan il-PC.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play jinsab fi pawża</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Jerġa' lura {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Erba' apparati qed jaraw</value></data>

@@ -139,6 +139,10 @@
                         <ListBox.ItemContainerStyle>
                             <Style TargetType="ListBoxItem">
                                 <Setter Property="Padding" Value="0,1"/>
+                                <!-- The template uses neither. WPF's own style would take them
+                                     from the list, and a row that has left it logs two errors. -->
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="VerticalContentAlignment" Value="Center"/>
                                 <Setter Property="Margin" Value="0"/>
                                 <Setter Property="MinHeight" Value="0"/>
                                 <Setter Property="Template">

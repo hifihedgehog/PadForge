@@ -1468,7 +1468,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Crossfeed ya Bauer ya stereophonic-hadi-binaural kwa towe la vipokea sauti vya kichwani.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Kisimbaji cha Opus cha C# safi kinachoendesha sauti ya spika ya DualSense kupitia Bluetooth. Na Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Kisimbaji na kisimbuaji cha Opus kwa sauti ya DualSense kupitia Bluetooth na kwa sauti ya Remote Play. Na Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Marejeo ya shabaha na kikuza</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Msalaba na nukta yake kutoka CSGOCrosshair ya Skarbo (hakuna leseni iliyochapishwa), mitindo ya duara, picha na mchoro wa mstari kutoka Crosshair-Overlay (MIT), na Lenzi ya kikuza pamoja na ukuzaji wa skrini nzima kutoka Windows-classic-samples ya Microsoft (MIT). Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4462,7 +4462,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Kitambua usemi cha nje ya mtandao kinachosikia misemo ya makro za sauti. Na Alpha Cephei. Modeli imejumuishwa ndani ya PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kriptografia kwa uoanishaji na usafirishaji wa Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Uoanishaji na usafirishaji wa Remote Link, na usimbaji fiche wa Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Viendeshi vilivyojumuishwa vya wasifu wa Bluetooth na kichujio cha PSM vya nefarius vinavyoruhusu DualShock 3 kuunganishwa kupitia redio ya pamoja. Husakinishwa ndani ya programu wakati wa kuoanisha.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4505,6 +4505,8 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Seva na mteja wa Model Context Protocol nyuma ya muunganisho wa msaidizi na PadForge.exe --mcp, na Model Context Protocol a Series of LF Projects, LLC. Michango iliyotolewa kabla ya kuhamia Apache 2.0, na msimbo wa mcpdotnet ulioutoa, iko chini ya MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, ambazo MCP C# SDK imejengwa juu yake, na Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Rejeo za Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Jinsi Remote Play inavyotuma picha na sauti, inavyopokea ingizo na inavyounganisha, ilisomwa kutoka Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) na nICEr yake (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) na ZeroTier (MPL-2.0). Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Marejeo ya RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Viwekeleo vinavyoonyeshwa kupitia RivaTuner Statistics Server, vilivyoandikwa katika muundo wa RTSSSharedMemory.h ya RivaTuner SDK (hakuna leseni iliyochapishwa) kama CapFrameX (MIT) na RTSSSharedMemoryNET (LGPL-3.0) wanavyoviandika, na kama Handheld Companion na steam-deck-tools (CC BY-NC-SA 4.0) wanavyoviendesha. Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Marejeo ya watia saini wa programu</value></data>
@@ -4575,9 +4577,9 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Kidhibiti cha mbali kwenye {0} kimeongezwa.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Weka anwani ya IPv4 kama 192.168.1.20, na mlango baada ya nukta pacha usipokuwa 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge husoma hadi vidhibiti 8 vya mbali kupitia mtandao. Ondoa kimoja ili kuongeza kingine.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Unganisha kidhibiti cha PlayStation Move au Navigation kwa kebo ya USB, kisha bofya Oanisha. PadForge huandika PC hii ndani ya kidhibiti, huhifadhi usawazishaji wa mwendo wa Move, na kukisajili. Ikimaliza, chomoa kidhibiti na ubonyeze kitufe chake cha PS ili kuunganisha kupitia Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Unganisha kidhibiti cha PlayStation Move au Navigation kwa kebo ya USB, kisha bofya Oanisha. PadForge huandika PC hii ndani ya kidhibiti, huhifadhi usawazishaji wa mwendo wa Move, na kukisajili. Wakati kuoanisha kunaendelea, vifaa vya Bluetooth hukatika kwa sekunde chache, na sauti inaweza kusimama kwa muda mfupi. Ikimaliza, chomoa kidhibiti na ubonyeze kitufe chake cha PS ili kuunganisha kupitia Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Hakuna kidhibiti cha PlayStation Move au Navigation kilichopatikana kwenye USB. Kiunganishe kwa kebo ya USB na ujaribu tena.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Unganisha DualShock 3 kwa kebo ya USB, kisha bofya Oanisha. PadForge huandika PC hii ndani ya kidhibiti na kukisajili. Ikimaliza, chomoa kidhibiti na ubonyeze kitufe cha PS ili kuunganisha kupitia Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Unganisha DualShock 3 kwa kebo ya USB, kisha bofya Oanisha. PadForge huandika PC hii ndani ya kidhibiti na kukisajili. Wakati kuoanisha kunaendelea, vifaa vya Bluetooth hukatika kwa sekunde chache, na sauti inaweza kusimama kwa muda mfupi. Ikimaliza, chomoa kidhibiti na ubonyeze kitufe cha PS ili kuunganisha kupitia Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Inaweka kidhibiti. Kiache kimeunganishwa kwa USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Tayari. Chomoa kidhibiti na ubonyeze kitufe cha PS. Kitaonekana kwenye orodha ya vifaa vyako.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Hakuna DualShock 3 iliyopatikana kwenye USB. Iunganishe kwa kebo ya USB na ujaribu tena.</value></data>
@@ -4588,6 +4590,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Kuoanisha hakukukamilika. Hatua iliyoshindwa inaonyeshwa hapo juu.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows haikuweza kupakia upya kiendeshi cha Bluetooth, kwa sababu kifaa cha Bluetooth kilichoondolewa bado kimeshikiliwa wazi na: {0}. Funga au anzisha upya kila kimoja, kisha ujaribu tena.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows haikuweza kupakia upya kiendeshi cha Bluetooth, kwa sababu programu bado imeshikilia wazi kifaa cha Bluetooth kilichoondolewa. Funga programu zinazocheza sauti au kutumia Bluetooth, kisha ujaribu tena.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows haikuanzisha upya Bluetooth, kwa hivyo kuoanisha hakujakamilika. Funga programu nyingine zinazotumia Bluetooth, kisha ubofye Oanisha tena.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Funga</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tagi za NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Gusa tagi kwenye kisomaji na uipe jina. Inakuwa kitufe unachoweza kuwekea ramani.</value></data>
@@ -6501,6 +6504,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Lightbar ya {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Zindua Programu</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Masafa ya {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Zuia {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Wasifu uliouletwa</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Makro iliyoletwa</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Mpangilio Awali {0}</value></data>
@@ -7145,7 +7149,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Hakuna Jibu</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Hakuna aliyejibu swali kwenye {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Bado</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} haikuruhusu PC hii muda mfupi uliopita.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} bado haipokei ombi jipya kutoka PC hii.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play Imesitishwa</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Itarudi {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Vifaa Vinne Vinatazama</value></data>

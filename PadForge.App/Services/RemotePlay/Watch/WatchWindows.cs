@@ -22,6 +22,7 @@ namespace PadForge.Services.RemotePlay.Watch
         {
             if (_open.TryGetValue(fingerprint, out var window))
             {
+                window.Session.Rename(name);
                 if (window.WindowState == WindowState.Minimized) SystemCommands.RestoreWindow(window);
                 window.Activate();
                 return;
@@ -37,6 +38,12 @@ namespace PadForge.Services.RemotePlay.Watch
                 Keep();
             };
             window.Open(Application.Current?.MainWindow, pc.Place);
+        }
+
+        /// <summary>The user gave a paired PC another name.</summary>
+        internal void Rename(string fingerprint, string name)
+        {
+            if (_open.TryGetValue(fingerprint, out var window)) window.Session.Rename(name);
         }
 
         /// <summary>PadForge closes, and with it every picture.</summary>

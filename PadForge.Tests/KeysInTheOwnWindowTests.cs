@@ -365,6 +365,47 @@ namespace PadForge.Tests
             Assert.Equal(1, _asks);
         }
 
+        /// <summary>The capture ends while Windows is still being told that it
+        /// began. The keyboards are read again after it.</summary>
+        [Fact]
+        public void AnEndInTheMiddleOfAChange_IsNotLost()
+        {
+            var register = RawInputListener.RegisterSeam;
+            RawInputListener.RegisterSeam = (page, usage, flags, window) =>
+            {
+                if (flags == Remove) InputHookManager.Capture.End(_other, WatchCaptureEnd.Asked);
+                return register(page, usage, flags, window);
+            };
+            InputHookManager.Capture.Start(_other, () => true);
+            Pump();
+            Pump();
+            Assert.Equal([(Keyboards, Remove, IntPtr.Zero), (Keyboards, InputSink, Window)], _changes);
+            Assert.True(RawInputListener.KeyboardRegisteredForTest);
+            Assert.Equal(0, _asks);
+        }
+
+        /// <summary>The same for the mice, which nothing here reads: they are
+        /// not listened to after it.</summary>
+        [Fact]
+        public void AnEndInTheMiddleOfAChange_LetsTheMiceGo()
+        {
+            RawInputListener.SetMouseStateForTest(listening: false, registered: false);
+            var register = RawInputListener.RegisterSeam;
+            RawInputListener.RegisterSeam = (page, usage, flags, window) =>
+            {
+                if (flags == InputSink) InputHookManager.Capture.End(_other, WatchCaptureEnd.Asked);
+                return register(page, usage, flags, window);
+            };
+            InputHookManager.Capture.Start(_other, () => true);
+            _asks = 0;
+            RawInputListener.ApplyMouseListening(Window);
+            Assert.True(RawInputListener.MouseRegisteredForTest);
+            Assert.Equal(1, _asks);
+            RawInputListener.ApplyMouseListening(Window);
+            Assert.False(RawInputListener.MouseRegisteredForTest);
+            Assert.Equal(1, _asks);
+        }
+
         /// <summary>A key that is held in PadForge's window when the capture
         /// begins is this PC's until it is up. The other PC hears nothing of
         /// it.</summary>

@@ -76,6 +76,7 @@ namespace PadForge.Services
             bool SetRadioOn(bool on, Action<string> log);
             void RestartOffRadio(Action<string> log);
             bool RadioIsOn(int timeoutMs);
+            void CheckEnumerator(Action<string> log);
             void RemoveBthPs3Package(Ds3DriverInstaller.DriverPackage package, Action<string> log);
             bool DeleteService(string name, Action<string> log);
             bool DeleteDriverFile(string path, Action<string> log);
@@ -248,8 +249,11 @@ namespace PadForge.Services
                 if (radioWasOn)
                 {
                     steps.SetRadioOn(true, Log);
-                    if (!steps.RadioIsOn(20000))
-                        radioItem = new Item(ItemKind.Radio, "Bluetooth", ItemOutcome.Failed, Strings.Instance.BthPS3Uninstall_RadioOff);
+                    // The restart above ran with the radio off, where its own
+                    // check can miss a Bluetooth enumerator that did not load
+                    // again, so the enumerator is checked with the radio on.
+                    if (steps.RadioIsOn(20000)) steps.CheckEnumerator(Log);
+                    else radioItem = new Item(ItemKind.Radio, "Bluetooth", ItemOutcome.Failed, Strings.Instance.BthPS3Uninstall_RadioOff);
                 }
             }
             foreach (var item in go.Where(i => i.Kind == ItemKind.Service))
@@ -351,6 +355,7 @@ namespace PadForge.Services
             public bool SetRadioOn(bool on, Action<string> log) => Ds3DriverInstaller.SetRadioOn(on, log);
             public void RestartOffRadio(Action<string> log) => Ds3DriverInstaller.RestartOffRadio(log);
             public bool RadioIsOn(int timeoutMs) => Ds3DriverInstaller.WaitForBluetoothRadio(timeoutMs);
+            public void CheckEnumerator(Action<string> log) => Ds3DriverInstaller.CheckEnumeratorOnArrivedRadio(log);
             public void RemoveBthPs3Package(Ds3DriverInstaller.DriverPackage package, Action<string> log) => Ds3DriverInstaller.RemoveBthPs3Package(package, log);
             public bool DeleteService(string name, Action<string> log) => Ds3DriverInstaller.DeleteDriverService(name, log);
             public bool DeleteDriverFile(string path, Action<string> log) => Ds3DriverInstaller.DeleteDriverFile(path, log);

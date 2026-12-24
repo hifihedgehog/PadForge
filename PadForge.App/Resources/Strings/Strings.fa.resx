@@ -1573,7 +1573,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>کراس‌فید استریوفونیک به باینورال Bauer برای خروجی هدفون.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>رمزگذار Opus نوشته‌شده با C# خالص که صدای بلندگوی DualSense را از طریق بلوتوث می‌فرستد. اثر Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>رمزگذار و رمزگشای Opus برای صدای DualSense از طریق بلوتوث و برای صدای بازی از راه دور. اثر Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>مراجع نشانه‌گیر و ذره‌بین</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>ضربدر و نقطه آن از CSGOCrosshair اثر Skarbo (بدون مجوز منتشرشده)، سبک‌های دایره، تصویر و توخالی از Crosshair-Overlay (MIT)، و عدسی و بزرگ‌نمایی تمام‌صفحه ذره‌بین از Windows-classic-samples اثر Microsoft (MIT). فقط مستندات، هیچ کدی عرضه نمی‌شود.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>تشخیص‌دهنده آفلاین گفتار که عبارت‌های ماکروی صوتی را می‌شنود. اثر Alpha Cephei. مدل آن درون PadForge عرضه می‌شود.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>رمزنگاری برای جفت‌سازی و انتقال پیوند از راه دور (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>جفت‌سازی و انتقال پیوند از راه دور، و رمزنگاری بازی از راه دور.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>درایورهای همراه پروفایل بلوتوث و فیلتر PSM اثر nefarius که به DualShock 3 امکان می‌دهند از طریق رادیوی مشترک وصل شود. هنگام جفت‌سازی از درون برنامه نصب می‌شوند.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="About_McpSdkDesc" xml:space="preserve"><value>سرور و کلاینت Model Context Protocol پشت اتصال دستیار و PadForge.exe --mcp، از Model Context Protocol a Series of LF Projects, LLC. مشارکت‌های پیش از انتقال آن به Apache 2.0 و کد mcpdotnet که از آن پدید آمده، تحت MIT هستند.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions، Logging.Abstractions و DependencyInjection.Abstractions که MCP C# SDK بر آن‌ها ساخته شده، از Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>مراجع بازی از راه دور</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>روشی که بازی از راه دور تصویر و صدا را می‌فرستد، ورودی را دریافت می‌کند و متصل می‌شود، خوانده‌شده از Android (Apache-2.0)، BoringSSL (Apache-2.0)، Chromium (BSD-3-Clause)، displayrecorder (MIT)، FFmpeg (LGPL-2.1-or-later)، Firefox (MPL-2.0) و nICEr آن (BSD-3-Clause)، libdatachannel (MPL-2.0)، libinput (MIT)، libjuice (MPL-2.0)، libpeer (MIT)، libsrtp (BSD-3-Clause)، libwebrtc (BSD-3-Clause)، Moonlight (GPL-3.0)، noVNC (MPL-2.0)، OBS Studio (GPL-2.0-or-later)، Pion Interceptor (MIT)، QEMU (GPL-2.0)، Selkies (MPL-2.0)، SharpSRTP (MIT)، spice-gtk (LGPL-2.1-or-later)، Sunshine (GPL-3.0) و ZeroTier (MPL-2.0). فقط مستندات، هیچ کدی عرضه نمی‌شود.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>مراجع RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>پوشش‌هایی که از طریق RivaTuner Statistics Server نمایش داده می‌شوند، با چیدمان فایل RTSSSharedMemory.h از RivaTuner SDK (بدون مجوز منتشرشده) نوشته شده‌اند، همان‌طور که CapFrameX (MIT) و RTSSSharedMemoryNET (LGPL-3.0) آن را می‌نویسند و همان‌طور که Handheld Companion و steam-deck-tools (CC BY-NC-SA 4.0) آن را به کار می‌برند. فقط مستندات، هیچ کدی عرضه نمی‌شود.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>مراجع امضاکننده برنامه</value></data>
@@ -4700,9 +4702,9 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>ریموت با نشانی {0} اضافه شد.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>یک نشانی IPv4 مانند 192.168.1.20 وارد کنید و اگر پورت 40007 نیست، آن را پس از دونقطه بنویسید.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge حداکثر 8 ریموت را از طریق شبکه می‌خواند. برای افزودن ریموت دیگر، یکی را بردارید.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>کنترلر PlayStation Move یا Navigation را با کابل USB وصل کنید و سپس روی «جفت کردن» کلیک کنید. PadForge این رایانه را در کنترلر می‌نویسد، کالیبراسیون حرکتی Move را ذخیره و آن را ثبت می‌کند. پس از پایان، کنترلر را جدا کنید و دکمه PS آن را فشار دهید تا از طریق بلوتوث وصل شود.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>کنترلر PlayStation Move یا Navigation را با کابل USB وصل کنید و سپس روی «جفت کردن» کلیک کنید. PadForge این رایانه را در کنترلر می‌نویسد، کالیبراسیون حرکتی Move را ذخیره و آن را ثبت می‌کند. در حین انجام این کار، دستگاه‌های بلوتوث برای چند ثانیه قطع می‌شوند و ممکن است صدا لحظه‌ای متوقف شود. پس از پایان، کنترلر را جدا کنید و دکمه PS آن را فشار دهید تا از طریق بلوتوث وصل شود.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>هیچ کنترلر PlayStation Move یا Navigation روی USB پیدا نشد. آن را با کابل USB وصل کنید و دوباره امتحان کنید.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 را با کابل USB وصل کنید و سپس روی «جفت کردن» کلیک کنید. PadForge این رایانه را در کنترلر می‌نویسد و آن را ثبت می‌کند. پس از پایان، کنترلر را جدا کنید و دکمه PS را فشار دهید تا از طریق بلوتوث وصل شود.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 را با کابل USB وصل کنید و سپس روی «جفت کردن» کلیک کنید. PadForge این رایانه را در کنترلر می‌نویسد و آن را ثبت می‌کند. در حین انجام این کار، دستگاه‌های بلوتوث برای چند ثانیه قطع می‌شوند و ممکن است صدا لحظه‌ای متوقف شود. پس از پایان، کنترلر را جدا کنید و دکمه PS را فشار دهید تا از طریق بلوتوث وصل شود.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>در حال راه‌اندازی کنترلر. آن را با USB متصل نگه دارید.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>آماده است. کنترلر را جدا کنید و دکمه PS را فشار دهید. در فهرست دستگاه‌های شما نمایش داده خواهد شد.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>هیچ DualShock 3 روی USB پیدا نشد. آن را با کابل USB وصل کنید و دوباره امتحان کنید.</value></data>
@@ -4713,6 +4715,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>جفت‌سازی کامل نشد. مرحله ناموفق در بالا نشان داده شده است.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows نتوانست درایور بلوتوث خود را دوباره بارگذاری کند، چون یک دستگاه بلوتوث حذف‌شده هنوز توسط این موارد باز نگه داشته شده است: {0}. هر کدام را ببندید یا دوباره راه‌اندازی کنید و دوباره امتحان کنید.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows نتوانست درایور بلوتوث خود را دوباره بارگذاری کند، چون یک برنامه هنوز یک دستگاه بلوتوث حذف‌شده را باز نگه داشته است. برنامه‌هایی را که صدا پخش می‌کنند یا از بلوتوث استفاده می‌کنند ببندید و دوباره امتحان کنید.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows بلوتوث را دوباره راه‌اندازی نکرد، بنابراین جفت‌سازی تمام نشده است. برنامه‌های دیگری را که از بلوتوث استفاده می‌کنند ببندید و سپس دوباره روی «جفت کردن» کلیک کنید.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>بستن</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>تگ‌های NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>یک تگ را روی خواننده بزنید و نامی به آن بدهید. به دکمه‌ای تبدیل می‌شود که می‌توانید نگاشت کنید.</value></data>
@@ -6519,6 +6522,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>نوار نوری {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>اجرای برنامه</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>برد {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>مسدود کردن {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>پروفایل واردشده</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>ماکروی واردشده</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>پیش‌تنظیم {0}</value></data>
@@ -7285,7 +7289,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>پاسخی نیامد</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>کسی به پیام روی {0} پاسخ نداد.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>هنوز نه</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} لحظه‌ای پیش به این رایانه اجازه نداد.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} فعلاً درخواست تازه‌ای از این رایانه نمی‌پذیرد.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>بازی از راه دور مکث شده است</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>{0} برمی‌گردد.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>چهار دستگاه در حال تماشا هستند</value></data>

@@ -39,7 +39,6 @@ namespace PadForge.Services.RemotePlay.Picture
         private readonly Queue<long> _failures = new();
         private bool _runs, _over, _awake;
         private long _change;
-        private int _opens;
 
         /// <summary>The display's Windows name. Empty is the main
         /// display.</summary>
@@ -66,7 +65,6 @@ namespace PadForge.Services.RemotePlay.Picture
         private void Run()
         {
             DisplayPictures pictures = null;
-            Hurry(true);
             while (true)
             {
                 try
@@ -87,7 +85,6 @@ namespace PadForge.Services.RemotePlay.Picture
             }
             pictures.Dispose();
             KeepAwake(false);
-            Hurry(false);
             _wait.Dispose();
         }
 
@@ -134,9 +131,9 @@ namespace PadForge.Services.RemotePlay.Picture
                     wait = Math.Min(wait, (int)Math.Max(0, (need - now + MediaClock.Millisecond - 1) / MediaClock.Millisecond));
             }
             if (pictures.Look(wait)) _change++;
-            if (_opens != pictures.Opens)
+            if (pictures.Opened)
             {
-                _opens = pictures.Opens;
+                pictures.Opened = false;
                 foreach (var viewer in _now) viewer.DisplaysChanged?.Invoke();
                 if (pictures.Bare != 0 && MediaClock.Now - pictures.Bare > BareLife) GiveUp(RemotePlayEnd.NoScreen);
             }
@@ -177,12 +174,14 @@ namespace PadForge.Services.RemotePlay.Picture
         /// for one that is off. Windows 10 can put the PC to sleep all the
         /// same, so the PC is held awake too (Chromium,
         /// power_save_blocker_win.cc). The second part counts for this thread
-        /// and ends with it.</summary>
+        /// and ends with it. Meanwhile the card puts this program's work first
+        /// (<see cref="Hurry"/>).</summary>
         private void KeepAwake(bool on)
         {
             const uint Continuous = 0x80000000, SystemRequired = 1, DisplayRequired = 2;
             if (on == _awake) return;
             _awake = on;
+            Hurry(on);
             SetThreadExecutionState(on ? Continuous | SystemRequired | DisplayRequired : Continuous);
             if (on) InputHookManager.WakeDisplay();
         }

@@ -1528,7 +1528,7 @@ namespace PadForge.Common.Input.Peripherals
             }
 
             // The lit regions the device names, where its family has the
-            // list (OpenRGB RazerController.cpp:1197-1271).
+            // list (OpenRGB RazerController.cpp:1197-1271 at c6fc8016).
             unit.Leds = row.Leds;
             if (row.Family == RazerFamily.Extended && row.Probe == RazerProbe.RegionList)
             {

@@ -775,6 +775,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Niphaị 25:26</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder na decoder Opus maka ọdịyo DualSense site na Bluetooth nakwa maka ụda Egwuregwu dị anya. Nke Logan Stromberg mere.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -2506,7 +2507,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Ihe na-amata okwu na-anọghị n'ịntanetị nke na-anụ okwu macro olu. Nke Alpha Cephei mere. Model ahụ dị n'ime PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Cryptography maka njikọ na transport nke Njikọ dị anya (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Njikọ na transport nke Njikọ dị anya, na encryption nke Egwuregwu dị anya.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Draịva Bluetooth profile na PSM filter nke nefarius, nke e tinyere n'ime, na-enye DualShock 3 ohere ijikọ site na redio a na-ekerịta. A na-etinye ya n'ime ngwa mgbe a na-ejikọ.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -2581,9 +2582,9 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Etinyere remote dị na {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Tinye adreesị IPv4 dị ka 192.168.1.20, ya na port ahụ mgbe colon gasịrị mgbe ọ abụghị 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge na-agụ ihe ruru remote 8 site na netwọk. Wepụ otu iji tinye ọzọ.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Jiri eriri USB jikọọ PlayStation Move ma ọ bụ Navigation controller, wee pịa Jikọọ. PadForge na-ede PC a n'ime controller ahụ, na-echekwa calibration motion nke Move, ma debanye ya aha. Mgbe ọ gwụchara, wepụ eriri na controller ahụ ma pịa bọtịn PS ya iji jikọọ site na Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Jiri eriri USB jikọọ PlayStation Move ma ọ bụ Navigation controller, wee pịa Jikọọ. PadForge na-ede PC a n'ime controller ahụ, na-echekwa calibration motion nke Move, ma debanye ya aha. Mgbe ọ na-arụ ọrụ, ngwaọrụ Bluetooth na-akwụsị njikọ ruo sekọnd ole na ole, ụda nwekwara ike ịkwụsị nwa oge. Mgbe ọ gwụchara, wepụ eriri na controller ahụ ma pịa bọtịn PS ya iji jikọọ site na Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Achọtaghị PlayStation Move ma ọ bụ Navigation controller na USB. Kwụnye ya site na eriri USB ma nwaa ọzọ.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Jiri eriri USB jikọọ DualShock 3, wee pịa Jikọọ. PadForge na-ede PC a n'ime controller ahụ ma debanye ya aha. Mgbe ọ gwụchara, wepụ eriri na controller ahụ ma pịa bọtịn PS iji jikọọ site na Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Jiri eriri USB jikọọ DualShock 3, wee pịa Jikọọ. PadForge na-ede PC a n'ime controller ahụ ma debanye ya aha. Mgbe ọ na-arụ ọrụ, ngwaọrụ Bluetooth na-akwụsị njikọ ruo sekọnd ole na ole, ụda nwekwara ike ịkwụsị nwa oge. Mgbe ọ gwụchara, wepụ eriri na controller ahụ ma pịa bọtịn PS iji jikọọ site na Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Na-edozi controller ahụ. Hapụ ya ka ọ nọrọ na USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Ọ dịla njikere. Wepụ eriri na controller ahụ ma pịa bọtịn PS. Ọ ga-apụta na ndepụta ngwaọrụ gị.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Achọtaghị DualShock 3 na USB. Kwụnye ya site na eriri USB ma nwaa ọzọ.</value></data>
@@ -2594,6 +2595,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Njikọ emechaghị. E gosiri nzọụkwụ dara n'elu.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows enweghị ike itinyeghachi draịva Bluetooth ya, n'ihi na ndị a ka na-ejide otu ngwaọrụ Bluetooth e wepụrụ ka ọ meghee: {0}. Mechie ma ọ bụ malitegharịa nke ọ bụla, wee nwaa ọzọ.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows enweghị ike itinyeghachi draịva Bluetooth ya, n'ihi na otu mmemme ka na-ejide otu ngwaọrụ Bluetooth e wepụrụ ka ọ meghee. Mechie mmemme ndị na-akpọ ụda ma ọ bụ na-eji Bluetooth, wee nwaa ọzọ.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows amalitegharịghị Bluetooth, ya mere njikọ ahụ emechabeghị. Mechie mmemme ndị ọzọ na-eji Bluetooth, wee pịa Jikọọ ọzọ.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Mechie</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Metụ tag aka na reader ma nye ya aha. Ọ ga-aghọ bọtịn ị nwere ike ikenye.</value></data>
@@ -4536,6 +4538,8 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Sava na onye ahịa Model Context Protocol dị n'azụ njikọ assistant na PadForge.exe --mcp, nke Model Context Protocol a Series of LF Projects, LLC mere. Onyinye ndị e mere tupu ọ kwaga Apache 2.0, na koodu mcpdotnet o si na ya too, dị n'okpuru MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, nke e wuru MCP C# SDK na ha, nke Microsoft mere.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ntụaka Egwuregwu dị anya</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Otu Egwuregwu dị anya si eziga onyonyo na ụda, na-anata input ma na-ejikọ, nke a gụtara na Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) na nICEr nke ya (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) na ZeroTier (MPL-2.0). A gụrụ ha dị ka akwụkwọ naanị, enweghị koodu a na-ebu.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ntụaka RivaTuner</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ngwaọrụ kwụsịrị njikọ</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ngwaọrụ jikọrọ</value></data>
@@ -5286,7 +5290,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Enweghị azịza</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ọ dịghị onye zara ajụjụ dị na {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Oge erubeghị</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} jụrụ PC a obere oge gara aga.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} anaghị anabata arịrịọ ọhụrụ site na PC a ugbu a.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Akwụsịtụla Egwuregwu dị anya</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ọ ga-alọghachi {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Ngwaọrụ anọ na-ele</value></data>
@@ -5356,4 +5360,5 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="About_CPythonDesc" xml:space="preserve"><value>Otu esi amalite plugin ma ọ bụ script Python mgbe faịlụ ya akpọghị aha mmemme ọ bụla, site na py launcher. A gụrụ ya dị ka akwụkwọ naanị, enweghị koodu a na-ebu.</value></data>
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ntụaka Flydigi Vader</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Netwọk a enweghị ike ime njikọ kpọmkwem (o yiri hotspot ekwentị ma ọ bụ NAT nke ụlọ ọrụ netwọk). Njikọ ahụ na-esizi na relay gafee, nke na-agbakwunye igbu oge. VPN dịka ZeroTier, ma ọ bụ broadband ụlọ, nwere ike izere nke ahụ.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Gbochie {0}</value></data>
 </root>

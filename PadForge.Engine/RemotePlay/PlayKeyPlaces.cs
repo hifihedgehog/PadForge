@@ -7,9 +7,9 @@ namespace PadForge.Engine.RemotePlay;
 /// PC's keyboard did not have.
 ///
 /// <para>The names and their scan codes are Chromium's
-/// (ui/events/keycodes/dom/dom_code_data.inc). Firefox has names of its own for
-/// the three volume keys. Power, Sleep and WakeUp are left out: whoever presses
-/// one means the device in front of them.</para>
+/// (ui/events/keycodes/dom/dom_code_data.inc). Power, Sleep, WakeUp and the
+/// three volume keys are left out: whoever presses one means the device in front
+/// of them.</para>
 /// </summary>
 internal static class PlayKeyPlaces
 {
@@ -54,8 +54,6 @@ internal static class PlayKeyPlaces
         ["IntlRo"] = 0x73, ["IntlYen"] = 0x7D, ["KanaMode"] = 0x70, ["Convert"] = 0x79, ["NonConvert"] = 0x7B,
         ["Lang1"] = 0x72, ["Lang2"] = 0x71, ["Lang3"] = 0x78, ["Lang4"] = 0x77,
 
-        ["AudioVolumeMute"] = E0 | 0x20, ["AudioVolumeDown"] = E0 | 0x2E, ["AudioVolumeUp"] = E0 | 0x30,
-        ["VolumeMute"] = E0 | 0x20, ["VolumeDown"] = E0 | 0x2E, ["VolumeUp"] = E0 | 0x30,
         ["MediaPlayPause"] = E0 | 0x22, ["MediaStop"] = E0 | 0x24, ["MediaTrackPrevious"] = E0 | 0x10, ["MediaTrackNext"] = E0 | 0x19,
         ["MediaSelect"] = E0 | 0x6D, ["Eject"] = E0 | 0x2C, ["LaunchMail"] = E0 | 0x6C, ["LaunchApp1"] = E0 | 0x6B, ["LaunchApp2"] = E0 | 0x21,
         ["BrowserBack"] = E0 | 0x6A, ["BrowserForward"] = E0 | 0x69, ["BrowserRefresh"] = E0 | 0x67, ["BrowserStop"] = E0 | 0x68,

@@ -1470,7 +1470,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Croesfwydo stereoffonig-i-ddeuglust Bauer ar gyfer allbwn clustffonau.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Amgodiwr Opus C# pur sy'n gyrru sain uchelseinydd DualSense dros Bluetooth. Gan Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Amgodiwr a datgodiwr Opus ar gyfer sain DualSense dros Bluetooth ac ar gyfer sain Chwarae o Bell. Gan Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Cyfeiriadau croeswallt a chwyddwydr</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Y Groes a'i dot o CSGOCrosshair Skarbo (dim trwydded wedi'i chyhoeddi), yr arddulliau Cylch, llun a amlinellwyd o Crosshair-Overlay (MIT), a Lens y chwyddwr a chwyddo sgrin lawn o Windows-classic-samples Microsoft (MIT). Dogfennaeth yn unig, ni ddosberthir cod.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4466,7 +4466,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Adnabyddydd lleferydd all-lein sy'n clywed ymadroddion macro llais. Gan Alpha Cephei. Mae'r model yn dod y tu mewn i PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Cryptograffeg ar gyfer paru a chludo Dolen Bell (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Paru a chludo Dolen Bell, ac amgryptio Chwarae o Bell.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Gyrwyr proffil Bluetooth a hidlydd PSM wedi'u bwndelu gan nefarius sy'n gadael i DualShock 3 gysylltu dros y radio a rennir. Gosodir yn yr ap adeg paru.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4509,6 +4509,8 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Gweinydd a chleient y Model Context Protocol y tu ôl i'r cysylltiad â chynorthwywyr a PadForge.exe --mcp, gan Model Context Protocol a Series of LF Projects, LLC. Mae cyfraniadau a wnaed cyn iddo symud i Apache 2.0, a'r cod mcpdotnet y tyfodd ohono, o dan MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions a DependencyInjection.Abstractions, y mae'r MCP C# SDK wedi'i adeiladu arnynt, gan Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Cyfeiriadau Chwarae o Bell</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sut mae Chwarae o Bell yn anfon y llun a'r sain, yn derbyn mewnbwn ac yn cysylltu, a ddarllenwyd o Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a'i nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) a ZeroTier (MPL-2.0). Dogfennaeth yn unig, ni ddosberthir cod.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Cyfeiriadau RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Y troshaenau a ddangosir drwy RivaTuner Statistics Server, wedi'u hysgrifennu yn nhrefniant RTSSSharedMemory.h o RivaTuner SDK (dim trwydded wedi'i chyhoeddi) fel y mae CapFrameX (MIT) a RTSSSharedMemoryNET (LGPL-3.0) yn ei ysgrifennu, ac fel y mae Handheld Companion a steam-deck-tools (CC BY-NC-SA 4.0) yn ei yrru. Dogfennaeth yn unig, ni ddosberthir cod.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Cyfeiriadau llofnodwyr rhaglenni</value></data>
@@ -4579,9 +4581,9 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Ychwanegwyd y teclyn pell yn {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Rhowch gyfeiriad IPv4 fel 192.168.1.20, gyda'r porth ar ôl colon pan nad yw'n 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>Mae PadForge yn darllen hyd at 8 teclyn pell dros y rhwydwaith. Tynnwch un i ychwanegu un arall.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Cysylltwch y rheolydd PlayStation Move neu Navigation â chebl USB, yna cliciwch Paru. Mae PadForge yn ysgrifennu'r PC hwn i'r rheolydd, yn cadw graddnodi symudiad y Move, ac yn ei gofrestru. Pan fydd yn gorffen, datgysylltwch y rheolydd a gwasgwch ei fotwm PS i gysylltu dros Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Cysylltwch y rheolydd PlayStation Move neu Navigation â chebl USB, yna cliciwch Paru. Mae PadForge yn ysgrifennu'r PC hwn i'r rheolydd, yn cadw graddnodi symudiad y Move, ac yn ei gofrestru. Tra mae'n rhedeg, mae dyfeisiau Bluetooth yn datgysylltu am ychydig eiliadau, a gall sain stopio am ennyd. Pan fydd yn gorffen, datgysylltwch y rheolydd a gwasgwch ei fotwm PS i gysylltu dros Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Heb ganfod rheolydd PlayStation Move neu Navigation ar USB. Cysylltwch ef â chebl USB a rhowch gynnig arall arni.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Cysylltwch y DualShock 3 â chebl USB, yna cliciwch Paru. Mae PadForge yn ysgrifennu'r PC hwn i'r rheolydd ac yn ei gofrestru. Pan fydd yn gorffen, datgysylltwch y rheolydd a gwasgwch y botwm PS i gysylltu dros Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Cysylltwch y DualShock 3 â chebl USB, yna cliciwch Paru. Mae PadForge yn ysgrifennu'r PC hwn i'r rheolydd ac yn ei gofrestru. Tra mae'n rhedeg, mae dyfeisiau Bluetooth yn datgysylltu am ychydig eiliadau, a gall sain stopio am ennyd. Pan fydd yn gorffen, datgysylltwch y rheolydd a gwasgwch y botwm PS i gysylltu dros Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Yn gosod y rheolydd. Cadwch ef wedi'i gysylltu gan USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Yn barod. Datgysylltwch y rheolydd a gwasgwch y botwm PS. Bydd yn ymddangos yn eich rhestr dyfeisiau.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Heb ganfod DualShock 3 ar USB. Cysylltwch ef â chebl USB a rhowch gynnig arall arni.</value></data>
@@ -4592,6 +4594,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Ni chwblhaodd y paru. Dangosir y cam a fethodd uchod.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Methodd Windows ailosod ei yrrwr Bluetooth, oherwydd bod dyfais Bluetooth a dynnwyd yn dal ar agor gan: {0}. Caewch neu ailgychwynnwch bob un, yna rhowch gynnig arall arni.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Methodd Windows ailosod ei yrrwr Bluetooth, oherwydd bod rhaglen yn dal i gadw dyfais Bluetooth a dynnwyd ar agor. Caewch raglenni sy'n chwarae sain neu'n defnyddio Bluetooth, yna rhowch gynnig arall arni.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Ni wnaeth Windows ailgychwyn Bluetooth, felly nid yw'r paru wedi gorffen. Caewch raglenni eraill sy'n defnyddio Bluetooth, yna cliciwch Paru eto.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Cau</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tagiau NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tapiwch dag ar y darllenydd a rhowch enw iddo. Mae'n dod yn fotwm y gallwch ei fapio.</value></data>
@@ -6504,6 +6507,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Bar golau {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Lansio rhaglen</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Amrediad {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Rhwystro {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Proffil a fewnforiwyd</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Macro a fewnforiwyd</value></data>
   <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>Dewislen radial {0}</value></data>
@@ -7169,7 +7173,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Dim Ateb</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ni atebodd neb y cwestiwn ar {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ddim Eto</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Ni chaniataodd {0} y PC hwn funud yn ôl.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Nid yw {0} yn derbyn cais newydd gan y PC hwn eto.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Mae Chwarae o Bell wedi'i Oedi</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Bydd yn ôl {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Mae Pedair Dyfais yn Gwylio</value></data>

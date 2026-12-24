@@ -77,7 +77,7 @@ namespace PadForge.Services.RemotePlay.Watch
         {
             long now = MediaClock.Now;
             Volatile.Write(ref _came, now);
-            _queue?.Put(sound.Sequence, sound.Opus, now);
+            _queue?.Put(sound.Sequence, sound.Opus, now, sound.IsFirst);
             if (!_on || !_waitsForSound) return;
             _waitsForSound = false;
             _wait.Wake();
@@ -113,7 +113,8 @@ namespace PadForge.Services.RemotePlay.Watch
             bool wanted = _on && now < end;
             if (_speaker is { Changed: true } && _leavesAt == 0) _leavesAt = Math.Max(now + Settling, _openAt); // it goes on meanwhile
             if (_speaker != null && (!wanted || _leavesAt != 0 && now >= _leavesAt)) Close();
-            // Said before the speaker is open and until it is closed, so that nothing it plays goes on to a linked PC.
+            // Said until the speaker is closed, and before it opens, so that the capture without it starts as early as it can. A linked PC
+            // that listens already still gets the first quarter of a second.
             _here.Set(this, wanted);
             if (!wanted)
             {

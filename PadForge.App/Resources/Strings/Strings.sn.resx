@@ -440,6 +440,7 @@
   <data name="About_TestimonyInvite" xml:space="preserve"><value>Munokokwa nomwoyo wose kuti mushanyire ComeUntoChrist.org mudzidze zvakawanda nezvake uye neChechi yaJesu Kristu yeVatendi veMazuva Ekupedzisira.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder nedecoder ye-Opus yeaudio ye-DualSense kuburikidza ne-Bluetooth uye yenzwi re-Remote Play. NaLogan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -1891,7 +1892,7 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Chinoziva kutaura chisingadi mhepo, chinonzwa mitsara yemacro yezwi. NaAlpha Cephei. Model iyi inouya ne-PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Encryption yekubatanidza uye kufambisa kwe-Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kubatanidza nekufambisa kwe-Remote Link, uye encryption ye-Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -1947,9 +1948,9 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Remote yawedzerwa pakero {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Nyora kero ye-IPv4 semuenzaniso 192.168.1.20, ine pota mushure mekoloni kana isiri 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge inoverenga remote dzinosvika 8 panetiweki. Bvisa imwe kuti uwedzere imwe.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Batanidza kontiroura ye-PlayStation Move kana Navigation netambo ye-USB, wobva wadzvanya Batanidza. PadForge inonyora PC ino mukontiroura, inochengetedza calibration yekufamba kweMove, uye inoinyoresa. Kana yapedza, bvisa kontiroura wodzvanya bhatani rayo re-PS kuti ibatane neBluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Batanidza kontiroura ye-PlayStation Move kana Navigation netambo ye-USB, wobva wadzvanya Batanidza. PadForge inonyora PC ino mukontiroura, inochengetedza calibration yekufamba kweMove, uye inoinyoresa. Painenge ichiita izvi, midziyo ye-Bluetooth inombodimbuka pakubatana kwemasekondi mashoma, uye inzwi rinogona kumbomira kwekanguva. Kana yapedza, bvisa kontiroura wodzvanya bhatani rayo re-PS kuti ibatane neBluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Hapana kontiroura ye-PlayStation Move kana Navigation yawanikwa pa-USB. Ibatanidze netambo ye-USB woedza zvakare.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Batanidza DualShock 3 netambo ye-USB, wobva wadzvanya Batanidza. PadForge inonyora PC ino mukontiroura uye inoinyoresa. Kana yapedza, bvisa kontiroura wodzvanya bhatani re-PS kuti ibatane neBluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Batanidza DualShock 3 netambo ye-USB, wobva wadzvanya Batanidza. PadForge inonyora PC ino mukontiroura uye inoinyoresa. Painenge ichiita izvi, midziyo ye-Bluetooth inombodimbuka pakubatana kwemasekondi mashoma, uye inzwi rinogona kumbomira kwekanguva. Kana yapedza, bvisa kontiroura wodzvanya bhatani re-PS kuti ibatane neBluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Iri kugadzirira kontiroura. Isiye yakabatana ne-USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Yagadzirira. Bvisa kontiroura wodzvanya bhatani re-PS. Ichaonekwa murondedzero yemidziyo yako.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Hapana DualShock 3 yawanikwa pa-USB. Ibatanidze netambo ye-USB woedza zvakare.</value></data>
@@ -1960,6 +1961,7 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Kubatanidza hakuna kupera. Danho rakundikana rinoratidzwa pamusoro.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows haina kugona kuisa zvakare dhiraivha yayo ye-Bluetooth, nekuti mudziyo we-Bluetooth wakabviswa uchiri kubatwa wakavhurika na: {0}. Vhara kana kutangazve chimwe nechimwe, wozoedza zvakare.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows haina kugona kuisa zvakare dhiraivha yayo ye-Bluetooth, nekuti purogiramu ichiri kubata mudziyo we-Bluetooth wakabviswa wakavhurika. Vhara mapurogiramu anoridza manzwi kana anoshandisa Bluetooth, wozoedza zvakare.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows haina kutangazve Bluetooth, saka kubatanidza hakuna kupera. Vhara mamwe mapurogiramu anoshandisa Bluetooth, wobva wadzvanya “Batanidza” zvakare.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Vhara</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag dze-NFC</value></data>
   <data name="Nfc_TapPrompt" xml:space="preserve"><value>Isa tag pachiverengi.</value></data>
@@ -3881,6 +3883,8 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Server neclient ye-Model Context Protocol iri seri kwekubatana nemubatsiri uye PadForge.exe --mcp, naModel Context Protocol a Series of LF Projects, LLC. Mipiro yakaitwa isati yatamira ku-Apache 2.0, nekodhi ye-mcpdotnet yayakakura kubva mairi, zviri pasi pe-MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions neDependencyInjection.Abstractions, izvo MCP C# SDK yakavakirwa pazviri, naMicrosoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Zvinyorwa zvakaverengwa zve-Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Matumirwo anoitwa mufananidzo nenzwi ne-Remote Play, magamuchirirwo ayo ezvinopinda uye mabatanirwo ayo, zvakaverengwa kubva ku-Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ne-nICEr yayo (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ne-ZeroTier (MPL-2.0). Zvinyorwa chete, hapana kodhi inotumirwa.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Yakawedzerwa na{0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Masetingi e-{0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Sarudza</value></data>
@@ -4446,7 +4450,7 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Hapana mhinduro</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Hapana akapindura mubvunzo uri pa-{0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Kwete izvozvi</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ichangobva kuramba kubvumira PC ino.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} haisati yava kugamuchira chimwe chikumbiro kubva kuPC ino.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play yambomiswa</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Inodzoka {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Midziyo mina iri kutarisa</value></data>
@@ -4521,4 +4525,5 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Kontiroura yenhema, inzwi, pota</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Inodzivirira mainput awakamepa chete kuti asasvike kune zvimwe zvirongwa. Zvimwe zvese zvinopfuura.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Kana ukamepa mainput akakosha pakushandisa sisitimu (somuenzaniso, kudzvanya kuruboshwe kana kurudyi, kufamba kwe-X/Y), unogona kutadza kudzora sisitimu yako. Enderera mberi chete kana uine mumwe mudziyo weinput waungashandisa. Mutambo unoverenga mbeva zvakananga unoramba uchiiwana. Mbeva ye-USB inogona kubviswa kuWindows ne“{0}”.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Vharira {0}</value></data>
 </root>

@@ -33,7 +33,7 @@ namespace PadForge.Views
     /// what was there could answer a question nobody has read. A press counts
     /// only once the question has stood for the user's double-click time, and
     /// as long after the press before it, which is Chromium's rule for its
-    /// own prompts (DefaultInputProtectionPolicy). A press that counts on the
+    /// own prompts (DefaultInputProtectionPolicy). A press that counts on a
     /// box beside the answers holds none of them up.</para>
     /// </summary>
     public partial class RequestCard : Window
@@ -102,7 +102,7 @@ namespace PadForge.Views
         private readonly DispatcherTimer _clock;
         private bool _closed;
         /// <summary>When the question came up, or the last press on the card
-        /// but for one that turned the box, whichever is later.</summary>
+        /// but for one that turned a box, whichever is later.</summary>
         private DateTimeOffset _since;
         /// <summary>The question the press now down was made on. Null while
         /// none is down, and for a press that came too early.</summary>

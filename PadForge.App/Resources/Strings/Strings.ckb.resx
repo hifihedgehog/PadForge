@@ -1469,7 +1469,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>تێکەڵکردنی دەنگی ستیریۆ بۆ بایناوراڵی Bauer بۆ دەرچوونی هێدفۆن.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>ئینکۆدەری Opus بە C# ی پەتی کە دەنگی بڵندگۆی DualSense لە ڕێگەی Bluetooth ەوە دەبات. لەلایەن Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>ئینکۆدەر و دیکۆدەری Opus بۆ دەنگی DualSense لە ڕێگەی بلووتوسەوە و بۆ دەنگی «یاریکردن لە دوورەوە». لەلایەن Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>سەرچاوەکانی نیشانە و گەورەکەر</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>خاچ و خاڵەکەی لە CSGOCrosshair ی Skarbo (هیچ مۆڵەتێک بڵاو نەکراوەتەوە)، شێوازەکانی بازنە، وێنە و لێوارکێشراو لە Crosshair-Overlay (MIT)، و هاوێنە و زوومی شاشەی تەواوی گەورەکەر لە Windows-classic-samples ی Microsoft (MIT). تەنها بەڵگەنامە، هیچ کۆدێک لەگەڵ بەرنامەکەدا نییە.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4452,7 +4452,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>ناسینەوەی ئاخاوتنی ئۆفلاین کە دەستەواژەکانی ماکرۆی دەنگی دەبیستێت. لەلایەن Alpha Cephei. مۆدێلەکە لەناو PadForge دایە.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>کریپتۆگرافی بۆ جووتکردن و گواستنەوەی بەستەری دوور (X25519، Ed25519، ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>جووتکردن و گواستنەوەی بەستەری دوور، و شفرەکردنی «یاریکردن لە دوورەوە».</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>درایڤەرەکانی پرۆفایلی بلووتوس و فلتەری PSM لەلایەن nefarius، کە لەگەڵ بەرنامەکەدان و ڕێگە دەدەن DualShock 3 لە ڕێگەی ڕادیۆی هاوبەشەوە پەیوەست ببێت. لە کاتی جووتکردن لەناو بەرنامەکەدا دادەمەزرێن.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4495,6 +4495,8 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="About_McpSdkDesc" xml:space="preserve"><value>ڕاژەکار و کڕیاری Model Context Protocol لە پشت پەیوەندیی یاریدەدەر و PadForge.exe --mcp، لەلایەن Model Context Protocol a Series of LF Projects, LLC. ئەو بەشدارییانەی پێش گواستنەوەی بۆ Apache 2.0 کراون، و کۆدی mcpdotnet کە لێیەوە گەشەی کرد، لەژێر MIT دان.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions، Logging.Abstractions و DependencyInjection.Abstractions، کە MCP C# SDK لەسەریان دروستکراوە، لەلایەن Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>سەرچاوەکانی یاریکردن لە دوورەوە</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>چۆنیەتیی ناردنی وێنە و دەنگ، وەرگرتنی تێخستن و پەیوەستبوون لە «یاریکردن لە دوورەوە»، خوێندراوە لە Android (Apache-2.0)، BoringSSL (Apache-2.0)، Chromium (BSD-3-Clause)، displayrecorder (MIT)، FFmpeg (LGPL-2.1-or-later)، Firefox (MPL-2.0) و nICEr ەکەی (BSD-3-Clause)، libdatachannel (MPL-2.0)، libinput (MIT)، libjuice (MPL-2.0)، libpeer (MIT)، libsrtp (BSD-3-Clause)، libwebrtc (BSD-3-Clause)، Moonlight (GPL-3.0)، noVNC (MPL-2.0)، OBS Studio (GPL-2.0-or-later)، Pion Interceptor (MIT)، QEMU (GPL-2.0)، Selkies (MPL-2.0)، SharpSRTP (MIT)، spice-gtk (LGPL-2.1-or-later)، Sunshine (GPL-3.0) و ZeroTier (MPL-2.0). تەنها بەڵگەنامە، هیچ کۆدێک لەگەڵ بەرنامەکەدا نییە.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>سەرچاوەکانی RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>ئەو داپۆشەرانەی لە ڕێگەی RivaTuner Statistics Server ەوە پیشان دەدرێن، بە ڕێکخستنی RTSSSharedMemory.h ی RivaTuner SDK نووسراون (هیچ مۆڵەتێک بڵاو نەکراوەتەوە)، وەک ئەوەی CapFrameX (MIT) و RTSSSharedMemoryNET (LGPL-3.0) دەینووسن، و وەک ئەوەی Handheld Companion و steam-deck-tools (CC BY-NC-SA 4.0) بەکاری دەهێنن. تەنها بەڵگەنامە، هیچ کۆدێک لەگەڵ بەرنامەکەدا نییە.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>سەرچاوەکانی واژۆکەری بەرنامە</value></data>
@@ -4565,9 +4567,9 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>ڕیمۆتەکە لە {0} زیاد کرا.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>ناونیشانێکی IPv4 بنووسە وەک 192.168.1.20، لەگەڵ پۆرتەکە دوای دوو خاڵ ئەگەر 40007 نەبێت.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge تا 8 ڕیمۆت لە ڕێگەی تۆڕەوە دەخوێنێتەوە. یەکێک لاببە بۆ زیادکردنی یەکێکی تر.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>کۆنترۆڵەری PlayStation Move یان Navigation بە کێبڵی USB پەیوەست بکە، پاشان کرتە لە «جووتکردن» بکە. PadForge ئەم کۆمپیوتەرە لە کۆنترۆڵەرەکەدا دەنووسێت، کالیبرەکردنی جووڵەی Move ەکە پاشەکەوت دەکات و تۆماری دەکات. کاتێک تەواو بوو، کۆنترۆڵەرەکە جیا بکەرەوە و دوگمەی PS ەکەی دابگرە بۆ پەیوەستبوون لە ڕێگەی بلووتوس.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>کۆنترۆڵەری PlayStation Move یان Navigation بە کێبڵی USB پەیوەست بکە، پاشان کرتە لە «جووتکردن» بکە. PadForge ئەم کۆمپیوتەرە لە کۆنترۆڵەرەکەدا دەنووسێت، کالیبرەکردنی جووڵەی Move ەکە پاشەکەوت دەکات و تۆماری دەکات. لە کاتی ئەم کارەدا، پەیوەندیی ئامێرەکانی بلووتوس بۆ چەند چرکەیەک دەپچڕێت، و لەوانەیە دەنگ بۆ ساتێک بوەستێت. کاتێک تەواو بوو، کۆنترۆڵەرەکە جیا بکەرەوە و دوگمەی PS ەکەی دابگرە بۆ پەیوەستبوون لە ڕێگەی بلووتوس.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>هیچ کۆنترۆڵەرێکی PlayStation Move یان Navigation لەسەر USB نەدۆزرایەوە. بە کێبڵی USB پەیوەستی بکە و دووبارە هەوڵ بدەرەوە.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 بە کێبڵی USB پەیوەست بکە، پاشان کرتە لە «جووتکردن» بکە. PadForge ئەم کۆمپیوتەرە لە کۆنترۆڵەرەکەدا دەنووسێت و تۆماری دەکات. کاتێک تەواو بوو، کۆنترۆڵەرەکە جیا بکەرەوە و دوگمەی PS دابگرە بۆ پەیوەستبوون لە ڕێگەی بلووتوس.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 بە کێبڵی USB پەیوەست بکە، پاشان کرتە لە «جووتکردن» بکە. PadForge ئەم کۆمپیوتەرە لە کۆنترۆڵەرەکەدا دەنووسێت و تۆماری دەکات. لە کاتی ئەم کارەدا، پەیوەندیی ئامێرەکانی بلووتوس بۆ چەند چرکەیەک دەپچڕێت، و لەوانەیە دەنگ بۆ ساتێک بوەستێت. کاتێک تەواو بوو، کۆنترۆڵەرەکە جیا بکەرەوە و دوگمەی PS دابگرە بۆ پەیوەستبوون لە ڕێگەی بلووتوس.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>ڕێکخستنی کۆنترۆڵەرەکە. بە USB پەیوەستی بهێڵەرەوە.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>ئامادەیە. کۆنترۆڵەرەکە جیا بکەرەوە و دوگمەی PS دابگرە. لە لیستی ئامێرەکانتدا دەردەکەوێت.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>هیچ DualShock 3 لەسەر USB نەدۆزرایەوە. بە کێبڵی USB پەیوەستی بکە و دووبارە هەوڵ بدەرەوە.</value></data>
@@ -4578,6 +4580,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>جووتکردن تەواو نەبوو. ئەو هەنگاوەی سەرکەوتوو نەبوو لە سەرەوە پیشان دراوە.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>ویندۆز نەیتوانی درایڤەری بلووتوسەکەی دووبارە باربکاتەوە، چونکە ئامێرێکی بلووتوسی لابراو هێشتا بە کراوەیی ڕاگیراوە لەلایەن: {0}. هەریەکەیان دابخە یان دووبارە دەستی پێبکەرەوە، پاشان دووبارە هەوڵ بدەرەوە.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>ویندۆز نەیتوانی درایڤەری بلووتوسەکەی دووبارە باربکاتەوە، چونکە بەرنامەیەک هێشتا ئامێرێکی بلووتوسی لابراو بە کراوەیی ڕادەگرێت. ئەو بەرنامانە دابخە کە دەنگ لێدەدەن یان بلووتوس بەکاردەهێنن، پاشان دووبارە هەوڵ بدەرەوە.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows بلووتوسی دووبارە دەستپێنەکردەوە، بۆیە جووتکردنەکە تەواو نەبووە. ئەو بەرنامانەی تر دابخە کە بلووتوس بەکاردەهێنن، پاشان دووبارە کرتە لە «جووتکردن» بکە.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>داخستن</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>تاگەکانی NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>تاگێک لەسەر خوێنەرەکە دابنێ و ناوی لێبنێ. دەبێتە دوگمەیەک کە دەتوانیت بیبەستیتەوە.</value></data>
@@ -6488,6 +6491,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>شریتی ڕووناکیی {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>کردنەوەی بەرنامە</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>مەودای {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>بلۆککردنی {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>پرۆفایلی هاوردەکراو</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>ماکرۆی هاوردەکراو</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>پێشڕێکخستنی {0}</value></data>
@@ -7140,7 +7144,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>وەڵام نییە</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>کەس وەڵامی پەیامەکەی سەر {0} نەدایەوە.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>هێشتا نا</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} کەمێک لەمەوبەر ڕێگەی بەم کۆمپیوتەرە نەدا.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} هێشتا هیچ داواکارییەکی نوێ لەم کۆمپیوتەرەوە وەرناگرێت.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>یاریکردن لە دوورەوە ڕاگیراوە</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>{0} دەگەڕێتەوە.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>چوار ئامێر سەیر دەکەن</value></data>

@@ -723,6 +723,7 @@
   <data name="About_TestimonyDoxology" xml:space="preserve"><value>Ògo, ọlá, àti ìyìn fún Olúwa Jésù Krístì, orísun gbogbo òtítọ́ àti ìgbàlà, láé àti láéláé.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Ó ń di ohùn sí Opus, ó sì ń tú u, fún ohùn DualSense lórí Bluetooth àti fún ohùn Remote Play. Láti ọwọ́ Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -2552,6 +2553,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Olùdámọ̀ ọ̀rọ̀ sísọ láìsí íntánẹ́ẹ̀tì tí ó ń gbọ́ àwọn gbólóhùn macro ohùn. Láti ọwọ́ Alpha Cephei. Àwòṣe náà wà nínú PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Síso pọ̀ àti ìfiránṣẹ́ Remote Link, àti ìsekóòdù Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -2615,9 +2617,9 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>A fi remote tí ó wà ní {0} kún.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Tẹ àdírẹ́sì IPv4 kan bíi 192.168.1.20, pẹ̀lú pọ́ọ̀tì lẹ́yìn àmì “:” nígbà tí kì í bá ṣe 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge ń ka títí dé remote 8 lórí nẹ́tíwọ́ọ̀kì. Yọ ọ̀kan kúrò láti fi òmíràn kún.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Fi okùn USB so ẹ̀rọ ìdarí PlayStation Move tàbí Navigation pọ̀ mọ́ kọ̀ǹpútà, lẹ́yìn náà tẹ So pọ̀. PadForge ń kọ PC yìí sínú ẹ̀rọ ìdarí náà, ó ń fi ìṣàtúnṣe ìṣípòpadà Move pamọ́, ó sì ń forúkọ rẹ̀ sílẹ̀. Nígbà tí ó bá parí, yọ okùn ẹ̀rọ ìdarí náà kí o sì tẹ bọ́tìnnì PS rẹ̀ láti sopọ̀ lórí Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Fi okùn USB so ẹ̀rọ ìdarí PlayStation Move tàbí Navigation pọ̀ mọ́ kọ̀ǹpútà, lẹ́yìn náà tẹ So pọ̀. PadForge ń kọ PC yìí sínú ẹ̀rọ ìdarí náà, ó ń fi ìṣàtúnṣe ìṣípòpadà Move pamọ́, ó sì ń forúkọ rẹ̀ sílẹ̀. Nígbà tí ó bá ń ṣiṣẹ́, ìsopọ̀ àwọn ẹ̀rọ Bluetooth yóò já fún ìṣẹ́jú-àáyá díẹ̀, ohùn sì lè dákẹ́ fún ìgbà díẹ̀. Nígbà tí ó bá parí, yọ okùn ẹ̀rọ ìdarí náà kí o sì tẹ bọ́tìnnì PS rẹ̀ láti sopọ̀ lórí Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>A kò rí ẹ̀rọ ìdarí PlayStation Move tàbí Navigation lórí USB. Fi okùn USB so ó mọ́ kọ̀ǹpútà, kí o sì gbìyànjú lẹ́ẹ̀kan sí i.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Fi okùn USB so DualShock 3 pọ̀ mọ́ kọ̀ǹpútà, lẹ́yìn náà tẹ So pọ̀. PadForge ń kọ PC yìí sínú ẹ̀rọ ìdarí náà, ó sì ń forúkọ rẹ̀ sílẹ̀. Nígbà tí ó bá parí, yọ okùn ẹ̀rọ ìdarí náà kí o sì tẹ bọ́tìnnì PS láti sopọ̀ lórí Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Fi okùn USB so DualShock 3 pọ̀ mọ́ kọ̀ǹpútà, lẹ́yìn náà tẹ So pọ̀. PadForge ń kọ PC yìí sínú ẹ̀rọ ìdarí náà, ó sì ń forúkọ rẹ̀ sílẹ̀. Nígbà tí ó bá ń ṣiṣẹ́, ìsopọ̀ àwọn ẹ̀rọ Bluetooth yóò já fún ìṣẹ́jú-àáyá díẹ̀, ohùn sì lè dákẹ́ fún ìgbà díẹ̀. Nígbà tí ó bá parí, yọ okùn ẹ̀rọ ìdarí náà kí o sì tẹ bọ́tìnnì PS láti sopọ̀ lórí Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>A ń ṣètò ẹ̀rọ ìdarí náà. Má ṣe yọ okùn USB rẹ̀.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Ó ti ṣetán. Yọ okùn ẹ̀rọ ìdarí náà kí o sì tẹ bọ́tìnnì PS. Yóò hàn nínú àkójọ ẹ̀rọ rẹ.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>A kò rí DualShock 3 lórí USB. Fi okùn USB so ó mọ́ kọ̀ǹpútà, kí o sì gbìyànjú lẹ́ẹ̀kan sí i.</value></data>
@@ -2628,6 +2630,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Síso pọ̀ kò parí. Ìgbésẹ̀ tí ó kùnà wà lókè.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows kò lè tún awakọ̀ Bluetooth rẹ̀ gbé wọlé, nítorí pé àwọn wọ̀nyí ṣì di ẹ̀rọ Bluetooth kan tí a ti yọ kúrò mú ní ṣíṣí: {0}. Pa ọ̀kọ̀ọ̀kan wọn tàbí tún un bẹ̀rẹ̀, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows kò lè tún awakọ̀ Bluetooth rẹ̀ gbé wọlé, nítorí pé ìṣàfilọ́lẹ̀ kan ṣì di ẹ̀rọ Bluetooth kan tí a ti yọ kúrò mú ní ṣíṣí. Pa àwọn ìṣàfilọ́lẹ̀ tí ń dún ohùn tàbí tí ń lo Bluetooth, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows kò tún Bluetooth bẹ̀rẹ̀, nítorí náà síso pọ̀ kò tíì parí. Pa àwọn ìṣàfilọ́lẹ̀ mìíràn tí ń lo Bluetooth, lẹ́yìn náà tẹ So pọ̀ lẹ́ẹ̀kan sí i.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Pa dé</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Àwọn táàgì NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Fi táàgì kan kan ẹ̀rọ olùkà náà kí o sì fún un ní orúkọ. Ó máa di bọ́tìnnì tí o lè so pọ̀.</value></data>
@@ -4744,6 +4747,8 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Sáfà àti oníbàárà Model Context Protocol tí ó wà lẹ́yìn ìsopọ̀ olùrànlọ́wọ́ àti PadForge.exe --mcp, láti ọwọ́ Model Context Protocol a Series of LF Projects, LLC. Àwọn ìdásí tí a ṣe kí ó tó kó lọ sí Apache 2.0, àti kóòdù mcpdotnet tí ó ti inú rẹ̀ dàgbà, wà lábẹ́ MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions àti DependencyInjection.Abstractions, tí a kọ́ MCP C# SDK lé lórí, láti ọwọ́ Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Bí Remote Play ṣe ń fi àwòrán àti ohùn ránṣẹ́, bí ó ṣe ń gba ìtẹ̀wọlé àti bí ó ṣe ń sopọ̀, tí a kà láti Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) àti nICEr rẹ̀ (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) àti ZeroTier (MPL-2.0). Ìwé àlàyé nìkan, kò sí kóòdù tí a fi sínú rẹ̀.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Àwọn overlay tí a ń fihàn nípasẹ̀ RivaTuner Statistics Server, tí a kọ ní ìlànà ìtò RTSSSharedMemory.h ti RivaTuner SDK (kò sí ìwé ìyọ̀nda tí a tẹ̀ jáde) bí CapFrameX (MIT) àti RTSSSharedMemoryNET (LGPL-3.0) ṣe ń kọ ọ́, àti bí Handheld Companion àti steam-deck-tools (CC BY-NC-SA 4.0) ṣe ń lò ó. Ìwé àlàyé nìkan, kò sí kóòdù tí a fi sínú rẹ̀.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí olùbuwọ́lù ètò</value></data>
@@ -5224,7 +5229,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Kò sí ìdáhùn</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Kò sí ẹni tí ó dáhùn ìbéèrè lórí {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Kò tíì tó àkókò</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} kò gba PC yìí láàyè ní ìṣẹ́jú díẹ̀ sẹ́yìn.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} kò tíì lè gba ìbéèrè tuntun láti ọ̀dọ̀ PC yìí.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play ti dádúró</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Yóò padà {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Ẹ̀rọ mẹ́rin ń wò ó</value></data>
@@ -5522,4 +5527,5 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ẹ̀rọ tí kò sopọ̀ mọ́</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ẹ̀rọ tí ó sopọ̀</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ó ń jẹ́ kí àwọn ìgbéwọlé tí o ti so pọ̀ nìkan má ṣe dé ọ̀dọ̀ àwọn ìṣàfilọ́lẹ̀ míràn. Gbogbo ìyókù ń kọjá lọ.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Dí {0}</value></data>
 </root>

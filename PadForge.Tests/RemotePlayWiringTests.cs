@@ -283,6 +283,85 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>The user turns Remote Play on while the engine takes its time
+        /// to stop. It stays off, and the next start brings it. Where the user had
+        /// turned it off just before, with a phone that watched, the listener is
+        /// looked at once more in that time. It then serves the answer page alone,
+        /// which is asked for, and not Remote Play's.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TurnedOnWhileTheEngineStops_WaitsForTheNextStart(bool watched)
+        {
+            Run(rig =>
+            {
+                var dash = rig.Vm.Dashboard;
+                rig.Turn(play: true);
+                rig.Until(() => rig.Server?.IsRunning == true);
+                // As the engine's start has it.
+                dash.PropertyChanged += typeof(InputService).GetMethod("OnDashboardPropertyChanged", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .CreateDelegate<System.ComponentModel.PropertyChangedEventHandler>(rig.Service);
+                if (watched)
+                {
+                    rig.Watch();
+                    rig.Answers.StartPairing();
+                }
+                rig.Pump();
+                if (watched) dash.EnableRemotePlay = false;
+                dash.WebControllerStatus = "not stopped yet";
+
+                bool turned = false;
+                void Stopping(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+                {
+                    // The stop has ended the sessions and the listener by now, and the engine is still there.
+                    if (e.PropertyName != nameof(DashboardViewModel.WebControllerStatus) || Get<int>(rig.Service, "_stopped") == 0) return;
+                    dash.PropertyChanged -= Stopping;
+                    Assert.NotNull(Get<InputManager>(rig.Service, "_inputManager"));
+                    dash.EnableRemotePlay = false;
+                    dash.EnableRemotePlay = turned = true;
+                    if (watched) rig.Until(() => rig.Made.Count == 2);
+                }
+                dash.PropertyChanged += Stopping;
+                rig.Service.Stop();
+                Assert.Equal((true, false), (turned, rig.Sessions.On));
+                if (watched)
+                {
+                    rig.Until(() => rig.Server?.IsRunning == true);
+                    Assert.Equal(ServedPages.None, rig.Server.Pages);
+                }
+                else Assert.Null(rig.Server);
+
+                Set(rig.Service, "_stopped", 0);
+                rig.Turn(engine: true);
+                Call(rig.Service, "LetWatch", typeof(InputService).GetProperty("RemotePlayWanted", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(rig.Service));
+                Call(rig.Service, "StartWebServerIfEnabled");
+                rig.Until(() => rig.Server?.IsRunning == true && rig.Server.Pages == ServedPages.Play);
+                Assert.True(rig.Sessions.On);
+            });
+        }
+
+        /// <summary>A phone's text still waits when the engine stops or PadForge
+        /// closes, and its page was left a moment ago. The engine sends what waits
+        /// as it ends. None of the text is in it.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TheEnginesStop_TakesAWaitingTextBack(bool closes)
+        {
+            Run(rig =>
+            {
+                using var sent = new QueuedInput(new StandInDesktop());
+                var input = Controls(rig, out var line);
+                input.Apply(new PlayInputEvent(PlayInputKind.KeyDown, false, 0, 0x11));
+                Assert.Equal("11+", sent.Next());
+                input.Apply(new PlayInputEvent(PlayInputKind.Character, false, 'x', 0));
+                rig.Sessions.Rest(line, true);
+                if (closes) rig.Service.Dispose();
+                else rig.Service.Stop();
+                Assert.Equal(("11-", false), (sent.Next(), rig.Sessions.On));
+            });
+        }
+
         /// <summary>PadForge crashes while somebody at a phone holds W. The key
         /// goes up before the process ends, since nobody lets it go after that.
         /// None of it waits for the interface, which may be what
@@ -293,8 +372,12 @@ namespace PadForge.Tests
             Run(rig =>
             {
                 using var sent = new QueuedInput(new StandInDesktop());
-                Controls(rig).Apply(new PlayInputEvent(PlayInputKind.KeyDown, false, 0, 0x11));
+                var input = Controls(rig, out var line);
+                input.Apply(new PlayInputEvent(PlayInputKind.KeyDown, false, 0, 0x11));
                 Assert.Equal("11+", sent.Next());
+                // A text that waits is not typed into what comes after the crash, also when the page was left before it.
+                input.Apply(new PlayInputEvent(PlayInputKind.Character, false, 'x', 0));
+                rig.Sessions.Rest(line, true);
                 rig.Service.EndWatchersNow();
                 string went = "";
                 Assert.True(SpinWait.SpinUntil(() => (went = sent.Taken()) != "", 10_000));
@@ -314,7 +397,7 @@ namespace PadForge.Tests
             {
                 using var free = new ManualResetEventSlim();
                 bool meanwhile = false;
-                Controls(rig, () => meanwhile = free.Wait(TimeSpan.FromSeconds(10)));
+                Controls(rig, out _, () => meanwhile = free.Wait(TimeSpan.FromSeconds(10)));
                 rig.Service.EndWatchersNow();
                 free.Set();
                 rig.Until(() => !rig.Sessions.On && rig.Sessions.Entries.Count == 0);
@@ -422,7 +505,7 @@ namespace PadForge.Tests
                 rig.Until(() => rig.Server?.IsRunning == true);
                 var came = (Action<WebControllerDevice>)typeof(WebControllerServer)
                     .GetField(nameof(WebControllerServer.DeviceConnected), BindingFlags.Instance | BindingFlags.NonPublic).GetValue(rig.Server);
-                came(new WebControllerDevice("play:p1", "Remote Play: Pixel 9", layoutKey: WebControllerServer.PlayLayout));
+                came(new WebControllerDevice("play:p1", "Remote Play: Pixel 9", layoutKey: "play:p1"));
                 came(new WebControllerDevice("c1", "Pixel 9", layoutKey: "xbox360"));
                 rig.Pump();
                 Assert.Equal("Pixel 9", Assert.Single(rig.Vm.Dashboard.WebControllerPhones).Name);
@@ -444,6 +527,104 @@ namespace PadForge.Tests
             string start = FenceSource.Body(OffLimitsSource.Read("PadForge.App/Services/InputService.cs"), "private void StartRemoteLinkIfEnabled()");
             int heard = start.IndexOf("HearLinkedPcs(origin, trust);", StringComparison.Ordinal);
             Assert.InRange(heard, 0, start.IndexOf(".Start(", heard, StringComparison.Ordinal));
+        }
+
+        /// <summary>A service that trusts two linked PCs, with two places of the
+        /// first one that watch, a card of it, the second PC and a phone.</summary>
+        private void Paired(Rig rig, Action<PeerTrustStore, string, string> body)
+        {
+            Clear();
+            var settings = new SettingsService(rig.Vm);
+            typeof(SettingsService).GetField("_settingsFilePath", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(settings, NewFile());
+            rig.Service.SettingsService = settings;
+            var trust = settings.RemoteLink.Trust;
+            string Pair(byte first) => trust.Grant(Enumerable.Repeat(first, 32).ToArray(), "PC " + first, "today", true, true).FingerprintHex;
+            string one = Pair(1), two = Pair(2);
+            rig.Turn(play: true);
+            rig.Until(() => rig.Server?.IsRunning == true);
+            void Asks(string peer, string viewer, bool allow = true)
+            {
+                rig.Sessions.Ask(new RemotePlayAsk(viewer, "PC", Peer: peer, Viewer: viewer));
+                if (allow) Assert.True(rig.Sessions.Answer(rig.Sessions.Entries.Last().Id, allow: true, remember: false));
+            }
+            Asks(one, "tv");
+            Asks(one, "phone");
+            Asks(two, "desk");
+            Asks(one, "window", allow: false);
+            rig.Watch();
+            Assert.Equal(new[] { one, one, two, one, null }, rig.Sessions.Entries.Select(e => e.Peer));
+            body(trust, one, two);
+        }
+
+        /// <summary>The user removes a linked PC that watches. All its places are
+        /// out of Watching Now at once, and its card goes. Another PC and a phone
+        /// watch on. Removing all of them leaves the phone. By the time the
+        /// pictures end the PC is no longer trusted.</summary>
+        [Fact]
+        public void ARemovedPc_WatchesNoLonger()
+        {
+            Run(rig => Paired(rig, (trust, one, two) =>
+            {
+                var trusted = new List<int>();
+                rig.Sessions.Changed += (_, _) => trusted.Add(trust.Peers.Count);
+                Call(rig.Service, "OnPeerRevokeRequested", one.ToLowerInvariant());
+                Assert.Equal(new[] { two, null }, rig.Sessions.Entries.Select(e => e.Peer));
+                Assert.Equal(new[] { 1 }, trusted);
+                Call(rig.Service, "OnPeerRevokeRequested", "nobody");
+                Assert.Equal(2, rig.Sessions.Entries.Count);
+                Call(rig.Service, "OnPeerRevokeAllRequested");
+                Assert.Null(Assert.Single(rig.Sessions.Entries).Peer);
+                Assert.Equal(new[] { 1, 0 }, trusted);
+            }));
+        }
+
+        /// <summary>A PC's request can still wait to be read when the user removes
+        /// that PC, or be read at that very moment. It may watch without a card,
+        /// and has no picture and no row all the same.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ARemovedPcsLastRequest_IsNoLongerHeard(bool meanwhile)
+        {
+            Run(rig => Paired(rig, (trust, one, two) =>
+            {
+                rig.Sessions.StopAll();
+                rig.Sessions.SetPermission(rig.Sessions.Store.Find(null, one).Id, RemotePlayPermission.Always);
+                using var link = new LinkServer(PeerIdentity.Generate(), trust, _ => true);
+                Call(rig.Service, "HearLinkedPcs", link, trust);
+                using var wire = new RemotePlayWatchPlayerTests.Wire();
+                RemotePlayWatchPlayerTests.Pc here = new(wire) { PeerFingerprint = one }, there = new(wire);
+                (here.Other, there.Other) = (there, here);
+                here.Opened = link.TalkOpened;
+                LinkTalk Asks(out Func<bool> isOver)
+                {
+                    var talk = there.Talks.Open();
+                    bool over = false;
+                    talk.Closed = _ => Volatile.Write(ref over, true);
+                    isOver = () => Volatile.Read(ref over);
+                    Assert.True(talk.Say("""{"type":"ask","viewer":"tv"}"""));
+                    return talk;
+                }
+                var first = Asks(out _);
+                rig.Until(() => rig.Sessions.Entries.Count == 1);
+                Assert.Equal((one, RemotePlayState.Allowed), (rig.Sessions.Entries[0].Peer, rig.Sessions.Entries[0].State));
+                first.End("""{"type":"leave"}""");
+                rig.Until(() => rig.Sessions.Entries.Count == 0);
+
+                bool came = false;
+                void Remove(object sender, EventArgs e)
+                {
+                    rig.Sessions.Changed -= Remove;
+                    came = rig.Sessions.Entries.Count == 1;
+                    // The user's click, as far as it has come: the row is there, and ends with it only if somebody looks again.
+                    trust.RevokeAll();
+                }
+                if (!meanwhile) trust.RevokeAll();
+                rig.Sessions.Changed += Remove;
+                Asks(out var isOver);
+                rig.Until(isOver);
+                Assert.Equal((meanwhile, 0), (came, rig.Sessions.Entries.Count));
+            }));
         }
 
         // ─────────────────────────────────────────────
@@ -496,6 +677,8 @@ namespace PadForge.Tests
 
             settings2.LoadFromFile(bare);
             Assert.Equal((false, true), (vm2.Dashboard.EnableRemotePlay, vm2.Dashboard.RemotePlayNewController));
+            Assert.Empty(play.Store.Devices);
+            Assert.Equal(default, play.SavedPause);
         }
 
         /// <summary>The address the phones know stays while Remote Play is on:
@@ -536,6 +719,47 @@ namespace PadForge.Tests
             Assert.Equal(18098, Read(Saved(settings2)).Profiles.Single().WebControllerPort);
             vm2.Dashboard.WebControllerPort = 18096;
             Assert.Equal(18096, Read(Saved(settings2)).Profiles.Single().WebControllerPort);
+        }
+
+        /// <summary>Remote Play came on while a game's profile had its own port,
+        /// and the Default profile is back since. A restart keeps the address the
+        /// phones know, and the Default profile's own port with it. That one is the
+        /// web address again when Remote Play is off at the start. A file from
+        /// before has one port, and so has one that needs no other.</summary>
+        [Theory]
+        [InlineData(true, 18098)]
+        [InlineData(false, 18099)]
+        public void TheDefaultProfilesOwnPort_SurvivesARestart(bool on, int port)
+        {
+            const string Element = "<DefaultProfileWebControllerPort>18099</DefaultProfileWebControllerPort>";
+            var (vm, settings) = Arrange();
+            vm.Dashboard.WebControllerPort = 18099;
+            Assert.DoesNotContain("DefaultProfileWebControllerPort", File.ReadAllText(Saved(settings)));
+            using (var service = new InputService(vm) { SettingsService = settings })
+            {
+                service.ApplyProfile(new ProfileData { Id = "game", Name = "Game", WebControllerPort = 18098 });
+                vm.Dashboard.EnableRemotePlay = true;
+                service.ApplyProfile(new ProfileData { WebControllerPort = 18099 });
+            }
+            Assert.Equal((18098, 18099), (vm.Dashboard.WebControllerPort, vm.Dashboard.ProfileWebPort));
+            vm.Dashboard.EnableRemotePlay = on;
+            string path = Saved(settings), text = File.ReadAllText(path);
+            Assert.Contains("<WebControllerPort>18098</WebControllerPort>", text);
+            Assert.Contains(Element, text);
+
+            var (vm2, settings2) = Arrange();
+            settings2.LoadFromFile(path);
+            Assert.Equal((on, port, 18099), (vm2.Dashboard.EnableRemotePlay, vm2.Dashboard.WebControllerPort, vm2.Dashboard.ProfileWebPort));
+
+            // A version that does not know the element reads past it, as this one does past a name it does not know.
+            foreach (string other in new[] { "", "<SomethingOfALaterVersion>18099</SomethingOfALaterVersion>" })
+            {
+                string older = NewFile();
+                File.WriteAllText(older, text.Replace(Element, other));
+                settings2.LoadFromFile(older);
+                Assert.Equal((on, 18098, 18098), (vm2.Dashboard.EnableRemotePlay, vm2.Dashboard.WebControllerPort, vm2.Dashboard.ProfileWebPort));
+            }
+            Assert.DoesNotContain("DefaultProfileWebControllerPort", File.ReadAllText(Saved(settings2)));
         }
 
         /// <summary>An undo puts the profile's own port back beside the address
@@ -678,11 +902,11 @@ namespace PadForge.Tests
 
         /// <summary>A phone that watches and may control this PC.</summary>
         /// <param name="ending">Runs while its picture ends.</param>
-        private static RemotePlayInput Controls(Rig rig, Action ending = null)
+        private static RemotePlayInput Controls(Rig rig, out RemotePlayLine line, Action ending = null)
         {
             rig.Turn(play: true);
             rig.Until(() => rig.Server?.IsRunning == true);
-            var line = rig.Sessions.Ask(new RemotePlayAsk("Pixel 9", "192.168.1.30", WebSecrets.New()));
+            line = rig.Sessions.Ask(new RemotePlayAsk("Pixel 9", "192.168.1.30", WebSecrets.New()));
             Assert.True(rig.Sessions.Answer(rig.Sessions.Entries.Single().Id, allow: true, remember: false, input: true));
             var picture = new Picture(ending);
             Assert.True(rig.Sessions.Show(line, picture));

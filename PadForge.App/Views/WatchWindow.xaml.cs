@@ -84,8 +84,7 @@ namespace PadForge.Views
             PlayInputSender To() => Session.Watch is { State: LinkWatchState.Watching } running ? running.Input : null;
             _capture = take?.Invoke(To) ?? new WatchCapture(To);
             _play = play ?? (OffLimitsForTest ? null : made => new WatchPlayer(made));
-            Title = Session.Name + " - PadForge";
-            HeadName.Text = Session.Name;
+            ShowName();
             Root.DataContext = Session;
 
             Session.PropertyChanged += Follow;
@@ -104,6 +103,12 @@ namespace PadForge.Views
         }
 
         internal WatchSession Session { get; }
+
+        private void ShowName()
+        {
+            Title = Session.Name + " - PadForge";
+            HeadName.Text = Session.Name;
+        }
 
         private IntPtr Handle => new WindowInteropHelper(this).Handle;
 
@@ -139,7 +144,7 @@ namespace PadForge.Views
             Session.Begin();
         }
 
-        private void PutFirst(FlyoutPlacement.WorkArea area, double shape)
+        internal void PutFirst(FlyoutPlacement.WorkArea area, double shape)
         {
             Fit(area);
             Move(WatchPlace.First(area, shape, Head.DesiredSize.Height, new Size(MinWidth, MinHeight)));
@@ -170,12 +175,13 @@ namespace PadForge.Views
         }
 
         /// <summary>The window takes the shape of the other PC's display, once
-        /// that is known, unless the user has given it another place or
-        /// size.</summary>
+        /// that is known, unless the user has given it another place or size.
+        /// While it is minimized, maximized or in full screen it has none to
+        /// change, and it takes the shape when it is back.</summary>
         private void TakeShape()
         {
-            if (_first == null || Session.Proportions is not { } shape) return;
-            if (!_fullScreen && _first == Stands()) PutFirst(FlyoutPlacement.Of(this), shape);
+            if (_first == null || WindowState != WindowState.Normal || Session.Proportions is not { } shape) return;
+            if (_first == Stands()) PutFirst(FlyoutPlacement.Of(this), shape);
             _first = null;
         }
 
@@ -187,16 +193,17 @@ namespace PadForge.Views
         protected override void OnClosing(CancelEventArgs e)
         {
             base.OnClosing(e);
-            if (Handle == IntPtr.Zero || (WindowState == WindowState.Normal && _first == Stands())) return;
-            if (WindowState == WindowState.Normal)
-            {
-                Place = Stands();
-                return;
-            }
-            // The place from before it was maximized, minimized or in full
-            // screen. WPF gives it in DIPs.
+            if (Handle == IntPtr.Zero) return;
+            var place = WindowState == WindowState.Normal ? Stands() : StoodBefore();
+            if (place != _first) Place = place;
+        }
+
+        /// <summary>The place from before the window was maximized, minimized or
+        /// in full screen. WPF gives it in DIPs.</summary>
+        private WatchPlace StoodBefore()
+        {
             var (before, scale) = (RestoreBounds, VisualTreeHelper.GetDpi(this).DpiScaleX);
-            Place = new WatchPlace((int)Math.Round(before.Left * scale), (int)Math.Round(before.Top * scale),
+            return new WatchPlace((int)Math.Round(before.Left * scale), (int)Math.Round(before.Top * scale),
                 (int)Math.Round(before.Width * scale), (int)Math.Round(before.Height * scale),
                 (_fullScreen ? _before : WindowState) == WindowState.Maximized);
         }
@@ -220,6 +227,7 @@ namespace PadForge.Views
         {
             switch (e.PropertyName)
             {
+                case nameof(WatchSession.Name): ShowName(); break;
                 case nameof(WatchSession.Watch): TakeWatch(); break;
                 case nameof(WatchSession.Panel): TakePanel(); break;
                 case nameof(WatchSession.CanControl): if (!Session.CanControl) _capture.End(); break;
@@ -454,8 +462,14 @@ namespace PadForge.Views
                 IsFullScreen = false;
             }
             else LieOnDisplay();
-            // The room may have changed while the window was minimized.
-            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, TellRoom);
+            // The shape may have come, and the room may have changed, while the
+            // window was minimized. The way out of full screen can pass through
+            // Normal to Maximized, so this waits for the state it ends in.
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
+            {
+                TakeShape();
+                TellRoom();
+            });
         }
 
         protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)

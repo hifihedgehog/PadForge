@@ -98,7 +98,8 @@ namespace PadForge.Services.RemotePlay
         internal void Listen(MediaSender viewer, bool on, bool linked) => _sound.Listen(viewer, on, linked);
 
         /// <summary>Takes everyone who listens past a mute of the PC's output.
-        /// False when they would hear nothing after it.</summary>
+        /// False when they would hear nothing after it. Throws when it may go a
+        /// moment later (<see cref="PcSound.PassMute"/>).</summary>
         internal bool PassMute() => _sound.PassMute();
 
         /// <summary>The stream of a device over one way to it. The sessions
@@ -108,7 +109,7 @@ namespace PadForge.Services.RemotePlay
         /// <param name="linked">Whether it goes to a linked PC's window.</param>
         internal RemotePlayStream Make(RemotePlayLine line, IRtpPath path, Action hangUp, MediaPlan plan, string profile, int width, int height, int fps, bool linked = false)
         {
-            var stream = new RemotePlayStream(this, path, hangUp, plan, profile, width, height, fps, linked) { Held = line.Tell };
+            var stream = new RemotePlayStream(this, path, hangUp, plan, profile, width, height, fps, linked, line.Session?.Cause) { Held = line.Tell };
             stream.Failed = why => _sessions.End(stream, why);
             stream.Input.PointerSeen = line.Tell;
             stream.Input.Released = line.TellReleased;

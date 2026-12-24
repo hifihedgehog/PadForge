@@ -1987,7 +1987,7 @@ namespace PadForge.Common.Input
             // Virtual-controller filtering happens in the two forks PadForge
             // ships. The SDL3 fork's HIDAPI and DirectInput backends walk
             // each HID's PnP ancestor chain for "HIDMaestro" and skip matches
-            // (hid.c:1344, SDL_dinputjoystick.c:477). XInput slots come from the OpenXInput fork's
+            // (hid.c:1430 at a322fcfced, SDL_dinputjoystick.c:477). XInput slots come from the OpenXInput fork's
             // xinput1_4.dll, which SDL loads in place of the system one: its
             // enumeration skips XUSB interfaces backed by a HIDMaestro virtual,
             // so they never take a user index. No per-process slot tracking,
@@ -4864,7 +4864,8 @@ namespace PadForge.Common.Input
         private void RaiseDeviceError(string logLine, Exception ex)
             => RaiseError(PadForge.Resources.Strings.Strings.Instance.Status_DeviceFailed, logLine, ex);
 
-        /// <summary>A virtual controller's pass that threw: the slot by the
+        /// <summary>A virtual controller's pass that threw, or one that cannot
+        /// start with what the slot has: the slot by the
         /// name the interface shows on the message line,
         /// <paramref name="logLine"/> in the log.</summary>
         private void RaiseSlotError(int padIndex, string logLine, Exception ex)

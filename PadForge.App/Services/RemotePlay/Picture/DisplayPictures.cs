@@ -71,9 +71,9 @@ namespace PadForge.Services.RemotePlay.Picture
 
         public bool HasPicture => _picture != 0 && !Gpu.Ended;
 
-        /// <summary>Counts how often a capture was begun, or tried. Each time
-        /// the displays may be others than before.</summary>
-        public int Opens { get; private set; }
+        /// <summary>A capture was begun, or tried, since this was last put out.
+        /// Each time the displays may be others than before.</summary>
+        public bool Opened { get; set; }
 
         /// <summary>Since when the PC has had no display at all, or
         /// 0.</summary>
@@ -126,7 +126,7 @@ namespace PadForge.Services.RemotePlay.Picture
             End();
             DropSmall();
             Reads(null, 0);
-            Unread = 0;
+            Bare = Unread = 0;
         }
 
         private bool Open()
@@ -134,7 +134,7 @@ namespace PadForge.Services.RemotePlay.Picture
             if (ScreenColorSource.OffLimitsForTest) return false;
             long now = MediaClock.Now;
             if (now < _retryAt) return false;
-            Opens++;
+            Opened = true;
             nint adapter = 0, output = 0, factory = 0;
             try
             {

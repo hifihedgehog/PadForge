@@ -1573,7 +1573,7 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Bauerův crossfeed ze stereofonního na binaurální zvuk pro výstup do sluchátek.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Kodér Opus napsaný čistě v C#, který zajišťuje zvuk reproduktoru ovladače DualSense přes Bluetooth. Autor: Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Kodér a dekodér Opus pro zvuk ovladače DualSense přes Bluetooth a pro zvuk Remote Play. Autor: Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Reference k zaměřovači a lupě</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Kříž a jeho tečka z CSGOCrosshair od Skarbo (licence nezveřejněna), styly Kruh, obrázkový a obrysový z Crosshair-Overlay (MIT) a Čočka a celoobrazovkové zvětšení lupy z Windows-classic-samples od společnosti Microsoft (MIT). Jen dokumentace, žádný kód se nedodává.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Offline rozpoznávač řeči, který poslouchá fráze hlasových maker. Autor: Alpha Cephei. Model se dodává uvnitř programu PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kryptografie pro párování a přenos Vzdáleného propojení (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Párování a přenos Vzdáleného propojení a šifrování pro Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Přibalené systémové ovladače profilu Bluetooth a filtru PSM od nefarius, díky kterým se DualShock 3 může připojit přes sdílené rádio. Instalují se v aplikaci při párování.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Server a klient Model Context Protocol, na kterých stojí připojení asistentů a PadForge.exe --mcp, od Model Context Protocol a Series of LF Projects, LLC. Příspěvky vzniklé před přechodem na Apache 2.0 a kód mcpdotnet, z něhož vyrostl, jsou pod MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions a DependencyInjection.Abstractions, na kterých je postaven MCP C# SDK, od Microsoftu.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Reference k Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Způsob, jakým Remote Play posílá obraz a zvuk, přijímá vstup a navazuje spojení, čtený z projektů Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a jeho součást nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) a ZeroTier (MPL-2.0). Jen dokumentace, žádný kód se nedodává.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Reference k RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Překryvy zobrazené přes RivaTuner Statistics Server, zapsané v rozložení souboru RTSSSharedMemory.h z RivaTuner SDK (licence nezveřejněna) tak, jak je zapisují CapFrameX (MIT) a RTSSSharedMemoryNET (LGPL-3.0) a jak je řídí Handheld Companion a steam-deck-tools (CC BY-NC-SA 4.0). Jen dokumentace, žádný kód se nedodává.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Reference k podepisovatelům programů</value></data>
@@ -4700,9 +4702,9 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Přidán dálkový ovladač na adrese {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Zadejte adresu IPv4, například 192.168.1.20, a za dvojtečkou port, pokud není 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge čte po síti až 8 dálkových ovladačů. Chcete-li přidat další, jeden odeberte.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Připojte ovladač PlayStation Move nebo Navigation kabelem USB a pak klikněte na Spárovat. PadForge zapíše tento počítač do ovladače, uloží kalibraci pohybu ovladače Move a zaregistruje ho. Po dokončení ovladač odpojte a stiskněte jeho tlačítko PS, čímž se připojí přes Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Připojte ovladač PlayStation Move nebo Navigation kabelem USB a pak klikněte na Spárovat. PadForge zapíše tento počítač do ovladače, uloží kalibraci pohybu ovladače Move a zaregistruje ho. Během toho se zařízení Bluetooth na několik sekund odpojí a zvuk se může na okamžik přerušit. Po dokončení ovladač odpojte a stiskněte jeho tlačítko PS, čímž se připojí přes Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Na USB nebyl nalezen žádný ovladač PlayStation Move ani Navigation. Připojte ho kabelem USB a zkuste to znovu.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Připojte DualShock 3 kabelem USB a pak klikněte na Spárovat. PadForge zapíše tento počítač do ovladače a zaregistruje ho. Po dokončení ovladač odpojte a stiskněte tlačítko PS, čímž se připojí přes Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Připojte DualShock 3 kabelem USB a pak klikněte na Spárovat. PadForge zapíše tento počítač do ovladače a zaregistruje ho. Během toho se zařízení Bluetooth na několik sekund odpojí a zvuk se může na okamžik přerušit. Po dokončení ovladač odpojte a stiskněte tlačítko PS, čímž se připojí přes Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Nastavuje se ovladač. Nechte ho připojený přes USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Připraveno. Odpojte ovladač a stiskněte tlačítko PS. Objeví se v seznamu zařízení.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Na USB nebyl nalezen žádný DualShock 3. Připojte ho kabelem USB a zkuste to znovu.</value></data>
@@ -4713,6 +4715,7 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Párování se nedokončilo. Krok, který selhal, je uveden výše.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows nemohl znovu načíst svůj systémový ovladač Bluetooth, protože odebrané zařízení Bluetooth stále drží otevřené: {0}. Každý z nich ukončete nebo restartujte a zkuste to znovu.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows nemohl znovu načíst svůj systémový ovladač Bluetooth, protože některý program stále drží otevřené odebrané zařízení Bluetooth. Ukončete programy, které přehrávají zvuk nebo používají Bluetooth, a zkuste to znovu.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows nerestartoval Bluetooth, takže párování není dokončeno. Ukončete ostatní programy, které používají Bluetooth, a pak znovu klikněte na Spárovat.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Zavřít</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Štítky NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Přiložte štítek ke čtečce a pojmenujte ho. Stane se z něj tlačítko, které můžete namapovat.</value></data>
@@ -6519,6 +6522,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Světelný panel {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Spustit program</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Rozsah {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Zablokovat {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Importovaný profil</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Importované makro</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Předvolba {0}</value></data>
@@ -7285,7 +7289,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Žádná odpověď</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Na dotaz na počítači {0} nikdo neodpověděl.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ještě ne</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Počítač {0} to tomuto počítači před chvílí nepovolil.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Počítač {0} zatím od tohoto počítače nepřijímá novou žádost.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play je pozastaveno</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Znovu bude k dispozici {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Sledují už čtyři zařízení</value></data>

@@ -297,6 +297,7 @@
   <data name="About_TestimonyDoxology" xml:space="preserve"><value>Anuonyam, nidi ne ayeyi nka Awurade Yesu Kristo, nokware ne nkwagye nyinaa fibea, daa daa.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder ne decoder ma DualSense nnyegyeɛ a ɛfa Bluetooth so ne Remote Play nnyegyeɛ. Logan Stromberg na ɔyɛe.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -1043,6 +1044,7 @@
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link nkabom ne data a ɛsoma, ne Remote Play encryption.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -1081,7 +1083,9 @@
   <data name="DjiPair_Added" xml:space="preserve"><value>Remote a wɔde aka ho</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Wɔde remote a ɛwɔ {0} no aka ho.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge kenkan remote 8 pɛ wɔ network so. Yi baako fi hɔ na woatumi de foforɔ aka ho.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Fa USB cable ka PlayStation Move anaa Navigation controller no ho, na mia Ka bɔ mu. PadForge kyerɛw PC yi gu controller no mu, ɛkora Move no motion calibration, na ɛkyerɛw controller no din. Bere a ɛreyɛ adwuma no, Bluetooth devices nkitahodi tew sɛkɛn kakraa bi, na nnyegyeɛ betumi agyae bere tiaa bi. Sɛ ewie a, yi controller no fi USB so na mia ne PS button no na ama aka ho wɔ Bluetooth so.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Wɔanhu PlayStation Move anaa Navigation controller biara wɔ USB so. Fa USB cable de bɔ so na sɔ hwɛ bio.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Fa USB cable ka DualShock 3 no ho, na mia Ka bɔ mu. PadForge kyerɛw PC yi gu controller no mu, na ɛkyerɛw controller no din. Bere a ɛreyɛ adwuma no, Bluetooth devices nkitahodi tew sɛkɛn kakraa bi, na nnyegyeɛ betumi agyae bere tiaa bi. Sɛ ewie a, yi controller no fi USB so na mia PS button no na ama aka ho wɔ Bluetooth so.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Ɛresiesie controller no. Ma ɛnkɔ so nka USB ho.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Ayɛ krado. Yi controller no fi so na mia PS button no. Ɛbɛda adi wɔ wo device list no mu.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Wɔanhu DualShock 3 biara wɔ USB so. Fa USB cable de bɔ so na sɔ hwɛ bio.</value></data>
@@ -1089,6 +1093,7 @@
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Nkabom no anwie. Anammɔn a ɛanyɛ yie no da adi wɔ soro hɔ.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows antumi ansan amfa ne Bluetooth driver no anhyɛ mu, efisɛ Bluetooth adwinnade a wɔayi afi hɔ no da so bue wɔ eyinom nsam: {0}. To biara mu anaa san hyɛ no ase bio, na sɔ hwɛ bio.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows antumi ansan amfa ne Bluetooth driver no anhyɛ mu, efisɛ dwumadi bi da so kura Bluetooth adwinnade a wɔayi afi hɔ no bue. To dwumadi a ɛbɔ nnyigyei anaa ɛde Bluetooth di dwuma no mu, na sɔ hwɛ bio.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ansan anhyɛ Bluetooth ase, enti nkabom no anwie. To dwumadi foforo a ɛde Bluetooth di dwuma no mu, na san mia Ka bɔ mu.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>To mu</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC tag ahorow</value></data>
   <data name="Nfc_TapPrompt" xml:space="preserve"><value>Fa tag bi ka reader no.</value></data>
@@ -2104,6 +2109,8 @@
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol server ne client a ɛwɔ assistant nkitahodi ne PadForge.exe --mcp akyi, a Model Context Protocol a Series of LF Projects, LLC na wɔyɛe. Mmoa a wɔde mae ansa na ɛrekɔ Apache 2.0 so, ne mcpdotnet code a efi mu bae no, wɔ MIT ase.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ne DependencyInjection.Abstractions, a wɔde MCP C# SDK no si so, a Microsoft na ɔyɛe.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Remote Play fibea ahorow</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sɛnea Remote Play soma mfonini ne nnyegyeɛ, sɛnea egye input, ne sɛnea ɛyɛ nkitahodi, a wɔkenkan fii Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ne ne nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ne ZeroTier (MPL-2.0) mu. Nkyerɛkyerɛmu nko ara, code biara nni mu.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Ɛreyɛ adwuma.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Ɛreyɛ adwuma, ɛnam wo nsa so.</value></data>
   <data name="Plugins_TC_WhatMoves_Both" xml:space="preserve"><value>Sticks ne triggers</value></data>
@@ -2527,7 +2534,7 @@
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Mmuae biara nni hɔ</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Obiara ammua asɛmmisa a ɛwɔ {0} so no.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ennya nnuu bere</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Ɛnkyɛe koraa na {0} amma PC yi kwan.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} nnye abisade foforo mfi PC yi hɔ seesei.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Wɔagyae Remote Play kakra</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ɛbɛsan aba {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Devices anan rehwɛ</value></data>
@@ -2678,4 +2685,5 @@ Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye ber
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Inputs a woahyehyɛ no nko ara na ɛmma ennu programs foforo ho. Nea aka nyinaa twam kɔ.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Sɛ wohyehyɛ inputs a ɛho hia ma sɛnea wode system no di dwuma (sɛ nhwɛso no, benkum/nifa click, X/Y akɔneaba) a, ebia worentumi nni wo system no so bio. Kɔ so nko ara sɛ wowɔ input device foforo a. Agodie a ɛkenkan mouse no tẽẽ da so nya. Wobetumi de {0} agye USB mouse afi Windows nsam.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Network yi ntumi nyɛ nkitahodi tẽẽ (ɛte sɛ mobile hotspot anaa carrier-grade NAT). Ɛno nti link no fa relay bi so, na ɛno ma ɛkyɛ kakra. VPN te sɛ ZeroTier, anaa fie broadband, betumi ama woakwati eyi.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Siw {0} ano</value></data>
 </root>

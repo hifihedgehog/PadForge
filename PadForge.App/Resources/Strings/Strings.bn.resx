@@ -1573,7 +1573,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>হেডফোন আউটপুটের জন্য Bauer স্টেরিওফোনিক-থেকে-বাইনোরাল ক্রসফিড।</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>সম্পূর্ণ C#-এ লেখা Opus এনকোডার, যা Bluetooth-এ DualSense স্পিকারের অডিও চালায়। নির্মাতা Logan Stromberg।</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth-এ DualSense অডিও এবং রিমোট প্লে-র শব্দের জন্য Opus এনকোডার ও ডিকোডার। নির্মাতা Logan Stromberg।</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>ক্রসহেয়ার ও ম্যাগনিফায়ারের রেফারেন্স</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Skarbo-এর CSGOCrosshair (কোনো লাইসেন্স প্রকাশিত নয়) থেকে ক্রস ও তার বিন্দু, Crosshair-Overlay (MIT) থেকে বৃত্ত, ছবি ও রেখাঙ্কিত ধরন, এবং Microsoft-এর Windows-classic-samples (MIT) থেকে ম্যাগনিফায়ারের লেন্স ও পূর্ণ স্ক্রিন জুম। কেবল ডকুমেন্টেশন, কোনো কোড সঙ্গে আসে না।</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>অফলাইন স্পিচ রিকগনাইজার, যা ভয়েস ম্যাক্রোর বাক্যাংশ শোনে। নির্মাতা Alpha Cephei। মডেলটি PadForge-এর ভেতরেই থাকে।</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>রিমোট লিংকের পেয়ারিং ও ট্রান্সপোর্টের ক্রিপ্টোগ্রাফি (X25519, Ed25519, ChaCha20-Poly1305)।</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>রিমোট লিংকের পেয়ারিং ও ট্রান্সপোর্ট, এবং রিমোট প্লে-র এনক্রিপশন।</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius-এর তৈরি, সঙ্গে দেওয়া Bluetooth প্রোফাইল ও PSM ফিল্টার ড্রাইভার, যেগুলো DualShock 3-কে শেয়ার করা রেডিও দিয়ে সংযুক্ত হতে দেয়। পেয়ার করার সময় অ্যাপের ভেতরেই ইনস্টল হয়।</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="About_McpSdkDesc" xml:space="preserve"><value>অ্যাসিস্ট্যান্টের সংযোগ ও PadForge.exe --mcp-র পেছনের Model Context Protocol সার্ভার ও ক্লায়েন্ট, Model Context Protocol a Series of LF Projects, LLC-এর তৈরি। Apache 2.0-তে যাওয়ার আগে করা অবদান এবং যে mcpdotnet কোড থেকে এটি বেড়ে উঠেছে, তা MIT-র অধীনে।</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ও DependencyInjection.Abstractions, যার ওপর MCP C# SDK তৈরি, Microsoft-এর তৈরি।</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>রিমোট প্লে রেফারেন্স</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>রিমোট প্লে কীভাবে ছবি ও শব্দ পাঠায়, ইনপুট নেয় এবং সংযোগ করে, তা Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ও তার nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ও ZeroTier (MPL-2.0) থেকে পড়া হয়েছে। কেবল ডকুমেন্টেশন, কোনো কোড সঙ্গে আসে না।</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner-এর রেফারেন্স</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server-এর মাধ্যমে দেখানো ওভারলে, RivaTuner SDK-র RTSSSharedMemory.h-এর (কোনো লাইসেন্স প্রকাশিত নয়) বিন্যাসে লেখা, যেভাবে CapFrameX (MIT) ও RTSSSharedMemoryNET (LGPL-3.0) লেখে এবং যেভাবে Handheld Companion ও steam-deck-tools (CC BY-NC-SA 4.0) চালায়। কেবল ডকুমেন্টেশন, কোনো কোড সঙ্গে আসে না।</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>প্রোগ্রামের স্বাক্ষরকারীর রেফারেন্স</value></data>
@@ -4700,9 +4702,9 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0} ঠিকানার রিমোটটি যোগ হয়েছে।</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20-এর মতো একটি IPv4 ঠিকানা লিখুন, পোর্ট 40007 না হলে কোলনের পরে পোর্টটিও দিন।</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge নেটওয়ার্কে সর্বোচ্চ 8টি রিমোট পড়ে। আরেকটি যোগ করতে একটি সরান।</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move বা Navigation কন্ট্রোলারটি USB কেবল দিয়ে সংযুক্ত করুন, তারপর “পেয়ার করুন”-এ ক্লিক করুন। PadForge কন্ট্রোলারে এই পিসির তথ্য লেখে, Move-এর মোশন ক্যালিব্রেশন সংরক্ষণ করে এবং এটি নিবন্ধন করে। শেষ হলে কন্ট্রোলারটি খুলে নিন এবং Bluetooth-এ সংযুক্ত হতে এর PS বোতাম চাপুন।</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move বা Navigation কন্ট্রোলারটি USB কেবল দিয়ে সংযুক্ত করুন, তারপর “পেয়ার করুন”-এ ক্লিক করুন। PadForge কন্ট্রোলারে এই পিসির তথ্য লেখে, Move-এর মোশন ক্যালিব্রেশন সংরক্ষণ করে এবং এটি নিবন্ধন করে। এটি চলার সময় Bluetooth ডিভাইসগুলোর সংযোগ কয়েক সেকেন্ডের জন্য বিচ্ছিন্ন হয় এবং শব্দ এক মুহূর্তের জন্য থেমে যেতে পারে। শেষ হলে কন্ট্রোলারটি খুলে নিন এবং Bluetooth-এ সংযুক্ত হতে এর PS বোতাম চাপুন।</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB-তে কোনো PlayStation Move বা Navigation কন্ট্রোলার পাওয়া যায়নি। USB কেবল দিয়ে এটি সংযুক্ত করে আবার চেষ্টা করুন।</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 কন্ট্রোলারটি USB কেবল দিয়ে সংযুক্ত করুন, তারপর “পেয়ার করুন”-এ ক্লিক করুন। PadForge কন্ট্রোলারে এই পিসির তথ্য লেখে এবং এটি নিবন্ধন করে। শেষ হলে কন্ট্রোলারটি খুলে নিন এবং Bluetooth-এ সংযুক্ত হতে PS বোতাম চাপুন।</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 কন্ট্রোলারটি USB কেবল দিয়ে সংযুক্ত করুন, তারপর “পেয়ার করুন”-এ ক্লিক করুন। PadForge কন্ট্রোলারে এই পিসির তথ্য লেখে এবং এটি নিবন্ধন করে। এটি চলার সময় Bluetooth ডিভাইসগুলোর সংযোগ কয়েক সেকেন্ডের জন্য বিচ্ছিন্ন হয় এবং শব্দ এক মুহূর্তের জন্য থেমে যেতে পারে। শেষ হলে কন্ট্রোলারটি খুলে নিন এবং Bluetooth-এ সংযুক্ত হতে PS বোতাম চাপুন।</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>কন্ট্রোলার সেট আপ করা হচ্ছে। এটি USB-তে সংযুক্ত রাখুন।</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>প্রস্তুত। কন্ট্রোলারটি খুলে নিন এবং PS বোতাম চাপুন। এটি আপনার ডিভাইসের তালিকায় দেখা যাবে।</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-তে কোনো DualShock 3 পাওয়া যায়নি। USB কেবল দিয়ে এটি সংযুক্ত করে আবার চেষ্টা করুন।</value></data>
@@ -4713,6 +4715,7 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>পেয়ারিং সম্পন্ন হয়নি। যে ধাপটি ব্যর্থ হয়েছে তা উপরে দেখানো হয়েছে।</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows তার Bluetooth ড্রাইভার আবার লোড করতে পারেনি, কারণ সরিয়ে ফেলা একটি Bluetooth ডিভাইস এখনও খোলা রেখেছে: {0}। প্রতিটি বন্ধ করুন বা রিস্টার্ট করুন, তারপর আবার চেষ্টা করুন।</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows তার Bluetooth ড্রাইভার আবার লোড করতে পারেনি, কারণ একটি প্রোগ্রাম সরিয়ে ফেলা একটি Bluetooth ডিভাইস এখনও খোলা রেখেছে। যেসব প্রোগ্রাম শব্দ চালায় বা Bluetooth ব্যবহার করে সেগুলো বন্ধ করুন, তারপর আবার চেষ্টা করুন।</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows Bluetooth রিস্টার্ট করেনি, তাই পেয়ারিং শেষ হয়নি। Bluetooth ব্যবহার করে এমন অন্য প্রোগ্রামগুলো বন্ধ করুন, তারপর আবার “পেয়ার করুন”-এ ক্লিক করুন।</value></data>
   <data name="Common_Close" xml:space="preserve"><value>বন্ধ করুন</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ট্যাগ</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>রিডারে একটি ট্যাগ ছোঁয়ান ও নাম দিন। এটি একটি বোতাম হয়ে যায়, যা আপনি ম্যাপ করতে পারবেন।</value></data>
@@ -6519,6 +6522,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} লাইটবার</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>প্রোগ্রাম চালু করুন</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} পরিসর</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} ব্লক করুন</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>ইমপোর্ট করা প্রোফাইল</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>ইমপোর্ট করা ম্যাক্রো</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>প্রিসেট {0}</value></data>
@@ -7285,7 +7289,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>কোনো উত্তর নেই</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} পিসিতে প্রশ্নটির উত্তর কেউ দেয়নি।</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>এখনই নয়</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} একটু আগে এই পিসিকে অনুমতি দেয়নি।</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} এখনও এই পিসির কাছ থেকে নতুন কোনো অনুরোধ নিচ্ছে না।</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>রিমোট প্লে বিরতিতে আছে</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>এটি {0} ফিরবে।</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>চারটি ডিভাইস দেখছে</value></data>

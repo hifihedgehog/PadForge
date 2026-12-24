@@ -403,6 +403,7 @@ Khophi ya phetolelo ya pele e ka foldareng ye: {1}</value></data>
   <data name="About_HidHideDesc" xml:space="preserve"><value>Draebara ya kernel ya go uta didirišwa tša nnete go dipapadi.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder le decoder ya Opus bakeng sa modumo wa DualSense ka Bluetooth le bakeng sa modumo wa Remote Play. Ka Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -1738,6 +1739,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Go kopanya le go fetišetša data ga Remote Link, le go šifra ga Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -1793,7 +1795,9 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="DjiPair_Added" xml:space="preserve"><value>Di-remote tše di okeditšwego</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Remote ya go {0} e okeditšwe.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge e bala di-remote go fihla go tše 8 ka neteweke. Tloša e tee gore o oketše e nngwe.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Kgokaganya khontroulara ya PlayStation Move goba Navigation ka thapo ya USB, ke moka o klike Kopanya. PadForge e ngwala PC ye ka gare ga khontroulara, e boloka calibration ya motion ya Move, gomme e a e ngwadiša. Ge se se direga, didirišwa tša Bluetooth di kgaogana metsotswana e se mekae, gomme modumo o ka ema nakwana. Ge go fedile, ntšha khontroulara gomme o tobetše konope ya yona ya PS go kgokagana ka Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Ga go khontroulara ya PlayStation Move goba Navigation ye e hweditšwego go USB. E kgokaganye ka thapo ya USB gomme o leke gape.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Kgokaganya DualShock 3 ka thapo ya USB, ke moka o klike Kopanya. PadForge e ngwala PC ye ka gare ga khontroulara gomme e a e ngwadiša. Ge se se direga, didirišwa tša Bluetooth di kgaogana metsotswana e se mekae, gomme modumo o ka ema nakwana. Ge go fedile, ntšha khontroulara gomme o tobetše konope ya PS go kgokagana ka Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>E beakanya khontroulara. E boloke e kgokagantšwe ka USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>E loketše. Ntšha khontroulara gomme o tobetše konope ya PS. E tla bonagala lenaneong la gago la didirišwa.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Ga go DualShock 3 ye e hweditšwego go USB. E kgokaganye ka thapo ya USB gomme o leke gape.</value></data>
@@ -1802,6 +1806,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Go kopanya ga se gwa phethega. Kgato ye e paletšwego e bontšhitšwe ka godimo.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows e paletšwe ke go laiša gape draebara ya yona ya Bluetooth, ka gobane sedirišwa sa Bluetooth seo se ntšhitšwego se sa swerwe se bulegile ke: {0}. Tswalela goba o thome gape le lengwe le le lengwe, ke moka o leke gape.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows e paletšwe ke go laiša gape draebara ya yona ya Bluetooth, ka gobane lenaneo le sa swere sedirišwa sa Bluetooth seo se ntšhitšwego se bulegile. Tswalela mananeo ao a bapalago modumo goba a šomišago Bluetooth, ke moka o leke gape.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ga se ya thoma Bluetooth gape, ka gona go kopanya ga se gwa phethega. Tswalela mananeo a mangwe ao a šomišago Bluetooth, ke moka o klike Kopanya gape.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tswalela</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Dithege tša NFC</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Leina</value></data>
@@ -3527,6 +3532,8 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Seabi le moreki wa Model Context Protocol ka morago ga kgokagano ya mothuši le PadForge.exe --mcp, ka Model Context Protocol a Series of LF Projects, LLC. Dikabelo tšeo di dirilwego pele ga ge e fetogela go Apache 2.0, le khoutu ya mcpdotnet yeo e tšwago go yona, di ka fase ga MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions le DependencyInjection.Abstractions, tšeo MCP C# SDK e agilwego godimo ga tšona, ka Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ditšhupetšo tša Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ka moo Remote Play e romelago seswantšho le modumo, e amogelago ditsenyo le go kgokagana ka gona, go badilwe go tšwa go Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) le nICEr ya yona (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) le ZeroTier (MPL-2.0). Ditokumente fela, ga go khoutu yeo e romelwago.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ditšhupetšo tša RivaTuner</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Lenaneo</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Didirišwa tše di kgokagantšwego ({0}): {1}</value></data>
@@ -4055,7 +4062,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Ga go karabo</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ga go yo a arabilego potšišo go {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>E sego ga bjale</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ga se ya dumelela PC ye nakwana ye e fetilego.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ga e eso amogele kgopelo ye mpsha go tšwa go PC ye.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play e emišitšwe nakwana</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>E tla boa {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Didirišwa tše nne di a bogela</value></data>
@@ -4133,4 +4140,5 @@ Na o nyaka gore PadForge e di tloše bjale? Se se hloka ditokelo tša molaodi go
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Khontroulara ya virtual, modumo, port</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>E thibela fela ditsenyo tšeo o di mapilego gore di se fihle go mananeo a mangwe. Tše dingwe ka moka di a feta.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Neteweke ye ga e kgone go dira dikgokagano tša thwii (e bonala e le hotspot ya mogala goba NAT ya moabi wa neteweke). Ka gona kgokagano e feta ka seabara sa magareng, seo se okeletšago tiego. VPN ya go swana le ZeroTier, goba inthanete ya ka gae, e ka efoga seo.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Thibela {0}</value></data>
 </root>

@@ -1573,7 +1573,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Kulaklık çıkışı için Bauer stereofonik-binaural çapraz beslemesi (crossfeed).</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>DualSense hoparlör sesini Bluetooth üzerinden süren, tamamen C# ile yazılmış Opus kodlayıcı. Geliştiren: Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth üzerinden DualSense sesi ve Uzaktan Oynama'nın sesi için Opus kodlayıcı ve kod çözücü. Geliştiren: Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Nişangah ve büyüteç referansları</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Artı ve noktası Skarbo'nun CSGOCrosshair projesinden (lisans yayımlanmamış), Daire, resimli ve konturlu stiller Crosshair-Overlay projesinden (MIT), büyütecin Mercek ve tam ekran yakınlaştırması ise Microsoft'un Windows-classic-samples projesinden (MIT) okundu. Yalnızca belge, hiçbir kod dağıtılmıyor.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Sesli makro ifadelerini duyan çevrimdışı konuşma tanıyıcı. Geliştiren: Alpha Cephei. Model PadForge'un içinde gelir.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Uzak Bağlantı eşleştirmesi ve aktarımı için kriptografi (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Uzak Bağlantı eşleştirmesi ve aktarımı ile Uzaktan Oynama'nın şifrelemesi.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius'un, bir DualShock 3'ün paylaşılan radyo üzerinden bağlanmasını sağlayan, pakete dahil Bluetooth profil ve PSM filtre sürücüleri. Eşleştirme sırasında uygulama içinden kurulur.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Asistan bağlantısının ve PadForge.exe --mcp komutunun arkasındaki Model Context Protocol sunucusu ve istemcisi, Model Context Protocol a Series of LF Projects, LLC tarafından. Apache 2.0'a geçişten önceki katkılar ve çıktığı mcpdotnet kodu MIT lisansı altındadır.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK kitaplığının dayandığı Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ve DependencyInjection.Abstractions, Microsoft tarafından.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Uzaktan Oynama referansları</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Uzaktan Oynama'nın görüntüyü ve sesi nasıl gönderdiği, girişi nasıl aldığı ve nasıl bağlandığı, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ve onun nICEr kitaplığı (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ve ZeroTier (MPL-2.0) kaynaklarından okundu. Yalnızca belge, hiçbir kod dağıtılmıyor.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner referansları</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server üzerinden gösterilen kaplamalar, RivaTuner SDK'sının RTSSSharedMemory.h dosyasının (lisans yayımlanmamış) düzeninde, CapFrameX (MIT) ve RTSSSharedMemoryNET (LGPL-3.0) projelerinin yazdığı gibi, Handheld Companion ve steam-deck-tools (CC BY-NC-SA 4.0) projelerinin sürdüğü gibi yazılır. Yalnızca belge, hiçbir kod dağıtılmıyor.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Program imzalayan referansları</value></data>
@@ -4700,9 +4702,9 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0} adresindeki kumanda eklendi.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 gibi bir IPv4 adresi girin. Port 40007 değilse iki nokta üst üsteden sonra portu ekleyin.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge ağ üzerinden en fazla 8 kumanda okur. Başka bir tane eklemek için birini kaldırın.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move veya Navigation kontrolcüsünü USB kablosuyla bağlayın, ardından Eşleştir'e tıklayın. PadForge bu bilgisayarı kontrolcüye yazar, Move'un hareket kalibrasyonunu saklar ve kontrolcüyü sisteme kaydeder. İşlem bittiğinde kontrolcüyü çıkarın ve Bluetooth üzerinden bağlanmak için PS düğmesine basın.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move veya Navigation kontrolcüsünü USB kablosuyla bağlayın, ardından Eşleştir'e tıklayın. PadForge bu bilgisayarı kontrolcüye yazar, Move'un hareket kalibrasyonunu saklar ve kontrolcüyü sisteme kaydeder. İşlem sürerken Bluetooth aygıtlarının bağlantısı birkaç saniyeliğine kesilir ve ses bir anlığına durabilir. İşlem bittiğinde kontrolcüyü çıkarın ve Bluetooth üzerinden bağlanmak için PS düğmesine basın.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB üzerinde PlayStation Move veya Navigation kontrolcüsü bulunamadı. USB kablosuyla bağlayıp yeniden deneyin.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3'ü USB kablosuyla bağlayın, ardından Eşleştir'e tıklayın. PadForge bu bilgisayarı kontrolcüye yazar ve kontrolcüyü sisteme kaydeder. İşlem bittiğinde kontrolcüyü çıkarın ve Bluetooth üzerinden bağlanmak için PS düğmesine basın.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3'ü USB kablosuyla bağlayın, ardından Eşleştir'e tıklayın. PadForge bu bilgisayarı kontrolcüye yazar ve kontrolcüyü sisteme kaydeder. İşlem sürerken Bluetooth aygıtlarının bağlantısı birkaç saniyeliğine kesilir ve ses bir anlığına durabilir. İşlem bittiğinde kontrolcüyü çıkarın ve Bluetooth üzerinden bağlanmak için PS düğmesine basın.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Kontrolcü ayarlanıyor. USB ile bağlı tutun.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Hazır. Kontrolcüyü çıkarın ve PS düğmesine basın. Cihaz listenizde görünecek.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB üzerinde DualShock 3 bulunamadı. USB kablosuyla bağlayıp yeniden deneyin.</value></data>
@@ -4713,6 +4715,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Eşleştirme tamamlanmadı. Başarısız olan adım yukarıda gösterilir.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows, Bluetooth sürücüsünü yeniden yükleyemedi çünkü kaldırılan bir Bluetooth aygıtını şunlar hâlâ açık tutuyor: {0}. Her birini kapatın veya yeniden başlatın, sonra yeniden deneyin.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows, Bluetooth sürücüsünü yeniden yükleyemedi çünkü bir program kaldırılan bir Bluetooth aygıtını hâlâ açık tutuyor. Ses çalan veya Bluetooth kullanan programları kapatıp yeniden deneyin.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows Bluetooth'u yeniden başlatmadı, bu yüzden eşleştirme tamamlanmadı. Bluetooth kullanan diğer programları kapatın, ardından yeniden Eşleştir'e tıklayın.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Kapat</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC etiketleri</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Okuyucuya bir etiket dokundurun ve ona ad verin. Eşleyebileceğiniz bir düğme olur.</value></data>
@@ -6519,6 +6522,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} ışık çubuğu</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Program Başlat</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} aralığı</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Engelle: {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>İçe aktarılan profil</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>İçe aktarılan makro</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Ön ayar {0}</value></data>
@@ -7285,7 +7289,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Yanıt yok</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} üzerindeki soru penceresini kimse yanıtlamadı.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Henüz değil</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} az önce bu bilgisayara izin vermedi.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} bu bilgisayardan henüz yeni bir istek kabul etmiyor.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Uzaktan Oynama duraklatıldı</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Yeniden açılacağı zaman: {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Dört cihaz izliyor</value></data>

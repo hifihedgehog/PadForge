@@ -1985,6 +1985,8 @@ public class Strings : INotifyPropertyChanged
     public string About_McpSdkDesc => Get("About_McpSdkDesc");
     public string About_MsExtensions => Get("About_MsExtensions");
     public string About_MsExtensionsDesc => Get("About_MsExtensionsDesc");
+    public string About_RemotePlayRefs => Get("About_RemotePlayRefs");
+    public string About_RemotePlayRefsDesc => Get("About_RemotePlayRefsDesc");
     public string About_RivaTunerRefs => Get("About_RivaTunerRefs");
     public string About_RivaTunerRefsDesc => Get("About_RivaTunerRefsDesc");
     public string About_SignerRefs => Get("About_SignerRefs");
@@ -2461,6 +2463,7 @@ public class Strings : INotifyPropertyChanged
     public string Ds3Pair_PackageRefused => Get("Ds3Pair_PackageRefused");
     public string Ds3Pair_BluetoothHeld => Get("Ds3Pair_BluetoothHeld");
     public string Ds3Pair_BluetoothHeldUnnamed => Get("Ds3Pair_BluetoothHeldUnnamed");
+    public string Ds3Pair_RadioBusy => Get("Ds3Pair_RadioBusy");
     public string Ds3Pair_InstallFailed => Get("Ds3Pair_InstallFailed");
     public string Ds3Pair_NoRadio => Get("Ds3Pair_NoRadio");
     public string Ds3Pair_Failed => Get("Ds3Pair_Failed");
@@ -6451,6 +6454,7 @@ public class Strings : INotifyPropertyChanged
     public string Import_LightbarMacro_Format => Get("Import_LightbarMacro_Format");
     public string Import_LaunchProgramMacro => Get("Import_LaunchProgramMacro");
     public string Import_StickRangeMacro_Format => Get("Import_StickRangeMacro_Format");
+    public string Import_BlockMacro_Format => Get("Import_BlockMacro_Format");
     public string Import_UnnamedProfile => Get("Import_UnnamedProfile");
     public string Import_UnnamedMacro => Get("Import_UnnamedMacro");
     public string Import_UnnamedPreset_Format => Get("Import_UnnamedPreset_Format");

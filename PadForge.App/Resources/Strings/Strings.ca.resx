@@ -1468,7 +1468,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Mescla creuada (crossfeed) de Bauer, d'estèreo a binaural, per a la sortida d'auriculars.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Codificador Opus escrit íntegrament en C# que fa funcionar l'àudio de l'altaveu del DualSense per Bluetooth. De Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Codificador i descodificador Opus per a l'àudio del DualSense per Bluetooth i per al so del Joc remot. De Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Referències del punt de mira i de la lupa</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>La Creu i el seu punt de CSGOCrosshair de Skarbo (sense llicència publicada), els estils Cercle, imatge i contorn de Crosshair-Overlay (MIT), i el Lent i el zoom a pantalla completa de la lupa de Windows-classic-samples de Microsoft (MIT). Només documentació, no s'hi inclou cap codi.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4464,7 +4464,7 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Reconeixedor de veu sense connexió que escolta les frases de les macros de veu. D'Alpha Cephei. El model s'inclou dins de PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Criptografia per a l'aparellament i el transport de l'Enllaç remot (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Aparellament i transport de l'Enllaç remot, i xifratge del Joc remot.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Controladors de perfil Bluetooth i de filtre PSM inclosos, de nefarius, que permeten que un DualShock 3 es connecti per la ràdio compartida. S'instal·len des de l'aplicació en el moment d'aparellar.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4507,6 +4507,8 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="About_McpSdkDesc" xml:space="preserve"><value>El servidor i el client del Model Context Protocol darrere de la connexió dels assistents i de PadForge.exe --mcp, de Model Context Protocol a Series of LF Projects, LLC. Les contribucions fetes abans de passar a Apache 2.0 i el codi de mcpdotnet del qual va néixer estan sota MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions i DependencyInjection.Abstractions, sobre els quals es basa el MCP C# SDK, de Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referències del Joc remot</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>La manera com el Joc remot envia la imatge i el so, rep l'entrada i es connecta, extreta d'Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) i el seu nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) i ZeroTier (MPL-2.0). Només documentació, no s'hi inclou cap codi.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referències de RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Les superposicions mostrades mitjançant RivaTuner Statistics Server, escrites amb la disposició del RTSSSharedMemory.h del RivaTuner SDK (sense llicència publicada) tal com l'escriuen CapFrameX (MIT) i RTSSSharedMemoryNET (LGPL-3.0), i tal com la fan servir Handheld Companion i steam-deck-tools (CC BY-NC-SA 4.0). Només documentació, no s'hi inclou cap codi.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referències del signant dels programes</value></data>
@@ -4577,9 +4579,9 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>S'ha afegit el comandament a distància de {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Introdueix una adreça IPv4 com ara 192.168.1.20, amb el port després de dos punts quan no sigui el 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge llegeix fins a 8 comandaments a distància per la xarxa. Elimina'n un per afegir-ne un altre.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Connecta el comandament PlayStation Move o Navigation amb un cable USB i fes clic a Aparella. PadForge escriu aquest PC al comandament, desa el calibratge de moviment del Move i el registra. Quan acabi, desconnecta el comandament i prem el seu botó PS per connectar-lo per Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Connecta el comandament PlayStation Move o Navigation amb un cable USB i fes clic a Aparella. PadForge escriu aquest PC al comandament, desa el calibratge de moviment del Move i el registra. Mentre ho fa, els dispositius Bluetooth es desconnecten durant uns segons i el so es pot aturar un moment. Quan acabi, desconnecta el comandament i prem el seu botó PS per connectar-lo per Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>No s'ha trobat cap comandament PlayStation Move o Navigation per USB. Connecta'l amb un cable USB i torna-ho a provar.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Connecta el DualShock 3 amb un cable USB i fes clic a Aparella. PadForge escriu aquest PC al comandament i el registra. Quan acabi, desconnecta el comandament i prem el botó PS per connectar-lo per Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Connecta el DualShock 3 amb un cable USB i fes clic a Aparella. PadForge escriu aquest PC al comandament i el registra. Mentre ho fa, els dispositius Bluetooth es desconnecten durant uns segons i el so es pot aturar un moment. Quan acabi, desconnecta el comandament i prem el botó PS per connectar-lo per Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>S'està configurant el comandament. Mantén-lo connectat per USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>A punt. Desconnecta el comandament i prem el botó PS. Apareixerà a la llista de dispositius.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>No s'ha trobat cap DualShock 3 per USB. Connecta'l amb un cable USB i torna-ho a provar.</value></data>
@@ -4590,6 +4592,7 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>L'aparellament no s'ha completat. A dalt es mostra el pas que ha fallat.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows no ha pogut tornar a carregar el seu controlador Bluetooth, perquè un dispositiu Bluetooth eliminat continua obert per: {0}. Tanca o reinicia cadascun i torna-ho a provar.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows no ha pogut tornar a carregar el seu controlador Bluetooth, perquè un programa continua tenint obert un dispositiu Bluetooth eliminat. Tanca els programes que reprodueixen so o fan servir Bluetooth i torna-ho a provar.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows no ha reiniciat el Bluetooth, de manera que l'aparellament no s'ha acabat. Tanca els altres programes que fan servir Bluetooth i torna a fer clic a Aparella.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tanca</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Etiquetes NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Apropa una etiqueta al lector i posa-li nom. Es converteix en un botó que pots assignar.</value></data>
@@ -6510,6 +6513,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Barra de llum {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Inicia un programa</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Rang de {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Bloqueja {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Perfil importat</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Macro importada</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Predefinit {0}</value></data>
@@ -7183,7 +7187,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Sense resposta</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ningú no ha respost el missatge a {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Encara no</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} no ha permès l'accés a aquest PC fa un moment.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} encara no accepta cap sol·licitud nova d'aquest PC.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>El Joc remot està en pausa</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Tornarà {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Quatre dispositius ja l'estan veient</value></data>

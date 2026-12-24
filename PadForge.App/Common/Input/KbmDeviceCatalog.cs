@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using HIDMaestro;
 using PadForge.ViewModels;
 
@@ -27,8 +28,9 @@ namespace PadForge.Common.Input
         /// <summary>True when the device has a keyboard collection.</summary>
         internal static bool HasKeyboard(string deviceId) => CapsOf(deviceId)?.HasKeyboard == true;
 
-        /// <summary>True when the device has a mouse collection.</summary>
-        internal static bool HasMouse(string deviceId) => CapsOf(deviceId)?.HasMouse == true;
+        /// <summary>True when the device has a mouse collection that a slot's
+        /// mouse half can send through.</summary>
+        internal static bool HasMouse(string deviceId) => CapsOf(deviceId) is { HasMouse: true, ReportsPlaces: false };
 
         private static bool IsType(string deviceId, string type)
             => string.Equals(ProfileOf(deviceId)?.Type, type, StringComparison.OrdinalIgnoreCase);
@@ -77,7 +79,9 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Rebuilds the device lists when the UI language or the
-        /// catalog changed. The catalog sorts by name already.</summary>
+        /// catalog changed. The catalog sorts by name already. A mouse that
+        /// reports places is left out
+        /// (<see cref="KbmDeviceCaps.ReportsPlaces"/>).</summary>
         private static void Refresh()
         {
             string culture = System.Globalization.CultureInfo.CurrentUICulture.Name;
@@ -87,7 +91,7 @@ namespace PadForge.Common.Input
                 && ReferenceEquals(s_keyboardSource, keyboards) && ReferenceEquals(s_mouseSource, mice))
                 return;
             s_keyboards = Options(keyboards);
-            s_mice = Options(mice);
+            s_mice = Options(mice.Where(p => !KbmDeviceCaps.For(p).ReportsPlaces).ToList());
             s_keyboardSource = keyboards;
             s_mouseSource = mice;
             s_culture = culture;

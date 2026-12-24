@@ -1472,7 +1472,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Crossfeed stereofonik-në-binaural i Bauer për daljen e kufjeve.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Kodues Opus në C# i pastër që drejton audion e altoparlantit të DualSense përmes Bluetooth. Nga Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Kodues dhe dekodues Opus për audion e DualSense përmes Bluetooth dhe për zërin e Luajtjes në distancë. Nga Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Referencat e shënjestrës dhe zmadhuesit</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Kryqi dhe pika e tij nga CSGOCrosshair i Skarbo (pa licencë të publikuar), stilet Rreth, me figurë dhe me kontur nga Crosshair-Overlay (MIT), dhe Lente e zmadhuesit dhe zmadhimi në ekran të plotë nga Windows-classic-samples i Microsoft (MIT). Vetëm dokumentim, nuk përfshihet kod.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4427,7 +4427,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Njohës i të folurit jashtë linje që dëgjon frazat e makrove me zë. Nga Alpha Cephei. Modeli përfshihet brenda PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kriptografi për çiftimin dhe transportin e Lidhjes në distancë (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Çiftimi dhe transporti i Lidhjes në distancë, dhe enkriptimi i Luajtjes në distancë.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Drajverë të përfshirë të profilit Bluetooth dhe të filtrit PSM nga nefarius, që lejojnë një DualShock 3 të lidhet përmes radios së përbashkët. Instalohen brenda aplikacionit gjatë çiftimit.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4470,6 +4470,8 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Serveri dhe klienti i Model Context Protocol pas lidhjes me asistentët dhe PadForge.exe --mcp, nga Model Context Protocol a Series of LF Projects, LLC. Kontributet e bëra para kalimit në Apache 2.0, dhe kodi mcpdotnet nga i cili u rrit, janë nën MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions dhe DependencyInjection.Abstractions, mbi të cilat është ndërtuar MCP C# SDK, nga Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referencat e Luajtjes në distancë</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Mënyra si Luajtja në distancë dërgon figurën dhe zërin, merr hyrjet dhe lidhet, lexuar nga Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) dhe nICEr i tij (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) dhe ZeroTier (MPL-2.0). Vetëm dokumentim, nuk përfshihet kod.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referencat e RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Mbivendosjet e shfaqura përmes RivaTuner Statistics Server, të shkruara në strukturën e RTSSSharedMemory.h të RivaTuner SDK (pa licencë të publikuar), siç e shkruajnë CapFrameX (MIT) dhe RTSSSharedMemoryNET (LGPL-3.0), dhe siç e përdorin Handheld Companion dhe steam-deck-tools (CC BY-NC-SA 4.0). Vetëm dokumentim, nuk përfshihet kod.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referencat e nënshkruesve të programeve</value></data>
@@ -4540,9 +4542,9 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>U shtua telekomanda në {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Fut një adresë IPv4 si 192.168.1.20, me portën pas dy pikave kur nuk është 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge lexon deri në 8 telekomanda përmes rrjetit. Hiq një për të shtuar një tjetër.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Lidhe kontrolluesin PlayStation Move ose Navigation me kabllo USB, pastaj kliko Çifto. PadForge e shkruan këtë PC në kontrollues, ruan kalibrimin e lëvizjes së Move dhe e regjistron. Kur të mbarojë, shkëpute kontrolluesin dhe shtyp butonin PS për t'u lidhur me Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Lidhe kontrolluesin PlayStation Move ose Navigation me kabllo USB, pastaj kliko Çifto. PadForge e shkruan këtë PC në kontrollues, ruan kalibrimin e lëvizjes së Move dhe e regjistron. Ndërsa kjo kryhet, pajisjet Bluetooth shkëputen për pak sekonda dhe zëri mund të ndalet për një çast. Kur të mbarojë, shkëpute kontrolluesin dhe shtyp butonin PS për t'u lidhur me Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Nuk u gjet kontrollues PlayStation Move ose Navigation në USB. Lidhe me kabllo USB dhe provo sërish.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Lidhe DualShock 3 me kabllo USB, pastaj kliko Çifto. PadForge e shkruan këtë PC në kontrollues dhe e regjistron. Kur të mbarojë, shkëpute kontrolluesin dhe shtyp butonin PS për t'u lidhur me Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Lidhe DualShock 3 me kabllo USB, pastaj kliko Çifto. PadForge e shkruan këtë PC në kontrollues dhe e regjistron. Ndërsa kjo kryhet, pajisjet Bluetooth shkëputen për pak sekonda dhe zëri mund të ndalet për një çast. Kur të mbarojë, shkëpute kontrolluesin dhe shtyp butonin PS për t'u lidhur me Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Po konfigurohet kontrolluesi. Mbaje të lidhur me USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Gati. Shkëpute kontrolluesin dhe shtyp butonin PS. Do të shfaqet në listën e pajisjeve.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Nuk u gjet DualShock 3 në USB. Lidhe me kabllo USB dhe provo sërish.</value></data>
@@ -4553,6 +4555,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Çiftimi nuk u krye. Hapi që dështoi shfaqet sipër.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows nuk mundi ta ringarkonte drajverin Bluetooth, sepse një pajisje Bluetooth e hequr mbahet ende e hapur nga: {0}. Mbylli ose rinisi secilin dhe provo sërish.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows nuk mundi ta ringarkonte drajverin Bluetooth, sepse një program e mban ende të hapur një pajisje Bluetooth të hequr. Mbyll programet që luajnë zë ose përdorin Bluetooth dhe provo sërish.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows nuk e rinisi Bluetooth, ndaj çiftimi nuk ka përfunduar. Mbyll programet e tjera që përdorin Bluetooth, pastaj kliko përsëri Çifto.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Mbyll</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Etiketat NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Prek një etiketë në lexues dhe emërtoje. Bëhet një buton që mund ta hartëzosh.</value></data>
@@ -6468,6 +6471,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Shiriti i dritës {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Nis programin</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Diapazoni i {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Blloko {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Profil i importuar</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Makro e importuar</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Paravendosja {0}</value></data>
@@ -7141,7 +7145,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Pa përgjigje</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Askush nuk iu përgjigj pyetjes në {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ende jo</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} nuk e lejoi këtë PC pak çaste më parë.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ende nuk pranon kërkesë të re nga ky PC.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Luajtja në distancë është në pauzë</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Kthehet {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Katër pajisje po shikojnë</value></data>

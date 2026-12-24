@@ -2542,7 +2542,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Bauer-crossfeed van stereofonisch naar binauraal voor uitvoer naar een koptelefoon.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Pure C#-Opus-encoder die de speakeraudio van DualSense over Bluetooth aanstuurt. Door Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus-encoder en -decoder voor DualSense-audio via Bluetooth en voor het geluid van Remote Play. Door Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Referenties voor dradenkruis en vergrootglas</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Het Kruis en de stip ervan uit CSGOCrosshair van Skarbo (geen licentie gepubliceerd), de stijlen Cirkel, afbeelding en omlijnd uit Crosshair-Overlay (MIT), en de Lens en de zoom op volledig scherm van het vergrootglas uit Windows-classic-samples van Microsoft (MIT). Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -3658,7 +3658,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Offline spraakherkenner die de zinnen van spraakmacro's hoort. Door Alpha Cephei. Het model wordt meegeleverd in PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Cryptografie voor het koppelen en transport van Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Koppelen en transport van Remote Link, en de versleuteling van Remote Play.</value></data>
   <data name="Status_RecordKindUp_Format" xml:space="preserve"><value>Opname "{0}": druk op de invoer voor de richting Omhoog…</value></data>
   <data name="Status_RecordKindDown_Format" xml:space="preserve"><value>Opname "{0}": druk nu op de invoer voor de richting Omlaag…</value></data>
   <data name="Common_Duplicate" xml:space="preserve"><value>Dupliceren</value></data>
@@ -4083,8 +4083,9 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Koppelen is niet voltooid. De mislukte stap staat hierboven.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows kon zijn Bluetooth-stuurprogramma niet opnieuw laden, omdat een verwijderd Bluetooth-apparaat nog open wordt gehouden door: {0}. Sluit ze af of start ze opnieuw, en probeer het daarna opnieuw.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows kon zijn Bluetooth-stuurprogramma niet opnieuw laden, omdat een programma een verwijderd Bluetooth-apparaat nog open houdt. Sluit programma's die geluid afspelen of Bluetooth gebruiken af en probeer het daarna opnieuw.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows heeft Bluetooth niet opnieuw gestart, dus het koppelen is niet voltooid. Sluit andere programma's die Bluetooth gebruiken en klik daarna opnieuw op Koppelen.</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Het Bluetooth-stuurprogramma voor PlayStation-controllers kon niet worden geïnstalleerd.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Sluit de DualShock 3 aan met een USB-kabel en klik op Koppelen. PadForge schrijft deze PC naar de controller en registreert hem. Koppel na afloop de controller los en druk op de PS-knop om via Bluetooth te verbinden.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Sluit de DualShock 3 aan met een USB-kabel en klik op Koppelen. PadForge schrijft deze pc naar de controller en registreert hem. Tijdens dit proces verbreken Bluetooth-apparaten enkele seconden de verbinding en kan het geluid even wegvallen. Koppel na afloop de controller los en druk op de PS-knop om via Bluetooth te verbinden.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Geen DualShock 3 gevonden via USB. Sluit hem aan met een USB-kabel en probeer het opnieuw.</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>Windows installeert het USB-stuurprogramma van PadForge voor de DualShock 3 niet, omdat het ondertekeningscertificaat op deze pc niet wordt vertrouwd.</value></data>
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows heeft het USB-stuurprogramma van PadForge op deze pc geweigerd, en ook het eigen WinUSB-stuurprogramma van Windows heeft de controller niet overgenomen.</value></data>
@@ -4585,7 +4586,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Afstandsbediening op {0} toegevoegd.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Voer een IPv4-adres in zoals 192.168.1.20, met de poort na een dubbele punt als die niet 40007 is.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge leest maximaal 8 afstandsbedieningen via het netwerk. Verwijder er een om een andere toe te voegen.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Sluit de PlayStation Move- of Navigation-controller aan met een USB-kabel en klik op Koppelen. PadForge schrijft deze pc in de controller, slaat de bewegingskalibratie van de Move op en registreert hem. Koppel daarna de controller los en druk op de PS-knop om via Bluetooth te verbinden.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Sluit de PlayStation Move- of Navigation-controller aan met een USB-kabel en klik op Koppelen. PadForge schrijft deze pc in de controller, slaat de bewegingskalibratie van de Move op en registreert hem. Tijdens dit proces verbreken Bluetooth-apparaten enkele seconden de verbinding en kan het geluid even wegvallen. Koppel daarna de controller los en druk op de PS-knop om via Bluetooth te verbinden.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Geen PlayStation Move- of Navigation-controller gevonden via USB. Sluit hem aan met een USB-kabel en probeer het opnieuw.</value></data>
   <data name="Pad_ExtendedCloneDevice" xml:space="preserve"><value>Apparaat 1:1 klonen</value></data>
   <data name="Pad_ExtendedCloneDeviceTooltip" xml:space="preserve"><value>Wijs elke as, knop en hoedschakelaar op het geselecteerde apparaat rechtstreeks toe aan de virtuele uitvoer met hetzelfde nummer. Past de indeling aan het apparaat aan en vervangt de rijen van dit apparaat op het slot door een 1:1-passthrough.</value></data>
@@ -4975,6 +4976,8 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>De Model Context Protocol-server en -client achter de assistentverbinding en PadForge.exe --mcp, van Model Context Protocol a Series of LF Projects, LLC. Bijdragen van voor de overstap naar Apache 2.0 en de code van mcpdotnet waaruit het is voortgekomen vallen onder MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions en DependencyInjection.Abstractions, waarop de MCP C# SDK is gebouwd, van Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referenties voor Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hoe Remote Play het beeld en het geluid verstuurt, invoer ontvangt en verbinding maakt, gelezen uit Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) en de bijbehorende nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) en ZeroTier (MPL-2.0). Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referenties voor RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>De overlays die via RivaTuner Statistics Server worden getoond, geschreven in de indeling van RTSSSharedMemory.h uit de RivaTuner SDK (geen licentie gepubliceerd), zoals CapFrameX (MIT) en RTSSSharedMemoryNET (LGPL-3.0) die schrijven en zoals Handheld Companion en steam-deck-tools (CC BY-NC-SA 4.0) die aansturen. Alleen documentatie, er wordt geen code meegeleverd.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referenties voor programmaondertekenaars</value></data>
@@ -6478,6 +6481,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Lightbar van {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Programma starten</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Bereik van {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} blokkeren</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Geïmporteerd profiel</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Geïmporteerde macro</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Voorinstelling {0}</value></data>
@@ -7244,7 +7248,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Geen antwoord</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Niemand heeft de vraag op {0} beantwoord.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Nog niet</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} heeft deze pc zojuist niet toegelaten.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} neemt nog geen nieuw verzoek van deze pc aan.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play is gepauzeerd</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Remote Play is {0} weer beschikbaar.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Vier apparaten kijken al</value></data>

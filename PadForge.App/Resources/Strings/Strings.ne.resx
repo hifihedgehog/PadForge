@@ -1573,7 +1573,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>हेडफोन आउटपुटका लागि Bauer stereophonic-to-binaural क्रसफिड।</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth मार्फत DualSense स्पिकर अडियो चलाउने शुद्ध C# Opus इन्कोडर। Logan Stromberg द्वारा।</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth मार्फत DualSense अडियो र रिमोट प्लेको आवाजका लागि Opus इन्कोडर र डिकोडर। Logan Stromberg द्वारा।</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>क्रसहेयर र म्याग्निफायर सन्दर्भहरू</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>क्रस र यसको थोप्लो Skarbo को CSGOCrosshair (कुनै इजाजतपत्र प्रकाशित छैन) बाट, घेरा, चित्र र रूपरेखा भएका शैलीहरू Crosshair-Overlay (MIT) बाट, र म्याग्निफायरको लेन्स र पूरा स्क्रिन जुम Microsoft को Windows-classic-samples (MIT) बाट। कागजात मात्र, कुनै कोड समावेश छैन।</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge ले विवरणहरू PadForge.exe छेउको crash.log 
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>भ्वाइस म्याक्रो वाक्यांशहरू सुन्ने अफलाइन वाक् पहिचानकर्ता। Alpha Cephei द्वारा। मोडेल PadForge भित्रै आउँछ।</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>रिमोट लिङ्क जोडा बनाउने प्रक्रिया र ट्रान्सपोर्टका लागि क्रिप्टोग्राफी (X25519, Ed25519, ChaCha20-Poly1305)।</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>रिमोट लिङ्क जोडा बनाउने प्रक्रिया र ट्रान्सपोर्ट, अनि रिमोट प्लेको इन्क्रिप्सन।</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius का समावेश गरिएका Bluetooth प्रोफाइल र PSM फिल्टर ड्राइभरहरू, जसले DualShock 3 लाई साझा रेडियोमार्फत जडान हुन दिन्छन्। जोडा बनाउने बेला एपभित्रै स्थापना गरिन्छ।</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge ले विवरणहरू PadForge.exe छेउको crash.log 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>सहायक जडान र PadForge.exe --mcp पछाडिको Model Context Protocol सर्भर र क्लाइन्ट, Model Context Protocol a Series of LF Projects, LLC द्वारा। Apache 2.0 मा सर्नुअघि गरिएका योगदानहरू, र यो जुन mcpdotnet कोडबाट विकसित भयो, MIT अन्तर्गत छन्।</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions र DependencyInjection.Abstractions, जसमाथि MCP C# SDK बनेको छ, Microsoft द्वारा।</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>रिमोट प्ले सन्दर्भहरू</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>रिमोट प्लेले चित्र र आवाज पठाउने, इनपुट लिने र जडान हुने तरिका, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) र यसको nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) र ZeroTier (MPL-2.0) बाट पढिएको। कागजात मात्र, कुनै कोड समावेश छैन।</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner सन्दर्भहरू</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server मार्फत देखाइने ओभरलेहरू, RivaTuner SDK को RTSSSharedMemory.h (कुनै इजाजतपत्र प्रकाशित छैन) को संरचनामा लेखिएका, जसरी CapFrameX (MIT) र RTSSSharedMemoryNET (LGPL-3.0) ले लेख्छन्, र जसरी Handheld Companion र steam-deck-tools (CC BY-NC-SA 4.0) ले चलाउँछन्। कागजात मात्र, कुनै कोड समावेश छैन।</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>प्रोग्राम हस्ताक्षरकर्ता सन्दर्भहरू</value></data>
@@ -4700,9 +4702,9 @@ PadForge ले विवरणहरू PadForge.exe छेउको crash.log 
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0} मा रहेको रिमोट थपियो।</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 जस्तो IPv4 ठेगाना प्रविष्ट गर्नुहोस्, पोर्ट 40007 होइन भने कोलनपछि पोर्ट लेख्नुहोस्।</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge ले नेटवर्कमार्फत 8 वटासम्म रिमोट पढ्छ। अर्को थप्न एउटा हटाउनुहोस्।</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move वा Navigation कन्ट्रोलरलाई USB केबलले जडान गर्नुहोस्, अनि "जोडा बनाउनुहोस्" मा क्लिक गर्नुहोस्। PadForge ले यो PC लाई कन्ट्रोलरमा लेख्छ, Move को मोसन क्यालिब्रेसन सेभ गर्छ, र यसलाई दर्ता गर्छ। सकिएपछि कन्ट्रोलर निकाल्नुहोस् र Bluetooth मार्फत जडान गर्न यसको PS बटन थिच्नुहोस्।</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move वा Navigation कन्ट्रोलरलाई USB केबलले जडान गर्नुहोस्, अनि "जोडा बनाउनुहोस्" मा क्लिक गर्नुहोस्। PadForge ले यो PC लाई कन्ट्रोलरमा लेख्छ, Move को मोसन क्यालिब्रेसन सेभ गर्छ, र यसलाई दर्ता गर्छ। यो चलिरहँदा Bluetooth यन्त्रहरू केही सेकेन्डका लागि विच्छेद हुन्छन्, र आवाज एकछिन रोकिन सक्छ। सकिएपछि कन्ट्रोलर निकाल्नुहोस् र Bluetooth मार्फत जडान गर्न यसको PS बटन थिच्नुहोस्।</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB मा कुनै PlayStation Move वा Navigation कन्ट्रोलर भेटिएन। यसलाई USB केबलले जडान गरेर फेरि प्रयास गर्नुहोस्।</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 लाई USB केबलले जडान गर्नुहोस्, अनि "जोडा बनाउनुहोस्" मा क्लिक गर्नुहोस्। PadForge ले यो PC लाई कन्ट्रोलरमा लेख्छ र यसलाई दर्ता गर्छ। सकिएपछि कन्ट्रोलर निकाल्नुहोस् र Bluetooth मार्फत जडान गर्न PS बटन थिच्नुहोस्।</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 लाई USB केबलले जडान गर्नुहोस्, अनि "जोडा बनाउनुहोस्" मा क्लिक गर्नुहोस्। PadForge ले यो PC लाई कन्ट्रोलरमा लेख्छ र यसलाई दर्ता गर्छ। यो चलिरहँदा Bluetooth यन्त्रहरू केही सेकेन्डका लागि विच्छेद हुन्छन्, र आवाज एकछिन रोकिन सक्छ। सकिएपछि कन्ट्रोलर निकाल्नुहोस् र Bluetooth मार्फत जडान गर्न PS बटन थिच्नुहोस्।</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>कन्ट्रोलर सेटअप गर्दै। यसलाई USB मा जडान राख्नुहोस्।</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>तयार। कन्ट्रोलर निकाल्नुहोस् र PS बटन थिच्नुहोस्। यो तपाईंको यन्त्र सूचीमा देखिनेछ।</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB मा कुनै DualShock 3 भेटिएन। यसलाई USB केबलले जडान गरेर फेरि प्रयास गर्नुहोस्।</value></data>
@@ -4713,6 +4715,7 @@ PadForge ले विवरणहरू PadForge.exe छेउको crash.log 
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>जोडा बनाउने काम पूरा भएन। असफल भएको चरण माथि देखाइएको छ।</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ले आफ्नो Bluetooth ड्राइभर फेरि लोड गर्न सकेन, किनभने हटाइएको एउटा Bluetooth यन्त्रलाई यिनले अझै खुला राखेका छन्: {0}। प्रत्येकलाई बन्द वा पुनः सुरु गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ले आफ्नो Bluetooth ड्राइभर फेरि लोड गर्न सकेन, किनभने कुनै प्रोग्रामले हटाइएको Bluetooth यन्त्रलाई अझै खुला राखेको छ। आवाज बजाउने वा Bluetooth प्रयोग गर्ने प्रोग्रामहरू बन्द गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ले Bluetooth पुनः सुरु गरेन, त्यसैले जोडा बनाउने काम पूरा भएको छैन। Bluetooth प्रयोग गर्ने अन्य प्रोग्रामहरू बन्द गर्नुहोस्, अनि फेरि "जोडा बनाउनुहोस्" मा क्लिक गर्नुहोस्।</value></data>
   <data name="Common_Close" xml:space="preserve"><value>बन्द गर्नुहोस्</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ट्यागहरू</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>रिडरमा ट्याग ट्याप गर्नुहोस् र नाम दिनुहोस्। यो तपाईंले म्याप गर्न सक्ने बटन बन्छ।</value></data>
@@ -6519,6 +6522,7 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} लाइटबार</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>प्रोग्राम सुरु</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} दायरा</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} ब्लक गर्नुहोस्</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>आयात गरिएको प्रोफाइल</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>आयात गरिएको म्याक्रो</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>प्रिसेट {0}</value></data>
@@ -7285,7 +7289,7 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>जवाफ आएन</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} मा देखिएको प्रश्नको कसैले जवाफ दिएन।</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>अहिले होइन</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ले भर्खरै यो PC लाई अनुमति दिएन।</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ले अहिले यो PC बाट नयाँ अनुरोध लिँदैन।</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>रिमोट प्ले पज गरिएको छ</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>यो {0} फेरि सुरु हुन्छ।</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>चार यन्त्रले हेरिरहेका छन्</value></data>

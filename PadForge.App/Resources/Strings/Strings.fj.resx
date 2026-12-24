@@ -415,6 +415,7 @@
   <data name="About_TestimonyInvite" xml:space="preserve"><value>O ni sureti vakalevu mo ni sikova na ComeUntoChrist.org ka vulica eso tale me baleti Koya kei na Lotu i Jisu Karisito ni Yalododonu Edaidai.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder kei na decoder ni Opus me baleta na rorogo ni DualSense ena Bluetooth kei na rorogo ni Remote Play. Mai vei Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -1342,6 +1343,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Na pairing kei na transport ni Remote Link, kei na encryption ni Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -1385,7 +1387,9 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="DjiPair_Added" xml:space="preserve"><value>Remote sa vakuri</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Sa vakuri na remote ena {0}.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>E rawa ni wilika na PadForge me yacova e 8 na remote ena network. Kauta laivi e dua mo vakuria kina e dua tale.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Vakasemata na PlayStation Move se Navigation controller ena dua na USB cable, ka qai kiliki na Pair. Ena vola na PadForge na PC oqo ki na controller, maroroya na calibration ni motion ni Move, ka vakarejisitataka na controller. Ni cakacaka tiko oqo, ena mudu na isema ni iyaya Bluetooth me vica na sekodi, ka rawa ni tarovi vakalekaleka na rorogo. Ni sa oti, cavuta laivi na controller ka taqara na nona bulukau PS me semati ena Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>E sega ni kunei e dua na PlayStation Move se Navigation controller ena USB. Vakasemata ena dua na USB cable ka tovolea tale.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Vakasemata na DualShock 3 ena dua na USB cable, ka qai kiliki na Pair. Ena vola na PadForge na PC oqo ki na controller ka vakarejisitataka. Ni cakacaka tiko oqo, ena mudu na isema ni iyaya Bluetooth me vica na sekodi, ka rawa ni tarovi vakalekaleka na rorogo. Ni sa oti, cavuta laivi na controller ka taqara na bulukau PS me semati ena Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Vakarautaka tiko na controller. Me vakasemati tiko ena USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Sa vakarau. Cavuta laivi na controller ka taqara na bulukau PS. Ena basika ena nomu lisi ni iyaya.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>E sega ni kunei e dua na DualShock 3 ena USB. Vakasemata ena dua na USB cable ka tovolea tale.</value></data>
@@ -1395,6 +1399,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>E sega ni oti na pairing. E vakaraitaki e cake na ikalawa e calata.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>E sega ni rawa ni vakacuruma tale na Windows na nona Bluetooth driver, ni se dolava tiko e dua na Bluetooth device e sa kau tani o ira qo: {0}. Sogota se vakatekivuna tale yadua, ka qai tovolea tale.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>E sega ni rawa ni vakacuruma tale na Windows na nona Bluetooth driver, ni se dolava tiko e dua na porokaramu e dua na Bluetooth device e sa kau tani. Sogota na porokaramu e vakatagitaka na rorogo se vakayagataka na Bluetooth, ka qai tovolea tale.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>E sega ni vakatekivuna tale na Windows na Bluetooth, sa sega kina ni oti na pairing. Sogota na porokaramu tale eso e vakayagataka na Bluetooth, ka qai kiliki tale na Pair.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Sogota</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tara e dua na tag ena reader ka vakayacana. Ena yaco me dua na bulukau o rawa ni map.</value></data>
   <data name="Nfc_TapPrompt" xml:space="preserve"><value>Tara e dua na tag ena reader.</value></data>
@@ -2612,6 +2617,8 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Na server kei na client ni Model Context Protocol e vakayagataki ena ivakasemati ni dauveivuke kei na PadForge.exe --mcp, mai vei Model Context Protocol a Series of LF Projects, LLC. Na veivukei e caka ni bera ni toki ki na Apache 2.0, kei na code ni mcpdotnet a tubu mai kina, e tu ena ruku ni MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions kei na DependencyInjection.Abstractions, ka tara kina na MCP C# SDK, mai vei Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ivurevure ni Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Na sala e vakauta kina na Remote Play na iyaloyalo kei na rorogo, e taura kina na input ka semati kina, e wiliki mai na Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) kei na kena nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) kei na ZeroTier (MPL-2.0). Ivakamacala ga, e sega ni dua na code e vakauta.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ivurevure ni RivaTuner</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Sa semati e {0} na iyaya: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>Sa motu na {0} e {1} na gauna ena dua na miniti</value></data>
@@ -3348,7 +3355,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Sega na isau</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>E sega ni dua e sauma na card ni taro ena {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Se bera</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>E se qai sega ga ni vakatara na {0} na PC oqo.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Se bera ni ciqoma na {0} e dua na kerekere vou mai na PC oqo.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Sa vakacegui na Remote Play</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>E lesu tale mai {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>E va na iyaya e vakaraica tiko</value></data>
@@ -3421,4 +3428,5 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controller vakaivakarau, rorogo, port</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>E sega ni yacova na program tale eso na input ga o map. Na input kece tale e curu yani.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>E sega ni rawa ni cakava na isema vakadodonu na network oqo (e vaka me dua na mobile hotspot se carrier-grade NAT). E qai lako na isema ena dua na relay, ka vakaberaberataka. E rawa ni levei oya ena dua na VPN me vaka na ZeroTier, se na broadband ni vale.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Vakatabuya na {0}</value></data>
 </root>

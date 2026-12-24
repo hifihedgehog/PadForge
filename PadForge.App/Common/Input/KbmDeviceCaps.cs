@@ -91,6 +91,12 @@ namespace PadForge.Common.Input
         public MotionField Wheel { get; private set; }
         public MotionField Pan { get; private set; }
 
+        /// <summary>True when the mouse reports places on the screen instead of
+        /// movement. PadForge's mouse half sends movement, and this mouse would
+        /// take each report of it for a place, so it can be no slot's
+        /// mouse.</summary>
+        public bool ReportsPlaces => X?.Relative == false || Y?.Relative == false;
+
         /// <summary>The highest Windows mouse button the device reaches, 0 to
         /// 5.</summary>
         public int MouseButtonCount

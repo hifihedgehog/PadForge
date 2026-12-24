@@ -1573,7 +1573,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Bauer stereophonic-to-binaural crossfeed for headphone output.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Pure C# Opus encoder that drives DualSense speaker audio over Bluetooth. By Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder and decoder for DualSense audio over Bluetooth and for Remote Play’s sound. By Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Crosshair and magnifier references</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>The Cross and its dot from Skarbo’s CSGOCrosshair (no license published), the Circle, picture and outlined styles from Crosshair-Overlay (MIT), and the magnifier’s Lens and full-screen zoom from Microsoft’s Windows-classic-samples (MIT). Documentation only, no code ships.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4601,7 +4601,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Offline speech recognizer that hears voice macro phrases. By Alpha Cephei. The model ships inside PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Cryptography for Remote Link pairing and transport (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link pairing and transport, and Remote Play’s encryption.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Bundled Bluetooth profile and PSM filter drivers by nefarius that let a DualShock 3 connect over the shared radio. Installed in-app at pairing time.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4644,6 +4644,8 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="About_McpSdkDesc" xml:space="preserve"><value>The Model Context Protocol server and client behind the assistant connection and PadForge.exe --mcp, by Model Context Protocol a Series of LF Projects, LLC. Contributions made before its move to Apache 2.0, and the mcpdotnet code it grew from, are under MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions and DependencyInjection.Abstractions, which the MCP C# SDK is built on, by Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Remote Play references</value><comment>About page: title of a credit row, the sources behind Remote Play.</comment></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>How Remote Play sends the picture and the sound, takes input and connects, read from Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) and its nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) and ZeroTier (MPL-2.0). Documentation only, no code ships.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner references</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>The overlays shown through RivaTuner Statistics Server, written in the layout of the RivaTuner SDK’s RTSSSharedMemory.h (no license published) as CapFrameX (MIT) and RTSSSharedMemoryNET (LGPL-3.0) write it, and as Handheld Companion and steam-deck-tools (CC BY-NC-SA 4.0) drive it. Documentation only, no code ships.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Program signer references</value></data>
@@ -4714,9 +4716,9 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Added the remote at {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Enter an IPv4 address such as 192.168.1.20, with the port after a colon when it is not 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge reads up to 8 remotes over the network. Remove one to add another.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Connect the PlayStation Move or Navigation controller with a USB cable, then click Pair. PadForge writes this PC into the controller, saves the Move’s motion calibration, and registers it. When it finishes, unplug the controller and press its PS button to connect over Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Connect the PlayStation Move or Navigation controller with a USB cable, then click Pair. PadForge writes this PC into the controller, saves the Move’s motion calibration, and registers it. While it runs, Bluetooth devices disconnect for a few seconds, and sound may stop for a moment. When it finishes, unplug the controller and press its PS button to connect over Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>No PlayStation Move or Navigation controller found on USB. Connect it with a USB cable and try again.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Connect the DualShock 3 with a USB cable, then click Pair. PadForge writes this PC into the controller and registers it. When it finishes, unplug the controller and press the PS button to connect over Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Connect the DualShock 3 with a USB cable, then click Pair. PadForge writes this PC into the controller and registers it. While it runs, Bluetooth devices disconnect for a few seconds, and sound may stop for a moment. When it finishes, unplug the controller and press the PS button to connect over Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Setting up the controller. Keep it connected by USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Ready. Unplug the controller and press the PS button. It will appear in your device list.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>No DualShock 3 found on USB. Connect it with a USB cable and try again.</value></data>
@@ -4727,6 +4729,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Pairing did not complete. The step that failed is shown above.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows could not reload its Bluetooth driver, because a removed Bluetooth device is still held open by: {0}. Quit or restart each one, then try again.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows could not reload its Bluetooth driver, because a program still holds a removed Bluetooth device open. Quit programs that play sound or use Bluetooth, then try again.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows did not restart Bluetooth, so the pairing is not finished. Close other programs that use Bluetooth, then click Pair again.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Close</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC Tags</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tap a tag on the reader and name it. It becomes a button you can map.</value></data>
@@ -6614,6 +6617,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} lightbar</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Launch Program</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} range</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Block {0}</value><comment>Name of a macro the profile importer makes. {0} is a key, a mouse button, a wheel direction or a mouse axis. The macro keeps it from other programs.</comment></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Imported profile</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Imported macro</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Preset {0}</value></data>
@@ -7361,7 +7365,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>No Answer</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Nobody answered the card on {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Not Yet</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} did not allow this PC a moment ago.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} takes no new request from this PC yet.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play Is Paused</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>It is back {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Four Devices Are Watching</value></data>

@@ -1472,7 +1472,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Құлаққап шығысына арналған Bauer стерео-бинаурал кроссфиді.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>DualSense динамигінің дыбысын Bluetooth арқылы беретін таза C# тіліндегі Opus кодтағышы. Авторы Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>DualSense дыбысын Bluetooth арқылы беруге және «Қашықтан ойнау» дыбысына арналған Opus кодтағышы мен декодтағышы. Авторы Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Прицел және лупа сілтемелері</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Крест және оның нүктесі Skarbo-ның CSGOCrosshair жобасынан (лицензия жарияланбаған), Шеңбер, сурет және контурлы стильдер Crosshair-Overlay жобасынан (MIT), ал лупаның Линза режимі мен толық экранды ұлғайтуы Microsoft-тың Windows-classic-samples жобасынан (MIT). Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4467,7 +4467,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Дауыстық макрос сөз тіркестерін тыңдайтын желіден тыс сөйлеуді тану құралы. Авторы Alpha Cephei. Модель PadForge ішінде жеткізіледі.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Қашықтан байланыс жұптастыруы мен тасымалдауына арналған криптография (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Қашықтан байланыс жұптастыруы мен тасымалдауы, сондай-ақ «Қашықтан ойнау» шифрлауы.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius жасаған, DualShock 3 контроллерінің ортақ радио арқылы қосылуына мүмкіндік беретін, бірге жеткізілетін Bluetooth профилі мен PSM сүзгі драйверлері. Жұптастыру кезінде қолданба ішінде орнатылады.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4510,6 +4510,8 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Көмекші қосылымы мен PadForge.exe --mcp артындағы Model Context Protocol сервері және клиенті, автор: Model Context Protocol a Series of LF Projects, LLC. Apache 2.0 лицензиясына көшкенге дейін қосылған үлестер мен ол өсіп шыққан mcpdotnet коды MIT лицензиясымен берілген.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK құрылған Microsoft.Extensions.AI.Abstractions, Logging.Abstractions және DependencyInjection.Abstractions, автор: Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Қашықтан ойнау дереккөздері</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>«Қашықтан ойнау» кескін мен дыбысты қалай жіберетіні, енгізуді қалай қабылдайтыны және қалай қосылатыны. Оқылған көздер: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) және оның nICEr бөлігі (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) және ZeroTier (MPL-2.0). Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner сілтемелері</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server арқылы көрсетілетін оверлейлер, RivaTuner SDK жобасының RTSSSharedMemory.h файлының (лицензия жарияланбаған) құрылымымен жазылған, CapFrameX (MIT) және RTSSSharedMemoryNET (LGPL-3.0) оны қалай жазса солай, Handheld Companion және steam-deck-tools (CC BY-NC-SA 4.0) оны қалай басқарса солай. Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Бағдарламаны қол қоюшы сілтемелері</value></data>
@@ -4580,9 +4582,9 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0} мекенжайындағы пульт қосылды.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 сияқты IPv4 мекенжайын енгізіңіз, порт 40007 болмаса, оны қос нүктеден кейін жазыңыз.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge желі арқылы ең көбі 8 пультті оқиды. Басқасын қосу үшін біреуін алып тастаңыз.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move немесе Navigation контроллерін USB кабелімен қосып, «Жұптастыру» түймесін басыңыз. PadForge бұл компьютерді контроллерге жазады, Move контроллерінің қозғалыс калибрлеуін сақтайды және оны тіркейді. Аяқталғанда контроллерді ажыратып, Bluetooth арқылы қосылу үшін оның PS түймесін басыңыз.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move немесе Navigation контроллерін USB кабелімен қосып, «Жұптастыру» түймесін басыңыз. PadForge бұл компьютерді контроллерге жазады, Move контроллерінің қозғалыс калибрлеуін сақтайды және оны тіркейді. Бұл орындалып жатқанда Bluetooth құрылғылары бірнеше секундқа ажыратылады, ал дыбыс бір сәтке тоқтап қалуы мүмкін. Аяқталғанда контроллерді ажыратып, Bluetooth арқылы қосылу үшін оның PS түймесін басыңыз.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB арқылы PlayStation Move немесе Navigation контроллері табылмады. Оны USB кабелімен қосып, қайталап көріңіз.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 контроллерін USB кабелімен қосып, «Жұптастыру» түймесін басыңыз. PadForge бұл компьютерді контроллерге жазады және оны тіркейді. Аяқталғанда контроллерді ажыратып, Bluetooth арқылы қосылу үшін PS түймесін басыңыз.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 контроллерін USB кабелімен қосып, «Жұптастыру» түймесін басыңыз. PadForge бұл компьютерді контроллерге жазады және оны тіркейді. Бұл орындалып жатқанда Bluetooth құрылғылары бірнеше секундқа ажыратылады, ал дыбыс бір сәтке тоқтап қалуы мүмкін. Аяқталғанда контроллерді ажыратып, Bluetooth арқылы қосылу үшін PS түймесін басыңыз.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Контроллер бапталуда. Оны USB арқылы қосулы ұстаңыз.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Дайын. Контроллерді ажыратып, PS түймесін басыңыз. Ол құрылғылар тізіміңізде пайда болады.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB арқылы DualShock 3 табылмады. Оны USB кабелімен қосып, қайталап көріңіз.</value></data>
@@ -4593,6 +4595,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Жұптастыру аяқталмады. Сәтсіз аяқталған қадам жоғарыда көрсетілген.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows өзінің Bluetooth драйверін қайта жүктей алмады, себебі жойылған Bluetooth құрылғысын мына бағдарламалар әлі ашық ұстап тұр: {0}. Әрқайсысын жабыңыз немесе қайта іске қосыңыз, содан кейін қайталап көріңіз.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows өзінің Bluetooth драйверін қайта жүктей алмады, себебі қандай да бір бағдарлама жойылған Bluetooth құрылғысын әлі ашық ұстап тұр. Дыбыс ойнататын немесе Bluetooth қолданатын бағдарламаларды жабыңыз, содан кейін қайталап көріңіз.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows Bluetooth байланысын қайта іске қоспады, сондықтан жұптастыру аяқталмады. Bluetooth қолданатын басқа бағдарламаларды жабыңыз, содан кейін «Жұптастыру» түймесін қайта басыңыз.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Жабу</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC белгілері</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Белгіні оқу құрылғысына тигізіп, оған ат беріңіз. Ол сәйкестендіруге болатын түймеге айналады.</value></data>
@@ -6507,6 +6510,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} жарық жолағы</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Бағдарламаны іске қосу</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} ауқымы</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} бұғаттау</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Импортталған профиль</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Импортталған макрос</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Алдын ала орнату {0}</value></data>
@@ -7158,7 +7162,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Жауап жоқ</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} компьютеріндегі сұрауға ешкім жауап бермеді.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Әлі ерте</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} компьютері жаңа ғана бұл компьютерге рұқсат бермеді.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} компьютері бұл компьютерден жаңа сұрауды әзірге қабылдамайды.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Қашықтан ойнау кідіртілген</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Қайта қосылатын уақыты: {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Төрт құрылғы көріп жатыр</value></data>

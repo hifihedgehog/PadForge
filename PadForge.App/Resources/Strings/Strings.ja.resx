@@ -2522,7 +2522,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>ヘッドホン出力向けの Bauer ステレオ・バイノーラル・クロスフィード。</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth経由のDualSenseスピーカー音声を支える純C#製Opusエンコーダー。Logan Stromberg作。</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth 経由の DualSense 音声とリモートプレイの音声に使う Opus エンコーダー兼デコーダー。Logan Stromberg作。</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>クロスヘアと拡大鏡の参照元</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>十字とその中心の点は Skarbo の CSGOCrosshair (ライセンス未公開)、円、画像、縁取りのスタイルは Crosshair-Overlay (MIT)、拡大鏡のレンズと全画面ズームは Microsoft の Windows-classic-samples (MIT) から読み取りました。資料のみで、コードは同梱していません。</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -3638,7 +3638,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>音声マクロのフレーズを認識するオフライン音声認識器。Alpha Cephei 製。モデルは PadForge に同梱されています。</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link のペアリングと通信を支える暗号処理（X25519、Ed25519、ChaCha20-Poly1305）。</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link のペアリングと通信、およびリモートプレイの暗号化。</value></data>
   <data name="Status_RecordKindUp_Format" xml:space="preserve"><value>記録中「{0}」: 「上」方向の入力を押してください…</value></data>
   <data name="Status_RecordKindDown_Format" xml:space="preserve"><value>記録中「{0}」: 次に「下」方向の入力を押してください…</value></data>
   <data name="Common_Duplicate" xml:space="preserve"><value>複製</value></data>
@@ -4063,8 +4063,9 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ペアリングは完了しませんでした。失敗した手順は上に表示されています。</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows が Bluetooth ドライバーを再読み込みできなかったのは、取り外された Bluetooth デバイスが次のものによって開かれたままになっているためです: {0}。それぞれを終了または再起動してから、やり直してください。</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows が Bluetooth ドライバーを再読み込みできなかったのは、プログラムが取り外された Bluetooth デバイスを開いたままにしているためです。音声を再生するプログラムや Bluetooth を使うプログラムを終了してから、やり直してください。</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows が Bluetooth を再起動しなかったため、ペアリングは完了していません。Bluetooth を使うほかのプログラムを終了してから、もう一度「ペアリング」をクリックしてください。</value></data>
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>PlayStation コントローラー用の Bluetooth ドライバーをインストールできませんでした。</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 を USB ケーブルで接続し、「ペアリング」をクリックします。PadForge がこの PC をコントローラーに書き込み、登録します。完了したらケーブルを抜き、PS ボタンを押して Bluetooth で接続してください。</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 を USB ケーブルで接続し、「ペアリング」をクリックします。PadForge がこの PC をコントローラーに書き込み、登録します。実行中は Bluetooth デバイスが数秒間切断され、音声が一瞬途切れることがあります。完了したらケーブルを抜き、PS ボタンを押して Bluetooth で接続してください。</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB 上に DualShock 3 が見つかりません。USB ケーブルで接続して、もう一度お試しください。</value></data>
   <data name="Ds3Pair_DriverUntrusted" xml:space="preserve"><value>この PC では署名証明書が信頼されていないため、Windows は DualShock 3 用の PadForge USB ドライバーをインストールしません。</value></data>
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>この PC では Windows が PadForge の USB ドライバーを拒否し、Windows 標準の WinUSB ドライバーもコントローラーを使用できませんでした。</value></data>
@@ -4565,7 +4566,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0} の送信機を追加しました。</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 のような IPv4 アドレスを入力してください。ポートが 40007 以外の場合は、コロンの後に指定します。</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge がネットワーク経由で読み取れる送信機は 8 台までです。追加するには 1 台削除してください。</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move またはナビゲーションコントローラーを USB ケーブルで接続し、ペアリングをクリックしてください。PadForge がこの PC をコントローラーに書き込み、Move のモーションキャリブレーションを保存して登録します。完了したらコントローラーを外し、PS ボタンを押して Bluetooth で接続してください。</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move またはナビゲーションコントローラーを USB ケーブルで接続し、ペアリングをクリックしてください。PadForge がこの PC をコントローラーに書き込み、Move のモーションキャリブレーションを保存して登録します。実行中は Bluetooth デバイスが数秒間切断され、音声が一瞬途切れることがあります。完了したらコントローラーを外し、PS ボタンを押して Bluetooth で接続してください。</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB で PlayStation Move またはナビゲーションコントローラーが見つかりません。USB ケーブルで接続してからもう一度お試しください。</value></data>
   <data name="Pad_ExtendedCloneDevice" xml:space="preserve"><value>デバイスを1:1で複製</value></data>
   <data name="Pad_ExtendedCloneDeviceTooltip" xml:space="preserve"><value>選択したデバイスのすべての軸、ボタン、ハットを、同じ番号の仮想出力へそのままマッピングします。レイアウトをデバイスに合わせて調整し、スロット上のこのデバイスの行を1:1パススルーで置き換えます。</value></data>
@@ -4955,6 +4956,8 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="About_McpSdkDesc" xml:space="preserve"><value>アシスタント接続と PadForge.exe --mcp の基盤となる Model Context Protocol のサーバーとクライアント。提供元は Model Context Protocol a Series of LF Projects, LLC。Apache 2.0 へ移行する前の貢献分と、その元になった mcpdotnet のコードは MIT です。</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK の基盤となる Microsoft.Extensions.AI.Abstractions、Logging.Abstractions、DependencyInjection.Abstractions。提供元は Microsoft。</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>リモートプレイの参照元</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>リモートプレイが映像と音声を送り、入力を受け取り、接続する仕組みは、Android (Apache-2.0)、BoringSSL (Apache-2.0)、Chromium (BSD-3-Clause)、displayrecorder (MIT)、FFmpeg (LGPL-2.1-or-later)、Firefox (MPL-2.0) とその nICEr (BSD-3-Clause)、libdatachannel (MPL-2.0)、libinput (MIT)、libjuice (MPL-2.0)、libpeer (MIT)、libsrtp (BSD-3-Clause)、libwebrtc (BSD-3-Clause)、Moonlight (GPL-3.0)、noVNC (MPL-2.0)、OBS Studio (GPL-2.0-or-later)、Pion Interceptor (MIT)、QEMU (GPL-2.0)、Selkies (MPL-2.0)、SharpSRTP (MIT)、spice-gtk (LGPL-2.1-or-later)、Sunshine (GPL-3.0)、ZeroTier (MPL-2.0) から読み取りました。資料のみで、コードは同梱していません。</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner の参照元</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server 経由で表示されるオーバーレイは、RivaTuner SDK の RTSSSharedMemory.h (ライセンス未公開) のレイアウトで、CapFrameX (MIT) と RTSSSharedMemoryNET (LGPL-3.0) の書き方、および Handheld Companion と steam-deck-tools (CC BY-NC-SA 4.0) の使い方に倣って書き込みます。資料のみで、コードは同梱していません。</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>プログラム署名者の参照元</value></data>
@@ -6474,6 +6477,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} のライトバー</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>プログラムを起動</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} の範囲</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} をブロック</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>インポートしたプロファイル</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>インポートしたマクロ</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>プリセット {0}</value></data>
@@ -7240,7 +7244,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>応答がありません</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} の確認メッセージに誰も応答しませんでした。</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>まだリクエストできません</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} は、先ほどこの PC を許可しませんでした。</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} は、この PC からの新しいリクエストをまだ受け付けません。</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>リモートプレイは一時停止中です</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>{0} に再開します。</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>4台のデバイスが表示中です</value></data>

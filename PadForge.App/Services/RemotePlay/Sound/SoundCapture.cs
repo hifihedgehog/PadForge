@@ -44,7 +44,9 @@ namespace PadForge.Services.RemotePlay.Sound
         internal static ISoundCapture Open() => Open(false, false);
 
         /// <summary>One that goes on hearing the PC when its output is muted.
-        /// Throws where Windows has no loopback of all programs.</summary>
+        /// Throws where Windows has no loopback of all programs, and a
+        /// <see cref="TimeoutException"/> when Windows gives no
+        /// answer.</summary>
         internal static ISoundCapture OpenPastMute() => Open(true, false);
 
         /// <summary>One that leaves out PadForge's own sound. It hears past a

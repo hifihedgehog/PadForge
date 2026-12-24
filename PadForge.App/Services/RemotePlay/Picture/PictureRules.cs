@@ -144,17 +144,23 @@ namespace PadForge.Services.RemotePlay.Picture
         private const double Memory = 3 * MediaClock.Second;
 
         private readonly object _gate = new();
-        private double _asked, _sent, _lately;
+        private double _asked, _sent, _lately, _often;
         private long _time;
+
+        /// <summary>The most shares of the rate one picture may have: what the
+        /// network carries in a thirtieth of a second, and two shares at
+        /// least.</summary>
+        internal static double MostShares(int fps) => Math.Max(2, fps / 30.0);
 
         /// <summary>Bits a second to ask for with the next picture. One that
         /// comes after twice the usual time gets twice the share, so a game at
-        /// 30 pictures a second has the whole rate at a named 60. More would be
-        /// a burst after a quiet screen.</summary>
+        /// 30 pictures a second has the whole rate, whatever number is named.
+        /// More than <see cref="MostShares"/> would be a burst after a quiet
+        /// screen.</summary>
         /// <param name="target">What the network carries.</param>
         /// <param name="gap">Time since the last picture.</param>
         public int Ask(int target, int fps, long gap)
-            => (int)(target * Math.Clamp(gap * (double)fps / MediaClock.Second, 1, 2) / Over);
+            => (int)(target * Math.Clamp(gap * (double)fps / MediaClock.Second, 1, MostShares(fps)) / Over);
 
         /// <summary>How much more than asked for came out during the last
         /// seconds, 1 to 2. libwebrtc corrects its encoders the same way
@@ -164,12 +170,15 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>Bits a second that came out during the last second.</summary>
         public double Lately(long now) { lock (_gate) return _lately * Fade(now, MediaClock.Second); }
 
+        /// <summary>Pictures that came out during the last second.</summary>
+        public double Often(long now) { lock (_gate) return _often * Fade(now, MediaClock.Second); }
+
         public void CameOut(int bits, double share, long now)
         {
             lock (_gate)
             {
-                double fade = Fade(now, Memory);
-                (_asked, _sent, _lately) = (_asked * fade + share, _sent * fade + bits, _lately * Fade(now, MediaClock.Second) + bits);
+                double fade = Fade(now, Memory), second = Fade(now, MediaClock.Second);
+                (_asked, _sent, _lately, _often) = (_asked * fade + share, _sent * fade + bits, _lately * second + bits, _often * second + 1);
                 _time = now;
             }
         }

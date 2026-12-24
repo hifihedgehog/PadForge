@@ -135,7 +135,6 @@ namespace PadForge.Common.Input.Peripherals
         /// <summary>One light, the one color OpenRGB sends.</summary>
         internal static LightMap MapOf(ushort productId)
         {
-            var device = RazerHidTable.Device(productId);
             return new LightMap(new[] { new LightInfo(0, LightKind.Zone, 0, LightKeySource.None) { Zone = 1 } })
             {
                 Product = RazerHidTable.Product(productId),

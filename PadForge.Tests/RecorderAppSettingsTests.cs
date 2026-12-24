@@ -98,6 +98,7 @@ namespace PadForge.Tests
             Assert.Equal(Text(main.Dashboard.EnableGameModServer), app["EnableGameModServer"]);
             Assert.Equal(Text(main.Dashboard.GameModServerPort), app["GameModServerPort"]);
             Assert.Equal(Text(main.Dashboard.WebControllerPort), app["WebControllerPort"]);
+            Assert.Equal("0", app["DefaultProfileWebControllerPort"]); // it has no other one
             Assert.Equal(Text(main.Dashboard.RemoteLinkPort), app["RemoteLinkPort"]);
             Assert.Equal(Text(main.Dashboard.EnableProfileOverlay), app["EnableProfileOverlay"]);
             Assert.Equal(Text(main.Dashboard.EnableAutomation), app["EnableAutomation"]);

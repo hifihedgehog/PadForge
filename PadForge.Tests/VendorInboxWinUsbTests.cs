@@ -69,26 +69,33 @@ namespace PadForge.Tests
         }
 
         /// <summary>A node the inbox driver does not take stops the bind:
-        /// every node goes back to its own driver and is held.</summary>
+        /// every node goes back to its own driver, and that one is held. The
+        /// other controllers of the model are offered a bind again.</summary>
         [Fact]
-        public void AFailedInboxBind_PutsEveryNodeBack_AndHoldsThem()
+        public void AFailedInboxBind_PutsEveryNodeBack_AndHoldsTheOneThatFailed()
         {
-            const string a = @"USB\VID_1CCF&PID_8008&MI_00\VU-TEST-A", b = @"USB\VID_1CCF&PID_8008&MI_01\VU-TEST-B";
+            const string a = @"USB\VID_057E&PID_0337\VU-TEST-A", b = @"USB\VID_057E&PID_0337\VU-TEST-B";
             var bound = new List<string>();
             var putBack = new List<string>();
             bool asked = false;
             try
             {
-                bool ok = VendorUsbDriverInstaller.BindInbox(new[] { a, b },
+                string failed = VendorUsbDriverInstaller.BindInbox(a, new[] { a, b },
                     id => { bound.Add(id); return id == a; },
                     () => { asked = true; return true; },
-                    putBack.Add);
-                Assert.False(ok);
+                    putBack.Add, _ => { });
+                Assert.Equal(b, failed);
                 Assert.False(asked);
                 Assert.Equal(new[] { a, b }, bound);
                 Assert.Equal(new[] { a, b }, putBack);
-                Assert.True(Ds3DriverInstaller.InboxBindHeld(a));
+                Assert.False(Ds3DriverInstaller.InboxBindHeld(a));
                 Assert.True(Ds3DriverInstaller.InboxBindHeld(b));
+
+                // Both took the driver, and the one asked for never came up.
+                Ds3DriverInstaller.NoteInboxBind(new[] { b }, landed: true);
+                Assert.Equal(a, VendorUsbDriverInstaller.BindInbox(a, new[] { a, b }, _ => true, () => false, _ => { }, _ => { }));
+                Assert.True(Ds3DriverInstaller.InboxBindHeld(a));
+                Assert.False(Ds3DriverInstaller.InboxBindHeld(b));
             }
             finally { Ds3DriverInstaller.NoteInboxBind(new[] { a, b }, landed: true); }
         }
@@ -102,16 +109,69 @@ namespace PadForge.Tests
             var putBack = new List<string>();
             try
             {
-                Assert.False(VendorUsbDriverInstaller.BindInbox(new[] { a }, _ => true, () => false, putBack.Add));
+                Assert.Equal(a, VendorUsbDriverInstaller.BindInbox(a, new[] { a }, _ => true, () => false, putBack.Add, _ => { }));
                 Assert.Equal(new[] { a }, putBack);
                 Assert.True(Ds3DriverInstaller.InboxBindHeld(a));
 
                 putBack.Clear();
-                Assert.True(VendorUsbDriverInstaller.BindInbox(new[] { a }, _ => true, () => true, putBack.Add));
+                Assert.Null(VendorUsbDriverInstaller.BindInbox(a, new[] { a }, _ => true, () => true, putBack.Add, _ => { }));
                 Assert.Empty(putBack);
                 Assert.False(Ds3DriverInstaller.InboxBindHeld(a));
             }
             finally { Ds3DriverInstaller.NoteInboxBind(new[] { a }, landed: true); }
+        }
+
+        /// <summary>A second controller of a model whose first one is held:
+        /// the bind takes the second alone. A click on the held one takes
+        /// both.</summary>
+        [Fact]
+        public void ABindForOneController_LeavesAHeldOneOfItsModelAlone()
+        {
+            const string a = @"USB\VID_057E&PID_0337\VU-TEST-4", b = @"USB\VID_057E&PID_0337\VU-TEST-5";
+            var nodes = new[] { Node(a), Node(b), Node(@"USB\VID_057E&PID_0337\VU-TEST-6", "WINUSB") };
+            var from = new[] { "", "HidUsb" };
+            string[] Taken(string asked) => VendorUsbDriverInstaller.InboxNodes(Pad, asked, nodes, from).ConvertAll(n => n.InstanceId).ToArray();
+            try
+            {
+                Assert.Equal(new[] { a, b }, Taken(b));
+                Ds3DriverInstaller.NoteInboxBind(new[] { a }, landed: false);
+                Assert.Equal(new[] { b }, Taken(b));
+                Assert.Equal(new[] { a, b }, Taken(a));
+            }
+            finally { Ds3DriverInstaller.NoteInboxBind(new[] { a }, landed: true); }
+        }
+
+        /// <summary>Windows brings the interface up a moment after the bind.
+        /// A controller that lands on a later look is neither put back nor
+        /// held, and the look goes on for 5 seconds.</summary>
+        [Fact]
+        public void AnInboxBind_IsWaitedFor()
+        {
+            const string a = @"USB\VID_057E&PID_0337\VU-TEST-3";
+            var putBack = new List<string>();
+            int looks = 0, waited = 0;
+            try
+            {
+                Assert.Null(VendorUsbDriverInstaller.BindInbox(a, new[] { a }, _ => true, () => ++looks == 20, putBack.Add, ms => waited += ms));
+                Assert.Empty(putBack);
+                Assert.False(Ds3DriverInstaller.InboxBindHeld(a));
+                Assert.Equal(19 * 250, waited);
+            }
+            finally { Ds3DriverInstaller.NoteInboxBind(new[] { a }, landed: true); }
+        }
+
+        /// <summary>The engine's stop and a canceled pairing do not reach a
+        /// bind to Windows' own WinUSB that has begun: cut short, it counted
+        /// as failed, and the controller was held until PadForge
+        /// restarted.</summary>
+        [Theory]
+        [InlineData(typeof(VendorUsbDriverInstaller), "BindInboxNow")]
+        [InlineData(typeof(Ds3DriverInstaller), "BindInboxWinUsb")]
+        public void AnInboxBindThatHasBegun_IsNotCutShort(System.Type type, string method)
+        {
+            var bind = type.GetMethod(method, System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            Assert.NotNull(bind);
+            Assert.DoesNotContain(bind.GetParameters(), p => p.ParameterType == typeof(System.Threading.CancellationToken));
         }
 
         /// <summary>The take-back undoes only PadForge's own inbox bind:

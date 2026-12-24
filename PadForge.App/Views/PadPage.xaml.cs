@@ -2542,11 +2542,12 @@ namespace PadForge.Views
         /// <summary>Puts the focus on the shown section's first control once
         /// it is laid out, unless it is in the section already: after
         /// Ctrl+Tab, after a key on a control in one section opened another,
-        /// and after Search or the Overlays page opened a section.</summary>
+        /// and after Search or the Overlays page opened a section. A window
+        /// that is not active is left alone.</summary>
         internal void TakeSectionFocus()
             => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() =>
             {
-                if (SectionTabs.SelectedContent is UIElement content && content.IsVisible && !content.IsKeyboardFocusWithin)
+                if (WindowIsActive() && SectionTabs.SelectedContent is UIElement content && content.IsVisible && !content.IsKeyboardFocusWithin)
                     content.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
             }));
 
@@ -2583,17 +2584,28 @@ namespace PadForge.Views
         /// press no real key. Null outside tests.</summary>
         internal static Func<bool> KeyboardWasLastForTest;
 
+        /// <summary>Whether the page's window is the active one. The key a user
+        /// presses always comes to an active window. An assistant's press can
+        /// open the page while another program is in front, and a focus moved
+        /// then would activate PadForge's window, which an assistant must never
+        /// do.</summary>
+        private bool WindowIsActive() => WindowIsActiveForTest?.Invoke() ?? Window.GetWindow(this)?.IsActive == true;
+
+        /// <summary>Stands in for whether this page's window is the active one
+        /// in tests, whose windows never are. Null outside tests.</summary>
+        internal static Func<bool> WindowIsActiveForTest;
+
         /// <summary>Puts the focus on the page's first control once the page
         /// shows, unless it is in the page already. Home's first-run tiles,
         /// Add a Controller, a Home card, the Profiles page's controller
         /// picture and Search's controller result open this page, and each
         /// left the focus on a control that the page change hid, so the
         /// focus fell to the window and the next Tab started over at the
-        /// sidebar.</summary>
+        /// sidebar. A window that is not active is left alone.</summary>
         internal void TakeFocus()
             => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() =>
             {
-                if (IsVisible && !IsKeyboardFocusWithin)
+                if (WindowIsActive() && IsVisible && !IsKeyboardFocusWithin)
                     MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
             }));
 

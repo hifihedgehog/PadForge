@@ -74,7 +74,7 @@ namespace PadForge.Tests
         public void Dispose() { }
     }
     /// <summary>The 90-byte reports as OpenRGB builds them, the checksum the
-    /// XOR of bytes 3 to 88 (RazerController.cpp:602-623 and 629-651).</summary>
+    /// XOR of bytes 3 to 88 (RazerController.cpp:603-624 and 630-652 at 252dbed4).</summary>
     internal static class RazerReport90
     {
         public static string Of(byte transaction, byte cls, byte cmd, byte size, params byte[] arguments)
@@ -101,7 +101,7 @@ namespace PadForge.Tests
     }
     /// <summary>The registrations of the Razer devices OpenRGB lights
     /// through controllers of their own (#557), read from
-    /// RazerControllerDetect.cpp at b9d903b5 into RazerHidTable.</summary>
+    /// RazerControllerDetect.cpp at 252dbed4 into RazerHidTable.</summary>
     public class RazerHidRegistrationTests
     {
         /// <summary>The families, by OpenRGB's detector function.</summary>
@@ -212,7 +212,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>The razer_device entries the generator read, against
-        /// RazerDevices.cpp at b9d903b5.</summary>
+        /// RazerDevices.cpp at 252dbed4.</summary>
         [Fact]
         public void TheDeviceEntries_AreOpenRgbs()
         {

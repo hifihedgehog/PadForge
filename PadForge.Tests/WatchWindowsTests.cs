@@ -206,6 +206,38 @@ namespace PadForge.Tests
             Assert.All(open, w => Assert.Null(w.Session.Watch));
         }, TimeSpan.FromMinutes(2), "the test of the watching windows timed out");
 
+        /// <summary>A PC that gets another name has it in its open window too:
+        /// in the title, in the head and in each sentence. Watch for a PC whose
+        /// window is open brings the name along as well.</summary>
+        [Fact]
+        public void ANewName_ReachesTheOpenWindow() => PageRenderDumpPages.WithApp((_, _) =>
+        {
+            var windows = new WatchWindows(() => null, new WatchStore());
+            var rig = new Rig();
+            rig.Settings.PeerRenameRequested += windows.Rename;
+            windows.Show(rig.Living, "Living Room");
+            windows.Show(rig.Office, "Office");
+            var living = windows.Open.Single(w => w.Session.Name == "Living Room");
+            living.Session.Follow(LinkWatchState.Waiting);
+            Assert.Contains("Living Room", living.Session.Panel.Title);
+
+            void Is(string name)
+            {
+                Assert.Equal((name + " - PadForge", name, name), (living.Title, living.HeadName.Text, living.Session.Name));
+                Assert.Contains(name, living.Session.Panel.Title);
+                Assert.Contains("Office - PadForge", windows.Open.Select(w => w.Title));
+            }
+            windows.Show(rig.Living, "Den");
+            Is("Den");
+            rig.Settings.TrustedPeers.Single(p => p.FingerprintHex == rig.Living).Name = "Study";
+            Is("Study");
+            // A PC that is not watched.
+            windows.Rename("cc", "Garage");
+            Assert.Equal(2, windows.Open.Count);
+            windows.CloseAll();
+            Assert.Contains("_viewModel.Settings.PeerRenameRequested += _watchWindows.Rename;", ExtrasPageTests.RepoText("PadForge.App", "MainWindow.RemotePlay.cs"));
+        }, TimeSpan.FromMinutes(2), "the test of a watched PC's name timed out");
+
         /// <summary>What the user picks for one PC, and how loud it is, is there
         /// again the next time, for that PC alone. PadForge.xml hears of it at
         /// once, not only when the window closes.</summary>

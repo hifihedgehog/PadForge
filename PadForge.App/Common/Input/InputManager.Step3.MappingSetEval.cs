@@ -2105,7 +2105,8 @@ namespace PadForge.Common.Input
                 }
                 case "Passive":
                     // #119: a No-Button layer never self-engages. It owns a tab
-                    // and mappings, reached only via a Cycle queue or Custom jump.
+                    // and mappings, reached only via a Cycle queue or a macro's
+                    // Switch Layer action.
                     break;
                 case "Hold":
                 default:
@@ -2245,7 +2246,8 @@ namespace PadForge.Common.Input
             int slotIndex, string readGuid)
         {
             // Input-less layers (#119) are passive targets: no own button, so
-            // they never self-engage and are reached only via Cycle / Custom jump.
+            // they never self-engage and are reached only via a Cycle queue or a
+            // macro's Switch Layer action.
             // A layer switched to Passive (No Button) keeps the input it had,
             // which reads nothing. Read, it fed the postpone suppression and
             // swallowed a key no activator used.

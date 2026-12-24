@@ -633,7 +633,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="About_TestimonyInvite" xml:space="preserve"><value>Asaina am-pitiavana ianao hitsidika ny ComeUntoChrist.org mba hahafantatra bebe kokoa momba Azy sy ny Fiangonan'i Jesoa Kristy ho an'ny Olomasin'ny Andro Farany.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encodeur Opus C# madio izay mitondra ny feon'ny haut-parleur DualSense amin'ny Bluetooth. Nataon'i Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encodeur sy décodeur Opus ho an'ny feon'ny DualSense amin'ny Bluetooth sy ho an'ny feon'ny Remote Play. Nataon'i Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Loharano momba ny crosshair sy ny fitaratra manalehibe</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
@@ -2982,7 +2982,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Mpamantatra teny tsy mila Internet izay mandre ny fehezanteny macro feo. Nataon'i Alpha Cephei. Ao anatin'ny PadForge ny modely.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kriptografia ho an'ny fampifandraisana sy fifamindrana Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Fampifandraisana sy fifamindrana Remote Link, ary chiffrement an'ny Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Driver profile Bluetooth sy sivana PSM ato anatiny nataon'i nefarius, ahafahan'ny DualShock 3 mifandray amin'ny radio iombonana. Apetraka ao anatin'ny app rehefa manao fampifandraisana.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -3054,7 +3054,9 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Nampiana ny remote ao amin'ny {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Ampidiro adiresy IPv4 toy ny 192.168.1.20, misy ny port aorian'ny teboka roa raha tsy 40007 izy.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>Hatramin'ny remote 8 no vakian'ny PadForge amin'ny tambajotra. Esory ny iray mba hanampiana hafa.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Ampifandraiso amin'ny tariby USB ny contrôleur PlayStation Move na Navigation, dia tsindrio ny Appairer. Manoratra ity PC ity ao anatin'ny contrôleur i PadForge, mitahiry ny calibration ny fihetsik'ilay Move, ary manoratra anarana ilay contrôleur. Mandritra izany, tapaka mandritra ny segondra vitsy ny fifandraisan'ny fitaovana Bluetooth, ary mety hijanona vetivety ny feo. Rehefa vita izany, esory ny tariby ny contrôleur ary tsindrio ny bokotra PS eo aminy mba hifandray amin'ny Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Tsy misy contrôleur PlayStation Move na Navigation hita amin'ny USB. Ampifandraiso amin'ny tariby USB izy ary andramo indray.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ampifandraiso amin'ny tariby USB ny DualShock 3, dia tsindrio ny Appairer. Manoratra ity PC ity ao anatin'ny contrôleur i PadForge, ary manoratra anarana ilay contrôleur. Mandritra izany, tapaka mandritra ny segondra vitsy ny fifandraisan'ny fitaovana Bluetooth, ary mety hijanona vetivety ny feo. Rehefa vita izany, esory ny tariby ny contrôleur ary tsindrio ny bokotra PS mba hifandray amin'ny Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Amboarina ny contrôleur. Avelao hifandray amin'ny USB izy.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Vonona. Esory ny tariby ny contrôleur ary tsindrio ny bokotra PS. Hiseho ao amin'ny lisitry ny fitaovanao izy.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Tsy misy DualShock 3 hita amin'ny USB. Ampifandraiso amin'ny tariby USB izy ary andramo indray.</value></data>
@@ -3065,6 +3067,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Tsy vita ny appairage. Aseho etsy ambony ny dingana tsy nahomby.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Tsy afaka namerina nampiditra ny driver Bluetooth-ny i Windows, satria mbola tazonin'ireto misokatra ny fitaovana Bluetooth iray efa nesorina: {0}. Akatony na avereno atomboka ny tsirairay, dia andramo indray.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Tsy afaka namerina nampiditra ny driver Bluetooth-ny i Windows, satria mbola misy programa iray mitazona misokatra fitaovana Bluetooth efa nesorina. Akatony ireo programa mamoaka feo na mampiasa Bluetooth, dia andramo indray.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Tsy namerina nanomboka ny Bluetooth i Windows, ka tsy vita ny appairage. Akatony ny programa hafa mampiasa Bluetooth, dia tsindrio indray ny Appairer.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Akatony</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Kitiho eo amin'ny mpamaky ny tag iray ary omeo anarana. Lasa bokotra azonao atao mapping izy.</value></data>
@@ -5384,6 +5387,8 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Ny mpizara sy mpanjifa Model Context Protocol ao ambadiky ny fifandraisana amin'ny mpanampy sy ny PadForge.exe --mcp, nataon'ny Model Context Protocol a Series of LF Projects, LLC. Ny fandraisana anjara natao talohan'ny nifindrany tamin'ny Apache 2.0, sy ny kaody mcpdotnet niaviany, dia eo ambanin'ny MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ary DependencyInjection.Abstractions, izay iorenan'ny MCP C# SDK, nataon'ny Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Loharano momba ny Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ny fomba andefasan'ny Remote Play ny sary sy ny feo, andraisany ny fampidirana ary ifandraisany, novakiana avy amin'ny Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) sy ny nICEr ao aminy (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ary ZeroTier (MPL-2.0). Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Loharano momba ny RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ireo overlay aseho amin'ny alalan'ny RivaTuner Statistics Server, nosoratana araka ny firafitry ny RTSSSharedMemory.h avy amin'ny RivaTuner SDK (tsy misy fahazoan-dalana navoaka) toy ny fanoratan'ny CapFrameX (MIT) sy RTSSSharedMemoryNET (LGPL-3.0) azy, ary toy ny fampiasan'ny Handheld Companion sy steam-deck-tools (CC BY-NC-SA 4.0) azy. Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Loharano momba ny mpanao sonia programa</value></data>
@@ -6084,7 +6089,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Tsy misy valiny</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Tsy nisy namaly ny fanontaniana tao amin'ny {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Mbola tsy azo atao</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Vao avy nandà ity PC ity ny {0}.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Mbola tsy mandray fangatahana vaovao avy amin'ity PC ity ny {0}.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Miato ny Remote Play</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Hiverina izy {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Fitaovana efatra no mijery</value></data>
@@ -6237,4 +6242,5 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="About_CPythonDesc" xml:space="preserve"><value>Ny fomba fanombohana ny plugin na script Python rehefa tsy manonona programa ny rakitra misy azy, amin'ny alalan'ny py launcher. Novakiana ho antontan-taratasy fotsiny, tsy misy kaody ampidirina.</value></data>
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Loharano momba ny Flydigi Vader</value></data>
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Ny hetsika an'ny Vader 3 sy Vader 3 Pro ao amin'ny fork an'ny SDL, avy amin'ny vader-3-pro-gyro an'i fishchev (tsy misy fahazoan-dalana navoaka) sy ny naoty an'ny openflydigi (MIT). Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Sakano {0}</value></data>
 </root>

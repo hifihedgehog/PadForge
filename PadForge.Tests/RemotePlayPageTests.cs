@@ -204,6 +204,46 @@ namespace PadForge.Tests
             Assert.Equal("Connecting", page.Click("act").Card.Title);
         }
 
+        /// <summary>A page that opens where nobody sees it asks nothing. Seen
+        /// at last it asks, and the PC gets its five seconds from
+        /// then.</summary>
+        [Fact]
+        public void APageThatOpensHidden_AsksWhenItIsSeen()
+        {
+            var page = new Page(before: "document.hidden = true").Load().Run("advance(10000)");
+            Assert.Equal(0, page.Number("sockets.length"));
+            page.Run("hide(false)");
+            Assert.Equal((1, "asking", "Connecting"), (page.Number("sockets.length"), page.Card.State, page.Card.Title));
+            Assert.Equal("Connecting", page.Run("advance(4999)").Card.Title);
+            Assert.Equal("No Answer Yet", page.Run("advance(1)").Card.Title);
+        }
+
+        /// <summary>The PC ends a card whose time is over. Where it says
+        /// nothing, the line is dead and the page dials anew. The card has its
+        /// whole time first, and a page nobody sees ends nothing.</summary>
+        [Fact]
+        public void ACardWhoseTimeIsOver_OnADeadLine()
+        {
+            Page Waiting() => new Page().Load().Run("emit(0, 'open')")
+                .Hear("""{"type":"waiting","pc":"STUDY","seconds":60,"resume":"r1","pad":null,"view":{}}""");
+            var page = Waiting().Run("advance(67999)");
+            Assert.Equal((1, 0, "waiting"), (page.Number("sockets.length"), page.Number("sockets[0].closeCalls"), page.Card.State));
+            page.Run("advance(1)");
+            Assert.Equal((1, "lost", "Reconnecting"), (page.Number("sockets[0].closeCalls"), page.Card.State, page.Card.Title));
+            page.Run("advance(500); emit(1, 'open')");
+            Assert.Equal("r1", page.Text("sockets[1].sent[0].resume"));
+
+            page = Waiting().Run("advance(10000); hide(true); advance(3600000)");
+            Assert.Equal((1, 0, "waiting"), (page.Number("sockets.length"), page.Number("sockets[0].closeCalls"), page.Card.State));
+            Assert.Equal("waiting", page.Run("hide(false); advance(7999)").Card.State);
+            Assert.Equal(2, page.Run("advance(501)").Number("sockets.length"));
+
+            // Seen again while the card still waits, it has the rest of its time.
+            page = Waiting().Run("advance(10000); hide(true); advance(10000); hide(false); advance(47999)");
+            Assert.Equal(("waiting", 1), (page.Card.State, page.Number("sockets.length")));
+            Assert.Equal("lost", page.Run("advance(1)").Card.State);
+        }
+
         /// <summary>Every reason the PC can end a talk with has its own words
         /// here, and the way on.</summary>
         [Fact]
@@ -223,6 +263,35 @@ namespace PadForge.Tests
             // "No Picture" is also what an end without words of its own is called.
             Assert.Equal(new[] { "Failed", "Unreachable" }, titles.Where(t => t.Value == "No Picture").Select(t => t.Key).OrderBy(k => k));
             Assert.Equal(("Not Allowed", "Not Allowed", "Not Yet"), (titles["Refused"], titles["Blocked"], titles["TooSoon"]));
+        }
+
+        /// <summary>These ends have more than one cause, and their words are so
+        /// for each. The wait after a no is the address's, which several devices
+        /// can have. Remote Play is off for a page also while the engine stands
+        /// still or PadForge is closed.</summary>
+        [Theory]
+        [InlineData("tooSoon", "Not Yet", "STUDY takes no new request from this address yet.")]
+        [InlineData("off", "Remote Play Is Not Running", "Open PadForge on STUDY, and check that its engine is started and Remote Play is on.")]
+        public void AnEndWithSeveralCauses_IsTrueForEach(string why, string title, string line)
+        {
+            var card = Allowed().Hear("{\"type\":\"ended\",\"why\":\"" + why + "\",\"seconds\":0}").Card;
+            Assert.Equal((title, line), (card.Title, card.Line));
+        }
+
+        /// <summary>A PC whose access code was replaced refuses the page and
+        /// each of its sockets. No socket says why, so a press of Play also asks
+        /// for the page, and the PC's own page about the code comes up. Any
+        /// other PC is asked as ever.</summary>
+        [Theory]
+        [InlineData(405, 0)]
+        [InlineData(403, 1)]
+        public void PlayAgain_AfterTheCodeWasReplaced(int status, int reloads)
+        {
+            var page = Allowed().Hear("""{"type":"ended","why":"stopped","seconds":0}""");
+            Assert.Equal("[]", page.Json("checks"));
+            page.Run($"status = {status}").Click("act");
+            Assert.Equal((2, "asking"), (page.Number("sockets.length"), page.Card.State));
+            Assert.Equal(("""["HEAD https://192.168.1.24:8080/play"]""", reloads), (page.Json("checks"), page.Number("reloads")));
         }
 
         /// <summary>After a No the button waits as long as the PC refuses to
@@ -424,15 +493,57 @@ namespace PadForge.Tests
             Assert.Equal((1, "Stopped on the PC", "PadForge on STUDY ended the picture here."), (page.Number("peers.length"), page.Card.Title, page.Card.Line));
         }
 
-        /// <summary>A browser without WebRTC, or without H.264 in it, says so
-        /// and leaves, so the PC shows nobody watching.</summary>
+        /// <summary>The PC answers an offer at once. Where it says nothing, the
+        /// line is dead, and the page dials anew without a pad's line that would
+        /// tell it. An answer ends the wait and any other word begins it again.
+        /// While nobody sees the page it ends nothing.</summary>
+        [Fact]
+        public void AnOfferOnADeadLine_IsMadeOnANewOne()
+        {
+            // An offer is told once the script that asks for it has run, so the time goes on in a script of its own.
+            Page Offered() => Playing().Run("ends(0); advance(500)");
+            (double, string) Now(Page p) => (p.Number("sockets.length"), p.Card.State);
+            var page = Offered().Run("advance(7999)");
+            Assert.Equal((2, 0), (page.Number("peers.length"), page.Number("sockets[0].closeCalls")));
+            page.Run("advance(1)");
+            Assert.Equal((1, "lost"), (page.Number("sockets[0].closeCalls"), page.Card.State));
+            page.Run("advance(500); emit(1, 'open')");
+            Assert.Equal("r1", page.Text("sockets[1].sent[0].resume"));
+
+            // A phone that wakes up offers too.
+            page = Playing().Run("hide(true); advance(3600000)");
+            Assert.Equal((1, "playing"), Now(page));
+            Assert.Equal((1, "starting"), Now(page.Run("hide(false)").Run("advance(7999)")));
+            Assert.Equal((2, "lost"), Now(page.Run("advance(501)")));
+
+            // Left for a moment, it waits again from when it is seen.
+            page = Offered().Run("advance(6000); hide(true); advance(4000)");
+            Assert.Equal((1, "lost"), Now(page));
+            Assert.Equal((1, "lost"), Now(page.Run("hide(false); advance(7999)")));
+            Assert.Equal((2, "lost"), Now(page.Run("advance(501)")));
+
+            page = Offered().Run("reply(0, 2); advance(60000)");
+            Assert.Equal((1, "lost"), Now(page));
+            page = Offered().Run("advance(6000)").Hear("""{"type":"input","on":true}""").Run("advance(7999)");
+            Assert.Equal((1, "lost"), Now(page));
+            Assert.Equal((2, "lost"), Now(page.Run("advance(501)")));
+            page = Offered().Click("act").Run("advance(60000)");
+            Assert.Equal((1, "idle"), Now(page));
+        }
+
+        /// <summary>A browser without WebRTC, without H.264 in it, or without
+        /// the word that a picture is on the screen, says so and leaves, so the
+        /// PC shows nobody watching. The last is an older browser's, which has
+        /// the other two.</summary>
         [Theory]
         [InlineData("RTCPeerConnection = undefined")]
+        [InlineData("delete HTMLVideoElement.prototype.requestVideoFrameCallback")]
         [InlineData("SDP = SDP.replace('H264/90000', 'VP8/90000')")]
         public void ABrowserWithoutThePicture_SaysSo(string without)
         {
             var page = Allow(new Page(before: without));
-            Assert.Equal(("ended", "This Browser Cannot Show It", "Try Again"), (page.Card.State, page.Card.Title, page.Card.Act));
+            Assert.Equal(("ended", "This Browser Cannot Show It", "The picture needs a newer browser, with WebRTC and H.264 video. On an iPhone, Lockdown Mode turns it off.",
+                "Try Again"), page.Card);
             Assert.Equal("""[{"type":"leave"}]""", page.Json("sockets[0].sent.slice(1)"));
         }
 
@@ -709,7 +820,7 @@ namespace PadForge.Tests
         [InlineData("ended")]
         public void APadThePcTookAway_IsLeftAlone(string reason)
         {
-            var page = Allowed("d1").Run("emit(1, 'close', { code: 1000, reason: '" + reason + "' }); advance(60000)");
+            var page = Playing(pad: "d1").Run("emit(1, 'close', { code: 1000, reason: '" + reason + "' }); advance(60000)");
             Assert.Equal(2, page.Number("sockets.length"));
             page.Run("hide(true); hide(false)");
             Assert.EndsWith("/play/pad?id=d1", page.Text("sockets[2].url"));
@@ -794,6 +905,100 @@ namespace PadForge.Tests
             frame();
             """;
 
+        /// <summary>A controller the browser does not know, with its axes 2 and
+        /// 5 where they are at first sight. The other axes are at 0.</summary>
+        private static Page Unknown(string axis2, string axis5)
+            => Allowed("d1").Run(Attach.Replace("'standard'", "''").Replace("[0, 0, 0, 0]", $"[0, 0, {axis2}, 0, 0, {axis5}]")).Run("sockets[1].sent = []");
+
+        /// <summary>What axes went to the PC since the last look, each with its
+        /// number and its value.</summary>
+        private const string AxesSaid = "sockets[1].sent.splice(0).filter(function (m) { return m.kind === 'axis'; }).map(function (m) { return [m.code, m.value]; })";
+
+        /// <summary>A controller the browser does not know has its axes by
+        /// number, and the pad's axes 2 and 5 are its triggers. A trigger there
+        /// works and a stick there pulls none. Chromium gives each axis its
+        /// place at first sight. Firefox gives an axis that has not moved since
+        /// as exactly 0, a trigger too.</summary>
+        [Theory]
+        // Chromium: two triggers, the right stick, that stick pushed left as the browser shows the controller, and a stick beside a trigger.
+        [InlineData("-1", "-1", "[[0, -1], [1, 1], [-1, -1]]", "[[2,32767],[2,65535],[5,65535],[2,0],[5,0]]")]
+        [InlineData("0.004", "0.004", "[[1, -1], [-1, 1], [0.004, 0.004]]", "[]")]
+        [InlineData("-0.6", "0.004", "[[-1, 0.004], [0.004, -1], [0.004, 0.004]]", "[]")]
+        [InlineData("0.004", "-1", "[[-1, 1], [0.004, -1]]", "[[5,65535],[5,0]]")]
+        // Firefox: two triggers after a button, the same after the pull of one, and the right stick.
+        [InlineData("0", "0", "[[0, 0], [-0.95, 0], [1, 0], [-1, -0.6], [-1, 1], [-1, -1]]", "[[2,1638],[2,65535],[2,0],[5,13107],[5,65535],[5,0]]")]
+        [InlineData("0", "-0.85", "[[0, 1], [0, -1], [-0.9, -1], [1, -1]]", "[[5,65535],[5,0],[2,3277],[2,65535]]")]
+        [InlineData("0", "0", "[[-0.1, 0], [-1, 0.2], [0.004, -1], [0.004, 0.004]]", "[]")]
+        public void AnUnknownControllersTriggers(string axis2, string axis5, string moves, string said)
+        {
+            var page = Unknown(axis2, axis5).Run(moves + ".forEach(function (at) { gp.axes[2] = at[0]; gp.axes[5] = at[1]; frame(); })");
+            Assert.Equal(said, page.Json(AxesSaid));
+        }
+
+        /// <summary>A quick first pull is far on its way by the next picture,
+        /// and so is a stick that is flicked. The page looks every 4 ms, so it
+        /// sees both begin. What it sees there it sends with the picture
+        /// only.</summary>
+        [Theory]
+        [InlineData("-0.8", "[0.2, 1, -1]", "[[5,39321],[5,65535],[5,0]]")]
+        [InlineData("-0.2", "[-1, 1, 0.004]", "[]")]
+        public void AQuickFirstMove_IsSeenBeforeThePicture(string begins, string pictures, string said)
+        {
+            var page = Unknown("0", "0").Run($"gp.axes[5] = {begins}; advance(4)");
+            Assert.Equal("[]", page.Json(AxesSaid));
+            Assert.Equal(said, page.Run(pictures + ".forEach(function (at) { gp.axes[5] = at; frame(); })").Json(AxesSaid));
+        }
+
+        /// <summary>The page looks that often only while a trigger's number of
+        /// an unknown controller has not moved and somebody sees the
+        /// page.</summary>
+        [Fact]
+        public void TheQuickLook_EndsWithItsReason()
+        {
+            // The page's other timers that run so soon are done after the 8 ms.
+            const string Settle = "advance(8)", Looks = "Object.keys(timers).filter(function (id) { return timers[id].at <= clock + 4; }).length";
+            Assert.Equal(0, Unknown("-1", "-1").Run(Settle).Number(Looks));
+            Assert.Equal(0, Unknown("0.004", "0.004").Run(Settle).Number(Looks));
+            Assert.Equal(0, Allowed("d1").Run(Attach).Run(Settle).Number(Looks));
+            Assert.Equal(0, Allowed("d1").Run(Attach.Replace("'standard'", "''").Replace("[0, 0, 0, 0]", "[0, 0]")).Run(Settle).Number(Looks));
+
+            var page = Unknown("0", "0").Run(Settle);
+            Assert.Equal(1, page.Number(Looks));
+            Assert.Equal(1, page.Run("gp.axes[5] = -0.8; advance(40)").Number(Looks));
+            Assert.Equal(0, page.Run("gp.axes[2] = 0.1; advance(4)").Number(Looks));
+
+            page = Unknown("0", "0").Run(Settle).Run("hide(true)");
+            Assert.Equal(0, page.Number(Looks));
+            Assert.Equal(1, page.Run("hide(false)").Number(Looks));
+            Assert.Equal(0, page.Run("gamepads = []; fire(window, 'gamepaddisconnected')").Number(Looks));
+
+            // Another one takes its place.
+            page = Unknown("0", "0").Run(Settle).Run("gp = Object.assign({}, gp, { id: 'Other' }); gamepads = [gp]; frame()");
+            Assert.Equal(1, page.Number(Looks));
+            page.Run("gp = Object.assign({}, gp, { id: 'Third', axes: [0, 0, -1, 0, 0, -1] }); gamepads = [gp]; frame()");
+            Assert.Equal(0, page.Number(Looks));
+        }
+
+        /// <summary>When an unknown controller leaves, or nobody sees the page,
+        /// its triggers end at 0. One that never moved was never sent, and
+        /// still counts from its first move. The other axes go where they were
+        /// at first sight.</summary>
+        [Fact]
+        public void AnUnknownController_LetsItsTriggersGo()
+        {
+            var page = Unknown("-1", "-0.96").Run("gp.axes[2] = 0; gp.axes[5] = 1; gp.axes[3] = 1; frame()");
+            Assert.Equal("[[2,32767],[3,65535],[5,65535]]", page.Json(AxesSaid));
+            Assert.Equal("[[2,0],[3,32767],[5,0]]", page.Run("gamepads = []; frame()").Json(AxesSaid));
+
+            page = Unknown("0", "-0.85").Run("gp.axes[5] = 1; frame()");
+            Assert.Equal("[[5,65535]]", page.Json(AxesSaid));
+            Assert.Equal("[[5,0]]", page.Run("hide(true); hide(false)").Json(AxesSaid));
+            Assert.Equal("[[2,3277],[5,65535]]", page.Run("gp.axes[2] = -0.9; frame()").Json(AxesSaid));
+            Assert.Equal("[[2,0],[5,0]]", page.Run("gamepads = []; frame()").Json(AxesSaid));
+
+            Assert.Equal("[]", Unknown("0", "0").Run("frame(); gamepads = []; frame()").Json(AxesSaid));
+        }
+
         /// <summary>A phone that shows no pad and has no controller has nothing
         /// to play with, so it has no pad's line and is no controller on the
         /// PC. The first thing to play with opens the line, and the last one
@@ -823,7 +1028,7 @@ namespace PadForge.Tests
             Assert.Equal((3, 1), (page.Number("sockets.length"), page.Number("sockets[2].closeCalls")));
 
             // A dropped line is not dialed again once nothing needs it.
-            page = Allowed("d1").Run("emit(1, 'close')").Run(PickPad("none")).Run("advance(60000)");
+            page = Playing(pad: "d1").Run("emit(1, 'close')").Run(PickPad("none")).Run("advance(60000)");
             Assert.Equal(2, page.Number("sockets.length"));
         }
 
@@ -1609,7 +1814,9 @@ namespace PadForge.Tests
             };
             var localStorage = new Storage(), sessionStorage = new Storage();
             var crypto = { getRandomValues: function (bytes) { for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256); return bytes; } };
-            var location = { protocol: PROTOCOL, host: "192.168.1.24:8080", search: "" };
+            var reloads = 0, checks = [], status = 200;
+            var location = { protocol: PROTOCOL, host: "192.168.1.24:8080", search: "", href: PROTOCOL + "//192.168.1.24:8080/play", reload: function () { reloads++; } };
+            function fetch(url, how) { checks.push(how.method + " " + url); return Promise.resolve({ status: status }); }
             var navigator = { userAgent: AGENT, maxTouchPoints: 5, vibrate: function (ms) { shakes.push(ms); return true; }, getGamepads: function () { return gamepads; } };
 
             function WebSocket(url) { this.url = url; this.readyState = 0; this.closeCalls = 0; this.bufferedAmount = 0; this.sent = []; sockets.push(this); }

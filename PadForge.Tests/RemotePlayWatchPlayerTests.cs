@@ -70,7 +70,7 @@ namespace PadForge.Tests
 
             public Pc(Wire wire) => (_wire, Talks) = (wire, new LinkTalks(this, () => Opened));
 
-            public string PeerFingerprint => "";
+            public string PeerFingerprint { get; init; } = "";
             public byte[] DataKey => new byte[32];
             public bool IsDirect => true;
             public long Now => MediaClock.Now;
@@ -104,6 +104,7 @@ namespace PadForge.Tests
             public readonly ConcurrentQueue<string> Heard = new();
             public volatile bool WantsKey;
             public volatile int Asks, Reports;
+            private volatile int _slot;
 
             /// <param name="answer">What it says to a request, or null when it
             /// allows each one at once.</param>
@@ -116,13 +117,19 @@ namespace PadForge.Tests
                     var message = JsonDocument.Parse(json).RootElement;
                     switch (message.GetProperty("type").GetString())
                     {
-                        case "ask" when answer != null: talk.Say(answer); break;
+                        case "ask" when answer != null:
+                            _slot = LinkStreamWish.Read(message).Value.Slot;
+                            talk.Say(answer);
+                            break;
                         case "ask": Allow(talk, LinkStreamWish.Read(message).Value.Slot); break;
                         case "leave": talk.End(); break;
                     }
                 };
                 talk.Closed = _ => Interlocked.Exchange(ref _sender, null)?.Dispose();
             };
+
+            /// <summary>The user there allows the request that waits.</summary>
+            public void Allow() => Allow(Talk, _slot);
 
             private void Allow(LinkTalk talk, int slot)
             {
@@ -195,6 +202,7 @@ namespace PadForge.Tests
             public bool Decode(ReadOnlySpan<byte> bytes, WatchPicture into)
             {
                 const uint Staging = 3, ProcessorWrites = 0x10000;
+                pc.Decodes = true;
                 pc.MayDecode.Wait();
                 Thread.Sleep(pc.Takes);
                 var (width, height) = pc.Size;
@@ -221,6 +229,8 @@ namespace PadForge.Tests
             private readonly Wire _wire = new();
             public readonly HwndSource Window = new(new HwndSourceParameters("PadForge test") { WindowStyle = Popup, Width = 320, Height = 180 });
             public readonly ManualResetEventSlim MayDecode = new(true);
+            /// <summary>The made-up decoder has been given a picture.</summary>
+            public volatile bool Decodes;
             /// <summary>How many milliseconds the made-up decoder takes for a
             /// picture, and the size of it.</summary>
             public int Takes;
@@ -682,6 +692,99 @@ namespace PadForge.Tests
             pc.Window.RootVisual = null;
             other.RootVisual = pc.Player.Element;
             Until(() => pc.Rest() == "{\"type\":\"rest\",\"on\":false}" && pc.Display.On, "the other PC still rests");
+        });
+
+        /// <summary>The graphics driver holds the player for so long that the
+        /// watch has asked anew and a picture has come by the time it looks again.
+        /// It sees no state in between. The other PC is asked to rest all the same,
+        /// since its new picture knows nothing of the window.</summary>
+        [Fact]
+        public void AMinimizedWindow_LetsANewStreamRestToo() => OnSta(() =>
+        {
+            const string Rests = "{\"type\":\"rest\",\"on\":true}";
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share);
+            pc.See(10);
+            pc.Minimize();
+            Until(() => pc.Rest() == Rests, "the other PC does not rest");
+            Until(() => pc.Watch.State == LinkWatchState.Watching && pc.Everything, "something is on its way");
+            var before = pc.Watch.Input;
+            pc.MayDecode.Reset();
+            pc.Decodes = false;
+            Assert.True(pc.There.Send(11));
+            Until(() => pc.Decodes, "nothing is decoded");
+            pc.Network(false);
+            // LinkWatch gives a stream up that was silent for two seconds, by this clock.
+            long cut = MediaClock.Now;
+            Until(() => MediaClock.Now - cut > 2 * MediaClock.Second + 100 * MediaClock.Millisecond, "the clock stands still");
+            bool came = false;
+            pc.Watch.StateChanged = state =>
+            {
+                pc.States.Enqueue(state);
+                if (state != LinkWatchState.Interrupted || came) return;
+                pc.Network(true);
+                came = SpinWait.SpinUntil(() =>
+                {
+                    if (pc.There.WantsKey) pc.There.Send(12);
+                    return pc.Watch.Numbers.Pictures > 0;
+                }, s_patience);
+            };
+            int states = pc.States.Count;
+            pc.MayDecode.Set();
+            Until(() => pc.States.Count >= states + 2, "nobody noticed");
+            Assert.True(came);
+            Assert.Equal([LinkWatchState.Interrupted, LinkWatchState.Watching], pc.States.Skip(states).Take(2));
+            Assert.NotSame(before, pc.Watch.Input);
+            Until(() => pc.There.Heard.Count(said => said == Rests) == 2, "the other PC does not rest");
+        });
+
+        /// <summary>The window is at rest while somebody at the other PC is asked,
+        /// and is restored on another display. That takes a while, and the stream is
+        /// there before the player looks at the watch again. The other PC has the
+        /// stream at rest, since it was told so on that line, and has to hear that
+        /// the window is back. So it is when the player learns only then that
+        /// somebody is asked.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AWindowRestoredWhileTheyAllowIt_RestsNoLonger(bool asksLate) => OnSta(() =>
+        {
+            const string Waits = """{"type":"waiting","seconds":60}""";
+            using var card = new Card();
+            using var opens = new ManualResetEventSlim(false);
+            bool minimized = false, opening = false;
+            using var pc = new ThisPc(card.Gpu.Share, () =>
+            {
+                if (Volatile.Read(ref minimized))
+                {
+                    Volatile.Write(ref opening, true);
+                    opens.Wait();
+                }
+                return 1;
+            }, answer: asksLate ? "{}" : Waits);
+            Until(() => pc.Watch.State == (asksLate ? LinkWatchState.Asking : LinkWatchState.Waiting) && !pc.Displays.IsEmpty, "nobody is asked");
+            Volatile.Write(ref minimized, true);
+            pc.Minimize();
+            Until(() => pc.Rest() == "{\"type\":\"rest\",\"on\":true}", "the other PC does not rest");
+            pc.Display.Left = true;
+            // Windows takes that bit back only from a window that it shows. So the picture goes to another one.
+            using var other = new HwndSource(new HwndSourceParameters("PadForge test") { WindowStyle = ThisPc.Popup, Width = 320, Height = 180 });
+            pc.Window.RootVisual = null;
+            other.RootVisual = pc.Player.Element;
+            Until(() => Volatile.Read(ref opening), "the window is not back");
+            try
+            {
+                if (asksLate) pc.There.Talk.Say(Waits);
+                else
+                {
+                    pc.There.Allow();
+                    Until(() => pc.Watch.Input != null, "no stream came");
+                }
+                Until(() => pc.Everything, "something is on its way");
+                Assert.Equal("{\"type\":\"rest\",\"on\":true}", pc.Rest());
+            }
+            finally { opens.Set(); }
+            Until(() => pc.Rest() == "{\"type\":\"rest\",\"on\":false}", "the other PC still rests");
         });
 
         /// <summary>The player wakes as often as something can be due. A stream

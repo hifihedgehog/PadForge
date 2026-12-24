@@ -12,8 +12,8 @@ namespace PadForge.Common.Input.Peripherals.HidFamilies
     /// <para>A write is sent as OpenRGB's razer_usb_send sends it: the
     /// checksum the builder put in, then the feature report, under the lock
     /// third-party Razer tools share, with no reply read
-    /// (RazerController.cpp:2091-2129, wait_for_response false at line 30).
-    /// A read is openrazer's razer_send_payload: the request, the reply read
+    /// (RazerController.cpp:2094-2132 at 252dbed4, wait_for_response false
+    /// at line 30). A read is openrazer's razer_send_payload: the request, the reply read
     /// back as feature report 00 after the accessory wait, 600
     /// microseconds, which Windows takes as 1 ms (openrazer-win
     /// openrazer_win/core/transport.py:37-39), and five tries 10 ms apart

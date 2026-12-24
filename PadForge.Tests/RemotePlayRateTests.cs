@@ -3,6 +3,7 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Linq;
 using PadForge.Engine.RemotePlay.Media;
+using PadForge.Services.RemotePlay.Picture;
 
 namespace PadForge.Tests
 {
@@ -220,6 +221,50 @@ namespace PadForge.Tests
             Assert.InRange(both, 0.7 * mbit, mbit);
         }
 
+        /// <summary>A game makes fewer pictures than the viewer asked for. It
+        /// gets what the network carries all the same.</summary>
+        [Theory]
+        [InlineData(24, 60)]
+        [InlineData(30, 60)]
+        [InlineData(24, 120)]
+        [InlineData(30, 120)]
+        [InlineData(40, 120)]
+        public void ASlowerGame_GetsTheWholeRate(double fps, int plan)
+        {
+            foreach (var net in Runs(30, seed => new Net(seed, 50_000_000) { Mbit = _ => 50, TripMs = 4, Fps = _ => fps, Plan = plan }))
+                Assert.InRange(net.Rate(20, 30), 25, 50.1);
+        }
+
+        /// <summary>A few pictures a second say little about a line, so the rate
+        /// stays near what it has carried. The first fast scene then does not
+        /// fill it.</summary>
+        [Theory]
+        [InlineData(10, 60)]
+        [InlineData(15, 60)]
+        [InlineData(10, 120)]
+        [InlineData(15, 120)]
+        public void AFewPicturesASecond_ProveNoFasterLine(double fps, int plan)
+        {
+            foreach (var net in Runs(26, seed => new Net(seed, 50_000_000) { Mbit = _ => 12, TripMs = 20, Fps = t => t < 20 ? fps : 60, Plan = plan }))
+            {
+                Assert.InRange(net.Rate(18, 20), 7.9, 9);
+                Assert.Equal(0, net.Dropped);
+                Assert.InRange(net.QueueMs.Max(), 0, 120);
+            }
+        }
+
+        /// <summary>A Firefox that hears no sound with a number gets more as
+        /// soon as the network carries more, from the least rate on too.</summary>
+        [Fact]
+        public void WithoutNumberedSound_TheLeastRateRises()
+        {
+            foreach (var net in Runs(40, seed => new Net(seed) { Mbit = t => t < 10 ? 0.45 : 50, TripMs = 20, Sound = false, Exact = true }))
+            {
+                Assert.InRange(net.Rate(8, 10), 0, 0.45);
+                Assert.InRange(net.Rate(35, 40), 1, 20.1);
+            }
+        }
+
         /// <summary>A way that is closed gets less and less, until somebody
         /// hears it again.</summary>
         [Fact]
@@ -303,7 +348,7 @@ namespace PadForge.Tests
         /// can come beside it, behind the same narrow place.</summary>
         internal sealed class Net
         {
-            private const long Ms = MediaClock.Millisecond, Second = MediaClock.Second, Interval = Second / 60;
+            private const long Ms = MediaClock.Millisecond, Second = MediaClock.Second;
             private const int Wire = 58, Packet = 1200, Head = 22;
 
             // The network, by second where it changes.
@@ -321,6 +366,14 @@ namespace PadForge.Tests
             // The picture.
             public Func<double, bool> Still = _ => false;
             public bool Sound = true, AtOnce;
+            /// <summary>The most pictures a second the viewer asked for.</summary>
+            public int Plan = 60;
+            /// <summary>How many the program on the screen makes, by second.
+            /// Null is as many as the viewer asked for.</summary>
+            public Func<double, double> Fps;
+            /// <summary>Every picture has just the size it was asked
+            /// for.</summary>
+            public bool Exact;
             public int Most = 20_000_000, Start = 8_000_000;
 
             // What came of it.
@@ -347,7 +400,8 @@ namespace PadForge.Tests
             private readonly List<Picture> _pictures = new();
             private readonly Dictionary<ushort, long> _arrived = new();
             private readonly byte[] _direct = new byte[Packet];
-            private long _last, _drive = long.MaxValue, _wave;
+            private readonly PictureRate _asks = new();
+            private long _shown, _last, _drive = long.MaxValue, _wave;
             private ushort _running, _next;
             private double _seconds;
 
@@ -417,11 +471,13 @@ namespace PadForge.Tests
             private void Frame()
             {
                 if (Now >= _seconds) return;
-                At(Time + Interval, Frame);
+                At(Time + (long)(Second / (Fps?.Invoke(Now) ?? Plan)), Frame);
                 if (WaveMs > 0) _wave = (long)(-Math.Log(1 - _random.NextDouble()) * WaveMs * Ms);
                 if (Still(Now)) return;
-                if (!AtOnce && _line.Seconds > 1 / 60.0) { Skipped++; return; }
-                double bytes = _rate.Target / 8.0 / 60 * (_pictures.Count == 0 ? 3 : 0.7 + 0.6 * _random.NextDouble());
+                if (!AtOnce && _line.Seconds > 1.0 / Plan) { Skipped++; return; }
+                int asked = Fps == null ? _rate.Target : _asks.Ask(_rate.Target, Plan, _pictures.Count == 0 ? 0 : Time - _shown);
+                _shown = Time;
+                double bytes = asked / 8.0 / Plan * (_pictures.Count == 0 ? 3 : Exact ? 1 : 0.7 + 0.6 * _random.NextDouble());
                 var picture = new Picture { Time = Time, Left = (int)Math.Ceiling(bytes / (Packet - Head)) };
                 _pictures.Add(picture);
                 for (int left = (int)Math.Ceiling(bytes); left > 0; left -= Packet - Head) Send(_pictures.Count - 1, Math.Min(left + Head, Packet), false);

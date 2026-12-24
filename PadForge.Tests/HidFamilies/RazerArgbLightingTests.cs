@@ -44,7 +44,7 @@ namespace PadForge.Tests
 
         /// <summary>One channel's packet: report ID 00, 04 or 84 on the sixth
         /// channel, the channel twice, 00, 4F, then 80 colors
-        /// (RazerController.cpp:741-775, h:254-263).</summary>
+        /// (RazerController.cpp:742-776 at 252dbed4, h:254-263).</summary>
         [Fact]
         public void APacket_IsOpenRgbs()
         {
@@ -75,7 +75,7 @@ namespace PadForge.Tests
         /// <summary>A channel's count narrows its lights to that many, leaves
         /// the others' addresses, and goes out as the size report
         /// (RGBController_RazerAddressable.cpp:235-247,
-        /// RazerController.cpp:681-708): 0F/08 at size 0D, 06, then 19 and the
+        /// RazerController.cpp:682-709): 0F/08 at size 0D, 06, then 19 and the
         /// count on a sized channel, its number and 0 on another. Its packet
         /// goes black past the count.</summary>
         [Fact]
@@ -111,7 +111,7 @@ namespace PadForge.Tests
         /// razeraccessory_driver.c:1612-1620) under 3F, then sends the six
         /// packets 1 ms apart to the ARGB collection, and with the first
         /// picture the brightness 255 to channels 1A to 1F, not stored
-        /// (RazerController.cpp:207-258 and 1439-1457,
+        /// (RazerController.cpp:207-258 and 1442-1460,
         /// RGBController_RazerAddressable.cpp:272-282 and 345-348). The
         /// hand-back is the stored effect and each brightness read.</summary>
         [Fact]
@@ -160,7 +160,7 @@ namespace PadForge.Tests
 
         /// <summary>A stored effect that cannot be read, or reads as the
         /// custom frame, gives way to the spectrum effect on LED 05
-        /// (RazerController.cpp:972-981), and a channel whose brightness
+        /// (RazerController.cpp:973-982), and a channel whose brightness
         /// was not read is not written back.</summary>
         [Fact]
         public void AnUnreadEffect_HandsBackTheSpectrum()

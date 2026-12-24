@@ -48,7 +48,7 @@ internal sealed class StreamReceiver
     private const uint Self = 1;                                       // the number of this side in RTCP. It sends no stream, so any will do.
     private const byte RtpFeedback = 205, PayloadFeedback = 206;
 
-    private struct Slot { public long Number; public int Length; public uint Timestamp; public bool Marker; }
+    private struct Slot { public long Number; public int Length; public bool Marker; }
     private struct Miss { public long Number, Since, Next, Asked; public int Times; }
 
     private readonly object _gate = new();
@@ -83,6 +83,9 @@ internal sealed class StreamReceiver
     private long _nextList, _nextQuiet;
     private long _came, _reportedExpected, _reportedCame, _lastReportAt;
     private uint _lastReport;
+
+    /// <summary>A packet of sound has come.</summary>
+    private bool _sounds;
 
     private long _packets, _byteCount, _pictures, _lost, _repaired, _keyFramesAsked;
 
@@ -174,12 +177,17 @@ internal sealed class StreamReceiver
         if (end < header) return;
         var payload = p[header..end];
         ushort sequence = BinaryPrimitives.ReadUInt16BigEndian(p[2..]);
-        uint timestamp = BinaryPrimitives.ReadUInt32BigEndian(p[4..]), ssrc = BinaryPrimitives.ReadUInt32BigEndian(p[8..]);
+        uint ssrc = BinaryPrimitives.ReadUInt32BigEndian(p[8..]);
         bool marker = (p[1] & 0x80) != 0;
-        if (ssrc == _video) OnVideo(payload, sequence, timestamp, marker, false, now);
+        if (ssrc == _video) OnVideo(payload, sequence, marker, false, now);
         // A repair has the lost packet's number in front of its payload (RFC 4588 4).
-        else if (ssrc == _repair && payload.Length >= 2) OnVideo(payload[2..], BinaryPrimitives.ReadUInt16BigEndian(payload), timestamp, marker, true, now);
-        else if (ssrc == _audio && payload.Length > 0) SoundReady?.Invoke(new LinkSound(sequence, timestamp, payload.ToArray()));
+        else if (ssrc == _repair && payload.Length >= 2) OnVideo(payload[2..], BinaryPrimitives.ReadUInt16BigEndian(payload), marker, true, now);
+        else if (ssrc == _audio && payload.Length > 0)
+        {
+            bool first = !_sounds;
+            _sounds = true;
+            SoundReady?.Invoke(new LinkSound(sequence, payload.ToArray(), first));
+        }
     }
 
     /// <summary>Notes when the packet with this running number came (one-byte extensions, RFC 8285 4.2).</summary>
@@ -212,7 +220,7 @@ internal sealed class StreamReceiver
     private ref Slot SlotOf(long n) => ref _slots[n & Slots - 1];
     private Span<byte> BytesOf(long n) => _bytes.AsSpan((int)(n & Slots - 1) * LinkCarrier.MaxPacket, SlotOf(n).Length);
 
-    private void OnVideo(ReadOnlySpan<byte> payload, ushort sequence, uint timestamp, bool marker, bool repair, long now)
+    private void OnVideo(ReadOnlySpan<byte> payload, ushort sequence, bool marker, bool repair, long now)
     {
         long n = Extend(_highest, sequence);
         bool startsKey = StartsKey(payload);
@@ -258,7 +266,7 @@ internal sealed class StreamReceiver
             _endAsked = 0;
         }
 
-        SlotOf(n) = new Slot { Number = n, Length = payload.Length, Timestamp = timestamp, Marker = marker };
+        SlotOf(n) = new Slot { Number = n, Length = payload.Length, Marker = marker };
         payload.CopyTo(BytesOf(n));
         if (startsKey && n > _key) _key = _keyUpTo = n;
         if (_needKey && !KeyStartsAt(_next))
@@ -334,7 +342,7 @@ internal sealed class StreamReceiver
         byte[] data = ArrayPool<byte>.Shared.Rent(count.Length);
         var units = new Units(data);
         Join(from, to, ref units);
-        return new LinkPicture(data, units.Length, SlotOf(from).Timestamp, key, now);
+        return new LinkPicture(data, units.Length, key, now);
     }
 
     private bool Join(long from, long to, ref Units units)

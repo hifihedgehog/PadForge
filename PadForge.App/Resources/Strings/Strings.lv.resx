@@ -1573,7 +1573,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Bauera stereofoniskās skaņas pārveide binaurālā ar kanālu sajaukšanu (crossfeed) austiņu izvadei.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Tīrā C# rakstīts Opus kodētājs, kas nodrošina DualSense skaļruņa audio, izmantojot Bluetooth. Autors: Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus kodētājs un dekodētājs DualSense audio, izmantojot Bluetooth, un Attālās spēlēšanas skaņai. Autors: Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Krustiņa un lupas atsauces</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Krusts un tā punkts no Skarbo CSGOCrosshair (licence nav publicēta), apļa, attēla un kontūras stili no Crosshair-Overlay (MIT), kā arī lupas palielinātājstikls un pilnekrāna tālummaiņa no Microsoft Windows-classic-samples (MIT). Tikai dokumentācija, kods netiek izplatīts.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Bezsaistes runas atpazinējs, kas uztver balss makrosu frāzes. Autors: Alpha Cephei. Modelis ir iekļauts PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kriptogrāfija Attālā savienojuma savienošanai pārī un datu pārraidei (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Attālā savienojuma savienošana pārī un datu pārraide, kā arī Attālās spēlēšanas šifrēšana.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Komplektā iekļauti nefarius Bluetooth profila un PSM filtra draiveri, kas ļauj DualShock 3 pieslēgties caur kopīgo radio. Tiek instalēti lietotnē savienošanas pārī laikā.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol serveris un klients, kas stāv aiz asistentu savienojuma un PadForge.exe --mcp, autors Model Context Protocol a Series of LF Projects, LLC. Ieguldījumi pirms pārejas uz Apache 2.0 un mcpdotnet kods, no kura tas izauga, ir licencēti ar MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions un DependencyInjection.Abstractions, uz kuriem balstīts MCP C# SDK, autors Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Attālās spēlēšanas atsauces</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Tas, kā Attālā spēlēšana sūta attēlu un skaņu, saņem ievadi un izveido savienojumu, nolasīts no Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) un tā nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) un ZeroTier (MPL-2.0). Tikai dokumentācija, kods netiek izplatīts.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner atsauces</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server rādītie pārklājumi, rakstīti pēc RivaTuner SDK RTSSSharedMemory.h (licence nav publicēta) izkārtojuma, kā tos raksta CapFrameX (MIT) un RTSSSharedMemoryNET (LGPL-3.0) un kā tos vada Handheld Companion un steam-deck-tools (CC BY-NC-SA 4.0). Tikai dokumentācija, kods netiek izplatīts.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Programmu parakstītāju atsauces</value></data>
@@ -4700,9 +4702,9 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Pievienota pults adresē {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Ievadiet IPv4 adresi, piemēram, 192.168.1.20, ar portu aiz kola, ja tas nav 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge tīklā nolasa līdz 8 pultīm. Noņemiet kādu, lai pievienotu citu.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Pievienojiet PlayStation Move vai Navigation kontrolleri ar USB kabeli un pēc tam noklikšķiniet uz „Savienot pārī”. PadForge ieraksta šo datoru kontrollerī, saglabā Move kustību kalibrēšanu un reģistrē to. Kad tas ir pabeigts, atvienojiet kontrolleri un nospiediet tā PS pogu, lai savienotos ar Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Pievienojiet PlayStation Move vai Navigation kontrolleri ar USB kabeli un pēc tam noklikšķiniet uz „Savienot pārī”. PadForge ieraksta šo datoru kontrollerī, saglabā Move kustību kalibrēšanu un reģistrē to. Kamēr tas notiek, Bluetooth ierīces uz dažām sekundēm atvienojas, un skaņa var uz brīdi pārtrūkt. Kad tas ir pabeigts, atvienojiet kontrolleri un nospiediet tā PS pogu, lai savienotos ar Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB savienojumā nav atrasts neviens PlayStation Move vai Navigation kontrolleris. Pievienojiet to ar USB kabeli un mēģiniet vēlreiz.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Pievienojiet DualShock 3 ar USB kabeli un pēc tam noklikšķiniet uz „Savienot pārī”. PadForge ieraksta šo datoru kontrollerī un reģistrē to. Kad tas ir pabeigts, atvienojiet kontrolleri un nospiediet PS pogu, lai savienotos ar Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Pievienojiet DualShock 3 ar USB kabeli un pēc tam noklikšķiniet uz „Savienot pārī”. PadForge ieraksta šo datoru kontrollerī un reģistrē to. Kamēr tas notiek, Bluetooth ierīces uz dažām sekundēm atvienojas, un skaņa var uz brīdi pārtrūkt. Kad tas ir pabeigts, atvienojiet kontrolleri un nospiediet PS pogu, lai savienotos ar Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Notiek kontrollera iestatīšana. Neatvienojiet to no USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Gatavs. Atvienojiet kontrolleri un nospiediet PS pogu. Tas parādīsies jūsu ierīču sarakstā.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB savienojumā nav atrasts DualShock 3. Pievienojiet to ar USB kabeli un mēģiniet vēlreiz.</value></data>
@@ -4713,6 +4715,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Savienošana pārī netika pabeigta. Neizdevusies darbība ir parādīta iepriekš.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows nevarēja atkārtoti ielādēt savu Bluetooth draiveri, jo noņemto Bluetooth ierīci joprojām patur atvērtu: {0}. Aizveriet vai restartējiet katru no tiem un mēģiniet vēlreiz.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows nevarēja atkārtoti ielādēt savu Bluetooth draiveri, jo kāda programma joprojām patur atvērtu noņemto Bluetooth ierīci. Aizveriet programmas, kas atskaņo skaņu vai izmanto Bluetooth, un mēģiniet vēlreiz.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows nerestartēja Bluetooth, tāpēc savienošana pārī nav pabeigta. Aizveriet citas programmas, kas izmanto Bluetooth, un pēc tam vēlreiz noklikšķiniet uz „Savienot pārī”.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Aizvērt</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC birkas</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Pielieciet birku pie lasītāja un nosauciet to. Tā kļūst par pogu, ko varat piesaistīt.</value></data>
@@ -6519,6 +6522,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} gaismas josla</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Palaist programmu</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} diapazons</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Bloķēt {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Importēts profils</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Importēts makross</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Sagatave {0}</value></data>
@@ -7285,7 +7289,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Nav atbildes</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Neviens neatbildēja uz jautājumu datorā {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Vēl ne</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Dators {0} nupat neatļāva šo datoru.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Dators {0} pagaidām nepieņem jaunu pieprasījumu no šī datora.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Attālā spēlēšana ir apturēta</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Tā atgriezīsies {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Skatās četras ierīces</value></data>

@@ -1393,7 +1393,7 @@ namespace PadForge.Common.ConfigImport
                 if (!blocked.Add((id, (input.DeviceGuid ?? "").ToLowerInvariant(), blockLayer))) continue;
                 var data = ToMacroData(new ImportMacro
                 {
-                    Name = "Block " + label,
+                    Name = string.Format(System.Globalization.CultureInfo.CurrentCulture, PadForge.Resources.Strings.Strings.Instance.Import_BlockMacro_Format, label),
                     Inputs = new[] { input },
                     ConsumesTrigger = true,
                 }, blockLayer, 0, firstPadSlot);

@@ -733,7 +733,7 @@
   <data name="About_TestimonyDoxology" xml:space="preserve"><value>Nkembo, lokumu mpe masanzoli epai ya Nkolo Yesu Klisto, liziba ya solo nyonso mpe ya lobiko, libela na libela.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encodeur Opus na C# mobimba oyo etambwisaka son ya haut-parleur ya DualSense na Bluetooth. Ya Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encodeur mpe décodeur Opus mpo na son ya DualSense na Bluetooth mpe mpo na son ya Kosakana na mosika. Ya Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_SAxenseDesc" xml:space="preserve"><value>Bolukiluki ya son Bluetooth ya DualSense ya egormanga: transport ya ba paquet oyo flux ya haut-parleur ya manette etambolaka likolo na yango. apps.sdore.me/SAxense.</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
@@ -3007,6 +3007,7 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Appairage mpe transport ya Lien ya mosika, mpe chiffrement ya Kosakana na mosika.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -3073,9 +3074,9 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Remote na {0} ebakisami.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Kotisa adresse IPv4 lokola 192.168.1.20, na port sima ya « : » soki ezali 40007 te.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge etangaka ba remote kino 8 na réseau. Longola moko mpo na kobakisa mosusu.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Kangisa manette PlayStation Move to Navigation na câble USB, sima fina Appairer. PadForge ekomaka PC oyo kati ya manette, ebombaka calibration ya mouvement ya Move, mpe ekomisaka yango. Tango esili, longola câble ya manette mpe fina bouton PS na yango mpo na kokangisa na Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Kangisa manette PlayStation Move to Navigation na câble USB, sima fina Appairer. PadForge ekomaka PC oyo kati ya manette, ebombaka calibration ya mouvement ya Move, mpe ekomisaka yango. Tango ezali kosala, ba appareil ya Bluetooth ekatanaka mpo na mwa ba seconde, mpe son ekoki kotelema mpo na mwa tango moke. Tango esili, longola câble ya manette mpe fina bouton PS na yango mpo na kokangisa na Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Manette PlayStation Move to Navigation emonani te na USB. Kangisa yango na câble USB mpe meka lisusu.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Kangisa DualShock 3 na câble USB, sima fina Appairer. PadForge ekomaka PC oyo kati ya manette mpe ekomisaka yango. Tango esili, longola câble ya manette mpe fina bouton PS mpo na kokangisa na Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Kangisa DualShock 3 na câble USB, sima fina Appairer. PadForge ekomaka PC oyo kati ya manette mpe ekomisaka yango. Tango ezali kosala, ba appareil ya Bluetooth ekatanaka mpo na mwa ba seconde, mpe son ekoki kotelema mpo na mwa tango moke. Tango esili, longola câble ya manette mpe fina bouton PS mpo na kokangisa na Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Ezali kobongisa manette. Tika yango ekangisami na USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Esili kobongama. Longola câble ya manette mpe fina bouton PS. Ekomonana na liste ya ba appareil na yo.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>DualShock 3 emonani te na USB. Kangisa yango na câble USB mpe meka lisusu.</value></data>
@@ -3086,6 +3087,7 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Appairage esili te. Étape oyo elongi te emonisami na likoló.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ekokaki kotia lisusu driver na yango ya Bluetooth te, mpo appareil moko ya Bluetooth oyo elongolamaki etikali naino efungwami na: {0}. Kanga to bandisa lisusu moko moko, sima meka lisusu.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ekokaki kotia lisusu driver na yango ya Bluetooth te, mpo programme moko ezali naino kosimba appareil moko ya Bluetooth oyo elongolamaki efungwami. Kanga ba programme oyo ebetaka son to esalelaka Bluetooth, sima meka lisusu.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ebandisaki lisusu Bluetooth te, yango wana appairage esili naino te. Kanga ba programme mosusu oyo esalelaka Bluetooth, sima fina lisusu Appairer.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Kokanga</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ba tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Tia tag na lecteur mpe pesa yango nkombo. Ekokoma bouton oyo okoki kopesa assignation.</value></data>
@@ -5571,6 +5573,8 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Serveur mpe client ya Model Context Protocol oyo esalaka connexion ya assistant mpe PadForge.exe --mcp, na Model Context Protocol a Series of LF Projects, LLC. Ba contribution oyo esalemaki liboso ete ekende na Apache 2.0, mpe code ya mcpdotnet oyo ebimaki na yango, ezali na se ya MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions mpe DependencyInjection.Abstractions, oyo MCP C# SDK etongami likolo na yango, na Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ba référence ya Kosakana na mosika</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ndenge Kosakana na mosika etindaka image mpe son, ezwaka ba commande mpe ekanganaka, etangami uta na Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) mpe nICEr na yango (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) mpe ZeroTier (MPL-2.0). Documentation kaka, code moko te ezali na kati.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ba référence ya RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ba overlay oyo emonisamaka na nzela ya RivaTuner Statistics Server, ekomami na disposition ya RTSSSharedMemory.h ya RivaTuner SDK (licence moko te emonisami) ndenge CapFrameX (MIT) mpe RTSSSharedMemoryNET (LGPL-3.0) ekomaka yango, mpe ndenge Handheld Companion mpe steam-deck-tools (CC BY-NC-SA 4.0) etambwisaka yango. Documentation kaka, code moko te ezali na kati.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Ba référence ya basigneur ya ba programme</value></data>
@@ -6269,7 +6273,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Eyano ezali te</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Moto moko te ayanolaki carte ya motuna na {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Naino te</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} eboyaki PC oyo kala mingi te.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} endimi naino demande ya sika ya PC oyo te.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Kosakana na mosika ezali na pause</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ekozonga {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Ba appareil minei ezali kotala</value></data>
@@ -6420,4 +6424,5 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ya appareil oyo ezali na assignation te</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ya appareil oyo ekatani</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya appareil oyo ekangani</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Kopekisa {0}</value></data>
 </root>

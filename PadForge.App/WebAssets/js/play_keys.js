@@ -393,6 +393,8 @@ var PlayKeys = function (field, row, on) {
         e.preventDefault();
         // A Mac says nothing of the keys that go up while Cmd is down, and Windows nothing of one Shift while the other is down.
         if (apple && /^Meta/.test(code)) Object.keys(down).forEach(function (held) { if (!modifier(held)) release(held, "board"); });
+        // Safari on a Mac tells of the first of two held Shift keys that goes up as of one that goes down, and of Ctrl, Option and Cmd too.
+        if (apple && !ios) heal(e, code);
         if (windows && /^Shift/.test(code)) release(code === "ShiftLeft" ? "ShiftRight" : "ShiftLeft", "board");
         release(code, "board");
         if (!modifier(code)) spend();

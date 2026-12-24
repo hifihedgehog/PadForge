@@ -186,8 +186,8 @@ namespace PadForge.Engine
 
         // How many parents each reader walks above the node it starts at.
         // SDL: HM_FILTER_MAX_DEPTH 5, the node and four parents (hid.c:986).
-        // OpenXInput: maxDepth 5, the node and four (OpenXinput.cpp:75). It
-        // read four nodes until 082eefc, which let a persona xboxgip serves
+        // OpenXInput: maxDepth 5, the node and four (OpenXinput.cpp:202 at
+        // 359dfbc). It read four nodes until 082eefc, which let a persona xboxgip serves
         // keep a slot: PadForge listed its own Xbox Series controller as
         // XInput#0 (hifihedgehog/SDL#51).
         private const int SdlHidParents = 4;
@@ -207,20 +207,20 @@ namespace PadForge.Engine
         /// reader's to say.</para>
         ///
         /// <para>A HID interface or collection. SDL's HIDAPI enumeration
-        /// skips it (hid.c:1344), and so does its DirectInput backend
+        /// skips it (hid.c:1430 at a322fcfced), and so does its DirectInput backend
         /// (SDL_dinputjoystick.c:477), when a hardware id of the HID node
         /// or one of its four parents names HIDMaestro
-        /// (hid_internal_is_hidmaestro_device, hid.c:1069-1143). The host
+        /// (hid_internal_is_hidmaestro_device, hid.c:1116-1224). The host
         /// controller is three parents above the HID node of a
         /// single-interface USB device and four above a composite's, so
         /// neither is read.</para>
         ///
         /// <para>An XInput interface, the &amp;IG_ node HIDAPI leaves to
-        /// XInput (hid.c:1334) and DirectInput passes over
+        /// XInput (hid.c:1420) and DirectInput passes over
         /// while XInput is on (SDL_dinputjoystick.c:480, :898-903). OpenXInput lists XUSB interfaces and
         /// gives no slot to one when a hardware id of its node or one of
-        /// that node's four parents names HIDMaestro (OpenXinput.cpp:1135
-        /// and 1155, IsHidMaestroInterface). A pad xusb22 serves carries
+        /// that node's four parents names HIDMaestro (OpenXinput.cpp:1352
+        /// and 1374 at 359dfbc, IsHidMaestroInterface). A pad xusb22 serves carries
         /// the interface on the USB device above the HID node, two nodes
         /// below the host controller, and gets no slot. A pad xboxgip
         /// serves carries it on the HID node, four nodes below

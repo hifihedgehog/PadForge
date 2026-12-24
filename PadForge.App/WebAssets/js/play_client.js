@@ -25,6 +25,7 @@
     var GIVE_UP_MS = 2 * 60 * 1000;        // the PC keeps a dropped session this long
     var PAD_TRIES = 6;                     // a pad nobody asked for is tried this often
     var SILENT_MS = 4000;                  // the PC pings a pad once a second
+    var OWED_MS = 8000;                    // the PC says at once what it owes this page
     var CONGESTED_BYTES = 64 * 1024;
     var RUMBLE_MS = 150;
     var MOST_UNIT = 4.6;                   // the standard pad's largest hundredth, in pixels: a thumb's size
@@ -85,9 +86,9 @@
         refused:  ["Not Allowed", "The answer on {pc} was Don’t Allow.", "Ask Again"],
         noAnswer: ["No Answer", "Nobody answered the card on {pc}.", "Ask Again"],
         blocked:  ["Not Allowed", "{pc} does not show its screen to this device. Its Remote Play page can change that.", "Try Again"],
-        tooSoon:  ["Not Yet", "{pc} did not allow this device a moment ago.", "Ask Again"],
+        tooSoon:  ["Not Yet", "{pc} takes no new request from this address yet.", "Ask Again"],
         unreachable: ["No Picture", "The picture does not get here from {pc}. Its firewall may hold it back, or this device is on another network.", "Try Again"],
-        noBrowser: ["This Browser Cannot Show It", "The picture needs WebRTC with H.264 video, which this browser does not have. On an iPhone, Lockdown Mode turns it off.", "Try Again"],
+        noBrowser: ["This Browser Cannot Show It", "The picture needs a newer browser, with WebRTC and H.264 video. On an iPhone, Lockdown Mode turns it off.", "Try Again"],
         noScreen: ["No Display", "{pc} has no display attached.", "Try Again"],
         paused:   ["Remote Play Is Paused", "It is back {when}.", "Try Again"],
         full:     ["Four Devices Are Watching", "{pc} shows its screen to four devices at most.", "Try Again"],
@@ -95,7 +96,7 @@
         stopped:  ["Stopped on the PC", "PadForge on {pc} ended the picture here.", "Play Again"],
         lost:     ["Connection Lost", "{pc} did not come back.", "Try Again"],
         replaced: ["Playing on Another Page", "This device shows {pc} on another page.", "Play Here"],
-        off:      ["Remote Play Is Off", "Turn it on in PadForge on {pc}.", "Try Again"],
+        off:      ["Remote Play Is Not Running", "Open PadForge on {pc}, and check that its engine is started and Remote Play is on.", "Try Again"],
         failed:   ["No Picture", "{pc} could not make the picture. If it has an N edition of Windows, install the Media Feature Pack there.", "Try Again"]
     };
     // The ends that are the user's word on this phone, and so on its pad. A
@@ -223,6 +224,7 @@
         };
         ws.onmessage = function (event) {
             if (talk !== ws) return;
+            owe(owed);
             var news = null;
             try { news = JSON.parse(event.data); } catch (e) { }
             if (news) hear(news);
@@ -231,6 +233,7 @@
             if (talk !== ws) return;
             talk = null;
             heard = false;
+            owe(false);
             dropped();
         };
     }
@@ -240,7 +243,20 @@
         var ws = talk;
         talk = null;
         heard = false;
+        owe(false);
         if (ws) try { ws.close(); } catch (e) { }
+    }
+
+    // The PC answers an offer at once, and ends a card whose time is over. A
+    // line that is silent then is dead, whatever the browser holds of it, and
+    // where nothing plays there is no pad's line that tells (watchPad). The
+    // time begins again with each word of the PC's and when the page is seen
+    // again. It never runs while a card has time left or nobody sees the page.
+    var owed = false, patience = null;
+    function owe(yes) {
+        owed = yes;
+        clearTimeout(patience);
+        if (yes && !document.hidden) patience = setTimeout(function () { hangUp(); dropped(); }, left() * 1000 + OWED_MS);
     }
 
     // The line dropped, or was never up.
@@ -273,15 +289,17 @@
                 if (news.pad) kept.pad = news.pad;
                 if (news.displays) displays = news.displays;
                 covered = saidWhy = saidLocked = false;
+                owe(false);
                 given = !!news.input;
                 if (news.type === "allowed") listed = !!news.kept;
                 keys.lock();
                 keep();
                 showView();
                 if (news.pad) openPad(news.pad);
-                if (news.type === "waiting") show("waiting", news.seconds); else startPicture();
+                if (news.type === "waiting") { show("waiting", news.seconds); owe(true); } else startPicture();
                 break;
             case "answer":
+                owe(false);
                 picture.answer(news.sdp, news.turn);
                 break;
             case "held":
@@ -329,6 +347,7 @@
     var picture = PlayPicture($("picture"), {
         offer: function (sdp, turn) {
             if (!/ H264\/90000/i.test(sdp)) { giveUp("noBrowser"); return; }
+            if (heard) owe(true);
             room.then(function (m) { tell({ type: "offer", turn: turn, sdp: sdp, width: m.width, height: m.height, fps: m.fps }); });
         },
         slow: function (less) { refit(room.then(function (m) { return Object.assign({}, m, less); })); },
@@ -376,9 +395,16 @@
         show(reason === "left" ? "idle" : "ended", seconds, reason);
     }
 
+    // A PC whose access code was replaced takes nothing more from this page,
+    // which looks like a PC that is away: no socket says why it was refused. A
+    // request for the page does, and the PC's answer to it names the way in.
+    function seeCode() {
+        fetch(location.href, { method: "HEAD", cache: "no-store" }).then(function (reply) { if (reply.status === 403) location.reload(); }, function () { });
+    }
+
     // Play and Stop, on the card and in the menu.
     function playOrStop() {
-        if (state === "idle" || state === "ended") { ask(); return; }
+        if (state === "idle" || state === "ended") { ask(); seeCode(); return; }
         if (state === "tap") { show("starting"); picture.tapped(); return; }
         giveUp("left");
     }
@@ -876,7 +902,9 @@
     // It moves the same pad as the screen does, and the drawn pad steps
     // aside while it is used. The browser shows a controller to a page after
     // its first press, and that press is not sent: it only says it is there.
-    var ctl = { index: -1, id: "", mode: "", last: null, rest: null, loop: 0 };
+    var ctl = { index: -1, id: "", mode: "", pulls: {}, low: 0, look: null, last: null, rest: null, loop: 0 };
+    var TRIGGERS = [2, 5];                 // the pad's axes that rest at the low end
+    var LOOK_MS = 4;
 
     function controllers() {
         try { return navigator.getGamepads ? [].slice.call(navigator.getGamepads()) : []; } catch (e) { return []; }
@@ -885,6 +913,38 @@
     function attached() {
         var gp = ctl.index < 0 ? null : controllers()[ctl.index];
         return gp && gp.connected && gp.id === ctl.id ? gp : null;
+    }
+
+    // What the controller holds. No browser says what a raw controller's axes
+    // are, and a stick with a trigger's number would hold the pad's trigger
+    // half pulled. So the first value of such an axis decides, once, and only
+    // one at the low end is a trigger and is sent. In Firefox an axis is
+    // exactly 0 until it moves, a trigger too, so that decides nothing.
+    function read(gp) {
+        var now = GamepadMap.translate(gp, ctl.mode);
+        if (ctl.mode === "raw") {
+            judge(gp);
+            TRIGGERS.forEach(function (axis) { if (!ctl.pulls[axis]) delete now.axes[axis]; });
+        }
+        return now;
+    }
+
+    function judge(gp) {
+        TRIGGERS.forEach(function (axis) {
+            var at = gp.axes[axis];
+            if (at && !(axis in ctl.pulls)) ctl.pulls[axis] = at < ctl.low;
+        });
+    }
+
+    // By the next picture a quick first move is too far on its way to tell a
+    // trigger from a stick, so an axis that has not moved is looked at more
+    // often.
+    function look() {
+        clearTimeout(ctl.look);
+        var gp = document.hidden || ctl.mode !== "raw" ? null : attached();
+        if (!gp) return;
+        judge(gp);
+        if (TRIGGERS.some(function (axis) { return gp.axes[axis] === 0 && !(axis in ctl.pulls); })) ctl.look = setTimeout(look, LOOK_MS);
     }
 
     function findController() {
@@ -898,13 +958,21 @@
             ctl.index = gp.index;
             ctl.id = gp.id;
             ctl.mode = gp.mapping === "standard" ? "standard" : "raw";
-            ctl.last = GamepadMap.translate(gp, ctl.mode);
-            // What a raw controller's axes mean is not known, so where they
-            // are now is their rest.
+            ctl.pulls = {};
+            // Where an axis has not moved yet, the first value of a trigger is
+            // one on its way up.
+            ctl.low = TRIGGERS.some(function (axis) { return gp.axes[axis] === 0; }) ? -0.5 : -0.875;
+            ctl.last = read(gp);
             ctl.rest = GamepadMap.neutralFor(ctl.mode, gp.buttons.length, gp.axes.length);
-            if (ctl.mode === "raw") ctl.rest.axes = ctl.last.axes;
+            // The rest of a raw controller's axes is where they are now, and
+            // a trigger's is the low end.
+            if (ctl.mode === "raw") {
+                ctl.rest.axes = Object.assign({}, ctl.last.axes);
+                TRIGGERS.forEach(function (axis) { ctl.rest.axes[axis] = 0; });
+            }
             if (!ctl.loop) ctl.loop = requestAnimationFrame(readController);
         } else movePad(away, false);
+        look();
         sayCaps();
         followPad();
     }
@@ -914,21 +982,22 @@
         var gp = attached();
         if (!gp) { findController(); return; }
         ctl.loop = requestAnimationFrame(readController);
-        if (follow(GamepadMap.translate(gp, ctl.mode))) {
+        if (follow(read(gp))) {
             movePad(away, true);
             picture.tapped(true);
             hint();
         }
     }
 
-    // Sends what changed since the last read. True when a button did.
+    // Sends what changed since the last read. True when a button did. An axis
+    // that was not sent yet is a trigger's, which the PC has at 0.
     function follow(now) {
         var before = ctl.last, pressed = false, k;
         for (k in now.buttons) if (now.buttons[k] !== before.buttons[k]) {
             put({ type: "input", kind: "button", code: +k, value: now.buttons[k] });
             pressed = true;
         }
-        for (k in now.axes) if (now.axes[k] !== before.axes[k])
+        for (k in now.axes) if (now.axes[k] !== (before.axes[k] || 0))
             put({ type: "input", kind: "axis", code: +k, value: now.axes[k] });
         if (now.pov !== null && now.pov !== before.pov) {
             put({ type: "input", kind: "pov", code: 0, value: now.pov });
@@ -1072,6 +1141,8 @@
         document.addEventListener("visibilitychange", function () {
             if (document.hidden) letGo();
             tell({ type: "rest", on: document.hidden });
+            owe(owed);
+            look();
             if (document.hidden) {
                 leftAt = Date.now();
                 // No touch reaches a hidden page, and the PC would hold what
@@ -1085,8 +1156,10 @@
             if (pad.ws) watchPad(); else dialPad();
             // A phone ends the connection of a page it has put to sleep.
             if (heard && state !== "waiting") { if (Date.now() - leftAt > 5000) { starts = 0; startPicture(); } else picture.seen(); }
-            // Its two minutes start now: nothing was tried while it was hidden.
-            if (!talk && (state === "asking" || state === "lost")) { droppedAt = 0; dial(); }
+            // Its two minutes start now, and so do the PC's seconds to answer:
+            // nothing was tried while it was hidden.
+            if (!talk && state === "asking") ask();
+            else if (!talk && state === "lost") { droppedAt = 0; dial(); }
             stayAwake();
         });
 

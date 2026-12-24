@@ -484,7 +484,7 @@
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nephi 25:26</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Pure C# na Opus encoder na nagpapaandar kan audio kan speaker kan DualSense paagi sa Bluetooth. Ni Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder asin decoder para sa audio kan DualSense paagi sa Bluetooth asin para sa tunog kan Remote Play. Ni Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Mga reperensya sa crosshair asin magnifier</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>An Cross asin an tuldok kaini hale sa CSGOCrosshair ni Skarbo (mayong lisensya na ipinublikar), an Circle, litrato asin mga outlined style hale sa Crosshair-Overlay (MIT), asin an Lens kan magnifier asin full-screen na zoom hale sa Windows-classic-samples kan Microsoft (MIT). Dokumentasyon sana, mayong code na kaiba.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -2128,7 +2128,7 @@
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Offline na speech recognizer na nakakadangog kan mga phrase kan voice macro. Gibo kan Alpha Cephei. Kaiba sa laog kan PadForge an model.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Cryptography para sa pag-pair asin transport kan Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Pag-pair asin transport kan Remote Link, asin an encryption kan Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Mga kaibang driver para sa Bluetooth profile asin PSM filter, gibo ni nefarius, na nagtutugot sa DualShock 3 na magkonektar sa parehong radio. Ini-install sa laog kan app sa oras nin pag-pair.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -2214,9 +2214,9 @@
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Idinugang an remote sa {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Ilaag an IPv4 address arog kan 192.168.1.20, kaiba an port pagkatapos nin colon kun bako iyan 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>Hanggan 8 na remote sa network an binabasa kan PadForge. Maghale nin saro para makadugang nin iba.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Ikonektar an PlayStation Move o Navigation controller gamit an USB cable, dangan i-click an I-pair. Isinusurat kan PadForge an PC na ini sa controller, sine-save an motion calibration kan Move, asin irinerehistro ini. Kun tapos na, i-unplug an controller asin pindoton an PS button kaini para magkonektar sa Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Ikonektar an PlayStation Move o Navigation controller gamit an USB cable, dangan i-click an I-pair. Isinusurat kan PadForge an PC na ini sa controller, sine-save an motion calibration kan Move, asin irinerehistro ini. Mantang nagdadalagan ini, madidiskonektar an mga Bluetooth device sa laog nin nagkapirang segundo, asin puwedeng mapondo nin kadikit an tunog. Kun tapos na, i-unplug an controller asin pindoton an PS button kaini para magkonektar sa Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Mayong nahanap na PlayStation Move o Navigation controller sa USB. Ikonektar ini gamit an USB cable dangan probaran giraray.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ikonektar an DualShock 3 gamit an USB cable, dangan i-click an I-pair. Isinusurat kan PadForge an PC na ini sa controller asin irinerehistro ini. Kun tapos na, i-unplug an controller asin pindoton an PS button para magkonektar sa Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ikonektar an DualShock 3 gamit an USB cable, dangan i-click an I-pair. Isinusurat kan PadForge an PC na ini sa controller asin irinerehistro ini. Mantang nagdadalagan ini, madidiskonektar an mga Bluetooth device sa laog nin nagkapirang segundo, asin puwedeng mapondo nin kadikit an tunog. Kun tapos na, i-unplug an controller asin pindoton an PS button para magkonektar sa Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Sine-set up an controller. Padanayon ining konektado sa USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Andam na. I-unplug an controller asin pindoton an PS button. Maluwas ini sa listahan kan saimong mga device.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Mayong nahanap na DualShock 3 sa USB. Ikonektar ini gamit an USB cable dangan probaran giraray.</value></data>
@@ -2227,6 +2227,7 @@
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Dai natapos an pag-pair. Nahihiling sa ibabaw an step na nag-fail.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Dai na-load giraray kan Windows an Bluetooth driver kaini, huli ta an sarong hinaling Bluetooth device bukas pa man na kinakapotan kan: {0}. Isara o i-restart an lambang saro, dangan probaran giraray.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Dai na-load giraray kan Windows an Bluetooth driver kaini, huli ta may programa na kinakapotan pa man na bukas an sarong hinaling Bluetooth device. Isara an mga programa na nagpapatunog o naggagamit nin Bluetooth, dangan probaran giraray.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Dai na-restart kan Windows an Bluetooth, kaya dai pa tapos an pag-pair. Isara an ibang mga programa na naggagamit nin Bluetooth, dangan i-click giraray an I-pair.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Isara</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Mga NFC tag</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Itapik an tag sa reader asin pangaranan ini. Magigin ini button na puede mong i-map.</value></data>
@@ -5103,6 +5104,8 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>An server asin client kan Model Context Protocol sa likod kan koneksyon kan assistant asin PadForge.exe --mcp, gibo kan Model Context Protocol a Series of LF Projects, LLC. An mga kontribusyon na ginibo bago ini nagbalyo sa Apache 2.0, asin an code kan mcpdotnet na pinaghalean kaini, yaon sa irarom kan MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions asin DependencyInjection.Abstractions, na pinagtugdokan kan MCP C# SDK, gibo kan Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Mga reperensya sa Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kun paano nagpapadara an Remote Play kan ladawan asin kan tunog, nag-aako nin input asin nagkokonektar, binasa hale sa Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) asin an nICEr kaini (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) asin ZeroTier (MPL-2.0). Dokumentasyon sana, mayong code na kaiba.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Mga reperensya sa RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>An mga overlay na ipinapahiling paagi sa RivaTuner Statistics Server, isinurat sa layout kan RTSSSharedMemory.h kan RivaTuner SDK (mayong lisensya na ipinublikar) arog kan pagsurat kaini kan CapFrameX (MIT) asin RTSSSharedMemoryNET (LGPL-3.0), asin arog kan paggamit kaini kan Handheld Companion asin steam-deck-tools (CC BY-NC-SA 4.0). Dokumentasyon sana, mayong code na kaiba.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Mga reperensya sa nagpirma kan programa</value></data>
@@ -5836,7 +5839,7 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Mayong simbag</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Mayong nagsimbag kan hapot sa screen kan {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Dai pa ngunyan</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Kasubago sana, dai tinugotan kan {0} an PC na ini.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Dai pa nag-aako an {0} nin bagong request hale sa PC na ini.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Nakapondo muna an Remote Play</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Mabalik ini {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Apat na device an naghihiling</value></data>
@@ -5964,4 +5967,5 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>Kusog kan click</value></data>
   <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Kusog kan kada click. Sa 100%, an click kan Steam Controller 2026 kasingkusog kan sadiri niyang click. Sa DualSense o DualShock 4, kahiras kan click an rumble kan laro sa mga motor, asin an mas makusog sa duwa an mararamdaman.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bukasan para sa mga kahon nin teksto</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>I-block an {0}</value></data>
 </root>

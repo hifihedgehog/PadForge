@@ -622,6 +622,9 @@ namespace PadForge.Engine
         /// thread.</summary>
         internal static void Listen()
         {
+            // The change is written before this reads what is registered. The pump writes what it registered and then reads
+            // what is needed, so one of the two sees a change that comes while Windows takes the one before.
+            Interlocked.MemoryBarrier();
             if (_mouseRegistered != ListensToMice || _keyboardRegistered != ListensToKeyboards || CaptureTailMs > 0) Ask();
         }
 
@@ -670,6 +673,8 @@ namespace PadForge.Engine
             _mouseRegistered = listen;
             ReleaseMouseButtons();
             if (listen) SeedHeldButtons();
+            Interlocked.MemoryBarrier();
+            if (ListensToMice != listen) Ask();                        // see Listen
         }
 
         /// <summary>Brings the keyboard registration to the state that is
@@ -685,6 +690,8 @@ namespace PadForge.Engine
             _keyboardRegistered = listen;
             foreach (var keyboard in _keyboardStatesValues) keyboard.LetGo();
             _isShiftLetGo = false;
+            Interlocked.MemoryBarrier();
+            if (ListensToKeyboards != listen) Ask();                   // see Listen
         }
 
         private static readonly IntPtr CaptureTailTimer = 1;

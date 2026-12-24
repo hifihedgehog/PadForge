@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using PadForge.Common.Input.ScreenColor;
@@ -246,6 +247,36 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>A COM object with only the calls a test gives it, each at its
+        /// slot, and with a count of whoever holds it.</summary>
+        private sealed class MadeUpCom : IDisposable
+        {
+            public delegate uint Counts(nint self);
+            public delegate int SetType(nint self, uint stream, nint type, uint flags);
+            public delegate int AvailableType(nint self, uint stream, uint index, out nint type);
+            public delegate int Output(nint self, uint flags, uint count, ref MftOutput output, out uint status);
+
+            private const int Slots = 32;
+            private readonly List<Delegate> _calls = new();
+            public readonly nint At = Marshal.AllocHGlobal((Slots + 1) * nint.Size);
+            public int Held = 1;
+
+            public MadeUpCom()
+            {
+                Marshal.WriteIntPtr(At, At + nint.Size);
+                Has(1, (Counts)(_ => (uint)++Held));
+                Has(2, (Counts)(_ => (uint)--Held));
+            }
+
+            public void Has(int slot, Delegate call)
+            {
+                _calls.Add(call);
+                Marshal.WriteIntPtr(At + (slot + 1) * nint.Size, Marshal.GetFunctionPointerForDelegate(call));
+            }
+
+            public void Dispose() => Marshal.FreeHGlobal(At);
+        }
+
         /// <summary>One display and its thread, which the test turns by
         /// hand.</summary>
         private sealed class Rig : IDisposable
@@ -254,7 +285,7 @@ namespace PadForge.Tests
                 typeof(DisplayStream).GetMethod("Turn", All).CreateDelegate<Func<DisplayStream, DisplayPictures, bool>>();
             private readonly DisplayStream _stream = new("");
             private readonly List<MediaSender> _senders = new();
-            public readonly DisplayPictures Pictures = new("");
+            public DisplayPictures Pictures { get; private set; } = new("");
 
             public Rig()
             {
@@ -277,6 +308,16 @@ namespace PadForge.Tests
                 Put(Pictures, "Work", new PictureWork(gpu.Device, gpu.Context));
                 Set(Pictures, "_reader", reader);
                 Screen = new Still(reader);
+            }
+
+            /// <summary>What the display's thread does when its device breaks: it
+            /// lets go of everything and makes it anew.</summary>
+            public void StartOver()
+            {
+                foreach (var viewer in Viewers) viewer.Let(Pictures);
+                Pictures.Dispose();
+                Pictures = new("");
+                Move();
             }
 
             public List<StreamViewer> Viewers => (List<StreamViewer>)Get(_stream, "_viewers");
@@ -342,9 +383,146 @@ namespace PadForge.Tests
             Assert.InRange(rate.Target, 1_500_000, 1_596_000);
         }
 
+        /// <summary>On a line of 8 Mbit/s a game at 30 pictures a second keeps
+        /// its 1080 lines, also for a viewer that takes 120. A game at 120 gets
+        /// 720 there. One whose pictures come slower than 30 times counts as one
+        /// at 60, since the network may be what holds them up.</summary>
+        [Theory]
+        [InlineData(30, 8_000_000, 1080)]
+        [InlineData(24, 6_000_000, 1080)]
+        [InlineData(60, 8_000_000, 1080)]
+        [InlineData(120, 8_000_000, 720)]
+        [InlineData(30, 5_000_000, 720)]
+        public void TheLines_GoByThePicturesThatCome(int often, int line, int lines)
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var viewer = rig.Watch(maker);
+            viewer.Wish = new StreamWish(RemotePlayQuality.Best, 1920, 1080, 120, 1);
+            rig.Until(() => maker.Shows != null);
+            Set(rig.Pictures, "_width", 1920u);
+            Set(rig.Pictures, "_height", 1080u);
+            var rate = (PictureRate)Get(Get(viewer, "_encoding"), "Rate");
+            ((MediaSender)Get(viewer, "_sender")).Rate.SetMost(line);
+            var plan = typeof(StreamViewer).GetMethod("Plan", All).CreateDelegate<Func<DisplayPictures, bool, long, EncoderPlan>>(viewer);
+
+            EncoderPlan now = null;
+            long time = MediaClock.Now + Second;
+            for (int i = 0; i < 10 * often; i++, time += Second / often)
+            {
+                rate.CameOut(line / often, line / often, time);
+                now = plan(rig.Pictures, false, time);
+            }
+            Assert.Equal((120, lines), (now.Fps, now.Height));
+        }
+
+        // ─────────────────────────────────────────────
+        //  When its pictures were on the screen
+        // ─────────────────────────────────────────────
+
+        /// <summary>A device that picks another display gets another viewer on
+        /// the same connection, where the time of its pictures must not go back.
+        /// The former viewer's last picture may be newer than the last change on
+        /// this display. So the first picture counts from now, and each one after
+        /// it from the moment its change was on the screen.</summary>
+        [Fact]
+        public void AViewersFirstPicture_CountsFromNow()
+        {
+            using var rig = new Rig();
+            var viewer = rig.Watch(new Maker());
+            long Given() => Get(viewer, "_encoding") is { } encoding ? (long)Get(encoding, "LastGiven") : 0;
+            long Time() => (long)Get(viewer, "_lastTime");
+            rig.Until(() =>
+            {
+                rig.Pictures.Time = MediaClock.Now - 50 * Millisecond;
+                return Given() != 0;
+            });
+            Assert.Equal(Given(), Time());
+            rig.Until(() =>
+            {
+                rig.Pictures.Time = MediaClock.Now - 50 * Millisecond;
+                viewer.WantWhole();
+                return Time() <= Given() - 50 * Millisecond;
+            });
+        }
+
         // ─────────────────────────────────────────────
         //  An encoder in trouble
         // ─────────────────────────────────────────────
+
+        /// <summary>A driver may not know the name of a constrained profile. It
+        /// is asked for the plain one then. One that does not take the colors
+        /// keeps its profile. The first type it takes is the last one it is
+        /// asked for.</summary>
+        [Theory]
+        [InlineData("640c", 257, true, "257 colors")]
+        [InlineData("640c", 257, false, "257 colors, 257")]
+        [InlineData("640c", 100, true, "257 colors, 257, 100 colors")]
+        [InlineData("640c", 100, false, "257 colors, 257, 100 colors, 100")]
+        [InlineData("42e0", 256, true, "256 colors")]
+        [InlineData("42e0", 66, true, "256 colors, 256, 66 colors")]
+        [InlineData("6400", 100, true, "100 colors")]
+        [InlineData("4d00", 77, false, "77 colors, 77")]
+        public void AnEncoderThatRefusesAProfile_IsAskedForThePlainOne(string viewers, int takes, bool takesColors, string asked)
+        {
+            Assert.True(MediaFoundation.IsHere);
+            using var encoder = new MadeUpCom();
+            var tries = new List<string>();
+            encoder.Has(16, (MadeUpCom.SetType)((_, _, type, _) =>
+            {
+                uint profile = MediaFoundation.Number(type, MediaFoundation.Profile);
+                bool colors = MediaFoundation.Number(type, MediaFoundation.Primaries) != 0;
+                tries.Add(profile + (colors ? " colors" : ""));
+                return profile == takes && (takesColors || !colors) ? 0 : unchecked((int)0xC00D36B4);
+            }));
+            encoder.Has(15, (MadeUpCom.SetType)((_, _, _, _) => 0));
+            HardwareEncoder.TakeTypes(encoder.At, 0, 0, new EncoderPlan(640, 360, 60, 2_000_000, viewers), 2_000_000);
+            Assert.Equal(asked, string.Join(", ", tries));
+        }
+
+        /// <summary>An encoder that takes no type at all does not open, and the
+        /// reason is its last answer.</summary>
+        [Fact]
+        public void AnEncoderThatRefusesEveryType_DoesNotOpen()
+        {
+            Assert.True(MediaFoundation.IsHere);
+            using var encoder = new MadeUpCom();
+            encoder.Has(16, (MadeUpCom.SetType)((_, _, _, _) => unchecked((int)0xC00D6D76)));
+            var why = Assert.Throws<InvalidOperationException>(() => HardwareEncoder.TakeTypes(encoder.At, 0, 0, new EncoderPlan(640, 360, 60, 2_000_000, "640c"), 2_000_000));
+            Assert.Contains("0xC00D6D76", why.Message);
+        }
+
+        /// <summary>An encoder may hand over events beside its answer. They go
+        /// back to it, whatever the answer is: another type that it takes, one
+        /// that it does not name or refuses, or an error.</summary>
+        [Theory]
+        [InlineData(0xC00D6D61, 0u, 0u, true)]
+        [InlineData(0xC00D6D61, 0xC00D36B4, 0u, false)]
+        [InlineData(0xC00D6D61, 0u, 0xC00D36B4, false)]
+        [InlineData(0x80004005, 0u, 0u, false)]
+        public void TheEventsOfAnAnswer_GoBack(uint answer, uint names, uint takes, bool goesOn)
+        {
+            using MadeUpCom encoder = new(), events = new(), another = new();
+            encoder.Has(25, (MadeUpCom.Output)((nint _, uint _, uint _, ref MftOutput output, out uint status) =>
+            {
+                (output.Events, status) = (events.At, 0);
+                return (int)answer;
+            }));
+            encoder.Has(14, (MadeUpCom.AvailableType)((nint _, uint _, uint _, out nint type) =>
+            {
+                type = names == 0 ? another.At : 0;
+                return (int)names;
+            }));
+            encoder.Has(16, (MadeUpCom.SetType)((_, _, _, _) => (int)takes));
+            var coder = RuntimeHelpers.GetUninitializedObject(typeof(HardwareEncoder));
+            Set(coder, "_gate", new object());
+            Set(coder, "_transform", encoder.At);
+            var fault = Record.Exception(() => typeof(HardwareEncoder).GetMethod("TakeOutput", All).Invoke(coder, null));
+            Assert.Equal(goesOn, fault == null);
+            if (!goesOn) Assert.IsType<InvalidOperationException>(fault.InnerException);
+            Assert.Equal(0, events.Held);
+            Assert.Equal(answer == 0xC00D6D61 && names == 0 ? 0 : 1, another.Held);
+        }
 
         /// <summary>One viewer's encoder fails at every picture. It gets a new
         /// one twice and then the processor's, which shows the picture. When
@@ -564,6 +742,44 @@ namespace PadForge.Tests
             Assert.Equal(RemotePlayEnd.Failed, Assert.Single(maker.Told));
             rig.Pictures.Rest();
             Assert.Equal(0, rig.Pictures.Unread);
+        }
+
+        /// <summary>The PC had no display for a moment, and nobody looked from
+        /// then on. When somebody looks again, a display that was switched off
+        /// needs a moment to be there. The eight seconds begin with that
+        /// look.</summary>
+        [Fact]
+        public void ARest_ForgetsThatThereWasNoDisplay()
+        {
+            using var rig = new Rig();
+            Put(rig.Pictures, "Bare", MediaClock.Now - DisplayStream.BareLife);
+            rig.Pictures.Rest();
+            Assert.Equal(0, rig.Pictures.Bare);
+        }
+
+        /// <summary>Each time the display is opened its viewers hear, once, that
+        /// the PC's displays may be others now. So they do when the thread had to
+        /// make everything anew and the first open finds another display.</summary>
+        [Fact]
+        public void AnOpenAfterAFailure_IsToldToTheViewers()
+        {
+            using var rig = new Rig();
+            var viewer = rig.Watch(new Maker());
+            int told = 0;
+            viewer.DisplaysChanged = () => told++;
+            void Opens()
+            {
+                Put(rig.Pictures, "Opened", true);
+                rig.Turn();
+                rig.Turn();
+            }
+            rig.Turn();
+            Assert.Equal(0, told);
+            Opens();
+            Assert.Equal(1, told);
+            rig.StartOver();
+            Opens();
+            Assert.Equal(2, told);
         }
 
         /// <summary>A viewer that is owed a picture while there is none does not

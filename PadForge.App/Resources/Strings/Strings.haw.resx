@@ -522,7 +522,7 @@ Aia kekahi kope o ka mana mua ma kēia waihona: {1}</value></data>
   <data name="About_TestimonyInvite" xml:space="preserve"><value>Ua kono ʻia ʻoe me ke aloha e kipa aku i ComeUntoChrist.org a e aʻo hou aku no Ia a no Ka ʻEkalesia o Iesū Kristo o ka Poʻe Hoʻāno o nā Lā Hope Nei.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder Opus C# maʻemaʻe e hoʻokele ana i ka leo o ka speaker DualSense ma o Bluetooth. Na Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder a me decoder Opus no ka leo DualSense ma o Bluetooth a no ke kani o Pāʻani mamao. Na Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_SAxenseDesc" xml:space="preserve"><value>Noiʻi leo Bluetooth DualSense na egormanga: ke ala packet e holo ai ke kahe leo o ka speaker controller. apps.sdore.me/SAxense.</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
@@ -1549,6 +1549,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Ka hoʻopili a me ka hoʻoili ʻana o Loulou mamao, a me ka hoʻopāʻālua ʻana o Pāʻani mamao.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -1585,12 +1586,15 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="DjiPair_Added" xml:space="preserve"><value>Nā remote i hoʻohui ʻia</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Ua hoʻohui ʻia ka remote ma {0}.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>Heluhelu ʻo PadForge a hiki i 8 remote ma ka pūnaewele. E wehe i hoʻokahi e hoʻohui ai i kekahi ʻē aʻe.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>E hoʻopili i ka controller PlayStation Move a i ʻole Navigation me ke kaula USB, a laila e kaomi i Hoʻopili. Kākau ʻo PadForge i kēia PC i loko o ka controller, mālama i ke ana hoʻopololei neʻe o ka Move, a hoʻopaʻa inoa iā ia. ʻOiai e holo ana kēia hana, hemo nā hāmeʻa Bluetooth no kekahi mau kekona, a hiki i ke kani ke kū no kekahi manawa pōkole. Ke pau ka hana, e wehe i ke kaula mai ka controller a e kaomi i kona pihi PS e hoʻopili ma o Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>ʻAʻohe PlayStation Move a i ʻole Navigation controller i loaʻa ma ka USB. E hoʻopili iā ia me ke kaula USB a e hoʻāʻo hou.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>E hoʻopili i ka DualShock 3 me ke kaula USB, a laila e kaomi i Hoʻopili. Kākau ʻo PadForge i kēia PC i loko o ka controller a hoʻopaʻa inoa iā ia. ʻOiai e holo ana kēia hana, hemo nā hāmeʻa Bluetooth no kekahi mau kekona, a hiki i ke kani ke kū no kekahi manawa pōkole. Ke pau ka hana, e wehe i ke kaula mai ka controller a e kaomi i ka pihi PS e hoʻopili ma o Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Ke hoʻonohonoho nei i ka controller. E mālama iā ia i pili ma ka USB.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>ʻAʻohe DualShock 3 i loaʻa ma ka USB. E hoʻopili iā ia me ke kaula USB a e hoʻāʻo hou.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ʻAʻole i pau ka hoʻopili. Hōʻike ʻia ma luna ka hana i hāʻule.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>ʻAʻole hiki iā Windows ke hoʻouka hou i kona driver Bluetooth, no ka mea, ke paʻa hāmama ʻia nei kekahi mea hana Bluetooth i hoʻoneʻe ʻia e: {0}. E pani a e hoʻomaka hou paha i kēlā me kēia, a laila e hoʻāʻo hou.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>ʻAʻole hiki iā Windows ke hoʻouka hou i kona driver Bluetooth, no ka mea, ke paʻa hāmama nei kekahi polokalamu i kekahi mea hana Bluetooth i hoʻoneʻe ʻia. E pani i nā polokalamu e hoʻokani ana i ke kani a i ʻole e hoʻohana ana i ka Bluetooth, a laila e hoʻāʻo hou.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>ʻAʻole i hoʻomaka hou ʻo Windows iā Bluetooth, no laila ʻaʻole i pau ka hoʻopili. E pani i nā polokalamu ʻē aʻe e hoʻohana ana i ka Bluetooth, a laila e kaomi hou i Hoʻopili.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Pani</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Nā lepili NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>E pā i kekahi lepili ma ka mea heluhelu a e kapa inoa iā ia. Lilo ia i pihi hiki iā ʻoe ke hoʻonohonoho.</value></data>
@@ -2876,6 +2880,8 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Ka server a me ka client Model Context Protocol ma hope o ka hoʻopili kōkua AI a me PadForge.exe --mcp, na Model Context Protocol a Series of LF Projects, LLC. Aia nā hāʻawi i hana ʻia ma mua o kona neʻe ʻana i Apache 2.0, a me ke code mcpdotnet i ulu mai ai ʻo ia, ma lalo o MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions a me DependencyInjection.Abstractions, kahi i kūkulu ʻia ai ka MCP C# SDK, na Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Nā kūmole no Pāʻani mamao</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ke ʻano o ka hoʻouna ʻana o Pāʻani mamao i ke kiʻi a me ke kani, ka loaʻa ʻana o ka hoʻokomo a me ka hoʻopili ʻana, i heluhelu ʻia mai Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a me kāna nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) a me ZeroTier (MPL-2.0). He palapala kuhikuhi wale nō, ʻaʻohe code i hoʻouna ʻia.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>E holo ana.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>E holo ana, ma ka lima.</value></data>
   <data name="Plugins_TC_WhatMoves_Sticks" xml:space="preserve"><value>Nā stick</value></data>
@@ -3377,7 +3383,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>ʻAʻohe pane</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>ʻAʻohe mea i pane i ke kāleka ma {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ʻAʻole i kēia manawa</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>ʻAʻole i ʻae ʻo {0} i kēia PC i kēia manawa iho nei.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>ʻAʻole ʻae ʻo {0} i kekahi noi hou mai kēia PC i kēia manawa.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Ua hoʻomaha ʻia ka Pāʻani mamao</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>E hoʻi mai ana ia {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Ke nānā nei nā hāmeʻa ʻehā</value></data>
@@ -3469,4 +3475,5 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Kāohi ʻia mai nā polokalamu ʻē aʻe nā hoʻokomo wale nō āu i hoʻonohonoho ai. Hele aku nā mea ʻē aʻe a pau.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Inā hoʻonohonoho ʻoe i nā hoʻokomo e pono ai ka hoʻohana ʻana i ka ʻōnaehana (no ka laʻana, ke kaomi hema/ʻākau, ka neʻe X/Y), e nalo paha ka hiki iā ʻoe ke hoʻokele i kāu ʻōnaehana. E hoʻomau wale nō inā loaʻa kekahi hāmeʻa hoʻokomo ʻē aʻe iā ʻoe. Loaʻa mau nō ka ʻiole i kekahi pāʻani e heluhelu pololei ana iā ia. Hiki ke lawe ʻia kekahi ʻiole USB mai Windows aku me “{0}”.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ʻAʻole hiki i kēia pūnaewele ke hana i nā pilina pololei (me he mea lā he hotspot kelepona a i ʻole he carrier-grade NAT). A laila holo ka pilina ma o kekahi relay, a hoʻonui ia i ka lohi. Hiki i kekahi VPN e like me ZeroTier, a i ʻole i ka broadband o ka home, ke pale i kēlā.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Pāpā iā {0}</value></data>
 </root>

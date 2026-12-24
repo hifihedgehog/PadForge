@@ -3168,6 +3168,11 @@ namespace PadForge.Common.Input
             HMProfile keyboard = null, mouse = null;
             if (kbm.Keyboard.Length > 0 && (keyboard = ResolveKbmProfile(kbm.Keyboard)) == null) return null;
             if (kbm.Mouse.Length > 0 && (mouse = ResolveKbmProfile(kbm.Mouse)) == null) return null;
+            if (KbmDeviceCaps.For(mouse)?.ReportsPlaces == true)
+            {
+                RaiseSlotError(padIndex, $"HIDMaestro profile '{kbm.Mouse}' cannot be the mouse of pad {padIndex}: its X and Y are absolute", null);
+                return null;
+            }
             return new KeyboardMouseVirtualController(padIndex, _hmaestroContext, keyboard, mouse);
         }
 

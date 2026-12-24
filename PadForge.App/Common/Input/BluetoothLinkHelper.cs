@@ -650,8 +650,8 @@ namespace PadForge.Common.Input
         /// <summary>Whether a slot's XInputGetCapabilitiesEx reply names the
         /// record's VID and PID. An Xbox 360 wireless pad on its receiver
         /// answers with PID 0 and the wireless flag (OpenXInput's XUSB 1.1
-        /// translate, OpenXinput.cpp:1043-1053, gives VID and PID 0 for the
-        /// receiver 045E:0719), and SDL names that pad 045E:02A1
+        /// translate, OpenXinput.cpp:1260-1270 at 359dfbc, gives VID and PID 0
+        /// for the receiver 045E:0719), and SDL names that pad 045E:02A1
         /// (SDL_xinputjoystick.c:116-120), so the slot is read the way SDL
         /// reads it.</summary>
         internal static bool CapsMatch(in XINPUT_CAPABILITIES_EX caps, ushort vendorId, ushort productId)

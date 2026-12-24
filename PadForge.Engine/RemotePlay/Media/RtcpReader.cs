@@ -7,8 +7,8 @@ internal sealed class RtcpFeedback
 {
     /// <summary>Packets the receiver misses, by stream and sequence number.</summary>
     public readonly List<(uint Ssrc, ushort Sequence)> Lost = new();
-    /// <summary>What the receiver reports about each stream: lost share since the last report, and the round trip in clock ticks or -1.</summary>
-    public readonly List<(uint Ssrc, double Loss, long RoundTrip)> Reports = new();
+    /// <summary>The round trip in clock ticks by each report about a stream, or -1 where it tells none.</summary>
+    public readonly List<long> RoundTrips = new();
     /// <summary>The receiver cannot go on without a key frame.</summary>
     public bool KeyFrame;
     /// <summary>When packets arrived, by the running number all streams share.</summary>
@@ -54,7 +54,7 @@ internal static class RtcpReader
             var r = p.Slice(at, 24);
             uint lastReport = BinaryPrimitives.ReadUInt32BigEndian(r[16..]), since = BinaryPrimitives.ReadUInt32BigEndian(r[20..]);
             long trip = lastReport == 0 ? -1 : (int)(MediaClock.NtpMiddle(now) - lastReport - since) * MediaClock.Second / 65536;
-            f.Reports.Add((BinaryPrimitives.ReadUInt32BigEndian(r), r[4] / 256.0, Math.Max(-1, trip)));
+            f.RoundTrips.Add(Math.Max(-1, trip));
         }
     }
 

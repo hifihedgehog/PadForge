@@ -143,11 +143,12 @@ While no extra is on, the heading reads **Extras** and the section holds one lin
 
 ![The Extras catalog: the tiles in four groups, each with its switch and its status line](https://padforge.org/docs/images/extras-catalog.png)
 
-**Extras** is its own sidebar entry, after Profiles. Its catalog holds fifteen tiles in four groups, with a count such as "3 of 15 on" in its head. Each tile has a switch at its corner that turns the extra on or off without leaving the catalog. A click anywhere else on the tile opens the extra's page.
+**Extras** is its own sidebar entry, after Profiles. Its catalog holds sixteen tiles in four groups, with a count such as "3 of 16 on" in its head. Each tile has a switch at its corner that turns the extra on or off without leaving the catalog. A click anywhere else on the tile opens the extra's page.
 
 | Group | Extra | Tile line | Full page |
 |-------|-------|-----------|-----------|
 | More Ways to Play | Web Controller | Use a phone or tablet as a controller. | [Web Controller](../guides/web-controller.md) |
+| More Ways to Play | Remote Play | Play this PC’s games on a phone, tablet or another PC. | [Remote Play](#remote-play) |
 | More Ways to Play | Head Tracking | Look around with a head tracker or VR headset. | [Head Tracking](head-tracking.md) |
 | More Ways to Play | Game Telemetry | Map speed, pedals and gears from driving games. | [Game Telemetry](game-telemetry.md) |
 | More Ways to Play | Twitch Chat | Let viewers press buttons by typing in chat. | [Twitch Chat](twitch-chat.md) |
@@ -168,6 +169,10 @@ Every extra's page has the same frame: **Extras / *name*** to go back (Alt+Left,
 ### Web Controller
 
 The page's switch is **Enable Web Controller Server**. **Connect a Phone** shows the QR code and the address with **Copy Address**, and **Phones** lists the phones connected ("No phones connected." while none is). **More** holds **Web Controller Port** (default `8080`), **Also Serve Plain HTTP**, **Plain HTTP Port** (default `8081`), **This PC Only**, **Access Code** with **New Code**, and the **Plain HTTP Address** with its own **Copy Address**. See [Web Controller](../guides/web-controller.md).
+
+### Remote Play
+
+The page's switch is **Enable Remote Play**. A phone, a tablet or another PC then shows this PC's screen, plays its sound and plays from there. **Connect a Phone, Tablet or PC** shows the QR code and the address with **Copy Address**, under **Same Network** or **ZeroTier**. A device that is not remembered brings up a card on this PC, and nothing is shown to it until you press **Allow**. **Let It Control This PC Too** on that card gives it touch, mouse and keyboard, and **Remember for This Device** saves the answer. **Watching Now** lists who watches, each with **Stop** and **Stop and Block**. **Devices** holds the remembered devices, each with **Control This PC** and **Permission to Watch**. **Pause** ends every session and refuses every device until its time is up, and **Stop All** ends the sessions of now. **More** holds **Automatic Virtual Controller**, **Mute This PC While Streaming** and **Web Controller Port**, which Remote Play shares: TCP for the page, UDP for the picture.
 
 ### Head Tracking
 

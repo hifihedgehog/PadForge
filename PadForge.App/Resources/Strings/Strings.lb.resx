@@ -1464,7 +1464,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Stereo-zu-Binaural-Crossfeed no Bauer fir d'Kopfhörerausgab.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus-Encoder a reinem C#, deen d'Lautsprecher-Audio vum DualSense iwwer Bluetooth liwwert. Vum Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus-Encoder an Opus-Decoder fir DualSense-Audio iwwer Bluetooth a fir den Toun vu Remote Play. Vum Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Referenze fir Fadekräiz a Lupp</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>D'Kräiz a säi Punkt aus CSGOCrosshair vum Skarbo (keng Lizenz publizéiert), d'Stiler Krees, Bild a mat Kontur aus Crosshair-Overlay (MIT), an d'Lëns an de Vollbild-Zoom vun der Lupp aus Windows-classic-samples vu Microsoft (MIT). Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4450,7 +4450,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Offline-Sproocherkennung, déi d'Sätz vu Sproochmakroen héiert. Vun Alpha Cephei. De Modell ass a PadForge abegraff.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kryptografie fir d'Kopplung an d'Iwwerdroung vu Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kopplung an Iwwerdroung vu Remote Link, an d'Verschlësselung vu Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Matgeliwwert Bluetooth-Profil- a PSM-Filtertreiber vum nefarius, mat deenen en DualShock 3 sech iwwer de gemeinsame Funk verbanne kann. Gëtt beim Koppelen direkt an der App installéiert.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4493,6 +4493,8 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Server a Client vum Model Context Protocol hannert der Assistent-Verbindung an PadForge.exe --mcp, vu Model Context Protocol a Series of LF Projects, LLC. Bäiträg, déi virum Wiessel op Apache 2.0 gemaach goufen, an de Code vu mcpdotnet, aus deem et entstanen ass, stinn ënner MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions an DependencyInjection.Abstractions, op deenen d'MCP C# SDK opbaut, vu Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referenze fir Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Wéi Remote Play d'Bild an den Toun schéckt, Agaben unhëlt an d'Verbindung opbaut, gelies aus Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a sengem nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) an ZeroTier (MPL-2.0). Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referenze fir RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>D'Overlays, déi iwwer RivaTuner Statistics Server gewise ginn, am Layout vun RTSSSharedMemory.h aus dem RivaTuner SDK geschriwwen (keng Lizenz publizéiert), sou wéi CapFrameX (MIT) an RTSSSharedMemoryNET (LGPL-3.0) en schreiwen, a sou wéi Handheld Companion a steam-deck-tools (CC BY-NC-SA 4.0) en undreiwen. Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referenze fir d'Signataire vu Programmer</value></data>
@@ -4563,9 +4565,9 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Fernsteierung op {0} derbäigesat.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Gitt eng IPv4-Adress wéi 192.168.1.20 an, mam Port no engem Doppelpunkt, wann en net 40007 ass.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge liest bis zu 8 Fernsteierungen iwwer d'Netzwierk. Huelt eng ewech, fir eng aner derbäizesetzen.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Verbannt de PlayStation Move- oder Navigation-Controller mat engem USB-Kabel a klickt dann op Koppelen. PadForge schreift dëse PC an de Controller, späichert d'Beweegungskalibréierung vum Move a registréiert en. Wann et fäerdeg ass, zitt de Controller of an dréckt säi PS-Knäppchen, fir iwwer Bluetooth ze verbannen.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Verbannt de PlayStation Move- oder Navigation-Controller mat engem USB-Kabel a klickt dann op Koppelen. PadForge schreift dëse PC an de Controller, späichert d'Beweegungskalibréierung vum Move a registréiert en. Wärenddeem verléieren d'Bluetooth-Apparater fir e puer Sekonnen d'Verbindung, an den Toun kann e Moment ausfalen. Wann et fäerdeg ass, zitt de Controller of an dréckt säi PS-Knäppchen, fir iwwer Bluetooth ze verbannen.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Kee PlayStation Move- oder Navigation-Controller um USB fonnt. Verbannt en mat engem USB-Kabel a probéiert nach eng Kéier.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Verbannt den DualShock 3 mat engem USB-Kabel a klickt dann op Koppelen. PadForge schreift dëse PC an de Controller a registréiert en. Wann et fäerdeg ass, zitt de Controller of an dréckt dat PS-Knäppchen, fir iwwer Bluetooth ze verbannen.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Verbannt den DualShock 3 mat engem USB-Kabel a klickt dann op Koppelen. PadForge schreift dëse PC an de Controller a registréiert en. Wärenddeem verléieren d'Bluetooth-Apparater fir e puer Sekonnen d'Verbindung, an den Toun kann e Moment ausfalen. Wann et fäerdeg ass, zitt de Controller of an dréckt dat PS-Knäppchen, fir iwwer Bluetooth ze verbannen.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>De Controller gëtt agericht. Loosst en iwwer USB verbonnen.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Prett. Zitt de Controller of an dréckt dat PS-Knäppchen. En erschéngt an Ärer Apparatelëscht.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Keen DualShock 3 um USB fonnt. Verbannt en mat engem USB-Kabel a probéiert nach eng Kéier.</value></data>
@@ -4576,6 +4578,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>D'Kopplung ass net fäerdeg ginn. De Schrëtt, deen net geklappt huet, steet uewendriwwer.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows konnt säi Bluetooth-Treiber net nei lueden, well e Bluetooth-Apparat, deen ewechgeholl gouf, nach ëmmer oppe gehale gëtt vun: {0}. Maacht jidderee vun hinnen zou oder start en nei, a probéiert dann nach eng Kéier.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows konnt säi Bluetooth-Treiber net nei lueden, well e Programm e Bluetooth-Apparat, deen ewechgeholl gouf, nach ëmmer oppen hält. Maacht Programmer zou, déi Toun ofspillen oder Bluetooth benotzen, a probéiert dann nach eng Kéier.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows huet Bluetooth net nei gestart, dofir ass d'Kopplung net fäerdeg. Maacht aner Programmer zou, déi Bluetooth benotzen, a klickt dann nach eng Kéier op Koppelen.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Zoumaachen</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-Tags</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Haalt en Tag un de Lieser a gitt him en Numm. E gëtt e Knäppchen, deen Dir zouuerdne kënnt.</value></data>
@@ -6485,6 +6488,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Liichtbalken {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Programm starten</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0}: Beräich</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} blockéieren</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Importéiert Profil</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Makro (importéiert)</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Virastellung {0}</value></data>
@@ -7136,7 +7140,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Keng Äntwert</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Keen huet op d'Meldung op {0} geäntwert.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Nach net</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} huet dëse PC grad eréischt refuséiert.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} hëlt vun dësem PC nach keng nei Ufro un.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play ass pauséiert</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Et ass {0} nees do.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Véier Apparater kucken</value></data>

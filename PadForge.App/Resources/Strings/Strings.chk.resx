@@ -194,6 +194,7 @@
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nifai 25:26</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder me decoder ren audio an DualSense won Bluetooth me ren sound an Remote Play. Ren Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -718,6 +719,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Pairing me transport an Remote Link, me encryption an Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -753,7 +755,9 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="DjiPair_Added" xml:space="preserve"><value>Remote mi apachaatá</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>A apachaatá ewe remote won {0}.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge a tongeni álleani tori 8 remote lón ewe network. Atoowu eú pwe kopwe apachaatá pwal eú.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Connect ewe PlayStation Move ika Navigation controller ren eú USB cable, mwirin click Pair. PadForge a makkei ei PC lón ewe controller, a isóni ewe motion calibration an ewe Move, me a register ewe controller. Lupwen a angang, ekkewe Bluetooth device ra mwúchútiw lón ekkóch sekon, me eli ewe sound epwe úkútiw ekis. Lupwen a wes, atoowu ewe cable seni ewe controller me tiki an PS button pwe epwe connect won Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Esor PlayStation Move ika Navigation controller won USB. Connect ren eú USB cable me sótuni sefál.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Connect ewe DualShock 3 ren eú USB cable, mwirin click Pair. PadForge a makkei ei PC lón ewe controller me a register ewe controller. Lupwen a angang, ekkewe Bluetooth device ra mwúchútiw lón ekkóch sekon, me eli ewe sound epwe úkútiw ekis. Lupwen a wes, atoowu ewe cable seni ewe controller me tiki ewe PS button pwe epwe connect won Bluetooth.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Esor DualShock 3 won USB. Connect ren eú USB cable me sótuni sefál.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Kúnú</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ekkewe NFC tag</value></data>
@@ -1476,6 +1480,8 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Ewe Model Context Protocol server me client mi nom tuun ewe riri ngeni chón álillis me PadForge.exe --mcp, ren Model Context Protocol a Series of LF Projects, LLC. Ekkewe contribution mi féri me mwen an mwékút ngeni Apache 2.0, me ewe mcpdotnet code a poputá seni, ra nóm fán MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions me DependencyInjection.Abstractions, ekkewe ewe MCP C# SDK a pwo won, ren Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ekkewe source ren Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ifa usun Remote Play a tinala ewe sasing me ewe sound, a etiwa input me a riri, álleani seni Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) me an nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) me ZeroTier (MPL-2.0). Sia chök álleani usun documentation, esor code a nóm lón.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>A angang.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>A angang, ren pöúm.</value></data>
   <data name="Plugins_TC_ByHand" xml:space="preserve"><value>Ren pöúm</value></data>
@@ -1847,7 +1853,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Esor pólúwen</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Esor emén a pélúweni ewe kaat won {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Esáán mwo</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ese mwútátá ngeni ei PC ekis fansoun me mwan.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ese mwo etiwa eú tingor mi fö seni ei PC.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play a úkútiw ekis</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Epwe liwinsefál {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Rúánú device ra katon</value></data>
@@ -1987,4 +1993,6 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>A pinei chök ekkewe input ka map seni ekkoch program. Meinisin ekkewe ese map ra chök tori ir.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ika ka map ekkewe input mi lamot ren om áeá ewe system (usun click peliefefin/peliemwán, mwékútúkút X/Y), eli kosap chúen tongeni nemeni om system. Kopwe chök sopwólóó ika a wor pwal eú om input device. Eú game mi pwisin álleani ewe mouse a chúen angei. Ka tongeni atoui eú USB mouse seni Windows ren {0}.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ei network ese tongeni féri riri mi wenechar (a usun eú mobile hotspot are carrier-grade NAT). Ina minne ewe riri a fetál ren eú relay, ina popun a kon mmang. Eú VPN usun ZeroTier, are home broadband, a tongeni pinei ena.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ese poputá sefál Bluetooth, ina minne ewe pairing ese mwo wes. Kúnú ekkewe ekkóch program mi áeá Bluetooth, mwirin click Pair sefál.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Pinei {0}</value></data>
 </root>

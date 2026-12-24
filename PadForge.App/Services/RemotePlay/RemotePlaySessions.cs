@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Channels;
+using PadForge.Common.Input;
 using PadForge.Services.Automation.Web;
 
 namespace PadForge.Services.RemotePlay
@@ -281,6 +282,11 @@ namespace PadForge.Services.RemotePlay
         /// watching while its page comes back.</summary>
         internal IRemotePlayStream Stream { get; set; }
 
+        /// <summary>Marks what the device does on this PC, on each connection it
+        /// has. So the user's word also reaches the text that came over an earlier
+        /// one.</summary>
+        internal OutputCause Cause { get; } = RemotePlayInput.NewCause();
+
         /// <summary>The token that brings the session, or its card, back after
         /// a drop. The page holds it while it is open.</summary>
         internal string Resume { get; init; }
@@ -554,6 +560,11 @@ namespace PadForge.Services.RemotePlay
         /// <summary>The device stopped, on purpose.</summary>
         internal void Leave(RemotePlayLine line) => End(s => ReferenceEquals(s.Line, line) && line != null, RemotePlayEnd.Left);
 
+        /// <summary>A place at a linked PC stopped, on purpose, while it had no
+        /// line here. It names its session, or its card, by the token. One of
+        /// another PC is not meant.</summary>
+        internal void Leave(string peer, string resume) => End(s => IsAt(s, peer) && Same(resume, s.Resume), RemotePlayEnd.Left);
+
         /// <summary>This PC has no picture for a device.</summary>
         internal void Fail(RemotePlayLine line, RemotePlayEnd why = RemotePlayEnd.Failed) => End(s => ReferenceEquals(s.Line, line) && line != null, why);
 
@@ -670,13 +681,21 @@ namespace PadForge.Services.RemotePlay
 
         /// <summary>The list was read anew. A device that watches goes on, with
         /// the control the list gives it now, or none where the list does not
-        /// have it. One that the list blocks is stopped.</summary>
+        /// have it. One that the list blocks is stopped. The list may have a device
+        /// under another ID than before, so each is looked up by its key or its
+        /// fingerprint.</summary>
         private void FollowList()
         {
             bool changed = false;
             var blocked = new List<string>();
             lock (_sync)
             {
+                foreach (var s in _sessions)
+                {
+                    if (_store.Find(s.Key, s.Peer) is not { } known || known.Id == s.DeviceId) continue;
+                    s.DeviceId = known.Id;
+                    changed = true;
+                }
                 var list = _store.Devices.ToDictionary(d => d.Id);
                 foreach (string id in _sessions.Select(s => s.DeviceId).Where(id => id != null).Distinct().ToArray())
                 {
@@ -700,6 +719,7 @@ namespace PadForge.Services.RemotePlay
             {
                 if (s.DeviceId != deviceId || s.Input == on) continue;
                 s.Input = on;
+                if (!on) s.Stream?.Input.Revoke();
                 if (!on && s.State != RemotePlayState.Waiting) _lastGone = Now;
                 changed = true;
                 Reach(s);
@@ -709,7 +729,10 @@ namespace PadForge.Services.RemotePlay
         }
 
         /// <summary>What a device does counts while the user lets it, somebody
-        /// looks at its page and its connection is there.</summary>
+        /// looks at its page and its connection is there. This alone takes back no
+        /// text that waits. Where the user or the end of the session does, Revoke
+        /// comes first. Both take the input's lock with this one held, and the
+        /// input takes the queue's with its own.</summary>
         private static void Reach(RemotePlaySession s)
         {
             if (s.Stream != null) s.Stream.Input.On = s.Input && s.State == RemotePlayState.Allowed && s.Line is { Resting: false };
@@ -862,6 +885,11 @@ namespace PadForge.Services.RemotePlay
         /// one.</summary>
         internal void StopPlain() => End(s => s.Plain, RemotePlayEnd.Stopped);
 
+        /// <summary>The user removed a linked PC. Every place there is stopped, and
+        /// so are its cards. It could not come back, so none has
+        /// <see cref="Grace"/>.</summary>
+        internal void StopPeer(string peer) => End(s => IsAt(s, peer), RemotePlayEnd.Stopped);
+
         /// <summary>Changes what a kept device may do. Never also ends its
         /// picture and its pad, and Always answers its cards.</summary>
         internal void SetPermission(string deviceId, RemotePlayPermission permission)
@@ -995,8 +1023,12 @@ namespace PadForge.Services.RemotePlay
         private RemotePlayDevice Keep(RemotePlaySession s, RemotePlayPermission? permission, bool? input = null)
             => _store.Keep(s.Key, s.Peer, s.Name, permission, s.Viewer == null ? s.View : null, input);
 
-        private static bool SamePc(RemotePlaySession a, RemotePlaySession b)
-            => !string.IsNullOrEmpty(a.Peer) && string.Equals(a.Peer, b.Peer, StringComparison.OrdinalIgnoreCase);
+        private static bool SamePc(RemotePlaySession a, RemotePlaySession b) => IsAt(b, a.Peer);
+
+        /// <summary>Whether a session is of the linked PC with that
+        /// fingerprint.</summary>
+        private static bool IsAt(RemotePlaySession s, string peer)
+            => !string.IsNullOrEmpty(peer) && string.Equals(peer, s.Peer, StringComparison.OrdinalIgnoreCase);
 
         private static string WhoIs(RemotePlayAsk ask)
             => !string.IsNullOrEmpty(ask.Key) ? "key:" + WebSecrets.Hash(ask.Key)
@@ -1171,6 +1203,8 @@ namespace PadForge.Services.RemotePlay
                 EndPads(p => p.Id == session.Pad);
                 if (session.DeviceId != null && !string.IsNullOrEmpty(session.Key)) _shut.Add(session.DeviceId);
             }
+            // The end of a stream alone lets the text go on, and one that ended earlier takes nothing back.
+            session.Stream?.Input.Revoke();
             session.Stream?.End();
             session.Stream = null;
             var line = session.Line;

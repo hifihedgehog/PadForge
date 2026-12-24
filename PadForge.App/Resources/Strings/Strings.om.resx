@@ -566,6 +566,7 @@
   <data name="About_Testimony" xml:space="preserve"><value>Afeerraa</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Inkoodarii fi dikoodarii Opus sagalee DualSense karaa Bluetooth fi sagalee Tapha fagootiif. Logan Stromberg irraa.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -2126,6 +2127,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Walqabsiisaa fi dabarsa daataa Walqunnamtii fagoo, akkasumas daataa Tapha fagoo icciitiin eeguu.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -2184,9 +2186,9 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="DjiPair_Added" xml:space="preserve"><value>Riimootiiwwan dabalaman</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Riimootiin {0} irra jiru dabalameera.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge neetworkii irratti hanga riimootii 8 dubbisa. Kan biraa dabaluuf tokko balleessi.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Kontirolaa PlayStation Move ykn Navigation keebilii USB'n walqabsiisiitii Walqabsiisi cuqaasi. PadForge PC kana kontirolaa keessatti barreessa, kaalibreeshinii sochii Move ni olkaa'a, ni galmeessas. Yeroo xumuramu, kontirolaa baasiitii Bluetooth'n walqabsiisuuf qabduu PS isaa tuqi.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Kontirolaa PlayStation Move ykn Navigation keebilii USB'n walqabsiisiitii Walqabsiisi cuqaasi. PadForge PC kana kontirolaa keessatti barreessa, kaalibreeshinii sochii Move ni olkaa'a, ni galmeessas. Yeroo inni hojjetu, meeshaaleen Bluetooth sekondii muraasaaf addaan citu, sagaleenis yeroo gabaabaaf dhaabbachuu danda'a. Yeroo xumuramu, kontirolaa baasiitii Bluetooth'n walqabsiisuuf qabduu PS isaa tuqi.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Kontirolaan PlayStation Move ykn Navigation USB irratti hin argamne. Keebilii USB'n walqabsiisiitii irra deebi'ii yaali.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 keebilii USB'n walqabsiisiitii Walqabsiisi cuqaasi. PadForge PC kana kontirolaa keessatti barreessa, ni galmeessas. Yeroo xumuramu, kontirolaa baasiitii Bluetooth'n walqabsiisuuf qabduu PS tuqi.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 keebilii USB'n walqabsiisiitii Walqabsiisi cuqaasi. PadForge PC kana kontirolaa keessatti barreessa, ni galmeessas. Yeroo inni hojjetu, meeshaaleen Bluetooth sekondii muraasaaf addaan citu, sagaleenis yeroo gabaabaaf dhaabbachuu danda'a. Yeroo xumuramu, kontirolaa baasiitii Bluetooth'n walqabsiisuuf qabduu PS tuqi.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Kontirolaan qophaa'aa jira. USB'n walqabatee akka jiru godhi.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Qophaa'eera. Kontirolaa baasiitii qabduu PS tuqi. Tarree meeshaa kee keessatti ni mul'ata.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>DualShock 3 USB irratti hin argamne. Keebilii USB'n walqabsiisiitii irra deebi'ii yaali.</value></data>
@@ -2197,6 +2199,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Walqabsiisni hin xumuramne. Tarkaanfiin hin milkoofne olitti agarsiifameera.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows draayivarii Bluetooth isaa irra deebi'ee fe'uu hin dandeenye, sababni isaas meeshaan Bluetooth haqame tokko ammallee kanneen kanaan banamee qabameera: {0}. Tokkoon tokkoon isaanii cufi ykn irra deebi'ii jalqabi, achiis irra deebi'ii yaali.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows draayivarii Bluetooth isaa irra deebi'ee fe'uu hin dandeenye, sababni isaas sagantaan tokko ammallee meeshaa Bluetooth haqame banamee qabata. Sagantaalee sagalee taphachiisan ykn Bluetooth fayyadaman cufi, achiis irra deebi'ii yaali.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows Bluetooth irra deebisee hin jalqabsiifne, kanaaf walqabsiisni hin xumuramne. Sagantaalee biraa Bluetooth fayyadaman cufi, achiis irra deebi'ii Walqabsiisi cuqaasi.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Cufi</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Taagiiwwan NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Taagii tokko dubbisaa irratti tuqi, maqaas itti kenni. Qabduu ati walqabsiisuu dandeessu ta'a.</value></data>
@@ -3961,6 +3964,8 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Sarvarii fi maamilaa Model Context Protocol kan wal qunnamtii gargaaraa fi PadForge.exe --mcp duuba jiran, kan Model Context Protocol a Series of LF Projects, LLC. Gumaachonni osoo gara Apache 2.0 hin jijjiiramin dura hojjetaman, fi koodiin mcpdotnet inni irraa guddate, MIT jala jiru.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions fi DependencyInjection.Abstractions, kanneen MCP C# SDK irratti ijaarame, kan Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Wabiiwwan Tapha fagoo</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Akkaataa Taphni fagoo suuraa fi sagalee itti ergu, galtee itti fudhatuu fi itti walqunnamu, kanneen kana irraa dubbifame: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) fi nICEr isaa (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) fi ZeroTier (MPL-2.0). Sanada qofa ta'ee dubbifame, koodiin tokkollee hin ergamu.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Wabiilee RivaTuner</value></data>
   <data name="Macro_ScriptValue" xml:space="preserve"><value>Gatii iskiriptii</value></data>
   <data name="Macro_DeviceConnection" xml:space="preserve"><value>Walqunnamtii meeshaa</value></data>
@@ -4607,7 +4612,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Deebiin hin jiru</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Gaaffii {0} irra jiruuf namni deebii kenne hin jiru.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ammaaf miti</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} yeroo muraasa dura PC kanaaf hin hayyamne.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ammaaf PC kana irraa gaaffii haaraa hin fudhatu.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Taphni fagoo yeroof dhaabbateera</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Inni {0} ni deebi'a.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Meeshaaleen afur daawwachaa jiru</value></data>
@@ -4673,4 +4678,5 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Wabiilee Flydigi Vader</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Galteewwan ati walqabsiifte qofa sagantaalee biroo irraa dhowwa. Wanti biraa hundi ni darba.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Yoo galteewwan sirna to'achuuf murteessoo ta'an (fakkeenyaaf, cuqaasa bitaa/mirgaa, sochii X/Y) walqabsiifte, dandeettii sirna kee to'achuu dhabuu dandeessa. Yoo meeshaa galtee biraa qabaatte qofa itti fufi. Taphni maawusii kallattiin dubbisu ammas galtee isaa argata. Maawusiin USB {0} fayyadamuun Windows irraa fudhatamuu danda'a.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} dhowwi</value></data>
 </root>

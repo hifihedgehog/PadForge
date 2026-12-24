@@ -569,10 +569,9 @@ namespace PadForge.Tests
             Assert.Contains(@"forget claude-code C:\Users\Pat\Downloads\claude.exe", consent.Said);
         }
 
-        /// <summary>A file dropped from Explorer reaches a copy with rights
-        /// the shell lacks only as WM_DROPFILES on a window with no OLE drop
-        /// of its own and the three messages let through (GLFW,
-        /// win32_window.c). The Plugins page takes that drop.</summary>
+        /// <summary>The Plugins page takes the shell's drop, and only while
+        /// it shows. ShellDropTargetsTests drops a file on it and reads what
+        /// the window lets through.</summary>
         [Fact]
         public void ThePluginsPage_TakesTheShellsDrop_InACopyWithRights()
         {
@@ -580,11 +579,6 @@ namespace PadForge.Tests
             while (dir != null && !System.IO.File.Exists(System.IO.Path.Combine(dir.FullName, "PadForge.sln"))) dir = dir.Parent;
             Assert.NotNull(dir);
             string views = System.IO.Path.Combine(dir.FullName, "PadForge.App", "Views");
-            string drop = System.IO.File.ReadAllText(System.IO.Path.Combine(views, "ShellDrop.cs"));
-            Assert.Contains("WM_DROPFILES", drop);
-            Assert.Contains("ChangeWindowMessageFilterEx", drop);
-            Assert.Contains("DragAcceptFiles", drop);
-            Assert.Contains("RevokeDragDrop", drop);
             Assert.Contains("new ShellDrop(this, DropPluginFiles, () => CurrentExtra == \"Plugins\");",
                 System.IO.File.ReadAllText(System.IO.Path.Combine(views, "ExtrasPage.xaml.cs")));
         }

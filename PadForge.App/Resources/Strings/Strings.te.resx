@@ -1573,7 +1573,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>హెడ్‌ఫోన్ అవుట్పుట్ కోసం Bauer స్టీరియోఫోనిక్-టు-బైనరల్ క్రాస్‌ఫీడ్.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>బ్లూటూత్ ద్వారా DualSense స్పీకర్ ఆడియోను నడిపే స్వచ్ఛమైన C# Opus ఎన్‌కోడర్. Logan Stromberg రచన.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>బ్లూటూత్ ద్వారా DualSense ఆడియో కోసం, రిమోట్ ప్లే శబ్దం కోసం Opus ఎన్‌కోడర్, డీకోడర్. Logan Stromberg రచన.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>క్రాస్‌హెయిర్, భూతద్దం సూచనలు</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>క్రాస్ మరియు దాని చుక్క Skarbo యొక్క CSGOCrosshair (లైసెన్స్ ప్రచురించబడలేదు) నుండి, వృత్తం, చిత్రం మరియు అవుట్‌లైన్ శైలులు Crosshair-Overlay (MIT) నుండి, భూతద్దం యొక్క లెన్స్ మరియు పూర్తి స్క్రీన్ జూమ్ Microsoft యొక్క Windows-classic-samples (MIT) నుండి చదవబడ్డాయి. డాక్యుమెంటేషన్ మాత్రమే, కోడ్ ఏదీ పంపిణీ చేయబడదు.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>వాయిస్ మాక్రో పదబంధాలను వినే ఆఫ్లైన్ స్పీచ్ రికగ్నైజర్. రచయిత Alpha Cephei. మోడల్ PadForge లోపలే వస్తుంది.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>రిమోట్ లింక్ జత చేయడం, ట్రాన్స్పోర్ట్ కోసం క్రిప్టోగ్రఫీ (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>రిమోట్ లింక్ జత చేయడం, ట్రాన్స్పోర్ట్, అలాగే రిమోట్ ప్లే ఎన్‌క్రిప్షన్.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius రూపొందించిన బండిల్ బ్లూటూత్ ప్రొఫైల్, PSM ఫిల్టర్ డ్రైవర్లు, DualShock 3 ను షేర్డ్ రేడియో ద్వారా కనెక్ట్ చేయిస్తాయి. జత చేసే సమయంలో యాప్లోనే ఇన్స్టాల్ అవుతాయి.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>అసిస్టెంట్ కనెక్షన్, PadForge.exe --mcp వెనుక ఉన్న Model Context Protocol సర్వర్, క్లయింట్, రచన Model Context Protocol a Series of LF Projects, LLC. Apache 2.0 కు మారడానికి ముందు చేసిన కంట్రిబ్యూషన్లు, అది ఎదిగిన mcpdotnet కోడ్ MIT కింద ఉన్నాయి.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions, వీటిపై MCP C# SDK నిర్మించబడింది, రచన Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>రిమోట్ ప్లే సూచనలు</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>రిమోట్ ప్లే చిత్రాన్ని, శబ్దాన్ని ఎలా పంపుతుంది, ఇన్‌పుట్‌ను ఎలా స్వీకరిస్తుంది, ఎలా కనెక్ట్ అవుతుంది అనేది Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) మరియు దాని nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) మరియు ZeroTier (MPL-2.0) నుండి చదవబడింది. డాక్యుమెంటేషన్ మాత్రమే, కోడ్ ఏదీ పంపిణీ చేయబడదు.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner సూచనలు</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server ద్వారా చూపే ఓవర్‌లేలు, RivaTuner SDK యొక్క RTSSSharedMemory.h (లైసెన్స్ ప్రచురించబడలేదు) లేఅవుట్‌లో, CapFrameX (MIT) మరియు RTSSSharedMemoryNET (LGPL-3.0) రాసే విధంగా, Handheld Companion మరియు steam-deck-tools (CC BY-NC-SA 4.0) నడిపే విధంగా రాయబడ్డాయి. డాక్యుమెంటేషన్ మాత్రమే, కోడ్ ఏదీ పంపిణీ చేయబడదు.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>ప్రోగ్రామ్ సంతకందారు సూచనలు</value></data>
@@ -4700,9 +4702,9 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0} వద్ద రిమోట్ జోడించబడింది.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 వంటి IPv4 చిరునామా నమోదు చేయండి. పోర్ట్ 40007 కాకపోతే కోలన్ తర్వాత పోర్ట్ ఇవ్వండి.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge నెట్వర్క్ ద్వారా 8 వరకు రిమోట్లను చదువుతుంది. మరొకటి జోడించడానికి ఒకదాన్ని తొలగించండి.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move లేదా Navigation కంట్రోలర్ను USB కేబుల్తో కనెక్ట్ చేసి, జత చేయి క్లిక్ చేయండి. PadForge ఈ PC ని కంట్రోలర్లో నమోదు చేస్తుంది, Move మోషన్ క్రమాంకనాన్ని సేవ్ చేస్తుంది, దానిని రిజిస్టర్ చేస్తుంది. పూర్తయ్యాక కంట్రోలర్ను తీసివేసి, బ్లూటూత్ ద్వారా కనెక్ట్ చేయడానికి దాని PS బటన్ నొక్కండి.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move లేదా Navigation కంట్రోలర్ను USB కేబుల్తో కనెక్ట్ చేసి, జత చేయి క్లిక్ చేయండి. PadForge ఈ PC ని కంట్రోలర్లో నమోదు చేస్తుంది, Move మోషన్ క్రమాంకనాన్ని సేవ్ చేస్తుంది, దానిని రిజిస్టర్ చేస్తుంది. ఇది నడుస్తున్నప్పుడు, బ్లూటూత్ పరికరాలు కొన్ని సెకన్ల పాటు డిస్‌కనెక్ట్ అవుతాయి, శబ్దం కొద్దిసేపు ఆగిపోవచ్చు. పూర్తయ్యాక కంట్రోలర్ను తీసివేసి, బ్లూటూత్ ద్వారా కనెక్ట్ చేయడానికి దాని PS బటన్ నొక్కండి.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB లో PlayStation Move లేదా Navigation కంట్రోలర్ కనుగొనబడలేదు. USB కేబుల్తో కనెక్ట్ చేసి మళ్లీ ప్రయత్నించండి.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 ను USB కేబుల్తో కనెక్ట్ చేసి, జత చేయి క్లిక్ చేయండి. PadForge ఈ PC ని కంట్రోలర్లో నమోదు చేసి రిజిస్టర్ చేస్తుంది. పూర్తయ్యాక కంట్రోలర్ను తీసివేసి, బ్లూటూత్ ద్వారా కనెక్ట్ చేయడానికి PS బటన్ నొక్కండి.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3 ను USB కేబుల్తో కనెక్ట్ చేసి, జత చేయి క్లిక్ చేయండి. PadForge ఈ PC ని కంట్రోలర్లో నమోదు చేసి రిజిస్టర్ చేస్తుంది. ఇది నడుస్తున్నప్పుడు, బ్లూటూత్ పరికరాలు కొన్ని సెకన్ల పాటు డిస్‌కనెక్ట్ అవుతాయి, శబ్దం కొద్దిసేపు ఆగిపోవచ్చు. పూర్తయ్యాక కంట్రోలర్ను తీసివేసి, బ్లూటూత్ ద్వారా కనెక్ట్ చేయడానికి PS బటన్ నొక్కండి.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>కంట్రోలర్ను సెటప్ చేస్తోంది. USB ద్వారా కనెక్ట్ చేసి ఉంచండి.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>సిద్ధం. కంట్రోలర్ను తీసివేసి PS బటన్ నొక్కండి. ఇది మీ పరికరాల జాబితాలో కనిపిస్తుంది.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB లో DualShock 3 కనుగొనబడలేదు. USB కేబుల్తో కనెక్ట్ చేసి మళ్లీ ప్రయత్నించండి.</value></data>
@@ -4713,6 +4715,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>జత చేయడం పూర్తి కాలేదు. విఫలమైన దశ పైన చూపబడింది.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows తన బ్లూటూత్ డ్రైవర్ను మళ్లీ లోడ్ చేయలేకపోయింది, ఎందుకంటే తొలగించిన బ్లూటూత్ పరికరాన్ని ఇవి ఇంకా తెరిచి ఉంచాయి: {0}. ప్రతిదాన్ని మూసివేయండి లేదా పునఃప్రారంభించండి, ఆపై మళ్లీ ప్రయత్నించండి.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows తన బ్లూటూత్ డ్రైవర్ను మళ్లీ లోడ్ చేయలేకపోయింది, ఎందుకంటే తొలగించిన బ్లూటూత్ పరికరాన్ని ఒక ప్రోగ్రామ్ ఇంకా తెరిచి ఉంచింది. శబ్దం ప్లే చేసే లేదా బ్లూటూత్ ఉపయోగించే ప్రోగ్రామ్లను మూసివేసి, మళ్లీ ప్రయత్నించండి.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows బ్లూటూత్‌ను పునఃప్రారంభించలేదు, కాబట్టి జత చేయడం పూర్తి కాలేదు. బ్లూటూత్ ఉపయోగించే ఇతర ప్రోగ్రామ్లను మూసివేసి, మళ్లీ జత చేయి క్లిక్ చేయండి.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>మూసివేయి</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC ట్యాగ్లు</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>రీడర్‌పై ట్యాగ్‌ను ట్యాప్ చేసి పేరు పెట్టండి. ఇది మీరు మ్యాప్ చేయగల బటన్ అవుతుంది.</value></data>
@@ -6519,6 +6522,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} లైట్ బార్</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>ప్రోగ్రామ్ ప్రారంభించు</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} పరిధి</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} బ్లాక్ చేయి</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>దిగుమతైన ప్రొఫైల్</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>దిగుమతైన మాక్రో</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>ప్రీసెట్ {0}</value></data>
@@ -7285,7 +7289,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>సమాధానం లేదు</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} లో వచ్చిన ప్రశ్నకు ఎవరూ సమాధానం ఇవ్వలేదు.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ఇప్పుడే కాదు</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} కొద్దిసేపటి క్రితం ఈ PCని అనుమతించలేదు.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ఈ PC నుండి ఇంకా కొత్త అభ్యర్థనను స్వీకరించడం లేదు.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>రిమోట్ ప్లే పాజ్ అయింది</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>అది {0} తిరిగి వస్తుంది.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>నాలుగు పరికరాలు చూస్తున్నాయి</value></data>

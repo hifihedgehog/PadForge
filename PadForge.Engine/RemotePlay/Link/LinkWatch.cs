@@ -268,7 +268,7 @@ public sealed class LinkWatch : IDisposable
             ask["stream"] = new JsonObject { ["slot"] = number, ["width"] = _width, ["height"] = _height, ["rate"] = _rate };
         }
         if (talk == null) request.Talk.End();
-        else talk.Say(ask.ToJsonString());
+        else if (!talk.Say(ask.ToJsonString())) OnClosed(request);     // the connection went before the request was the one that runs
     }
 
     private void OnMessage(Request request, string json)
@@ -305,8 +305,9 @@ public sealed class LinkWatch : IDisposable
             if (request != _request) return;
             _resume = Text(m, "resume") ?? _resume;
             _toldUnreachable = false;
-            request.Waits = waits && request.Receiver == null;
-            if (waits) _troubleSince = 0;                              // somebody is asked, and has a minute to answer
+            // Somebody is asked, and has a minute to answer. "allowed" does not take that back: until the stream is open, the request
+            // would look like one that nobody answered.
+            if (waits) (request.Waits, _troubleSince) = (true, 0);
             else _sawAStream = true;
         }
     }
@@ -355,18 +356,24 @@ public sealed class LinkWatch : IDisposable
         if (Current is { } request) request.Receiver?.NeedKeyFrame(request.Talk.Host.Now);
     }
 
-    /// <summary>Stops watching and tells the other PC. One more picture may come while this runs.</summary>
+    /// <summary>Stops watching and tells the other PC. While no request runs, or one that has no answer yet asks for a session to go on, a
+    /// talk of its own says so with the session's token, and the request is void. A PC that finds no direct way would refuse the request
+    /// and never read what comes behind it. The talk needs no direct way. One more picture may come while this runs.</summary>
     public void Dispose()
     {
         LinkTalk talk;
+        string resume = null;
         lock (_gate)
         {
             if (_disposed) return;
             _disposed = true;
             talk = _request?.Talk;
+            if (_end == null && (_request is null or { Receiver: null, Waits: false })) resume = _resume;
             _request = null;
         }
-        talk?.End(Leave);
+        if (resume == null) { talk?.End(Leave); return; }
+        talk?.Lose();
+        if (_find(out var talks)) talks?.Open()?.End(new JsonObject { ["type"] = "leave", ["resume"] = resume }.ToJsonString());
     }
 
     /// <summary>One "ask" and the stream that came of it. The talk disposes of it at its end, whatever ends it.</summary>
@@ -379,7 +386,7 @@ public sealed class LinkWatch : IDisposable
 
         public readonly LinkTalk Talk = talk;
         public readonly long AskedAt = askedAt;
-        /// <summary>The user of the other PC is being asked.</summary>
+        /// <summary>The user of the other PC was asked. It means nothing once there is a <see cref="Receiver"/>.</summary>
         public bool Waits;
         public volatile StreamReceiver Receiver;
         public volatile PlayInputSender Input;

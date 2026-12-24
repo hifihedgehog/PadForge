@@ -10,9 +10,10 @@ namespace PadForge.Engine.Common
     /// mapping names the key that the user pressed.
     ///
     /// <para>AutoHotkey tells the made-up Shift by its scan code too (hook.cpp,
-    /// SC_FAKE_LSHIFT and SC_FAKE_RSHIFT). ReactOS has the same pairs of digits
-    /// and arrows (keyboard.c, IntTranslateNumpadKey). The order of the events was
-    /// measured on Windows 11, for the hook and for Raw Input.</para>
+    /// SC_FAKE_LSHIFT and SC_FAKE_RSHIFT), and pairs the digits and the arrows by
+    /// their scan codes (keyboard_mouse.h, SC_NUMPADDEL to SC_NUMPAD9). The order
+    /// of the events was measured on Windows 11, for the hook and for Raw
+    /// Input.</para>
     /// </summary>
     internal static class NumberPad
     {

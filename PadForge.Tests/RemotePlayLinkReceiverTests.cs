@@ -22,7 +22,7 @@ namespace PadForge.Tests
         private sealed record Sent(byte[] Bytes, bool Key, long At);
 
         /// <summary>One picture as it came out.</summary>
-        private sealed record Shown(int Index, bool Key, uint Timestamp, long At);
+        private sealed record Shown(int Index, bool Key, long At);
 
         /// <summary>
         /// One stream: pictures into the sender, its packets sealed, over a
@@ -54,8 +54,10 @@ namespace PadForge.Tests
             public readonly List<Sent> Pictures = new();
             public readonly List<Shown> Out = new();
             public readonly List<RtcpFeedback> Said = new();
-            public readonly List<(long At, int Length)> SaidAt = new();
+            public readonly List<(long At, byte[] Compound)> SaidAt = new();
             public readonly List<LinkSound> Sounds = new();
+            /// <summary>The RTP times the sender wrote: one for each picture, by its last packet, and one for each packet of sound.</summary>
+            public readonly List<uint> PictureTimes = new(), SoundTimes = new();
             public readonly StreamReceiver Receiver;
             public readonly MediaSender Sender;
             public readonly MediaPlan Plan;
@@ -137,7 +139,13 @@ namespace PadForge.Tests
 
             public void SendRtp(byte[] packet, int length)
             {
-                if (BinaryPrimitives.ReadUInt32BigEndian(packet.AsSpan(8)) == Plan.VideoSsrc) VideoPackets++;
+                uint ssrc = BinaryPrimitives.ReadUInt32BigEndian(packet.AsSpan(8)), time = BinaryPrimitives.ReadUInt32BigEndian(packet.AsSpan(4));
+                if (ssrc == Plan.VideoSsrc)
+                {
+                    VideoPackets++;
+                    if ((packet[1] & 0x80) != 0) PictureTimes.Add(time);
+                }
+                else if (ssrc == Plan.AudioSsrc) SoundTimes.Add(time);
                 Numbered++;
                 Leaves(packet[..length], false);
             }
@@ -181,7 +189,7 @@ namespace PadForge.Tests
             {
                 var said = RtcpReader.Read(compound, Now);
                 Said.Add(said);
-                SaidAt.Add((Now, compound.Length));
+                SaidAt.Add((Now, compound));
                 Assert.Equal(201, compound[1]);                        // each compound packet begins with a report (RFC 3550 6.1)
                 if (said.Lost.Count > 0)
                 {
@@ -210,7 +218,7 @@ namespace PadForge.Tests
                 Assert.True(picture.Data.Span.SequenceEqual(Pictures[index].Bytes), "picture " + index + " is not the one that was sent");
                 Assert.Equal(Pictures[index].Key, picture.IsKeyFrame);
                 Assert.Equal(Now, picture.Arrived);
-                Out.Add(new Shown(index, picture.IsKeyFrame, picture.Timestamp, Now));
+                Out.Add(new Shown(index, picture.IsKeyFrame, Now));
                 picture.Dispose();
             }
 
@@ -222,9 +230,9 @@ namespace PadForge.Tests
                     if (i == 0) Assert.True(Out[0].Key);
                     else if (Out[i].Key) Assert.True(Out[i].Index > Out[i - 1].Index);
                     else Assert.Equal(Out[i - 1].Index + 1, Out[i].Index);
-                    long since = Pictures[Out[i].Index].At - Pictures[Out[0].Index].At;
-                    Assert.InRange((int)(Out[i].Timestamp - Out[0].Timestamp) - since * 9 / 1000, -1, 1);
                 }
+                for (int i = 0; i < PictureTimes.Count; i++)
+                    Assert.InRange((int)(PictureTimes[i] - PictureTimes[0]) - (Pictures[i].At - Pictures[0].At) * 9 / 1000, -1, 1);
             }
 
             /// <summary>Pictures that were sent this long before the end and never came out.</summary>
@@ -466,7 +474,7 @@ namespace PadForge.Tests
             int count = 0;
             net.Drops = (at, p) => (p[1] & 0x7F) is 96 or 97 && at >= net.Start + Second && ++count % 40 != 0;
             net.Run(5);
-            Assert.InRange(net.SaidAt.Sum(s => s.Length) / 5, 1000, 40_000);          // bytes a second
+            Assert.InRange(net.SaidAt.Sum(s => s.Compound.Length) / 5, 1000, 40_000);          // bytes a second
             var dead = new Net(1);
             int left = 1000;
             dead.Drops = (_, p) => p[0] >> 6 == 2 && (p[1] & 0x7F) is 96 or 97 && left-- <= 0;
@@ -535,7 +543,7 @@ namespace PadForge.Tests
                 Assert.Equal(all.Count, all.Select(a => a.Sequence).Distinct().Count());
                 Assert.InRange(all.Count(a => !a.Received) / (double)all.Count, 0.01, 0.04);
                 Assert.All(lists, l => Assert.InRange(l.Count, 1, 400));
-                Assert.InRange(net.SaidAt.Max(s => s.Length), 100, LinkCarrier.MaxPacket);
+                Assert.InRange(net.SaidAt.Max(s => s.Compound.Length), 100, LinkCarrier.MaxPacket);
                 // The times are the receiver's own, in steps of 250 microseconds.
                 long first = lists[0].First(a => a.Received).Time, last = lists[^1].Last(a => a.Received).Time;
                 Assert.InRange((last - first) / 4000.0, 4.8, 5);
@@ -550,18 +558,27 @@ namespace PadForge.Tests
             Assert.InRange(after.Count, 38, 41);                       // every 250 ms
             Assert.All(after, i => Assert.Empty(net.Said[i].Arrivals));
             Assert.All(after, i => Assert.Single(net.Said[i].Clocks));
-            Assert.All(after, i => Assert.Equal(52, net.SaidAt[i].Length));
+            Assert.All(after, i => Assert.Equal(52, net.SaidAt[i].Compound.Length));
             // The sender learns the round trip from them, which it needs to tell a second request from the first.
-            Assert.All(after, i => Assert.InRange(net.Said[i].Reports.Single().RoundTrip, 19 * Ms, 22 * Ms));
-            Assert.All(after, i => Assert.Equal(0, net.Said[i].Reports.Single().Loss));
+            Assert.All(after, i => Assert.InRange(net.Said[i].RoundTrips.Single(), 19 * Ms, 22 * Ms));
+            Assert.All(after, i => Assert.Equal((net.Plan.VideoSsrc, 0), ReportOf(net.SaidAt[i].Compound)));
             Assert.Equal(0, net.Receiver.Numbers.KeyFramesAsked);
+        }
+
+        /// <summary>The one report of a compound packet: the stream it is about, and the lost share in 256ths (RFC 3550 6.4.1).</summary>
+        private static (uint Ssrc, int Lost) ReportOf(byte[] compound)
+        {
+            Assert.Equal(0x81, compound[0]);
+            return (BinaryPrimitives.ReadUInt32BigEndian(compound.AsSpan(8)), compound[12]);
         }
 
         [Fact]
         public void TheReport_SaysHowMuchWasLost()
         {
             var net = new Net(2) { Loss = 0.1 }.Run(10);
-            var shares = net.Said.SelectMany(s => s.Reports).Where(r => r.Ssrc == net.Plan.VideoSsrc).Select(r => r.Loss).ToList();
+            var reports = net.SaidAt.Where(s => (s.Compound[0] & 31) == 1).Select(s => ReportOf(s.Compound)).ToList();
+            Assert.All(reports, r => Assert.Equal(net.Plan.VideoSsrc, r.Ssrc));
+            var shares = reports.Select(r => r.Lost / 256.0).ToList();
             Assert.InRange(shares.Average(), 0.07, 0.13);
             Assert.All(shares, s => Assert.InRange(s, 0, 0.6));
         }
@@ -593,15 +610,15 @@ namespace PadForge.Tests
             for (int i = 0; i < opus.Count; i++) { int n = i; net.At(net.Start + 10 * n * Ms, () => net.Sender.SendAudio(opus[n], net.Now)); }
             net.Run(3.2);
             Assert.InRange(net.Sounds.Count, 265, 299);
+            Assert.Equal(new[] { net.Sounds[0] }, net.Sounds.Where(s => s.IsFirst));
             ushort first = net.Sounds[0].Sequence;
-            uint time = net.Sounds[0].Timestamp;
             int from = opus.FindIndex(o => o.SequenceEqual(net.Sounds[0].Opus));
             foreach (var sound in net.Sounds)
             {
                 int n = (ushort)(sound.Sequence - first);
                 Assert.Equal(opus[from + n], sound.Opus);
-                Assert.Equal(480 * n, (int)(sound.Timestamp - time));
             }
+            Assert.Equal(Enumerable.Range(0, opus.Count).Select(i => 480 * i), net.SoundTimes.Select(t => (int)(t - net.SoundTimes[0])));
             Assert.Equal(0, net.Missed());
         }
 
@@ -893,7 +910,7 @@ namespace PadForge.Tests
         [Fact]
         public void APicture_GivesItsMemoryBackOnce()
         {
-            var a = new LinkPicture(System.Buffers.ArrayPool<byte>.Shared.Rent(5000), 5000, 1, true, 2);
+            var a = new LinkPicture(System.Buffers.ArrayPool<byte>.Shared.Rent(5000), 5000, true, 2);
             Assert.Equal(5000, a.Data.Length);
             a.Dispose();
             a.Dispose();
@@ -962,7 +979,7 @@ namespace PadForge.Tests
             }) Assert.Null(Read(bad));
         }
 
-        /// <summary>The report of the watching side, read back by the sender's reader and by hand.</summary>
+        /// <summary>The report of the watching side, byte by byte.</summary>
         [Fact]
         public void AReceiversReport_IsLaidOutByTheStandard()
         {
@@ -971,8 +988,6 @@ namespace PadForge.Tests
             Assert.Equal(Convert.FromHexString("80C9000101020304"), b[..8]);
             Assert.Equal(32, RtcpWriter.ReceiverReport(b, 1, new ReceptionReport(0x0A0B0C0D, 128, -2, 0x00010203, 0x11223344, 0x55667788)));
             Assert.Equal(Convert.FromHexString("81C90007" + "00000001" + "0A0B0C0D" + "80FFFFFE" + "00010203" + "00000000" + "11223344" + "55667788"), b[..32]);
-            var read = Assert.Single(RtcpReader.Read(b.AsSpan(0, 32), 0).Reports);
-            Assert.Equal((0x0A0B0C0Du, 0.5), (read.Ssrc, read.Loss));
             RtcpWriter.ReceiverReport(b, 1, new ReceptionReport(1, 255, int.MaxValue, 0, 0, 0));
             Assert.Equal(0xFF7FFFFF, BinaryPrimitives.ReadUInt32BigEndian(b.AsSpan(12)));
         }

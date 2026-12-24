@@ -166,6 +166,12 @@ namespace PadForge.Services
             private bool _held;
             private string _heldBy;
 
+            /// <summary>Raised when what <see cref="Held"/> answers has
+            /// changed. It comes on the thread of the check, which holds the
+            /// lock every radio restart takes, so a handler posts its work and
+            /// never waits for another thread.</summary>
+            internal event Action Changed;
+
             /// <summary>Whether the last check found the enumerator stuck
             /// and could not load it, with the programs named then (null
             /// when none was found).</summary>
@@ -183,32 +189,133 @@ namespace PadForge.Services
                 lock (_gate) return _failedAt is long at && now - at < ms;
             }
 
+            /// <summary>Whether the enumerator is held and no check has ended
+            /// since <paramref name="tick"/>.</summary>
+            internal bool HeldSinceBefore(long tick)
+            {
+                lock (_gate) return _held && _failedAt < tick;
+            }
+
             internal void Loaded()
             {
+                bool changed;
                 lock (_gate)
                 {
+                    changed = _held;
                     _failedAt = null;
                     _held = false;
                     _heldBy = null;
                 }
+                if (changed) Changed?.Invoke();
             }
 
             internal void Failed(long now, string heldBy)
             {
+                bool changed;
                 lock (_gate)
                 {
+                    changed = !_held || _heldBy != heldBy;
                     _failedAt = now;
                     _held = true;
                     _heldBy = heldBy;
                 }
+                if (changed) Changed?.Invoke();
             }
         }
+
+        /// <summary><para>The stretches of work that PadForge's exit waits
+        /// for, since a process that ends inside one leaves the PC without
+        /// what the work took away: Windows' audio services from the first
+        /// stop to the last start, the enumerator's nodes from the first
+        /// removal to the scan that brings them back, and the Bluetooth radio
+        /// while it restarts (<see cref="RestartRadio"/>). A stretch begins
+        /// under _cycleLock, which the exit never takes.</para>
+        ///
+        /// <para>The interface thread can wait here as Windows signs out, so
+        /// nothing inside a stretch waits for that thread.</para></summary>
+        internal sealed class RepairGate
+        {
+            private readonly object _sync = new();
+            private int _inside;
+            private long? _until;
+
+            /// <summary>Whether PadForge is closing.</summary>
+            internal bool Leaving
+            {
+                get { lock (_sync) return _until != null; }
+            }
+
+            /// <summary>Begins a stretch. False once PadForge is
+            /// closing.</summary>
+            internal bool Enter()
+            {
+                lock (_sync)
+                {
+                    if (_until != null) return false;
+                    _inside++;
+                    return true;
+                }
+            }
+
+            internal void Leave()
+            {
+                lock (_sync)
+                {
+                    _inside--;
+                    Monitor.PulseAll(_sync);
+                }
+            }
+
+            /// <summary>Lets no stretch begin from here on and waits for the
+            /// one that runs, at most <paramref name="maxMs"/>. True when none
+            /// runs. An exit can call it twice, and both calls end by the
+            /// first one's limit.</summary>
+            internal bool Close(int maxMs)
+            {
+                lock (_sync)
+                {
+                    _until ??= Environment.TickCount64 + maxMs;
+                    while (_inside > 0)
+                    {
+                        long left = _until.Value - Environment.TickCount64;
+                        if (left <= 0) return false;
+                        Monitor.Wait(_sync, (int)left);
+                    }
+                    return true;
+                }
+            }
+        }
+
+        private static readonly RepairGate s_repairs = new();
+
+        /// <summary>How long an exit waits for a repair or a radio restart
+        /// that runs.</summary>
+        internal const int ExitRepairWaitMs = 20_000;
+
+        /// <summary>The same as Windows signs out or shuts down, under the
+        /// 5 seconds after which Windows takes a window for hung.</summary>
+        internal const int SessionEndRepairWaitMs = 4_000;
+
+        /// <summary>PadForge's exit (<see cref="RepairGate.Close"/>). With
+        /// neither running it takes one lock and returns.</summary>
+        internal static bool CloseRepairs(int maxMs) => s_repairs.Close(maxMs);
 
         private static readonly EnumeratorState s_enumerator = new();
 
         /// <summary>Whether the last check found the enumerator stuck and
         /// could not load it (<see cref="EnumeratorState.Held"/>).</summary>
         internal static bool EnumeratorHeld(out string heldBy) => s_enumerator.Held(out heldBy);
+
+        /// <summary><see cref="EnumeratorState.Changed"/> of the PC's
+        /// enumerator, whichever restart's check changed it.</summary>
+        internal static event Action EnumeratorHeldChanged
+        {
+            add => s_enumerator.Changed += value;
+            remove => s_enumerator.Changed -= value;
+        }
+
+        /// <summary><see cref="EnumeratorState.HeldSinceBefore"/>.</summary>
+        internal static bool EnumeratorHeldSinceBefore(long tick) => s_enumerator.HeldSinceBefore(tick);
 
         /// <summary>Checks Windows' Bluetooth enumerator and loads it again
         /// when it is stuck. A pairing ceremony calls it before it restarts
@@ -219,7 +326,7 @@ namespace PadForge.Services
         {
             if (OffLimitsForTest) return true;
             lock (_cycleLock)
-                return ReloadEnumerator(new LiveEnumeratorSteps(), s_enumerator, log, Environment.TickCount64, out _);
+                return ReloadEnumerator(new LiveEnumeratorSteps(), s_enumerator, s_repairs, log, () => Environment.TickCount64, out _);
         }
 
         /// <summary>The check every radio restart ends with.</summary>
@@ -229,9 +336,20 @@ namespace PadForge.Services
             try
             {
                 lock (_cycleLock)
-                    ReloadEnumerator(new LiveEnumeratorSteps(), s_enumerator, log, Environment.TickCount64, out _);
+                    ReloadEnumerator(new LiveEnumeratorSteps(), s_enumerator, s_repairs, log, () => Environment.TickCount64, out _);
             }
             catch (Exception ex) { log("Checking Windows' Bluetooth enumerator failed: " + ex.Message); }
+        }
+
+        /// <summary>The check for a radio that has just been switched on or
+        /// has arrived without a restart of PadForge's. It waits first, as the
+        /// check after a restart does: the radio answers before its nodes are
+        /// there, and a check without them finds nothing stuck.</summary>
+        internal static void CheckEnumeratorOnArrivedRadio(Action<string> log)
+        {
+            if (OffLimitsForTest) return;
+            Thread.Sleep(3000);
+            ReloadEnumeratorAfterRestart(log);
         }
 
         /// <summary><para>Loads Windows' Bluetooth enumerator again when its
@@ -239,14 +357,18 @@ namespace PadForge.Services
         /// order: Windows' audio services restarted, then each stuck node
         /// removed and the hardware scanned again, until the nodes start.
         /// The audio services are not restarted again within
-        /// <see cref="FailedReloadMemoryMs"/> of a failed reload. When the
-        /// nodes do not start after <see cref="ReloadAttempts"/> rounds, the
-        /// programs that hold a removed device are named in
-        /// <paramref name="heldBy"/> and the log.</para>
+        /// <see cref="FailedReloadMemoryMs"/> of a failed reload, counted from
+        /// its end, since a reload with slow services can take longer than
+        /// that. When the nodes do not start after
+        /// <see cref="ReloadAttempts"/> rounds, the programs that hold a
+        /// removed device are named in <paramref name="heldBy"/> and the
+        /// log.</para>
         ///
-        /// <para>True when no node is stuck or the nodes started again.</para></summary>
-        internal static bool ReloadEnumerator(IEnumeratorSteps steps, EnumeratorState state, Action<string> log,
-            long now, out string heldBy)
+        /// <para>True when no node is stuck or the nodes started again. Once
+        /// PadForge is closing, <paramref name="gate"/> lets no further step
+        /// begin and the answer is false.</para></summary>
+        internal static bool ReloadEnumerator(IEnumeratorSteps steps, EnumeratorState state, RepairGate gate, Action<string> log,
+            Func<long> clock, out string heldBy)
         {
             heldBy = null;
             List<string> stuck = steps.Nodes().Where(IsStuck).Select(n => n.InstanceId).ToList();
@@ -259,20 +381,24 @@ namespace PadForge.Services
             log("Windows could not load its Bluetooth enumerator (BthEnum) again on " + string.Join(", ", stuck)
                 + ": a program still holds a Bluetooth device that a radio restart removed, which keeps the "
                 + "old copy of the driver in memory.");
-            if (state.FailedWithin(now, FailedReloadMemoryMs))
+            if (state.FailedWithin(clock(), FailedReloadMemoryMs))
                 log("Windows' audio services were restarted for this less than a minute ago, so they are not restarted again.");
-            else
-                steps.RestartAudioServices(log);
+            else if (!During(() => steps.RestartAudioServices(log)))
+                return false;
 
             for (int attempt = 1; attempt <= ReloadAttempts; attempt++)
             {
                 steps.Sleep(ReloadSettleMs);
-                foreach (string id in stuck)
+                bool rebuilt = During(() =>
                 {
-                    try { steps.Uninstall(id, log); }
-                    catch (Exception ex) { log("Could not remove " + id + ": " + ex.Message); }
-                }
-                steps.Rescan();
+                    foreach (string id in stuck)
+                    {
+                        try { steps.Uninstall(id, log); }
+                        catch (Exception ex) { log("Could not remove " + id + ": " + ex.Message); }
+                    }
+                    steps.Rescan();
+                });
+                if (!rebuilt) return false;
                 if (WaitForEnumerator(steps, stuck))
                 {
                     log("Windows' Bluetooth enumerator loaded again.");
@@ -286,8 +412,20 @@ namespace PadForge.Services
             log(heldBy != null
                 ? "Windows' Bluetooth enumerator still does not load. Holding a removed device: " + heldBy + "."
                 : "Windows' Bluetooth enumerator still does not load, and no program holding a removed device was found.");
-            state.Failed(now, heldBy);
+            state.Failed(clock(), heldBy);
             return false;
+
+            bool During(Action stretch)
+            {
+                if (!gate.Enter())
+                {
+                    log("PadForge is closing, so it leaves Windows' Bluetooth enumerator as it is.");
+                    return false;
+                }
+                try { stretch(); }
+                finally { gate.Leave(); }
+                return true;
+            }
         }
 
         /// <summary>True once every node that was stuck is present and
@@ -363,15 +501,95 @@ namespace PadForge.Services
         private const uint SERVICE_CONTROL_STOP = 0x1, SERVICE_ACTIVE = 0x1, SERVICE_WIN32 = 0x30;
         private const uint SERVICE_STOPPED = 0x1, SERVICE_RUNNING = 0x4;
         private const int SC_STATUS_PROCESS_INFO = 0, SC_ENUM_PROCESS_INFO = 0;
-        private const int ERROR_MORE_DATA = 234, ERROR_SERVICE_ALREADY_RUNNING = 1056, ERROR_SERVICE_NOT_ACTIVE = 1062;
+        private const int ERROR_MORE_DATA = 234, ERROR_SERVICE_REQUEST_TIMEOUT = 1053, ERROR_SERVICE_ALREADY_RUNNING = 1056, ERROR_SERVICE_NOT_ACTIVE = 1062;
         private const int ServiceStopWaitMs = 15_000, ServiceStartWaitMs = 30_000;
 
-        /// <summary>Restarts Windows' Audio Endpoint Builder and every running
-        /// service that depends on it, Windows Audio among them, through the
-        /// Service Control Manager as MidiServiceRecovery restarts midisrv,
-        /// and starts each one again. Nothing is ended by force: a service
-        /// that does not stop is left as it is, and what was stopped is
-        /// started again. PadForge's own audio lists follow the restart
+        /// <summary>How long the services that have not stopped yet are waited
+        /// for, all of them together, before the others start again.</summary>
+        internal const int LateStopWaitMs = 30_000;
+
+        /// <summary>What the restart of Windows' audio services does to the
+        /// PC, one member per step, so a test runs its order with none of
+        /// it.</summary>
+        internal interface IAudioServiceSteps
+        {
+            /// <summary>The running services that depend on the Audio Endpoint
+            /// Builder, in the order to stop them in.</summary>
+            IReadOnlyList<string> RunningDependents();
+
+            /// <summary>Asks the service to stop. True when it may stop, now or
+            /// later, or was not running. False when Windows refused.</summary>
+            bool Stop(string name);
+
+            bool WaitStopped(string name, int ms);
+
+            /// <summary>True when Windows took the start or the service
+            /// runs.</summary>
+            bool Start(string name);
+
+            bool WaitRunning(string name, int ms);
+
+            long NowMs();
+        }
+
+        /// <summary><para>Restarts Windows' Audio Endpoint Builder and every
+        /// running service that depends on it, Windows Audio among them, and
+        /// starts each one again that was asked to stop. Nothing is ended by
+        /// force.</para>
+        ///
+        /// <para>A service can take its stop and end only later. It is waited
+        /// for once more, up to <see cref="LateStopWaitMs"/> shared by all of
+        /// them, and started once it has stopped: Windows answers a start of a
+        /// service that is still stopping as if it ran, and the service then
+        /// stays stopped. One that has not stopped by then is named in the log
+        /// and left, and the others start without it.</para>
+        ///
+        /// <para>Once <paramref name="leaving"/> says PadForge is closing, no
+        /// further service is stopped, and those that were are started without
+        /// a wait for them to run.</para></summary>
+        internal static void RestartAudioServices(IAudioServiceSteps steps, Func<bool> leaving, Action<string> log)
+        {
+            var asked = new List<string>();
+            bool StopService(string name)
+            {
+                if (!steps.Stop(name)) return false;
+                asked.Add(name);
+                bool stopped = steps.WaitStopped(name, ServiceStopWaitMs);
+                log(stopped ? "Stopped the " + name + " service." : "The " + name + " service has not stopped yet.");
+                return stopped;
+            }
+            try
+            {
+                bool all = true;
+                foreach (string name in steps.RunningDependents())
+                    all &= !leaving() && StopService(name);
+                if (all && !leaving()) StopService(AudioBuilderService);
+            }
+            finally
+            {
+                // The builder, which stops last, starts first, and the
+                // dependents follow in their start order.
+                asked.Reverse();
+                long until = steps.NowMs() + LateStopWaitMs;
+                foreach (string name in asked)
+                {
+                    if (!steps.WaitStopped(name, (int)Math.Max(0, until - steps.NowMs())))
+                    {
+                        log("The " + name + " service still has not stopped, so it was not started again.");
+                        continue;
+                    }
+                    if (!steps.Start(name)) continue;
+                    bool runs = !leaving() && steps.WaitRunning(name, ServiceStartWaitMs);
+                    log(runs ? "Started the " + name + " service."
+                        : leaving() ? "Asked Windows to start the " + name + " service."
+                        : "The " + name + " service did not start.");
+                }
+            }
+        }
+
+        /// <summary>The restart (<see cref="RestartAudioServices"/>) through
+        /// the Service Control Manager, as MidiServiceRecovery restarts
+        /// midisrv. PadForge's own audio lists follow it
         /// (AudioServiceWatch).</summary>
         private static void RestartWindowsAudioServices(Action<string> log)
         {
@@ -390,28 +608,84 @@ namespace PadForge.Services
                     log("Could not open the " + AudioBuilderService + " service (" + Marshal.GetLastWin32Error() + ").");
                     return;
                 }
-                try
-                {
-                    // In the reverse of their start order, which is the order
-                    // to stop them in (EnumDependentServices).
-                    List<string> dependents = RunningDependents(builder);
-                    var stopped = new List<string>();
-                    try
-                    {
-                        foreach (string name in dependents)
-                            if (StopNamedService(scm, name, log)) stopped.Add(name);
-                        if (stopped.Count == dependents.Count && StopOpenService(builder, AudioBuilderService, log))
-                            StartOpenService(builder, AudioBuilderService, log);
-                    }
-                    finally
-                    {
-                        for (int i = stopped.Count - 1; i >= 0; i--)
-                            StartNamedService(scm, stopped[i], log);
-                    }
-                }
+                try { RestartAudioServices(new LiveAudioServiceSteps(scm, builder, log), () => s_repairs.Leaving, log); }
                 finally { CloseServiceHandle(builder); }
             }
             finally { CloseServiceHandle(scm); }
+        }
+
+        private sealed class LiveAudioServiceSteps : IAudioServiceSteps
+        {
+            private readonly IntPtr _scm, _builder;
+            private readonly Action<string> _log;
+
+            internal LiveAudioServiceSteps(IntPtr scm, IntPtr builder, Action<string> log)
+            {
+                _scm = scm;
+                _builder = builder;
+                _log = log;
+            }
+
+            /// <summary>In the reverse of their start order, which is the
+            /// order to stop them in (EnumDependentServices).</summary>
+            public IReadOnlyList<string> RunningDependents() => Ds3DriverInstaller.RunningDependents(_builder);
+
+            /// <summary>A stop that timed out in the service's control handler
+            /// (ERROR_SERVICE_REQUEST_TIMEOUT) reached the service, which can
+            /// still stop, so it counts as taken.</summary>
+            public bool Stop(string name)
+            {
+                IntPtr service = Open(name, SERVICE_STOP | SERVICE_QUERY_STATUS);
+                if (service == IntPtr.Zero) return false;
+                try
+                {
+                    var status = new SERVICE_STATUS();
+                    if (ControlService(service, SERVICE_CONTROL_STOP, ref status)) return true;
+                    int error = Marshal.GetLastWin32Error();
+                    if (error is ERROR_SERVICE_NOT_ACTIVE or ERROR_SERVICE_REQUEST_TIMEOUT) return true;
+                    _log("Could not stop the " + name + " service (" + error + ").");
+                    return false;
+                }
+                finally { CloseServiceHandle(service); }
+            }
+
+            public bool WaitStopped(string name, int ms) => WaitFor(name, SERVICE_STOPPED, ms);
+
+            public bool Start(string name)
+            {
+                IntPtr service = Open(name, SERVICE_START | SERVICE_QUERY_STATUS);
+                if (service == IntPtr.Zero) return false;
+                try
+                {
+                    if (StartServiceW(service, 0, IntPtr.Zero)) return true;
+                    int error = Marshal.GetLastWin32Error();
+                    if (error == ERROR_SERVICE_ALREADY_RUNNING) return true;
+                    _log("Could not start the " + name + " service (" + error + ").");
+                    return false;
+                }
+                finally { CloseServiceHandle(service); }
+            }
+
+            /// <summary>Ends early once PadForge is closing.</summary>
+            public bool WaitRunning(string name, int ms) => WaitFor(name, SERVICE_RUNNING, ms, () => s_repairs.Leaving);
+
+            public long NowMs() => Environment.TickCount64;
+
+            private bool WaitFor(string name, uint state, int ms, Func<bool> giveUp = null)
+            {
+                IntPtr service = Open(name, SERVICE_QUERY_STATUS);
+                if (service == IntPtr.Zero) return false;
+                try { return WaitForServiceState(service, state, ms, giveUp); }
+                finally { CloseServiceHandle(service); }
+            }
+
+            private IntPtr Open(string name, uint access)
+            {
+                IntPtr service = OpenServiceW(_scm, name, access);
+                if (service == IntPtr.Zero)
+                    _log("Could not open the " + name + " service (" + Marshal.GetLastWin32Error() + ").");
+                return service;
+            }
         }
 
         private static List<string> RunningDependents(IntPtr service)
@@ -436,64 +710,7 @@ namespace PadForge.Services
             return names;
         }
 
-        private static bool StopNamedService(IntPtr scm, string name, Action<string> log)
-        {
-            IntPtr service = OpenServiceW(scm, name, SERVICE_STOP | SERVICE_QUERY_STATUS);
-            if (service == IntPtr.Zero)
-            {
-                log("Could not open the " + name + " service (" + Marshal.GetLastWin32Error() + ").");
-                return false;
-            }
-            try { return StopOpenService(service, name, log); }
-            finally { CloseServiceHandle(service); }
-        }
-
-        private static bool StopOpenService(IntPtr service, string name, Action<string> log)
-        {
-            var status = new SERVICE_STATUS();
-            if (!ControlService(service, SERVICE_CONTROL_STOP, ref status))
-            {
-                int error = Marshal.GetLastWin32Error();
-                if (error != ERROR_SERVICE_NOT_ACTIVE)
-                {
-                    log("Could not stop the " + name + " service (" + error + ").");
-                    return false;
-                }
-            }
-            bool stopped = WaitForServiceState(service, SERVICE_STOPPED, ServiceStopWaitMs);
-            log(stopped ? "Stopped the " + name + " service." : "The " + name + " service did not stop.");
-            return stopped;
-        }
-
-        private static void StartNamedService(IntPtr scm, string name, Action<string> log)
-        {
-            IntPtr service = OpenServiceW(scm, name, SERVICE_START | SERVICE_QUERY_STATUS);
-            if (service == IntPtr.Zero)
-            {
-                log("Could not open the " + name + " service to start it (" + Marshal.GetLastWin32Error() + ").");
-                return;
-            }
-            try { StartOpenService(service, name, log); }
-            finally { CloseServiceHandle(service); }
-        }
-
-        private static void StartOpenService(IntPtr service, string name, Action<string> log)
-        {
-            if (!StartServiceW(service, 0, IntPtr.Zero))
-            {
-                int error = Marshal.GetLastWin32Error();
-                if (error != ERROR_SERVICE_ALREADY_RUNNING)
-                {
-                    log("Could not start the " + name + " service (" + error + ").");
-                    return;
-                }
-            }
-            log(WaitForServiceState(service, SERVICE_RUNNING, ServiceStartWaitMs)
-                ? "Started the " + name + " service."
-                : "The " + name + " service did not start.");
-        }
-
-        private static bool WaitForServiceState(IntPtr service, uint desired, int timeoutMs)
+        private static bool WaitForServiceState(IntPtr service, uint desired, int timeoutMs, Func<bool> giveUp)
         {
             long deadline = Environment.TickCount64 + timeoutMs;
             while (true)
@@ -503,7 +720,7 @@ namespace PadForge.Services
                         (uint)Marshal.SizeOf<SERVICE_STATUS_PROCESS>(), out _))
                     return false;
                 if (status.dwCurrentState == desired) return true;
-                if (Environment.TickCount64 >= deadline) return false;
+                if (Environment.TickCount64 >= deadline || giveUp?.Invoke() == true) return false;
                 Thread.Sleep(250);
             }
         }

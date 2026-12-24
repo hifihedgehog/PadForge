@@ -188,7 +188,8 @@ namespace PadForge.Services.RemotePlay.Picture
             long number = e.Number + 1;
             bool whole = Interlocked.Exchange(ref _wantsWhole, 0) != 0;
             // The moment the change was on the PC's screen. A repeat, and a picture that has stood there for longer, count from now.
-            long time = pictures.Time > now - PicturePace.Quiet ? pictures.Time : now;
+            // So does this viewer's first one. The device may have watched another display until now, and seen a newer change there.
+            long time = _lastTime != 0 && pictures.Time > now - PicturePace.Quiet ? pictures.Time : now;
             _lastTime = Math.Max(time, _lastTime + MediaClock.Millisecond);
             e.Given[number % e.Given.Length] = (_lastTime, rate / (double)fps);
             if (whole && number > 1 && e.WholeAsked == 0) Volatile.Write(ref e.WholeAsked, number);
@@ -262,7 +263,9 @@ namespace PadForge.Services.RemotePlay.Picture
             if (now >= _nextLines && _encoding is { } e)
             {
                 _nextLines = now + 100 * MediaClock.Millisecond;
-                _lines.Look(Math.Min(full.Width, full.Height), lines => PictureLines.Least(Size(lines), fps), _sender.Rate.Target, e.Rate.Lately(now), e.Rate.Over, now);
+                // A game slower than the plan has more bits for each picture. Under 60 the network may be what holds them up.
+                int often = Math.Min(fps, Math.Max(60, (int)e.Rate.Often(now)));
+                _lines.Look(Math.Min(full.Width, full.Height), lines => PictureLines.Least(Size(lines), often), _sender.Rate.Target, e.Rate.Lately(now), e.Rate.Over, now);
             }
             var (width, height) = Size(_lines.Most);
             return new EncoderPlan(width, height, fps, most, _profile);

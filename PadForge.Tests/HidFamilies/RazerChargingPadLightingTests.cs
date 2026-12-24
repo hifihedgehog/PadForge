@@ -18,10 +18,10 @@ namespace PadForge.Tests
     public class RazerChargingPadLightingTests
     {
         /// <summary>The first picture: device mode 03 under 1F
-        /// (RazerController.cpp:68-77 and 832-840), then the row of ten,
+        /// (RazerController.cpp:68-77 and 833-841 at 252dbed4), then the row of ten,
         /// 0F/03 at size 35, and the custom frame effect, 0F/02 [00 00 08]
-        /// at size 0C, each 1 ms after the one before (207-258, 793-810 and
-        /// 931-940). The hand-back is openrazer's device mode 00 under 3F
+        /// at size 0C, each 1 ms after the one before (207-258, 794-811 and
+        /// 932-941). The hand-back is openrazer's device mode 00 under 3F
         /// (razeraccessory_driver.c:112-121 and 704-707).</summary>
         [Fact]
         public void TheFirstPicture_SwitchesToSoftwareMode_AndTheHandBackSwitchesBack()

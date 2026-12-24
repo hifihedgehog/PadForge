@@ -777,7 +777,7 @@ namespace PadForge.Tests
 
         /// <summary>
         /// A Mouse Dock Pro's claim read is its list of paired devices
-        /// (OpenRGB RazerController.cpp:1273-1306). A paired product the
+        /// (OpenRGB RazerController.cpp:1273-1306 at c6fc8016). A paired product the
         /// table paints gets a unit of its own, listed under the dock's
         /// product ID and container ahead of the dock, and reached through
         /// the dock's collection on a handle of its own under its own ID.
@@ -955,7 +955,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>A Basilisk V4 Pro's claim read is its region list, the
-        /// read OpenRGB opens it with (RazerController.cpp:1207-1224), and
+        /// read OpenRGB opens it with (RazerController.cpp:1207-1224 at c6fc8016), and
         /// the claim takes its regions from that answer with no second
         /// read: then the stored effect of LED 00 and the static effect on
         /// it, under ID 1F.</summary>

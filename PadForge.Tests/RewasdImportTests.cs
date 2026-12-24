@@ -351,6 +351,21 @@ namespace PadForge.Tests
             Assert.Contains(r.Profile.Entries, e => e.InstanceGuid == Guid.Parse(AllMice) && e.MapTo == block.PadIndex);
         }
 
+        /// <summary>A block the import makes is named in the language PadForge
+        /// shows, since its name is on the Macros page.</summary>
+        [Fact]
+        public void ABlocksName_IsInTheLanguageShown()
+        {
+            var before = PadForge.Resources.Strings.Strings.ValueSeam;
+            PadForge.Resources.Strings.Strings.ValueSeam = key =>
+                key == "Import_BlockMacro_Format" ? "Sperre {0}" : before?.Invoke(key);
+            try
+            {
+                Assert.Equal("Sperre Mouse X", Assert.Single(Profile(File(mappings: "[" + UnmapMovement("x") + "]")).Macros).Name);
+            }
+            finally { PadForge.Resources.Strings.Strings.ValueSeam = before; }
+        }
+
         /// <summary>The wheel is held by direction, so each unmapped one takes
         /// its own block, and a row on Wheel Up covers no unmapped Wheel Down.
         /// Rows on the mouse's directions cover its unmapped

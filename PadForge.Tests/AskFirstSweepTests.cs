@@ -42,7 +42,7 @@ namespace PadForge.Tests
             ("PadForge.App/Common/DriverInstaller.cs", 1, "StartProcess, every installer's start: HidHide, the MIDI runtime, steamcmd, the Visual C++ 2008 runtime (routes Install*Command, Uninstall*Command)"),
             ("PadForge.App/Common/HidHideArm64Installer.cs", 1, "HidHide on ARM64, from InstallHidHide and UninstallHidHide"),
             ("PadForge.App/Common/Input/InputManager.Step4b.EvaluateMacros.cs", 1, "a macro's Run Program step (routes ProgramPath, PasteSettingsCommand, PasteMacroCommand, the save_macro tool)"),
-            ("PadForge.App/Common/ShellLaunch.cs", 4, "Start, TryStart and StartOwnHelper, each a Process.Start"),
+            ("PadForge.App/Common/ShellLaunch.cs", 4, "Start and TryStart, each a Process.Start, and StartOwnHelper, a CreateProcess through StartWithoutFeedback"),
             ("PadForge.App/Common/StartupHelper.cs", 1, "schtasks for Start at Login (routes StartAtLogin, its reset, the Window card's Reset All)"),
             ("PadForge.App/MainWindow.Falcon.cs", 1, "Force Dimension's SDK page (route OpenFalconDownloadCommand)"),
             ("PadForge.App/MainWindow.ProblemRecording.cs", 2, "Explorer with a saved recording selected, and the page where reports go after Save and Post (routes Save_Click and SaveAndPost_Click in the review, the user's own)"),

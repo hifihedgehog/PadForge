@@ -37,6 +37,7 @@ namespace PadForge
             _watchWindows = new WatchWindows(() => _inputService?.Link, WatchStore.Shared);
             _viewModel.Settings.KnowsRemotePlay = fingerprint => _inputService?.Link?.KnowsRemotePlay(fingerprint) == true;
             _viewModel.Settings.PeerWatchRequested += _watchWindows.Show;
+            _viewModel.Settings.PeerRenameRequested += _watchWindows.Rename;
             Strings.CultureChanged += _watchWindows.RefreshText;
         }
 

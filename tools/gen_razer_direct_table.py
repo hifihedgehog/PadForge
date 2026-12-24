@@ -539,7 +539,9 @@ def emit(rows, meta):
         counts.get("ext", 0), counts.get("std", 0), counts.get("classic", 0), counts.get("ext_frame1", 0)))
     add("// extended one-row frame, %d mouse extended matrix, %d extended matrix frame. The" % (
         counts.get("mext", 0), counts.get("ext_matrix", 0)))
-    add("// comment on a row says how far the two projects agree on it.")
+    add("// comment on a row says how far the two projects agree on it. The Mouse Dock V2")
+    add("// Pro's row was read out of OpenRGB %s and openrazer %s." % (
+        sources["openrgb_610"], sources["openrazer_610"]))
     add("")
     add("using System.Collections.Generic;")
     add("")

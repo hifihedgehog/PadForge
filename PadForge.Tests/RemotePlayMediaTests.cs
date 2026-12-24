@@ -271,13 +271,10 @@ namespace PadForge.Tests
             report[1] = 201;
             report[3] = 7;
             Hex("01020304").CopyTo(report, 8);
-            report[12] = 26;
             BinaryPrimitives.WriteUInt32BigEndian(report.AsSpan(24), MediaClock.NtpMiddle(now));
             BinaryPrimitives.WriteUInt32BigEndian(report.AsSpan(28), 65536 / 20);          // it waited 50 ms
-            var said = Assert.Single(RtcpReader.Read(report, now + 80 * MediaClock.Millisecond).Reports);
-            Assert.Equal(0x01020304u, said.Ssrc);
-            Assert.InRange(said.RoundTrip, 29 * MediaClock.Millisecond, 31 * MediaClock.Millisecond);
-            Assert.Equal(26 / 256.0, said.Loss);
+            long trip = Assert.Single(RtcpReader.Read(report, now + 80 * MediaClock.Millisecond).RoundTrips);
+            Assert.InRange(trip, 29 * MediaClock.Millisecond, 31 * MediaClock.Millisecond);
         }
 
         /// <summary>On a still screen without sound the reports are all that

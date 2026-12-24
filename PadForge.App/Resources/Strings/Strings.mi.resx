@@ -763,6 +763,7 @@ Kei tēnei kōpaki tētahi tārua o te putanga o mua: {1}</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nīwhai 25:26</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Te whakawaehere me te wetewaehere Opus mō te oro DualSense mā Bluetooth, mō te oro hoki o te Pūrei mamao. Nā Logan Stromberg.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
@@ -2714,6 +2715,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Te hono me te kawe raraunga a Hono mamao, me te whakamunatanga o te Pūrei mamao.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -2758,13 +2760,14 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="DjiPair_Address" xml:space="preserve"><value>Wāhitau</value></data>
   <data name="DjiPair_Added" xml:space="preserve"><value>Ngā mamao kua tāpirihia</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Kua tāpirihia te mamao kei {0}.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Tūhonoa te DualShock 3 ki tētahi taura USB, kātahi ka pāwhiri i Honoa. Ka tuhia e PadForge tēnei PC ki roto i te Controller, ka rēhita ai. Ina oti, unuhia te Controller, ka pēhi i te pātene PS kia tūhono mā Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Tūhonoa te DualShock 3 ki tētahi taura USB, kātahi ka pāwhiri i Honoa. Ka tuhia e PadForge tēnei PC ki roto i te Controller, ka rēhita ai. I a ia e mahi ana, ka motu te hononga o ngā pūrere Bluetooth mō ētahi hēkona, ā, tērā pea ka mutu te oro mō te wā poto. Ina oti, unuhia te Controller, ka pēhi i te pātene PS kia tūhono mā Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Kei te whakarite i te Controller. Kia tūhono tonu mā USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Kua rite. Unuhia te Controller, ka pēhi i te pātene PS. Ka puta ki tō rārangi pūrere.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Kāore he DualShock 3 i kitea i te USB. Tūhonoa ki tētahi taura USB, ka whakamātau anō.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Kāore i oti te hono. Kei runga ake te hipanga i rahua.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Kāore i taea e Windows te uta anō i tana taraiwa Bluetooth, nā te mea kei te puritia tonu tētahi pūrere Bluetooth kua tangohia kia tuwhera e: {0}. Katia, whakaarahia anō rānei ia mea, kātahi ka ngana anō.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Kāore i taea e Windows te uta anō i tana taraiwa Bluetooth, nā te mea kei te pupuri tonu tētahi hōtaka i tētahi pūrere Bluetooth kua tangohia kia tuwhera. Katia ngā hōtaka e pūrei oro ana, e whakamahi ana rānei i te Bluetooth, kātahi ka ngana anō.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Kāore a Windows i whakaara anō i te Bluetooth, nō reira kāore anō te hono kia oti. Katia ētahi atu hōtaka e whakamahi ana i te Bluetooth, kātahi ka pāwhiri anō i Honoa.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Kati</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Ngā tūtohu NFC</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Ingoa</value></data>
@@ -4559,6 +4562,8 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Te tūmau me te kiritaki Model Context Protocol kei muri i te hononga kaiāwhina me PadForge.exe --mcp, nā Model Context Protocol a Series of LF Projects, LLC. Ko ngā takoha i mahia i mua i tōna nekehanga ki Apache 2.0, me te waehere mcpdotnet i tipu mai ai, kei raro i te MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions me DependencyInjection.Abstractions, ko ngā mea i hangaia ai te MCP C# SDK, nā Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ngā tohutoro Pūrei mamao</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Te āhua o tā te Pūrei mamao tuku i te pikitia me te oro, tango i ngā tāuru, me te tūhono, i pānuitia i roto i a Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) me tōna nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) me ZeroTier (MPL-2.0). He tuhinga anake, kāore he waehere e tukuna ana.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ngā tohutoro RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ngā whakakikorua e whakaaturia ana mā RivaTuner Statistics Server, i tuhia ki te tahora o RTSSSharedMemory.h o te RivaTuner SDK (kāore he raihana i whakaputaina) pērā i tā CapFrameX (MIT) me RTSSSharedMemoryNET (LGPL-3.0) tuhi, ā, pērā i tā Handheld Companion me steam-deck-tools (CC BY-NC-SA 4.0) whakahaere. He tuhinga anake, kāore he waehere e tukuna ana.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Ngā tohutoro kaiwaitohu hōtaka</value></data>
@@ -5167,7 +5172,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Kāore he whakautu</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Kāore tētahi i whakautu i te pātai i {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Taihoa</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Kāore a {0} i whakaae ki tēnei PC i mua tata nei.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Kāore a {0} e tango i tētahi tono hou mai i tēnei PC mō tēnei wā.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Kua okioki te Pūrei mamao</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ka hoki mai {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>E whā ngā pūrere e mātakitaki ana</value></data>
@@ -5238,4 +5243,6 @@ Kei te pīrangi koe kia wetetāutahia e PadForge ēnei ināianei? Me whai mana k
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ngā tohutoro Flydigi Vader</value></data>
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Te nekehanga o Vader 3 me Vader 3 Pro i te fork SDL, mai i te vader-3-pro-gyro a fishchev (kāore he raihana i whakaputaina) me ngā tuhipoka a openflydigi (MIT). He tuhinga anake, kāore he waehere e tukuna ana.</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ko ngā tāuru anake i maheretia e koe ka puritia kia kore e tae ki ētahi atu hōtaka. Ka tukuna tonutia ērā atu katoa.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Aukati {0}</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Tūhonoa te PlayStation Move, te Navigation controller rānei ki tētahi taura USB, kātahi ka pāwhiri i Honoa. Ka tuhia e PadForge tēnei PC ki roto i te Controller, ka tiakina te whakatika nekehanga o te Move, ka rēhita ai. I a ia e mahi ana, ka motu te hononga o ngā pūrere Bluetooth mō ētahi hēkona, ā, tērā pea ka mutu te oro mō te wā poto. Ina oti, unuhia te Controller, ka pēhi i tōna pātene PS kia tūhono mā Bluetooth.</value></data>
 </root>

@@ -60,6 +60,7 @@ namespace PadForge.Services.RemotePlay.Watch
 
         // The rest belongs to the picture's thread.
         private LinkWatchState _state;
+        private PlayInputSender _stream;
         private IWatchDisplay _display;
         private WatchBeat _beat;
         private WatchCard _card, _former;
@@ -308,11 +309,18 @@ namespace PadForge.Services.RemotePlay.Watch
         {
             if (state != _state)
             {
-                // Another request has begun, and the other PC does not know yet that nobody looks.
-                if (state == LinkWatchState.Waiting || state == LinkWatchState.Starting && _state != LinkWatchState.Waiting) _rests = false;
+                // Another request may have begun, and the other PC not know yet that nobody looks. It hears so before a stream begins.
+                if (state == LinkWatchState.Waiting && _minimized) _rests = false;
                 _state = state;
                 _nextLook = 0;
                 _load = default;
+            }
+            // So it is with each new stream, whose sender is a new one. The states in between may have passed unseen. A window that
+            // is back keeps what it said, for that may have been said in this very request, and is taken back below.
+            if (_watch.Input is { } stream && stream != _stream)
+            {
+                _stream = stream;
+                if (_minimized) _rests = false;
             }
             if (_minimized != _rests && _watch.Say(_minimized ? "{\"type\":\"rest\",\"on\":true}" : "{\"type\":\"rest\",\"on\":false}")) _rests = _minimized;
             if (state is not (LinkWatchState.Watching or LinkWatchState.Interrupted)) _current = false;

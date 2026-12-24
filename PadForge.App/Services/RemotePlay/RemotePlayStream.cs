@@ -1,3 +1,4 @@
+using PadForge.Common.Input;
 using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay.Picture;
 
@@ -68,12 +69,15 @@ namespace PadForge.Services.RemotePlay
         /// show.</param>
         /// <param name="linked">Whether it goes to a linked PC's window, which
         /// plays the sound on that PC.</param>
-        internal RemotePlayStream(RemotePlayHost host, IRtpPath path, Action hangUp, MediaPlan plan, string profile, int width, int height, int fps, bool linked = false)
+        /// <param name="cause">The mark of its session on what the device does
+        /// here, or null for one of its own.</param>
+        internal RemotePlayStream(RemotePlayHost host, IRtpPath path, Action hangUp, MediaPlan plan, string profile, int width, int height, int fps, bool linked = false,
+            OutputCause? cause = null)
         {
             (_host, _hangUp, _profile, _width, _height, _fps, _linked) = (host, hangUp, profile, width, height, fps, linked);
             _sender = new MediaSender(path, plan, new RateControl(FirstRate, FirstRate));
             _hears = plan.Audio >= 0;
-            Input = new RemotePlayInput(host.Touches, host.Desktop);
+            Input = new RemotePlayInput(host.Touches, host.Desktop, cause: cause);
         }
 
         public RemotePlayInput Input { get; }

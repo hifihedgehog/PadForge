@@ -1472,7 +1472,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>ការឆ្លងសំឡេងពីស្តេរ៉េអូទៅប៊ីណូរ៉ាល់របស់ Bauer សម្រាប់លទ្ធផលកាសស្ដាប់។</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>កម្មវិធីអ៊ិនកូដ Opus ជា C# សុទ្ធ ដែលបញ្ជូនសំឡេងទៅឧបករណ៍បំពងសំឡេង DualSense តាម Bluetooth។ ដោយ Logan Stromberg។</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>កម្មវិធីអ៊ិនកូដ និងឌិកូដ Opus សម្រាប់សំឡេង DualSense តាម Bluetooth និងសម្រាប់សំឡេងរបស់ការលេងពីចម្ងាយ។ ដោយ Logan Stromberg។</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>ឯកសារយោងសញ្ញាតម្រង់ និងកែវពង្រីក</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>«កាកបាទ» និងចំណុចរបស់វាពី CSGOCrosshair របស់ Skarbo (មិនបានបោះពុម្ពអាជ្ញាប័ណ្ណ) រចនាប័ទ្ម «រង្វង់» រូបភាព និងគែមពី Crosshair-Overlay (MIT) ហើយ «កែវ» និងការពង្រីកពេញអេក្រង់របស់កែវពង្រីកពី Windows-classic-samples របស់ Microsoft (MIT)។ ប្រើជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4465,7 +4465,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>កម្មវិធីស្គាល់ការនិយាយក្រៅបណ្ដាញ ដែលស្ដាប់ឃ្លាម៉ាក្រូសំឡេង។ ដោយ Alpha Cephei។ ម៉ូដែលត្រូវបានបញ្ចូលក្នុង PadForge។</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>គ្រីបតូក្រាហ្វីសម្រាប់ការផ្គូផ្គង និងការបញ្ជូនរបស់តំណពីចម្ងាយ (X25519, Ed25519, ChaCha20-Poly1305)។</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>ការផ្គូផ្គង និងការបញ្ជូនរបស់តំណពីចម្ងាយ និងការអ៊ិនគ្រីបរបស់ការលេងពីចម្ងាយ។</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>ដ្រាយវ័រប្រវត្តិរូប Bluetooth និងដ្រាយវ័រតម្រង PSM ដែលភ្ជាប់មកជាមួយ ដោយ nefarius ដែលអនុញ្ញាតឱ្យ DualShock 3 ភ្ជាប់តាមវិទ្យុរួម។ ដំឡើងក្នុងកម្មវិធីពេលផ្គូផ្គង។</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4508,6 +4508,8 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="About_McpSdkDesc" xml:space="preserve"><value>ម៉ាស៊ីនមេ និងម៉ាស៊ីនភ្ញៀវ Model Context Protocol នៅពីក្រោយការភ្ជាប់ជំនួយការ និង PadForge.exe --mcp ដោយ Model Context Protocol a Series of LF Projects, LLC។ ការរួមចំណែកដែលបានធ្វើមុនពេលវាប្ដូរទៅ Apache 2.0 និងកូដ mcpdotnet ដែលវាបានរីកចេញមក ស្ថិតក្រោម MIT។</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions និង DependencyInjection.Abstractions ដែល MCP C# SDK ត្រូវបានបង្កើតលើ ដោយ Microsoft។</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>ឯកសារយោងការលេងពីចម្ងាយ</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>របៀបដែល «ការលេងពីចម្ងាយ» បញ្ជូនរូបភាព និងសំឡេង ទទួលការបញ្ចូល និងភ្ជាប់ ដែលអានពី Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) និង nICEr របស់វា (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) និង ZeroTier (MPL-2.0)។ ប្រើជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>ឯកសារយោង RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>ស្រទាប់លើអេក្រង់ដែលបង្ហាញតាម RivaTuner Statistics Server សរសេរតាមប្លង់នៃ RTSSSharedMemory.h របស់ RivaTuner SDK (មិនបានបោះពុម្ពអាជ្ញាប័ណ្ណ) ដូចដែល CapFrameX (MIT) និង RTSSSharedMemoryNET (LGPL-3.0) សរសេរវា និងដូចដែល Handheld Companion និង steam-deck-tools (CC BY-NC-SA 4.0) ប្រើវា។ ប្រើជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>ឯកសារយោងអ្នកចុះហត្ថលេខាកម្មវិធី</value></data>
@@ -4578,9 +4580,9 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>បានបន្ថែមឧបករណ៍បញ្ជាពីចម្ងាយនៅ {0}។</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>បញ្ចូលអាសយដ្ឋាន IPv4 ដូចជា 192.168.1.20 ដោយមានច្រកបន្ទាប់ពីសញ្ញាចុចពីរ នៅពេលវាមិនមែន 40007។</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge អានឧបករណ៍បញ្ជាពីចម្ងាយបានរហូតដល់ 8 តាមបណ្ដាញ។ ដកមួយចេញដើម្បីបន្ថែមមួយទៀត។</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>ភ្ជាប់ឧបករណ៍បញ្ជា PlayStation Move ឬ Navigation ដោយខ្សែ USB បន្ទាប់មកចុច ផ្គូផ្គង។ PadForge សរសេរកុំព្យូទ័រនេះទៅក្នុងឧបករណ៍បញ្ជា រក្សាទុកការក្រិតចលនារបស់ Move ហើយចុះឈ្មោះវា។ ពេលបញ្ចប់ ដកឧបករណ៍បញ្ជាចេញ ហើយចុចប៊ូតុង PS របស់វា ដើម្បីភ្ជាប់តាម Bluetooth។</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>ភ្ជាប់ឧបករណ៍បញ្ជា PlayStation Move ឬ Navigation ដោយខ្សែ USB បន្ទាប់មកចុច ផ្គូផ្គង។ PadForge សរសេរកុំព្យូទ័រនេះទៅក្នុងឧបករណ៍បញ្ជា រក្សាទុកការក្រិតចលនារបស់ Move ហើយចុះឈ្មោះវា។ ពេលកំពុងដំណើរការ ឧបករណ៍ Bluetooth នឹងផ្ដាច់ការភ្ជាប់ពីរបីវិនាទី ហើយសំឡេងអាចឈប់មួយភ្លែត។ ពេលបញ្ចប់ ដកឧបករណ៍បញ្ជាចេញ ហើយចុចប៊ូតុង PS របស់វា ដើម្បីភ្ជាប់តាម Bluetooth។</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>រកមិនឃើញឧបករណ៍បញ្ជា PlayStation Move ឬ Navigation តាម USB ទេ។ ភ្ជាប់វាដោយខ្សែ USB ហើយព្យាយាមម្ដងទៀត។</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>ភ្ជាប់ DualShock 3 ដោយខ្សែ USB បន្ទាប់មកចុច ផ្គូផ្គង។ PadForge សរសេរកុំព្យូទ័រនេះទៅក្នុងឧបករណ៍បញ្ជា ហើយចុះឈ្មោះវា។ ពេលបញ្ចប់ ដកឧបករណ៍បញ្ជាចេញ ហើយចុចប៊ូតុង PS ដើម្បីភ្ជាប់តាម Bluetooth។</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>ភ្ជាប់ DualShock 3 ដោយខ្សែ USB បន្ទាប់មកចុច ផ្គូផ្គង។ PadForge សរសេរកុំព្យូទ័រនេះទៅក្នុងឧបករណ៍បញ្ជា ហើយចុះឈ្មោះវា។ ពេលកំពុងដំណើរការ ឧបករណ៍ Bluetooth នឹងផ្ដាច់ការភ្ជាប់ពីរបីវិនាទី ហើយសំឡេងអាចឈប់មួយភ្លែត។ ពេលបញ្ចប់ ដកឧបករណ៍បញ្ជាចេញ ហើយចុចប៊ូតុង PS ដើម្បីភ្ជាប់តាម Bluetooth។</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>កំពុងរៀបចំឧបករណ៍បញ្ជា។ ទុកវាឱ្យភ្ជាប់តាម USB។</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>រួចរាល់។ ដកឧបករណ៍បញ្ជាចេញ ហើយចុចប៊ូតុង PS។ វានឹងលេចឡើងក្នុងបញ្ជីឧបករណ៍របស់អ្នក។</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>រកមិនឃើញ DualShock 3 តាម USB ទេ។ ភ្ជាប់វាដោយខ្សែ USB ហើយព្យាយាមម្ដងទៀត។</value></data>
@@ -4591,6 +4593,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>ការផ្គូផ្គងមិនបានបញ្ចប់ទេ។ ជំហានដែលបរាជ័យត្រូវបានបង្ហាញខាងលើ។</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows មិនអាចផ្ទុកដ្រាយវ័រ Bluetooth របស់វាឡើងវិញបានទេ ព្រោះឧបករណ៍ Bluetooth ដែលត្រូវបានដកចេញ នៅតែត្រូវបានបើកទុកដោយ៖ {0}។ សូមបិទ ឬចាប់ផ្ដើមនីមួយៗឡើងវិញ រួចព្យាយាមម្ដងទៀត។</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows មិនអាចផ្ទុកដ្រាយវ័រ Bluetooth របស់វាឡើងវិញបានទេ ព្រោះកម្មវិធីមួយនៅតែបើកទុកឧបករណ៍ Bluetooth ដែលត្រូវបានដកចេញ។ សូមបិទកម្មវិធីដែលចាក់សំឡេង ឬប្រើ Bluetooth រួចព្យាយាមម្ដងទៀត។</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows មិនបានចាប់ផ្ដើម Bluetooth ឡើងវិញទេ ដូច្នេះការផ្គូផ្គងមិនទាន់បញ្ចប់ទេ។ សូមបិទកម្មវិធីផ្សេងទៀតដែលប្រើ Bluetooth រួចចុច ផ្គូផ្គង ម្ដងទៀត។</value></data>
   <data name="Common_Close" xml:space="preserve"><value>បិទ</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>ស្លាក NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>ប៉ះស្លាកមួយលើឧបករណ៍អាន ហើយដាក់ឈ្មោះវា។ វាក្លាយជាប៊ូតុងដែលអ្នកអាចម៉ាប។</value></data>
@@ -6504,6 +6507,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>របារភ្លើង {0}</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>បើកដំណើរការកម្មវិធី</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>ជួរ {0}</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>ទប់ស្កាត់ {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>ប្រូហ្វាល់ដែលបាននាំចូល</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>ម៉ាក្រូដែលបាននាំចូល</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>ការកំណត់ស្រេច {0}</value></data>
@@ -7156,7 +7160,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>គ្មានចម្លើយ</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>គ្មាននរណាបានឆ្លើយសំណួរនៅលើអេក្រង់ {0} ទេ។</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>មិនទាន់បានទេ</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} មិនបានអនុញ្ញាតកុំព្យូទ័រនេះកាលពីបន្តិចមុន។</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} មិនទាន់ទទួលសំណើថ្មីពីកុំព្យូទ័រនេះនៅឡើយទេ។</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>ការលេងពីចម្ងាយត្រូវបានផ្អាក</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>វានឹងត្រឡប់មកវិញ {0}។</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>ឧបករណ៍បួនកំពុងមើល</value></data>

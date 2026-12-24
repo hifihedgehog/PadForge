@@ -1573,7 +1573,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>ஹெட்ஃபோன் வெளியீட்டுக்கான Bauer ஸ்டீரியோஃபோனிக்-டு-பைனாரல் கிராஸ்ஃபீட்.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth வழியாக DualSense ஸ்பீக்கர் ஆடியோவை இயக்கும், முழுக்க C#-இல் எழுதப்பட்ட Opus என்கோடர். உருவாக்கியவர்: Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Bluetooth வழியான DualSense ஆடியோவுக்கும் தொலை விளையாட்டின் ஒலிக்குமான Opus என்கோடர் மற்றும் டிகோடர். உருவாக்கியவர்: Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>குறுக்குக்கோடு மற்றும் பெரிதாக்கி மேற்கோள்கள்</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Skarbo-இன் CSGOCrosshair (உரிமம் வெளியிடப்படவில்லை) திட்டத்திலிருந்து சிலுவையும் அதன் புள்ளியும், Crosshair-Overlay (MIT) திட்டத்திலிருந்து வட்டம், படம், வெளிக்கோட்டு பாணிகளும், Microsoft-இன் Windows-classic-samples (MIT) திட்டத்திலிருந்து பெரிதாக்கியின் லென்ஸ், முழுத்திரை பெருக்கமும். ஆவணமாக மட்டும், எந்தக் குறியீடும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>குரல் மேக்ரோ சொற்றொடர்களைக் கேட்கும் ஆஃப்லைன் பேச்சு அறிதல் கருவி. உருவாக்கியவர்: Alpha Cephei. மாடல் PadForge-க்குள்ளேயே வருகிறது.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>தொலை இணைப்பின் இணைசேர்ப்புக்கும் போக்குவரத்துக்குமான மறையாக்கவியல் (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>தொலை இணைப்பின் இணைசேர்ப்பும் போக்குவரத்தும், தொலை விளையாட்டின் மறையாக்கமும்.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius உருவாக்கிய, உடன் வழங்கப்படும் Bluetooth ப்ரொஃபைல் மற்றும் PSM ஃபில்டர் இயக்கிகள், இவை DualShock 3-ஐப் பகிரப்பட்ட ரேடியோ வழியாக இணைய அனுமதிக்கும். இணைசேர்க்கும் நேரத்தில் பயன்பாட்டுக்குள்ளேயே நிறுவப்படும்.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="About_McpSdkDesc" xml:space="preserve"><value>உதவியாளர் இணைப்புக்கும் PadForge.exe --mcp க்கும் பின்னால் உள்ள Model Context Protocol சேவையகமும் கிளையண்டும், Model Context Protocol a Series of LF Projects, LLC வழங்கியது. Apache 2.0-க்கு மாறுவதற்கு முன் வழங்கப்பட்ட பங்களிப்புகளும், அது வளர்ந்த mcpdotnet குறியீடும் MIT உரிமத்தின் கீழ் உள்ளன.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK கட்டமைக்கப்பட்டுள்ள Microsoft.Extensions.AI.Abstractions, Logging.Abstractions மற்றும் DependencyInjection.Abstractions, Microsoft வழங்கியது.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>தொலை விளையாட்டு மேற்கோள்கள்</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>தொலை விளையாட்டு படத்தையும் ஒலியையும் எப்படி அனுப்புகிறது, உள்ளீட்டை எப்படிப் பெறுகிறது, எப்படி இணைகிறது என்பது இவற்றிலிருந்து படிக்கப்பட்டது: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) மற்றும் அதன் nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), ZeroTier (MPL-2.0). ஆவணமாக மட்டும், எந்தக் குறியீடும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner மேற்கோள்கள்</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server வழியாகக் காட்டப்படும் மேலடுக்குகள், RivaTuner SDK-இன் RTSSSharedMemory.h (உரிமம் வெளியிடப்படவில்லை) அமைப்பில் எழுதப்பட்டவை, CapFrameX (MIT) மற்றும் RTSSSharedMemoryNET (LGPL-3.0) அதை எழுதுவது போலவும், Handheld Companion மற்றும் steam-deck-tools (CC BY-NC-SA 4.0) அதை இயக்குவது போலவும். ஆவணமாக மட்டும், எந்தக் குறியீடும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>நிரல் கையொப்பமிட்டவர் மேற்கோள்கள்</value></data>
@@ -4700,9 +4702,9 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>{0}-இல் உள்ள ரிமோட் சேர்க்கப்பட்டது.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>192.168.1.20 போன்ற IPv4 முகவரியை உள்ளிடவும், போர்ட் 40007 அல்லாதபோது முக்காற்புள்ளிக்குப் பிறகு போர்ட்டையும் சேர்க்கவும்.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge நெட்வொர்க் வழியாக 8 ரிமோட்கள் வரை படிக்கும். மற்றொன்றைச் சேர்க்க ஒன்றை அகற்றவும்.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move அல்லது Navigation கட்டுப்படுத்தியை USB கேபிள் மூலம் இணைத்து, பிறகு இணைசேர் என்பதைக் கிளிக் செய்யவும். PadForge இந்த PC-யைக் கட்டுப்படுத்தியில் எழுதி, Move-இன் அசைவு அளவுத்திருத்தத்தைச் சேமித்து, அதைப் பதிவுசெய்யும். அது முடிந்ததும், கட்டுப்படுத்தியைக் கழற்றி, Bluetooth வழியாக இணைய அதன் PS பொத்தானை அழுத்தவும்.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>PlayStation Move அல்லது Navigation கட்டுப்படுத்தியை USB கேபிள் மூலம் இணைத்து, பிறகு இணைசேர் என்பதைக் கிளிக் செய்யவும். PadForge இந்த PC-யைக் கட்டுப்படுத்தியில் எழுதி, Move-இன் அசைவு அளவுத்திருத்தத்தைச் சேமித்து, அதைப் பதிவுசெய்யும். அது இயங்கும்போது, Bluetooth சாதனங்கள் சில வினாடிகள் துண்டிக்கப்படும், ஒலியும் ஒரு கணம் நிற்கலாம். அது முடிந்ததும், கட்டுப்படுத்தியைக் கழற்றி, Bluetooth வழியாக இணைய அதன் PS பொத்தானை அழுத்தவும்.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB-யில் PlayStation Move அல்லது Navigation கட்டுப்படுத்தி எதுவும் கிடைக்கவில்லை. USB கேபிள் மூலம் அதை இணைத்து மீண்டும் முயலவும்.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3-ஐ USB கேபிள் மூலம் இணைத்து, பிறகு இணைசேர் என்பதைக் கிளிக் செய்யவும். PadForge இந்த PC-யைக் கட்டுப்படுத்தியில் எழுதி, அதைப் பதிவுசெய்யும். அது முடிந்ததும், கட்டுப்படுத்தியைக் கழற்றி, Bluetooth வழியாக இணைய PS பொத்தானை அழுத்தவும்.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>DualShock 3-ஐ USB கேபிள் மூலம் இணைத்து, பிறகு இணைசேர் என்பதைக் கிளிக் செய்யவும். PadForge இந்த PC-யைக் கட்டுப்படுத்தியில் எழுதி, அதைப் பதிவுசெய்யும். அது இயங்கும்போது, Bluetooth சாதனங்கள் சில வினாடிகள் துண்டிக்கப்படும், ஒலியும் ஒரு கணம் நிற்கலாம். அது முடிந்ததும், கட்டுப்படுத்தியைக் கழற்றி, Bluetooth வழியாக இணைய PS பொத்தானை அழுத்தவும்.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>கட்டுப்படுத்தி அமைக்கப்படுகிறது. அதை USB-யில் இணைத்தே வைத்திருக்கவும்.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>தயார். கட்டுப்படுத்தியைக் கழற்றி PS பொத்தானை அழுத்தவும். அது உங்கள் சாதனப் பட்டியலில் தோன்றும்.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB-யில் DualShock 3 எதுவும் கிடைக்கவில்லை. USB கேபிள் மூலம் அதை இணைத்து மீண்டும் முயலவும்.</value></data>
@@ -4713,6 +4715,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>இணைசேர்ப்பு முடியவில்லை. தோல்வியடைந்த படி மேலே காட்டப்பட்டுள்ளது.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows-ஆல் தனது Bluetooth இயக்கியை மீண்டும் ஏற்ற முடியவில்லை, ஏனெனில் அகற்றப்பட்ட ஒரு Bluetooth சாதனத்தை இவை இன்னும் திறந்து வைத்துள்ளன: {0}. ஒவ்வொன்றையும் மூடவும் அல்லது மீண்டும் தொடங்கவும், பிறகு மீண்டும் முயலவும்.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows-ஆல் தனது Bluetooth இயக்கியை மீண்டும் ஏற்ற முடியவில்லை, ஏனெனில் அகற்றப்பட்ட Bluetooth சாதனத்தை ஒரு நிரல் இன்னும் திறந்து வைத்துள்ளது. ஒலி இயக்கும் அல்லது Bluetooth பயன்படுத்தும் நிரல்களை மூடிவிட்டு, மீண்டும் முயலவும்.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Bluetooth-ஐ Windows மீண்டும் தொடங்கவில்லை, எனவே இணைசேர்ப்பு முடிவடையவில்லை. Bluetooth பயன்படுத்தும் பிற நிரல்களை மூடிவிட்டு, மீண்டும் இணைசேர் என்பதைக் கிளிக் செய்யவும்.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>மூடு</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC டேக்குகள்</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>ரீடரில் ஒரு டேக்கைத் தட்டி அதற்குப் பெயரிடுங்கள். அது நீங்கள் மேப் செய்யக்கூடிய பொத்தானாகும்.</value></data>
@@ -6519,6 +6522,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} லைட்பார்</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>நிரலைத் தொடங்கு</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} வரம்பு</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} தடு</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>இறக்குமதி செய்த சுயவிவரம்</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>இறக்குமதி செய்த மேக்ரோ</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>முன்னமைவு {0}</value></data>
@@ -7285,7 +7289,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>பதில் இல்லை</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} என்ற PC-யில் கேள்விக்கு யாரும் பதிலளிக்கவில்லை.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>இன்னும் இல்லை</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} சற்று முன் இந்த PC-யை அனுமதிக்கவில்லை.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} இந்த PC-யிலிருந்து புதிய கோரிக்கையை இன்னும் ஏற்கவில்லை.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>தொலை விளையாட்டு இடைநிறுத்தப்பட்டுள்ளது</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>அது {0} திரும்பும்.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>நான்கு சாதனங்கள் பார்க்கின்றன</value></data>

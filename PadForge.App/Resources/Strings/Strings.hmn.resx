@@ -2492,6 +2492,7 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kev pair thiab kev xa ntaub ntawv ntawm Remote Link, thiab encryption ntawm Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -2540,9 +2541,9 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Ntxiv lawm lub remote ntawm {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Sau ib qho chaw nyob IPv4 xws li 192.168.1.20, nrog tus naj npawb port tom qab lub cim : thaum nws tsis yog 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge nyeem tau txog 8 lub remote hla network. Rho ib lub tawm kom ntxiv tau lwm lub.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Txuas lub PlayStation Move lossis Navigation controller nrog ib txoj hlua USB, ces nias Pair. PadForge sau lub PC no rau hauv lub controller, khaws lub Move qhov calibration ntawm kev txav, thiab sau npe nws. Thaum tiav lawm, rho txoj hlua tawm ntawm lub controller thiab nias nws lub khawm PS kom txuas hla Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Txuas lub PlayStation Move lossis Navigation controller nrog ib txoj hlua USB, ces nias Pair. PadForge sau lub PC no rau hauv lub controller, khaws lub Move qhov calibration ntawm kev txav, thiab sau npe nws. Thaum nws tab tom ua, cov khoom siv Bluetooth yuav txiav txuas ob peb vib nas this, thiab tej zaum suab yuav nres ib pliag. Thaum tiav lawm, rho txoj hlua tawm ntawm lub controller thiab nias nws lub khawm PS kom txuas hla Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Nrhiav tsis tau PlayStation Move los yog Navigation controller ntawm USB. Txuas nws nrog ib txoj hlua USB thiab sim dua.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Txuas lub DualShock 3 nrog ib txoj hlua USB, ces nias Pair. PadForge sau lub PC no rau hauv lub controller thiab sau npe nws. Thaum tiav lawm, rho txoj hlua tawm ntawm lub controller thiab nias lub khawm PS kom txuas hla Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Txuas lub DualShock 3 nrog ib txoj hlua USB, ces nias Pair. PadForge sau lub PC no rau hauv lub controller thiab sau npe nws. Thaum nws tab tom ua, cov khoom siv Bluetooth yuav txiav txuas ob peb vib nas this, thiab tej zaum suab yuav nres ib pliag. Thaum tiav lawm, rho txoj hlua tawm ntawm lub controller thiab nias lub khawm PS kom txuas hla Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Tab tom teeb tsa lub controller. Cia nws txuas USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Npaj txhij lawm. Rho txoj hlua tawm ntawm lub controller thiab nias lub khawm PS. Nws yuav tshwm rau hauv koj daim ntawv teev khoom siv.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Nrhiav tsis tau DualShock 3 ntawm USB. Txuas nws nrog ib txoj hlua USB thiab sim dua.</value></data>
@@ -2553,6 +2554,7 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Kev pair tsis tiav. Kauj ruam uas tsis ua tiav nyob saum toj no.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows rov thauj tsis tau nws tus Bluetooth driver, vim muaj ib lub Bluetooth khoom siv uas raug tshem tawm lawm tseem raug qhib tuav cia los ntawm: {0}. Kaw los sis rov pib dua txhua yam, ces sim dua.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows rov thauj tsis tau nws tus Bluetooth driver, vim muaj ib qho kev pab cuam tseem qhib tuav ib lub Bluetooth khoom siv uas raug tshem tawm lawm. Kaw cov kev pab cuam uas tso suab los sis siv Bluetooth, ces sim dua.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows tsis tau pib Bluetooth dua, yog li kev pair tseem tsis tau tiav. Kaw lwm cov kev pab cuam uas siv Bluetooth, ces nias Pair dua.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Kaw</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Tag NFC</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Kov ib daim tag rau ntawm lub reader thiab tis npe rau nws. Nws yuav ua ib lub khawm uas koj map tau.</value></data>
@@ -4886,6 +4888,8 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Lub server thiab client Model Context Protocol uas nyob tom qab kev txuas assistant thiab PadForge.exe --mcp, los ntawm Model Context Protocol a Series of LF Projects, LLC. Cov kev pab txhawb uas tau ua ua ntej nws hloov mus rau Apache 2.0, thiab cov mcpdotnet code uas nws loj hlob los ntawm, nyob hauv MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions thiab DependencyInjection.Abstractions, uas MCP C# SDK tsim rau saum, los ntawm Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Cov ntaub ntawv siv rau Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Remote Play xa duab thiab suab, txais input thiab txuas li cas, nyeem los ntawm Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) thiab nws li nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) thiab ZeroTier (MPL-2.0). Tsuas nyeem ua cov ntaub ntawv qhia xwb, tsis muaj code xa nrog.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Cov ntaub ntawv siv rau RivaTuner</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay khoom siv tsis txuas</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay khoom siv txuas</value></data>
@@ -5577,7 +5581,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Tsis muaj lus teb</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Tsis muaj leej twg teb lo lus nug ntawm {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Tseem tsis tau txog sijhawm</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} nyuam qhuav tsis tso cai rau lub PC no.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} tseem tsis txais kev thov tshiab los ntawm lub PC no.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play nres ib pliag lawm</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Nws rov qab los {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Plaub lub khoom siv tab tom saib</value></data>
@@ -5630,4 +5634,6 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="About_CPythonDesc" xml:space="preserve"><value>Yuav pib ib lub Python plugin lossis script li cas thaum nws cov ntaub ntawv tsis hais npe ib qho program, los ntawm py launcher. Tsuas nyeem ua cov ntaub ntawv qhia xwb, tsis muaj code xa nrog.</value></data>
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Cov ntaub ntawv siv rau Flydigi Vader</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Thaiv {0}</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder thiab decoder rau DualSense lub suab hla Bluetooth thiab rau Remote Play lub suab. Los ntawm Logan Stromberg.</value></data>
 </root>

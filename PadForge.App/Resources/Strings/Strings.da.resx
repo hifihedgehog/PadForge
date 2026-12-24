@@ -1573,7 +1573,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Bauers crossfeed fra stereofonisk til binaural lyd til hovedtelefoner.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus-encoder skrevet udelukkende i C#, der driver lyden til højttaleren i DualSense over Bluetooth. Af Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus-encoder og -dekoder til DualSense-lyd over Bluetooth og til lyden i Remote Play. Af Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Referencer til trådkors og forstørrelsesglas</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Kryds og dets prik fra Skarbos CSGOCrosshair (ingen licens offentliggjort), stilene Cirkel, billede og med omrids fra Crosshair-Overlay (MIT) samt forstørrelsesglassets Linse og fuldskærmszoom fra Microsofts Windows-classic-samples (MIT). Kun dokumentation, ingen kode følger med.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4587,7 +4587,7 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Offline talegenkendelse, der hører sætninger til stemmemakroer. Af Alpha Cephei. Modellen følger med i PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kryptografi til parring og transport i Fjernlink (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Parring og transport i Fjernlink samt krypteringen i Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Medfølgende Bluetooth-profil- og PSM-filterdrivere af nefarius, der lader en DualShock 3 forbinde via den delte radio. Installeres i programmet ved parring.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4630,6 +4630,8 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol-serveren og -klienten bag assistentforbindelsen og PadForge.exe --mcp, af Model Context Protocol a Series of LF Projects, LLC. Bidrag fra før skiftet til Apache 2.0 og mcpdotnet-koden, som det voksede ud af, er under MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions og DependencyInjection.Abstractions, som MCP C# SDK er bygget på, af Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referencer til Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hvordan Remote Play sender billedet og lyden, tager imod input og opretter forbindelse, læst fra Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) og dets nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) og ZeroTier (MPL-2.0). Kun dokumentation, ingen kode følger med.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referencer til RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>De overlays, der vises gennem RivaTuner Statistics Server, skrevet i layoutet fra RivaTuner SDK's RTSSSharedMemory.h (ingen licens offentliggjort), som CapFrameX (MIT) og RTSSSharedMemoryNET (LGPL-3.0) skriver det, og som Handheld Companion og steam-deck-tools (CC BY-NC-SA 4.0) styrer det. Kun dokumentation, ingen kode følger med.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referencer til programsignatører</value></data>
@@ -4700,9 +4702,9 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Fjernbetjeningen på {0} er tilføjet.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Angiv en IPv4-adresse som 192.168.1.20 med porten efter et kolon, når den ikke er 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge læser op til 8 fjernbetjeninger via netværket. Fjern en for at tilføje en anden.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Tilslut PlayStation Move- eller Navigation-controlleren med et USB-kabel, og klik derefter på Par. PadForge skriver denne pc ind i controlleren, gemmer Move-controllerens bevægelseskalibrering og registrerer den. Når det er færdigt, skal du tage controlleren ud og trykke på dens PS-knap for at oprette forbindelse via Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Tilslut PlayStation Move- eller Navigation-controlleren med et USB-kabel, og klik derefter på Par. PadForge skriver denne pc ind i controlleren, gemmer Move-controllerens bevægelseskalibrering og registrerer den. Mens det står på, mister Bluetooth-enheder forbindelsen i nogle få sekunder, og lyden kan stoppe et øjeblik. Når det er færdigt, skal du tage controlleren ud og trykke på dens PS-knap for at oprette forbindelse via Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Der blev ikke fundet nogen PlayStation Move- eller Navigation-controller via USB. Tilslut den med et USB-kabel, og prøv igen.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Tilslut DualShock 3 med et USB-kabel, og klik derefter på Par. PadForge skriver denne pc ind i controlleren og registrerer den. Når det er færdigt, skal du tage controlleren ud og trykke på PS-knappen for at oprette forbindelse via Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Tilslut DualShock 3 med et USB-kabel, og klik derefter på Par. PadForge skriver denne pc ind i controlleren og registrerer den. Mens det står på, mister Bluetooth-enheder forbindelsen i nogle få sekunder, og lyden kan stoppe et øjeblik. Når det er færdigt, skal du tage controlleren ud og trykke på PS-knappen for at oprette forbindelse via Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Konfigurerer controlleren. Hold den tilsluttet via USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Klar. Tag controlleren ud, og tryk på PS-knappen. Den vises på din enhedsliste.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Der blev ikke fundet nogen DualShock 3 via USB. Tilslut den med et USB-kabel, og prøv igen.</value></data>
@@ -4713,6 +4715,7 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Parringen blev ikke fuldført. Det trin, der mislykkedes, vises ovenfor.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows kunne ikke genindlæse sin Bluetooth-driver, fordi en fjernet Bluetooth-enhed stadig holdes åben af: {0}. Luk eller genstart hver af dem, og prøv igen.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows kunne ikke genindlæse sin Bluetooth-driver, fordi et program stadig holder en fjernet Bluetooth-enhed åben. Luk programmer, der afspiller lyd eller bruger Bluetooth, og prøv igen.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows genstartede ikke Bluetooth, så parringen er ikke færdig. Luk andre programmer, der bruger Bluetooth, og klik derefter på Par igen.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Luk</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-tags</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Hold et tag mod læseren, og giv det et navn. Det bliver en knap, du kan tildele.</value></data>
@@ -6519,6 +6522,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} lysbjælke</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Start program</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} rækkevidde</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Bloker {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Importeret profil</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Importeret makro</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Forudindstilling {0}</value></data>
@@ -7285,7 +7289,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Intet svar</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ingen svarede på beskeden på {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ikke endnu</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} afviste denne pc for et øjeblik siden.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} tager endnu ikke imod en ny anmodning fra denne pc.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play er sat på pause</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Den er tilbage {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Fire enheder ser med</value></data>

@@ -673,7 +673,7 @@
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Bauer stereophonic-to-binaural crossfeed para iti output ti headphone.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Puro a C# nga Opus encoder a mangpaandar iti audio ti speaker ti DualSense babaen ti Bluetooth. Inaramid ni Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder ken decoder para iti audio ti DualSense babaen ti Bluetooth ken para iti uni ti Remote Play. Inaramid ni Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Dagiti reperensia ti crosshair ken pagpadakkel</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_SAxenseDesc" xml:space="preserve"><value>Panagsukisok ni egormanga iti Bluetooth audio ti DualSense: ti packet transport a pagluganan ti stream ti speaker ti controller. apps.sdore.me/SAxense.</value></data>
@@ -2693,7 +2693,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Offline a speech recognizer a mangdengngeg kadagiti phrase ti voice macro. Babaen ti Alpha Cephei. Ti model ket naikabil iti uneg ti PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Cryptography para iti panag-pair ken transport ti Remote Link (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Panag-pair ken transport ti Remote Link, ken ti encryption ti Remote Play.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
   <data name="About_NefariusDevMgmt" xml:space="preserve"><value>Nefarius.Utilities.DeviceManagement</value></data>
@@ -2752,9 +2752,9 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Nainayon ti remote iti {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Isurat ti IPv4 address a kas iti 192.168.1.20, nga addaan iti port kalpasan ti colon no saan a 40007.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>Agingga iti 8 a remote iti network ti basaen ti PadForge. Ikkaten ti maysa tapno makanayon iti sabali.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Ikonekta ti PlayStation Move wenno Navigation a controller babaen ti USB cable, sa i-click ti I-pair. Isurat ti PadForge daytoy a PC iti controller, idulinna ti calibration ti galaw ti Move, ken irehistrona dayta. No malpas, ikkaten ti cable ti controller ket ipindut ti PS button tapno agkonekta iti Bluetooth.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Ikonekta ti PlayStation Move wenno Navigation a controller babaen ti USB cable, sa i-click ti I-pair. Isurat ti PadForge daytoy a PC iti controller, idulinna ti calibration ti galaw ti Move, ken irehistrona dayta. Bayat ti panag-pair, maputol ti koneksion dagiti Bluetooth device iti sumagmamano a segundo, ken mabalin nga agsardeng ti uni iti apagbiit. No malpas, ikkaten ti cable ti controller ket ipindut ti PS button tapno agkonekta iti Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Awan ti nasarakan a PlayStation Move wenno Navigation a controller iti USB. Ikonekta dayta babaen ti USB cable ket padasen manen.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ikonekta ti DualShock 3 babaen ti USB cable, sa i-click ti I-pair. Isurat ti PadForge daytoy a PC iti controller ken irehistrona dayta. No malpas, ikkaten ti cable ti controller ket ipindut ti PS button tapno agkonekta iti Bluetooth.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ikonekta ti DualShock 3 babaen ti USB cable, sa i-click ti I-pair. Isurat ti PadForge daytoy a PC iti controller ken irehistrona dayta. Bayat ti panag-pair, maputol ti koneksion dagiti Bluetooth device iti sumagmamano a segundo, ken mabalin nga agsardeng ti uni iti apagbiit. No malpas, ikkaten ti cable ti controller ket ipindut ti PS button tapno agkonekta iti Bluetooth.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Isisagana ti controller. Itaginayon a nakakonekta dayta babaen ti USB.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Nakasagana. Ikkaten ti cable ti controller ket ipindut ti PS button. Agparangto dayta iti listaan dagiti devicem.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Awan ti nasarakan a DualShock 3 iti USB. Ikonekta dayta babaen ti USB cable ket padasen manen.</value></data>
@@ -2765,6 +2765,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Saan a nalpas ti panag-pair. Naipakita iti ngato ti addang a napaay.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Saan a nabaelan ti Windows nga ikarga manen ti Bluetooth driver-na, gapu ta adda naikkat a Bluetooth device a nakalukat pay laeng babaen ti: {0}. Irikep wenno i-restart ti tunggal maysa, sa padasen manen.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Saan a nabaelan ti Windows nga ikarga manen ti Bluetooth driver-na, gapu ta adda programa a mangtengtengngel pay laeng a nakalukat iti naikkat a Bluetooth device. Irikep dagiti programa nga agpatokar iti uni wenno agus-usar iti Bluetooth, sa padasen manen.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Saan nga in-restart ti Windows ti Bluetooth, isu a saan a nalpas ti panag-pair. Irikep dagiti dadduma a programa nga agus-usar iti Bluetooth, sa i-click manen ti I-pair.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Irikep</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>Dagiti NFC tag</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Itapikmo ti tag iti reader ken naganam. Agbalin daytoy a butones a mabalinmo nga i-map.</value></data>
@@ -5000,6 +5001,8 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Ti Model Context Protocol a server ken client iti likud ti koneksion ti assistant ken ti PadForge.exe --mcp, babaen ti Model Context Protocol a Series of LF Projects, LLC. Dagiti kontribusion a naaramid sakbay ti panagbalinna nga Apache 2.0, ken ti mcpdotnet a code a nagtaudanna, ket adda iti sidong ti MIT.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ken DependencyInjection.Abstractions, a nangibangonan ti MCP C# SDK, babaen ti Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Dagiti reperensia ti Remote Play</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>No kasano nga ipatulod ti Remote Play ti ladawan ken ti uni, umawat iti input ken agkonekta, a nabasa manipud iti Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ken ti nICEr-na (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ken ZeroTier (MPL-2.0). Dokumentasion laeng, awan ti code a naikabil.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Dagiti reperensia ti RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Dagiti overlay a maipakita babaen ti RivaTuner Statistics Server, a naisurat iti layout ti RTSSSharedMemory.h ti RivaTuner SDK (awan ti naipablaak a lisensia) kas iti panangisurat ti CapFrameX (MIT) ken RTSSSharedMemoryNET (LGPL-3.0), ken kas iti panangpaandar ti Handheld Companion ken steam-deck-tools (CC BY-NC-SA 4.0). Dokumentasion laeng, awan ti code a naikabil.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Dagiti reperensia ti nagpirma iti programa</value></data>
@@ -5709,7 +5712,7 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Awan ti sungbat</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Awan ti simmungbat iti saludsod iti {0}.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Saan pay</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Itay laeng, saan a pinalubosan ti {0} daytoy a PC.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Saan pay nga umawat ti {0} iti baro a kiddaw manipud iti daytoy a PC.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Naipasardeng ti Remote Play</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Agsublinto daytoy: {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Agbuybuya ti uppat a device</value></data>
@@ -5821,4 +5824,5 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
 
 Kayatmo kadi nga i-uninstall ti PadForge dagitoy ita? Kasapulan daytoy ti pammalubos ti administrator ket mabalin a mabayag bassit.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Saan a makaaramid daytoy a network kadagiti direkta a koneksion (kasla mobile hotspot wenno carrier-grade NAT daytoy). Lumasat ngarud ti link iti maysa a relay, a mangnayon iti panaguray. Maliklikan dayta babaen ti VPN a kas iti ZeroTier, wenno ti broadband iti balay.</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Lapdan ti {0}</value></data>
 </root>

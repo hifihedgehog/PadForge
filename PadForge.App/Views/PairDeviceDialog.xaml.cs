@@ -181,9 +181,8 @@ namespace PadForge.Views
                     "no-radio" => Strings.Instance.Ds3Pair_NoRadio,
                     "driver-untrusted" => Strings.Instance.Ds3Pair_DriverUntrusted,
                     "package-refused" => Strings.Instance.Ds3Pair_PackageRefused,
-                    "bluetooth-held" => string.IsNullOrEmpty(result.HeldBy)
-                        ? Strings.Instance.Ds3Pair_BluetoothHeldUnnamed
-                        : string.Format(Strings.Instance.Ds3Pair_BluetoothHeld, result.HeldBy),
+                    "bluetooth-held" => Ds3PairingService.BluetoothHeldText(result.HeldBy),
+                    "radio-not-restarted" => Strings.Instance.Ds3Pair_RadioBusy,
                     _ => Strings.Instance.Ds3Pair_Failed,
                 };
                 SetStatus(msg, error: true);

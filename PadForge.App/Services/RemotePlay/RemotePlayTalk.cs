@@ -41,7 +41,9 @@ namespace PadForge.Services.RemotePlay
     ///
     /// <para>A linked PC's <c>ask</c> can also name one of its places in
     /// <c>viewer</c>, and say <c>controllers: false</c> when its controllers do
-    /// not play here.</para>
+    /// not play here. A place that stops while it has no talk begins one with
+    /// <c>{type:"leave", resume}</c>, the token of the session it means. Nothing
+    /// is said to that.</para>
     /// </summary>
     internal sealed class RemotePlayTalk(RemotePlaySessions sessions, RemotePlayHost host)
     {

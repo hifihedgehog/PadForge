@@ -1471,7 +1471,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Yòng yú ěrjī shūchū de Bauer lìtǐshēng zhuǎn shuāng'ěr chuànrǎo.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Chún C# de Opus biānmǎqì, qūdòng DualSense yángshēngqì tōngguò lányá bòfàng yīnpín. Zuòzhě Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus biānmǎqì hé jiěmǎqì, yòng yú DualSense de lányá yīnpín hé Yuǎnchéng chàngwán de shēngyīn. Zuòzhě Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Zhǔnxīng hé fàngdàjìng cānkǎo láiyuán</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Shízì jí qí zhōngxīn diǎn qǔ zì Skarbo de CSGOCrosshair (wèi fābù xǔkězhèng), Yuánquān, túpiàn hé miáobiān yàngshì qǔ zì Crosshair-Overlay (MIT), fàngdàjìng de Jìngtóu hé quánpíng suōfàng qǔ zì Microsoft de Windows-classic-samples (MIT). Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4461,7 +4461,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Lìxiàn yǔyīn shíbiéqì, yòng yú shíbié yǔyīn hóng duǎnyǔ. Yóu Alpha Cephei zhìzuò. Móxíng nèizhì yú PadForge.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Yòng yú Remote Link pèiduì hé chuánshū de jiāmì (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Yòng yú Remote Link de pèiduì hé chuánshū, yǐjí Yuǎnchéng chàngwán de jiāmì.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius tígōng de suífù lányá pèizhì wénjiàn hé PSM guòlǜ qūdòng, ràng DualShock 3 tōngguò gòngxiǎng de lányá shōufāqì liánjiē. Pèiduì shí zài yìngyòng nèi ānzhuāng.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4504,6 +4504,8 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Zhīchí zhùshǒu liánjiē hé PadForge.exe --mcp de Model Context Protocol fúwùqì yǔ kèhùduān, zuòzhě wéi Model Context Protocol a Series of LF Projects, LLC. Gāi xiàngmù zhuǎn wéi Apache 2.0 zhīqián de gòngxiàn, yǐjí qí suǒ yuánzì de mcpdotnet dàimǎ, cǎiyòng MIT xǔkě.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions hé DependencyInjection.Abstractions, MCP C# SDK jiànlì yú qí zhī shàng, zuòzhě wéi Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Yuǎnchéng chàngwán cānkǎo</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Yuǎnchéng chàngwán chuánshū huàmiàn hé shēngyīn, jiēshōu shūrù yǐjí jiànlì liánjiē de fāngshì, qǔ zì Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) jí qí nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) hé ZeroTier (MPL-2.0). Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner cānkǎo láiyuán</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Tōngguò RivaTuner Statistics Server xiǎnshì de fùgàicéng, àn RivaTuner SDK de RTSSSharedMemory.h (wèi fābù xǔkězhèng) bùjú xiěrù, xiěfǎ tóng CapFrameX (MIT) hé RTSSSharedMemoryNET (LGPL-3.0), shǐyòng fāngshì tóng Handheld Companion hé steam-deck-tools (CC BY-NC-SA 4.0). Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Chéngxù qiānmíng zhě cānkǎo láiyuán</value></data>
@@ -4574,9 +4576,9 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Yǐ tiānjiā wèiyú {0} de yáokòngqì.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Qǐng shūrù IPv4 dìzhǐ, lìrú 192.168.1.20. Rúguǒ duānkǒu bú shì 40007, qǐng zài màohào hòu tiánxiě duānkǒu.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge zuì duō tōngguò wǎngluò dúqǔ 8 gè yáokòngqì. Qǐng xiān yíchú yí gè, zài tiānjiā.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Yòng USB xiàn liánjiē PlayStation Move huò Dǎoháng kòngzhìqì, ránhòu diǎnjī “Pèiduì”. PadForge huì bǎ zhè tái diànnǎo xiěrù kòngzhìqì, bǎocún Move de tǐgǎn jiàozhǔn shùjù bìng wánchéng zhùcè. Wánchéng hòu bá xià kòngzhìqì, àn PS ànniǔ jí kě tōngguò lányá liánjiē.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Yòng USB xiàn liánjiē PlayStation Move huò Dǎoháng kòngzhìqì, ránhòu diǎnjī “Pèiduì”. PadForge huì bǎ zhè tái diànnǎo xiěrù kòngzhìqì, bǎocún Move de tǐgǎn jiàozhǔn shùjù bìng wánchéng zhùcè. Pèiduì guòchéng zhōng, lányá shèbèi huì duànkāi jǐ miǎo, shēngyīn yě kěnéng duǎnzàn zhōngduàn. Wánchéng hòu bá xià kòngzhìqì, àn PS ànniǔ jí kě tōngguò lányá liánjiē.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>Wèi zài USB shàng zhǎodào PlayStation Move huò Dǎoháng kòngzhìqì. Qǐng yòng USB xiàn liánjiē hòu chóngshì.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Yòng USB xiàn liánjiē DualShock 3, ránhòu diǎnjī “Pèiduì”. PadForge huì bǎ zhè tái diànnǎo xiěrù kòngzhìqì bìng zhùcè. Wánchéng hòu bá xià kòngzhìqì, àn PS ànniǔ jí kě tōngguò lányá liánjiē.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Yòng USB xiàn liánjiē DualShock 3, ránhòu diǎnjī “Pèiduì”. PadForge huì bǎ zhè tái diànnǎo xiěrù kòngzhìqì bìng zhùcè. Pèiduì guòchéng zhōng, lányá shèbèi huì duànkāi jǐ miǎo, shēngyīn yě kěnéng duǎnzàn zhōngduàn. Wánchéng hòu bá xià kòngzhìqì, àn PS ànniǔ jí kě tōngguò lányá liánjiē.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Zhèngzài shèzhì kòngzhìqì. Qǐng bǎochí USB liánjiē.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Jiùxù. Bá xià kòngzhìqì bìng àn PS ànniǔ, tā huì chūxiàn zài nǐ de shèbèi lièbiǎo zhōng.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Wèi zài USB shàng zhǎodào DualShock 3. Qǐng yòng USB xiàn liánjiē hòu chóngshì.</value></data>
@@ -4587,6 +4589,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Pèiduì wèi wánchéng. Shībài de bùzhòu xiǎnshì zài shàngfāng.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows wúfǎ chóngxīn jiāzǎi qí lányá qūdòng chéngxù, yīnwèi yǐ yíchú de lányá shèbèi réng bèi yǐxià xiàng zhànyòng: {0}. Qǐng tuìchū huò chóngqǐ měi yī xiàng, ránhòu zàicì chángshì.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows wúfǎ chóngxīn jiāzǎi qí lányá qūdòng chéngxù, yīnwèi yǒu chéngxù réng zhànyòng zhe yǐ yíchú de lányá shèbèi. Qǐng tuìchū bōfàng shēngyīn huò shǐyòng lányá de chéngxù, ránhòu zàicì chángshì.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows méiyǒu chóngqǐ lányá, yīncǐ pèiduì shàngwèi wánchéng. Qǐng guānbì qítā shǐyòng lányá de chéngxù, ránhòu zàicì diǎnjī “Pèiduì”.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Guānbì</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC biāoqiān</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Jiāng biāoqiān kàojìn dúkǎqì bìng wèi qí mìngmíng. Tā huì chéngwéi kě yìngshè de ànniǔ.</value></data>
@@ -6481,6 +6484,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} dēngtiáo</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Qǐdòng chéngxù</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} fànwéi</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Zǔzhǐ {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Dǎorù de pèizhì wénjiàn</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Dǎorù de hóng</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Yùshè {0}</value></data>
@@ -7139,7 +7143,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Wúrén huídá</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} shàng de tíshìkuàng wúrén huídá.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Qǐng shāohòu</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} gānggāng méiyǒu yǔnxǔ cǐ diànnǎo.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} zànshí bù jiēshòu cǐ diànnǎo de xīn qǐngqiú.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Yuǎnchéng chàngwán yǐ zàntíng</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Jiāng {0} huīfù.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Yǐ yǒu sì tái shèbèi zài guānkàn</value></data>

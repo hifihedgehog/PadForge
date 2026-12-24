@@ -1472,7 +1472,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Bs2bDesc" xml:space="preserve"><value>Baueri stereo-binauraalne kanalite ristsegamine kõrvaklappide väljundi jaoks.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
-  <data name="About_ConcentusDesc" xml:space="preserve"><value>Puhtalt C#-is kirjutatud Opuse kodeerija, mis edastab DualSense'i kõlari heli Bluetoothi kaudu. Autor Logan Stromberg.</value></data>
+  <data name="About_ConcentusDesc" xml:space="preserve"><value>Opuse kodeerija ja dekodeerija DualSense'i heli jaoks Bluetoothi kaudu ning Kaugmängu heli jaoks. Autor Logan Stromberg.</value></data>
   <data name="About_CrosshairRefs" xml:space="preserve"><value>Sihiku ja suurendi viited</value></data>
   <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Rist ja selle punkt Skarbo projektist CSGOCrosshair (litsentsi pole avaldatud), stiilid Ring, pildi- ja kontuurstiil projektist Crosshair-Overlay (MIT) ning suurendi režiimid Luup ja täisekraanisuum Microsofti projektist Windows-classic-samples (MIT). Ainult dokumentatsioon, koodi ei levitata.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -4463,7 +4463,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>Võrguühenduseta kõnetuvastaja, mis kuuleb häälmakrode fraase. Autor Alpha Cephei. Mudel tarnitakse PadForge'i sees.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Krüptograafia kaugühenduse sidumiseks ja andmeedastuseks (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Kaugühenduse sidumine ja andmeedastus ning Kaugmängu krüptimine.</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>Kaasas olevad Bluetoothi profiili- ja PSM-filtridraiverid, autor nefarius, mis võimaldavad DualShock 3-l ühenduda jagatud raadio kaudu. Installitakse rakenduses sidumise ajal.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -4506,6 +4506,8 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocoli server ja klient assistendi ühenduse ja PadForge.exe --mcp taga, autor Model Context Protocol a Series of LF Projects, LLC. Enne Apache 2.0 peale üleminekut tehtud panused ja mcpdotneti kood, millest see kasvas, on MIT all.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ja DependencyInjection.Abstractions, millele MCP C# SDK tugineb, autor Microsoft.</value></data>
+  <data name="About_RemotePlayRefs" xml:space="preserve"><value>Kaugmängu viited</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kuidas Kaugmäng saadab pilti ja heli, võtab vastu sisendit ja loob ühenduse, loetud projektidest Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ja selle nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0) ja ZeroTier (MPL-2.0). Ainult dokumentatsioon, koodi ei levitata.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner viited</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Programmi RivaTuner Statistics Server kaudu kuvatavad ülekatted, kirjutatud RivaTuner SDK faili RTSSSharedMemory.h paigutuses (litsentsi pole avaldatud), nii nagu neid kirjutavad CapFrameX (MIT) ja RTSSSharedMemoryNET (LGPL-3.0) ning nii nagu neid juhivad Handheld Companion ja steam-deck-tools (CC BY-NC-SA 4.0). Ainult dokumentatsioon, koodi ei levitata.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Programmi allkirjastaja viited</value></data>
@@ -4576,9 +4578,9 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Lisati pult aadressil {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Sisestage IPv4-aadress, näiteks 192.168.1.20, ning kui port pole 40007, lisage see kooloni järel.</value></data>
   <data name="DjiPair_Full" xml:space="preserve"><value>PadForge loeb võrgu kaudu kuni 8 pulti. Uue lisamiseks eemaldage üks.</value></data>
-  <data name="MovePair_Instructions" xml:space="preserve"><value>Ühendage PlayStation Move'i või Navigationi kontroller USB-kaabliga ja klõpsake seejärel Seo. PadForge kirjutab selle arvuti kontrollerisse, salvestab Move'i liikumiskalibreeringu ja registreerib selle. Kui see on valmis, eemaldage kontroller kaablist ja vajutage selle PS-nuppu, et ühendada Bluetoothi kaudu.</value></data>
+  <data name="MovePair_Instructions" xml:space="preserve"><value>Ühendage PlayStation Move'i või Navigationi kontroller USB-kaabliga ja klõpsake seejärel Seo. PadForge kirjutab selle arvuti kontrollerisse, salvestab Move'i liikumiskalibreeringu ja registreerib selle. Selle käigus katkeb Bluetooth-seadmete ühendus mõneks sekundiks ja heli võib hetkeks katkeda. Kui see on valmis, eemaldage kontroller kaablist ja vajutage selle PS-nuppu, et ühendada Bluetoothi kaudu.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>USB kaudu ei leitud ühtegi PlayStation Move'i ega Navigationi kontrollerit. Ühendage see USB-kaabliga ja proovige uuesti.</value></data>
-  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ühendage DualShock 3 USB-kaabliga ja klõpsake seejärel Seo. PadForge kirjutab selle arvuti kontrollerisse ja registreerib selle. Kui see on valmis, eemaldage kontroller kaablist ja vajutage PS-nuppu, et ühendada Bluetoothi kaudu.</value></data>
+  <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Ühendage DualShock 3 USB-kaabliga ja klõpsake seejärel Seo. PadForge kirjutab selle arvuti kontrollerisse ja registreerib selle. Selle käigus katkeb Bluetooth-seadmete ühendus mõneks sekundiks ja heli võib hetkeks katkeda. Kui see on valmis, eemaldage kontroller kaablist ja vajutage PS-nuppu, et ühendada Bluetoothi kaudu.</value></data>
   <data name="Ds3Pair_Working" xml:space="preserve"><value>Kontrolleri seadistamine. Hoidke see USB kaudu ühendatuna.</value></data>
   <data name="Ds3Pair_Success" xml:space="preserve"><value>Valmis. Eemaldage kontroller kaablist ja vajutage PS-nuppu. See ilmub teie seadmeloendisse.</value></data>
   <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>USB kaudu ei leitud ühtegi DualShock 3 kontrollerit. Ühendage see USB-kaabliga ja proovige uuesti.</value></data>
@@ -4589,6 +4591,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Sidumine ei lõppenud. Nurjunud samm on näidatud ülal.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows ei saanud oma Bluetoothi draiverit uuesti laadida, sest eemaldatud Bluetooth-seadet hoiavad endiselt avatuna: {0}. Sulgege või taaskäivitage igaüks neist ja proovige uuesti.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows ei saanud oma Bluetoothi draiverit uuesti laadida, sest mõni programm hoiab endiselt eemaldatud Bluetooth-seadet avatuna. Sulgege programmid, mis esitavad heli või kasutavad Bluetoothi, ja proovige uuesti.</value></data>
+  <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ei taaskäivitanud Bluetoothi, seega pole sidumine lõpule viidud. Sulgege teised Bluetoothi kasutavad programmid ja klõpsake seejärel uuesti Seo.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Sulge</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-sildid</value></data>
   <data name="Nfc_Subtitle" xml:space="preserve"><value>Puudutage sildiga lugejat ja pange sellele nimi. Sellest saab nupp, mida saate vastendada.</value></data>
@@ -6502,6 +6505,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} valgusriba</value></data>
   <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Käivita programm</value></data>
   <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} vahemik</value></data>
+  <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Blokeeri {0}</value></data>
   <data name="Import_UnnamedProfile" xml:space="preserve"><value>Imporditud profiil</value></data>
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Imporditud makro</value></data>
   <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Eelseadistus {0}</value></data>
@@ -7173,7 +7177,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Vastust ei tulnud</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Arvutis {0} ei vastanud keegi küsimusele.</value></data>
   <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Veel mitte</value></data>
-  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Arvuti {0} ei andnud sellele arvutile hetk tagasi luba.</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Arvuti {0} ei võta sellelt arvutilt veel uut loataotlust vastu.</value></data>
   <data name="Watch_Paused_Title" xml:space="preserve"><value>Kaugmäng on pausil</value></data>
   <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>See on tagasi {0}.</value></data>
   <data name="Watch_Full_Title" xml:space="preserve"><value>Neli seadet vaatab</value></data>

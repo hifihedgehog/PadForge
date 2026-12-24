@@ -420,7 +420,7 @@ A phone that opens the web controller's [Web Menus](../guides/web-controller.md#
 
 ## Touch Controller
 
-With **Show Touch Controller** on, on the Touch Controller page of [Extras](dashboard.md#touch-controller), a row named **Touch Controller** and typed **Gamepad** carries the pad drawn on the touch screen. Every pad you build plays through this one row, so one assignment and one mapping serve them all. The row is online while a pad shows and stays listed when the pad goes. PadForge feeds it, so it has no hiding rows, no Force Raw Joystick Mode and no **Submit Device Mapping**. See [Touch Controller](touch-controller.md).
+With **Show Touch Controller** on, on the Touch Controller page of [Extras](dashboard.md#touch-controller), a row named **Touch Controller** and typed **Gamepad** carries the pad drawn on the touch screen. Every pad you build plays through this one row, so one assignment and one mapping serve them all. The row is online while **Show Touch Controller** is on, a pad is chosen and the engine runs, even with the pad hidden to its grip, and it stays listed when it goes offline. PadForge feeds it, so it has no hiding rows, no Force Raw Joystick Mode and no **Submit Device Mapping**. See [Touch Controller](touch-controller.md).
 
 ---
 
@@ -510,7 +510,9 @@ You can whitelist more apps in [Settings](settings.md) so they can still see hid
 
 ### Consume Mapped Inputs (Hooks)
 
-Suppresses only the specific keys or mouse buttons [mapped](mappings.md) to a virtual controller output. Unmapped keys still type. The cursor still moves. No driver needed. Windows low-level input hooks handle it. The switch shows only for keyboards and mice.
+Suppresses only the keys, mouse buttons, mouse movement and wheel turns [mapped](mappings.md) to a virtual controller output. Unmapped keys still type. Movement is held one axis at a time, so the pointer still moves along an axis no mapping reads, and a wheel is held one direction at a time. Movement and wheel turns are held for the mapped mouse alone, so a second mouse still moves the pointer. The pointer moves again while a PadForge window is in front, while the engine is stopped, and while a mapping reads **Mouse Position X** or **Mouse Position Y**. No driver needed. Windows low-level input hooks handle it. The switch shows only for keyboards and mice.
+
+A game that reads the mouse through Raw Input still gets its movement, wheel and buttons. **Use Only in PadForge** takes a USB mouse away from such a game.
 
 A mapped Numpad Enter is consumed like any other key. Earlier builds let it through to other programs, and consuming the main Enter key swallowed Numpad Enter as well.
 
@@ -574,7 +576,7 @@ PadForge shows a confirmation flyout when you turn on hiding for a keyboard, mou
 - **HidHide on a keyboard or mouse.** HidHide cannot take a keyboard or mouse from Windows, and the flyout says so: typing still works, or the pointer still moves, in every program, games included. It names **Use Only in PadForge**, which takes a USB keyboard or mouse from Windows.
 - **HidHide on a Consumer Control device (media keys).** The media collection sits on a physical keyboard, and PadForge hides every HID collection of that keyboard with it, as HidHide's own client does. You get the keyboard message.
 - **Consume on keyboard.** Mapped keys stop working in other apps while PadForge runs. On "All Keyboards (Merged)" that covers every connected keyboard.
-- **Consume on mouse.** Mapped buttons (possibly left / right click) are suppressed. On "All Mice (Merged)" that covers every connected mouse.
+- **Consume on mouse.** Mapped buttons (possibly left / right click), movement and wheel turns are suppressed. With both axes mapped, the pointer stops. On "All Mice (Merged)" that covers every connected mouse.
 
 Click **Cancel** to back out or **Proceed** to confirm. The **Use Only in PadForge** confirmation warns that if this is your only keyboard or mouse, you lose the ability to use your system, since that switch does take the device from Windows.
 

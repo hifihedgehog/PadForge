@@ -170,6 +170,18 @@
                                 <DataTemplate>
                                     <StackPanel>
                                         <controls:SettingRow MinHeight="50" ToolTip="{Binding HoverHelp}">
+                                            <!-- A status has no reset to stand in the card's column of
+                                                 them, so its line has the row's whole width and wraps
+                                                 at the card's edge. -->
+                                            <controls:SettingRow.Style>
+                                                <Style TargetType="controls:SettingRow">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding KindWord}" Value="status">
+                                                            <Setter Property="controls:SettingRow.Reach" Value="Infinity"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </controls:SettingRow.Style>
                                             <TextBlock Style="{StaticResource PluginLabel}" Text="{Binding Name}"/>
                                             <ContentControl Content="{Binding}" Focusable="False" IsTabStop="False" VerticalAlignment="Center">
                                                 <ContentControl.Style>
@@ -189,6 +201,7 @@
                                                             </DataTrigger>
                                                             <DataTrigger Binding="{Binding KindWord}" Value="status">
                                                                 <Setter Property="ContentTemplate" Value="{StaticResource KindStatus}"/>
+                                                                <Setter Property="controls:SettingRow.Fills" Value="True"/>
                                                             </DataTrigger>
                                                             <DataTrigger Binding="{Binding KindWord}" Value="button">
                                                                 <Setter Property="ContentTemplate" Value="{StaticResource KindButton}"/>

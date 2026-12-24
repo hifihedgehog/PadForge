@@ -59,8 +59,8 @@ namespace PadForge.Common.Input
         // same length. It gives no slot to an XUSB interface whose own
         // node, or one of the four nodes above it, has the token
         // (IsHidMaestroInterface in OpenXInput's src/OpenXinput.cpp, lines
-        // 18 to 109, maxDepth 5 at line 75, asked of every XUSB interface
-        // it lists at line 1155). A pad xusb22 serves carries its XUSB
+        // 135 to 257 at 359dfbc, maxDepth 5 at line 202, asked of every
+        // XUSB interface it lists at line 1374). A pad xusb22 serves carries its XUSB
         // interface on its USB device, two nodes below the host
         // controller. A pad xboxgip serves, an Xbox One or Series pad,
         // carries it on its HID node, four nodes below. Neither gets a

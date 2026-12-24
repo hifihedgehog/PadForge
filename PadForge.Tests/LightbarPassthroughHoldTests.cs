@@ -138,6 +138,30 @@ namespace PadForge.Tests
             Assert.True(DualSensePassthroughDispatcher.IsHoldingLightbar(Slot));
         }
 
+        /// <summary>Both of the lane's windows count from the frame's own
+        /// time, the one the dispatcher's record carries. With a time of the
+        /// lane's own, a few milliseconds later, the pass at the end of a
+        /// game's hold found the bar still held, left it alone, and none came
+        /// after it (#629).</summary>
+        [Fact]
+        public void TheWindowsCountFromTheFramesTime()
+        {
+            long Stamp(string field) => (long)typeof(DualSensePassthroughDispatcher)
+                .GetField(field, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .GetValue(_d);
+            long at = Environment.TickCount64 - 5000;
+            _d.Enqueue(0x02, Payload(Vf1Lightbar, 1, 2, 3), at);
+            Assert.Equal(at, Stamp("_lightbarDrivenTicks"));
+            Assert.Equal(at, Stamp("_lastSourcePacketTicks"));
+
+            _d.Enqueue(0x02, Payload(Vf1NoLightbar), at + 1000);
+            Assert.Equal(at, Stamp("_lightbarDrivenTicks"));
+            Assert.Equal(at + 1000, Stamp("_lastSourcePacketTicks"));
+
+            string controller = ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "HMaestroVirtualController.cs");
+            Assert.Contains("_ds5Dispatcher.Enqueue(0x02, effectPayload, gameFrame.At);", controller);
+        }
+
         /// <summary>An unknown slot never holds anything: the identity writer
         /// asks per slot and a missing dispatcher must not read as a claim.</summary>
         [Fact]

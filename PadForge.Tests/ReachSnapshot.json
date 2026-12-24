@@ -2599,6 +2599,8 @@
   "Views/PadPage.xaml \u003CSlider\u003E Value:DeviceConfig.InputReactiveB = Free",
   "Views/PadPage.xaml \u003CTextBox\u003E Text:DeviceConfig.InputReactiveB = Free",
   "Views/PadPage.xaml \u003CButton\u003E Command:DeviceConfig.ResetInputReactiveBCommand = Free",
+  "Views/PadPage.xaml \u003CComboBox\u003E id:GameColorHoldBox = Free",
+  "Views/PadPage.xaml \u003CSettingResetButton\u003E id:Reset_DeviceSlotConfig_GameColorHoldSeconds_8403 = Free",
   "Views/PadPage.xaml \u003CButton\u003E content:Pad_ResetAll #37 = Free",
   "Views/PadPage.xaml \u003CComboBox\u003E SelectedIndex:DeviceConfig.PlayerLedBrightness = Free",
   "Views/PadPage.xaml \u003CButton\u003E tooltip:Pad_ResetLedBrightness = Free",

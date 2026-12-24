@@ -2628,6 +2628,9 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>主板和显卡</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>鼠标垫、耳机和耳机支架</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>游戏写入灯光时由游戏接管。</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>保留游戏的颜色</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>此设备保留游戏所设灯光的时长，从游戏最后一次任意输出（包括振动）起计算。之后恢复玩家颜色。“直到游戏关闭”会一直保留灯光，直到游戏程序结束。如果 PadForge 无法判断是哪个程序，则将灯光保留 15 秒。</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>直到游戏关闭</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>输入六位十六进制颜色 (RRGGBB 或 #RRGGBB),按 Enter 或移开焦点应用。</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>从调色板中移除此颜色</value></data>

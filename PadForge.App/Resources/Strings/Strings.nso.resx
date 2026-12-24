@@ -4141,4 +4141,7 @@ Na o nyaka gore PadForge e di tloše bjale? Se se hloka ditokelo tša molaodi go
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>E thibela fela ditsenyo tšeo o di mapilego gore di se fihle go mananeo a mangwe. Tše dingwe ka moka di a feta.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Neteweke ye ga e kgone go dira dikgokagano tša thwii (e bonala e le hotspot ya mogala goba NAT ya moabi wa neteweke). Ka gona kgokagano e feta ka seabara sa magareng, seo se okeletšago tiego. VPN ya go swana le ZeroTier, goba inthanete ya ka gae, e ka efoga seo.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Thibela {0}</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Boloka mmala wa papadi</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Nako yeo sedirišwa se se bolokago seetša seo papadi e se beilego, e balwa go tloga go tšweletšo ya mafelelo ya papadi ya mohuta ofe goba ofe, go akaretšwa rumble. Ka morago mmala wa moraloki o a boa. “Go fihlela papadi e tswalelwa” e se boloka go fihlela lenaneo la papadi le fela. Ge PadForge e sa kgone go tseba gore ke lenaneo lefe, e boloka seetša seo metsotswana ye 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Go fihlela papadi e tswalelwa</value></data>
 </root>

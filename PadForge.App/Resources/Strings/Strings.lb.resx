@@ -1986,6 +1986,9 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>Motherboards a Grafikkaarten</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>Mauspads, Headsets an Headset-Halterungen</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Spiller iwwerhuelen, soubal se Beliichtung schreiwen.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Faarf vum Spill behalen</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Wéi laang dësen Apparat d'Beliichtung behält, déi e Spill gesat huet, gezielt vun der leschter Ausgab vum Spill un, egal wéi enger, Vibratioun abegraff. Duerno kënnt d'Spillerfaarf zréck. „Bis d'Spill zougemaach gëtt“ behält d'Beliichtung, bis de Programm vum Spill ophält. Wann PadForge net erkenne kann, wat fir e Programm dat ass, bleift d'Beliichtung 15 Sekonnen erhalen.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Bis d'Spill zougemaach gëtt</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Gitt eng sechsstelleg Hex-Faarf an (RRGGBB oder #RRGGBB) an dréckt Enter oder klickt anerwäerts, fir se z'iwwerhuelen.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Dës Faarf aus der Palette ewechhuelen</value></data>

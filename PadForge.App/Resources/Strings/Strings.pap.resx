@@ -1302,6 +1302,9 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>headset, mousepad i boks</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>headset</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Wega ta tuma kontrol tur ora ku nan skirbi iluminashon.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Tene e koló di e wega</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kuantu tempu e aparato aki ta tene e iluminashon ku un wega a pone, kontá for di e último output di kualke tipo ku e wega a manda, inkluyendo vibrashon. Despues e koló di hugadó ta bolbe. “Te ora e wega sera” ta tene e iluminashon te ora e programa di e wega terminá. Si PadForge no por haña sa kua programa esei ta, e ta tene e iluminashon pa 15 sekònde.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Te ora e wega sera</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Pone un koló hex di seis sifra (RRGGBB òf #RRGGBB) i primi Enter òf klek pafó pa apliká.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Kita e kolor aki for di e paleta</value></data>

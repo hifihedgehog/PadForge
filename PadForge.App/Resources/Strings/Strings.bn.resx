@@ -2124,6 +2124,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>মাদারবোর্ড ও গ্রাফিক্স কার্ড</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>মাউসপ্যাড, হেডসেট ও হেডসেট স্ট্যান্ড</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>গেম লাইটিং লিখলেই নিয়ন্ত্রণ নেয়।</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>গেমের রং ধরে রাখুন</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>গেমের সেট করা লাইটিং এই ডিভাইস কতক্ষণ ধরে রাখে, যা গেমের যেকোনো ধরনের শেষ আউটপুট থেকে গোনা হয়, রাম্বলসহ। এরপর প্লেয়ারের রং ফিরে আসে। “গেম বন্ধ না হওয়া পর্যন্ত” দিলে গেমের প্রোগ্রাম শেষ না হওয়া পর্যন্ত লাইটিং থেকে যায়। সেটি কোন প্রোগ্রাম তা PadForge বুঝতে না পারলে লাইটিং 15 সেকেন্ড থাকে।</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>গেম বন্ধ না হওয়া পর্যন্ত</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>হেক্স</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ছয় অঙ্কের হেক্স রং লিখুন (RRGGBB বা #RRGGBB), তারপর প্রয়োগ করতে Enter চাপুন বা অন্য কোথাও ক্লিক করুন।</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>প্যালেট থেকে এই রং সরান</value></data>

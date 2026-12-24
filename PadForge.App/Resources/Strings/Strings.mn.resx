@@ -1995,6 +1995,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>эх хавтан ба график карт</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>хулганы дэвсгэр, чихэвч ба чихэвчний тавиур</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Тоглоомууд гэрэлтүүлэг бичих бүрдээ удирдлагыг авдаг.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Тоглоомын өнгийг хадгалах</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Энэ төхөөрөмж тоглоомын тохируулсан гэрэлтүүлгийг хэр удаан хадгалахыг заана. Хугацааг тоглоомын хамгийн сүүлийн аливаа гаралтаас, түүний дотор чичиргээнээс эхлэн тоолно. Дараа нь тоглогчийн өнгө эргэн ирнэ. “Тоглоом хаагдах хүртэл” нь тоглоомын програм дуусах хүртэл гэрэлтүүлгийг хадгална. Тэр нь аль програм болохыг PadForge тодорхойлж чадахгүй бол гэрэлтүүлгийг 15 секунд хадгална.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Тоглоом хаагдах хүртэл</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Зургаан оронтой hex өнгө (RRGGBB эсвэл #RRGGBB) оруулаад, хэрэгжүүлэхийн тулд Enter дарах эсвэл өөр газар дарна уу.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Энэ өнгийг палитраас хасах</value></data>

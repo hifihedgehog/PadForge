@@ -852,49 +852,51 @@ namespace PadForge.Tests
 
         /// <summary>The DualSense's rules per controller: a write is the
         /// game's for the grace window, then held while the game sends
-        /// anything, then gone fifteen seconds after its last frame, and a
-        /// frame after the lapse does not bring the color back.</summary>
+        /// anything, then gone the default fifteen seconds after its last
+        /// frame, and a frame after the lapse does not bring the color
+        /// back.</summary>
         [Fact]
         public void AGamesColorIsFreshForTheGrace_HeldWhileTheGameRuns_ThenGone()
         {
             var bar = new GameLightbar();
             long t0 = 1_000_000;
             Assert.True(bar.Capture(1, 2, 3, t0));
-            bar.Read(t0 + 10, out int? fresh, out int? last);
+            bar.Read(t0 + 10, GameColorHold.DefaultSeconds, out int? fresh, out int? last);
             Assert.Equal(0x010203, fresh);
             Assert.Equal(0x010203, last);
-            Assert.Equal(GameLightbarPhase.Fresh, bar.Phase(t0 + 10));
+            Assert.Equal(GameLightbarPhase.Fresh, bar.State(t0 + 10).Phase);
 
             Assert.False(bar.Capture(1, 2, 3, t0 + 100));
             Assert.True(bar.Capture(4, 5, 6, t0 + 200));
 
             long t1 = t0 + 200 + GameLightbarCapture.GraceMs;
-            bar.Read(t1, out fresh, out last);
+            bar.Read(t1, GameColorHold.DefaultSeconds, out fresh, out last);
             Assert.Null(fresh);
             Assert.Equal(0x040506, last);
-            Assert.Equal(GameLightbarPhase.Held, bar.Phase(t1));
+            Assert.Equal(GameLightbarPhase.Held, bar.State(t1).Phase);
             Assert.True(bar.Capture(4, 5, 6, t1), "the same color after the grace window is a change");
 
             long frame = t1 + GameLightbarCapture.LapseMs - 1;
             bar.NoteFrame(frame);
-            bar.Read(t1 + GameLightbarCapture.LapseMs + 100, out _, out last);
+            bar.Read(t1 + GameLightbarCapture.LapseMs + 100, GameColorHold.DefaultSeconds, out _, out last);
             Assert.Equal(0x040506, last);
 
             long gone = frame + GameLightbarCapture.LapseMs;
-            Assert.Equal(GameLightbarPhase.None, bar.Phase(gone));
+            Assert.Equal(GameLightbarPhase.None, bar.State(gone).Phase);
             bar.NoteFrame(gone + 10);
-            bar.Read(gone + 20, out fresh, out last);
+            bar.Read(gone + 20, GameColorHold.DefaultSeconds, out fresh, out last);
             Assert.Null(fresh);
             Assert.Null(last);
         }
 
-        /// <summary>The phase the watcher last reported is written under the
-        /// lock ArmWatch reads it under, and the refreshes it asks for go out
-        /// after that lock is let go, so no other thread arms the watcher
-        /// from a half-made pass and the dispatcher is never called under
-        /// it.</summary>
+        /// <summary>What the watcher last reported is written under the lock
+        /// ArmWatch reads it under, and the refreshes it asks for go out after
+        /// that lock is let go, so no other thread arms the watcher from a
+        /// half-made pass and the dispatcher is never called under it. The
+        /// refreshes are full passes: the end of a hold is the Sony pads' to
+        /// show as well (#629).</summary>
         [Fact]
-        public void TheWatcherWritesTheReportedPhase_UnderTheLockArmWatchReadsItUnder()
+        public void TheWatcherWritesWhatItReported_UnderTheLockArmWatchReadsItUnder()
         {
             string source = AuditDelta20261002Tests.RepoText("PadForge.App", "Common", "Input", "Peripherals", "GameLightbarCapture.cs");
             int start = source.IndexOf("private static void Watch()", StringComparison.Ordinal);
@@ -915,10 +917,10 @@ namespace PadForge.Tests
                 }
             }
             Assert.True(close > open, "the lock's block ends");
-            int write = watch.IndexOf("source.ReportedPhase = phase;", StringComparison.Ordinal);
+            int write = watch.IndexOf("source.Reported = state;", StringComparison.Ordinal);
             Assert.InRange(write, open, close);
-            Assert.Equal(1, watch.Split("ReportedPhase =").Length - 1);
-            int refresh = watch.IndexOf("UserEffectsDispatcher.RequestPeripheralRefresh(", StringComparison.Ordinal);
+            Assert.Equal(1, watch.Split("Reported =").Length - 1);
+            int refresh = watch.IndexOf("UserEffectsDispatcher.RequestFullRefresh(", StringComparison.Ordinal);
             Assert.True(refresh > close, "the refresh goes out after the lock is let go");
         }
 
@@ -938,19 +940,21 @@ namespace PadForge.Tests
             bar.Capture(1, 2, 3, t0);
             Assert.Equal(t0 + GameLightbarCapture.GraceMs, bar.NextChangeAt(t0 + 10));
             Assert.Equal(1, GameLightbarCapture.NextWatchMs(t0 + 10));
-            bar.ReportedPhase = GameLightbarPhase.Fresh;
+            bar.Reported = bar.State(t0 + 10);
             Assert.Equal((int)GameLightbarCapture.GraceMs - 10, GameLightbarCapture.NextWatchMs(t0 + 10));
 
             long held = t0 + GameLightbarCapture.GraceMs;
             Assert.Equal(held - GameLightbarCapture.GraceMs + GameLightbarCapture.LapseMs, bar.NextChangeAt(held));
-            bar.ReportedPhase = GameLightbarPhase.Held;
+            bar.Reported = bar.State(held);
+            Assert.Equal(GameLightbarPhase.Held, bar.Reported.Phase);
             bar.NoteFrame(held + 5000);
             Assert.Equal(held + 5000 + GameLightbarCapture.LapseMs, bar.NextChangeAt(held + 5000));
 
             long gone = held + 5000 + GameLightbarCapture.LapseMs;
             Assert.Equal(long.MaxValue, bar.NextChangeAt(gone));
             Assert.Equal(1, GameLightbarCapture.NextWatchMs(gone));
-            bar.ReportedPhase = GameLightbarPhase.None;
+            bar.Reported = bar.State(gone);
+            Assert.Equal(GameLightbarPhase.None, bar.Reported.Phase);
             Assert.Equal(System.Threading.Timeout.Infinite, GameLightbarCapture.NextWatchMs(gone));
             GameLightbarCapture.Withdraw(0, bar);
         }
@@ -973,17 +977,17 @@ namespace PadForge.Tests
             GameLightbarCapture.Withdraw(1, second);
             GameLightbarCapture.Publish(0, second);
 
-            GameLightbarCapture.Read(0, now, out int? fresh, out _);
+            GameLightbarCapture.Read(0, now, GameColorHold.DefaultSeconds, out int? fresh, out _);
             Assert.Equal(0x00BB00, fresh);
-            GameLightbarCapture.Read(1, now, out fresh, out _);
+            GameLightbarCapture.Read(1, now, GameColorHold.DefaultSeconds, out fresh, out _);
             Assert.Equal(0xAA0000, fresh);
 
             GameLightbarCapture.WithdrawEverywhere(first);
-            GameLightbarCapture.Read(1, now, out fresh, out _);
+            GameLightbarCapture.Read(1, now, GameColorHold.DefaultSeconds, out fresh, out _);
             Assert.Null(fresh);
 
             GameLightbarCapture.Forget(0);
-            GameLightbarCapture.Read(0, now, out fresh, out int? last);
+            GameLightbarCapture.Read(0, now, GameColorHold.DefaultSeconds, out fresh, out int? last);
             Assert.Null(fresh);
             Assert.Null(last);
         }
@@ -1011,7 +1015,11 @@ namespace PadForge.Tests
             Assert.True(open > gate && capture > open && blockEnd > capture, "the capture sits inside the gated block");
             Assert.DoesNotContain("source.Clear()",
                 RepoText("PadForge.App", "Common", "Input", "Peripherals", "GameLightbarCapture.cs"));
-            Assert.Contains("if (!lbValid) _gameLightbar.NoteFrame(lbNow);", hm);
+            // Every trusted frame is noted before the color it may carry, with
+            // what it sets (#629).
+            int noted = hm.IndexOf("gameFrame = _gameLightbar.NoteFrame(lbNow, lbValid, IsDualSenseVirtual && (lbFlags & 0x10) != 0);",
+                StringComparison.Ordinal);
+            Assert.True(noted > open && noted < capture, "the frame is noted inside the gated block, before its color");
             Assert.Contains("Peripherals.GameLightbarCapture.Withdraw(oldPadIndex, _gameLightbar);", hm);
             Assert.Contains("Peripherals.GameLightbarCapture.Publish(newPadIndex, _gameLightbar);", hm);
             Assert.Contains("Peripherals.GameLightbarCapture.Withdraw(pad, _gameLightbar);", hm);
@@ -1885,12 +1893,12 @@ namespace PadForge.Tests
 
             slot.Dispatcher = new UserEffectsDispatcher(15, slot.Config, startTimer: false);
             slot.Dispatcher.ApplyOnce();
-            GameLightbarCapture.Read(15, Environment.TickCount64, out _, out int? last);
+            GameLightbarCapture.Read(15, Environment.TickCount64, GameColorHold.DefaultSeconds, out _, out int? last);
             Assert.Equal(0x123456, last);
 
             slot.Add(B);
             slot.Dispatcher.ApplyOnce();
-            GameLightbarCapture.Read(15, Environment.TickCount64, out int? fresh, out last);
+            GameLightbarCapture.Read(15, Environment.TickCount64, GameColorHold.DefaultSeconds, out int? fresh, out last);
             Assert.Null(fresh);
             Assert.Null(last);
         }
@@ -1926,7 +1934,7 @@ namespace PadForge.Tests
             Assert.Equal(visits, slot.Dispatcher.FullLaneVisits);
 
             string dispatcher = RepoText("PadForge.App", "Common", "Input", "UserEffectsDispatcher.cs");
-            Assert.Contains("DispatchSnapshot(peripheralsOnly: true);", dispatcher);
+            Assert.Contains("DispatchSnapshot(peripheralsOnly: !pads);", dispatcher);
         }
 
         // ─────────────────────────────────────────────

@@ -2124,6 +2124,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>主機板和顯示卡</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>滑鼠墊、耳機和耳機架</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>遊戲寫入燈光時會由遊戲接管。</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>保留遊戲顏色</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>此裝置保留遊戲所設燈光的時間，由遊戲最後一次任何輸出起計，震動亦計算在內。之後會回復玩家顏色。「直至遊戲關閉」會一直保留燈光，直至遊戲程式結束。如果 PadForge 無法辨別哪個是遊戲程式，便會保留燈光 15 秒。</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>直至遊戲關閉</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>輸入六位十六進制顏色（RRGGBB 或 #RRGGBB），然後按 Enter 或按一下其他位置以套用。</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>從調色盤移除此顏色</value></data>

@@ -713,15 +713,20 @@ namespace PadForge.Common.Input
         /// waits is merged into it and both inputs go straight back to the
         /// pool, so nothing is dropped and nothing leaks. A disposal that flips
         /// the flag mid-flight is drained by the same method.</summary>
-        public void Enqueue(byte reportId, ReadOnlySpan<byte> payload)
+        /// <param name="at">When the frame came, or 0 for now. The dispatcher's
+        /// record of the game carries the same time, so this lane's hold on the
+        /// bar ends with it, and the pass that finds the record over takes the
+        /// bar back (#629).</param>
+        public void Enqueue(byte reportId, ReadOnlySpan<byte> payload, long at = 0)
         {
             if (_disposed) return;
             if (payload.IsEmpty) return;
+            if (at == 0) at = Environment.TickCount64;
 
             // The game is alive. Stamped for EVERY packet including repeats,
             // because a repeat still proves someone is writing, and stamped
             // outside the diag gate because the release depends on it.
-            Volatile.Write(ref _lastSourcePacketTicks, Environment.TickCount64);
+            Volatile.Write(ref _lastSourcePacketTicks, at);
 
             // Separately: is the game driving the BAR, or just talking? Only
             // a payload asserting validFlag1 bit 2 hands the lightbar to the
@@ -730,7 +735,7 @@ namespace PadForge.Common.Input
             // the RGB at payload[44..46]. Without this distinction any effect
             // traffic at all took the bar away from the Lighting group (#334).
             if (payload.Length > 1 && (payload[1] & 0x04) != 0)
-                Volatile.Write(ref _lightbarDrivenTicks, Environment.TickCount64);
+                Volatile.Write(ref _lightbarDrivenTicks, at);
 
             // Rent at least payload.Length; ArrayPool may return a larger buffer.
             byte[] buf = ArrayPool<byte>.Shared.Rent(payload.Length);

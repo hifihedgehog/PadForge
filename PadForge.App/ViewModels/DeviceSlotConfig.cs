@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Xml.Serialization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PadForge.Common.Input;
+using PadForge.Resources.Strings;
 
 namespace PadForge.ViewModels
 {
@@ -1226,6 +1229,17 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _screenColorSpread, value);
         }
 
+        private int _gameColorHoldSeconds = GameColorHold.DefaultSeconds;
+        /// <summary>How long the device keeps a game's color and player lights
+        /// at Player Number, counted from the game's last output, in seconds.
+        /// <see cref="GameColorHold.UntilGameCloses"/> keeps them until the
+        /// game closes.</summary>
+        public int GameColorHoldSeconds
+        {
+            get => _gameColorHoldSeconds;
+            set => SetProperty(ref _gameColorHoldSeconds, GameColorHold.Snap(value));
+        }
+
         // Battery-mode endpoint colors. Defaults to red @ 0% → green @ 100%
         // matching the canonical "low fuel = red, full = green" convention.
         // The synthesizer linearly interpolates between Low and High using
@@ -1788,6 +1802,9 @@ namespace PadForge.ViewModels
         public RelayCommand ResetLightbarAllCommand =>
             _resetLightbarAll ??= new RelayCommand(() =>
             {
+                // Before the mode that brings it into use, as a profile is
+                // loaded (#629).
+                GameColorHoldSeconds = GameColorHold.DefaultSeconds;
                 LightbarMode = LightbarMode.PlayerNumber;
                 InputReactiveMode = InputReactiveMode.Off;
                 LightbarRed = 0;
@@ -1986,6 +2003,9 @@ namespace PadForge.ViewModels
         public RelayCommand ResetScreenColorSpreadCommand =>
             _resetScreenColorSpread ??= new RelayCommand(() => ScreenColorSpread = true);
         private RelayCommand _resetScreenColorSpread;
+        public RelayCommand ResetGameColorHoldCommand =>
+            _resetGameColorHold ??= new RelayCommand(() => GameColorHoldSeconds = GameColorHold.DefaultSeconds);
+        private RelayCommand _resetGameColorHold;
 
         public RelayCommand ResetScreenColorMethodCommand =>
             _resetScreenColorMethod ??= new RelayCommand(() => ScreenColorMethod = ScreenColorMethod.MostCommon);
@@ -2307,7 +2327,8 @@ namespace PadForge.ViewModels
         /// <summary>Default (#191): the lightbar idles showing the Sony
         /// player color for the virtual controller's number; a game
         /// writing lighting takes over and its last write persists for
-        /// the session. Off (above) is now a deliberate hard-off that
+        /// <see cref="DeviceSlotConfig.GameColorHoldSeconds"/> after the
+        /// game falls silent. Off (above) is now a deliberate hard-off that
         /// paints black. Pre-v4 saves that stored Off meant "unset" and
         /// are lifted to this value on load (LightingRev 0 migration).
         /// Appended after Strobe. Macro cycle CSVs persist enum ints,
@@ -2359,6 +2380,45 @@ namespace PadForge.ViewModels
         private static string NumberOf(string name) => name.StartsWith(@"\\.\DISPLAY", StringComparison.OrdinalIgnoreCase)
             ? name.Substring(@"\\.\DISPLAY".Length)
             : name;
+    }
+
+    /// <summary>One line of the Lighting group's Keep the Game's Color box
+    /// (#629). One list serves every page, and a line words itself again when
+    /// the language changes, so the list is never replaced under a
+    /// selection, which would write an empty one to the setting.</summary>
+    public sealed class GameColorHoldChoice : INotifyPropertyChanged
+    {
+        /// <summary>The lengths, shortest first, with Until the Game Closes
+        /// last.</summary>
+        public static IReadOnlyList<GameColorHoldChoice> All { get; } =
+            GameColorHold.Steps.ToArray().Select(s => new GameColorHoldChoice(s)).ToList();
+
+        private GameColorHoldChoice(int seconds)
+        {
+            Seconds = seconds;
+            // Held weakly by Strings, so no unsubscribe is owed.
+            Strings.CultureChanged += OnCultureChanged;
+        }
+
+        /// <summary>The setting's value for the line.</summary>
+        public int Seconds { get; }
+
+        /// <summary>The length in words: whole minutes from one minute on,
+        /// seconds below.</summary>
+        public string Label => Seconds == GameColorHold.UntilGameCloses
+            ? Strings.Instance.Pad_Lighting_GameColorHold_GameCloses
+            : Seconds < 60
+                ? Strings.Counted(nameof(Strings.Review_Seconds_Format), Seconds)
+                : Strings.Counted(nameof(Strings.Review_Minutes_Format), Seconds / 60);
+
+        /// <summary>What a screen reader says for the line: a ComboBox names a
+        /// data item by its ToString, whatever DisplayMemberPath draws.</summary>
+        public override string ToString() => Label;
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private void OnCultureChanged()
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Label)));
     }
 
     /// <summary>The part of a display Screen Color reads (#559). Saved as
@@ -2588,6 +2648,9 @@ namespace PadForge.ViewModels
         [XmlAttribute] public int ScreenColorBrightness { get; set; } = 100;
         [XmlAttribute] public int ScreenColorSmoothing { get; set; } = 30;
         [XmlAttribute] public bool ScreenColorSpread { get; set; } = true;
+        /// <summary>Left out of the file at the default of 15 seconds.</summary>
+        [XmlAttribute, DefaultValue(GameColorHold.DefaultSeconds)]
+        public int GameColorHoldSeconds { get; set; } = GameColorHold.DefaultSeconds;
         [XmlAttribute] public byte LightbarBatteryLowR  { get; set; } = 0xFF;
         [XmlAttribute] public byte LightbarBatteryLowG  { get; set; } = 0x00;
         [XmlAttribute] public byte LightbarBatteryLowB  { get; set; } = 0x00;

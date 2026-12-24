@@ -2649,6 +2649,9 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>schede madri e schede grafiche</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>tappetini, cuffie e supporti per cuffie</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>I giochi prendono il controllo quando scrivono l'illuminazione.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Mantieni il colore del gioco</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Per quanto tempo questo dispositivo mantiene l'illuminazione impostata da un gioco, contato dall'ultimo output di qualsiasi tipo del gioco, vibrazione compresa. Poi torna il colore del giocatore. «Fino alla chiusura del gioco» la mantiene finché il programma del gioco non termina. Se PadForge non riesce a capire quale sia quel programma, la mantiene per 15 secondi.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Fino alla chiusura del gioco</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Inserisci un colore esadecimale a sei cifre (RRGGBB o #RRGGBB) e premi Invio o fai clic altrove per applicarlo.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Rimuovi questo colore dalla tavolozza</value></data>

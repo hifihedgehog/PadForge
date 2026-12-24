@@ -36,6 +36,23 @@ namespace PadForge.Common.Input
         [DllImport("kernel32.dll")]
         private static extern uint WaitForSingleObject(IntPtr handle, uint milliseconds);
 
+        private const int ProcessBasicInformation = 0;
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct PROCESS_BASIC_INFORMATION
+        {
+            public uint ExitStatus;
+            public IntPtr PebBaseAddress;
+            public UIntPtr AffinityMask;
+            public int BasePriority;
+            public UIntPtr UniqueProcessId;
+            public UIntPtr InheritedFromUniqueProcessId;
+        }
+
+        [DllImport("ntdll.dll")]
+        private static extern int NtQueryInformationProcess(IntPtr process, int informationClass,
+            ref PROCESS_BASIC_INFORMATION information, int length, out int returnLength);
+
         /// <summary>The full path of the process's image, or null when the
         /// process is gone or answers no limited query.</summary>
         public static string PathOf(uint processId)
@@ -91,6 +108,19 @@ namespace PadForge.Common.Input
         internal static bool StillRuns(IntPtr handle) => WaitForSingleObject(handle, 0) == WAIT_TIMEOUT;
 
         internal static void Close(IntPtr handle) => CloseHandle(handle);
+
+        /// <summary>The id of the process that started the one a handle
+        /// names, or 0 when Windows does not say. Windows keeps that id after
+        /// the process is gone, and another process may have it by
+        /// then.</summary>
+        internal static uint StartedBy(IntPtr handle)
+        {
+            var info = new PROCESS_BASIC_INFORMATION();
+            return NtQueryInformationProcess(handle, ProcessBasicInformation, ref info,
+                    Marshal.SizeOf<PROCESS_BASIC_INFORMATION>(), out _) == 0
+                ? unchecked((uint)info.InheritedFromUniqueProcessId.ToUInt64())
+                : 0;
+        }
 
         /// <summary>The image name without its extension, as
         /// <c>Process.ProcessName</c> gives it, or null.</summary>

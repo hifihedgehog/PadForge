@@ -1195,6 +1195,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>ba carte mère mpe ba carte graphique</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ba tapis ya souris, ba casque mpe ba support ya casque</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Masano ezwaka bokonzi ntango nyonso ekomaka miinda.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Kobatela langi ya lisano</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ntango boni appareil oyo ebatelaka miinda oyo lisano etiaki, etangami banda sortie ya nsuka ya lisano, ya lolenge nyonso, ata vibration. Na nsima langi ya mosakani ezongaka. “Tii lisano ekangami” ebatelaka yango tii programme ya lisano esili. Soki PadForge eyebi te programme yango ezali nini, ebatelaka miinda yango na boumeli ya sekonde 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Tii lisano ekangami</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Koma langi hex ya ba chiffre 6 (RRGGBB to #RRGGBB) mpe fina Enter to fina esika mosusu mpo na kotia yango.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Longola langi oyo na palette</value></data>

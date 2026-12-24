@@ -2124,6 +2124,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>मदरबोर्ड और ग्राफ़िक्स कार्ड</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>माउसपैड, हेडसेट और हेडसेट स्टैंड</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>गेम जब भी लाइटिंग लिखते हैं तब नियंत्रण ले लेते हैं।</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>गेम का रंग बनाए रखें</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>यह डिवाइस गेम की सेट की हुई लाइटिंग कितनी देर तक बनाए रखता है, यह समय गेम के किसी भी तरह के आख़िरी आउटपुट से गिना जाता है, रंबल भी इसमें शामिल है। उसके बाद प्लेयर रंग लौट आता है। “गेम बंद होने तक” इसे गेम का प्रोग्राम ख़त्म होने तक बनाए रखता है। अगर PadForge यह पता नहीं कर पाता कि वह कौन सा प्रोग्राम है, तो वह इसे 15 सेकंड तक बनाए रखता है।</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>गेम बंद होने तक</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>हेक्स</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>छह अंकों का हेक्स रंग (RRGGBB या #RRGGBB) डालें और लागू करने के लिए Enter दबाएँ या कहीं और क्लिक करें।</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>यह रंग पैलेट से निकालें</value></data>

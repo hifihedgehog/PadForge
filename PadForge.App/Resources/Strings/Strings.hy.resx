@@ -1995,6 +1995,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>մայրական տախտակներ և գրաֆիկական քարտեր</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>մկնիկի պադեր, ականջակալներ և ականջակալների տակդիրներ</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Խաղերը վերցնում են վերահսկողությունը, երբ գրում են լուսավորություն։</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Պահել խաղի գույնը</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Որքան ժամանակ է այս սարքը պահում խաղի սահմանած լուսավորությունը՝ հաշված խաղի ցանկացած տեսակի վերջին ելքից, ներառյալ թրթռումը։ Այնուհետև վերադառնում է խաղացողի գույնը։ «Մինչև խաղի փակվելը» ընտրությունը պահում է այն, մինչև խաղի ծրագիրն ավարտվի։ Եթե PadForge-ը չի կարողանում որոշել, թե որ ծրագիրն է դա, լուսավորությունը պահում է 15 վայրկյան։</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Մինչև խաղի փակվելը</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Մուտքագրեք վեցանիշ hex գույն (RRGGBB կամ #RRGGBB) և սեղմեք Enter կամ կտտացրեք այլ տեղ՝ կիրառելու համար։</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Հեռացնել այս գույնը գունապնակից</value></data>

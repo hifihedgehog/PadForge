@@ -4699,4 +4699,7 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Tshameka metshameko ya PC e mo founung, mo theboleteng kgotsa mo PC e nngwe.</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controller ya virtual, modumo, port</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Thibela {0}</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Boloka mmala wa motshameko</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Lobaka lo sedirisiwa se se bolokang lesedi le motshameko o le beileng ka lone, lo balwa go tloga ka output ya bofelo ya motshameko ya mofuta mongwe le mongwe, go akaretsa le rumble. Morago ga moo mmala wa motshameki o a boa. “Go fitlha motshameko o tswalwa” e boloka lesedi leo go fitlha lenaneo la motshameko le tswalwa. Fa PadForge e sa kgone go itse gore lenaneo leo ke lefe, e boloka lesedi leo metsotswana e le 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Go fitlha motshameko o tswalwa</value></data>
 </root>

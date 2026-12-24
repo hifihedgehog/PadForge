@@ -5408,4 +5408,7 @@ Na o batla hore PadForge e di tlose hona jwale? Sena se hloka tumello ya motsama
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controller ya virtual, molumo, port</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Thibela {0}</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Boloka mmala wa papadi</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Nako eo sesebediswa sena se bolokang mabone ao papadi e a behileng, e balwang ho tloha ho output ya ho qetela ya papadi ya mofuta ofe kapa ofe, ho kenyeletswa ho thothomela. Kamora moo mmala wa sebapadi o a kgutla. “Ho fihlela papadi e kwalwa” e a boloka ho fihlela lenaneo la papadi le fela. Haeba PadForge e sa tsebe hore lenaneo leo ke lefe, e boloka mabone ao ka metsotswana e 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Ho fihlela papadi e kwalwa</value></data>
 </root>

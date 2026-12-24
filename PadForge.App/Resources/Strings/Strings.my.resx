@@ -1995,6 +1995,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>မားသားဘုတ်များနှင့် ဂရပ်ဖစ်ကတ်များ</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>မောက်စ်ပက်များ၊ နားကြပ်များနှင့် နားကြပ် စင်များ</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ဂိမ်းများက မီးအလင်း ရေးသည့်အခါတိုင်း ထိန်းချုပ်ယူသည်။</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>ဂိမ်း၏ အရောင်ကို ဆက်ထားရန်</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ဂိမ်းက သတ်မှတ်ခဲ့သော မီးအလင်းကို ဤစက်ပစ္စည်းက ဆက်ထားမည့် ကြာချိန်။ တုန်ခါမှု အပါအဝင် ဂိမ်း၏ နောက်ဆုံး အထွက် မည်သည့်အမျိုးအစားမဆိုမှ စတင် ရေတွက်သည်။ ထို့နောက် ကစားသူ အရောင် ပြန်လာသည်။ “ဂိမ်း ပိတ်သည်အထိ” သည် ဂိမ်း၏ ပရိုဂရမ် ပြီးဆုံးသည်အထိ မီးအလင်းကို ဆက်ထားသည်။ PadForge က ထိုပရိုဂရမ်သည် မည်သည့် ပရိုဂရမ် ဖြစ်ကြောင်း မသိနိုင်လျှင် မီးအလင်းကို 15 စက္ကန့်ကြာ ဆက်ထားသည်။</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>ဂိမ်း ပိတ်သည်အထိ</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ဂဏန်းခြောက်လုံး hex အရောင် (RRGGBB သို့မဟုတ် #RRGGBB) ကို ထည့်ပြီး အသုံးချရန် Enter နှိပ်ပါ သို့မဟုတ် အခြားနေရာကို နှိပ်ပါ။</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>ဤအရောင်ကို အရောင်အစုမှ ဖယ်ရှားရန်</value></data>

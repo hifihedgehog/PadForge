@@ -1992,6 +1992,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>مادەربۆرد و کارتی گرافیک</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ماوسپاد، هێدسێت و وەستانگەی هێدسێت</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>یارییەکان هەر کاتێک ڕووناککردنەوە بنووسن دەستی پێدەگرن.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>هێشتنەوەی ڕەنگی یارییەکە</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ئەم ئامێرە چەند ئەو ڕووناککردنەوەیە دەهێڵێتەوە کە یارییەک دایناوە، لە دوایین دەرچووی یارییەکەوە دەژمێردرێت لە هەر جۆرێک بێت، لەرزینیش لەناویدا. پاشان ڕەنگی یاریزان دەگەڕێتەوە. «تا داخستنی یارییەکە» دەیهێڵێتەوە تا بەرنامەی یارییەکە کۆتایی دێت. ئەگەر PadForge نەتوانێت بزانێت ئەو بەرنامەیە کامەیە، ڕووناککردنەوەکە بۆ 15 چرکە دەهێڵێتەوە.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>تا داخستنی یارییەکە</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>هێکس</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ڕەنگێکی hex ی شەش ژمارەیی بنووسە (RRGGBB یان #RRGGBB) و Enter دابگرە یان لە دەرەوە کلیک بکە بۆ جێبەجێکردن.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>ئەم ڕەنگە لە پالێتەکە لاببە</value></data>

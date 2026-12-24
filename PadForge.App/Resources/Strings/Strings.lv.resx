@@ -2124,6 +2124,9 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>mātesplates un videokartes</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>peles paliktņus, austiņas un austiņu statīvus</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Spēles pārņem vadību ikreiz, kad tās raksta apgaismojumu.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Paturēt spēles krāsu</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Cik ilgi šī ierīce patur spēles iestatīto apgaismojumu, skaitot no jebkāda veida pēdējās spēles izvades, ieskaitot vibrāciju. Pēc tam atgriežas spēlētāja krāsa. „Līdz spēles aizvēršanai” patur apgaismojumu, līdz spēles programma beidz darbu. Ja PadForge nevar noteikt, kura programma tā ir, apgaismojums tiek paturēts 15 sekundes.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Līdz spēles aizvēršanai</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Ievadiet sešciparu heksadecimālu krāsu (RRGGBB vai #RRGGBB) un nospiediet Enter vai noklikšķiniet citur, lai to lietotu.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Noņemt šo krāsu no paletes</value></data>

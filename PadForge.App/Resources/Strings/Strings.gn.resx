@@ -3607,4 +3607,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ko red ndaikatúi ojapo joaju directo (ojogua peteĩ punto de acceso móvil térã NAT operador mba'évape). Upérõ joaju ohasa peteĩ relay rupive, ha upéva ombotapykue. Peteĩ VPN ha'eháicha ZeroTier, térã banda ancha ógape, ikatu ojoko upéva.</value></data>
   <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows nomoñepyrũi jey Bluetooth, upévare ñembojoaju ndopái gueteri. Emboty umi ambue programa oipurúva Bluetooth, upéi eikutu jey Emparejar.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Mbotove {0}</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Eñongatu ñembosarái sa'y</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Mboy tiempopa ko mba'e'oka oñongatu tesape peteĩ ñembosarái omoĩva'ekue. Ojepapa ñembosarái ñesẽ paha guive, taha'e ha'éva, vibración avei. Upéi jugador sa'y ou jey. “Ñembosarái oñemboty peve” oñongatu tesape ñembosarái programa opa peve. PadForge ndoikuaáiramo mba'e programa-pa upéva, oñongatu tesape 15 segundo aja.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Ñembosarái oñemboty peve</value></data>
 </root>

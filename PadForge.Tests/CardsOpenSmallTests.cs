@@ -370,14 +370,59 @@ namespace PadForge.Tests
             var reactive = Row("DeviceConfig.InputReactiveMode");
             Assert.Contains(mode, reactive.ElementsBeforeSelf());
             // What Input Reactive opens follows its row and shows by its
-            // own state, and the card ends on the line its board writes at
-            // its foot.
+            // own state, then comes how long a game's color stays (#629), and
+            // the card ends on the line its board writes at its foot.
             var after = reactive.ElementsAfterSelf().ToList();
-            Assert.Equal(4, after.Count);
+            Assert.Equal(5, after.Count);
             Assert.Contains("DeviceConfig.IsInputReactiveActive", (string)after[0].Attribute("Visibility"));
             Assert.Contains("DeviceConfig.ShowPaletteForOverlay", (string)after[1].Attribute("Visibility"));
             Assert.Contains("DeviceConfig.IsInputReactiveFixed", (string)after[2].Attribute("Visibility"));
-            Assert.Equal("LightbarGamesLine", Name(after[3]));
+            Assert.Equal("GameColorHoldHost", Name(after[3]));
+            Assert.Equal("LightbarGamesLine", Name(after[4]));
+        }
+
+        /// <summary>Keep the Game's Color (#629): a row over the card's foot
+        /// line, under that line's own condition, since a game's color stays
+        /// nowhere else. Its host shows it only for a device a game's color
+        /// reaches. The list is one for every page, a screen reader reads the
+        /// lengths as they are drawn, and the reset puts the setting
+        /// back.</summary>
+        [Fact]
+        public void KeepTheGamesColor_ShowsWhereAGamesColorStays()
+        {
+            var page = Page();
+            static string[] Conditions(XElement of) => Assert.Single(of.Descendants(), e => e.Name.LocalName == "MultiDataTrigger")
+                .Descendants().Where(e => e.Name.LocalName == "Condition")
+                .Select(c => (string)c.Attribute("Binding") + "=" + (string)c.Attribute("Value")).ToArray();
+
+            var host = page.Descendants().Single(e => Name(e) == "GameColorHoldHost");
+            Assert.Equal("Collapsed", (string)host.Attribute("Visibility"));
+            var line = page.Descendants().Single(e => Name(e) == "LightbarGamesLine");
+            Assert.Same(line, host.ElementsAfterSelf().First());
+            var row = Assert.Single(host.Elements());
+            Assert.Equal("SettingRow", row.Name.LocalName);
+            var style = Assert.Single(Assert.Single(row.Elements(), e => e.Name.LocalName == "SettingRow.Style").Elements());
+            Assert.Equal("Collapsed", (string)style.Elements().Single(e => e.Name.LocalName == "Setter").Attribute("Value"));
+            Assert.Equal(Conditions(line), Conditions(row));
+
+            var parts = row.Elements().Where(e => e.Name.LocalName != "SettingRow.Style").ToList();
+            Assert.Equal(new[] { "TextBlock", "ComboBox", "SettingResetButton" }, parts.Select(e => e.Name.LocalName));
+            Assert.Equal("Pad_Lighting_GameColorHold", Key(parts[0], "Text"));
+            Assert.Equal("Pad_Lighting_GameColorHold_Tooltip", Key(parts[0], "ToolTip"));
+            Assert.Equal("Pad_Lighting_GameColorHold_Tooltip", Key(parts[1], "ToolTip"));
+            Assert.Equal("{x:Static vm:GameColorHoldChoice.All}", (string)parts[1].Attribute("ItemsSource"));
+            Assert.Equal("Seconds", (string)parts[1].Attribute("SelectedValuePath"));
+            Assert.Equal("Label", (string)parts[1].Attribute("DisplayMemberPath"));
+            Assert.Equal("{Binding DeviceConfig.GameColorHoldSeconds, Mode=TwoWay}", (string)parts[1].Attribute("SelectedValue"));
+            Assert.Equal("GameColorHoldBox", Id(parts[1]));
+            Assert.Equal("{Binding DeviceConfig.ResetGameColorHoldCommand}", (string)parts[2].Attribute("Command"));
+            Assert.Equal("Pad_Lighting_GameColorHold", Key(parts[2], "SettingLabel"));
+
+            // The host follows the picked device and the virtual controller.
+            string code = ExtrasPageTests.RepoText("PadForge.App", "Views", "PadPage.xaml.cs");
+            int at = code.IndexOf("GameColorHoldHost.Visibility = PadForge.Common.Input.GameColorHold.Reaches(", StringComparison.Ordinal);
+            Assert.True(at > 0, "the host's rule");
+            Assert.Contains("isSonyPad, hasPeripheralLighting) ? Visibility.Visible : Visibility.Collapsed;", code.Substring(at, 400));
         }
 
         /// <summary>The line at the Lightbar card's foot, as its board writes

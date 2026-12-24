@@ -1994,6 +1994,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>ເມນບອດ ແລະ ກາດຈໍ</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ແຜ່ນຮອງເມົ້າ, ຫູຟັງ ແລະ ຂາຕັ້ງຫູຟັງ</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ເກມຈະຄວບຄຸມແທນທຸກຄັ້ງທີ່ມັນຂຽນແສງໄຟ.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>ຮັກສາສີຂອງເກມໄວ້</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ໄລຍະເວລາທີ່ອຸປະກອນນີ້ຮັກສາແສງໄຟທີ່ເກມຕັ້ງໄວ້, ນັບຈາກເອົາພຸດຫຼ້າສຸດຂອງເກມບໍ່ວ່າປະເພດໃດ ລວມທັງການສັ່ນ. ຫຼັງຈາກນັ້ນສີຜູ້ຫຼິ້ນຈະກັບມາ. “ຈົນກວ່າເກມຈະປິດ” ຮັກສາແສງໄຟໄວ້ຈົນກວ່າໂປຣແກຣມຂອງເກມຈະສິ້ນສຸດ. ຖ້າ PadForge ບໍ່ສາມາດຮູ້ໄດ້ວ່າໂປຣແກຣມນັ້ນແມ່ນໂປຣແກຣມໃດ, ແສງໄຟຈະຖືກຮັກສາໄວ້ 15 ວິນາທີ.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>ຈົນກວ່າເກມຈະປິດ</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ປ້ອນລະຫັດສີ HEX ຫົກຫຼັກ (RRGGBB ຫຼື #RRGGBB) ແລ້ວກົດ Enter ຫຼື ຄລິກບ່ອນອື່ນເພື່ອນຳໃຊ້.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>ລຶບສີນີ້ອອກຈາກຈານສີ</value></data>

@@ -879,6 +879,9 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>cov headset, mousepad, thiab speaker</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>cov headset</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Cov game txeeb thaum twg lawv sau teeb.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Khaws game cov xim</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Lub khoom siv no khaws cov teeb uas game teeb tsa ntev npaum li cas, suav txij qhov output kawg ntawm game, txawm yog hom twg los xij, suav nrog kev co. Tom qab ntawd cov xim ntawm tus ua si rov qab los. “Txog thaum kaw game” khaws cov teeb mus txog thaum game lub program xaus. Yog PadForge paub tsis tau tias qhov ntawd yog lub program twg, nws khaws cov teeb li 15 vib nas this.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Txog thaum kaw game</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Ntaus ib qho xim hex 6 tus lej (RRGGBB los sis #RRGGBB) thiab nias Enter los sis nias lwm qhov kom siv.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Tshem xim no tawm ntawm palette</value></data>

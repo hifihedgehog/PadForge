@@ -2125,6 +2125,9 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>motherboards and graphics cards</value><comment>Examples that end the route line of the MSI Mystic Light row, the same use as Pad_Lighting_VendorRowExamples_Aura.</comment></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mousepads, headsets, and headset stands</value><comment>Examples that end the route line of the Corsair iCUE row, the same use as Pad_Lighting_VendorRowExamples_Aura. Lowercase and plural, a list as it reads in the middle of a sentence.</comment></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Games take over whenever they write lighting.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Keep the Game’s Color</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>How long this device keeps the lighting a game set, counted from the game’s last output of any kind, rumble included. Then the player color returns. “Until the Game Closes” keeps it until the game’s program ends. If PadForge cannot tell which program that is, it keeps it for 15 seconds.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Until the Game Closes</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Enter a six-digit hex color (RRGGBB or #RRGGBB) and press Enter or click away to apply.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Remove this color from the palette</value></data>

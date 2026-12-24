@@ -22747,6 +22747,11 @@ namespace PadForge.Services
                 // the profile before mapped stayed held in the next one, and
                 // this one's reached Windows, until something else was saved.
                 ApplyAutomaticDeviceHiding();
+
+                // A shorter Keep the Game's Color may be over already (#629),
+                // and the settings of a device the page does not show ask for
+                // no pass.
+                UserEffectsDispatcher.RequestFullRefreshAll();
             }
         }
 

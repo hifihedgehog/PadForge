@@ -27,11 +27,7 @@ namespace PadForge.Common.Input.Peripherals
                 Unpack(freshGame.Value, out r, out g, out b);
                 return;
             }
-            bool unconfigured = cfg == null
-                || (cfg.ComputeMacroOverrideIntensity() <= 0f
-                    && cfg.LightbarMode == LightbarMode.PlayerNumber
-                    && cfg.InputReactiveMode == InputReactiveMode.Off);
-            if (unconfigured && lastGame.HasValue)
+            if (lastGame.HasValue && Ds4EffectSynthesizer.IsUnconfigured(cfg))
             {
                 Unpack(lastGame.Value, out r, out g, out b);
                 return;

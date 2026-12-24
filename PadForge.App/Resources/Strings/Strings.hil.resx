@@ -1078,6 +1078,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>mga motherboard kag graphics card</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mga mousepad, headset, kag headset stand</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Ang mga game ang nagakontrol kon nagasulat sila sang suga.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Huptan ang kolor sang game</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kon ano kadugay ginahuptan sini nga device ang suga nga gin-set sang game, nga ginaisip halin sa katapusan nga output sang game sang bisan ano nga klase, lakip ang rumble. Dayon magabalik ang kolor sang player. Ang “Tubtob magsira ang game” nagahupot sini tubtob matapos ang programa sang game. Kon indi mahibaluan sang PadForge kon ano ini nga programa, ginahuptan sini ang suga sa sulod sang 15 segundo.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Tubtob magsira ang game</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Isulat ang anom ka digit nga hex nga kolor (RRGGBB ukon #RRGGBB) kag pinduta ang Enter ukon mag-click sa iban nga lugar agud i-apply.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Kuhaa ini nga kolor sa palette</value></data>

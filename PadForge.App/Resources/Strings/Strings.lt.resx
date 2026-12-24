@@ -1984,6 +1984,9 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>pagrindinės plokštės ir vaizdo plokštės</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>pelės kilimėliai, ausinės ir ausinių stovai</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Žaidimai perima valdymą, kai tik nustato apšvietimą.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Išlaikyti žaidimo spalvą</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kiek laiko šis įrenginys išlaiko žaidimo nustatytą apšvietimą, skaičiuojant nuo paskutinės bet kokios žaidimo išvesties, įskaitant vibraciją. Tada grįžta žaidėjo spalva. „Kol žaidimas bus uždarytas“ išlaiko apšvietimą, kol baigia veikti žaidimo programa. Jei PadForge negali nustatyti, kuri tai programa, apšvietimas išlaikomas 15 sekundžių.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kol žaidimas bus uždarytas</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Įveskite šešiaženklį šešioliktainį spalvos kodą (RRGGBB arba #RRGGBB) ir paspauskite Enter arba spustelėkite kitur, kad pritaikytumėte.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Pašalinti šią spalvą iš paletės</value></data>

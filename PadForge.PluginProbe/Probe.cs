@@ -20,6 +20,8 @@ namespace PadForge.PluginProbe
     /// <c>linger &lt;ms&gt;</c> leaves a child that holds its output open
     /// for that long and ends at once (<see cref="Linger"/>), and
     /// <c>sleep &lt;ms&gt;</c> is that child.
+    /// <c>launch &lt;ms&gt;</c> is a launcher that stays open beside the
+    /// program it started (<see cref="Launch"/>).
     /// <c>startup &lt;file&gt;</c> writes the flags it was started with
     /// (<see cref="Startup"/>).
     /// <c>ask &lt;pipe&gt; &lt;line&gt;</c> sends one line to a pipe of a
@@ -36,6 +38,7 @@ namespace PadForge.PluginProbe
             if (args.Length > 0 && args[0] == "kit") return PadForgePluginKit.Program.Main();
             if (args.Length > 1 && args[0] == "serve") return Serve(args[1]);
             if (args.Length > 1 && args[0] == "linger" && int.TryParse(args[1], out int lingerMs)) return Linger(lingerMs);
+            if (args.Length > 1 && args[0] == "launch" && int.TryParse(args[1], out int launchMs)) return Launch(launchMs);
             if (args.Length > 1 && args[0] == "sleep" && int.TryParse(args[1], out int sleepMs))
             {
                 Thread.Sleep(sleepMs);
@@ -184,12 +187,31 @@ namespace PadForge.PluginProbe
         /// </summary>
         private static int Linger(int ms)
         {
+            using var child = StartSleeper(ms);
+            Console.WriteLine("left a child");
+            return 0;
+        }
+
+        /// <summary>
+        /// A launcher: it starts itself again to sleep for
+        /// <paramref name="ms"/> milliseconds, the way it starts a game,
+        /// writes the id of that process, and sleeps as long itself.
+        /// </summary>
+        private static int Launch(int ms)
+        {
+            using var game = StartSleeper(ms);
+            Console.WriteLine(game.Id.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            Console.Out.Flush();
+            Thread.Sleep(ms);
+            return 0;
+        }
+
+        private static System.Diagnostics.Process StartSleeper(int ms)
+        {
             var psi = new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = false };
             psi.ArgumentList.Add("sleep");
             psi.ArgumentList.Add(ms.ToString(System.Globalization.CultureInfo.InvariantCulture));
-            using var child = System.Diagnostics.Process.Start(psi);
-            Console.WriteLine("left a child");
-            return 0;
+            return System.Diagnostics.Process.Start(psi)!;
         }
 
         private static void Write(Stream stream, string text)

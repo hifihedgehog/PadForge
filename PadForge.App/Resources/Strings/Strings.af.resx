@@ -1994,6 +1994,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>moederborde en grafiese kaarte</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>muismatte, headsets en headsetstaanders</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Speletjies neem oor wanneer hulle beligting skryf.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Behou die speletjie se kleur</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hoe lank hierdie toestel die beligting behou wat ’n speletjie gestel het, gereken vanaf die speletjie se laaste uitset van enige soort, vibrasie ingesluit. Daarna keer die spelerkleur terug. “Totdat die speletjie toemaak” behou dit totdat die speletjie se program eindig. As PadForge nie kan uitmaak watter program dit is nie, word die beligting 15 sekondes lank behou.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Totdat die speletjie toemaak</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Voer 'n sessyfer-hex-kleur in (RRGGBB of #RRGGBB) en druk Enter of klik weg om toe te pas.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Verwyder hierdie kleur uit die palet</value></data>

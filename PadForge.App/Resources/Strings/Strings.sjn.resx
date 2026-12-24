@@ -2125,6 +2125,9 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>talan carf nediad a carf em</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>plad nigol, thôl a tâl thôl</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Telias ortha ir teitha celias.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Hebo crui i delias</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Lû i heb i garf hen i gelias sestannen o i delias, nediannen o i etholad vedui în, pân nos, eithro pothad. Ab hen, crui pen telias dandol. “Naden i delias hol” heb i gelias naden i curu i delias posta. Pi PadForge ú cen man i curu i delias, heb i gelias an 15 s.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Naden i delias hol</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Noth crui</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Teitho crui o eneg noth (RRGGBB egor #RRGGBB), a nisto Enter egor aphado egel na anno.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Haedo i crui hen o i chrui pân</value></data>

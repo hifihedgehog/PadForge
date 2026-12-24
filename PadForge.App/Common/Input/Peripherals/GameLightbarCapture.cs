@@ -26,93 +26,167 @@ namespace PadForge.Common.Input.Peripherals
         /// before any write.</summary>
         private long _lightbar;
 
-        /// <summary>The tick of the last trusted frame of any kind.</summary>
-        private long _frameTick;
+        /// <summary>The game's silence since that write, over its trusted
+        /// frames of any kind, and the same for the player lights it set,
+        /// which a DualSense shows as long.</summary>
+        private GameQuiet _quiet;
+        private GameQuiet _playerQuiet;
 
-        /// <summary>The phase the watcher last reported. Written by the
-        /// watcher and read by ArmWatch, each under s_watchLock.</summary>
-        internal GameLightbarPhase ReportedPhase;
+        /// <summary>The holds of the slot's devices (#629), a set of
+        /// <see cref="GameColorHold"/>.</summary>
+        private int _holds = GameColorHold.DefaultSet;
 
-        /// <summary>A trusted frame carrying a lightbar write. True when
-        /// what a device shows changes: a new color, or a write after the
-        /// grace window had closed.</summary>
+        /// <summary>Which program the game is, for a hold past the
+        /// default.</summary>
+        private readonly GameProgramWatch _program = new(GameLightbarCapture.ArmWatch);
+
+        /// <summary>What the watcher last reported. Written by the watcher
+        /// and read by ArmWatch, each under s_watchLock.</summary>
+        internal GameLightState Reported;
+
+        /// <summary>Whether the game is known and still runs.</summary>
+        internal bool GameRuns => _program.Runs;
+
+        /// <summary>A trusted frame of any kind, before the color it may
+        /// carry goes to <see cref="Capture"/>. The game is still there, so
+        /// what it set earlier keeps its claim. A claim that a silence ended
+        /// stays ended, so a second game that never writes the bar does not
+        /// bring back the first game's color, and a frame of a program that
+        /// is not the game renews nothing (#629). Another game's first light
+        /// ends what the closed one left.</summary>
+        public GameFrame NoteFrame(long now, bool setsColor = false, bool setsPlayerLights = false)
+        {
+            bool ran = GameRuns;
+            int holds = Volatile.Read(ref _holds);
+            var whose = GameColorHold.OutlastsDefault(holds)
+                ? _program.NoteOutput(now, setsColor || setsPlayerLights)
+                : GameOutput.TheGame;
+            if (whose == GameOutput.AnotherGame) Clear();
+            else if (whose == GameOutput.TheGame)
+            {
+                _quiet.Output(now, ran);
+                _playerQuiet.Output(now, ran);
+            }
+            if (setsPlayerLights)
+            {
+                bool starts = GameColorHold.AnyOver(holds, _playerQuiet, now, GameRuns);
+                _playerQuiet.Wrote(now);
+                if (starts) GameLightbarCapture.ArmWatch();
+            }
+            return new GameFrame(whose, ran, now);
+        }
+
+        /// <summary>A trusted frame's lightbar write. True when what a device
+        /// shows changes: a new color, a write after the grace window had
+        /// closed, or one after a silence that ended a device's
+        /// hold.</summary>
         public bool Capture(byte r, byte g, byte b, long now)
         {
             int rgb = (r << 16) | (g << 8) | b;
+            bool starts = GameColorHold.AnyOver(Volatile.Read(ref _holds), _quiet, now, GameRuns);
+            // The silence starts over before the color is there, so no reader
+            // meets the new color with the old silence and takes it for over.
+            _quiet.Wrote(now);
             long previous = Interlocked.Exchange(ref _lightbar, Pack(now, rgb));
-            Volatile.Write(ref _frameTick, now);
             if (previous == 0) return true;
             Unpack(previous, out long tick, out int old);
-            return old != rgb || now - tick >= GameLightbarCapture.GraceMs;
+            return old != rgb || now - tick >= GameLightbarCapture.GraceMs || starts;
         }
 
-        /// <summary>A trusted frame without a lightbar write. The game is
-        /// still there, so the color it set earlier keeps its claim. A
-        /// claim that already lapsed is dropped rather than revived, so a
-        /// second game that never writes the bar does not bring back the
-        /// first game's color.</summary>
-        public void NoteFrame(long now)
-        {
-            long packed = Volatile.Read(ref _lightbar);
-            if (packed != 0 && Lapsed(packed, Volatile.Read(ref _frameTick), now))
-            {
-                Clear();
-                return;
-            }
-            Volatile.Write(ref _frameTick, now);
-        }
-
-        /// <summary>Drops the record: the slot's devices changed, or the
-        /// game went quiet past the lapse.</summary>
+        /// <summary>Drops the lights: the slot's devices changed, or another
+        /// game started.</summary>
         public void Clear()
         {
             Interlocked.Exchange(ref _lightbar, 0);
-            Volatile.Write(ref _frameTick, 0);
+            _playerQuiet.Forget();
         }
 
-        /// <summary>When the phase next changes with no new frame: the end of
-        /// the grace window while the color is fresh, the lapse while it is
-        /// held, and never with no color. A frame that comes first moves it
-        /// later, never sooner.</summary>
+        /// <summary>The controller is gone, and with it the question which
+        /// program its game is.</summary>
+        internal void Stop() => _program.Stop();
+
+        /// <summary>The slot's devices use other holds. True when they
+        /// changed. A light whose last hold is over goes first, so a longer
+        /// choice made afterward does not bring it back.</summary>
+        internal bool SetHolds(int set, long now)
+        {
+            int was = Volatile.Read(ref _holds);
+            if (was == set) return false;
+            bool runs = GameRuns;
+            long packed = Volatile.Read(ref _lightbar);
+            if (packed != 0 && GameColorHold.AllOver(was, _quiet, now, runs))
+                Interlocked.CompareExchange(ref _lightbar, 0, packed);
+            if (GameColorHold.AllOver(was, _playerQuiet, now, runs)) _playerQuiet.Forget();
+            Volatile.Write(ref _holds, set);
+            if (!GameColorHold.OutlastsDefault(set)) _program.Forget();
+            return true;
+        }
+
+        /// <summary>The watcher's own look at the program in front, for a
+        /// game that set its lights before it had a window, or behind its
+        /// launcher, and has been silent since.</summary>
+        internal void LookForGame(long now)
+        {
+            if (Looks(Volatile.Read(ref _holds), Volatile.Read(ref _lightbar), now)) _program.Look(now);
+        }
+
+        /// <summary>Whether the game is still to be found while it is silent:
+        /// for as long as its lights stand without it, and until a second of
+        /// output has shown it.</summary>
+        private bool Looks(int holds, long packed, long now)
+            => GameColorHold.OutlastsDefault(holds)
+            && ((packed != 0 && !GameColorHold.Over(GameColorHold.UntilGameCloses, _quiet, now, gameRuns: false))
+                || !GameColorHold.Over(GameColorHold.UntilGameCloses, _playerQuiet, now, gameRuns: false))
+            && _program.LooksOn;
+
+        /// <summary>When the watcher is next due with no new frame: at the
+        /// end of the grace window while the color is fresh, at the end of
+        /// the next hold, at the next look for a game not yet found, and
+        /// never with nothing held or with the game's close alone to wait
+        /// for. A frame that comes first moves it later, never
+        /// sooner.</summary>
         public long NextChangeAt(long now)
         {
+            bool runs = GameRuns;
+            int holds = Volatile.Read(ref _holds);
+            long next = GameColorHold.NextEnd(holds, _playerQuiet, now, runs);
             long packed = Volatile.Read(ref _lightbar);
-            if (packed == 0) return long.MaxValue;
-            long frameTick = Volatile.Read(ref _frameTick);
-            if (Lapsed(packed, frameTick, now)) return long.MaxValue;
+            if (Looks(holds, packed, now)) next = Math.Min(next, now + GameProgramWatch.LookMs);
+            if (packed == 0 || GameColorHold.AllOver(holds, _quiet, now, runs)) return next;
             Unpack(packed, out long tick, out _);
-            return now - tick < GameLightbarCapture.GraceMs
-                ? tick + GameLightbarCapture.GraceMs
-                : Math.Max(tick, frameTick) + GameLightbarCapture.LapseMs;
+            if (now - tick < GameLightbarCapture.GraceMs) next = Math.Min(next, tick + GameLightbarCapture.GraceMs);
+            return Math.Min(next, GameColorHold.NextEnd(holds, _quiet, now, runs));
         }
 
-        public GameLightbarPhase Phase(long now)
+        /// <summary>What the slot's devices show of the game's lights
+        /// now.</summary>
+        internal GameLightState State(long now)
         {
+            bool runs = GameRuns;
+            int holds = Volatile.Read(ref _holds);
+            int players = GameColorHold.LeftCount(holds, _playerQuiet, now, runs);
             long packed = Volatile.Read(ref _lightbar);
-            if (packed == 0) return GameLightbarPhase.None;
-            if (Lapsed(packed, Volatile.Read(ref _frameTick), now)) return GameLightbarPhase.None;
+            int colors = packed == 0 ? 0 : GameColorHold.LeftCount(holds, _quiet, now, runs);
+            if (colors == 0) return new GameLightState(GameLightbarPhase.None, 0, players);
             Unpack(packed, out long tick, out _);
-            return now - tick < GameLightbarCapture.GraceMs ? GameLightbarPhase.Fresh : GameLightbarPhase.Held;
+            return new GameLightState(
+                now - tick < GameLightbarCapture.GraceMs ? GameLightbarPhase.Fresh : GameLightbarPhase.Held,
+                colors, players);
         }
 
         /// <summary>The game's color right now, if it wrote within the grace
-        /// window, and the last color it wrote, while it is still there.
-        /// Colors are 0x00RRGGBB.</summary>
-        public void Read(long now, out int? fresh, out int? last)
+        /// window, and the last color it wrote, while a device that keeps it
+        /// for <paramref name="holdSeconds"/> still shows it. Colors are
+        /// 0x00RRGGBB.</summary>
+        public void Read(long now, int holdSeconds, out int? fresh, out int? last)
         {
             fresh = null;
             last = null;
             long packed = Volatile.Read(ref _lightbar);
-            if (packed == 0 || Lapsed(packed, Volatile.Read(ref _frameTick), now)) return;
+            if (packed == 0 || GameColorHold.Over(holdSeconds, _quiet, now, GameRuns)) return;
             Unpack(packed, out long tick, out int rgb);
             last = rgb;
             if (now - tick < GameLightbarCapture.GraceMs) fresh = rgb;
-        }
-
-        private static bool Lapsed(long packed, long frameTick, long now)
-        {
-            Unpack(packed, out long tick, out _);
-            return now - Math.Max(tick, frameTick) >= GameLightbarCapture.LapseMs;
         }
 
         private static long Pack(long tick, int rgb) => (Math.Max(tick, 1) << 24) | (long)(rgb & 0xFFFFFF);
@@ -134,24 +208,36 @@ namespace PadForge.Common.Input.Peripherals
         Held,
     }
 
+    /// <summary>What a slot's devices show of a game's lights.</summary>
+    /// <param name="Phase">The color's phase.</param>
+    /// <param name="ColorHolds">How many of the slot's holds still keep the
+    /// color.</param>
+    /// <param name="PlayerHolds">How many still keep the game's player
+    /// lights.</param>
+    internal readonly record struct GameLightState(GameLightbarPhase Phase, int ColorHolds, int PlayerHolds);
+
     /// <summary>
     /// Which virtual controller's game color each slot shows (#494), for the
     /// mice, keyboards and lighting rows assigned to it.
     ///
     /// <para>The DualSense's rules, applied per slot: a write counts as the
     /// game's for <see cref="GraceMs"/>, after which a device left at the
-    /// player-number default keeps the game's last color, and fifteen
-    /// seconds without any valid frame from the game ends its claim
-    /// (<see cref="LapseMs"/>, the dispatcher's <c>ExternalClaimLapseMs</c>).</para>
+    /// player-number default keeps the game's last color for as long as its
+    /// Keep the Game's Color choice says (#629), counted over the silence
+    /// between the game's valid frames. The default is
+    /// <see cref="LapseMs"/>.</para>
     ///
     /// <para>A dispatcher computes colors only when it runs, and a slot whose
     /// devices are not animated may not run again for a long time. So a new
-    /// color, the end of the grace window and the lapse each ask that slot's
-    /// dispatcher for a pass (<see cref="UserEffectsDispatcher.RequestPeripheralRefresh"/>):
-    /// the color on the output reader thread, the two timeouts from a
-    /// watcher that looks when a phase is due to change and sleeps while no
-    /// slot holds a game color. It looked every 250 ms while any controller
-    /// was registered, a game or not.</para>
+    /// color asks that slot's dispatcher for a pass over them
+    /// (<see cref="UserEffectsDispatcher.RequestPeripheralRefresh"/>) on the
+    /// output reader thread. The end of the grace window and the end of each
+    /// hold ask for the slot's Sony pads too
+    /// (<see cref="UserEffectsDispatcher.RequestFullRefresh"/>), whose player
+    /// color comes back by itself then, from a watcher that looks when one is
+    /// due and sleeps while no slot holds a game's light. The watcher looked
+    /// every 250 ms while any controller was registered, a game or
+    /// not.</para>
     /// </summary>
     internal static class GameLightbarCapture
     {
@@ -159,9 +245,9 @@ namespace PadForge.Common.Input.Peripherals
         /// mirror's <c>ExternalSubsystemGraceMs</c>.</summary>
         internal const long GraceMs = 1500;
 
-        /// <summary>How long a slot can go without a valid frame before the
-        /// game is treated as gone.</summary>
-        internal const long LapseMs = 15_000;
+        /// <summary>How long a color nobody chose a length for outlasts the
+        /// game's last valid frame.</summary>
+        internal const long LapseMs = GameColorHold.DefaultSeconds * 1000L;
 
         private static int s_looks;
 
@@ -198,13 +284,14 @@ namespace PadForge.Common.Input.Peripherals
             }
         }
 
-        /// <summary>A controller went away: every slot it still fed lets it
-        /// go.</summary>
+        /// <summary>A controller went away for good: every slot it still fed
+        /// lets it go.</summary>
         public static void WithdrawEverywhere(GameLightbar source)
         {
             if (source == null) return;
             for (int pad = 0; pad < s_bySlot.Length; pad++)
                 if (Volatile.Read(ref s_bySlot[pad]) == source) Withdraw(pad, source);
+            source.Stop();
         }
 
         /// <summary>The slot's devices changed, so the next color is a fresh
@@ -216,13 +303,29 @@ namespace PadForge.Common.Input.Peripherals
             ArmWatch();
         }
 
-        public static void Read(int padIndex, long nowMs, out int? fresh, out int? last)
+        /// <summary>The slot's game color for a device that keeps it for
+        /// <paramref name="holdSeconds"/>.</summary>
+        public static void Read(int padIndex, long nowMs, int holdSeconds, out int? fresh, out int? last)
         {
             fresh = null;
             last = null;
             if ((uint)padIndex >= (uint)s_bySlot.Length) return;
-            Volatile.Read(ref s_bySlot[padIndex])?.Read(nowMs, out fresh, out last);
+            Volatile.Read(ref s_bySlot[padIndex])?.Read(nowMs, holdSeconds, out fresh, out last);
         }
+
+        /// <summary>The holds the slot's devices use, from the pass that read
+        /// their settings. The controller keeps them when it moves to another
+        /// slot, whose first pass tells it the ones there.</summary>
+        internal static void SetHolds(int padIndex, int set)
+        {
+            if ((uint)padIndex >= (uint)s_bySlot.Length) return;
+            var source = Volatile.Read(ref s_bySlot[padIndex]);
+            if (source != null && source.SetHolds(set, Environment.TickCount64)) ArmWatch();
+        }
+
+        /// <summary>Whether the slot's game is known and still runs.</summary>
+        internal static bool GameRuns(int padIndex)
+            => (uint)padIndex < (uint)s_bySlot.Length && Volatile.Read(ref s_bySlot[padIndex])?.GameRuns == true;
 
         /// <summary>A new game color on this slot. Called from the output
         /// reader thread, which only queues the dispatcher's pass.</summary>
@@ -232,10 +335,10 @@ namespace PadForge.Common.Input.Peripherals
             ArmWatch();
         }
 
-        /// <summary>How long until the watcher must look: at once while a
-        /// slot's phase differs from the one last reported, else at the
-        /// soonest phase change any slot's color is due, and never while no
-        /// slot holds a game color.</summary>
+        /// <summary>How long until the watcher must look: at once while what
+        /// a slot shows differs from what was last reported, else at the
+        /// soonest change any slot's lights are due, and never while no slot
+        /// holds a game's light.</summary>
         internal static int NextWatchMs(long now)
         {
             long next = long.MaxValue;
@@ -243,15 +346,16 @@ namespace PadForge.Common.Input.Peripherals
             {
                 var source = Volatile.Read(ref s_bySlot[pad]);
                 if (source == null) continue;
-                if (source.Phase(now) != source.ReportedPhase) return 1;
+                if (source.State(now) != source.Reported) return 1;
                 next = Math.Min(next, source.NextChangeAt(now));
             }
             return next == long.MaxValue ? Timeout.Infinite : (int)Math.Clamp(next - now, 1, int.MaxValue);
         }
 
         /// <summary>Arms the watcher's one tick for <see cref="NextWatchMs"/>,
-        /// under the lock, so the last arm reads the newest colors.</summary>
-        private static void ArmWatch()
+        /// under the lock, so the last arm reads the newest colors. A game's
+        /// close arms it too, on the thread pool.</summary>
+        internal static void ArmWatch()
         {
             lock (s_watchLock)
             {
@@ -268,14 +372,14 @@ namespace PadForge.Common.Input.Peripherals
 
         private static void Watch()
         {
-            // Timer callbacks overlap when one runs long. The phases each
-            // controller last reported belong to one pass at a time.
+            // Timer callbacks overlap when one runs long. What each
+            // controller last reported belongs to one pass at a time.
             if (Interlocked.Exchange(ref s_watchBusy, 1) != 0) return;
             Interlocked.Increment(ref s_looks);
             try
             {
                 long now = Environment.TickCount64;
-                // The phases are written under the lock ArmWatch reads them
+                // The reports are written under the lock ArmWatch reads them
                 // under, and the refreshes go out after it is let go. A bit
                 // per slot, InputManager.MaxPads of them.
                 int refresh = 0;
@@ -285,20 +389,24 @@ namespace PadForge.Common.Input.Peripherals
                     {
                         var source = Volatile.Read(ref s_bySlot[pad]);
                         if (source == null) continue;
-                        var phase = source.Phase(now);
-                        if (phase == source.ReportedPhase) continue;
-                        // A lapsed record is left to the reader thread.
-                        // NoteFrame clears it before a later frame could
-                        // revive it, and Phase and Read already treat it as
-                        // gone. A clear from here could erase a color the
-                        // game wrote between this read and the clear.
-                        source.ReportedPhase = phase;
-                        // Fresh is reported by the capture itself.
-                        if (phase != GameLightbarPhase.Fresh) refresh |= 1 << pad;
+                        source.LookForGame(now);
+                        var state = source.State(now);
+                        var was = source.Reported;
+                        if (state == was) continue;
+                        // A color that is over stays where it is. The silence
+                        // that ended it is remembered, so no later frame
+                        // revives it, and a clear from here could erase one
+                        // the game wrote between this read and the clear.
+                        source.Reported = state;
+                        // A fresh color is reported by the capture itself.
+                        if ((state.Phase != was.Phase && state.Phase != GameLightbarPhase.Fresh)
+                            || state.ColorHolds < was.ColorHolds
+                            || state.PlayerHolds < was.PlayerHolds)
+                            refresh |= 1 << pad;
                     }
                 }
                 for (int pad = 0; pad < s_bySlot.Length; pad++)
-                    if ((refresh & (1 << pad)) != 0) UserEffectsDispatcher.RequestPeripheralRefresh(pad);
+                    if ((refresh & (1 << pad)) != 0) UserEffectsDispatcher.RequestFullRefresh(pad);
             }
             catch
             {
@@ -314,7 +422,7 @@ namespace PadForge.Common.Input.Peripherals
         /// <summary>Test seam: forgets every slot and stops the watcher.</summary>
         internal static void ResetForTest()
         {
-            for (int i = 0; i < s_bySlot.Length; i++) Volatile.Write(ref s_bySlot[i], null);
+            for (int i = 0; i < s_bySlot.Length; i++) Interlocked.Exchange(ref s_bySlot[i], null)?.Stop();
             lock (s_watchLock)
             {
                 s_watch?.Dispose();

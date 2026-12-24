@@ -1055,6 +1055,9 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>headset, tapy totozy, ary tady Chroma Link</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>headset, tapy totozy, ary fanamafisam-peo</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Ny lalao no mifehy isaky ny manoratra jiro izy.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Tazony ny lokon'ny lalao</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ny faharetan'ny fitazonan'ity fitaovana ity ny jiro napetraky ny lalao, isaina manomboka amin'ny zavatra farany nalefan'ny lalao na inona na inona karazany, anisan'izany ny vibration. Miverina ny lokon'ny mpilalao avy eo. Ny “Mandra-pikaton'ny lalao” dia mitazona azy mandra-pijanon'ny programan'ny lalao. Raha tsy fantatry ny PadForge hoe iza io programa io, dia tazoniny mandritra ny 15 segondra ny jiro.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Mandra-pikaton'ny lalao</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Ampidiro loko hex misy isa enina (RRGGBB na #RRGGBB) ary tsindrio Enter na tsindrio any ivelany raha hampihatra azy.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Esory amin'ny palette ity loko ity</value></data>

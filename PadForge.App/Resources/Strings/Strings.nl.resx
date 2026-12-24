@@ -2649,6 +2649,9 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>moederborden en videokaarten</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>muismatten, headsets en headsetstandaards</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Games nemen het over zodra ze verlichting schrijven.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Kleur van de game behouden</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hoelang dit apparaat de door een game ingestelde verlichting behoudt, gerekend vanaf de laatste uitvoer van de game, van welke soort ook, inclusief rumble. Daarna keert de spelerskleur terug. ‘Tot de game wordt gesloten’ behoudt de verlichting tot het programma van de game eindigt. Als PadForge niet kan vaststellen welk programma dat is, blijft de verlichting 15 seconden behouden.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Tot de game wordt gesloten</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Voer een zescijferige hex-kleur in (RRGGBB of #RRGGBB) en druk op Enter of klik elders om toe te passen.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Deze kleur uit het palet verwijderen</value></data>

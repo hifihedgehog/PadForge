@@ -1019,6 +1019,9 @@ namespace PadForge.Views
             var flydigiModel = PadForge.Engine.Flydigi.FlydigiApexModel.None;
             bool hasLightbar = false;
             bool lightbarIsDs4 = false;
+            // A DualSense or DualShock 4, whose light a game's color
+            // reaches (#629). The other lightbars never show one.
+            bool isSonyPad = false;
             bool hasIndicatorLeds = false;
             // Guide Button LED (#209): XInput-pathed pads (the \\.\XboxGIP
             // GIP LED lane, USB only, though Bluetooth pads share the
@@ -1157,10 +1160,11 @@ namespace PadForge.Views
                             // dispatcher's Move lane.
                             bool isPsMove = ud.ProdId == 0x03D5;
                             hasAdaptiveTriggers = isDualSense || isDualSenseEdge;
-                            hasLightbar = isDualSense || isDualSenseEdge || isDs4 || isPsMove;
+                            isSonyPad = isDualSense || isDualSenseEdge || isDs4;
+                            hasLightbar = isSonyPad || isPsMove;
                             lightbarIsDs4 = isDs4;
                             // Speaker audio: DualSense family + DS4 (all have a speaker).
-                            hasAudio = isDualSense || isDualSenseEdge || isDs4;
+                            hasAudio = isSonyPad;
                             // Indicator LEDs (player row + mic LED + brightness)
                             // are DualSense-family only. DS4 has neither.
                             hasIndicatorLeds = isDualSense || isDualSenseEdge;
@@ -1297,6 +1301,10 @@ namespace PadForge.Views
             if (LightbarModeCard != null)
                 LightbarModeCard.Visibility = (hasLightbar || hasPeripheralLighting)
                     ? Visibility.Visible : Visibility.Collapsed;
+            if (GameColorHoldHost != null)
+                GameColorHoldHost.Visibility = PadForge.Common.Input.GameColorHold.Reaches(
+                    PadForge.Common.Input.HMaestroProfileCatalog.GetProfileById((DataContext as PadViewModel)?.ProfileId),
+                    isSonyPad, hasPeripheralLighting) ? Visibility.Visible : Visibility.Collapsed;
             if (LightbarPreviewPanel != null)
                 LightbarPreviewPanel.Visibility = hasLightbar ? Visibility.Visible : Visibility.Collapsed;
             if (PeripheralLightingPanel != null)

@@ -2629,6 +2629,9 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>マザーボードとグラフィックスカード</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>マウスパッド、ヘッドセット、ヘッドセットスタンド</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ゲームがライティングを書き込むとゲームが優先されます。</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>ゲームの色を保持</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>このデバイスが、ゲームが設定したライティングを保持する時間です。振動を含め、ゲームからの何らかの出力が最後にあった時点から数えます。その後はプレイヤーカラーに戻ります。「ゲーム終了まで」では、ゲームのプログラムが終了するまで保持します。PadForge がそのプログラムを特定できない場合は、ライティングを15秒間保持します。</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>ゲーム終了まで</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>16 進数</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>6 桁の 16 進カラー (RRGGBB または #RRGGBB) を入力し、Enter キーを押すかフォーカスを外すと適用されます。</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>このカラーをパレットから削除</value></data>

@@ -2124,6 +2124,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>మదర్బోర్డులు మరియు గ్రాఫిక్స్ కార్డులు</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>మౌస్ప్యాడ్లు, హెడ్సెట్లు మరియు హెడ్సెట్ స్టాండ్లు</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>గేమ్లు లైటింగ్ రాసినప్పుడల్లా అవి స్వాధీనం చేసుకుంటాయి.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>గేమ్ రంగును ఉంచు</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>గేమ్ సెట్ చేసిన లైటింగ్‌ను ఈ పరికరం ఎంతసేపు ఉంచుతుందో. రంబుల్‌తో సహా గేమ్ పంపిన ఏ రకమైన చివరి అవుట్‌పుట్ నుండైనా ఇది లెక్కించబడుతుంది. ఆ తర్వాత ప్లేయర్ రంగు తిరిగి వస్తుంది. “గేమ్ మూసే వరకు” ఎంచుకుంటే గేమ్ ప్రోగ్రామ్ ముగిసే వరకు లైటింగ్ అలాగే ఉంటుంది. అది ఏ ప్రోగ్రామో PadForge గుర్తించలేకపోతే, లైటింగ్‌ను 15 సెకన్ల పాటు ఉంచుతుంది.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>గేమ్ మూసే వరకు</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>హెక్స్</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ఆరు అంకెల హెక్స్ రంగును (RRGGBB లేదా #RRGGBB) నమోదు చేసి, వర్తింపజేయడానికి Enter నొక్కండి లేదా వెలుపల క్లిక్ చేయండి.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>ఈ రంగును పాలెట్ నుండి తీసివేయి</value></data>

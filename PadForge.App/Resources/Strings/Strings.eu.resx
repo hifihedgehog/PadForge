@@ -1995,6 +1995,9 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>plaka nagusiak eta txartel grafikoak</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>sagu-alfonbrak, aurikularrak eta aurikular-euskarriak</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Jokoek kontrola hartzen dute argiztapena idazten duten bakoitzean.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Mantendu jokoaren kolorea</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Gailu honek joko batek ezarritako argiztapena zenbat denboraz mantentzen duen, jokoaren edozein motatako azken irteeratik zenbatuta, bibrazioa barne. Gero jokalari-kolorea itzultzen da. «Jokoa itxi arte» aukerak jokoaren programa amaitu arte mantentzen du argiztapena. PadForge-k ezin badu jakin programa hori zein den, argiztapena 15 segundoz mantentzen du.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Jokoa itxi arte</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Idatzi sei digituko kolore hamaseitar bat (RRGGBB edo #RRGGBB) eta sakatu Sartu edo egin klik kanpoan aplikatzeko.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Kendu kolore hau paletatik</value></data>

@@ -1990,6 +1990,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>материнські плати та відеокарти</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>килимки для миші, гарнітури та підставки для гарнітур</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Ігри перебирають керування щоразу, коли записують підсвічування.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Зберігати колір гри</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Скільки часу цей пристрій зберігає підсвічування, задане грою, рахуючи від останніх вихідних даних гри будь-якого виду, зокрема вібрації. Потім повертається колір гравця. «До закриття гри» зберігає його, доки програма гри не завершить роботу. Якщо PadForge не може визначити, яка це програма, підсвічування зберігається 15 секунд.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>До закриття гри</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Введіть шестизначний шістнадцятковий колір (RRGGBB або #RRGGBB) і натисніть Enter або клацніть поза полем, щоб застосувати.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Вилучити цей колір із палітри</value></data>

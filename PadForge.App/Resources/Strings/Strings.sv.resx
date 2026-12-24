@@ -2124,6 +2124,9 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>moderkort och grafikkort</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>musmattor, headset och headsetställ</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Spel tar över så fort de skriver belysning.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Behåll spelets färg</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hur länge den här enheten behåller belysningen som ett spel har ställt in, räknat från spelets senaste utdata av något slag, även vibration. Sedan återkommer spelarfärgen. ”Tills spelet stängs” behåller den tills spelets program avslutas. Om PadForge inte kan avgöra vilket program det är behåller enheten belysningen i 15 sekunder.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Tills spelet stängs</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Ange en sexsiffrig hexfärg (RRGGBB eller #RRGGBB) och tryck på Retur eller klicka utanför för att tillämpa.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Ta bort den här färgen från paletten</value></data>

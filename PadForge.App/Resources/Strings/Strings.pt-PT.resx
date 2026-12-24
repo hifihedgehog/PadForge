@@ -1995,6 +1995,9 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>placas-mãe e placas gráficas</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>tapetes de rato, headsets e suportes para headsets</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Os jogos assumem o controlo sempre que escrevem iluminação.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Manter a cor do jogo</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Durante quanto tempo este dispositivo mantém a iluminação definida por um jogo, a contar da última saída do jogo de qualquer tipo, incluindo vibração. Depois, a cor de jogador regressa. “Até o jogo ser fechado” mantém a iluminação até o programa do jogo terminar. Se o PadForge não conseguir determinar qual é esse programa, mantém a iluminação durante 15 segundos.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Até o jogo ser fechado</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Introduza uma cor hexadecimal de seis dígitos (RRGGBB ou #RRGGBB) e prima Enter ou clique fora para aplicar.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Remover esta cor da paleta</value></data>

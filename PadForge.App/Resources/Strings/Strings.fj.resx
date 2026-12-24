@@ -553,6 +553,9 @@
   <data name="Pad_Lighting_RouteWindowsLightingBuiltIn" xml:space="preserve"><value>E vakararamataka na Windows Dynamic Lighting na keyboard qo. Vakamatea na Dynamic Lighting me baleta ena Windows Settings, ka na vakararamataka na PadForge. Ena so na laptop, ena butobuto tiko na keyboard ni sega ni vakararamataka tiko na PadForge.</value></data>
   <data name="Pad_Lighting_RouteCannotLight" xml:space="preserve"><value>E sega ni rawa ni vakararamataka na Logitech LED engine ena PC qo na mataqali iyaya qo.</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Era na lewa na qito ena gauna kece era vola kina na rarama.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Maroroya na roka ni qito</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Na balavu ni gauna e maroroya kina na iyaya qo na rarama e digitaka e dua na qito, e wiliki mai na iotioti ni output ni qito, se mataqali output cava ga, wili kina na yavavala. Ni oti oya e lesu mai na roka ni dauqito. Na “Me yacova ni sogoti na qito” e maroroya na rarama me yacova ni cava na parokaramu ni qito. Ke sega ni kila rawa na PadForge se parokaramu cava oya, e maroroya na rarama me 15 na sekodi.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Me yacova ni sogoti na qito</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Kauta tani na roka qo mai na palette</value></data>
   <data name="Pad_Lighting_MicLed_FollowDevice_Picker" xml:space="preserve"><value>Iyaya ni rorogo</value></data>

@@ -1993,6 +1993,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>մայր տախտակներ եւ գրաֆիկական քարտեր</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>մուկի գորգեր, ականջակալներ եւ ականջակալի կանգնակներ</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Խաղերը կը ստանձնեն, երբ լուսաւորում գրեն։</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Պահել խաղին գոյնը</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Որքան ժամանակ այս սարքը կը պահէ խաղին սահմանած լուսաւորումը՝ հաշուուած խաղին որեւէ տեսակի վերջին ելքէն, ներառեալ թրթռումը։ Ապա խաղացողի գոյնը կը վերադառնայ։ «Մինչեւ խաղին փակուիլը» ընտրանքը զայն կը պահէ, մինչեւ որ խաղին ծրագիրը վերջանայ։ Եթէ PadForge-ը չկարենայ որոշել, թէ որ ծրագիրն է ատիկա, այս ընտրանքը լուսաւորումը կը պահէ 15 երկվայրկեան։</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Մինչեւ խաղին փակուիլը</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Մուտքագրեցէք վեցանիշ տասնվեցական գոյնի կոդ (RRGGBB կամ #RRGGBB) եւ սեղմեցէք Enter կամ կտտացուցէք դուրսը՝ կիրառելու համար։</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Հեռացնել այս գոյնը գունապնակէն</value></data>

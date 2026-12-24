@@ -1994,6 +1994,9 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>zhǔbǎn hé xiǎnkǎ</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>shǔbiāodiàn, ěrjī hé ěrjī zhījià</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Yóuxì xiě dēngguāng shí yóu yóuxì jiēguǎn.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Bǎoliú yóuxì yánsè</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Cǐ shèbèi bǎoliú yóuxì suǒ shè dēngguāng de shícháng, cóng yóuxì zuìhòu yí cì rènhé shūchū (bāokuò zhèndòng) kāishǐ jìsuàn. Zhīhòu huīfù wéi wánjiā yánsè. “Zhídào yóuxì guānbì” huì yìzhí bǎoliú dēngguāng, zhídào yóuxì chéngxù jiéshù. Rúguǒ PadForge wúfǎ quèdìng nà shì nǎge chéngxù, zé bǎoliú dēngguāng 15 miǎo.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Zhídào yóuxì guānbì</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Shūrù liù wèi shíliùjìnzhì yánsè (RRGGBB huò #RRGGBB), àn Enter huò diǎnjī biéchù yǐ yìngyòng.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Cóng tiáosèbǎn zhōng yíchú cǐ yánsè</value></data>

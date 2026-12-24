@@ -796,6 +796,9 @@
   <data name="Pad_Lighting_RouteWindowsLightingBuiltIn" xml:space="preserve"><value>Windows Dynamic Lighting kay tecladota k'anchachin. Windows allinchaykunapi paypaq Dynamic Lighting nisqata wañuchiy, hinaspa PadForge nisqa k'anchachinqa. Wakin laptopkunapiqa chaymanta tecladoqa tutayasqa qhipan, PadForge mana k'anchachichkaqtin.</value></data>
   <data name="Pad_Lighting_RouteCannotLight" xml:space="preserve"><value>Kay PCpi Logitech LED motorqa mana kay laya dispositivota k'anchachiyta atinchu.</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Pukllaykunaqa k'anchayta qillqaqtinku, paykuna kamachinku.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Pukllaypa llimp'inta waqaychay</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Pukllay churasqan k'anchayta kay dispositivo hayk'a pacha waqaychasqan, pukllaypa qhipa kaq lluqsiyninmanta pacha yupasqa, ima laya lluqsiypas kachun, rumblepas. Chaymanta pukllaqpa llimp'in kutimun. “Pukllay wisq'akunankama” nisqaqa pukllaypa programan tukukunankama waqaychan. PadForge mayqin programachus chay kasqanta mana yachayta atiqtinqa, k'anchayta 15 segundopaq waqaychan.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Pukllay wisq'akunankama</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Suqta digitoyuq hex llimp'ita qillqay (RRGGBB utaq #RRGGBB), hinaspa Enter ñit'iy utaq hawapi click ruway churanaykipaq.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Kay llimp'ita paletamanta urquy</value></data>

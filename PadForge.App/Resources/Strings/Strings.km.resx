@@ -1995,6 +1995,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>បន្ទះមេ និងកាតក្រាហ្វិក</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ទ្រនាប់កណ្ដុរ កាសពាក់ក្បាល និងជើងដាក់កាស</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ហ្គេមគ្រប់គ្រងជំនួស គ្រប់ពេលដែលវាសរសេរពន្លឺ។</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>រក្សាពណ៌របស់ហ្គេម</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>រយៈពេលដែលឧបករណ៍នេះរក្សាពន្លឺដែលហ្គេមបានកំណត់ ដោយរាប់ពីលទ្ធផលចុងក្រោយរបស់ហ្គេម មិនថាប្រភេទណាក៏ដោយ រួមទាំងការញ័រ។ បន្ទាប់មក ពណ៌អ្នកលេងត្រឡប់មកវិញ។ «រហូតដល់ហ្គេមបិទ» រក្សាពន្លឺនោះរហូតដល់កម្មវិធីរបស់ហ្គេមបញ្ចប់។ ប្រសិនបើ PadForge មិនអាចដឹងថាកម្មវិធីនោះជាកម្មវិធីណាទេ ជម្រើសនេះរក្សាពន្លឺនោះរយៈពេល 15 វិនាទី។</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>រហូតដល់ហ្គេមបិទ</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>បញ្ចូលពណ៌ hex ប្រាំមួយខ្ទង់ (RRGGBB ឬ #RRGGBB) ហើយចុច Enter ឬចុចកន្លែងផ្សេង ដើម្បីអនុវត្ត។</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>លុបពណ៌នេះចេញពីក្ដារលាយពណ៌</value></data>

@@ -2124,6 +2124,9 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>základné dosky a grafické karty</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>podložky pod myš, slúchadlá a stojany na slúchadlá</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Hry prevezmú kontrolu vždy, keď zapisujú osvetlenie.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Ponechať farbu z hry</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ako dlho si toto zariadenie ponechá osvetlenie nastavené hrou, počítané od posledného akéhokoľvek výstupu hry vrátane vibrácií. Potom sa vráti farba hráča. Voľba „Kým sa hra nezavrie“ ho ponechá, kým sa program hry neukončí. Ak PadForge nedokáže zistiť, ktorý program to je, ponechá osvetlenie 15 sekúnd.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kým sa hra nezavrie</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Zadajte šesťmiestnu hexadecimálnu farbu (RRGGBB alebo #RRGGBB) a použite ju stlačením klávesu Enter alebo kliknutím mimo poľa.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Odstrániť túto farbu z palety</value></data>

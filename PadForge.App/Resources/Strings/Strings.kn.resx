@@ -1988,6 +1988,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>ಮದರ್‌ಬೋರ್ಡ್‌ಗಳು ಮತ್ತು ಗ್ರಾಫಿಕ್ಸ್ ಕಾರ್ಡ್‌ಗಳು</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ಮೌಸ್‌ಪ್ಯಾಡ್‌ಗಳು, ಹೆಡ್‌ಸೆಟ್‌ಗಳು ಮತ್ತು ಹೆಡ್‌ಸೆಟ್ ಸ್ಟ್ಯಾಂಡ್‌ಗಳು</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ಆಟಗಳು ಬೆಳಕನ್ನು ಬರೆದಾಗಲೆಲ್ಲಾ ನಿಯಂತ್ರಣ ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>ಆಟದ ಬಣ್ಣವನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ಆಟವು ಹೊಂದಿಸಿದ ಬೆಳಕನ್ನು ಈ ಸಾಧನ ಎಷ್ಟು ಹೊತ್ತು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ ಎಂಬುದು. ರಂಬಲ್ ಸೇರಿದಂತೆ ಆಟದ ಯಾವುದೇ ಬಗೆಯ ಕೊನೆಯ ಔಟ್‌ಪುಟ್‌ನಿಂದ ಇದನ್ನು ಎಣಿಸಲಾಗುತ್ತದೆ. ನಂತರ ಪ್ಲೇಯರ್ ಬಣ್ಣ ಮರಳುತ್ತದೆ. "ಆಟ ಮುಚ್ಚುವವರೆಗೆ" ಆಯ್ಕೆಯು ಆಟದ ಪ್ರೋಗ್ರಾಂ ಕೊನೆಗೊಳ್ಳುವವರೆಗೆ ಅದನ್ನು ಉಳಿಸುತ್ತದೆ. ಅದು ಯಾವ ಪ್ರೋಗ್ರಾಂ ಎಂದು PadForge ಗುರುತಿಸದಿದ್ದರೆ, ಬೆಳಕನ್ನು 15 ಸೆಕೆಂಡುಗಳ ಕಾಲ ಉಳಿಸಿಕೊಳ್ಳಲಾಗುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>ಆಟ ಮುಚ್ಚುವವರೆಗೆ</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>ಹೆಕ್ಸ್</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ಆರು-ಅಂಕಿಯ ಹೆಕ್ಸ್ ಬಣ್ಣ (RRGGBB ಅಥವಾ #RRGGBB) ನಮೂದಿಸಿ, ಅನ್ವಯಿಸಲು Enter ಒತ್ತಿ ಅಥವಾ ಹೊರಗೆ ಕ್ಲಿಕ್ ಮಾಡಿ.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>ಈ ಬಣ್ಣವನ್ನು ಪ್ಯಾಲೆಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಿ</value></data>

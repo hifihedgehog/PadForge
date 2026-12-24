@@ -1995,6 +1995,9 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>pllaka amë dhe karta grafike</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>tapete mausi, kufje dhe mbajtëse kufjesh</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Lojërat marrin kontrollin sa herë që shkruajnë ndriçim.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Mbaj ngjyrën e lojës</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Sa gjatë e mban kjo pajisje ndriçimin që caktoi një lojë, duke filluar nga dalja e fundit e çdo lloji nga loja, përfshirë dridhjen. Pastaj kthehet ngjyra e lojtarit. „Derisa të mbyllet loja“ e mban derisa të përfundojë programi i lojës. Nëse PadForge nuk mund të dallojë se cili është ai program, e mban për 15 sekonda.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Derisa të mbyllet loja</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Futni një ngjyrë hex gjashtëshifrore (RRGGBB ose #RRGGBB) dhe shtypni Enter ose klikoni jashtë për ta zbatuar.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Hiq këtë ngjyrë nga paleta</value></data>

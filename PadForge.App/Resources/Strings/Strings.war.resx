@@ -1026,6 +1026,9 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>mga headset, mga mousepad, ngan mga speaker</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>mga headset</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Ginkukuha han mga dula an kontrol kada nagsusurat hira hin suga.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Ipabilin an kolor han dula</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kon gaano kaiha ginpapabilin hini nga device an suga nga gin-set han dula, gin-iihap tikang ha kataposan nga output han dula ha bisan ano nga klase, upod an rumble. Katapos nabalik an kolor han player. An “Tubtob masirado an dula” nagpapabilin hini tubtob matapos an programa han dula. Kon diri mahibaroan han PadForge kon ano ito nga programa, ginpapabilin hini an suga hin 15 segundo.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Tubtob masirado an dula</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Isulod an unom nga digit nga hex nga kolor (RRGGBB o #RRGGBB) ngan pindota an Enter o i-click ha iba para i-apply.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Kuhaa ini nga kolor tikang ha palette</value></data>

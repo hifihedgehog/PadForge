@@ -2124,6 +2124,9 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>plăci de bază și plăci video</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mousepaduri, căști și suporturi pentru căști</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Jocurile preiau controlul ori de câte ori scriu iluminarea.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Păstrare culoare joc</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Cât timp păstrează acest dispozitiv iluminarea setată de un joc, calculat de la ultima comandă de orice fel trimisă de joc, inclusiv vibrațiile. Apoi revine culoarea jucătorului. „Până la închiderea jocului” o păstrează până când programul jocului se încheie. Dacă PadForge nu poate afla care este acel program, o păstrează timp de 15 secunde.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Până la închiderea jocului</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Introduceți o culoare hexazecimală de șase cifre (RRGGBB sau #RRGGBB) și apăsați Enter sau faceți clic în altă parte pentru a o aplica.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Elimină această culoare din paletă</value></data>

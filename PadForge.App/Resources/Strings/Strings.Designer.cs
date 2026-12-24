@@ -2683,6 +2683,9 @@ public class Strings : INotifyPropertyChanged
     public string Pad_Lighting_VendorRowExamples_MysticLight => Get("Pad_Lighting_VendorRowExamples_MysticLight");
     public string Pad_Lighting_VendorRowExamples_Icue => Get("Pad_Lighting_VendorRowExamples_Icue");
     public string Pad_Lighting_GamesWin_Hint => Get("Pad_Lighting_GamesWin_Hint");
+    public string Pad_Lighting_GameColorHold => Get("Pad_Lighting_GameColorHold");
+    public string Pad_Lighting_GameColorHold_Tooltip => Get("Pad_Lighting_GameColorHold_Tooltip");
+    public string Pad_Lighting_GameColorHold_GameCloses => Get("Pad_Lighting_GameColorHold_GameCloses");
     public string Pad_Lighting_Hex => Get("Pad_Lighting_Hex");
     public string Pad_Lighting_HexTooltip => Get("Pad_Lighting_HexTooltip");
     public string Pad_Lighting_RemoveColor => Get("Pad_Lighting_RemoveColor");

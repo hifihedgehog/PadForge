@@ -1991,6 +1991,9 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>plaques base i targetes gràfiques</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>catifes de ratolí, auriculars i suports per a auriculars</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Els jocs prenen el control quan escriuen la il·luminació.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Conserva el color del joc</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Quant de temps conserva aquest dispositiu la il·luminació que ha definit un joc, comptat des de l'última sortida del joc de qualsevol mena, inclosa la vibració. Després torna el color del jugador. «Fins que es tanqui el joc» la conserva fins que s'acaba el programa del joc. Si PadForge no pot saber quin programa és, la conserva durant 15 segons.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Fins que es tanqui el joc</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Introdueix un color hexadecimal de sis dígits (RRGGBB o #RRGGBB) i prem Retorn o fes clic fora per aplicar-lo.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Elimina aquest color de la paleta</value></data>

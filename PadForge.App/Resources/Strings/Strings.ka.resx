@@ -1995,6 +1995,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>დედაპლატები და ვიდეობარათები</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>მაუსის ბალიშები, ყურსასმენები და ყურსასმენების სადგამები</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>თამაშები განათებას ჩაწერისას გადაიბარებენ.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>თამაშის ფერის შენარჩუნება</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>რამდენ ხანს ინარჩუნებს ეს მოწყობილობა თამაშის დაყენებულ განათებას, ათვლილს თამაშის ნებისმიერი სახის ბოლო გამოსავლიდან, ვიბრაციის ჩათვლით. შემდეგ მოთამაშის ფერი ბრუნდება. „თამაშის დახურვამდე“ განათებას ინარჩუნებს, სანამ თამაშის პროგრამა არ დასრულდება. თუ PadForge ვერ ადგენს, რომელი პროგრამაა ეს, განათებას 15 წამის განმავლობაში ინარჩუნებს.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>თამაშის დახურვამდე</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>შეიყვანეთ ექვსნიშნა hex ფერი (RRGGBB ან #RRGGBB) და გამოსაყენებლად დააჭირეთ Enter-ს ან დააწკაპუნეთ გვერდით.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>ამ ფერის პალიტრიდან ამოღება</value></data>

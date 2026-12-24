@@ -1204,6 +1204,9 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>ol hetset, ol maus pet, na ol spika</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>ol hetset</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Ol gem i kisim kontrol taim ol i raitim lait.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Holim kala bilong gem</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hamas taim dispela masin i holim lait gem i makim. Taim i kaunim i stat long las samting gem i salim, maski em i wanem kain, na guria tu i insait. Bihain kala bilong pleia i kam bek. “Inap long gem i pas” i holim lait inap long program bilong gem i pinis. Sapos PadForge i no inap save dispela program em i wanem, em i holim lait inap long 15 sekon.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Inap long gem i pas</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Raitim hex kala i gat 6 namba (RRGGBB o #RRGGBB) na presim Enter o klik long narapela hap bilong putim.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Rausim dispela kala long palet</value></data>

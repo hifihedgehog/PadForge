@@ -1993,6 +1993,9 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>mamfyrddau a chardiau graffeg</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>padiau llygoden, penseti a standiau penseti</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Mae gemau'n cymryd drosodd pryd bynnag yr ysgrifennant oleuo.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Cadw lliw'r gêm</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Pa mor hir y mae'r ddyfais hon yn cadw'r goleuo a osododd gêm, wedi'i gyfrif o allbwn olaf y gêm o unrhyw fath, gan gynnwys dirgryniad. Yna mae lliw'r chwaraewr yn dychwelyd. Mae "Nes i'r gêm gau" yn ei gadw nes bod rhaglen y gêm yn dod i ben. Os na all PadForge ddweud pa raglen yw honno, mae'n ei gadw am 15 eiliad.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Nes i'r gêm gau</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Rhowch liw hecs chwe digid (RRGGBB neu #RRGGBB) a gwasgwch Enter neu cliciwch i ffwrdd i'w gymhwyso.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Tynnu'r lliw hwn o'r palet</value></data>

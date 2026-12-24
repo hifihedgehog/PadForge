@@ -2124,6 +2124,9 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>móðurborð og skjákort</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>músamottur, heyrnartól og heyrnartólastandar</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Leikir taka yfir þegar þeir skrifa lýsingu.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Halda lit leiksins</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hversu lengi þetta tæki heldur lýsingunni sem leikur stillti, talið frá síðasta úttaki leiksins af hvaða tagi sem er, titringi meðtöldum. Síðan kemur spilaraliturinn aftur. „Þar til leiknum er lokað“ heldur henni þar til forriti leiksins lýkur. Geti PadForge ekki greint hvaða forrit það er, er lýsingunni haldið í 15 sekúndur.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Þar til leiknum er lokað</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Sláðu inn sex stafa hex-lit (RRGGBB eða #RRGGBB) og ýttu á Enter eða smelltu annars staðar til að virkja hann.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Fjarlægja þennan lit úr litaspjaldinu</value></data>

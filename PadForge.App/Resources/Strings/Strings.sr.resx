@@ -2124,6 +2124,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>матичне плоче и графичке картице</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>подлоге за миш, слушалица и постоља за слушалице</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Игре преузимају контролу кад год шаљу осветљење.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Задржи боју игре</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Колико дуго овај уређај задржава осветљење које је поставила игра, рачунајући од последњег излаза игре било које врсте, укључујући вибрацију. Затим се враћа боја играча. „До затварања игре“ га задржава док се програм игре не заврши. Ако PadForge не може да утврди који је то програм, задржава га 15 секунди.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>До затварања игре</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Унесите шестоцифрену хексадецималну боју (RRGGBB или #RRGGBB) и притисните Enter или кликните ван поља да бисте је применили.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Уклони ову боју из палете</value></data>

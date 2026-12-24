@@ -507,13 +507,13 @@ namespace PadForge.Common.Input
             {
                 // Player-identity idle floor (#191): nothing claims the
                 // lightbar (no game grace, no macro, no configured mode,
-                // no reactive overlay) and no game has EVER written it
-                // this session, so it shows the Sony player color for
-                // this pad's virtual controller number, the way a
-                // console idles. Once any game touches the lightbar the
-                // floor stands down for the session, preserving the
-                // long-standing semantic that a game's last write
-                // persists in firmware (the enable bit stays clear).
+                // no reactive overlay) and no game's color is held, so it
+                // shows the Sony player color for this pad's virtual
+                // controller number, the way a console idles. Once any
+                // game touches the lightbar the floor stands down for as
+                // long as the device keeps the game's color (#629), and
+                // the game's last write persists in firmware meanwhile
+                // (the enable bit stays clear).
                 if (assertLightbarEnable) enableBits |= EnableLightbar;
                 (ledR, ledG, ledB) = PlayerIdentityDefaults.ColorFor(playerNumber);
             }

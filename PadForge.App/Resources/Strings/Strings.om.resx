@@ -815,6 +815,9 @@
   <data name="Pad_Lighting_RouteOtherControllerOnly" xml:space="preserve"><value>Kontirolaa fakkeessaa {0} meeshaa kana ibsa.</value></data>
   <data name="Pad_Lighting_RouteWaiting" xml:space="preserve"><value>{0} eeggachaa jira. Halluuleen yeroo inni hojjetu ni mul'atu.</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Taphoonni yeroo ibsaa barreessan hunda to'annoo fudhatu.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Halluu taphaa tursiisi</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Meeshaan kun ibsaa taphni qindeesse hammam akka tursiisu. Yeroon kun ergaa dhumaa taphni erge kamirraayyuu, raafama dabalatee, lakkaa'ama. Sana booda halluun taphataa ni deebi'a. “Hanga taphni cufamutti” hanga sagantaan taphichaa dhaabbatutti ibsaa sana tursiisa. Yoo PadForge sagantaan taphichaa kam akka ta'e adda baasuu hin dandeenye, ibsaa sana sekondii 15f tursiisa.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Hanga taphni cufamutti</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_MicLed_Off" xml:space="preserve"><value>Cufaa</value></data>
   <data name="Pad_Lighting_MicLed_Solid" xml:space="preserve"><value>Dhaabbataa</value></data>

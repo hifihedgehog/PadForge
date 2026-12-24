@@ -2124,6 +2124,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>مادربردها و کارت‌های گرافیک</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ماوس‌پدها، هدست‌ها و پایه‌های هدست</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>هر وقت بازی‌ها نورپردازی را بنویسند کنترل را به دست می‌گیرند.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>حفظ رنگ بازی</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>مدتی که این دستگاه نورپردازی تنظیم‌شده توسط بازی را نگه می‌دارد. این مدت از آخرین خروجی بازی از هر نوع، از جمله لرزش، شمرده می‌شود. سپس رنگ بازیکن برمی‌گردد. «تا بسته شدن بازی» آن را تا پایان یافتن برنامه بازی نگه می‌دارد. اگر PadForge نتواند تشخیص دهد آن برنامه کدام است، نورپردازی را 15 ثانیه نگه می‌دارد.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>تا بسته شدن بازی</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>هگز</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>یک رنگ هگز شش‌رقمی (RRGGBB یا #RRGGBB) وارد کنید و برای اعمال، Enter را فشار دهید یا بیرون از کادر کلیک کنید.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>برداشتن این رنگ از پالت</value></data>

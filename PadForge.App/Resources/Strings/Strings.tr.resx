@@ -2124,6 +2124,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>anakartlar ve grafik kartları</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>fare altlıkları, kulaklıklar ve kulaklık standları</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Oyunlar aydınlatmaya yazdıklarında denetimi devralır.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Oyunun rengini koru</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Bu cihazın, oyunun ayarladığı aydınlatmayı ne kadar süre koruyacağı. Süre, titreşim dahil oyunun gönderdiği her türden son çıktıdan itibaren sayılır. Ardından oyuncu rengi geri döner. “Oyun kapanana kadar” seçeneği, aydınlatmayı oyunun programı sona erene kadar korur. PadForge bunun hangi program olduğunu anlayamazsa aydınlatmayı 15 saniye korur.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Oyun kapanana kadar</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Onaltılık</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Altı haneli bir onaltılık renk (RRGGBB veya #RRGGBB) girin ve uygulamak için Enter'a basın ya da başka bir yere tıklayın.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Bu rengi paletten kaldır</value></data>

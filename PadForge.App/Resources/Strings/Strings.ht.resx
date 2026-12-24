@@ -1638,6 +1638,9 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>kat mè ak kat grafik</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>tapi sourit, kas odyo ak sipò kas</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Jwèt yo pran kontwòl chak fwa yo ekri limyè.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Kenbe koulè jwèt la</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Konbyen tan aparèy sa a kenbe limyè yon jwèt mete, konte apati dènye sòti jwèt la voye, kèlkeswa kalite a, vibrasyon ladan l tou. Apre sa, koulè jwè a retounen. « Jiskaske jwèt la fèmen » kenbe limyè a jiskaske pwogram jwèt la fini. Si PadForge pa ka konnen ki pwogram sa a ye, li kenbe limyè a pandan 15 segonn.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Jiskaske jwèt la fèmen</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Antre yon koulè ekzadesimal sis chif (RRGGBB oswa #RRGGBB) epi peze Enter oswa klike yon lòt kote pou aplike l.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Retire koulè sa a nan palèt la</value></data>

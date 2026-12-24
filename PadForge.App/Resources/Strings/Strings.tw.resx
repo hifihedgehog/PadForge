@@ -2686,4 +2686,7 @@ Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye ber
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Sɛ wohyehyɛ inputs a ɛho hia ma sɛnea wode system no di dwuma (sɛ nhwɛso no, benkum/nifa click, X/Y akɔneaba) a, ebia worentumi nni wo system no so bio. Kɔ so nko ara sɛ wowɔ input device foforo a. Agodie a ɛkenkan mouse no tẽẽ da so nya. Wobetumi de {0} agye USB mouse afi Windows nsam.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Network yi ntumi nyɛ nkitahodi tẽẽ (ɛte sɛ mobile hotspot anaa carrier-grade NAT). Ɛno nti link no fa relay bi so, na ɛno ma ɛkyɛ kakra. VPN te sɛ ZeroTier, anaa fie broadband, betumi ama woakwati eyi.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Siw {0} ano</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Ma agodie no ahosuo ntena hɔ</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Bere tenten a device yi kora kanea a agodie bi ahyehyɛ, a wɔkan fi output biara a agodie no mane a ɛtwa toɔ so, rumble nso ka ho. Ɛno akyi no, agodifoɔ ahosuo no san ba. “Kosi sɛ wɔbɛto agodie no mu” kora kanea no kosi sɛ agodie no program bɛba awieɛ. Sɛ PadForge ntumi nhu program ko a ɛyɛ a, ɛkora kanea no sɛkɛn 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kosi sɛ wɔbɛto agodie no mu</value></data>
 </root>

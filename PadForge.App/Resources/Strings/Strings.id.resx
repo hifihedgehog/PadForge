@@ -2124,6 +2124,9 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>motherboard dan kartu grafis</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mousepad, headset, dan dudukan headset</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Game mengambil alih setiap kali menulis pencahayaan.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Pertahankan warna game</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Berapa lama perangkat ini mempertahankan pencahayaan yang diatur game, dihitung dari output terakhir game dalam bentuk apa pun, termasuk getaran. Setelah itu warna pemain kembali. "Sampai game ditutup" mempertahankannya sampai program game berakhir. Jika PadForge tidak dapat mengetahui program mana itu, pencahayaan dipertahankan selama 15 detik.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Sampai game ditutup</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Masukkan warna heksa enam digit (RRGGBB atau #RRGGBB), lalu tekan Enter atau klik di tempat lain untuk menerapkannya.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Hapus warna ini dari palet</value></data>

@@ -651,6 +651,9 @@ namespace PadForge
             else if (e.Mode == PowerModes.Resume)
             {
                 Services.RemotePlay.RemotePlaySessions.Shared.Awake();
+                // The timer that ends a game's color stood still while the PC
+                // slept, and the clock it goes by did not (#629).
+                Common.Input.Peripherals.GameLightbarCapture.ArmWatch();
                 // Restore the window after a delay to let the GPU driver
                 // re-initialize before WPF tries to render.
                 Dispatcher.BeginInvoke(() =>

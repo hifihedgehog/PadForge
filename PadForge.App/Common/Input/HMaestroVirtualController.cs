@@ -87,9 +87,20 @@ namespace PadForge.Common.Input
         // so does the Switch 2 Pro composite (HM v1.11.0, HM#66).
         private const ushort NintendoVid = 0x057E;
 
-        private bool IsDualSenseVirtual =>
-            _profile.VendorId == SonyVid
-            && (_profile.ProductId == DualSensePid || _profile.ProductId == DualSenseEdgePid);
+        /// <summary>Whether a profile is a DualSense's or a DualSense
+        /// Edge's, over USB or Bluetooth.</summary>
+        internal static bool IsDualSense(HMProfile profile)
+            => profile != null && profile.VendorId == SonyVid
+            && (profile.ProductId == DualSensePid || profile.ProductId == DualSenseEdgePid);
+
+        /// <summary>Whether a game can set a light on a virtual controller
+        /// with this profile: a DualShock 4 or a DualSense, whose output
+        /// carries one.</summary>
+        internal static bool HasGameLight(HMProfile profile)
+            => profile != null && profile.VendorId == SonyVid
+            && profile.ExtendedOutputReport?.Fields.Any(f => f.Semantic == "lightbar") == true;
+
+        private bool IsDualSenseVirtual => IsDualSense(_profile);
 
         public VirtualControllerType Type => _type;
         public bool IsConnected { get; private set; }
@@ -707,6 +718,10 @@ namespace PadForge.Common.Input
                 // to the config, outliving this controller as exactly the
                 // zombie writer this lock was added to prevent.
                 _retiring = true;
+                // The slot's controllers keep no light of a game whose
+                // controller is gone (#629). The lane has stopped above.
+                try { _userEffectsDispatcher?.HandBackGameLights(); }
+                catch { /* best-effort teardown */ }
                 try
                 {
                     _userEffectsDispatcher?.Dispose();
@@ -1730,25 +1745,21 @@ namespace PadForge.Common.Input
                 // mirrors this replaced read the field before that gate, so a
                 // corrupt Bluetooth frame could paint a keyboard. Any trusted
                 // frame also says the game is still there, which keeps the
-                // color it set earlier.
+                // color it set earlier, and the DualSense's player lights
+                // (validFlag1 bit 4) are kept the same way (#629).
+                GameFrame gameFrame = default;
                 if (_profile.VendorId == SonyVid
                     && SonyFrameValid(e.RawBytes.Length, declaredSize, e.CrcValid))
                 {
                     long lbNow = Environment.TickCount64;
-                    bool lbValid = false;
-                    if (e.Fields.TryGetValue("lightbar", out var lbObj)
-                        && lbObj is byte[] lbRgb && lbRgb.Length >= 3)
-                    {
-                        if (IsDualSenseVirtual)
-                            lbValid = e.Fields.TryGetValue("validFlag1", out var vf1Obj)
-                                && vf1Obj is byte lbVf1 && (lbVf1 & 0x04) != 0;
-                        else
-                            lbValid = e.Fields.TryGetValue("validFlag0", out var vf0Obj)
-                                && vf0Obj is byte lbVf0 && (lbVf0 & 0x02) != 0;
-                        if (lbValid && _gameLightbar.Capture(lbRgb[0], lbRgb[1], lbRgb[2], lbNow))
-                            Peripherals.GameLightbarCapture.NotifyChanged(idx);
-                    }
-                    if (!lbValid) _gameLightbar.NoteFrame(lbNow);
+                    byte lbFlags = e.Fields.TryGetValue(IsDualSenseVirtual ? "validFlag1" : "validFlag0", out var lbFlagsObj)
+                        && lbFlagsObj is byte lbFlagsByte ? lbFlagsByte : (byte)0;
+                    byte[] lbRgb = e.Fields.TryGetValue("lightbar", out var lbObj)
+                        && lbObj is byte[] { Length: >= 3 } lbBytes ? lbBytes : null;
+                    bool lbValid = lbRgb != null && (lbFlags & (IsDualSenseVirtual ? 0x04 : 0x02)) != 0;
+                    gameFrame = _gameLightbar.NoteFrame(lbNow, lbValid, IsDualSenseVirtual && (lbFlags & 0x10) != 0);
+                    if (lbValid && _gameLightbar.Capture(lbRgb[0], lbRgb[1], lbRgb[2], lbNow))
+                        Peripherals.GameLightbarCapture.NotifyChanged(idx);
                 }
 
                 // Order (#434): the pass-through forward and the
@@ -1782,7 +1793,7 @@ namespace PadForge.Common.Input
                     // declared size and every effect frame was dropped.
                     && SonyForwardPayload(e.Fields, e.RawBytes.Length, declaredSize, e.CrcValid) is byte[] effectPayload)
                 {
-                    _ds5Dispatcher.Enqueue(0x02, effectPayload);
+                    _ds5Dispatcher.Enqueue(0x02, effectPayload, gameFrame.At);
                     // Capture per-subsystem state from the external write.
                     // The user-effects dispatcher mirrors each touched
                     // subsystem (rumble / triggers / mic / lightbar /
@@ -1790,7 +1801,7 @@ namespace PadForge.Common.Input
                     // animating subsystems the writer didn't touch.
                     // For a remote DualSense this merged output is forwarded at the
                     // PlayStationEffectWriter chokepoint (issue #138), not here.
-                    UserEffectsDispatcher.NotifyExternalSubsystems(idx, effectPayload);
+                    UserEffectsDispatcher.NotifyExternalSubsystems(idx, effectPayload, gameFrame);
                 }
 
                 if (e.Fields.TryGetValue("leftMotor", out var lmObj2) && lmObj2 is byte left

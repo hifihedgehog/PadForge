@@ -415,6 +415,7 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Input Reactive (Lighting): choice, free. `pad/LightbarModeCard/Pad_Lighting_InputReactive`
 - Pulse Hold (Lighting): number, free. `pad/LightbarModeCard/Pad_Lighting_InputHold`
 - Pulse Decay (Lighting): number, free. `pad/LightbarModeCard/Pad_Lighting_InputDecay`
+- Keep the Game’s Color (Lighting): choice, free. `pad/GameColorHoldHost/Pad_Lighting_GameColorHold`
 - Indicator LEDs: card, free. `pad.card/IndicatorLedsCard/Pad_Lighting_IndicatorLeds`
 - LED Brightness (Indicator LEDs): choice, free. `pad/IndicatorLedsCard/Pad_Lighting_LedBrightness`
 - Player Pattern (Indicator LEDs): choice, free. `pad/IndicatorLedsCard/Pad_Lighting_PlayerPattern`

@@ -2629,6 +2629,9 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>메인보드와 그래픽 카드</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>마우스패드, 헤드셋, 헤드셋 스탠드</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>게임이 조명을 쓰면 게임이 우선합니다.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>게임 색상 유지</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>게임이 설정한 조명을 이 장치가 유지하는 시간입니다. 진동을 포함해 게임이 마지막으로 보낸 모든 출력부터 계산합니다. 그 후에는 플레이어 색상으로 돌아갑니다. "게임을 닫을 때까지"를 선택하면 게임 프로그램이 종료될 때까지 조명을 유지합니다. PadForge가 그 프로그램이 어느 것인지 알 수 없으면 조명을 15초 동안 유지합니다.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>게임을 닫을 때까지</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>16진수</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>여섯 자리 16진수 색상(RRGGBB 또는 #RRGGBB)을 입력하고 Enter 키를 누르거나 다른 곳을 클릭하면 적용됩니다.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>이 색상을 팔레트에서 제거</value></data>

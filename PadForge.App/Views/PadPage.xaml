@@ -11881,14 +11881,46 @@
                                         </Border>
                                         </GroupBox>
 
+                                        <!-- How long a game's color stays (#629). The host shows where
+                                             a game's color reaches the picked device at all
+                                             (SyncTabVisibility), and the row under the foot line's own
+                                             condition, the one lighting a game's color stays over. -->
+                                        <Border x:Name="GameColorHoldHost" Visibility="Collapsed">
+                                            <controls:SettingRow Grow="True" ValueWidth="80" MinHeight="44">
+                                                <controls:SettingRow.Style>
+                                                    <Style TargetType="controls:SettingRow">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers>
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding DeviceConfig.LightbarMode}" Value="{x:Static vm:LightbarMode.PlayerNumber}"/>
+                                                                    <Condition Binding="{Binding DeviceConfig.IsInputReactiveActive}" Value="False"/>
+                                                                </MultiDataTrigger.Conditions>
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </MultiDataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </controls:SettingRow.Style>
+                                                <TextBlock Text="{Binding Pad_Lighting_GameColorHold, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
+                                                           ToolTip="{Binding Pad_Lighting_GameColorHold_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                                                <ComboBox ItemsSource="{x:Static vm:GameColorHoldChoice.All}" SelectedValuePath="Seconds" DisplayMemberPath="Label"
+                                                          SelectedValue="{Binding DeviceConfig.GameColorHoldSeconds, Mode=TwoWay}"
+                                                          AutomationProperties.AutomationId="GameColorHoldBox"
+                                                          ToolTip="{Binding Pad_Lighting_GameColorHold_Tooltip, Source={x:Static strings:Strings.Instance}}"
+                                                          MinWidth="120" HorizontalAlignment="Left" MaxWidth="444" controls:SettingRow.Fills="True" VerticalAlignment="Center"/>
+                                                <reset:SettingResetButton Command="{Binding DeviceConfig.ResetGameColorHoldCommand}" SettingLabel="{Binding Pad_Lighting_GameColorHold, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DeviceSlotConfig_GameColorHoldSeconds_8403"/>
+                                            </controls:SettingRow>
+                                        </Border>
+
                                         <!-- At the card's foot, as its board has it (#574). While the
                                              mode is Player Number, a game that writes the lightbar
-                                             takes it over and keeps it: the player-number floor stands
-                                             down for the session (Ds5EffectSynthesizer, and
-                                             GameLightbarCapture for a lit mouse or keyboard). Any other
-                                             mode, or Input Reactive on, comes back after the write's
-                                             grace, and Off keeps the light dark, so the line shows for
-                                             Player Number with Input Reactive off alone. -->
+                                             takes it over and keeps it for as long as the row above
+                                             says: the player-number floor stands down meanwhile
+                                             (Ds5EffectSynthesizer, and GameLightbarCapture for a lit
+                                             mouse or keyboard). Any other mode, or Input Reactive on,
+                                             comes back after the write's grace, and Off keeps the light
+                                             dark, so the line shows for Player Number with Input
+                                             Reactive off alone. -->
                                         <TextBlock x:Name="LightbarGamesLine" Text="{Binding Pad_Lighting_GamesWin_Hint, Source={x:Static strings:Strings.Instance}}"
                                                    FontSize="13" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                                    TextWrapping="Wrap" Margin="0,4,8,4">

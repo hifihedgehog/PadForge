@@ -4312,6 +4312,17 @@
     "under_more": false
   },
   {
+    "id": "pad/GameColorHoldHost/Pad_Lighting_GameColorHold",
+    "page": "A controller's page",
+    "place": "Lights & Sound",
+    "card": "Lighting",
+    "words": "Keep the Game’s Color",
+    "kind": "choice",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
     "id": "pad.card/IndicatorLedsCard/Pad_Lighting_IndicatorLeds",
     "page": "A controller's page",
     "place": "Lights & Sound",

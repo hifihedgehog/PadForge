@@ -949,7 +949,7 @@ namespace PadForge.Tests
             var pickers = System.Text.RegularExpressions.Regex.Matches(text.Substring(motion, macros - motion),
                     "<(?:ComboBox|ui:NumberBox)\\b(?:[^<>\"]|\"[^\"]*\")*>")
                 .Select(m => m.Value).Where(t => t.Contains("controls:SettingRow.Fills=\"True\"", StringComparison.Ordinal)).ToList();
-            Assert.Equal(33, pickers.Count);
+            Assert.Equal(34, pickers.Count);
             Assert.All(pickers, t => Assert.Contains("MinWidth=\"120\" HorizontalAlignment=\"Left\" MaxWidth=", t));
 
             var more = Named(page, "GyroSensitivityMore");

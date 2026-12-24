@@ -1190,6 +1190,42 @@ namespace PadForge.Common.Input
 
             public long LedBrightnessTick;
             public byte LedBrightness;
+
+            /// <summary>The game's silence since it wrote the bar, and since
+            /// it wrote the player lights. A device's Keep the Game's Color
+            /// is measured against them (#629).</summary>
+            public GameQuiet LightbarQuiet;
+            public GameQuiet PlayerIndQuiet;
+
+            /// <summary>The newest write of any subsystem, or 0 before
+            /// any.</summary>
+            public readonly long Newest => Math.Max(
+                Math.Max(Math.Max(RumbleTick, RightTrigTick), Math.Max(LeftTrigTick, MicLedTick)),
+                Math.Max(Math.Max(LightbarTick, PlayerIndTick), Math.Max(LightbarSetupTick, LedBrightnessTick)));
+
+            /// <summary>Another game has started: the lights of the one that
+            /// closed go.</summary>
+            public void ForgetLights()
+            {
+                LightbarTick = 0;
+                PlayerIndTick = 0;
+                LightbarQuiet.Forget();
+                PlayerIndQuiet.Forget();
+            }
+
+            /// <summary>What a hold past <see cref="ExternalClaimLapseMs"/>
+            /// keeps of the claim: the bar and the player lights.</summary>
+            public readonly ExternalSubsystemState LightsOnly() => new()
+            {
+                LightbarTick = LightbarTick,
+                LightbarR = LightbarR,
+                LightbarG = LightbarG,
+                LightbarB = LightbarB,
+                LightbarQuiet = LightbarQuiet,
+                PlayerIndTick = PlayerIndTick,
+                PlayerInd = PlayerInd,
+                PlayerIndQuiet = PlayerIndQuiet,
+            };
         }
 
         /// <summary>Decides whether this dispatch asserts a mirrored
@@ -1226,13 +1262,19 @@ namespace PadForge.Common.Input
         /// busy (<c>IsHoldingState</c>, true for any forwarded effect
         /// payload) instead of whether the lane had the BAR. Tests over the
         /// helpers alone stayed green through that swap, so the mutation
-        /// that reproduces the regression has to be able to reach this.</para></summary>
+        /// that reproduces the regression has to be able to reach this.</para>
+        ///
+        /// <para><paramref name="holdOver"/> is a silence that ended this
+        /// device's hold on the game's color (#629). The pass-through forwards
+        /// no bar during a silence, so this pass may take it back before the
+        /// lane's own window ends.</para></summary>
         internal static bool ShouldAssertLightbar(
-            int padIndex, Guid deviceGuid, bool gameDrivenBar, bool isDs5)
-            => !((gameDrivenBar
-                    || DualSensePassthroughDispatcher.IsHoldingLightbar(padIndex))
-                && isDs5
-                && DualSensePassthroughDispatcher.IsPassthroughTarget(padIndex, deviceGuid));
+            int padIndex, Guid deviceGuid, bool gameDrivenBar, bool isDs5, bool holdOver = false)
+            => holdOver
+                || !((gameDrivenBar
+                        || DualSensePassthroughDispatcher.IsHoldingLightbar(padIndex))
+                    && isDs5
+                    && DualSensePassthroughDispatcher.IsPassthroughTarget(padIndex, deviceGuid));
 
         /// <summary>One device's overrides with a game mod's hold (#529)
         /// filled in, and which subsystems the mod's values took.</summary>
@@ -1403,13 +1445,12 @@ namespace PadForge.Common.Input
         /// re-assign it, and it never picks up its slot's identity color.</para>
         ///
         /// <para>The first is <see cref="ExternalSubsystemState"/>. It is
-        /// static, keyed by pad index, and deliberately never reset so a
-        /// game's lightbar write survives VC recreates on the slot (#191).
-        /// That makes <c>LightbarEverExternal</c> true forever once anything
-        /// writes the bar, which permanently disarms the identity floor:
+        /// static and keyed by pad index, and it stands for as long as the
+        /// game's color is held. That keeps <c>LightbarEverExternal</c> true
+        /// and the identity floor disarmed:
         /// <c>floorArmed = playerNumber &gt; 0 &amp;&amp; !LightbarEverExternal</c>.
-        /// Surviving a VC recreate is right. Surviving the device leaving
-        /// the slot is not, because the next assignment is a fresh claim.</para>
+        /// It must not survive the device leaving the slot, because the next
+        /// assignment is a fresh claim.</para>
         ///
         /// <para>The second is <see cref="_ownedLastDispatch"/>. An unassigned
         /// device is skipped by the guid filter rather than removed, so its
@@ -1454,6 +1495,7 @@ namespace PadForge.Common.Input
                     _prevMacroLeftTrig.Remove(g);
                     _flydigiSides.Remove(g);
                     _audioMuteBurstLeft.Remove(g);
+                    _barPainted.TryRemove(g, out _);
                     RearmAudioAsserts(g);
                 }
                 // A new assignment starts with no external lighting claim.
@@ -1503,25 +1545,34 @@ namespace PadForge.Common.Input
             public byte? LightbarSetup;
             public byte? LedBrightness;
 
-            /// <summary>True once ANY external write has touched this
-            /// slot's lightbar this process lifetime (the backing state
-            /// is never reset, surviving VC recreates on the slot), even
-            /// outside the grace window. The DS5 player-identity idle floor (#191) stands
-            /// down permanently after that: pre-floor behavior let a
-            /// game's last lightbar write persist in firmware forever
-            /// (the enable bit stayed clear when unconfigured), and a
-            /// floor that reclaims the bar 1.5 s after a one-shot game
-            /// write would stomp exactly those games.</summary>
+            /// <summary>True from an external write of this slot's lightbar
+            /// until the device's hold on it is over (#629), outside the
+            /// grace window too. The DS5 player-identity idle floor (#191)
+            /// stands down meanwhile: a floor that reclaims the bar 1.5 s
+            /// after a one-shot game write would stomp exactly the games
+            /// that set it once.</summary>
             public bool LightbarEverExternal;
 
-            /// <summary>True once ANY external write has touched this
-            /// slot's player-indicator row this process lifetime, even
-            /// outside the grace window. Same stand-down semantic as
-            /// <see cref="LightbarEverExternal"/>: PadForge's identity
-            /// floor owns the pips until something else claims them, and
-            /// then yields for the session so the claimant's row persists
-            /// in firmware instead of being overwritten 1.5 s later.</summary>
+            /// <summary>The same for this slot's player-indicator row:
+            /// PadForge's identity floor owns the pips until something else
+            /// claims them, and then yields for the hold, so the claimant's
+            /// row persists in firmware instead of being overwritten 1.5 s
+            /// later.</summary>
             public bool PlayerIndicatorEverExternal;
+
+            /// <summary>When the bar was last written externally, and the
+            /// silences the device's hold is measured against
+            /// (<see cref="WithinHold"/>).</summary>
+            public long LightbarTick;
+            public GameQuiet LightbarQuiet;
+            public GameQuiet PlayerIndicatorQuiet;
+
+            /// <summary>The last player-indicator byte an external writer
+            /// set, retained past the grace window the way
+            /// <see cref="LastLightbarRgb"/> is, for the frame that has to
+            /// write the row once while the writer's lights are
+            /// held.</summary>
+            public byte? LastPlayerIndicator;
             /// <summary>The last RGB an external writer set, RETAINED past
             /// the grace window (unlike <see cref="LightbarRgb"/>, which is
             /// grace-gated and means "they own the bar right now"). When
@@ -1550,20 +1601,31 @@ namespace PadForge.Common.Input
         /// mirror those bytes (per subsystem, independently) so PadForge
         /// keeps animating subsystems the writer didn't touch while
         /// preserving the writer's intent for the ones it did.</para></summary>
-        public static void NotifyExternalSubsystems(int padIndex, ReadOnlySpan<byte> effectPayload)
+        /// <param name="frame">Whose the frame is (#629). The game's keeps
+        /// the lights it set, another game's first light ends those of the
+        /// one that closed, and output beside a closed game renews
+        /// neither.</param>
+        public static void NotifyExternalSubsystems(int padIndex, ReadOnlySpan<byte> effectPayload,
+            GameFrame frame = default)
         {
             if (effectPayload.Length < 47) return;
             byte vf0 = effectPayload[0];
             byte vf1 = effectPayload[1];
             byte rumbleVf2 = effectPayload[38];
-            long now = Environment.TickCount64;
+            long now = frame.At != 0 ? frame.At : Environment.TickCount64;
             string rumbleTransition = null;
             bool triggerChanged = false;
+            bool lightChanged = false;
 
             lock (s_externalStateLock)
             {
-                if (!s_externalState.TryGetValue(padIndex, out var st))
-                    st = default;
+                bool known = s_externalState.TryGetValue(padIndex, out var st);
+                if (frame.Whose == GameOutput.AnotherGame) st.ForgetLights();
+                else if (frame.Whose == GameOutput.TheGame)
+                {
+                    st.LightbarQuiet.Output(now, frame.GameRan);
+                    st.PlayerIndQuiet.Output(now, frame.GameRan);
+                }
 
                 // validFlag0 bits 0 + 1: rumble. Bit 0 is "compatible
                 // vibration" (DS4-style motor rumble) and bit 1 is
@@ -1641,18 +1703,26 @@ namespace PadForge.Common.Input
                     st.MicLed = effectPayload[8];
                 }
                 // validFlag1 bit 2: lightbar RGB. 3 bytes at payload[44..46].
+                // The same color again after a silence as long as the
+                // shortest hold may have to return to a pad that let it go.
                 if ((vf1 & 0x04) != 0)
                 {
+                    lightChanged = now - st.LightbarTick >= GameColorHold.ShortestMs
+                        || !effectPayload.Slice(44, 3).SequenceEqual([st.LightbarR, st.LightbarG, st.LightbarB]);
                     st.LightbarTick = now;
                     st.LightbarR = effectPayload[44];
                     st.LightbarG = effectPayload[45];
                     st.LightbarB = effectPayload[46];
+                    st.LightbarQuiet.Wrote(now);
                 }
                 // validFlag1 bit 4: player indicator. Single byte at payload[43].
                 if ((vf1 & 0x10) != 0)
                 {
+                    lightChanged |= now - st.PlayerIndTick >= GameColorHold.ShortestMs
+                        || st.PlayerInd != effectPayload[43];
                     st.PlayerIndTick = now;
                     st.PlayerInd = effectPayload[43];
+                    st.PlayerIndQuiet.Wrote(now);
                 }
 
                 // validFlag2 (payload[38]) per bit, the map the synthesizer composes
@@ -1685,7 +1755,11 @@ namespace PadForge.Common.Input
                     st.LedBrightness = effectPayload[42];
                 }
 
-                s_externalState[padIndex] = st;
+                // A frame that writes nothing claims nothing. A record of it
+                // had no tick to lapse by, and kept a settled Screen Color
+                // writer awake for good.
+                if (known || (vf0 & 0x0F) != 0 || (vf1 & 0x15) != 0 || (vf2 & 0x07) != 0)
+                    s_externalState[padIndex] = st;
             }
 
             if (rumbleTransition != null)
@@ -1698,10 +1772,20 @@ namespace PadForge.Common.Input
             // way a game mod's change does.
             if (triggerChanged && SlotHasFlydigi(padIndex))
                 NotifyModEffectsChanged(padIndex);
+            if (!_instances.TryGetValue(padIndex, out var inst) || inst == null) return;
+            // A pad the pass-through lane does not write takes the game's
+            // lights from this record, and a slot without an animation runs
+            // no pass to bring them.
+            if (lightChanged && inst._mirrorsLights) RequestFullRefresh(padIndex);
             // A writer asleep on a settled Screen Color has a game's write to
             // take at its next tick.
-            if (_instances.TryGetValue(padIndex, out var asleep)) asleep?.Unpark();
+            inst.Unpark();
         }
+
+        /// <summary>Whether the last full pass served a Sony pad that takes
+        /// the game's lights from the mirror alone: a DualShock 4, or a pad on
+        /// another PC.</summary>
+        private volatile bool _mirrorsLights;
 
         private const int MirrorLogPerSecond = 200;
 
@@ -1823,12 +1907,13 @@ namespace PadForge.Common.Input
             => newestTick != 0 && nowTicks - newestTick >= ExternalClaimLapseMs;
 
         /// <summary>Hands the lightbar and the player pips back when the
-        /// program that claimed them is gone.
+        /// program that claimed them is gone, or silent for longer than the
+        /// slot's devices keep its lights (#629).
         ///
         /// <para>PadForge stands down from both the moment anything else
         /// writes them, so a game's color is not fought over. That half was
-        /// right. The missing half is that the claim never lapsed: the record
-        /// backing <see cref="ExternalSubsystemState.LightbarEverExternal"/>
+        /// right. The missing half was that the claim never lapsed: the record
+        /// behind <see cref="ExternalSubsystemOverrides.LightbarEverExternal"/>
         /// was only ever dropped when the slot's assigned devices changed, so
         /// after a game exited the bar sat on whatever it last set for the
         /// rest of the process. Reported by two users and reproduced here on
@@ -1836,25 +1921,111 @@ namespace PadForge.Common.Input
         /// with ledBit=False, PadForge deliberately not claiming a bar nobody
         /// owns any more.</para>
         ///
-        /// <para>Gated on the NEWEST tick across every subsystem, not on the
-        /// lightbar's own. A game that sets the bar once at a loading screen
-        /// and then drives only rumble still counts as present, which is the
-        /// case #191 exists to protect. Only a slot where nothing external has
-        /// written anything for fifteen seconds is treated as abandoned.</para></summary>
-        private void ExpireLapsedExternalClaim(int padIndex)
+        /// <para>The claim is gated on the NEWEST tick across every subsystem,
+        /// not on the lightbar's own. A game that sets the bar once at a
+        /// loading screen and then drives only rumble still counts as present,
+        /// which is the case #191 exists to protect. Past it only a light that
+        /// a device still holds stays.</para>
+        ///
+        /// <para>A light whose last hold is over while the rest of the claim
+        /// stands is kept as ended. The pass then takes the bar back although
+        /// the pass-through lane's window is still open, and a longer choice
+        /// made afterward does not revive the color.</para></summary>
+        private static void ExpireLapsedExternalClaim(int padIndex, int holds, bool gameRuns)
         {
             long now = Environment.TickCount64;
             lock (s_externalStateLock)
             {
                 if (!s_externalState.TryGetValue(padIndex, out var st)) return;
-                long newest = Math.Max(
-                    Math.Max(Math.Max(st.RumbleTick, st.RightTrigTick),
-                             Math.Max(st.LeftTrigTick, st.MicLedTick)),
-                    Math.Max(Math.Max(st.LightbarTick, st.PlayerIndTick),
-                             Math.Max(st.LightbarSetupTick, st.LedBrightnessTick)));
-                if (!ExternalClaimHasLapsed(newest, now)) return;
-                s_externalState.Remove(padIndex);
+                bool bar = st.LightbarTick != 0 && !GameColorHold.AllOver(holds, st.LightbarQuiet, now, gameRuns);
+                bool pips = st.PlayerIndTick != 0 && !GameColorHold.AllOver(holds, st.PlayerIndQuiet, now, gameRuns);
+                if (ExternalClaimHasLapsed(st.Newest, now))
+                {
+                    if (!bar && !pips)
+                    {
+                        s_externalState.Remove(padIndex);
+                        return;
+                    }
+                    st = st.LightsOnly();
+                }
+                if (!bar) st.LightbarQuiet.End();
+                if (!pips) st.PlayerIndQuiet.End();
+                s_externalState[padIndex] = st;
             }
+        }
+
+        /// <summary>Whether an external writer still holds more of the slot
+        /// than a light it set earlier. Such a slot's passes do not settle.
+        /// A held light does not change until the pass that ends its
+        /// hold.</summary>
+        private static bool ExternalClaimStands(int padIndex)
+        {
+            lock (s_externalStateLock)
+                return s_externalState.TryGetValue(padIndex, out var st)
+                    && !ExternalClaimHasLapsed(st.Newest, Environment.TickCount64);
+        }
+
+        /// <summary>The slot's virtual controller goes, so no later pass ends
+        /// the game's hold on the slot's controllers: one last pass gives them
+        /// their own lights back (#629). The game's whole record goes first,
+        /// since a pass within the grace window would send its last rumble
+        /// again. A dispatcher another one has replaced leaves the slot
+        /// alone.</summary>
+        internal void HandBackGameLights()
+        {
+            if (!_instances.TryGetValue(_padIndex, out var live) || live != this) return;
+            lock (s_externalStateLock)
+            {
+                if (!s_externalState.TryGetValue(_padIndex, out var st)
+                    || (st.LightbarTick == 0 && st.PlayerIndTick == 0)) return;
+                s_externalState.Remove(_padIndex);
+            }
+            ApplyOnce();
+        }
+
+        /// <summary>One pad's overrides under its own hold (#629): once the
+        /// silence has ended it, the game's light is PadForge's again, while
+        /// a pad with a longer hold still shows it.</summary>
+        internal static ExternalSubsystemOverrides WithinHold(ExternalSubsystemOverrides ov, int holdSeconds,
+            long now, bool gameRuns, out bool barOver)
+        {
+            barOver = ov.LightbarEverExternal && GameColorHold.Over(holdSeconds, ov.LightbarQuiet, now, gameRuns);
+            if (barOver)
+            {
+                ov.LightbarRgb = null;
+                ov.LastLightbarRgb = null;
+                ov.LightbarEverExternal = false;
+            }
+            if (ov.PlayerIndicatorEverExternal
+                && GameColorHold.Over(holdSeconds, ov.PlayerIndicatorQuiet, now, gameRuns))
+            {
+                ov.PlayerIndicator = null;
+                ov.LastPlayerIndicator = null;
+                ov.PlayerIndicatorEverExternal = false;
+            }
+            return ov;
+        }
+
+        /// <summary>The color this dispatcher last put on each DualSense's
+        /// bar and when, or -1 for a bar that lost it: the pad came back or a
+        /// frame to it failed.</summary>
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, (int Rgb, long At)> _barPainted = new();
+
+        /// <summary>Whether a DualSense shows something else than the color
+        /// its game set, because the bar changed after the game wrote it: a
+        /// macro's or a mod's color that has ended, or a pad that came back
+        /// (#629). A DualSense keeps a color by itself, so without one of
+        /// these nothing is written during a hold.</summary>
+        private bool BarLostGameColor(Guid device, in ExternalSubsystemOverrides ov)
+            => _barPainted.TryGetValue(device, out var painted)
+                && painted.At >= ov.LightbarTick
+                && painted.Rgb != ((ov.LastLightbarRgb[0] << 16) | (ov.LastLightbarRgb[1] << 8) | ov.LastLightbarRgb[2]);
+
+        private void NotePaintedBar(Guid device, IReadOnlyDictionary<string, object> fields)
+        {
+            if (fields.TryGetValue("validFlag1", out var flags) && flags is byte vf1 && (vf1 & 0x04) != 0
+                && fields.TryGetValue("lightbar", out var bar) && bar is byte[] { Length: >= 3 } rgb)
+                _barPainted[device] = ((rgb[0] << 16) | (rgb[1] << 8) | rgb[2], Environment.TickCount64);
         }
 
         private static ExternalSubsystemOverrides GetActiveOverrides(int padIndex)
@@ -1888,11 +2059,16 @@ namespace PadForge.Common.Input
                 if (now - st.LightbarTick < ExternalSubsystemGraceMs)
                     ov.LightbarRgb = new byte[] { st.LightbarR, st.LightbarG, st.LightbarB };
                 ov.LightbarEverExternal = st.LightbarTick != 0;
+                ov.LightbarTick = st.LightbarTick;
+                ov.LightbarQuiet = st.LightbarQuiet;
                 if (st.LightbarTick != 0)
                     ov.LastLightbarRgb = new[] { st.LightbarR, st.LightbarG, st.LightbarB };
                 if (now - st.PlayerIndTick < ExternalSubsystemGraceMs)
                     ov.PlayerIndicator = st.PlayerInd;
                 ov.PlayerIndicatorEverExternal = st.PlayerIndTick != 0;
+                ov.PlayerIndicatorQuiet = st.PlayerIndQuiet;
+                if (st.PlayerIndTick != 0)
+                    ov.LastPlayerIndicator = st.PlayerInd;
                 if (now - st.LightbarSetupTick < ExternalSubsystemGraceMs)
                     ov.LightbarSetup = st.LightbarSetup;
                 if (now - st.LedBrightnessTick < ExternalSubsystemGraceMs)
@@ -2103,6 +2279,10 @@ namespace PadForge.Common.Input
         private int _peripheralRefreshState;
         private long _peripheralRefreshAt;
 
+        /// <summary>1 while the next refresh owes the slot's pads a pass
+        /// too.</summary>
+        private int _refreshPads;
+
         /// <summary>Asks a slot's dispatcher for a pass over its lit
         /// peripherals alone, because something they show changed outside it:
         /// the game's lightbar on the slot's virtual
@@ -2119,22 +2299,46 @@ namespace PadForge.Common.Input
             // A slot that lit nothing last pass needs no refresh, unless a
             // device gained a path since.
             if (!evenUnlit && d._litPeripherals == 0) return;
+            d.QueueRefresh();
+        }
+
+        /// <summary>The same for a light the slot's Sony pads show as well: a
+        /// hold on a game's light has ended, or a pad the pass-through lane
+        /// does not write has a new one to take (#629). The refresh that runs
+        /// next is a full pass.</summary>
+        internal static void RequestFullRefresh(int padIndex)
+        {
+            if (!_instances.TryGetValue(padIndex, out var d) || d == null || d._disposed) return;
+            // A full fence, so the refresh that is ending now either takes
+            // the request or is seen as over.
+            System.Threading.Interlocked.Exchange(ref d._refreshPads, 1);
+            d.QueueRefresh();
+        }
+
+        /// <summary><see cref="RequestFullRefresh"/> for every slot.</summary>
+        internal static void RequestFullRefreshAll()
+        {
+            foreach (var pad in _instances.Keys) RequestFullRefresh(pad);
+        }
+
+        private void QueueRefresh()
+        {
             while (true)
             {
-                int state = System.Threading.Volatile.Read(ref d._peripheralRefreshState);
+                int state = System.Threading.Volatile.Read(ref _peripheralRefreshState);
                 if (state == 2) return;
                 if (state == 1)
                 {
-                    if (System.Threading.Interlocked.CompareExchange(ref d._peripheralRefreshState, 2, 1) == 1) return;
+                    if (System.Threading.Interlocked.CompareExchange(ref _peripheralRefreshState, 2, 1) == 1) return;
                     continue;
                 }
-                if (System.Threading.Interlocked.CompareExchange(ref d._peripheralRefreshState, 1, 0) == 0) break;
+                if (System.Threading.Interlocked.CompareExchange(ref _peripheralRefreshState, 1, 0) == 0) break;
             }
             System.Threading.ThreadPool.UnsafeQueueUserWorkItem(
-                static state => ((UserEffectsDispatcher)state).RunPeripheralRefresh(), d);
+                static state => ((UserEffectsDispatcher)state).RunRefresh(), this);
         }
 
-        private void RunPeripheralRefresh()
+        private void RunRefresh()
         {
             bool idle = false;
             try
@@ -2145,8 +2349,9 @@ namespace PadForge.Common.Input
                     if (wait > 0) System.Threading.Thread.Sleep((int)Math.Min(wait, AnimTickMs));
                     // Requests from here on owe one more pass.
                     System.Threading.Volatile.Write(ref _peripheralRefreshState, 1);
+                    bool pads = System.Threading.Interlocked.Exchange(ref _refreshPads, 0) != 0;
                     _peripheralRefreshAt = Environment.TickCount64;
-                    DispatchSnapshot(peripheralsOnly: true);
+                    DispatchSnapshot(peripheralsOnly: !pads);
                     if (System.Threading.Interlocked.CompareExchange(ref _peripheralRefreshState, 0, 1) == 1)
                     {
                         idle = true;
@@ -2833,8 +3038,7 @@ namespace PadForge.Common.Input
             // check here, before the walks below. The picture it took stays
             // taken, so the pass that follows picks nothing again.
             if (!ScreenColor.ScreenColorSource.CanRepeat(pass.Uses)) return No("screen");
-            lock (s_externalStateLock)
-                if (s_externalState.ContainsKey(_padIndex)) return No("external");
+            if (ExternalClaimStands(_padIndex)) return No("external");
             if (GameModEffects.AnyHeld || MacroTriggerEffectsProvider?.Invoke(_padIndex)?.Any == true) return No("mod or macro hold");
             if (s_audioRoutesReleased != pass.RoutesReleased || !_usbRouteRetryAt.IsEmpty) return No("route");
 
@@ -2884,7 +3088,8 @@ namespace PadForge.Common.Input
             }
             if (lit)
             {
-                Common.Input.Peripherals.GameLightbarCapture.Read(_padIndex, nowMs, out int? fresh, out _);
+                Common.Input.Peripherals.GameLightbarCapture.Read(_padIndex, nowMs, GameColorHold.DefaultSeconds,
+                    out int? fresh, out _);
                 if (fresh != null || MacroKeyColorsProvider?.Invoke(_padIndex)?.Any == true) return No("game color");
             }
             foreach (var pad in pass.Pads)
@@ -3406,7 +3611,8 @@ namespace PadForge.Common.Input
                 return false;
             }
 
-            Common.Input.Peripherals.GameLightbarCapture.Read(_padIndex, nowMs, out int? fresh, out int? last);
+            Common.Input.Peripherals.GameLightbarCapture.Read(_padIndex, nowMs, GameColorHold.SecondsFor(devCfg),
+                out int? fresh, out int? last);
             // A game mod's lightbar color (#529) where no game color is
             // live, the way the DualSense takes it: a game's write wins.
             if (fresh == null && modColor.HasValue)
@@ -3575,9 +3781,14 @@ namespace PadForge.Common.Input
             // identity winner in the loop below, so two dispatchers
             // sharing one pad write the same number instead of fighting.
             // Before reading the overrides: if nothing external has written
-            // this slot for fifteen seconds, the claimant is gone and the
-            // identity floor takes the bar and the pips back.
-            ExpireLapsedExternalClaim(_padIndex);
+            // this slot for fifteen seconds, the claimant is gone. The
+            // identity floor takes the bar and the pips back with it, or when
+            // the last of the devices' holds on them is over (#629).
+            int holds = GameColorHold.SetOf(cfg, perDeviceCfgs);
+            Common.Input.Peripherals.GameLightbarCapture.SetHolds(_padIndex, holds);
+            bool gameRuns = GameColorHold.OutlastsDefault(holds)
+                && Common.Input.Peripherals.GameLightbarCapture.GameRuns(_padIndex);
+            ExpireLapsedExternalClaim(_padIndex, holds, gameRuns);
 
             int playerNumber = SettingsManager.SlotOrders.GetGlobalSlotNumber(_padIndex);
             // GetGlobalSlotNumber returns 0 for a slot that exists and is
@@ -3654,6 +3865,7 @@ namespace PadForge.Common.Input
             {
                 _litPeripherals = 0;
                 _peripheralKinds = EmptyPeripheralKinds;
+                _mirrorsLights = false;
                 NoteFlydigiSlot(false, false);
                 return;
             }
@@ -3681,6 +3893,7 @@ namespace PadForge.Common.Input
             int litPeripherals = 0;
             Dictionary<Guid, bool> peripheralKinds = null;
             bool flydigiAny = false, flydigiHeld = false;
+            bool mirrorsLights = false;
             var seen = settles ? new List<SeenDevice>(guids.Count) : null;
             var pads = settles ? new List<SettledPad>(2) : null;
             long passSeq;
@@ -3704,9 +3917,7 @@ namespace PadForge.Common.Input
                 // pair after the stop with no timer left to correct it
                 // (#434).
                 var overrides = GetActiveOverrides(_padIndex);
-                if (settles)
-                    lock (s_externalStateLock)
-                        if (s_externalState.ContainsKey(_padIndex)) t_unsettled = true;
+                if (settles && ExternalClaimStands(_padIndex)) t_unsettled = true;
                 if (testTarget != Guid.Empty)
                 {
                     overrides.RumbleRight = null;
@@ -3781,6 +3992,7 @@ namespace PadForge.Common.Input
                         _prevPadForgeWantsRightTrig[ud.InstanceGuid] = true;
                         _prevPadForgeWantsMicLed[ud.InstanceGuid] = true;
                         _prevPadForgeWantsPips[ud.InstanceGuid] = true;
+                        _barPainted[ud.InstanceGuid] = (-1, Environment.TickCount64);
                         _audioMuteBurstLeft[ud.InstanceGuid] = AudioMuteBurstFrames;
                         RearmAudioAsserts(ud.InstanceGuid);
                         // A BT re-pair also puts the LEDs back under firmware
@@ -4005,6 +4217,7 @@ namespace PadForge.Common.Input
                         _prevPadForgeWantsRightTrig[ud.InstanceGuid] = true;
                         _prevPadForgeWantsMicLed[ud.InstanceGuid] = true;
                         _prevPadForgeWantsPips[ud.InstanceGuid] = true;
+                        _barPainted[ud.InstanceGuid] = (-1, Environment.TickCount64);
                         // Same reasoning for the mic: a prior owner may
                         // have left the pad hardware-muted, so a fresh
                         // claim re-arms the bounded unmute burst.
@@ -4033,9 +4246,22 @@ namespace PadForge.Common.Input
                     // capture; the per-device copy carries dispatcher adds.
                     var devOverrides = overrides;
 
+                    // Resolve this device's per-device lighting config.
+                    // Falls back to the slot's anchor config if missing
+                    // (transient case before the dictionary is wired).
+                    DeviceSlotConfig devCfg = null;
+                    if (perDeviceCfgs != null
+                        && perDeviceCfgs.TryGetValue(ud.InstanceGuid, out var resolved))
+                        devCfg = resolved;
+                    devCfg ??= cfg;
+                    // The game's lights last as long as this pad keeps them.
+                    devOverrides = WithinHold(devOverrides, GameColorHold.SecondsFor(devCfg),
+                        Environment.TickCount64, gameRuns, out bool barHoldOver);
+
                     string path = ud.DevicePath;
                     if (string.IsNullOrEmpty(path)) continue;
                     bool isBluetooth = PlayStationEffectWriter.IsBluetoothPath(path);
+                    mirrorsLights |= !isDs5 || RemoteLinkOutputRouter.IsPeerPath(path);
 
                     // Resolve the HM profile whose extendedOutputReport spec
                     // describes this device's wire format. The synthesizer
@@ -4132,13 +4358,13 @@ namespace PadForge.Common.Input
                     bool gameDrivenBar = devOverrides.LightbarRgb != null
                         && devOverrides.LightbarRgb.Length >= 3;
                     // The mirror override decays with the 1.5 s grace, but
-                    // the pass-through re-asserts the game's bytes for its
-                    // whole idle window (up to 15 s after the last packet).
-                    // Suppress for as long as the pass-through HOLDS the
-                    // bar, or a game rewriting it every few seconds
-                    // re-opens the two-writer flashing this fixed. The
-                    // pass-through's own release hands the identity bar
-                    // back, so nothing is lost while suppressed.
+                    // the pass-through counts as the bar's writer for its
+                    // whole idle window (up to 15 s after the last packet
+                    // that set it). Suppress for as long as the pass-through
+                    // HOLDS the bar, or a game rewriting it every few seconds
+                    // re-opens the two-writer flashing this fixed. A silence
+                    // that ended this pad's hold (#629) ends that too, since
+                    // the lane forwards nothing while the game is silent.
                     //
                     // "Holds the bar" has to mean the BAR. This asked
                     // IsHoldingState, which is true whenever the lane has
@@ -4154,7 +4380,7 @@ namespace PadForge.Common.Input
                     // through GateMirroredSubsystem, which is exactly why
                     // it presented as "only the lightbar is dead".
                     bool assertLightbar = ShouldAssertLightbar(
-                        _padIndex, ud.InstanceGuid, gameDrivenBar, isDs5);
+                        _padIndex, ud.InstanceGuid, gameDrivenBar, isDs5, barHoldOver);
                     if (!assertLightbar) t_unsettled = true;
 
                     // A game mod's hold (#529) fills each subsystem a game is
@@ -4173,15 +4399,17 @@ namespace PadForge.Common.Input
                     var macroFill = FillFromMacroEffects(devOverrides, macroLeftTrig, macroRightTrig, isDs5);
                     devOverrides = macroFill.Overrides;
 
-                    // Resolve this device's per-device lighting config.
-                    // Falls back to the slot's anchor config if missing
-                    // (transient case before the dictionary is wired).
-                    DeviceSlotConfig devCfg = null;
-                    if (perDeviceCfgs != null
-                        && perDeviceCfgs.TryGetValue(ud.InstanceGuid, out var resolved))
-                        devCfg = resolved;
-                    devCfg ??= cfg;
-                    if (devCfg == null) continue;
+                    // Nothing covers the game's color any more, and the bar
+                    // lost it: put it back once. A pad fresh from Bluetooth
+                    // gets it again until SDL's own late color is past.
+                    if (isDs5 && devOverrides.LightbarRgb == null && devOverrides.LastLightbarRgb != null
+                        && Ds4EffectSynthesizer.IsUnconfigured(devCfg)
+                        && (BtLateWriteOwed(ud.InstanceGuid) || BarLostGameColor(ud.InstanceGuid, devOverrides)))
+                    {
+                        devOverrides.LightbarRgb = devOverrides.LastLightbarRgb;
+                        assertLightbar = true;
+                        t_unsettled = true;
+                    }
 
                     // Impulse-trigger → DualSense Adaptive Trigger Vibration
                     // auto-route. When the slot's output VC is XInput-class
@@ -4358,12 +4586,13 @@ namespace PadForge.Common.Input
 
                     // Player indicator, same rule. PadForge authors the row
                     // when the user picked a deliberate PlayerLedMode, or
-                    // while the #191 identity floor is still armed because
-                    // nothing external has ever claimed the pips. Once
-                    // something has, the floor yields for the session
-                    // exactly as the lightbar's does, so an SDL or Steam
-                    // Input player-index assignment persists in firmware
-                    // instead of being overwritten 1.5 s later.
+                    // while the #191 identity floor is armed because no
+                    // external claim on the pips is held. Once something
+                    // claims them, the floor yields for as long as the
+                    // device keeps a game's lights (#629), exactly as the
+                    // lightbar's does, so an SDL or Steam Input player-index
+                    // assignment persists in firmware instead of being
+                    // overwritten 1.5 s later.
                     bool padForgeWantsPips = devCfg == null
                         || devCfg.PlayerLedMode != PlayerLedMode.PlayerNumber
                         || !devOverrides.PlayerIndicatorEverExternal;
@@ -4373,6 +4602,11 @@ namespace PadForge.Common.Input
                     bool assertPips = pipsGate.Assert
                         | ModHoldEnded(_prevModPips, ud.InstanceGuid, modFill.PlayerLights);
                     _prevPadForgeWantsPips[ud.InstanceGuid] = pipsGate.NextPrev;
+                    // The row is written once although the game's lights are
+                    // held: the pad came back, or a mod's hold ended.
+                    if (assertPips && !devOverrides.PlayerIndicator.HasValue
+                        && devCfg.PlayerLedMode == PlayerLedMode.PlayerNumber)
+                        devOverrides.PlayerIndicator = devOverrides.LastPlayerIndicator;
                     // A gate that moved or a hold that ended asserts once.
                     if (rightTrigGate.NextPrev != prevPadForgeWantsRightAt || leftTrigGate.NextPrev != prevPadForgeWantsLeftAt
                         || micLedGate.NextPrev != prevWantsMicLed || pipsGate.NextPrev != prevWantsPips
@@ -4650,7 +4884,11 @@ namespace PadForge.Common.Input
 
             _litPeripherals = litPeripherals;
             _peripheralKinds = peripheralKinds ?? EmptyPeripheralKinds;
-            if (!peripheralsOnly) NoteFlydigiSlot(flydigiAny, flydigiHeld);
+            if (!peripheralsOnly)
+            {
+                _mirrorsLights = mirrorsLights;
+                NoteFlydigiSlot(flydigiAny, flydigiHeld);
+            }
             var settled = !settles ? null : new SettledPass
             {
                 Anchor = cfg,
@@ -4720,6 +4958,7 @@ namespace PadForge.Common.Input
                             continue;
                         }
                         deliveryStateChanged |= _failedDeliveries.TryRemove(w.Device, out _);
+                        NotePaintedBar(w.Device, w.Fields);
                         // Spend routing transitions after the writer accepts
                         // this frame. Rejected or superseded writes leave them
                         // pending for a fresh retry.

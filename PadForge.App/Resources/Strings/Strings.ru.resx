@@ -2124,6 +2124,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>материнские платы и видеокарты</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>коврики для мыши, гарнитуры и подставки для гарнитур</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Игры перехватывают управление всякий раз, когда записывают подсветку.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Сохранять цвет игры</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Как долго это устройство сохраняет подсветку, заданную игрой. Отсчет идет от последнего вывода игры любого рода, включая вибрацию. Затем возвращается цвет игрока. При значении «До закрытия игры» подсветка сохраняется, пока программа игры не завершится. Если PadForge не может определить, что это за программа, подсветка сохраняется 15 секунд.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>До закрытия игры</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Введите шестизначный шестнадцатеричный код цвета (RRGGBB или #RRGGBB) и нажмите Enter или щелкните в стороне, чтобы применить.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Убрать этот цвет из палитры</value></data>

@@ -1994,6 +1994,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>මවු පුවරු සහ ග්‍රැෆික්ස් කාඩ්පත්</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>මූසික පෑඩ, හෙඩ්සෙට් සහ හෙඩ්සෙට් රඳවන</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ක්‍රීඩා ආලෝකකරණය ලියන සෑම විටම පාලනය ලබා ගනී.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>ක්‍රීඩාවේ වර්ණය තබා ගන්න</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ක්‍රීඩාවක් සැකසූ ආලෝකකරණය මෙම උපාංගය කොපමණ වේලාවක් තබා ගන්නේද යන්න. එය ගණන් කරන්නේ කම්පනය ද ඇතුළුව ක්‍රීඩාවේ ඕනෑම වර්ගයක අවසන් ප්‍රතිදානයේ සිටය. ඉන්පසු ක්‍රීඩක වර්ණය නැවත පැමිණේ. “ක්‍රීඩාව වසන තෙක්” තේරූ විට, ක්‍රීඩාවේ වැඩසටහන අවසන් වන තෙක් එම ආලෝකකරණය තබා ගනී. එම වැඩසටහන කුමක්දැයි PadForge හට හඳුනාගත නොහැකි නම්, එම ආලෝකකරණය තත්පර 15ක් තබා ගනී.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>ක්‍රීඩාව වසන තෙක්</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ඉලක්කම් හයක hex වර්ණයක් (RRGGBB හෝ #RRGGBB) ඇතුළත් කර, යෙදීමට Enter ඔබන්න හෝ වෙනත් තැනක ක්ලික් කරන්න.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>මෙම වර්ණය වර්ණ තලයෙන් ඉවත් කරන්න</value></data>

@@ -1312,6 +1312,9 @@
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>ol hedset, ol maospad, mo ol spika</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>ol hedset</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Ol gem oli tekem kontrol evri taem we oli raetem laet.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Kipim kala blong gem</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hamas taem divaes ia i kipim laet we gem i setem. PadForge i kaontem taem ia stat long las aotput blong gem, eni kaen aotput, wetem seksek tu. Afta, kala blong plea i kambak. “Kasem we gem i klos” i kipim laet ia kasem we program blong gem i finis. Sapos PadForge i no save luksave wanem program i blong gem, i kipim laet ia blong 15 sekon.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kasem we gem i klos</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Raetem wan hex kala wetem sikis namba (RRGGBB o #RRGGBB) mo presem Enter o klik long narafala ples blong putum.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Tekemaot kala ia long paelet</value></data>

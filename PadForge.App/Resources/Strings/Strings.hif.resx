@@ -958,6 +958,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>motherboard aur graphics card</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mousepad, headset, aur headset stand</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Jab bhi game lighting likhe hai, game control le lewe hai.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Game ke color rakho</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Game jon lighting set karis, ii device uske ketna der tak rakhe hai. Time game ke aakhri output se gina jaawe hai, koi bhi kisam ke, rumble bhi. Uske baad player color waapas aawe hai. “Game band hoe tak” ise tab tak rakhe hai jab tak game ke program band nahi hoe. Agar PadForge nai jaan sake ki uu kon program hai, to lighting ke 15 second tak rakhe hai.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Game band hoe tak</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Chhe digit ke hex color (RRGGBB ya #RRGGBB) likho aur lagaae ke liye Enter dabao ya bahar click karo.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Ii rang ke palette se hatao</value></data>

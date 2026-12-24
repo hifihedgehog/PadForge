@@ -129,12 +129,17 @@ namespace PadForge.Common.Input
             byte effectiveRumbleR = rumbleExternal && !rumbleReleased ? overrides.RumbleRight.Value : rumbleRight;
             byte effectiveRumbleL = rumbleExternal && !rumbleReleased ? overrides.RumbleLeft.Value  : rumbleLeft;
 
+            // The game's color, and past its grace window the last one for as
+            // long as the pad keeps it (#629). This pad's frame always sets
+            // the bar, so it has to carry the held color, where a DualSense
+            // frame leaves the bar alone.
+            byte[] game = overrides.LightbarRgb ?? (IsUnconfigured(cfg) ? overrides.LastLightbarRgb : null);
             byte r, g, bRgb;
-            if (overrides.LightbarRgb != null && overrides.LightbarRgb.Length >= 3)
+            if (game != null && game.Length >= 3)
             {
-                r = overrides.LightbarRgb[0];
-                g = overrides.LightbarRgb[1];
-                bRgb = overrides.LightbarRgb[2];
+                r = game[0];
+                g = game[1];
+                bRgb = game[2];
             }
             else
             {
@@ -203,6 +208,17 @@ namespace PadForge.Common.Input
         //  Lightbar resolution
         // ────────────────────────────────────────────────
 
+        /// <summary>Whether nothing on the Lighting card or from a macro
+        /// colors the device now: no macro color, the mode at its
+        /// player-number default, and no reactive overlay. It then shows the
+        /// game's color while it keeps one, and its player color
+        /// otherwise.</summary>
+        internal static bool IsUnconfigured(DeviceSlotConfig cfg)
+            => cfg == null
+                || (cfg.ComputeMacroOverrideIntensity() <= 0f
+                    && cfg.LightbarMode == LightbarMode.PlayerNumber
+                    && cfg.InputReactiveMode == InputReactiveMode.Off);
+
         /// <summary>Composes macro and reactive colors over the base mode.
         /// Callers can supply their device's player-identity color.</summary>
         internal static void ResolveLightbarRgb(
@@ -225,11 +241,7 @@ namespace PadForge.Common.Input
             // Everything configured keeps its existing priority below;
             // the deliberate Off (stealth) resolves to black through
             // the base-mode branch.
-            bool unconfigured = cfg == null
-                || (cfg.ComputeMacroOverrideIntensity() <= 0f
-                    && cfg.LightbarMode == LightbarMode.PlayerNumber
-                    && cfg.InputReactiveMode == InputReactiveMode.Off);
-            if (unconfigured)
+            if (IsUnconfigured(cfg))
             {
                 if (playerNumber > 0 || identityColor.HasValue)
                 {

@@ -1019,6 +1019,9 @@
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>àwọn agbekọ́rí, àwọn mousepad, àti àwọn sípíkà</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>àwọn agbekọ́rí</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Àwọn eré máa ń gba àkóso nígbàkígbà tí wọ́n bá kọ ìmọ́lẹ̀.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Pa àwọ̀ eré mọ́</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Bí ẹ̀rọ yìí ṣe máa pa ìmọ́lẹ̀ tí eré ṣètò mọ́ pẹ́ tó, tí a kà láti ìgbà tí eré náà fi ohunkóhun ránṣẹ́ kẹ́yìn, títí kan ìmìtìtì. Lẹ́yìn náà, àwọ̀ olùṣeré máa padà. “Títí a ó fi pa eré dé” máa ń pa á mọ́ títí ètò eré náà yóò fi parí. Tí PadForge kò bá lè mọ ètò tí ó jẹ́ ti eré náà, ó máa ń pa ìmọ́lẹ̀ náà mọ́ fún ìṣẹ́jú-àáyá 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Títí a ó fi pa eré dé</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Tẹ àwọ̀ hex oní nọ́mbà mẹ́fà (RRGGBB tàbí #RRGGBB) kí o sì tẹ Enter tàbí tẹ ibòmíràn láti lò ó.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Yọ àwọ̀ yìí kúrò nínú àkójọ àwọ̀</value></data>

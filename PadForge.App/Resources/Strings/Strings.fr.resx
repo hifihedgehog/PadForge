@@ -2629,6 +2629,9 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>les cartes mères et les cartes graphiques</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>les tapis de souris, les casques et les supports de casque</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Les jeux prennent la main dès qu'ils écrivent l'éclairage.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Conserver la couleur du jeu</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Durée pendant laquelle cet appareil conserve l'éclairage défini par un jeu, comptée à partir de la dernière sortie du jeu, quelle qu'elle soit, vibration comprise. Ensuite, la couleur de joueur revient. « Jusqu'à la fermeture du jeu » le conserve jusqu'à ce que le programme du jeu se termine. Si PadForge ne peut pas identifier ce programme, l'éclairage est conservé pendant 15 secondes.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Jusqu'à la fermeture du jeu</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Entrez une couleur hexadécimale à six chiffres (RRGGBB ou #RRGGBB) et appuyez sur Entrée ou cliquez ailleurs pour l'appliquer.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Retirer cette couleur de la palette</value></data>

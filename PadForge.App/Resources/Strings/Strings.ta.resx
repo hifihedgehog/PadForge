@@ -2124,6 +2124,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>மதர்போர்டுகள், கிராபிக்ஸ் கார்டுகள்</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>மவுஸ்பேடுகள், ஹெட்செட்டுகள், ஹெட்செட் ஸ்டாண்டுகள்</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>கேம்கள் ஒளியமைப்பை எழுதும்போதெல்லாம் அவை பொறுப்பேற்கும்.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>கேமின் நிறத்தை வைத்திரு</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ஒரு கேம் அமைத்த ஒளியமைப்பை இந்தச் சாதனம் எவ்வளவு நேரம் வைத்திருக்கும் என்பது, ரம்பிள் உட்பட கேமின் எந்த வகையான கடைசி வெளியீட்டிலிருந்தும் கணக்கிடப்படும். அதன்பின் பிளேயர் நிறம் திரும்பும். "கேம் மூடும் வரை" என்பது கேமின் நிரல் முடியும் வரை அதை வைத்திருக்கும். அது எந்த நிரல் என்று PadForge-ஆல் கண்டறிய முடியாவிட்டால், அதை 15 வினாடிகள் வைத்திருக்கும்.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>கேம் மூடும் வரை</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ஆறு இலக்க ஹெக்ஸ் நிறத்தை (RRGGBB அல்லது #RRGGBB) உள்ளிட்டு, பயன்படுத்த Enter-ஐ அழுத்தவும் அல்லது வெளியே கிளிக் செய்யவும்.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>இந்த நிறத்தை வண்ணத்தட்டிலிருந்து அகற்று</value></data>

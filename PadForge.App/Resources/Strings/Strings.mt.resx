@@ -1995,6 +1995,9 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>motherboards u graphics cards</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mousepads, headsets u stands tal-headsets</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Il-logħob jieħdu l-kontroll kull meta jiktbu d-dawl.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Żomm il-kulur tal-logħba</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kemm idum dan l-apparat iżomm id-dawl li ssettjat logħba, meqjus mill-aħħar output tal-logħba ta' kwalunkwe tip, inkluż ir-rumble. Imbagħad jerġa' lura l-kulur tal-plejer. “Sakemm tingħalaq il-logħba” jżomm dak id-dawl sakemm jintemm il-programm tal-logħba. Jekk PadForge ma jistax jagħraf liema programm hu dak, iżomm id-dawl għal 15-il sekonda.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Sakemm tingħalaq il-logħba</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Daħħal kulur hex ta' sitt ċifri (RRGGBB jew #RRGGBB) u agħfas Enter jew ikklikkja barra biex tapplikah.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Neħħi dan il-kulur mill-paletta</value></data>

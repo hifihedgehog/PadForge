@@ -1992,6 +1992,9 @@
   <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>મધરબોર્ડ અને ગ્રાફિક્સ કાર્ડ</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>માઉસપૅડ, હેડસેટ અને હેડસેટ સ્ટૅન્ડ</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>રમતો લાઇટિંગ લખે ત્યારે કબજો લઈ લે છે.</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>રમતનો રંગ જાળવી રાખો</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>રમતે સેટ કરેલી લાઇટિંગ આ ઉપકરણ કેટલો સમય જાળવે છે, રમબલ સહિત રમતના કોઈપણ પ્રકારના છેલ્લા આઉટપુટથી ગણતાં. તે પછી પ્લેયર રંગ પાછો આવે છે. “રમત બંધ થાય ત્યાં સુધી” તેને રમતનો પ્રોગ્રામ સમાપ્ત થાય ત્યાં સુધી જાળવે છે. જો PadForge નક્કી ન કરી શકે કે તે કયો પ્રોગ્રામ છે, તો તે લાઇટિંગને 15 સેકન્ડ સુધી જાળવે છે.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>રમત બંધ થાય ત્યાં સુધી</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>હેક્સ</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>છ અંકનો હેક્સ રંગ (RRGGBB અથવા #RRGGBB) દાખલ કરો અને લાગુ કરવા Enter દબાવો અથવા બહાર ક્લિક કરો.</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>પેલેટમાંથી આ રંગ દૂર કરો</value></data>

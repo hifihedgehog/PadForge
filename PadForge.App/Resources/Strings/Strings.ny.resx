@@ -5437,4 +5437,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Imaletsa zolowetsa zokhazo zomwe mwazipangira mapping kuti zisafike ku mapulogalamu ena. Zina zonse zimadutsa.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Netiweki iyi singathe kupanga kulumikizana kwachindunji (ikuoneka ngati hotspot ya foni kapena NAT ya kampani ya intaneti). Zikatero ulalo umadutsa pa seva yapakati, yomwe imawonjezera kuchedwa. VPN monga ZeroTier, kapena intaneti ya broadband ya kunyumba, ikhoza kupewa zimenezo.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Kuletsa {0}</value></data>
+  <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Sungani mtundu wa masewera</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Nthawi yomwe chipangizochi chimasunga magetsi omwe masewera anakhazikitsa, yowerengedwa kuyambira pa chotuluka chomaliza cha masewera cha mtundu uliwonse, kuphatikizapo kunjenjemera. Kenako mtundu wa wosewera umabwerera. “Mpaka masewera atatsekedwa” imasunga magetsiwo mpaka pulogalamu ya masewera itatha. Ngati PadForge yalephera kudziwa kuti pulogalamuyo ndi iti, magetsiwo amasungidwa kwa masekondi 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Mpaka masewera atatsekedwa</value></data>
 </root>

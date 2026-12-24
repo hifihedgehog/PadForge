@@ -3271,6 +3271,9 @@ namespace PadForge.Services
                 // its own: it rides OVER the base mode, so a slot carrying
                 // only an overlay above a default base is configured.
                 || c.InputReactiveMode != ViewModels.InputReactiveMode.Off
+                // #629: how long a game's color stays is chosen for the
+                // default mode, so it counts without a mode of its own.
+                || c.GameColorHoldSeconds != PadForge.Common.Input.GameColorHold.DefaultSeconds
                 || CarriesKeyColors(c.KeyLighting));
 
         /// <summary>Whether a Key Colors setting holds anything a stand-in
@@ -3311,6 +3314,7 @@ namespace PadForge.Services
                 // Same overlay rule as the DTO twin above, and the same two
                 // settings left out.
                 || c.InputReactiveMode != ViewModels.InputReactiveMode.Off
+                || c.GameColorHoldSeconds != PadForge.Common.Input.GameColorHold.DefaultSeconds
                 || CarriesKeyColors(c.KeyLighting));
 
         /// <summary>Paste companion. Applies a clipboard's device-config
@@ -3783,6 +3787,15 @@ namespace PadForge.Services
                     cfg.AudioMidToHighPercent = cfgData.AudioMidToHighPercent;
                     cfg.AudioCrossFadePercent = cfgData.AudioCrossFadePercent;
 
+                    // #629: how long a game's color stays goes in before the
+                    // mode that brings it into use, and otherwise at the end,
+                    // behind the mode that ends its use. Each write runs a
+                    // dispatcher pass, and a color that one of them finds over
+                    // does not come back.
+                    if (cfgData.LightbarMode == ViewModels.LightbarMode.PlayerNumber
+                        && cfgData.InputReactiveMode == ViewModels.InputReactiveMode.Off)
+                        cfg.GameColorHoldSeconds = cfgData.GameColorHoldSeconds;
+
                     // Unified lightbar mode (v3.1.0+). Migrate from the
                     // legacy bools when the saved value is at the default.
                     // Rev-1 saves skip the fallback entirely: Off is a
@@ -3950,6 +3963,7 @@ namespace PadForge.Services
                         if (cfg.PlayerLedMode == ViewModels.PlayerLedMode.Off)
                             cfg.PlayerLedMode = ViewModels.PlayerLedMode.PlayerNumber;
                     }
+                    cfg.GameColorHoldSeconds = cfgData.GameColorHoldSeconds;
         }
 
         /// <summary>
@@ -5881,6 +5895,7 @@ namespace PadForge.Services
                 ScreenColorBrightness = cfg.ScreenColorBrightness,
                 ScreenColorSmoothing = cfg.ScreenColorSmoothing,
                 ScreenColorSpread = cfg.ScreenColorSpread,
+                GameColorHoldSeconds = cfg.GameColorHoldSeconds,
                 LightbarBatteryLowR  = cfg.LightbarBatteryLowR,
                 LightbarBatteryLowG  = cfg.LightbarBatteryLowG,
                 LightbarBatteryLowB  = cfg.LightbarBatteryLowB,

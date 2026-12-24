@@ -536,6 +536,31 @@ namespace PadForge.Tests
             Assert.Equal(0, pc.Fails);
         });
 
+        /// <summary>The graphics card is away for a moment, as when its driver is
+        /// updated. The picture comes back by itself with a key frame, and the
+        /// window has nothing to say.</summary>
+        [Fact]
+        public void AfterTheCardWasAway_ThePictureComesBack() => OnSta(() =>
+        {
+            using var card = new Card();
+            bool away = false;
+            using var pc = new ThisPc(() =>
+            {
+                if (!Volatile.Read(ref away)) return card.Gpu.Share();
+                Volatile.Write(ref away, false);
+                throw new InvalidOperationException("0x887A0005");
+            });
+            pc.See(10);
+            int keys = pc.KeyFrames;
+            Volatile.Write(ref away, true);
+            pc.Display.Left = true;
+            Until(() => !Volatile.Read(ref away), "the card was not looked for");
+            pc.See(11);
+            Assert.Equal((11, true), pc.Decoded.Last());
+            Assert.True(pc.KeyFrames > keys);
+            Assert.Equal((2, true, 0), (pc.Decoders.Count, pc.Decoders.First().Gone, pc.Fails));
+        });
+
         /// <summary>This PC cannot decode the picture in either way. The window
         /// hears of it once, and the connection goes on, because the sound
         /// does.</summary>

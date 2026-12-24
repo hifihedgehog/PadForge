@@ -101,7 +101,7 @@ namespace PadForge.Services.RemotePlay.Watch
     /// </summary>
     internal sealed class WatchBeat : IDisposable
     {
-        private readonly AutoResetEvent _asked = new(false);
+        private readonly MediaWait _asked = new();
         private readonly IWatchDisplay _display;
         private readonly Action _came;
         private long _at;
@@ -117,7 +117,7 @@ namespace PadForge.Services.RemotePlay.Watch
             new Thread(Run) { IsBackground = true, Name = "Remote Play refresh", Priority = ThreadPriority.Highest }.Start();
         }
 
-        public void Ask() => _asked.Set();
+        public void Ask() => _asked.Wake();
 
         /// <summary>When the refresh was, once, and 0 before it.</summary>
         public long Take() => Interlocked.Exchange(ref _at, 0);
@@ -126,7 +126,7 @@ namespace PadForge.Services.RemotePlay.Watch
         {
             while (true)
             {
-                _asked.WaitOne();
+                _asked.Rest();
                 if (_over) break;
                 _display.WaitForRefresh();
                 Volatile.Write(ref _at, MediaClock.Now);
@@ -139,7 +139,7 @@ namespace PadForge.Services.RemotePlay.Watch
         public void Dispose()
         {
             _over = true;
-            _asked.Set();
+            _asked.Wake();
         }
     }
 }

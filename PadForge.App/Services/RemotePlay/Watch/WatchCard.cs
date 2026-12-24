@@ -79,7 +79,7 @@ namespace PadForge.Services.RemotePlay.Watch
 
         /// <summary>Draws the picture that is on the screen, at the window's
         /// size.</summary>
-        /// <param name="fill">No black beside it. What does not fit is cut
+        /// <param name="fill">It covers the window. What does not fit is cut
         /// off.</param>
         public void Draw(int width, int height, bool fill)
         {

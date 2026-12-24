@@ -757,6 +757,7 @@ namespace PadForge.Tests
             display.Refreshes.Release();
             Until(() => display.Gone);
             Assert.Equal(4, display.Waits);
+            beat.Dispose(); // the thread may be gone before the call that ended it returns
         }
     }
 }

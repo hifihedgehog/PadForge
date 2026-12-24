@@ -82,8 +82,10 @@ namespace PadForge.Services.RemotePlay.Watch
         internal FrameworkElement Element => _host;
 
         /// <summary>Off shows all of the picture, with black where the window has
-        /// another shape. On leaves no black, and what does not fit is cut
-        /// off.</summary>
+        /// another shape. On covers the window, and what does not fit is cut off.
+        /// A black line of a pixel or two stays where the picture is that much
+        /// smaller than the window, because enlarging it would blur all of
+        /// it.</summary>
         internal bool Fill
         {
             get => _fill;

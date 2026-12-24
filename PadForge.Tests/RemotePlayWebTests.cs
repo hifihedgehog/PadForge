@@ -124,7 +124,7 @@ namespace PadForge.Tests
                 string html = await page.Content.ReadAsStringAsync();
                 Assert.Equal(ExtrasPageTests.RepoText("PadForge.App", "WebAssets", "play.html"), html);
                 var links = Regex.Matches(html, "(?:href|src)=\"(/[^\"]+)\"").Select(m => m.Groups[1].Value).ToArray();
-                Assert.Equal(10, links.Length);
+                Assert.Equal(13, links.Length);
                 Assert.All(RemotePlayWeb.Files, f => Assert.Contains(f, links));
                 foreach (string link in links)
                     using (var file = await run.Get(link))
@@ -231,6 +231,7 @@ namespace PadForge.Tests
                 var device = run.Sessions.Store.Devices.Single();
                 Assert.Equal(("allowed", device.Id, Text(waiting, "resume")), (Text(allowed, "type"), Text(allowed, "pad"), Text(allowed, "resume")));
                 Assert.Equal("best", Text(allowed.GetProperty("view"), "quality"));
+                Assert.Equal((false, true), (waiting.GetProperty("kept").GetBoolean(), allowed.GetProperty("kept").GetBoolean()));
                 Assert.Equal(WebSecrets.Hash(key), device.KeyHash);
                 var choices = await Hear(page);
                 Assert.Equal(("choices", "Racing"), (Text(choices, "type"), Text(choices.GetProperty("pads")[0], "name")));
@@ -346,7 +347,10 @@ namespace PadForge.Tests
             Assert.Equal("waiting", Text(await Hear(talk), "type"));
             Assert.False(run.Sessions.Entries.Single().CanRemember);
             run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: true, remember: false);
-            string token = Text(await Hear(talk), "resume");
+            var let = await Hear(talk);
+            // No list here has it, so its page names no switch there.
+            Assert.False(let.GetProperty("kept").GetBoolean());
+            string token = Text(let, "resume");
             await Hear(talk);
             using var browser = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
             await Offer(talk, 1, browser.Offer);

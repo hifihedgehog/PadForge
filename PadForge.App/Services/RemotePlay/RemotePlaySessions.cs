@@ -127,9 +127,11 @@ namespace PadForge.Services.RemotePlay
     /// about it.</param>
     /// <param name="Pointer">This PC's pointer. Null says nothing about
     /// it.</param>
+    /// <param name="Kept">Whether this PC keeps the device in its
+    /// list.</param>
     internal sealed record RemotePlayNews(RemotePlayState? State, RemotePlayEnd? End, TimeSpan Left,
         string Resume = null, string Pad = null, RemotePlayView View = null, RemotePlayAnswer Answer = null, bool? Held = null, bool? Input = null,
-        RemotePlayPointer? Pointer = null);
+        RemotePlayPointer? Pointer = null, bool Kept = false);
 
     /// <summary>One connection of a device. The news comes in the order it
     /// happened, and the last of it says how it ended.</summary>
@@ -153,7 +155,7 @@ namespace PadForge.Services.RemotePlay
         /// the lock its sessions change under.</summary>
         internal void Tell(TimeSpan left = default)
             => _news.Writer.TryWrite(new RemotePlayNews(Session.State, null, left, Session.Resume,
-                Session.MayHavePad ? Session.Pad : null, Session.View.Clone(), Input: Session.Input));
+                Session.MayHavePad ? Session.Pad : null, Session.View.Clone(), Input: Session.Input, Kept: Session.DeviceId != null));
 
         internal void Tell(RemotePlayAnswer answer) => _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Answer: answer));
 

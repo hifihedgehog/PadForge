@@ -51,6 +51,9 @@
         #stage { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: flex; }
         body[data-state="playing"] #stage { overflow: hidden; }
         #picture { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 0 0; opacity: 0; }
+        /* The mouse is in the picture, and the PC's pointer is drawn there. The
+           browser's own would run a little ahead of it. */
+        #stage.steers { cursor: none; }
         body:not([data-state="playing"]) #picture { transform: none !important; }
         body[data-state="playing"] #picture { opacity: 1; }
         body[data-state="held"] #picture, body[data-state="lost"] #picture { opacity: 0.35; }
@@ -79,8 +82,8 @@
         /* A controller attached to the phone is in use. */
         #pad.aside { opacity: 0 !important; }
         #pad.aside .widget { pointer-events: none; }
-        /* The user put it away. */
-        #pad.away .widget { display: none; }
+        /* The user put it away, or types. */
+        #pad.away .widget, body.typing #pad .widget { display: none; }
         /* Why a tap did nothing, or that the sound waits for one. */
         #note {
             position: fixed;
@@ -150,8 +153,9 @@
         #act { width: 100%; margin-top: 10px; font-variant-numeric: tabular-nums; }
         button:disabled { opacity: 0.55; cursor: default; }
 
-        /* The pad's button and the way into the menu. js/play_client.js says
-           where the bar is. A touch area is larger than what is drawn. */
+        /* The pad's button, the keyboard's and the way into the menu.
+           js/play_client.js says where the bar is. A touch area is larger than
+           what is drawn. */
         #bar { position: fixed; display: flex; }
         #bar.column { flex-direction: column; }
         #bar button {
@@ -177,7 +181,72 @@
             opacity: 0.75;
         }
         #bar svg { width: 18px; height: 18px; }
-        #padButton[aria-pressed="true"] span { color: var(--ember); }
+        #bar [aria-pressed="true"] span { color: var(--ember); }
+
+        /* What brings up the phone's keyboard. Nobody sees it, and no finger
+           lands on it. An iPhone zooms the page for smaller letters. */
+        #typing {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 44px;
+            padding: 0;
+            border: 0;
+            opacity: 0;
+            font-size: 16px;
+            pointer-events: none;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        /* The keys a phone lacks. js/play_keys.js makes them and puts the row
+           on top of the phone's keyboard. What takes the finger is larger than
+           the cap. */
+        #keys {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            display: flex;
+            gap: 8px;
+            padding: 0 calc(5px + env(safe-area-inset-right)) 0 calc(5px + env(safe-area-inset-left));
+            overflow-x: auto;
+            overscroll-behavior: contain;
+            touch-action: pan-x;
+            scrollbar-width: none;
+            border-top: 1px solid var(--line-soft);
+            background: var(--ground);
+        }
+        #keys::-webkit-scrollbar { display: none; }
+        /* No keyboard under it: clear of the line at an iPad's bottom. */
+        #keys.low { padding-bottom: env(safe-area-inset-bottom); }
+        #keys div { flex: none; display: flex; }
+        #keys button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 46px;
+            height: 46px;
+            padding: 0 10px;
+            border: solid transparent;
+            border-width: 4px 3px;
+            border-radius: 12px;
+            background: var(--raised) padding-box;
+            box-shadow: inset 0 0 0 1px var(--field-edge);
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        #keys svg { width: 20px; height: 20px; fill: currentColor; }
+        #keys button:active { background-color: var(--field-edge); }
+        /* Held for the next key, and held until it is tapped again. */
+        #keys button[aria-pressed="true"] { background-color: var(--ember-pick); box-shadow: inset 0 0 0 2px var(--ember); color: var(--ember-lift); }
+        #keys button.kept { background-color: var(--ember); color: var(--ember-ink); }
+        /* A mouse cannot slide the row. */
+        @media (hover: hover) and (pointer: fine) {
+            #keys { flex-wrap: wrap; justify-content: center; row-gap: 0; }
+        }
 
         /* The menu: beside the picture on a screen held sideways, under it on
            one held upright, so what it changes is seen as it changes. */
@@ -300,10 +369,15 @@
     <button id="padButton" type="button" aria-pressed="true" aria-label="Pad">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 6h9a5 5 0 0 1 4.9 4l1 5a2.6 2.6 0 0 1-4.6 2L16 15H8l-1.8 2a2.6 2.6 0 0 1-4.6-2l1-5a5 5 0 0 1 4.9-4ZM8 9v3.5M6.25 10.75h3.5M15.5 10.75h.01M18 10.75h.01"/></svg></span>
     </button>
+    <button id="keyButton" type="button" aria-pressed="false" aria-label="Keyboard" hidden>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5h14a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3ZM6.5 10h.01M10.2 10h.01M13.8 10h.01M17.5 10h.01M8 14.5h8"/></svg></span>
+    </button>
     <button id="menuButton" type="button" aria-expanded="false" aria-controls="menu" aria-label="Remote Play settings">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></span>
     </button>
 </div>
+<textarea id="typing" tabindex="-1" aria-label="Text for the PC" autocapitalize="off" spellcheck="false" writingsuggestions="false"></textarea>
+<div id="keys" role="toolbar" aria-label="Keys" hidden></div>
 <div id="scrim" hidden></div>
 <section id="menu" aria-label="Remote Play settings" hidden>
     <div class="mhead">
@@ -315,11 +389,13 @@
     </div>
     <div class="row" id="padRow">
         <button id="padAway" class="no" type="button">Hide Pad</button>
+        <button id="keysOpen" class="no" type="button">Keyboard</button>
     </div>
     <div class="row tall" id="touchRow">
         <span id="touchName">Touch</span>
         <div class="seg" id="touch" role="radiogroup" aria-labelledby="touchName">
             <button type="button" role="radio" data-value="screen">Touchscreen</button>
+            <button type="button" role="radio" data-value="touchpad">Touchpad</button>
             <button type="button" role="radio" data-value="off">Off</button>
         </div>
         <div id="touchNote"></div>
@@ -367,7 +443,10 @@
 <script src="/js/pad_fit.js"></script>
 <script src="/js/pad_widgets.js"></script>
 <script src="/js/play_picture.js"></script>
+<script src="/js/play_touchpad.js"></script>
 <script src="/js/play_input.js"></script>
+<script src="/js/play_mouse.js"></script>
+<script src="/js/play_keys.js"></script>
 <script src="/js/play_client.js"></script>
 </body>
 </html>

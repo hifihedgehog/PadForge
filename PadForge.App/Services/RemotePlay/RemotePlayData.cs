@@ -53,6 +53,10 @@ namespace PadForge.Services.RemotePlay
 
         /// <summary>Nothing. Only the pad plays.</summary>
         Off = 1,
+
+        /// <summary>It moves the pointer from where that is, as on a laptop's
+        /// touchpad.</summary>
+        Touchpad = 2,
     }
 
     /// <summary>

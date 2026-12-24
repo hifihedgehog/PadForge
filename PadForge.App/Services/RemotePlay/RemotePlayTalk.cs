@@ -23,8 +23,9 @@ namespace PadForge.Services.RemotePlay
     ///
     /// <para><c>input</c> in <c>allowed</c> says whether the device may also
     /// control this PC, and <c>{type:"input", on}</c> that the user changed
-    /// that. What it does here comes as <see cref="PlayPageInput"/> reads
-    /// it.</para>
+    /// that. <c>kept</c> says that this PC's list has the device, which is
+    /// where the user can change it. What it does here comes as
+    /// <see cref="PlayPageInput"/> reads it.</para>
     ///
     /// <para><c>{type:"pointer"}</c> asks whether this PC shows its pointer, and
     /// hears <c>{type:"pointer", shown, x, y}</c>. A device that moves the mouse
@@ -102,7 +103,7 @@ namespace PadForge.Services.RemotePlay
             bool allowed = news.State != RemotePlayState.Waiting;
             return new()
             {
-                ["type"] = allowed ? "allowed" : "waiting", ["input"] = allowed && news.Input == true,
+                ["type"] = allowed ? "allowed" : "waiting", ["input"] = allowed && news.Input == true, ["kept"] = news.Kept,
                 ["pc"] = Environment.MachineName, ["seconds"] = seconds, ["resume"] = news.Resume, ["pad"] = news.Pad,
                 ["view"] = JsonSerializer.SerializeToNode(news.View.ForPage()),
                 ["displays"] = allowed ? JsonSerializer.SerializeToNode(host.Displays().Select(d => new { id = d.Id, width = d.Width, height = d.Height, main = d.Main })) : null,

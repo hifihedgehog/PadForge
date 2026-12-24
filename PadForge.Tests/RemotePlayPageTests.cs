@@ -13,8 +13,9 @@ namespace PadForge.Tests
     /// and the scripts play.html links before it run in Jint on that page's
     /// elements, with sockets, a video, a clock and storage the test drives. It
     /// holds what the page says at each step, how it comes back after a dropped
-    /// line, how the picture starts and starts again, what it sends of its pad
-    /// and of fingers on the picture, and where the pad and the bar are drawn.
+    /// line, how the picture starts and starts again, what it sends of its
+    /// pad, of fingers, mouse and keys, and where the pad and the bar are
+    /// drawn.
     /// </summary>
     public class RemotePlayPageTests
     {
@@ -697,7 +698,7 @@ namespace PadForge.Tests
         }
 
         // ─────────────────────────────────────────────
-        //  Fingers on the picture
+        //  Touch, mouse and keys
         // ─────────────────────────────────────────────
 
         /// <summary>A finger on the picture touches the PC's screen at the same
@@ -725,13 +726,15 @@ namespace PadForge.Tests
 
         /// <summary>A device the user did not let control this PC sends no
         /// touches. Its page says once, after a tap, where that can be turned
-        /// on. Turned on there, it counts at once.</summary>
+        /// on: in this PC's list where it has the device, which it has of a
+        /// linked PC's page too. Turned on there, it counts at once.</summary>
         [Theory]
-        [InlineData("https:", "To use touch here, turn on Control This PC on PadForge’s Remote Play page on STUDY.")]
-        [InlineData("http:", "To use touch here, open this page again and tick Let It Control This PC Too on the card that STUDY shows.")]
-        public void WithoutTheRight_ATapSaysWhy(string protocol, string why)
+        [InlineData("https:", true, "To use touch here, turn on Control This PC on PadForge’s Remote Play page on STUDY.")]
+        [InlineData("http:", true, "To use touch here, turn on Control This PC on PadForge’s Remote Play page on STUDY.")]
+        [InlineData("http:", false, "To use touch here, open this page again and tick Let It Control This PC Too on the card that STUDY shows.")]
+        public void WithoutTheRight_ATapSaysWhy(string protocol, bool kept, string why)
         {
-            var page = Playing(new Page(width: 800, height: 450, protocol: protocol));
+            var page = Playing(new Page(width: 800, height: 450, protocol: protocol), kept: kept);
             Assert.Equal(("", why), (page.Note, page.Text("nodes.touchNote.textContent")));
             Page Tap() => page.Finger("touchstart", (1, 400, 180)).Finger("touchend", (1, 400, 180));
             Assert.Equal(("[]", why), (Tap().Said(), page.Note));
@@ -756,6 +759,210 @@ namespace PadForge.Tests
             page.Finger("touchstart", (1, 400, 180)).Finger("touchend", (1, 400, 180));
             Assert.Equal(("[]", ""), (page.Said(), page.Note));
             Assert.Equal(1, page.Touch(A, "touchstart").Number("sockets[1].sent[sockets[1].sent.length - 1].value"));
+        }
+
+        /// <summary>The picture can be a laptop's touchpad. The finger moves
+        /// the pointer from where the PC says it is, and a tap clicks there.
+        /// What is pressed goes up when the menu opens.</summary>
+        [Fact]
+        public void TheTouchpad_MovesThePointerAndClicks()
+        {
+            var page = Playing(new Page(width: 800, height: 450), "d1", input: true).Pick("touch", "touchpad");
+            Assert.Equal("""[{"type":"view","view":{"touch":"touchpad"}}]""", page.Json("sockets[0].sent.splice(0)"));
+            Assert.StartsWith("A slide moves the pointer,", page.Text("nodes.touchNote.textContent"));
+            page.Finger("touchstart", (1, 400, 180)).Hear("""{"type":"pointer","shown":true,"x":1000,"y":2000}""")
+                .Run("advance(180)").Finger("touchmove", (1, 418, 180)).Finger("touchend", (1, 418, 180));
+            // A slow finger, 8 pixels of whose way tell that it is no tap. The picture is 800 wide.
+            Assert.Equal("""[{"type":"pointer"},{"type":"mouse","x":1819,"y":2000}]""", page.Json("sockets[0].sent.splice(0)"));
+            page.Finger("touchstart", (1, 400, 180)).Finger("touchend", (1, 400, 180)).Click("menuButton");
+            Assert.Equal("""[{"type":"pointer"},{"type":"button","button":0,"on":true},{"type":"button","button":0,"on":false}]""", page.Json("sockets[0].sent.splice(0)"));
+        }
+
+        /// <summary>The bar has a button for the keyboard once the PC lets
+        /// this device control it. Upright there is room for one button
+        /// between the sticks, so the menu has it there.</summary>
+        [Fact]
+        public void TheKeyboard_IsOfferedWithTheRight()
+        {
+            Assert.True(Playing().Is("nodes.keyButton.hidden && nodes.keysOpen.hidden"));
+            var page = Playing(input: true);
+            Assert.False(page.Is("nodes.keyButton.hidden || nodes.keysOpen.hidden"));
+            Assert.True(page.Hear("""{"type":"input","on":false}""").Is("nodes.keyButton.hidden"));
+
+            page = Playing(new Page(width: 390, height: 844), input: true);
+            Assert.Equal((true, false), (page.Is("nodes.keyButton.hidden"), page.Is("nodes.keysOpen.hidden")));
+            page.Click("menuButton").Click("keysOpen");
+            Assert.Equal((true, false, "typing"), (page.Is("nodes.menu.hidden"), page.Is("nodes.keys.hidden"), page.Text("document.activeElement.id")));
+        }
+
+        /// <summary>The phone's keyboard comes up, and the picture has the room
+        /// above the row of keys. The pad is away until the keyboard is, and
+        /// the bar stands on the row.</summary>
+        [Fact]
+        public void WhileSomebodyTypes_ThePictureStandsAboveTheKeys()
+        {
+            var page = Playing(new Page(width: 390, height: 844), "d1", input: true);
+            double before = page.Number("nodes.stage.clientHeight");
+            page.Touch(A, "touchstart").Click("menuButton").Click("keysOpen").Run("viewport.height = 508; fire(viewport, 'resize', {}, true)");
+            Assert.Equal((461, true, new Rect(131, 417, 128, 44)), (page.Number("nodes.stage.clientHeight"), page.Is("document.body.classList.contains('typing')"), page.Bar));
+            // The pad under the keys lets go, and stays a controller.
+            Assert.Equal((0, 0), (page.Number("sockets[1].sent[sockets[1].sent.length - 1].value"), page.Number("sockets[1].closeCalls")));
+            page.Run("sockets[0].sent = []; nodes.typing.value += 'hi'; fire(nodes.typing, 'input', { inputType: 'insertText' })");
+            Assert.Equal("""[{"type":"text","text":"hi"}]""", page.Json("sockets[0].sent"));
+
+            // The button closes it, as the phone's own does.
+            page.Click("keyButton");
+            Assert.Equal((before, false, true), (page.Number("nodes.stage.clientHeight"), page.Is("document.body.classList.contains('typing')"), page.Is("nodes.keys.hidden")));
+            page.Click("menuButton").Click("keysOpen").Hear("""{"type":"held","on":true}""");
+            Assert.True(page.Is("nodes.keys.hidden && document.activeElement === document.body"));
+        }
+
+        /// <summary>A computer that the PC lets watch and control it, or watch
+        /// alone. Its mouse can be locked.</summary>
+        private static Page AComputer(bool input = true, int width = 800) => Playing(new Page(width: width, height: 450,
+            before: "navigator.maxTouchPoints = 0; navigator.platform = 'Win32'"), input: input).Run("""
+            document.hasFocus = function () { return true; };
+            document.exitPointerLock = function () { lock(null); };
+            nodes.stage.requestPointerLock = function () { lock(this); };
+            function lock(on) { document.pointerLockElement = on; fire(document, "pointerlockchange"); }
+            function mouse(name, x, y, buttons) {
+                fire(nodes.picture, name, { pointerType: "mouse", pointerId: 1, clientX: x, clientY: y, button: name === "pointermove" ? -1 : 0, buttons: buttons, movementX: 0, movementY: 0 });
+            }
+            function full(on) { document.fullscreenElement = on ? document.body : null; fire(document, "fullscreenchange"); }
+            function key(name, code, more) {
+                var values = { code: code, key: code, keyCode: 65, repeat: false, getModifierState: function () { return false; } };
+                for (var k in more || {}) values[k] = more[k];
+                return fire(document.activeElement, name, values);
+            }
+            function keysSaid() { return sockets[0].sent.splice(0).map(function (m) { return m.type === "key" ? (m.on ? "+" : "-") + m.code : m.type; }).join(" "); }
+            """);
+
+        /// <summary>A computer's mouse points and clicks on the PC. Whatever
+        /// comes over the picture, and a right that is taken, lets go of the
+        /// button there.</summary>
+        [Fact]
+        public void AMouse_PointsAndClicksOnThePc()
+        {
+            var page = AComputer().Run("mouse('pointermove', 799, 449, 0)").Hear("""{"type":"pointer","shown":true}""");
+            Assert.Equal("""[{"type":"pointer"},{"type":"mouse","x":65535,"y":65535}]""", page.Json("sockets[0].sent.splice(0)"));
+            page.Run("mouse('pointerdown', 0, 0, 1); mouse('pointerup', 0, 0, 0)");
+            Assert.Equal("""[{"type":"mouse","x":0,"y":0},{"type":"button","button":0,"on":true},{"type":"button","button":0,"on":false}]""", page.Json("sockets[0].sent.splice(0)"));
+
+            foreach (string end in new[] { "fire(nodes.menuButton, 'click')", "fire(window, 'blur', {}, true)", "hide(true)",
+                         "emit(0, 'message', { type: 'held', on: true })", "emit(0, 'message', { type: 'input', on: false })" })
+            {
+                page = AComputer().Run("mouse('pointerdown', 0, 0, 1); sockets[0].sent = []; " + end + "; advance(1000)");
+                Assert.Equal((end, "letGo", 0), (end, page.Text("sockets[0].sent[0].type"), page.Number("sockets[0].sent.filter(function (m) { return m.type === 'hold'; }).length")));
+            }
+        }
+
+        /// <summary>A game hides the PC's pointer, and a click locks the mouse
+        /// here. The page says once how to get it back. The game gets the Esc
+        /// that the browser keeps.</summary>
+        [Fact]
+        public void AMouseInAGame_IsLocked()
+        {
+            const string Hidden = """{"type":"pointer","shown":false}""", Click = "advance(200); mouse('pointerdown', 9, 9, 1); mouse('pointerup', 9, 9, 0); fire(nodes.picture, 'click')";
+            var page = AComputer().Run("mouse('pointermove', 9, 9, 0)").Hear(Hidden).Run(Click);
+            Assert.Equal((true, "The mouse is in the game. Esc frees it, and the game gets that Esc too."), (page.Is("document.pointerLockElement === nodes.stage"), page.Note));
+            page.Run("sockets[0].sent = []; lock(null); advance(200)");
+            Assert.Equal(("", """[{"type":"key","code":"Escape","on":true},{"type":"key","code":"Escape","on":false}]"""), (page.Note, page.Json("sockets[0].sent")));
+            page.Run("advance(2000); " + Click);
+            Assert.Equal((true, ""), (page.Is("document.pointerLockElement === nodes.stage"), page.Note));
+            Assert.False(page.Click("menuButton").Is("document.pointerLockElement === nodes.stage"));
+
+            page = AComputer().Run("full(true); mouse('pointermove', 9, 9, 0)").Hear(Hidden).Run(Click);
+            Assert.Equal("The mouse is in the game. Hold Esc to free it.", page.Note);
+        }
+
+        /// <summary>A click without the right says why nothing happens, once,
+        /// and the menu says what the mouse and the keys do with it.</summary>
+        [Fact]
+        public void AClickWithoutTheRight_SaysWhy()
+        {
+            const string Why = "To use the mouse and the keyboard here, turn on Control This PC on PadForge’s Remote Play page on STUDY.";
+            var page = AComputer(input: false).Run("mouse('pointerdown', 9, 9, 1); mouse('pointerup', 9, 9, 0); fire(nodes.picture, 'click')");
+            Assert.Equal(("[]", Why, Why), (page.Said(), page.Note, page.Text("nodes.touchNote.textContent")));
+            Assert.Equal("", page.Run("advance(8000); fire(nodes.picture, 'click')").Note);
+
+            page = AComputer().Run("fire(nodes.picture, 'click')");
+            Assert.Equal(("", "Mouse and Keyboard", true), (page.Note, page.Text("nodes.touchName.textContent"), page.Is("nodes.touch.hidden")));
+            Assert.Equal("They work on STUDY while the picture plays. Ctrl+Alt+Shift+Z opens this menu.", page.Text("nodes.touchNote.textContent"));
+        }
+
+        /// <summary>A computer's keyboard plays on the PC while the picture
+        /// does, and works the page's menu while that is open. After Esc has
+        /// closed the menu the keys are the game's again.</summary>
+        [Fact]
+        public void AComputersKeys_GoToThePc()
+        {
+            var page = AComputer();
+            Assert.Equal("+KeyW -KeyW", page.Run("key('keydown', 'KeyW'); key('keyup', 'KeyW')").Text("keysSaid()"));
+            Assert.Equal("+KeyW -KeyW", page.Run("key('keydown', 'KeyW')").Click("menuButton").Run("key('keyup', 'KeyW')").Text("keysSaid()"));
+            Assert.Equal("", page.Run("key('keydown', 'Escape'); key('keyup', 'Escape')").Text("keysSaid()"));
+            Assert.Equal((true, "menuButton"), (page.Is("nodes.menu.hidden"), page.Text("document.activeElement.id")));
+            Assert.Equal("+Space -Space", page.Run("key('keydown', 'Space'); fire(window, 'blur', {}, true)").Text("keysSaid()"));
+            Assert.True(page.Is("nodes.menu.hidden && document.activeElement === document.body"));
+        }
+
+        /// <summary>The keys are the PC's, so the page's menu has a chord of
+        /// its own. What was down on the PC goes up.</summary>
+        [Fact]
+        public void TheChord_OpensTheMenu()
+        {
+            var page = AComputer().Run("""
+                key('keydown', 'ControlRight', { ctrlKey: true });
+                key('keydown', 'AltLeft', { ctrlKey: true, altKey: true });
+                key('keydown', 'ShiftLeft', { ctrlKey: true, altKey: true, shiftKey: true });
+                key('keydown', 'KeyZ', { ctrlKey: true, altKey: true, shiftKey: true, keyCode: 90 });
+                """);
+            Assert.Equal((false, "playButton"), (page.Is("nodes.menu.hidden"), page.Text("document.activeElement.id")));
+            Assert.Equal("+ControlRight +AltLeft +ShiftLeft -ShiftLeft -AltLeft -ControlRight", page.Text("keysSaid()"));
+        }
+
+        /// <summary>A computer has a mouse and keys, and they need the picture
+        /// free. So its page starts without a pad, and is no controller on the
+        /// PC until the pad is shown or a controller is attached.</summary>
+        [Fact]
+        public void AComputersPage_StartsWithoutAPad()
+        {
+            var page = Allow(new Page(before: "navigator.maxTouchPoints = 0"), "d1");
+            Assert.Equal((1, true, "Show Pad"), (page.Number("sockets.length"), page.Is("nodes.pad.classList.contains('away')"), page.Text("nodes.padAway.textContent")));
+            page.Click("padButton");
+            Assert.EndsWith("/play/pad?id=d1", page.Text("sockets[1].url"));
+            Assert.Equal((false, 0), (page.Is("nodes.pad.classList.contains('away')"), page.Number("sockets[1].closeCalls")));
+            page.Run("emit(1, 'open')").Click("padButton");
+            Assert.Equal((true, 1), (page.Is("nodes.pad.classList.contains('away')"), page.Number("sockets[1].closeCalls")));
+            page.Run(Attach);
+            Assert.EndsWith("/play/pad?id=d1", page.Text("sockets[2].url"));
+            // The controller plays, and brings no pad onto the picture.
+            Assert.True(page.Is("nodes.pad.classList.contains('away')"));
+        }
+
+        /// <summary>In full screen the picture has the whole of a screen of
+        /// its own shape, and the bar would lie on the scroll bar of a window
+        /// there. So it is gone while the mouse is the PC's. It is there for a
+        /// device that only watches, for one with fingers, beside a narrower
+        /// picture, and while the menu's chord is not to be had.</summary>
+        [Fact]
+        public void InFullScreen_TheBarLeavesThePictureToTheMouse()
+        {
+            bool Bar(Page page) => !page.Is("nodes.bar.hidden");
+            var page = AComputer();
+            Assert.True(Bar(page));
+            Assert.False(Bar(page.Run("full(true)")));
+            Assert.True(Bar(page.Hear("""{"type":"held","on":true}""")));
+            Assert.False(Bar(page.Hear("""{"type":"held","on":false}""")));
+            Assert.True(Bar(page.Hear("""{"type":"input","on":false}""")));
+            Assert.False(Bar(page.Hear("""{"type":"input","on":true}""")));
+            Assert.True(Bar(page.Click("padButton")));
+            Assert.False(Bar(page.Click("padButton")));
+            Assert.True(Bar(page.Run("full(false)")));
+            Assert.False(Bar(page.Click("menuButton")));
+
+            Assert.True(Bar(AComputer(input: false).Run("full(true)")));
+            Assert.True(Bar(AComputer(width: 1000).Run("full(true)")));
+            Assert.True(Bar(Playing(new Page(width: 800, height: 450), input: true).Click("padButton").Run("document.fullscreenElement = document.body; fire(document, 'fullscreenchange')")));
         }
 
         /// <summary>A thumb that misses a control does not click on the PC. A
@@ -901,6 +1108,10 @@ namespace PadForge.Tests
             int wide = sideways ? 128 : 64;
             Assert.Equal((new Rect((width - wide) / 2.0, height - 44, wide, 44), sideways), (page.Bar, page.Is("!nodes.padButton.hidden")));
             Assert.All(at, r => Assert.False(r.Touches(page.Bar)));
+            // So it is with the keyboard's button between the two.
+            page = Allow(new Page(width: width, height: height), input: true);
+            Assert.Equal(sideways ? 192 : 64, page.Bar.Width);
+            Assert.All(page.Rects(), r => Assert.False(r.Touches(page.Bar)));
         }
 
         /// <summary>A built pad may have a control where the bar is. The bar
@@ -1031,14 +1242,14 @@ namespace PadForge.Tests
             return pad == null ? page : page.Run("emit(1, 'open')");
         }
 
-        private static Page Allow(Page page, string pad = null, bool input = false)
+        private static Page Allow(Page page, string pad = null, bool input = false, bool kept = true)
             => page.Load().Run("emit(0, 'open')")
-                .Hear("{\"type\":\"allowed\",\"input\":" + (input ? "true" : "false") + ",\"pc\":\"STUDY\",\"seconds\":0,\"resume\":\"r1\",\"pad\":" + JsonSerializer.Serialize(pad) + ",\"view\":{}}");
+                .Hear(JsonSerializer.Serialize(new { type = "allowed", input, kept, pc = "STUDY", seconds = 0, resume = "r1", pad, view = new { } }));
 
         /// <summary>The same with a picture on the screen.</summary>
-        private static Page Playing(Page of = null, string pad = null, bool input = false)
+        private static Page Playing(Page of = null, string pad = null, bool input = false, bool kept = true)
         {
-            var page = Allow(of ?? new Page(), pad, input);
+            var page = Allow(of ?? new Page(), pad, input, kept);
             if (pad != null) page.Run("emit(1, 'open')");
             page.Run("advance(400); reply(0, 1); nodes.picture.frame()").Run("sockets[0].sent = []");
             Assert.Equal("playing", page.Card.State);
@@ -1122,7 +1333,7 @@ namespace PadForge.Tests
             {
                 get
                 {
-                    int count = Is("nodes.padButton.hidden") ? 1 : 2;
+                    int count = new[] { "padButton", "keyButton", "menuButton" }.Count(id => !Is($"nodes.{id}.hidden"));
                     bool column = Is("nodes.bar.classList.contains('column')");
                     return new Rect(Number("parseFloat(nodes.bar.style.left)"), Number("parseFloat(nodes.bar.style.top)"), column ? 64 : 64 * count, column ? 44 * count : 44);
                 }
@@ -1167,6 +1378,13 @@ namespace PadForge.Tests
             Node.prototype.querySelector = function (wanted) { return this.children.filter(function (c) { return c.classList.contains(wanted.slice(1)); })[0] || null; };
             Node.prototype.querySelectorAll = function () { return this.children; };
             document.getElementById = function (id) { return nodes[id] || null; };
+            // What the phone's keyboard needs: the part of the page that can be seen, and the row of keys.
+            var viewport = window.visualViewport = new Node();
+            viewport.width = WIDTH;
+            viewport.height = HEIGHT;
+            viewport.offsetTop = 0;
+            nodes.typing.setSelectionRange = function () { };
+            nodes.keys.at = { left: 0, top: 0, width: WIDTH, height: 47 };
             document.querySelectorAll = function (wanted) { if (wanted !== ".seg") throw new Error(wanted); return [nodes.quality, nodes.fit, nodes.touch]; };
 
             function hide(hidden) { document.hidden = hidden; fire(document, "visibilitychange"); }

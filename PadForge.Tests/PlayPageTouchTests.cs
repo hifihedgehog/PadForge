@@ -2,19 +2,21 @@ namespace PadForge.Tests
 {
     /// <summary>
     /// What fingers do on the picture of Remote Play's page,
-    /// js/play_input.js by itself: one finger touches the PC, two zoom the
-    /// picture on the phone, and nothing stays down when the page is left.
+    /// js/play_input.js with the touchpad it hands them to: one finger
+    /// touches the PC, two zoom the picture on the phone, and nothing stays
+    /// down when the page is left.
     /// </summary>
     public class PlayPageTouchTests
     {
         /// <summary>A stage of the given size at the given place of the page,
         /// with a video of 1600 by 900 on it.</summary>
-        private static PageScript Stage(int width = 800, int height = 450, int top = 0, int left = 0) => new PageScript("play_input.js").Run($$"""
+        private static PageScript Stage(int width = 800, int height = 450, int top = 0, int left = 0) => new PageScript("play_touchpad.js", "play_input.js").Run($$"""
             var stage = document.body.appendChild(new Node({ left: {{left}}, top: {{top}}, width: {{width}}, height: {{height}} }));
-            var video = stage.appendChild(new Node()), plays = true, fills = false, counts = true, missed = false, vain = 0;
+            var video = stage.appendChild(new Node()), plays = true, fills = false, counts = true, touchpad = false, missed = false, vain = 0;
             video.videoWidth = 1600; video.videoHeight = 900;
             var input = PlayInput(stage, video, {
                 plays: function () { return plays; }, fills: function () { return fills; }, counts: function () { return counts; },
+                touchpad: function () { return touchpad; },
                 missed: function () { return missed; }, vain: function () { vain++; }, say: function (m) { said.push(m); }
             });
             // Where the video element's own picture ends up on the stage.
@@ -339,6 +341,48 @@ namespace PadForge.Tests
         {
             var page = Stage().Run("[1, 2, 3].forEach(function (n) { touch(stage, 'touchstart', [[n, 100 * n, 300]]); }); touch(stage, 'touchmove', [[1, 100, 100], [2, 200, 100], [3, 300, 100]]); advance(20000); news()");
             Assert.Equal(At(0, 32768, 32768), Said(page.Run("touch(stage, 'touchstart', [[4, 400, 225]])")));
+        }
+
+        /// <summary>The PC shows its pointer at the picture's
+        /// middle.</summary>
+        private const string Pointer = "input.pointer({ type: 'pointer', shown: true, x: 32768, y: 32768 })";
+
+        /// <summary>The picture as a touchpad takes up the whole stage, and a
+        /// thumb that rests beside the picture still only holds the phone. It
+        /// makes no two of a tap, and it is no right click.</summary>
+        [Fact]
+        public void OnTheTouchpad_ARestingThumbClicksNothing()
+        {
+            // The picture is 604 by 340, from 124 on.
+            var page = Stage(852, 340).Run("var shaken = 0; navigator.vibrate = function () { shaken++; }; touchpad = true; touch(stage, 'touchstart', [[1, 40, 200]]); " + Pointer + "; advance(1000); news()");
+            for (int tap = 0; tap < 2; tap++)
+            {
+                page.Run("touch(stage, 'touchstart', [[2, 426, 170]]); " + Pointer + "; touch(stage, 'touchmove', [[1, 42, 201]]); touch(stage, 'touchend', [[2, 426, 170]]); advance(1000)");
+                Assert.Equal("""[{"type":"pointer"},{"type":"button","button":0,"on":true},{"type":"button","button":0,"on":false}]""", Said(page));
+            }
+            page.Run("touch(stage, 'touchend', [[1, 42, 201]]); touch(stage, 'touchstart', [[1, 40, 200]]); " + Pointer + "; advance(1000); touch(stage, 'touchend', [[1, 40, 200]]); advance(1000)");
+            Assert.Equal(("""[{"type":"pointer"}]""", 0), (Said(page), page.Number("shaken")));
+            // The same rest on the picture is one.
+            page.Run("touch(stage, 'touchstart', [[1, 426, 170]]); " + Pointer + "; advance(700); touch(stage, 'touchend', [[1, 426, 170]])");
+            Assert.Equal(("""[{"type":"pointer"},{"type":"button","button":2,"on":true}]""", 1), (Said(page), page.Number("shaken")));
+        }
+
+        /// <summary>A finger that slides moves the pointer wherever it came
+        /// down, and is no thumb at rest from then on. Upright, where the
+        /// picture is a strip across the screen, two fingers scroll with one of
+        /// them under it.</summary>
+        [Fact]
+        public void OnTheTouchpad_TheRoomBesideThePictureCounts()
+        {
+            var page = Stage(852, 340).Run("touchpad = true; touch(stage, 'touchstart', [[1, 40, 200]]); " + Pointer + "; touch(stage, 'touchmove', [[1, 90, 200]])");
+            Assert.Equal("pointer mouse", page.Text("news().map(function (m) { return m.type; }).join(' ')"));
+            page.Run("advance(1000); touch(stage, 'touchstart', [[2, 426, 170]]); touch(stage, 'touchmove', [[1, 90, 140], [2, 426, 110]])");
+            Assert.Equal("wheel", page.Text("news().map(function (m) { return m.type; }).join(' ')"));
+
+            // The picture is 390 by 219, from 240 down.
+            page = Stage(390, 700).Run("touchpad = true; touch(stage, 'touchstart', [[1, 100, 350]]); " + Pointer + "; advance(1000); touch(stage, 'touchstart', [[2, 250, 600]]); news()");
+            page.Run("touch(stage, 'touchmove', [[1, 100, 290], [2, 250, 540]])");
+            Assert.Equal("wheel", page.Text("news().map(function (m) { return m.type; }).join(' ')"));
         }
 
         /// <summary>The page puts its bar where the picture leaves

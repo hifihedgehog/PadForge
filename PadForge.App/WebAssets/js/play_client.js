@@ -1,11 +1,11 @@
 // PadForge Remote Play: this PC's screen and sound on a phone, with a pad
-// over the picture. Where the user at the PC allowed it, a finger on the
-// picture touches the PC's screen.
+// over the picture. Where the user at the PC allowed it, touch, mouse and
+// keyboard work there too.
 //
 // Two sockets, on purpose. On /play/socket the page asks the PC to show its
-// screen here, and it carries what is picked in the menu and what fingers do
-// on the picture. On /play/pad is the pad, which works before the picture
-// starts and after it stops. Neither waits for the other.
+// screen here, and it carries what is picked in the menu and what fingers,
+// mouse and keys do on the picture. On /play/pad is the pad, which works
+// before the picture starts and after it stops. Neither waits for the other.
 //
 // One phone is one controller on the PC, whatever page or tab it opens: the
 // PC names the pad, and knows the phone by its cookie. Over plain HTTP there
@@ -72,7 +72,9 @@
     }
 
     // What a person does with this device where the page wants a press.
-    var PRESS = navigator.maxTouchPoints ? "Tap" : "Click";
+    var TOUCH = navigator.maxTouchPoints > 0;
+    var PRESS = TOUCH ? "Tap" : "Click";
+    var CHORD = /^Mac/.test(navigator.platform) ? "Ctrl+Option+Shift+Z" : "Ctrl+Alt+Shift+Z";      // as js/play_keys.js reads it
 
     // ── What the page says ──
     // asking, waiting, starting, playing, held, lost, idle (stopped here) and ended.
@@ -101,8 +103,8 @@
     var ENDS_PAD = { refused: true, blocked: true, stopped: true, paused: true, off: true, replaced: true };
 
     function show(next, seconds, reason) {
-        if (next !== "playing") input.letGo();
         state = next;
+        if (next !== "playing") letGo();
         why = reason || "";
         until = seconds > 0 ? Date.now() + seconds * 1000 : 0;
         document.body.setAttribute("data-state", state);
@@ -110,6 +112,7 @@
         ticker = until && why !== "paused" ? setInterval(say, 500) : null;
         say();
         hint();
+        showBar();
         stayAwake();
     }
 
@@ -269,8 +272,10 @@
                 }
                 if (news.pad) kept.pad = news.pad;
                 if (news.displays) displays = news.displays;
-                covered = saidWhy = false;
+                covered = saidWhy = saidLocked = false;
                 given = !!news.input;
+                if (news.type === "allowed") listed = !!news.kept;
+                keys.lock();
                 keep();
                 showView();
                 if (news.pad) openPad(news.pad);
@@ -285,9 +290,14 @@
                 break;
             case "input":
                 given = !!news.on;
-                if (!given) input.letGo();
+                if (!given) letGo();
+                keys.lock();
                 showView();
                 hint();
+                break;
+            case "pointer":
+                input.pointer(news);
+                mouse.pointer(news);
                 break;
             case "choices":
                 offered = Array.isArray(news.pads) ? news.pads : [];
@@ -357,22 +367,68 @@
         giveUp("left");
     }
 
-    // ── Fingers on the picture ──
-    // js/play_input.js reads them. They touch the PC's screen where the user
-    // at the PC let this device control it, and there the pad and the picture
-    // share the screen.
+    // ── Touch, mouse and keys ──
+    // They are the PC's where the user there let this device control it.
     var given = false;
+    var listed = location.protocol === "https:";    // the PC has this device in its list, where the user can change that
+
+    function plays() { return state === "playing" && $("menu").hidden; }
+
+    // js/play_input.js reads the fingers on the picture. They touch the PC's
+    // screen, or move its pointer as on a laptop's touchpad, and the pad and
+    // the picture share the screen.
     var saidWhy = false, notedUntil = 0;
     var input = PlayInput($("stage"), $("picture"), {
-        plays: function () { return state === "playing" && $("menu").hidden; },
+        plays: plays,
         fills: function () { return view.fit === "fill"; },
         counts: touches,
+        touchpad: function () { return view.touch === "touchpad"; },
         missed: missed,
         vain: vain,
         say: tell
     });
 
-    function touches() { return given && view.touch === "screen"; }
+    // js/play_mouse.js reads the mouse. In a game that hides the PC's pointer
+    // the browser locks it, and the page says once how to get it back.
+    var saidLocked = false, lockedUntil = 0;
+    var mouse = PlayMouse($("stage"), {
+        plays: plays,
+        counts: function () { return given; },
+        place: input.place,
+        say: tell,
+        locked: function (on) {
+            lockedUntil = on && !saidLocked ? Date.now() + NOTE_MS : 0;
+            if (lockedUntil) setTimeout(hint, NOTE_MS);
+            saidLocked = saidLocked || on;
+            hint();
+        }
+    });
+
+    // js/play_keys.js reads the keys. While the phone's keyboard is open, a
+    // row of keys stands on it, the pad is away, and the picture has the rest.
+    var rowTop = 0;          // where the row begins on the screen, 0 without one
+    var keys = PlayKeys($("typing"), $("keys"), {
+        plays: plays,
+        counts: function () { return given; },
+        say: tell,
+        chord: function () { openMenu(true); },
+        changed: function (open, top) {
+            if (open && !rowTop) hands.letGo();
+            rowTop = open ? top : 0;
+            document.body.classList.toggle("typing", open);
+            fit();
+            hint();
+        }
+    });
+
+    // Nothing stays down on the PC, and the mouse is free.
+    function letGo() {
+        keys.letGo();
+        input.letGo();
+        mouse.letGo();
+    }
+
+    function touches() { return given && view.touch !== "off"; }
 
     // A thumb that misses a control in a game does not click on the PC.
     function missed(touch, all) {
@@ -385,16 +441,21 @@
             }));
     }
 
+    // What a finger does on the picture, or a computer's mouse and keys, or how
+    // to let them.
     function aboutTouch() {
         var pc = kept.pc || "the PC";
-        if (given) return view.touch === "screen" ? "A tap clicks, a swipe scrolls and a long press is a right click. Two fingers zoom the picture."
+        if (given) return !TOUCH ? "They work on " + pc + " while the picture plays. " + CHORD + " opens this menu."
+            : view.touch === "screen" ? "A tap clicks, a swipe scrolls and a long press is a right click. Two fingers zoom the picture."
+            : view.touch === "touchpad" ? "A slide moves the pointer, a tap clicks, and a slide right after a tap drags. Two fingers scroll, or zoom the picture, and a tap with both is a right click."
             : "Only the pad plays. Two fingers zoom the picture.";
-        return location.protocol === "https:" ? "To use touch here, turn on Control This PC on PadForge’s Remote Play page on " + pc + "."
-            : "To use touch here, open this page again and tick Let It Control This PC Too on the card that " + pc + " shows.";
+        return (TOUCH ? "To use touch here, " : "To use the mouse and the keyboard here, ")
+            + (listed ? "turn on Control This PC on PadForge’s Remote Play page on " + pc + "."
+                : "open this page again and tick Let It Control This PC Too on the card that " + pc + " shows.");
     }
 
-    // A tap did nothing. The page says why, once for each time the PC lets it
-    // watch.
+    // A tap or a click did nothing. The page says why, once for each time the
+    // PC lets it watch.
     function vain() {
         if (given || saidWhy) return;
         saidWhy = true;
@@ -408,6 +469,8 @@
     // does not count on an iPhone.
     function hint() {
         var text = state !== "playing" ? "" : !given && Date.now() < notedUntil ? aboutTouch()
+            : Date.now() < lockedUntil ? "The mouse is in the game. " + (document.fullscreenElement ? "Hold Esc to free it."
+                : "Esc frees it, and the game gets that Esc too.")
             : !padShown() && picture.quiet() ? PRESS + " the picture for sound" : "";
         $("note").textContent = text;
         $("note").hidden = !text;
@@ -442,7 +505,6 @@
         $("opacityValue").textContent = Math.round(view.padOpacity * 100) + "%";
         $("opacityRow").hidden = view.pad === "none";
         $("pad").style.opacity = view.padOpacity;
-        $("touchRow").hidden = !navigator.maxTouchPoints;
         $("touchNote").textContent = aboutTouch();
 
         $("displayRow").hidden = displays.length < 2;
@@ -539,9 +601,9 @@
     var aside = false;       // an attached controller plays in its place
     var padLeftAt = 0;
 
-    function padShown() { return !!model && !away && !aside; }
+    function padShown() { return !!model && !away && !aside && !rowTop; }
 
-    // The drawn pad leaves the screen or comes back. Its line to the PC stays.
+    // The drawn pad leaves the screen or comes back.
     function movePad(isAway, isAside) {
         if (isAway === away && isAside === aside) return;
         if (isAway) hands.letGo();
@@ -550,6 +612,7 @@
         $("pad").classList.toggle("away", away);
         $("pad").classList.toggle("aside", aside);
         fit();
+        followPad();
         hint();
     }
 
@@ -575,7 +638,7 @@
     // is.
     function fit() {
         var box = $("pad"), stage = $("stage").style;
-        var w = box.clientWidth, h = box.clientHeight;
+        var w = box.clientWidth, h = rowTop ? rowTop - box.offsetTop : box.clientHeight;
         var at = padShown() ? PadFit.place(model, w, h, model.id ? 0 : MOST_UNIT) : null;
         var top = h;
         laid = at ? at.rects : [];
@@ -587,40 +650,55 @@
         });
         // Held upright, the picture takes what is above the pad. A picture
         // of a wide screen always has room for all of it. The note stands on
-        // the picture then, clear of the sticks.
+        // the picture then, clear of the sticks, as it does above the keys.
         var above = !!at && h > w, high = Math.max(w * 9 / 16, top - 8);
         stage.top = above ? box.offsetTop + "px" : "0";
-        stage.height = above ? high + "px" : "100%";
-        $("note").classList.toggle("above", above);
-        $("note").style.top = above ? box.offsetTop + high - 8 + "px" : "";
+        stage.height = above ? high + "px" : rowTop ? rowTop + "px" : "100%";
+        $("note").classList.toggle("above", above || !!rowTop);
+        $("note").style.top = above ? box.offsetTop + high - 8 + "px" : rowTop ? rowTop - 8 + "px" : "";
         input.fit();
         placeBar(w, h);
     }
 
-    // The bar has the pad's button and the way into the menu. With the pad on
-    // the screen it is at the bottom's middle, where no thumb rests. Held
-    // upright there is room for one button between the sticks, and the menu
-    // has the other. Without the pad it keeps off the middle of the picture's
-    // lower edge, where the PC has its Start button: under the picture, beside
-    // it, or at the right edge.
+    var barOver = false;     // the bar lies over the picture's edge
+
+    // The bar has the pad's button, the keyboard's and the way into the menu.
+    // With the pad on the screen it is at the bottom's middle, where no thumb
+    // rests. Held upright there is room for one button between the sticks, and
+    // the menu has the others. Without the pad it keeps off the middle of the
+    // picture's lower edge, where the PC has its Start button: under the
+    // picture, beside it, or at the right edge.
     function placeBar(across, down) {
         var box = $("pad"), stage = $("stage"), bar = $("bar"), shown = padShown();
         $("padRow").hidden = !model;
         $("padAway").textContent = shown ? "Hide Pad" : "Show Pad";
-        $("padButton").hidden = !model || (shown && down > across);
+        $("padButton").hidden = !model || !!rowTop || (shown && down > across);
         $("padButton").setAttribute("aria-pressed", String(shown));
-        var count = $("padButton").hidden ? 1 : 2, at, column = false;
+        $("keyButton").hidden = !given || (shown && down > across);
+        $("keyButton").setAttribute("aria-pressed", String(!!rowTop));
+        $("keysOpen").hidden = !given;
+        var count = ["padButton", "keyButton", "menuButton"].filter(function (id) { return !$(id).hidden; }).length, at, column = false;
+        barOver = false;
         if (shown) at = freePlace(across, down, count * BAR_BUTTON[0], BAR_BUTTON[1]);
         else {
             var room = input.room(), tall = count * BAR_BUTTON[1];
             column = room.under - (stage.clientHeight - box.offsetTop - down) < BAR_BUTTON[1];
+            barOver = column && room.beside < BAR_BUTTON[0];
             at = !column ? [(across - count * BAR_BUTTON[0]) / 2, down - BAR_BUTTON[1]]
-                : room.beside < BAR_BUTTON[0] ? [across - BAR_BUTTON[0], (down - tall) / 2]
+                : barOver ? [across - BAR_BUTTON[0], (down - tall) / 2]
                 : [stage.clientWidth - box.offsetLeft - (room.beside + BAR_BUTTON[0]) / 2, stage.clientHeight - box.offsetTop - CORNER - tall];
         }
         bar.classList.toggle("column", column);
         bar.style.left = box.offsetLeft + at[0] + "px";
         bar.style.top = box.offsetTop + at[1] + "px";
+        showBar();
+    }
+
+    // Over a picture in full screen the bar would lie on the scroll bar of a
+    // window there. A finger zooms such a place free and a mouse cannot, so it
+    // has the whole picture. Esc brings the bar back, and the chord the menu.
+    function showBar() {
+        $("bar").hidden = !$("menu").hidden || (barOver && !TOUCH && !rowTop && given && state === "playing" && !!document.fullscreenElement);
     }
 
     // The place at the bottom's middle for something of that size, or the
@@ -649,7 +727,9 @@
     // can say all of it again. The PC lets go of everything when a pad falls
     // silent, and asks for it with "resync". A page that shows no pad and has
     // no controller has nothing to play with, so it has no line and is no
-    // controller on the PC.
+    // controller on the PC. A phone keeps the line of a pad it put away for a
+    // while. A computer starts without its pad and has the line once it is
+    // shown.
     var pad = { id: "", wanted: false, ws: null, tries: 0, retry: null, watch: null, heardAt: 0 };
     var held = {};
 
@@ -678,7 +758,7 @@
     // The first thing to play with opens the line, and the last one that goes
     // ends it.
     function followPad() {
-        var wanted = !!(model || attached());
+        var wanted = !!(attached() || (model && (TOUCH || !away)));
         if (wanted === pad.wanted) return;
         pad.wanted = wanted;
         if (wanted) dialPad(); else dropPad();
@@ -890,9 +970,9 @@
     }
 
     function openMenu(open) {
-        if (open) input.letGo();
         $("menu").hidden = $("scrim").hidden = !open;
-        $("bar").hidden = open;
+        if (open) letGo();
+        showBar();
         $("menuButton").setAttribute("aria-expanded", String(open));
         if (open) $("playButton").focus(); else $("menuButton").focus();
     }
@@ -909,6 +989,10 @@
         $("playButton").addEventListener("click", function () { openMenu(false); playOrStop(); });
         $("menuButton").addEventListener("click", function () { openMenu(true); });
         $("padButton").addEventListener("click", togglePad);
+        $("keyButton").addEventListener("click", keys.toggle);
+        $("keysOpen").addEventListener("click", function () { openMenu(false); keys.toggle(); });
+        // The browser makes no click of a touch that js/play_input.js took.
+        $("stage").addEventListener("click", function () { if (state === "playing") vain(); });
         $("padAway").addEventListener("click", function () { openMenu(false); togglePad(); });
         $("scrim").addEventListener("click", function () { openMenu(false); });
         document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("menu").hidden) openMenu(false); });
@@ -939,16 +1023,20 @@
         });
         window.addEventListener("resize", fit);
         window.addEventListener("orientationchange", fit);
+        document.addEventListener("fullscreenchange", function () {
+            keys.lock();
+            showBar();
+        });
         $("picture").addEventListener("resize", fit);
         // A touch brings the pad back, unless it is one for the PC. The bar's
         // button brings it back then.
         document.addEventListener("touchstart", function () { if (state !== "playing" || !touches()) movePad(away, false); }, { passive: true });
         ["touchend", "touchcancel"].forEach(function (kind) { $("pad").addEventListener(kind, function () { padLeftAt = Date.now(); }); });
-        window.addEventListener("blur", input.letGo);
+        window.addEventListener("blur", letGo);
         window.addEventListener("gamepadconnected", findController);
         window.addEventListener("gamepaddisconnected", findController);
         document.addEventListener("visibilitychange", function () {
-            if (document.hidden) input.letGo();
+            if (document.hidden) letGo();
             tell({ type: "rest", on: document.hidden });
             if (document.hidden) {
                 leftAt = Date.now();
@@ -968,6 +1056,12 @@
             stayAwake();
         });
 
+        // A computer has a mouse and keys, and they need the picture free.
+        if (!TOUCH) {
+            $("touchName").textContent = "Mouse and Keyboard";
+            $("touch").hidden = true;
+            movePad(true, false);
+        }
         showView();
         // A phone the user allowed before has its pad before it asks.
         if (kept.pad) openPad(kept.pad);

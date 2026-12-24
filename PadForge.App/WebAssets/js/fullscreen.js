@@ -32,7 +32,7 @@
         label();
         btn.addEventListener("click", function () {
             var p;
-            try { p = doc.fullscreenElement ? doc.exitFullscreen() : root.requestFullscreen({ navigationUI: "hide" }); }
+            try { p = doc.fullscreenElement ? doc.exitFullscreen() : root.requestFullscreen({ navigationUI: "hide", keyboardLock: window.PlayKeys ? "browser" : "none" }); }
             catch (e) { return; }
             if (p && typeof p.catch === "function") p.catch(function () { });
         });

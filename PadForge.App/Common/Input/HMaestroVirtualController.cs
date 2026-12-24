@@ -675,12 +675,16 @@ namespace PadForge.Common.Input
         /// Disconnect again after the destroy pass has.</summary>
         private volatile bool _retiring;
 
-        /// <summary>Stamped by every accepted feedback update. A queued stop
-        /// carries the value it was armed with and gives way to any later
-        /// command, which a compare on the motor value alone could not do:
-        /// two pulses of equal strength and different lengths are
-        /// indistinguishable by magnitude.</summary>
+        /// <summary>Stamped by every Deck haptic command, under
+        /// <see cref="_deckLock"/>. A queued stop carries the value it was
+        /// armed with and gives way to any later command, which a compare on
+        /// the motor value alone could not do: two pulses of equal strength
+        /// and different lengths are indistinguishable by magnitude.</summary>
         private long _feedbackGeneration;
+
+        /// <summary>Holds a Deck command and the stop of an older one apart:
+        /// the stop's check and its zeros are one step.</summary>
+        private readonly object _deckLock = new();
 
         public void Disconnect()
         {
@@ -1669,6 +1673,116 @@ namespace PadForge.Common.Input
             Peripherals.GameLightbarCapture.Withdraw(pad, _gameLightbar);
         }
 
+        /// <summary>Plays a Steam Deck haptic command on the slot's two
+        /// motors (#338). Steam drives a Deck's rumble with vendor feature
+        /// commands on the controller interface, decoded byte-for-byte per
+        /// HandheldCompanion's SteamDeckTarget.HandleOutput (proven against
+        /// live Steam): 0xEB trigger rumble (u16 speeds at 5/7), 0xEA haptic
+        /// (intensity at 4 plus signed gain at 5, x8), 0x8F the classic pulse
+        /// train (period u16 at 5, count u16 at 7, gain at 9). The persona's
+        /// reports are id-less, so the command byte is data[0].</summary>
+        internal void DecodeDeckFeature(int idx, ReadOnlySpan<byte> data, Vibration[] vibrationStates)
+        {
+            switch (data[0])
+            {
+                case 0xEB when data.Length >= 9:
+                    // HC scales /256 to a byte then back out. The motors
+                    // here take the u16 as it is.
+                    PlayDeckMotors(idx, (ushort)(data[5] | (data[6] << 8)),
+                        (ushort)(data[7] | (data[8] << 8)), -1, vibrationStates);
+                    break;
+                case 0xEA when data.Length >= 6:
+                {
+                    int durMs = DeckHapticMs(data);
+                    int v = durMs == 0 ? 0 : data[4] + unchecked((sbyte)data[5]) * 8;
+                    ushort mag = (ushort)(Math.Clamp(v, 0, 255) * 257);
+                    PlayDeckMotors(idx, mag, mag, durMs, vibrationStates);
+                    break;
+                }
+                case 0x8F when data.Length >= 10:
+                {
+                    ushort period = (ushort)(data[5] | (data[6] << 8));
+                    ushort count = (ushort)(data[7] | (data[8] << 8));
+                    ushort mag = (ushort)(Math.Min(255, count * 16 + data[9]) * 257);
+                    // A pulse train is finite: stop when it ends, the way HC does.
+                    int durMs = Math.Max(1, (int)Math.Ceiling(period * (long)count / 1000.0));
+                    PlayDeckMotors(idx, mag, mag, durMs, vibrationStates);
+                    break;
+                }
+                // An unrecognized command (settings writes, mappings,
+                // heartbeats) is Steam configuring the pad, with nothing for
+                // the motors.
+            }
+        }
+
+        /// <summary>How long a 0xEA haptic plays, in milliseconds. 0 is
+        /// silence, negative plays until the next command.
+        ///
+        /// <para>The packet is SDL's MsgTriggerHaptic behind its two-byte
+        /// header (src/joystick/hidapi/steam/controller_structs.h:105-122):
+        /// side at 2, command at 3, intensity at 4, gain in dB at 5, frequency
+        /// u16 at 6, duration i16 at 8 with "neg = infinite".
+        /// SteamHapticsSinger holds a Deck's note with 0x7FFF at that offset
+        /// (main.cpp:296-304).</para>
+        ///
+        /// <para>Only a tone (3), a rumble (4), noise (5) and a sweep (7) have
+        /// that duration, "if applicable" in the struct's words. A tick (1)
+        /// and a click (2) have a length of their own, 50 ms and 150 ms in
+        /// InputPlumber (src/input/source/evdev/gamepad.rs:394-398). A script
+        /// (6) names a pattern in the firmware and no length, as in SDL's
+        /// MsgHapticScript, and ends as a click does.</para>
+        ///
+        /// <para>With no end, one tick on a trackpad left both motors at its
+        /// strength until a later command said 0.</para></summary>
+        internal static int DeckHapticMs(ReadOnlySpan<byte> data) => data[3] switch
+        {
+            0 => 0,
+            1 => 50,
+            3 or 4 or 5 or 7 when data.Length >= 10 => (short)(data[8] | (data[9] << 8)),
+            _ => 150,
+        };
+
+        /// <summary>Sets the slot's two motors for a Deck command and stops
+        /// them after <paramref name="durMs"/>, unless a newer command came by
+        /// then. 0 and below arm no stop.
+        ///
+        /// <para>The yield used to be a magnitude compare, which cannot tell a
+        /// newer pulse of equal amplitude from the one it queued against: two
+        /// pulses of the same strength and different lengths each cut the
+        /// other short. The generation is stamped by every command, so only
+        /// the one that queued this stop can still own it.</para>
+        ///
+        /// <para>The slot is re-read rather than captured, too. Unregister
+        /// parks the index at -1 precisely so late callbacks no-op, and a
+        /// reorder moves it, so a captured index landed on whatever successor
+        /// held that slot durMs later. The pack is this controller's own and
+        /// moves with it, so it goes silent wherever the controller is
+        /// by then.</para></summary>
+        private void PlayDeckMotors(int idx, ushort left, ushort right, int durMs, Vibration[] vibrationStates)
+        {
+            long myGen;
+            lock (_deckLock)
+            {
+                myGen = ++_feedbackGeneration;
+                vibrationStates[idx].LeftMotorSpeed = left;
+                vibrationStates[idx].RightMotorSpeed = right;
+                System.Threading.Volatile.Write(ref _inboundRumblePack,
+                    Engine.Common.LfeOutputState.Pack(left, right, 0, 0));
+            }
+            if (durMs <= 0) return;
+            _ = System.Threading.Tasks.Task.Delay(durMs).ContinueWith(_ =>
+            {
+                lock (_deckLock)
+                {
+                    if (_feedbackGeneration != myGen) return;
+                    System.Threading.Volatile.Write(ref _inboundRumblePack, 0);
+                    if (FeedbackPadIndex != idx) return;
+                    vibrationStates[idx].LeftMotorSpeed = 0;
+                    vibrationStates[idx].RightMotorSpeed = 0;
+                }
+            });
+        }
+
         public void RegisterFeedbackCallback(int padIndex, Vibration[] vibrationStates)
         {
             FeedbackPadIndex = padIndex;
@@ -2044,15 +2158,7 @@ namespace PadForge.Common.Input
                     return;
                 }
 
-                // Steam Deck persona haptics (#338). Steam drives a Deck's
-                // rumble with vendor feature commands on the controller
-                // interface, decoded byte-for-byte per HandheldCompanion's
-                // SteamDeckTarget.HandleOutput (proven against live Steam):
-                // 0xEB trigger rumble (u16 speeds at 5/7), 0xEA haptic
-                // (intensity at 4 plus signed gain at 5, x8), 0x8F the
-                // classic pulse train (period u16 at 5, count u16 at 7,
-                // gain at 9). The persona's reports are id-less, so the
-                // command byte is data[0] and pkt.ReportId is 0.
+                // Steam Deck persona haptics (#338).
                 // Through the shared predicate, so the profile id is spelled
                 // once. The Bass Shakers gate takes the same predicate inside
                 // DecodesFeedbackWithoutPidBlock, and two spellings would let
@@ -2061,82 +2167,7 @@ namespace PadForge.Common.Input
                     && DecodesDeckFeatureFeedback(_profile.Id)
                     && data.Length >= 1)
                 {
-                    switch (data[0])
-                    {
-                        case 0xEB when data.Length >= 9:
-                        {
-                            ushort left = (ushort)(data[5] | (data[6] << 8));
-                            ushort right = (ushort)(data[7] | (data[8] << 8));
-                            // HC scales /256 to a byte then back out; keep
-                            // the u16 precision and land it directly.
-                            vibrationStates[idx].LeftMotorSpeed = left;
-                            vibrationStates[idx].RightMotorSpeed = right;
-                            System.Threading.Interlocked.Increment(ref _feedbackGeneration);
-                            System.Threading.Volatile.Write(ref _inboundRumblePack,
-                                Engine.Common.LfeOutputState.Pack(left, right, 0, 0));
-                            return;
-                        }
-                        case 0xEA when data.Length >= 6:
-                        {
-                            int v = data[4] + unchecked((sbyte)data[5]) * 8;
-                            ushort mag = (ushort)(Math.Clamp(v, 0, 255) * 257);
-                            vibrationStates[idx].LeftMotorSpeed = mag;
-                            vibrationStates[idx].RightMotorSpeed = mag;
-                            System.Threading.Interlocked.Increment(ref _feedbackGeneration);
-                            System.Threading.Volatile.Write(ref _inboundRumblePack,
-                                Engine.Common.LfeOutputState.Pack(mag, mag, 0, 0));
-                            return;
-                        }
-                        case 0x8F when data.Length >= 10:
-                        {
-                            ushort period = (ushort)(data[5] | (data[6] << 8));
-                            ushort count = (ushort)(data[7] | (data[8] << 8));
-                            ushort mag = (ushort)(Math.Min(255, count * 16 + data[9]) * 257);
-                            vibrationStates[idx].LeftMotorSpeed = mag;
-                            vibrationStates[idx].RightMotorSpeed = mag;
-                            System.Threading.Volatile.Write(ref _inboundRumblePack,
-                                Engine.Common.LfeOutputState.Pack(mag, mag, 0, 0));
-                            // A pulse train is finite: stop when it ends, the
-                            // way HC does, and yield to any newer command.
-                            //
-                            // The yield used to be a magnitude compare, which
-                            // cannot tell a newer pulse of equal amplitude
-                            // from the one it queued against: two pulses of
-                            // the same strength and different lengths each
-                            // cut the other short. The generation is stamped
-                            // by every accepted feedback update, so only the
-                            // pulse that queued this stop can still own it.
-                            //
-                            // The slot is re-read rather than captured, too.
-                            // Unregister parks the index at -1 precisely so
-                            // late callbacks no-op, and a reorder moves it, so
-                            // a captured index landed on whatever successor
-                            // held that slot durMs later.
-                            long myGen = System.Threading.Interlocked.Increment(ref _feedbackGeneration);
-                            int durMs = Math.Max(1, (int)Math.Ceiling(period * (long)count / 1000.0));
-                            _ = System.Threading.Tasks.Task.Delay(durMs).ContinueWith(_ =>
-                            {
-                                try
-                                {
-                                    int liveIdx = FeedbackPadIndex;
-                                    if (System.Threading.Volatile.Read(ref _feedbackGeneration) == myGen
-                                        && liveIdx == idx
-                                        && liveIdx >= 0 && liveIdx < vibrationStates.Length)
-                                    {
-                                        vibrationStates[liveIdx].LeftMotorSpeed = 0;
-                                        vibrationStates[liveIdx].RightMotorSpeed = 0;
-                                        System.Threading.Volatile.Write(ref _inboundRumblePack,
-                                            Engine.Common.LfeOutputState.Pack(0, 0, 0, 0));
-                                    }
-                                }
-                                catch { }
-                            });
-                            return;
-                        }
-                    }
-                    // An unrecognized command (settings writes, mappings,
-                    // heartbeats) is Steam configuring the pad; nothing to
-                    // apply on the feedback side.
+                    DecodeDeckFeature(idx, data, vibrationStates);
                     return;
                 }
 

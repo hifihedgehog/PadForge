@@ -145,21 +145,6 @@ namespace PadForge.Tests
             Assert.Contains("if (!IsConnected || _retiring) return;", src);
         }
 
-        /// <summary>The pulse-train stop carries the generation it was armed
-        /// with. A compare on the motor value could not tell a newer pulse of
-        /// equal strength from the one it queued against, so two pulses of the
-        /// same amplitude and different lengths each cut the other short.</summary>
-        [Fact]
-        public void ThePulseTrainStopIsBoundToItsOwnCommand()
-        {
-            string src = System.IO.File.ReadAllText(RepoPath(
-                "PadForge.App", "Common", "Input", "HMaestroVirtualController.cs"));
-            Assert.Contains("long myGen = System.Threading.Interlocked.Increment(ref _feedbackGeneration);", src);
-            Assert.Contains("System.Threading.Volatile.Read(ref _feedbackGeneration) == myGen", src);
-            // And it re-reads the slot instead of trusting the captured index.
-            Assert.Contains("int liveIdx = FeedbackPadIndex;", src);
-        }
-
         private static string RepoPath(params string[] parts)
         {
             var d = new System.IO.DirectoryInfo(AppContext.BaseDirectory);

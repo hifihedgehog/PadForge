@@ -299,6 +299,27 @@ namespace PadForge.Tests
             Assert.Equal(RemotePlayState.Allowed, run.Sessions.Entries.Single().State);
         }
 
+        /// <summary>The PC slept for a moment, and the page is still there. Its
+        /// socket ends as the PC is awake again, so it asks once more and goes on
+        /// without a card.</summary>
+        [Fact]
+        public async Task AfterASleep_ThePageAsksAgain()
+        {
+            using var run = new Run(ServedPages.Play);
+            using var page = await run.Open("/play/socket");
+            await Say(page, """{"type":"ask","pad":"p1"}""");
+            string token = Text(await Hear(page), "resume");
+            run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: true, remember: false);
+            await Hear(page);
+            run.Sessions.Asleep();
+            run.Sessions.Awake();
+            await Gone(page);
+            using var again = await run.Open("/play/socket");
+            await Say(again, $$"""{"type":"ask","pad":"p1","resume":"{{token}}"}""");
+            Assert.Equal("allowed", Text(await Hear(again), "type"));
+            Assert.Equal(RemotePlayState.Allowed, run.Sessions.Entries.Single().State);
+        }
+
         /// <summary>A message no page would send ends the talk, and so does one
         /// that begins with anything but a request. Sixteen pages talk at
         /// once at most.</summary>

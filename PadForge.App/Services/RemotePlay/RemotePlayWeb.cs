@@ -183,13 +183,15 @@ namespace PadForge.Services.RemotePlay
         }
 
         /// <summary>Tells the page each news of its line. After the last one
-        /// it closes the socket and gives the page a moment to do the
-        /// same.</summary>
+        /// it closes the socket and gives the page a moment to do the same. When
+        /// the line ends without one, because the PC slept, the socket is cut. A
+        /// page that is still there asks again then.</summary>
         private async Task TellAsync(WebSocket socket, RemotePlayLine line, CancellationTokenSource over)
         {
             try
             {
                 bool offered = false;
+                var farewell = TimeSpan.Zero;
                 await foreach (var news in line.News.ReadAllAsync(over.Token).ConfigureAwait(false))
                 {
                     await SayAsync(socket, _words.Words(news), over.Token).ConfigureAwait(false);
@@ -200,8 +202,9 @@ namespace PadForge.Services.RemotePlay
                     }
                     if (news.End == null) continue;
                     await socket.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, null, over.Token).ConfigureAwait(false);
-                    over.CancelAfter(Farewell);
+                    farewell = Farewell;
                 }
+                over.CancelAfter(farewell);
             }
             catch (Exception e) when (e is OperationCanceledException or WebSocketException or ObjectDisposedException)
             {

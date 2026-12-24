@@ -20,6 +20,15 @@ namespace PadForge.Tests
         /// <summary>Sets the time it shows by that much.</summary>
         internal void Set(TimeSpan by) => _start += by;
 
+        /// <summary>The PC sleeps for that long. The time that passes goes on, and
+        /// a timer does not count it.</summary>
+        internal void Sleep(TimeSpan by)
+        {
+            _passed += by;
+            lock (_timers)
+                foreach (var timer in _timers) timer.At += by;
+        }
+
         /// <summary>How many timers are set.</summary>
         internal int Timers { get { lock (_timers) return _timers.Count(t => t.At != null); } }
 

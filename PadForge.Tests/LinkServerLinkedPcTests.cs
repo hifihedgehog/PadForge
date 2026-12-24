@@ -368,6 +368,49 @@ namespace PadForge.Tests
             Assert.Single(pc.Sessions.Entries);
         }
 
+        /// <summary>The PC slept for a moment while a page behind a linked PC
+        /// watched it. The talk from before ends, so that the other PC begins a new
+        /// one, and the page goes on without a card.</summary>
+        [Fact]
+        public async Task AfterASleep_APageBehindALinkedPcGoesOn()
+        {
+            using var between = PlayServer();
+            using var pc = new Shown();
+            await LinkAsync(between, pc.Server);
+            var page = new Behind(between);
+            Assert.True(page.Talk.Say("""{"type":"ask","name":"Pixel 8","viewer":"phone1"}"""));
+            string resume = Of(page.Hears("waiting"), "resume");
+            pc.Allow();
+            page.Hears("allowed");
+            pc.Sessions.Asleep();
+            pc.Sessions.Awake();
+            Assert.True(await WaitUntil(() => page.End == "Lost", 5000));
+            page = new Behind(between);
+            Assert.True(page.Talk.Say(new JsonObject { ["type"] = "ask", ["viewer"] = "phone1", ["resume"] = resume }.ToJsonString()));
+            Assert.Equal(resume, Of(page.Hears("allowed"), "resume"));
+            Assert.Equal(RemotePlayState.Allowed, pc.Sessions.Entries.Single().State);
+        }
+
+        /// <summary>The same for a linked PC's own window. It asks again by itself,
+        /// and has a new picture without a card.</summary>
+        [Fact]
+        public async Task AfterASleep_ALinkedPcsWindowGoesOn()
+        {
+            using var watches = PlayServer();
+            using var pc = new Shown();
+            await LinkAsync(watches, pc.Server);
+            using var watch = new LinkWatch(() => watches, watches.ConnectedFingerprints()[0], 1600, 900, 60) { Ask = () => new JsonObject { ["viewer"] = "tv1" } };
+            Task<bool> Until(Func<bool> done) => WaitUntil(() => { watch.Tick(MediaClock.Now); return done(); }, 5000);
+            Assert.True(await Until(() => watch.State == LinkWatchState.Waiting), watch.State.ToString());
+            pc.Allow();
+            Assert.True(await Until(() => watch.State == LinkWatchState.Starting && pc.Watched.Count == 1), watch.State.ToString());
+            pc.Sessions.Asleep();
+            pc.Sessions.Awake();
+            Assert.True(await Until(() => watch.State == LinkWatchState.Starting && pc.Watched.Count == 2), watch.State.ToString());
+            Assert.True(await Until(() => pc.Watched.First().Viewer.Ended));
+            Assert.Equal(RemotePlayState.Allowed, pc.Sessions.Entries.Single().State);
+        }
+
         /// <summary>A PC that only a relay reaches is told so before anybody is
         /// asked, since no picture goes over a relay. The talk of a page behind it
         /// does, and only its picture finds no way when nothing names

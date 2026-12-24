@@ -93,7 +93,8 @@ namespace PadForge.Services.RemotePlay
             }
 
             /// <summary>Tells the other PC each news of its line. The last one
-            /// ends the talk.</summary>
+            /// ends the talk, and so does a line that ends without one, because
+            /// this PC slept. The other PC begins a new talk then.</summary>
             /// <param name="slot">The number it wants for the stream, or
             /// null.</param>
             private async Task TellAsync(RemotePlayLine line, int? slot)
@@ -117,6 +118,7 @@ namespace PadForge.Services.RemotePlay
                         // The talk is over, or 256 streams run. A PC that is allowed and gets no stream gives up by itself.
                         else talk.Say(words.ToJsonString());
                     }
+                    talk.End();
                 }
                 catch (Exception e)
                 {

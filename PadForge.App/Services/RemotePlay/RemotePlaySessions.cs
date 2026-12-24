@@ -375,6 +375,9 @@ namespace PadForge.Services.RemotePlay
         /// <summary>When a device last lost its pad or the control of this
         /// PC.</summary>
         private TimeSpan? _lastGone;
+        /// <summary>The sessions that connected since the PC fell asleep, or null
+        /// while it is awake.</summary>
+        private HashSet<RemotePlaySession> _sinceSleep;
 
         /// <summary>The app's own, with the devices of PadForge.xml.</summary>
         internal static RemotePlaySessions Shared { get; } = new(new RemotePlayStore());
@@ -501,22 +504,22 @@ namespace PadForge.Services.RemotePlay
             {
                 var session = line?.Session;
                 if (session == null || !ReferenceEquals(session.Line, line)) return;
-                session.Line = null;
-                line.Close();
-                var now = Now;
-                if (session.State == RemotePlayState.Waiting)
-                {
-                    var until = now + QuestionGrace;
-                    SetClock(session, until < session.QuestionEnds ? until : session.QuestionEnds);
-                }
-                else
-                {
-                    session.State = RemotePlayState.Interrupted;
-                    SetClock(session, now + Grace);
-                    Reach(session);
-                }
+                Drop(session, session.State == RemotePlayState.Waiting ? QuestionGrace : Grace);
             }
             Changed?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>The session has no connection any more, and so long to get
+        /// another. A card, or a session that dropped before, keeps the time it
+        /// had where that is shorter.</summary>
+        private void Drop(RemotePlaySession session, TimeSpan grace)
+        {
+            session.Line?.Close();
+            session.Line = null;
+            if (session.State == RemotePlayState.Allowed) session.State = RemotePlayState.Interrupted;
+            var until = Now + grace;
+            SetClock(session, session.Due < until ? session.Due : until);
+            Reach(session);
         }
 
         /// <summary>The device stopped, on purpose.</summary>
@@ -903,9 +906,35 @@ namespace PadForge.Services.RemotePlay
             PauseChanged?.Invoke(this, EventArgs.Empty);
         }
 
-        /// <summary>The PC woke up. A timer does not count the sleep, so a
-        /// pause that ended meanwhile ends now.</summary>
-        internal void Awake() => PauseDue();
+        /// <summary>The PC falls asleep. A device may wake it over the network and
+        /// watch, before anybody uses it and Windows calls it
+        /// <see cref="Awake"/>.</summary>
+        internal void Asleep()
+        {
+            lock (_sync) _sinceSleep = new();
+        }
+
+        /// <summary>The PC slept, and somebody uses it again. It did not hear of a
+        /// device that went away meanwhile, so each connection from before the
+        /// sleep counts as dropped, and has <see cref="QuestionGrace"/> to come
+        /// back. A timer does not count the sleep, so a pause that ended meanwhile
+        /// ends now.</summary>
+        internal void Awake()
+        {
+            bool any = false;
+            lock (_sync)
+            {
+                foreach (var s in _sessions)
+                {
+                    if (_sinceSleep?.Contains(s) == true) continue;
+                    Drop(s, QuestionGrace);
+                    any = true;
+                }
+                _sinceSleep = null;
+            }
+            if (any) Changed?.Invoke(this, EventArgs.Empty);
+            PauseDue();
+        }
 
         private void PauseDue()
         {
@@ -980,6 +1009,7 @@ namespace PadForge.Services.RemotePlay
         {
             session.Line?.Tell(RemotePlayEnd.Replaced);
             session.Line = new RemotePlayLine { Session = session };
+            _sinceSleep?.Add(session);
             session.Address = ask.Address;
             session.Controllers = ask.Controllers;
             if (session.Viewer != null && ask.View != null)
@@ -1034,6 +1064,7 @@ namespace PadForge.Services.RemotePlay
             };
             session.Line = new RemotePlayLine { Session = session };
             _sessions.Add(session);
+            _sinceSleep?.Add(session);
             return session;
         }
 

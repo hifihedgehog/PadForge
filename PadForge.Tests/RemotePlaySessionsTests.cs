@@ -1176,6 +1176,117 @@ namespace PadForge.Tests
             Assert.Contains("RemotePlaySessions.Shared.Awake();", app[app.IndexOf("e.Mode == PowerModes.Resume", StringComparison.Ordinal)..]);
         }
 
+        // ─────────────────────────────────────────────
+        //  A sleep
+        // ─────────────────────────────────────────────
+
+        /// <summary>The PC slept while a phone watched, and never heard that the
+        /// phone went away. Awake again it waits ten seconds for it, so it is not
+        /// mute for longer and does not list who watched yesterday. A phone whose
+        /// line had dropped before has had its time.</summary>
+        [Fact]
+        public void WhoWatchedBeforeASleep_HasTenSecondsToComeBack()
+        {
+            var rig = new Rig();
+            RemotePlayLine line = rig.Allowed(), dropped = rig.Ask(from: Other);
+            var stream = new Stream();
+            Assert.True(rig.Sessions.Show(line, stream));
+            rig.Sessions.Answer(rig.Sessions.Entries.Last().Id, allow: true, remember: false);
+            rig.Clock.Turn(5);
+            rig.Sessions.Lost(dropped);
+            rig.Sessions.Asleep();
+            rig.Clock.Sleep(TimeSpan.FromHours(8));
+            Assert.Equal(2, rig.Sessions.Entries.Count);
+            int changes = rig.Changes;
+            rig.Sessions.Awake();
+            Assert.Equal(changes + 1, rig.Changes);
+            // Its connection ends, or a page that is still there would not ask again.
+            Assert.True(line.News.Completion.IsCompleted);
+            rig.Clock.Turn(9.999);
+            Assert.Equal((Phone, RemotePlayState.Interrupted), (rig.Entry.Address, rig.Entry.State));
+            Assert.DoesNotContain("end", stream.Told);
+            rig.Clock.Turn(0.001);
+            Assert.Empty(rig.Sessions.Entries);
+            Assert.Equal("end", stream.Told.Last());
+            Assert.Equal(0, rig.Clock.Timers);
+        }
+
+        /// <summary>After a short sleep the page is still there. It comes back
+        /// with its token and goes on, with no card.</summary>
+        [Fact]
+        public void APageThatIsStillThereAfterASleep_GoesOn()
+        {
+            var rig = new Rig();
+            string token = News(rig.Ask(pad: "p1")).Resume;
+            rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: false);
+            rig.Sessions.Asleep();
+            rig.Clock.Sleep(TimeSpan.FromMinutes(5));
+            rig.Sessions.Awake();
+            Assert.Equal(RemotePlayState.Interrupted, rig.Entry.State);
+            rig.Clock.Turn(5);
+            var back = rig.Ask(resume: token, pad: "p1");
+            Assert.Equal(RemotePlayState.Allowed, News(back).State);
+            rig.Clock.Turn(3600);
+            Assert.True(rig.Sessions.MayWatch(back));
+        }
+
+        /// <summary>A phone woke the PC over the network and watches. Windows says
+        /// that the PC is awake only when somebody uses it, which is in the middle
+        /// of the picture. That phone goes on, as a new one and as one that watched
+        /// before the sleep. After the next sleep it counts as one from before,
+        /// whether anybody used the PC in between or not.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public void WhoWokeThePc_GoesOnWatching(bool before, bool used)
+        {
+            var rig = new Rig();
+            if (before) rig.Allowed();
+            rig.Sessions.Asleep();
+            rig.Clock.Sleep(TimeSpan.FromHours(8));
+            var line = before ? rig.Ask(rig.Key) : rig.Allowed();
+            if (used)
+            {
+                rig.Sessions.Awake();
+                Assert.True(rig.Sessions.MayWatch(line));
+            }
+            rig.Sessions.Asleep();
+            rig.Sessions.Awake();
+            Assert.False(rig.Sessions.MayWatch(line));
+
+            // The app says so before it waits for its window, since the PC may be asleep by then.
+            string app = OffLimitsSource.Read("PadForge.App/App.xaml.cs");
+            int sleeps = app.IndexOf("e.Mode == PowerModes.Suspend", StringComparison.Ordinal);
+            Assert.InRange(app.IndexOf("RemotePlaySessions.Shared.Asleep();", StringComparison.Ordinal), sleeps, app.IndexOf("Dispatcher.Invoke(", sleeps, StringComparison.Ordinal));
+        }
+
+        /// <summary>A question that stood over the sleep has ten seconds too, and
+        /// no more than it had left. Nobody could answer it meanwhile, so that
+        /// counts as no answer of the user's.</summary>
+        [Theory]
+        [InlineData(5, 10)]
+        [InlineData(34, 6)]
+        [InlineData(3600, 0)]
+        public void ACardOverASleep_StandsNoLongerThanItMay(int slept, int left)
+        {
+            var rig = new Rig();
+            rig.Ask(rig.Key);
+            rig.Clock.Turn(20);
+            rig.Sessions.Asleep();
+            rig.Clock.Sleep(TimeSpan.FromSeconds(slept));
+            rig.Sessions.Awake();
+            if (left > 0)
+            {
+                rig.Clock.Turn(left - 0.001);
+                Assert.Equal(RemotePlayState.Waiting, rig.Entry.State);
+            }
+            rig.Clock.Turn(0.001);
+            Assert.Empty(rig.Sessions.Entries);
+            Assert.Equal(RemotePlayState.Waiting, News(rig.Ask(rig.Key)).State);
+        }
+
         /// <summary>A pause longer than one timer may run still ends on
         /// time.</summary>
         [Fact]

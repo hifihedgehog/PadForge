@@ -623,6 +623,8 @@ namespace PadForge
         {
             if (e.Mode == PowerModes.Suspend)
             {
+                // First, since the PC may be asleep before the window is hidden.
+                Services.RemotePlay.RemotePlaySessions.Shared.Asleep();
                 // Hide the window before sleep so WPF doesn't attempt to
                 // render when the GPU device is lost during wake. This
                 // prevents the render thread from touching D3D on resume.

@@ -3659,6 +3659,17 @@ namespace PadForge
         /// it.</summary>
         internal void EndMuteForSessionEnd() => _inputService?.Mute.End();
 
+        /// <summary>Takes what is still being typed as if its box had been
+        /// left. Closing from the title bar moves no focus, so a box that
+        /// writes when it is left would keep it to itself. A box that waits a
+        /// second after a change, as a port's does, waits no longer.</summary>
+        internal static void CommitEdits(Window window)
+        {
+            if ((System.Windows.Input.Keyboard.FocusedElement ?? System.Windows.Input.FocusManager.GetFocusedElement(window)) is TextBox typing)
+                System.Windows.Input.FocusManager.SetFocusedElement(System.Windows.Input.FocusManager.GetFocusScope(typing), null);
+            foreach (var waiting in System.Windows.Data.BindingOperations.GetSourceUpdatingBindings(window)) waiting.UpdateSource();
+        }
+
         private async void OnClosing(object sender, System.ComponentModel.CancelEventArgs e)
         {
             if (_shutdownComplete)
@@ -3681,6 +3692,9 @@ namespace PadForge
                 // pipe from here waits for the exit and takes it for what it
                 // is, and no program's command runs into the teardown (#600).
                 App.InstanceSignal?.MarkClosing();
+                // While everything stands, since a port that was typed last
+                // restarts its server.
+                CommitEdits(this);
                 // The plugins end first, while the pipe they speak on stands.
                 StopPlugins();
                 StopWebDoor();
@@ -3720,14 +3734,6 @@ namespace PadForge
                     try { Show(); } catch (InvalidOperationException) { }
                     WindowState = WindowState.Normal;
                 }
-
-                // Commit an in-progress TextBox edit before the dirty check:
-                // closing from the title bar never moves focus, so an
-                // UpdateSourceTrigger=LostFocus Text binding still holds the
-                // typed value and the save below would drop it (the
-                // DevicesPage.IdleDisconnect_LostFocus force-commit pattern).
-                if (System.Windows.Input.Keyboard.FocusedElement is TextBox focusedTb)
-                    focusedTb.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
 
                 // A PC that is mute for Remote Play has its sound again, before
                 // the save that forgets it.

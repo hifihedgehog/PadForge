@@ -29,6 +29,16 @@ namespace PadForge.Controls
             SetBinding(ResetFormatProperty, new Binding(nameof(Strings.Pad_ResetSection_Format)) { Source = Strings.Instance });
         }
 
+        /// <summary>What was typed into the setting's row is dropped before the
+        /// reset. A port box writes its number a second after the last change,
+        /// and that would come after the reset and put the typed port back.</summary>
+        protected override void OnClick()
+        {
+            if (System.Windows.Media.VisualTreeHelper.GetParent(this) is SettingRow row)
+                foreach (var waiting in BindingOperations.GetSourceUpdatingBindings(row)) waiting.UpdateTarget();
+            base.OnClick();
+        }
+
         private static void RefreshTooltip(DependencyObject sender, DependencyPropertyChangedEventArgs args)
         {
             var button = (SettingResetButton)sender;

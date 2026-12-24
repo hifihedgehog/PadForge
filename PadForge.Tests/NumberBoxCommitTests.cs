@@ -143,6 +143,104 @@ namespace PadForge.Tests
             Assert.Equal(1, setting.Writes);
         }));
 
+        /// <summary>
+        /// A port is typed and its reset is pressed within the second that the
+        /// box waits. The setting has its first port already, so the reset
+        /// changes nothing, and the box wrote the typed port a moment later.
+        /// The reset drops what waits in its row. A button that does not is
+        /// the control.
+        /// </summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AResetDropsAPortThatWaits(bool isTheSettingsReset) => RunSta(() => WithKeySource((source, keyboard) =>
+        {
+            var vm = new PadForge.ViewModels.DashboardViewModel();
+            int first = vm.RemoteLinkPort, writes = 0;
+            vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(vm.RemoteLinkPort)) writes++; };
+            var box = new NumberBox { Minimum = 1024, Maximum = 65535, SmallChange = 1 };
+            box.SetBinding(NumberBox.ValueProperty, new Binding(nameof(vm.RemoteLinkPort))
+            {
+                Source = vm, Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged, Delay = 1000,
+            });
+            Wpf.Ui.Controls.Button reset = isTheSettingsReset ? new PadForge.Controls.SettingResetButton() : new Wpf.Ui.Controls.Button();
+            reset.Command = vm.ResetRemoteLinkPortCommand;
+            var row = new PadForge.Controls.SettingRow { Children = { new System.Windows.Controls.TextBlock(), box, reset } };
+            ((Window)source.RootVisual).Content = row;
+            row.UpdateLayout();
+
+            Type(box, "30000");
+            Assert.Equal((30000d, first, 0), (box.Value, vm.RemoteLinkPort, writes));
+            Press(reset);
+            PumpFor(TimeSpan.FromMilliseconds(1500));
+            if (isTheSettingsReset) Assert.Equal((first, first, 0), (box.Value, vm.RemoteLinkPort, writes));
+            else Assert.Equal((30000d, 30000, 1), (box.Value, vm.RemoteLinkPort, writes));
+
+            // A port that is stored already goes back as before, and what is
+            // typed after a reset is stored.
+            Type(box, "31000");
+            PumpFor(TimeSpan.FromMilliseconds(1500));
+            Assert.Equal(31000, vm.RemoteLinkPort);
+            Press(reset);
+            Assert.Equal((first, first), (box.Value, vm.RemoteLinkPort));
+            Type(box, "32000");
+            PumpFor(TimeSpan.FromMilliseconds(1500));
+            Assert.Equal(32000, vm.RemoteLinkPort);
+        }));
+
+        /// <summary>
+        /// PadForge is closed while something is being typed. Closing from the
+        /// title bar moves no focus, so a box that writes when it is left still
+        /// has it, a number box has not even taken its text, and a port box
+        /// waits for its second. All of it is there for the save.
+        /// </summary>
+        [Fact]
+        public void ClosingTakesWhatIsStillBeingTyped() => RunSta(() => WithKeySource((source, keyboard) =>
+        {
+            var window = (Window)source.RootVisual;
+            (NumberBox Box, Setting Setting) Port() => Bound(UpdateSourceTrigger.PropertyChanged, delay: 1000);
+            var (waits, waiting) = Port();
+            var (typed, unread) = Port();
+            var (still, untouched) = Port();
+            var named = new Named();
+            var text = new System.Windows.Controls.TextBox();
+            text.SetBinding(System.Windows.Controls.TextBox.TextProperty, new Binding(nameof(Named.Name))
+                { Source = named, Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.LostFocus });
+            window.Content = new System.Windows.Controls.StackPanel { Children = { waits, typed, still, text } };
+            window.UpdateLayout();
+
+            StepUp(waits, source, keyboard);
+            FocusManager.SetFocusedElement(window, typed);
+            typed.Text = "33";
+            Assert.Equal((15, 15), (waiting.Value, unread.Value));
+            PadForge.MainWindow.CommitEdits(window);
+            Assert.Equal((16, 33), (waiting.Value, unread.Value));
+
+            FocusManager.SetFocusedElement(window, text);
+            text.Text = "Den";
+            Assert.Equal("", named.Name);
+            PadForge.MainWindow.CommitEdits(window);
+            Assert.Equal("Den", named.Name);
+
+            // Once each, and nothing for the box that nobody touched.
+            PumpFor(TimeSpan.FromMilliseconds(1300));
+            Assert.Equal((1, 1, 0), (waiting.Writes, unread.Writes, untouched.Writes));
+        }));
+
+        private sealed class Named { public string Name { get; set; } = ""; }
+
+        /// <summary>A number typed into the box and entered.</summary>
+        private static void Type(NumberBox box, string number)
+        {
+            box.Text = number;
+            box.RaiseEvent(new KeyEventArgs(new NoKeysHeld(), PresentationSource.FromVisual(box), 0, Key.Enter) { RoutedEvent = Keyboard.PreviewKeyUpEvent });
+            box.RaiseEvent(new RoutedEventArgs(UIElement.LostFocusEvent, box));
+        }
+
+        /// <summary>A click, as the button itself takes it.</summary>
+        private static void Press(System.Windows.Controls.Primitives.ButtonBase button) =>
+            typeof(System.Windows.Controls.Primitives.ButtonBase).GetMethod("OnClick", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(button, null);
+
         /// <summary>The setting a box is bound to, counting the writes it
         /// takes.</summary>
         private sealed class Setting : INotifyPropertyChanged

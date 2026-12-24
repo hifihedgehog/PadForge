@@ -33,23 +33,30 @@ namespace PadForge.Tests
             /// <summary>It is quiet up to that moment, as one that was just
             /// opened.</summary>
             internal long ReadyAt;
+            /// <summary>How many milliseconds its thread stands still in one
+            /// read, right before it takes the sound and right after.</summary>
+            internal int Before, After;
 
             public bool Changed => IsChanged;
             public bool WithoutPadForge { get; init; }
+            public long TakenAt { get; private set; }
 
             public ReadOnlySpan<float> Read(int millis)
             {
                 Assert.False(Closed);
                 if (Broken) throw new InvalidOperationException("the output was unplugged");
                 Thread.Sleep(millis);
-                Interlocked.Increment(ref Reads);
-                long now = MediaClock.Now;
-                int packets = (int)Math.Min((now - _taken) / (10 * Millisecond), 50);
+                bool stalls = Interlocked.Increment(ref Reads) == 10;
+                TakenAt = MediaClock.Now;
+                if (stalls) Thread.Sleep(Before);
+                long now = MediaClock.Now, packets = (now - _taken) / (10 * Millisecond);
                 bool quiet = Quiet || now < ReadyAt;
                 _taken = quiet ? now : _taken + packets * 10 * Millisecond;
                 if (quiet) return default;
-                var sound = _sound.AsSpan(0, packets * RtpOpus.FrameSamples * RtpOpus.Channels);
+                // What there is no room for is lost.
+                var sound = _sound.AsSpan(0, (int)Math.Min(packets, 50) * RtpOpus.FrameSamples * RtpOpus.Channels);
                 foreach (ref float sample in sound) sample = _random.NextSingle() - 0.5f;
+                if (stalls) Thread.Sleep(After);
                 return sound;
             }
 
@@ -267,6 +274,26 @@ namespace PadForge.Tests
             var delays = viewer.Delays();
             Assert.InRange(delays.Min() / Millisecond, -20, 100);
             Assert.InRange(delays.TakeLast(20).Min() / Millisecond, -20, 500);
+        }
+
+        /// <summary>On a busy PC the sound's thread stands still for a moment
+        /// while it takes the sound. Each packet still has the time at which its
+        /// sound was heard. A browser plays one with another time in the wrong
+        /// place, and drops those whose time it has passed.</summary>
+        [Theory]
+        [InlineData(75, 0)]
+        [InlineData(0, 75)]
+        public void AStallWhileTheSoundIsTaken_MovesNoPacket(int before, int after)
+        {
+            var ear = new Ear { Before = before, After = after };
+            var sound = new PcSound(() => ear);
+            using var viewer = new Viewer();
+            sound.Listen(viewer.Sender, true);
+            Until(() => ear.Reads > 30);
+            sound.Listen(viewer.Sender, false);
+            Until(() => ear.Closed);
+            var heard = viewer.Heard;
+            Assert.All(heard.Zip(heard.Skip(1), (a, b) => (int)(b.Stamp - a.Stamp)), step => Assert.Equal(RtpOpus.FrameSamples, step));
         }
 
         // ─────────────────────────────────────────────

@@ -18,6 +18,10 @@ namespace PadForge.Services.RemotePlay.Sound
         /// all there is: left and right by turns, at 48 kHz. Empty when none
         /// came. It is good until the next call.</summary>
         ReadOnlySpan<float> Read(int millis);
+
+        /// <summary>The moment right before the last <see cref="Read"/> took the
+        /// sound. The thread may have stood still since.</summary>
+        long TakenAt { get; }
     }
 
     /// <summary>
@@ -301,12 +305,20 @@ namespace PadForge.Services.RemotePlay.Sound
             if (_capture == null && now >= _openAt) (_capture, _said) = (Open(), null);
 
             ReadOnlySpan<float> sound = default;
-            if (_capture != null) sound = _capture.Read(PacketMillis);
-            else Thread.Sleep(PacketMillis);
-            now = MediaClock.Now;
+            if (_capture != null)
+            {
+                sound = _capture.Read(PacketMillis);
+                now = _capture.TakenAt;
+            }
+            else
+            {
+                Thread.Sleep(PacketMillis);
+                now = MediaClock.Now;
+            }
             if (!sound.IsEmpty)
             {
-                _opus.Push(sound, now - Length(sound.Length));
+                // Some of it may have come after that moment. It begins where the last ended all the same.
+                _opus.Push(sound, Math.Max(_until, now - Length(sound.Length)));
                 (_until, _fills) = (now, false);
             }
             else if (_until != 0 && now - _until >= (_fills ? Packet : Gap))

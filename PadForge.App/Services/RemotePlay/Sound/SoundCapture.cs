@@ -37,6 +37,7 @@ namespace PadForge.Services.RemotePlay.Sound
 
         public bool Changed => _changed;
         public bool WithoutPadForge { get; private init; }
+        public long TakenAt { get; private set; }
 
         /// <summary>Throws when there is no output, and when one program keeps
         /// it to itself.</summary>
@@ -129,6 +130,7 @@ namespace PadForge.Services.RemotePlay.Sound
         {
             int count = 0;
             _ready.WaitOne(millis);
+            TakenAt = MediaClock.Now;
             while (_capture.GetNextPacketSize() > 0)
             {
                 nint packet = _capture.GetBuffer(out int frames, out var flags);

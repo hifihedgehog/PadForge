@@ -113,11 +113,13 @@ namespace PadForge.Tests
 
                 public bool Changed => false;
                 public bool WithoutPadForge { get; }
+                public long TakenAt { get; private set; }
 
                 public ReadOnlySpan<float> Read(int millis)
                 {
                     var sound = new List<float>();
                     for (; Heard.TryTake(out var block, millis); millis = 0) sound.AddRange(block);
+                    TakenAt = MediaClock.Now;
                     return sound.ToArray();
                 }
 

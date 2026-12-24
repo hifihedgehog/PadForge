@@ -526,28 +526,32 @@ namespace PadForge.ViewModels
         public RelayCommand RevokeAllPeersCommand =>
             _revokeAllPeersCommand ??= new RelayCommand(() => PeerRevokeAllRequested?.Invoke());
 
-        /// <summary>Rebuild the trusted-peer list from the trust store. Called on
-        /// pair / revoke / rename — NOT for online refresh (that updates in place via
-        /// <see cref="UpdatePeerOnlineStatus"/> so an in-progress name edit isn't disrupted).</summary>
+        /// <summary>Reads the paired PCs from the trust store again. Called when one is
+        /// paired, forgotten or renamed, when its machine name is learned, and as it links.
+        /// The row of a PC that has not changed stays the same row, with what is being typed
+        /// into its name.</summary>
         public void RefreshTrustedPeers(System.Collections.Generic.IEnumerable<PadForge.Engine.RemoteLink.PeerTrust> peers,
             System.Collections.Generic.IReadOnlyCollection<string> connectedFingerprints = null)
         {
-            TrustedPeers.Clear();
-            foreach (var p in peers ?? [])
-            {
-                bool online = connectedFingerprints != null &&
-                    connectedFingerprints.Any(f => string.Equals(f, p.FingerprintHex, StringComparison.OrdinalIgnoreCase));
-                TrustedPeers.Add(new RemoteLinkTrustedPeer(p.Name, p.HostName, p.FingerprintHex, p.PairedUtc, p.GamepadOnly, online,
-                    fp => PeerRevokeRequested?.Invoke(fp),
-                    (fp, name) => PeerRenameRequested?.Invoke(fp, name),
-                    hostPort => PeerConnectRequested?.Invoke(hostPort),
-                    p.AllowRemoteAssignments,
-                    (fp, allowed) => PeerAssignmentPermissionChanged?.Invoke(fp, allowed),
-                    fp => PeerAssignmentsRequested?.Invoke(fp),
-                    (fp, name) => PeerWatchRequested?.Invoke(fp, name)));
-            }
-            RefreshCanWatch();
+            var entries = (peers ?? []).ToList();
+            for (int i = TrustedPeers.Count - 1; i >= 0; i--)
+                if (!entries.Exists(TrustedPeers[i].Shows)) TrustedPeers.RemoveAt(i);
+            for (int i = 0; i < entries.Count; i++)
+                if (i == TrustedPeers.Count || !TrustedPeers[i].Shows(entries[i])) TrustedPeers.Insert(i, RowOf(entries[i]));
+            // Rows whose place has changed were made anew above, and the old ones stand behind.
+            while (TrustedPeers.Count > entries.Count) TrustedPeers.RemoveAt(TrustedPeers.Count - 1);
+            UpdatePeerOnlineStatus(connectedFingerprints);
         }
+
+        private RemoteLinkTrustedPeer RowOf(PadForge.Engine.RemoteLink.PeerTrust p) =>
+            new(p.Name, p.HostName, p.FingerprintHex, p.PairedUtc, p.GamepadOnly, isOnline: false,
+                fp => PeerRevokeRequested?.Invoke(fp),
+                (fp, name) => PeerRenameRequested?.Invoke(fp, name),
+                hostPort => PeerConnectRequested?.Invoke(hostPort),
+                p.AllowRemoteAssignments,
+                (fp, allowed) => PeerAssignmentPermissionChanged?.Invoke(fp, allowed),
+                fp => PeerAssignmentsRequested?.Invoke(fp),
+                (fp, name) => PeerWatchRequested?.Invoke(fp, name));
 
         /// <summary>Update the online dots in place from the live connection set, without
         /// rebuilding the list.</summary>

@@ -20,7 +20,7 @@ namespace PadForge.ViewModels
             Action<string> onAssignments = null, Action<string, string> onWatch = null)
         {
             _hostName = hostName ?? "";
-            _name = !string.IsNullOrWhiteSpace(name) ? name : DefaultName(_hostName);
+            _name = ShownName(name, _hostName);
             FingerprintHex = fingerprintHex ?? "";
             PairedUtc = pairedUtc ?? "";
             GamepadOnly = gamepadOnly;
@@ -70,6 +70,20 @@ namespace PadForge.ViewModels
         // generic label until discovery learns it.
         private static string DefaultName(string hostName) =>
             !string.IsNullOrWhiteSpace(hostName) ? hostName : S.Instance.RemoteLink_DefaultPeerName;
+
+        private static string ShownName(string name, string hostName) =>
+            !string.IsNullOrWhiteSpace(name) ? name : DefaultName(hostName);
+
+        /// <summary>Whether this row is what the entry of the trust store would
+        /// make. Such a row stays when the list is read again, with what is
+        /// being typed into its name.</summary>
+        internal bool Shows(PadForge.Engine.RemoteLink.PeerTrust entry) =>
+            string.Equals(FingerprintHex, entry.FingerprintHex, StringComparison.OrdinalIgnoreCase)
+            && _hostName == (entry.HostName ?? "")
+            && _name == ShownName(entry.Name, _hostName)
+            && PairedUtc == (entry.PairedUtc ?? "")
+            && GamepadOnly == entry.GamepadOnly
+            && _allowRemoteAssignments == entry.AllowRemoteAssignments;
 
         private bool _isOnline;
         public bool IsOnline

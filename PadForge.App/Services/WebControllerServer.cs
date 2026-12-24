@@ -785,6 +785,7 @@ namespace PadForge.Services
         private void AcceptLoop(IWebControllerListener listener, CancellationToken lifetime, long generation,
             PlainSlot plain)
         {
+            bool toldOfOtherSite = false;
             while (!lifetime.IsCancellationRequested && IsServing(generation))
             {
                 HttpListenerContext ctx;
@@ -836,13 +837,23 @@ namespace PadForge.Services
                         _ = Task.Run(() => RefusePlain(refused, admission));
                         continue;
                     }
+                    // The main address asks for no code, so another site's
+                    // page could use it through the user's browser.
+                    if (!viaPlain && IsOfAnotherSite(ctx.Request))
+                    {
+                        var foreign = ctx;
+                        _ = Task.Run(() => Refuse(foreign, 403));
+                        if (!toldOfOtherSite) PadForge.Engine.SdlDiagLog.WriteLine("Web controller: refused a page of another site");
+                        toldOfOtherSite = true;
+                        continue;
+                    }
                     if (!Serves(path, ctx.Request.IsWebSocketRequest))
                     {
                         var unknown = ctx;
                         // The bare address leads to Remote Play while that is
                         // the only page there.
                         bool play = path == "/" && Serves(ServedPages.Play) && !ctx.Request.IsWebSocketRequest;
-                        _ = Task.Run(() => { if (play) SendTo(unknown, RemotePlay.RemotePlayWeb.RoutePath); else NotFound(unknown); });
+                        _ = Task.Run(() => { if (play) SendTo(unknown, RemotePlay.RemotePlayWeb.RoutePath); else Refuse(unknown, 404); });
                         continue;
                     }
                     // The page's later requests, its socket included, carry
@@ -889,7 +900,7 @@ namespace PadForge.Services
             if (!WebAnswer.IsRoute(path)) return false;
             var answers = Answers;
             bool main = plain == null || ctx.Request.LocalEndPoint?.Port != plain.Port;
-            if (answers == null || !_https || !main) _ = Task.Run(() => NotFound(ctx));
+            if (answers == null || !_https || !main) _ = Task.Run(() => Refuse(ctx, 404));
             else _ = Task.Run(() => ServeAnswer(ctx, answers));
             return true;
         }
@@ -904,15 +915,6 @@ namespace PadForge.Services
             if (socket) return false;
             return path == "/css/padforge.css" || path == "/img/" + HomeMarkPath
                    || (Serves(ServedPages.Play) && RemotePlay.RemotePlayWeb.Files.Contains(path));
-        }
-
-        private static void NotFound(HttpListenerContext ctx)
-        {
-            try { Refuse(ctx, 404); }
-            catch
-            {
-                try { ctx.Response.Abort(); } catch { }
-            }
         }
 
         /// <summary>Sends a browser on to another page here. It asks anew at
@@ -975,7 +977,7 @@ namespace PadForge.Services
             using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(WebAssetPrefix + file);
             if (stream == null)
             {
-                NotFound(ctx);
+                Refuse(ctx, 404);
                 return;
             }
             using var ms = new MemoryStream();
@@ -1059,8 +1061,33 @@ namespace PadForge.Services
 
         private static void Refuse(HttpListenerContext ctx, int status)
         {
-            ctx.Response.StatusCode = status;
-            ctx.Response.Close();
+            try
+            {
+                ctx.Response.StatusCode = status;
+                ctx.Response.Close();
+            }
+            catch
+            {
+                try { ctx.Response.Abort(); } catch { }
+            }
+        }
+
+        /// <summary>Whether a page of another site sent a request. Browsers
+        /// name the page in Origin with each socket and with whatever can
+        /// change something, and no script can leave that out. A program that
+        /// is no browser names none. A proxy in front of the address can have
+        /// a port of its own, and one that gives the request another Host
+        /// names the browser's in X-Forwarded-Host, which a page cannot send
+        /// to another site.</summary>
+        private static bool IsOfAnotherSite(HttpListenerRequest request)
+        {
+            string origin = request.Headers["Origin"];
+            if (string.IsNullOrEmpty(origin)) return false;
+            if (!Uri.TryCreate(origin, UriKind.Absolute, out var page)) return true;
+            return !IsPages(request.Headers["Host"]) && !IsPages(request.Headers["X-Forwarded-Host"]?.Split(',')[0].Trim());
+
+            bool IsPages(string host) => Uri.TryCreate("https://" + host, UriKind.Absolute, out var here)
+                                         && here.Host.Equals(page.Host, StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>Rules on one request. A request on the main address is
@@ -1252,7 +1279,7 @@ namespace PadForge.Services
                         if (got > MaxBody) { ctx.Response.StatusCode = 413; break; }
                         string body = new string(buf, 0, got);
                         var id = WebCustomLayoutStore.Upsert(body);
-                        if (id == null) { ctx.Response.StatusCode = 400; break; }
+                        if (id == null) { ctx.Response.StatusCode = WebCustomLayoutStore.IsFull ? 409 : 400; break; }
                         var ok = Encoding.UTF8.GetBytes($"{{\"id\":\"{id}\"}}");
                         ctx.Response.ContentType = "application/json; charset=utf-8";
                         ctx.Response.ContentLength64 = ok.Length;

@@ -240,6 +240,46 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>Any device in the network can save a pad, so the settings
+        /// file keeps a limited number. One it has already can always be saved
+        /// again, and deleting one makes room.</summary>
+        [Fact]
+        public void ThePadsKept_HaveALimit()
+        {
+            string before = WebCustomLayoutStore.Json;
+            int raised = 0;
+            void Count() => raised++;
+            try
+            {
+                WebCustomLayoutStore.LoadFrom("[]");
+                var ids = new string[WebCustomLayoutStore.Most];
+                for (int i = 0; i < ids.Length; i++)
+                {
+                    Assert.False(WebCustomLayoutStore.IsFull);
+                    ids[i] = WebCustomLayoutStore.Upsert(Layout("Pad " + i));
+                    Assert.NotNull(ids[i]);
+                }
+                Assert.True(WebCustomLayoutStore.IsFull);
+                string full = WebCustomLayoutStore.Json;
+                WebCustomLayoutStore.Changed += Count;
+
+                Assert.Null(WebCustomLayoutStore.Upsert(Layout("One Too Many")));
+                Assert.Equal(full, WebCustomLayoutStore.Json);
+                Assert.Equal(0, raised);
+
+                string again = Layout("Again").Insert(1, $"\"id\":\"{ids[0]}\",");
+                Assert.Equal(ids[0], WebCustomLayoutStore.Upsert(again));
+                Assert.True(WebCustomLayoutStore.Delete(ids[1]));
+                Assert.NotNull(WebCustomLayoutStore.Upsert(Layout("Another")));
+                Assert.True(WebCustomLayoutStore.IsFull);
+            }
+            finally
+            {
+                WebCustomLayoutStore.Changed -= Count;
+                WebCustomLayoutStore.LoadFrom(before);
+            }
+        }
+
         /// <summary>The window marks the settings changed when the store
         /// changes, on its own thread, since a phone's save arrives on the
         /// web server's. Nothing else marks them for a pad, so without it a

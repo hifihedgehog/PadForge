@@ -367,6 +367,7 @@
             var xhr = new XMLHttpRequest();
             xhr.open("POST", "/api/custom-layouts", true);
             xhr.onload = function () {
+                if (xhr.status === 409) { setStatus("No room for another pad. Delete one first"); return; }
                 if (xhr.status !== 200) { setStatus("Save failed"); return; }
                 var res; try { res = JSON.parse(xhr.responseText); }
                 catch (e) { setStatus("Save failed"); return; }

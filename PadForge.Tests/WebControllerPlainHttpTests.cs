@@ -594,7 +594,7 @@ namespace PadForge.Tests
 
         /// <summary>A server on two free loopback ports, retried when another
         /// process takes a probed port first.</summary>
-        private sealed class LoopbackRun : IDisposable
+        internal sealed class LoopbackRun : IDisposable
         {
             public WebControllerServer Server;
             public int MainPort, PlainPort;

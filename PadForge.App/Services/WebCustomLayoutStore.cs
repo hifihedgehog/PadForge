@@ -43,6 +43,16 @@ namespace PadForge.Services
             get { lock (_lock) return _json; }
         }
 
+        /// <summary>The most pads kept. The web controller's main address
+        /// takes one from any device in the network, without a code.</summary>
+        internal const int Most = 64;
+
+        /// <summary>No new pad fits until one is deleted.</summary>
+        public static bool IsFull
+        {
+            get { lock (_lock) return ParseList(_json).Count >= Most; }
+        }
+
         /// <summary>Loads from PadForge.xml at settings load. Invalid or empty
         /// input resets to the empty list rather than throwing.</summary>
         public static void LoadFrom(string json)
@@ -54,7 +64,8 @@ namespace PadForge.Services
         }
 
         /// <summary>Adds or replaces one layout (matched by id). Returns the
-        /// stored layout's id, or null when the payload is invalid.</summary>
+        /// stored layout's id, or null when the payload is invalid, or new
+        /// while the list is full.</summary>
         public static string Upsert(string layoutJson)
         {
             try
@@ -99,7 +110,7 @@ namespace PadForge.Services
                 lock (_lock)
                 {
                     var list = ParseList(_json);
-                    list.RemoveAll(l => IdOf(l) == id);
+                    if (list.RemoveAll(l => IdOf(l) == id) == 0 && list.Count >= Most) return null;
                     list.Add(clean);
                     _json = JsonSerializer.Serialize(list);
                 }

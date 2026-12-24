@@ -13256,7 +13256,9 @@ namespace PadForge.Services
 
             // The third byte says that this PC knows Remote Play. A peer without it
             // is never sent a message of that kind, so older versions still link.
-            _linkServer = new LinkServer(identity, trust, ApprovePairing, new byte[] { 1, 0, 1 });
+            // The fourth says that it reads a long device list in pieces, and a
+            // peer without it gets each list whole.
+            _linkServer = new LinkServer(identity, trust, ApprovePairing, new byte[] { 1, 0, 1, 1 });
             // Expose this PC's devices to inbound peers too (bidirectional sharing).
             _linkServer.ExposeProvider = () => BuildExposedDevices();
             _linkServer.StatusChanged += st => _dispatcher.BeginInvoke(() =>

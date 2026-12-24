@@ -15,6 +15,10 @@ namespace PadForge.Engine.RemoteLink
     {
         Task SendAsync(byte[] message, CancellationToken ct);
         Task<byte[]> ReceiveAsync(CancellationToken ct);
+
+        /// <summary>Whether each message is one datagram. The network cuts up
+        /// a long one, and some routers pass no part of it on.</summary>
+        bool SendsDatagrams => false;
     }
 
     /// <summary>What a first-contact peer presents for the human grant.</summary>
@@ -54,7 +58,8 @@ namespace PadForge.Engine.RemoteLink
         internal bool PeerReadsFullLists { get; init; }
 
         /// <summary>What the peer's PadForge can do beyond the first version,
-        /// one byte for each thing (LinkServer.StreamCapability).</summary>
+        /// one byte for each thing (LinkServer.StreamCapability,
+        /// DeviceListPieces.Capability).</summary>
         internal byte[] PeerCapabilities { get; init; }
     }
 
@@ -76,6 +81,7 @@ namespace PadForge.Engine.RemoteLink
         private static readonly byte[] ControlInfo = Encoding.ASCII.GetBytes("padforge-link v1 control");
         private static readonly byte[] DataInfo = Encoding.ASCII.GetBytes("padforge-link v1 data");
         private const byte CtrlDeviceList = 1;
+        private const byte CtrlDeviceListPiece = 2; // one of the messages of a long list (DeviceListPieces)
 
         public static Task<LinkConnectionResult> RunInitiatorAsync(
             ILinkControlChannel channel, PeerIdentity identity, PeerTrustStore trust,
@@ -180,14 +186,18 @@ namespace PadForge.Engine.RemoteLink
             // ── Exchange exposed-device lists (sealed). Send then receive: both
             //    sides write first, so a buffered channel never deadlocks. ──
             byte[] listPayload = EncodeDeviceList(exposeLocal ?? Array.Empty<RemotePeerDeviceInfo>());
-            byte[] localSealed = control.Seal(LinkMessageType.Input, CtrlDeviceList, 0, listPayload);
-            // A failed write can still reach the peer and let it publish this session.
-            (exposeLocal as LinkExposureSnapshot)?.HandshakeProgress?.MarkInventorySendStarted();
-            await channel.SendAsync(localSealed, ct);
+            byte[][] pieces = channel.SendsDatagrams && DeviceListPieces.ReadBy(result.PeerCapabilities)
+                ? DeviceListPieces.Cut(listPayload, 1) : null;
+            foreach (byte[] message in pieces ?? new[] { listPayload })
+            {
+                byte[] localSealed = control.Seal(LinkMessageType.Input,
+                    pieces != null ? CtrlDeviceListPiece : CtrlDeviceList, 0, message);
+                // A failed write can still reach the peer and let it publish this session.
+                (exposeLocal as LinkExposureSnapshot)?.HandshakeProgress?.MarkInventorySendStarted();
+                await channel.SendAsync(localSealed, ct);
+            }
 
-            byte[] peerSealed = await channel.ReceiveAsync(ct);
-            if (!control.Open(peerSealed, out _, out byte ctrlType, out _, out byte[] peerListPayload) || ctrlType != CtrlDeviceList)
-                throw new LinkConnectionException("Bad or unauthenticated device-list message.");
+            byte[] peerListPayload = await ReceiveDeviceListAsync(channel, control, ct);
 
             string peerFpHex = Convert.ToHexString(result.PeerFingerprint);
             List<RemotePeerDeviceInfo> peerInfos;
@@ -234,6 +244,27 @@ namespace PadForge.Engine.RemoteLink
             };
             }
             finally { if (!transferred) admission?.Dispose(); }
+        }
+
+        /// <summary>The peer's list, whole or in pieces, which the channel
+        /// keeps in order.</summary>
+        private static async Task<byte[]> ReceiveDeviceListAsync(ILinkControlChannel channel, LinkSession control,
+            CancellationToken ct)
+        {
+            var pieces = new List<byte[]>();
+            while (true)
+            {
+                byte[] peerSealed = await channel.ReceiveAsync(ct);
+                if (!control.Open(peerSealed, out _, out byte ctrlType, out _, out byte[] message)
+                    || ctrlType != CtrlDeviceListPiece && (ctrlType != CtrlDeviceList || pieces.Count > 0))
+                    throw new LinkConnectionException("Bad or unauthenticated device-list message.");
+                if (ctrlType == CtrlDeviceList) return message;
+                if (!DeviceListPieces.Follows(pieces, message))
+                    throw new LinkConnectionException("Malformed device-list payload.");
+                pieces.Add(message);
+                if (pieces.Count == message[5])
+                    return DeviceListPieces.Join(pieces) ?? throw new LinkConnectionException("Malformed device-list payload.");
+            }
         }
 
         // ── Device-list framing ─────────────────────────────────────────────

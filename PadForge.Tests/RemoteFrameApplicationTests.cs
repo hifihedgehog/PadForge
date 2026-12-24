@@ -50,6 +50,25 @@ namespace PadForge.Tests
         private static LinkIncomingFrame VibrationFrame(LinkConnectionLifetime lifetime, byte slot, uint seq, ushort value)
             => new(lifetime, LinkMessageType.Output, slot, seq, OutputEffectCodec.EncodeVibration(new Vibration(value, 0)));
 
+        /// <summary>The program sends its list again every two seconds. A long
+        /// one goes in pieces, and a piece that got lost comes with a later
+        /// sending as long as the bytes are the same, so nothing in the list
+        /// may differ from one build to the next.</summary>
+        [Fact]
+        public void AnUnchangedInventoryGoesOutAgainAsTheSameBytes()
+        {
+            for (int i = 0; i < 30; i++) Device();
+            var sent = new List<byte[]>();
+            var lifetime = new LinkConnectionLifetime("peer", new LinkExposureSnapshot(Rebuild()), () => true,
+                (_, _, _, payload) => { sent.Add(payload); return true; });
+            for (int i = 0; i < 3; i++)
+                Assert.Equal(LinkConnectionLifetime.InventoryResult.Sent, lifetime.PublishLocalInventory(Rebuild()));
+            Assert.Equal(30, LinkConnection.DecodeDeviceList(sent[0]).Count);
+            Assert.InRange(sent[0].Length, 1200, LinkConnection.MaxListPayload);
+            Assert.Equal(sent[0], sent[1]);
+            Assert.Equal(sent[0], sent[2]);
+        }
+
         [Fact]
         public void WaitingReceiveDoesNotHoldTheCommitGateAndCannotApplyAfterRetirement()
         {

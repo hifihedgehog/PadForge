@@ -57,7 +57,7 @@ namespace PadForge.Engine.RemoteLink
     {
         public const byte TagData = 0xC0;
         public const byte TagAck = 0xC1;
-        private const int HeaderLen = 9; // tag + channelId + seq
+        internal const int HeaderLen = 9; // tag + channelId + seq
         /// <summary>Inbound messages queued but not yet read. Beyond this the
         /// receiver stops ACKing (the peer retransmits), bounding memory
         /// against a flooding peer.</summary>
@@ -95,6 +95,8 @@ namespace PadForge.Engine.RemoteLink
             _channelId = channelId;
             _transport.OnDatagram = OnDatagram;
         }
+
+        public bool SendsDatagrams => true;
 
         /// <summary>A stable channel id from a shared punch nonce (first four
         /// bytes, big-endian), so both peers compute the same value.</summary>

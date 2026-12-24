@@ -228,7 +228,8 @@ namespace PadForge.Engine.RemoteLink
                     if (revision != 0 && revision <= _localRevision) return InventoryResult.Stale;
                     if (!_local.TryPrepare(source, out wire, out active, out added)) return InventoryResult.Exhausted;
                 }
-                // A list goes as one UDP datagram. A peer older than 3.6.0
+                // A list goes as one UDP datagram, or in pieces to a peer that
+                // reads them (DeviceListPieces). A peer older than 3.6.0
                 // reads 4 KB of it and parses the records alone. A list past
                 // what the peer reads went out anyway, and the peer dropped
                 // every update after connect.

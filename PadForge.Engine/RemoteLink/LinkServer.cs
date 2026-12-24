@@ -1833,6 +1833,13 @@ namespace PadForge.Engine.RemoteLink
             ulong stamp, byte[] payload)
         {
             if (payload == null) return false;
+            if (type == LinkMessageType.DeviceList && connection.ListPieces.Cut(payload) is { } pieces)
+            {
+                // The list has left once each of its pieces has.
+                foreach (byte[] piece in pieces)
+                    if (!SendConnectionFrame(connection, LinkMessageType.DeviceListPiece, slot, stamp, piece)) return false;
+                return true;
+            }
             try
             {
                 if (!SendSealed(connection, connection.DataSession.Seal(type, slot, stamp, payload)))
@@ -2037,6 +2044,7 @@ namespace PadForge.Engine.RemoteLink
                     Exposure = exposure,
                     LatestInventory = exposure.Source,
                 };
+                conn.ListPieces = new DeviceListPieces(result.PeerCapabilities, (list, sequence) => ApplyDeviceList(conn, list, sequence));
                 conn.Lifetime = new LinkConnectionLifetime(conn.PeerFingerprintHex, exposure,
                     () => { lock (_lock) return _connections.Contains(conn); },
                     (type, slot, stamp, payload) => SendConnectionFrame(conn, type, slot, stamp, payload),
@@ -2178,7 +2186,7 @@ namespace PadForge.Engine.RemoteLink
             // by their leading tag ahead of session routing. No-op unless an
             // internet connect is active (the sink maps are empty otherwise), so
             // the LAN/TCP data path is unchanged. A sealed LinkSession frame's
-            // first byte is (type<<4)|epoch with type 1..10, never 0xC0-0xC5.
+            // first byte is (type<<4)|epoch with type 1..11, never 0xC0-0xC5.
             {
                 byte tag0 = datagram.Length > 0 ? datagram[0] : (byte)0;
                 if (tag0 == 0xC2 || tag0 == 0xC3) // punch ping/pong
@@ -2280,22 +2288,29 @@ namespace PadForge.Engine.RemoteLink
                     catch (Exception ex) { DiagLastError = "pathoffer: " + ex.Message; }
                 }
                 else if (type == LinkMessageType.DeviceList)
-                {
-                    // The owner's current exposed-device set: add new, remove gone, update
-                    // active/inactive — so devices hot-plugged after connect appear live (#138).
-                    try
-                    {
-                        var infos = LinkConnection.DecodeDeviceList(payload);
-                        var notifications = new List<Action>();
-                        bool applied = c.Lifetime.AcceptPeerInventory(infos, sequence, false, out bool conflict,
-                            () => ReconcileRemoteDevices(c, infos, notifications));
-                        if (conflict) QueueRekey(c);
-                        if (applied) foreach (var notify in notifications) notify();
-                    }
-                    catch (Exception ex) { DiagLastError = "devlist-recv: " + ex.Message; }
-                }
+                    ApplyDeviceList(c, payload, sequence);
+                else if (type == LinkMessageType.DeviceListPiece)
+                    c.ListPieces.Receive(payload, sequence);
                 return true;
             }
+        }
+
+        /// <summary>The owner's current exposed-device set: add new, remove gone,
+        /// update active/inactive, so devices hot-plugged after connect appear
+        /// live (#138). A whole list is applied on the thread that received it,
+        /// and one that came in pieces on the pool.</summary>
+        private void ApplyDeviceList(LinkPeerConnection c, byte[] payload, uint sequence)
+        {
+            try
+            {
+                var infos = LinkConnection.DecodeDeviceList(payload);
+                var notifications = new List<Action>();
+                bool applied = c.Lifetime.AcceptPeerInventory(infos, sequence, false, out bool conflict,
+                    () => ReconcileRemoteDevices(c, infos, notifications));
+                if (conflict) QueueRekey(c);
+                if (applied) foreach (var notify in notifications) notify();
+            }
+            catch (Exception ex) { DiagLastError = "devlist-recv: " + ex.Message; }
         }
 
         /// <summary>Two analog key lists alike, nulls included: the same codes
@@ -2315,7 +2330,7 @@ namespace PadForge.Engine.RemoteLink
         /// <summary>Apply the owner's latest device list to a connection: add devices that
         /// appeared, drop ones that vanished, and update active/inactive on the rest. Fires
         /// DeviceConnected / DeviceDisconnected so InputService registers/unregisters them
-        /// exactly as it does for the handshake set. Runs on the UDP receive thread.</summary>
+        /// exactly as it does for the handshake set. Runs under the connection's commit gate.</summary>
         private void ReconcileRemoteDevices(LinkPeerConnection c, List<RemotePeerDeviceInfo> infos, List<Action> notifications)
         {
             // Reconcile by the device's STABLE id (PeerLocalDeviceId), not its link slot. Keying
@@ -2759,6 +2774,8 @@ namespace PadForge.Engine.RemoteLink
             public LinkAssignmentChannel Assignments;
             /// <summary>Remote Play's talks with this peer, or null when one of the two PCs does not know it.</summary>
             public LinkTalks Talks;
+            /// <summary>The device lists that one packet does not hold, both ways.</summary>
+            public DeviceListPieces ListPieces;
             public LinkSession DataSession;
             /// <summary>Devices the peer exposes, keyed by their stable link slot (#138 live
             /// device sync). Concurrent: the UDP loop routes + reconciles it, the reaper

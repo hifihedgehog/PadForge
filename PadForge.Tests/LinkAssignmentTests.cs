@@ -70,7 +70,7 @@ namespace PadForge.Tests
         public void NewTypeDoesNotChangeOldValuesOrCollideWithControlTags()
         {
             // 12 stays out: its first byte would be one of the control tags, 0xC0 to 0xC5.
-            Assert.Equal(new byte[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13 }, Enum.GetValues<LinkMessageType>().Select(t => (byte)t));
+            Assert.Equal(new byte[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13 }, Enum.GetValues<LinkMessageType>().Select(t => (byte)t));
             var key = new byte[32];
             var sender = new LinkSession(key, true);
             var receiver = new LinkSession(key, false);

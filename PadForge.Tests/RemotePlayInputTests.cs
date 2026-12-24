@@ -71,6 +71,12 @@ namespace PadForge.Tests
         internal string Next()
         {
             InputManager.FlushPendingInput();
+            return Taken();
+        }
+
+        /// <summary>The same, of what somebody else sent on.</summary>
+        internal string Taken()
+        {
             lock (_taken)
             {
                 string words = string.Join(" ", _taken.Select(Word));

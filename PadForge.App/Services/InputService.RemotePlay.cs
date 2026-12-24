@@ -20,6 +20,10 @@ namespace PadForge.Services
         /// Remote Play went off, where the listener goes with it.</summary>
         private const int PlayFarewellMs = 500;
 
+        /// <summary>How long a crash waits until those who watch have let
+        /// go.</summary>
+        private const int PlayCrashMs = 500;
+
         /// <summary>Where the paired PCs are connected, or null while Remote
         /// Link is off.</summary>
         internal LinkServer Link => _linkServer;
@@ -86,6 +90,17 @@ namespace PadForge.Services
                 Task.Delay(PlayFarewellMs).ContinueWith(_ => _dispatcher.BeginInvoke(new Action(ApplyWebPages)), TaskScheduler.Default);
             else ApplyWebPages();
         }
+
+        /// <summary>PadForge crashes. Every picture ends, and what a device holds
+        /// down goes up, since nobody lets it go after that. The thread that
+        /// crashed only waits for it, and not for long: a lock that this needs may
+        /// be held for good.</summary>
+        internal void EndWatchersNow()
+            => Task.Factory.StartNew(() =>
+            {
+                PlaySessions.On = false;
+                InputManager.FlushPendingInput();
+            }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default).Wait(PlayCrashMs);
 
         /// <summary>Opens the firewall for the picture, which leaves from the
         /// web address's port number on UDP. netsh takes its time, so this runs

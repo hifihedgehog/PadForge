@@ -7,6 +7,7 @@ using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
 using PadForge.Engine.RemoteLink;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Resources.Strings;
 using PadForge.Services;
 using PadForge.Services.Automation;
@@ -279,6 +280,45 @@ namespace PadForge.Tests
                 Assert.False(rig.Sessions.On);
                 Assert.Empty(rig.Sessions.Entries);
                 Assert.Null(rig.Server);
+            });
+        }
+
+        /// <summary>PadForge crashes while somebody at a phone holds W. The key
+        /// goes up before the process ends, since nobody lets it go after that.
+        /// None of it waits for the interface, which may be what
+        /// crashed.</summary>
+        [Fact]
+        public void ACrash_LetsGoOfWhatADeviceHolds()
+        {
+            Run(rig =>
+            {
+                using var sent = new QueuedInput(new StandInDesktop());
+                Controls(rig).Apply(new PlayInputEvent(PlayInputKind.KeyDown, false, 0, 0x11));
+                Assert.Equal("11+", sent.Next());
+                rig.Service.EndWatchersNow();
+                string went = "";
+                Assert.True(SpinWait.SpinUntil(() => (went = sent.Taken()) != "", 10_000));
+                Assert.Equal(("11-", false), (went, rig.Sessions.On));
+            });
+            string crash = FenceSource.Body(OffLimitsSource.Read("PadForge.App/Services/InputService.cs"), "public void PanicQuiesceOutputs()");
+            Assert.InRange(crash.IndexOf("try { EndWatchersNow(); } catch { }", StringComparison.Ordinal), 1,
+                crash.IndexOf("try { _mute?.End(); } catch { }", StringComparison.Ordinal));
+        }
+
+        /// <summary>What crashed may hold a lock for good that this needs. The
+        /// crash goes on after a moment then.</summary>
+        [Fact]
+        public void ACrash_WaitsNoLongerThanAMoment()
+        {
+            Run(rig =>
+            {
+                using var free = new ManualResetEventSlim();
+                bool meanwhile = false;
+                Controls(rig, () => meanwhile = free.Wait(TimeSpan.FromSeconds(10)));
+                rig.Service.EndWatchersNow();
+                free.Set();
+                rig.Until(() => !rig.Sessions.On && rig.Sessions.Entries.Count == 0);
+                Assert.True(meanwhile);
             });
         }
 
@@ -634,6 +674,34 @@ namespace PadForge.Tests
 
             public void Pump() => AnswerFromAnotherDeviceTests.Pump(dispatcher);
             public void Until(Func<bool> done) => PumpUntil(dispatcher, done);
+        }
+
+        /// <summary>A phone that watches and may control this PC.</summary>
+        /// <param name="ending">Runs while its picture ends.</param>
+        private static RemotePlayInput Controls(Rig rig, Action ending = null)
+        {
+            rig.Turn(play: true);
+            rig.Until(() => rig.Server?.IsRunning == true);
+            var line = rig.Sessions.Ask(new RemotePlayAsk("Pixel 9", "192.168.1.30", WebSecrets.New()));
+            Assert.True(rig.Sessions.Answer(rig.Sessions.Entries.Single().Id, allow: true, remember: false, input: true));
+            var picture = new Picture(ending);
+            Assert.True(rig.Sessions.Show(line, picture));
+            picture.Input.Show(StandInDesktop.Main);
+            return picture.Input;
+        }
+
+        /// <summary>A picture that goes nowhere.</summary>
+        private sealed class Picture(Action ending) : IRemotePlayStream
+        {
+            public RemotePlayInput Input { get; } = new(new TouchOutput(_ => 0), new StandInDesktop());
+            public void See(RemotePlayView view) { }
+            public void Rest(bool on) { }
+            public void Fit(int width, int height, int fps) { }
+            public void End()
+            {
+                ending?.Invoke();
+                Input.Dispose();
+            }
         }
 
         private static void Run(Action<Rig> body) => RunSta(dispatcher =>

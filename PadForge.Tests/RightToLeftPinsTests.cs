@@ -151,8 +151,9 @@ namespace PadForge.Tests
         /// end of a name sits on the left, and the scroll must reveal it.
         /// ControllerStill's viewport is drawn to a bitmap in no window,
         /// and pins itself. So does LiveStage's, the moving model on a Home
-        /// card, since a card mirrors with the language. A new one moves a
-        /// count and sends its author here.</summary>
+        /// card, since a card mirrors with the language. SceneDevice's is in a
+        /// window that nobody sees. A new one moves a count and sends its author
+        /// here.</summary>
         [Fact]
         public void EveryDrawingBuiltInCodeIsOnTheList()
         {
@@ -181,6 +182,7 @@ namespace PadForge.Tests
                 ["MouseGlyph.cs"] = 3,
                 ["OnScreenKeyboardWindow.xaml.cs"] = 2,
                 ["PadPage.xaml.cs"] = 4,
+                ["SceneDevice.cs"] = 1,
                 ["TouchControllerArrangeWindow.xaml.cs"] = 1,
                 ["TouchpadGestureRecorderDialog.xaml.cs"] = 1,
                 ["TriggerEffectGraph.xaml.cs"] = 2,

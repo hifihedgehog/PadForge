@@ -4,7 +4,6 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Interop;
-using System.Windows.Threading;
 using PadForge.Engine;
 using PadForge.Engine.Common;
 using PadForge.Engine.RemotePlay;
@@ -14,6 +13,7 @@ using PadForge.Services;
 using PadForge.Services.RemotePlay.Watch;
 using PadForge.ViewModels;
 using Xunit;
+using static PadForge.Tests.AnswerFromAnotherDeviceTests;
 
 namespace PadForge.Tests
 {
@@ -407,19 +407,12 @@ namespace PadForge.Tests
         private static void Map(InputService service, params int[] keys)
             => Call(service, "ApplyInputHooks", new HashSet<int>(keys), new HashSet<int>(), null, null, null);
 
-        private static void Drain()
-        {
-            var frame = new DispatcherFrame();
-            Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() => frame.Continue = false));
-            Dispatcher.PushFrame(frame);
-        }
-
         /// <summary>The hooks stay in while the keyboard works on the other PC,
         /// also when the last mapped key goes meanwhile, and until a key that was
         /// held at the end is up. Then they go, since nothing needs
         /// them.</summary>
         [Fact]
-        public void TheHooks_StayAsLongAsTheyAreNeeded()
+        public void TheHooks_StayAsLongAsTheyAreNeeded() => RunSta(dispatcher =>
         {
             Assert.True(InputHookManager.DesktopInputOffLimits);
             var service = new InputService(new MainViewModel());
@@ -437,10 +430,10 @@ namespace PadForge.Tests
                 Assert.Same(hooks, Hooks(service));
 
                 capture.End();
-                Drain();
+                Pump(dispatcher);
                 Assert.Same(hooks, Hooks(service));
                 Assert.True(Key(VkB, false));
-                Drain();
+                Pump(dispatcher);
                 Assert.Null(Hooks(service));
             }
             finally
@@ -448,14 +441,14 @@ namespace PadForge.Tests
                 InputHookManager.Capture.HooksFree -= free;
                 Call(service, "StopHooks");
             }
-        }
+        });
 
         /// <summary>Hooks that Windows took away, as all of them look in a test:
         /// the mapped key gets new ones after the end. Without a mapped key
         /// there are none, and a capture that gets no hook leaves none
         /// behind.</summary>
         [Fact]
-        public void HooksThatAreGone_AreMadeAnew()
+        public void HooksThatAreGone_AreMadeAnew() => RunSta(dispatcher =>
         {
             var service = new InputService(new MainViewModel());
             try
@@ -466,19 +459,19 @@ namespace PadForge.Tests
                 Map(service, VkA);
                 var gone = Hooks(service);
                 Call(service, "OnHooksFree");
-                Drain();
+                Pump(dispatcher);
                 Assert.NotNull(Hooks(service));
                 Assert.NotSame(gone, Hooks(service));
                 Assert.True(Key(VkA, true) && Key(VkA, false));        // it is still mapped
             }
             finally { Call(service, "StopHooks"); }
-        }
+        });
 
         /// <summary>Input hiding is turned off while a key is mapped. The next
         /// hooks may be there for a capture alone, and the key types
         /// again.</summary>
         [Fact]
-        public void TheNextHooks_HoldNoKeyOfTheLast()
+        public void TheNextHooks_HoldNoKeyOfTheLast() => RunSta(_ =>
         {
             var service = new InputService(new MainViewModel());
             Map(service, VkA);
@@ -486,6 +479,6 @@ namespace PadForge.Tests
             service.RemoveDeviceHiding(keepCloaks: true);
             Assert.Null(Hooks(service));
             Assert.False(Key(VkA, true) || Key(VkA, false));
-        }
+        });
     }
 }

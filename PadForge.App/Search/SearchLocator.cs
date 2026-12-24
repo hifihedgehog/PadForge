@@ -124,6 +124,23 @@ namespace PadForge.Search
         internal static string EnglishText(SearchLabel label)
             => label?.Key == null ? null : Strings.ResourceManager.GetString(label.Key, CultureInfo.InvariantCulture);
 
+        /// <summary>The words of a picker's picked item, read now. WPF words
+        /// a ComboBox's Text when an item is picked and leaves it as it is
+        /// while a data item words itself again
+        /// (ComboBox.SelectedItemUpdated), so after a change of language the
+        /// Text is still in the old one. The Text stands for an editable box,
+        /// which shows it, and for a ComboBoxItem, whose new words WPF puts
+        /// into it.</summary>
+        internal static string PickedText(ComboBox combo)
+        {
+            if (combo == null) return string.Empty;
+            if (combo.IsEditable || combo.SelectedItem is null or DependencyObject) return combo.Text ?? string.Empty;
+            string path = TextSearch.GetTextPath(combo);
+            if (string.IsNullOrEmpty(path)) path = combo.DisplayMemberPath;
+            object words = string.IsNullOrEmpty(path) ? combo.SelectedItem : BindingProbe.Read(combo.SelectedItem, path);
+            return words?.ToString() ?? string.Empty;
+        }
+
         /// <summary>The element whose words are a label of this kind, or
         /// null for an element of another kind.</summary>
         internal static string TextOf(DependencyObject d, SearchLabelSource source) => source switch

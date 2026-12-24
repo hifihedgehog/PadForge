@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Runtime.ExceptionServices;
 using System.Threading;
@@ -283,6 +284,77 @@ namespace PadForge.Tests
                 Assert.False(string.IsNullOrEmpty(text));
             Assert.Equal(", ", s.Search_WhereSeparator);
         }
+    }
+
+    /// <summary>The words Search gives for a picker's value are its picked
+    /// item's words of the moment.</summary>
+    [Collection("WpfApplicationSingleton")]
+    public class SearchPickedTextTests
+    {
+        private sealed class Line : INotifyPropertyChanged
+        {
+            private string _words;
+            public Line(string words) => _words = words;
+            public string Words
+            {
+                get => _words;
+                set { _words = value; PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Words))); }
+            }
+            public override string ToString() => "line " + Words;
+            public event PropertyChangedEventHandler PropertyChanged;
+        }
+
+        private static ComboBox Box(Line picked, Action<ComboBox> set)
+        {
+            var box = new ComboBox { ItemsSource = new[] { new Line("other"), picked } };
+            set(box);
+            box.SelectedItem = picked;
+            return box;
+        }
+
+        [Fact]
+        public void AnItemThatWordsItselfAgain_IsReadInItsNewWords() => AutomationHardeningTests.OnSta(() =>
+        {
+            var member = new Line("one");
+            var path = new Line("one");
+            var plain = new Line("one");
+            var byMember = Box(member, b => b.DisplayMemberPath = nameof(Line.Words));
+            var byPath = Box(path, b => TextSearch.SetTextPath(b, nameof(Line.Words)));
+            var byItself = Box(plain, _ => { });
+            Assert.Equal("one", SearchLocator.PickedText(byMember));
+            Assert.Equal("one", SearchLocator.PickedText(byPath));
+            Assert.Equal("line one", SearchLocator.PickedText(byItself));
+
+            member.Words = path.Words = plain.Words = "eins";
+            // The control: the boxes' own Text still has the words of the pick.
+            Assert.Equal("one", byMember.Text);
+            Assert.Equal("one", byPath.Text);
+            Assert.Equal("line one", byItself.Text);
+            Assert.Equal("eins", SearchLocator.PickedText(byMember));
+            Assert.Equal("eins", SearchLocator.PickedText(byPath));
+            Assert.Equal("line eins", SearchLocator.PickedText(byItself));
+        });
+
+        [Fact]
+        public void ABoxWithNoDataItem_IsReadByItsText() => AutomationHardeningTests.OnSta(() =>
+        {
+            Assert.Equal(string.Empty, SearchLocator.PickedText(null));
+            Assert.Equal(string.Empty, SearchLocator.PickedText(new ComboBox { ItemsSource = new[] { "a" } }));
+
+            // An editable box shows what was typed.
+            var typed = new ComboBox { IsEditable = true, ItemsSource = new[] { "a", "b" }, Text = "typed" };
+            Assert.Null(typed.SelectedItem);
+            Assert.Equal("typed", SearchLocator.PickedText(typed));
+
+            // WPF words the box again when its ComboBoxItem's content changes.
+            var row = new ComboBoxItem { Content = "one" };
+            var rows = new ComboBox();
+            rows.Items.Add(row);
+            rows.SelectedItem = row;
+            Assert.Equal("one", SearchLocator.PickedText(rows));
+            row.Content = "eins";
+            Assert.Equal("eins", SearchLocator.PickedText(rows));
+        });
     }
 
     /// <summary>Search finds a setting on a live page by its words (#574):

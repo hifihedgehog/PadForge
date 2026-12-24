@@ -716,7 +716,7 @@ namespace PadForge.Search
                             ? (on ? Strings.Instance.Common_On : Strings.Instance.Common_Off) : string.Empty;
                     default:
                         var combo = row == null ? null : SearchLocator.LogicalDescendants(row).OfType<ComboBox>().FirstOrDefault();
-                        return combo?.Text ?? string.Empty;
+                        return SearchLocator.PickedText(combo);
                 }
             }
             catch

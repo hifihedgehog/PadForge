@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
@@ -7,6 +11,7 @@ using PadForge.Search;
 using PadForge.Services.Automation;
 using PadForge.ViewModels;
 using Xunit;
+using Strings = PadForge.Resources.Strings.Strings;
 
 namespace PadForge.Tests
 {
@@ -52,7 +57,47 @@ namespace PadForge.Tests
                 Assert.True(child != null, "no HidHide child among " + string.Join(", ", read.Children.Select(c => c.Id)));
                 Assert.True(child.Value.Value.GetBoolean(), "the child's value is the shown device's");
                 foreach (var c in read.Children.Where(c => c.Takes == "switch" && c.Value != null))
-                    Assert.Equal(c.Value.Value.GetBoolean() ? PadForge.Resources.Strings.Strings.Instance.Common_On : PadForge.Resources.Strings.Strings.Instance.Common_Off, c.ValueText);
+                    Assert.Equal(c.Value.Value.GetBoolean() ? Strings.Instance.Common_On : Strings.Instance.Common_Off, c.ValueText);
+            });
+        }
+
+        /// <summary>A picker's value is in the language of its choices: each
+        /// one the pages show names a choice of its own list after the
+        /// language changed under it.</summary>
+        [Fact]
+        public void APickersValue_IsOneOfItsChoices_AfterTheLanguageChanged()
+        {
+            AutomationAssistantCatalogTests.WithPages(p =>
+            {
+                Dictionary<string, AssistantPlace> Pickers() => p.Catalog.All()
+                    .Where(s => s.Takes == "choice" && s.Choices != null && !string.IsNullOrEmpty(s.ValueText))
+                    .GroupBy(s => s.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal);
+                var before = CultureInfo.CurrentUICulture;
+                try
+                {
+                    Strings.ChangeCulture(CultureInfo.GetCultureInfo("en"));
+                    PageRenderDump.Settle(p.Pad.Dispatcher);
+                    var english = Pickers().Where(s => s.Value.Choices.Contains(s.Value.ValueText)).ToDictionary(s => s.Key, s => s.Value);
+                    Assert.True(english.Count > 10, "only " + english.Count + " pickers");
+
+                    Strings.ChangeCulture(CultureInfo.GetCultureInfo("de"));
+                    PageRenderDump.Settle(p.Pad.Dispatcher);
+                    var german = Pickers();
+                    // The control: WPF's own Text of a box is still the English
+                    // one, and values did change their words.
+                    var boxes = new FrameworkElement[] { p.Pad, p.Settings, p.Extras }
+                        .SelectMany(SearchLocator.LogicalDescendants).OfType<ComboBox>().ToList();
+                    Assert.Contains(boxes, b => b.Text != SearchLocator.PickedText(b));
+                    Assert.Contains(english, s => german.TryGetValue(s.Key, out var now) && now.ValueText != s.Value.ValueText);
+
+                    var stale = english.Keys.Where(id => german.TryGetValue(id, out var now) && !now.Choices.Contains(now.ValueText))
+                        .Select(id => id + ": " + german[id].ValueText).ToList();
+                    Assert.True(stale.Count == 0, string.Join("; ", stale));
+                }
+                finally
+                {
+                    Strings.ChangeCulture(before);
+                }
             });
         }
 

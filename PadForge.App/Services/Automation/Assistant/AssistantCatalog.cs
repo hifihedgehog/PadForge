@@ -754,7 +754,7 @@ namespace PadForge.Services.Automation
                 place.Takes = "choice";
                 place.Enabled = combo.IsEnabled;
                 place.Choices = Choices(combo);
-                place.ValueText = AutomationReadScrub.ForReach(cls, combo.Text);
+                place.ValueText = AutomationReadScrub.ForReach(cls, SearchLocator.PickedText(combo));
                 if (!string.IsNullOrEmpty(place.ValueText)) place.Value = JsonSerializer.SerializeToElement(place.ValueText);
             }
             else if (parts.OfType<ListBox>().FirstOrDefault() is { } listBox)

@@ -296,9 +296,10 @@ var PlayKeys = function (field, row, on) {
     var waiting = null;          // a ControlLeft that may be the beginning of AltGr
 
     // Its place. Some keys come with a name alone, as the arrows on an Android
-    // keyboard, Delete on an iPad and OK on a TV's remote, and that is their
-    // place too. The volume keys are for the device that the sound comes out of.
-    var NAMED = /^(Escape|Tab|Enter|Backspace|Insert|Delete|Home|End|Page(Up|Down)|Arrow(Left|Right|Up|Down)|F\d\d?)$/;
+    // keyboard, Delete on an iPad, OK on a TV's remote and Print Screen with Alt
+    // in Chrome, and that is their place too. The volume keys are for the device
+    // that the sound comes out of.
+    var NAMED = /^(Escape|Tab|Enter|Backspace|Insert|Delete|Home|End|PrintScreen|Page(Up|Down)|Arrow(Left|Right|Up|Down)|F\d\d?)$/;
 
     // What a Japanese or Korean keyboard switches the way of writing with.
     var UNRELEASED = /^(Lang[12]|Zenkaku|Hankaku|ZenkakuHankaku|Alphanumeric|Katakana|Hiragana|Romaji)$/;
@@ -376,14 +377,15 @@ var PlayKeys = function (field, row, on) {
             quiet = {};
         }
         if (windows && code === "ControlLeft" && !e.repeat) waiting = setTimeout(settle, ALTGR_MS);
-        // Their release does not come, or comes only when the lock goes off.
-        else if (apple ? code === "CapsLock" : windows && (UNRELEASED.test(code) || UNRELEASED.test(e.key))) strike(code, "board");
+        // Their release does not come, or comes only when the lock goes off. A release that comes here had no press before it.
+        else if (e.type === "keyup" || (apple ? code === "CapsLock" : windows && (UNRELEASED.test(code) || UNRELEASED.test(e.key)))) strike(code, "board");
         else press(code, "board");
     }
 
     function onUp(e) {
         var code = place(e);
-        if (apple && code === "CapsLock") { onDown(e); return; }
+        // A Mac's Caps Lock goes up when its light goes off, and Windows tells a program of Print Screen only when it goes up.
+        if (apple ? code === "CapsLock" : windows && code === "PrintScreen" && !holds(code, "board")) { onDown(e); return; }
         settle();
         delete quiet[code];
         if (!holds(code, "board")) return;

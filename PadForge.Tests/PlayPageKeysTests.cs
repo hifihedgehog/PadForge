@@ -584,6 +584,22 @@ namespace PadForge.Tests
             Assert.Equal("+Backquote -Backquote +Lang1 -Lang1", Told(page, "hit('Backquote', 'Zenkaku'); hit('Lang1', 'HangulMode'); advance(1000)"));
         }
 
+        /// <summary>Windows tells a program of Print Screen when the key goes
+        /// up, and the PC gets one press then. With Alt it has no place in
+        /// Chrome. With the Windows key it stays with the computer it is on, as
+        /// every key does.</summary>
+        [Fact]
+        public void PrintScreen_IsPressedWhenItGoesUp()
+        {
+            var page = Page("Win32");
+            Assert.Equal("+PrintScreen -PrintScreen", Told(page, "lift('PrintScreen'); advance(1000)"));
+            Assert.Equal("+AltLeft +PrintScreen -PrintScreen -AltLeft", Told(page, "hit('AltLeft', 'Alt'); lift('', 'PrintScreen'); lift('AltLeft', 'Alt')"));
+            Assert.Equal("", Told(page, "hit('MetaLeft', 'Meta'); lift('PrintScreen'); lift('MetaLeft', 'Meta')"));
+            // Where a browser tells of both it is one press too.
+            Assert.Equal("+PrintScreen -PrintScreen", Told(page, "strike('PrintScreen')"));
+            Assert.Equal("", Told(page, "plays = false; lift('PrintScreen')"));
+        }
+
         /// <summary>On a Windows layout with AltGr, Ctrl and Alt stay down on
         /// the PC while a key types something with them.</summary>
         [Fact]

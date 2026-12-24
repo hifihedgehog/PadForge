@@ -143,6 +143,35 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>One Backspace on the phone takes a whole emoji, and one on
+        /// the PC does too: a flag, a keycap, a skin tone, and everybody in a
+        /// family. A second one would go into the word before it. An accent
+        /// that is a character of its own goes alone.</summary>
+        [Theory]
+        [InlineData(1, "\U0001F600")]
+        [InlineData(1, "\u2764\uFE0F")]
+        [InlineData(1, "\U0001F44D\U0001F3FD")]
+        [InlineData(1, "\U0001F1FA\U0001F1F8")]
+        [InlineData(2, "\U0001F1FA\U0001F1F8\U0001F1EC\U0001F1E7")]
+        [InlineData(1, "1\uFE0F\u20E3")]
+        [InlineData(1, "\U0001F468\u200D\U0001F469\u200D\U0001F467")]
+        [InlineData(1, "\U0001F9D1\U0001F3FD\u200D\u2695\uFE0F")]
+        [InlineData(1, "\U0001F3F4\U000E0067\U000E0062\U000E0065\U000E006E\U000E0067\U000E007F")]
+        [InlineData(1, "\u8FBB\U000E0100")]
+        [InlineData(2, "e\u0301")]
+        public void AnEmoji_IsOneBackspaceOnThePc(int presses, string typed)
+        {
+            var page = Open().Run($"add('so'); var before = field.value; add('{typed}'); news()");
+            Assert.Equal(presses == 1 ? "+Backspace -Backspace" : "+Backspace -Backspace +Backspace -Backspace", Told(page, "put(before, 'deleteContentBackward')"));
+        }
+
+        /// <summary>Another skin tone for an emoji that stands there already
+        /// is another emoji.</summary>
+        [Fact]
+        public void AnotherSkinTone_TakesTheWholeEmoji()
+            => Assert.Equal("+Backspace -Backspace '\U0001F44D\U0001F3FF'", Told(Open().Run("var before = field.value; add('\U0001F44D\U0001F3FD'); news()"),
+                "put(before + '\U0001F44D\U0001F3FF', 'insertReplacementText')"));
+
         /// <summary>Backspace works where nothing was typed on the phone,
         /// because there may be a text on the PC. A key that is held never
         /// comes to an end, and nothing of the filler reaches the PC.</summary>

@@ -43,6 +43,11 @@ namespace PadForge.Tests
             Date.now = function () { return clock; };
             var performance = { now: function () { return clock - 1768410800000; } };
 
+            // Jint cuts a string where .NET's text elements end, so an emoji of several characters is one. A browser cuts at each character.
+            (function (from) {
+                Array.from = function (list) { return typeof list === "string" ? list.match(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S]/g) || [] : from.apply(Array, arguments); };
+            })(Array.from);
+
             function Node(at) {
                 this.at = at || { left: 0, top: 0, width: 0, height: 0 };
                 this.parentNode = null; this.children = []; this.listeners = []; this.attributes = {}; this.style = {};

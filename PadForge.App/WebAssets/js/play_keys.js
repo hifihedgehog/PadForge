@@ -200,6 +200,18 @@ var PlayKeys = function (field, row, on) {
     var start = 0, caret = 0;    // where what was typed last begins in it, and where the PC's caret stands, right behind that
     var resting = null;
 
+    // What one Backspace takes in Chrome, in Edge and in every program that is
+    // made of them: an emoji with its skin tone and with all that is joined to
+    // it, a flag, a keycap, and a character with its variation selector. An
+    // accent of its own goes alone. A text box of Windows takes some emoji
+    // apart, and there a rest stays that goes with the next press. That is
+    // better than one press too many, which goes into the word before.
+    var VARIANT = "(?:[\\u180B-\\u180D\\u180F\\uFE00-\\uFE0F]|\\uDB40[\\uDD00-\\uDDEF])?";
+    var EMOJI = "(?:[\\u2190-\\u2BFF]|[\\uD83C-\\uD83E][\\uDC00-\\uDFFF])" + VARIANT + "(?:\\uD83C[\\uDFFB-\\uDFFF])?(?:\\uDB40[\\uDC20-\\uDC7F])*";
+    var PIECE = new RegExp("(?:\\uD83C[\\uDDE6-\\uDDFF]){2}|[0-9#*]" + VARIANT + "\\u20E3|" + EMOJI + "(?:\\u200D" + EMOJI + ")*|(?:[\\uD800-\\uDBFF][\\uDC00-\\uDFFF]|.)" + VARIANT + "|[\\s\\S]", "g");
+
+    function pieces(of) { return of.match(PIECE) || []; }
+
     // Whatever was typed stands on the PC. The field starts over when a key
     // or a tap may have moved the caret there, because a correction of the
     // last word would delete something else.
@@ -216,7 +228,7 @@ var PlayKeys = function (field, row, on) {
     // to the PC's caret, and what follows it in the field does not.
     function read() {
         if (field.value === text) return;
-        var was = Array.from(text), now = Array.from(field.value), same = 0, end = 0;
+        var was = pieces(text), now = pieces(field.value), same = 0, end = 0;
         text = field.value;
         while (same < was.length && same < now.length && was[same] === now[same]) same++;
         while (end < was.length - same && end < now.length - same && was[was.length - 1 - end] === now[now.length - 1 - end]) end++;

@@ -515,7 +515,7 @@ namespace PadForge.Tests
             new object[] { Hooks, "public static bool DesktopInputOffLimits", "OffLimitsForTest;" },
             new object[] { Hooks, "private static IntPtr SetWindowsHookExW(int idHook, LowLevelHookProc lpfn, IntPtr hMod, uint dwThreadId)", "OffLimitsForTest ? IntPtr.Zero : SetWindowsHookExNative(idHook, lpfn, hMod, dwThreadId);" },
             new object[] { Hooks, "private static uint SendInput(uint nInputs, INPUT[] pInputs, int cbSize)", "OffLimitsForTest ? 0 : SendInputNative(nInputs, pInputs, cbSize);" },
-            new object[] { Macros, "private static uint SendInput(uint nInputs, INPUT[] pInputs, int cbSize)", "PadForge.Engine.Common.InputHookManager.DesktopInputOffLimits ? 0 : SendInputNative(nInputs, pInputs, cbSize);" },
+            new object[] { Macros, "private static uint SendInput(uint nInputs, INPUT[] pInputs, int cbSize)", "PadForge.Engine.Common.InputHookManager.DesktopInputOffLimits ? TakenForTest?.Invoke(Decode(pInputs, nInputs)) ?? nInputs : SendInputNative(nInputs, pInputs, cbSize);" },
             new object[] { Kbm, "private static bool SetCursorPos(int x, int y, OutputCause cause)", "!PadForge.Engine.Common.InputHookManager.DesktopInputOffLimits && !ProgramInputGate.HoldsKeys(cause) && SetCursorPosNative(x, y);" },
             new object[] { Cursor, "private static bool SetCursorPos(int X, int Y, OutputCause cause)", "!PadForge.Engine.Common.InputHookManager.DesktopInputOffLimits && !PadForge.Common.Input.ProgramInputGate.HoldsKeys(cause) && SetCursorPosNative(X, Y);" },
 

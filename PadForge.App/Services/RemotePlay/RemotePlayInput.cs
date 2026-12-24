@@ -295,8 +295,7 @@ namespace PadForge.Services.RemotePlay
 
         private static bool IsControl(in PlayInputEvent key) => key.Code is VK_CONTROL or 0xA2 or 0xA3 || key.Code == 0 && key.Scan == 0x1D;
 
-        private static bool IsAltOrWindows(in PlayInputEvent key)
-            => key.Code is 0x12 or 0xA4 or 0xA5 or 0x5B or 0x5C || key.Code == 0 && (key.Scan == 0x38 || key.Extended && key.Scan is 0x5B or 0x5C);
+        private static bool IsAltOrWindows(in PlayInputEvent key) => InputManager.IsAltOrWindows(key.Code, key.Scan, key.Extended);
 
         /// <summary>Types a character. While the device holds Ctrl, Alt or the
         /// Windows key it goes as its key, because a program takes Ctrl+C from

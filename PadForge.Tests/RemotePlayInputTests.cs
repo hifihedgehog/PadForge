@@ -41,30 +41,40 @@ namespace PadForge.Tests
         internal override ushort KeyAt(ushort place) => Places.GetValueOrDefault(place);
     }
 
-    /// <summary>Reads what PadForge's output queue gives to Windows, before it
-    /// gets there. The queue is one for the whole program.</summary>
+    /// <summary>Stands in for Windows behind PadForge's output queue, and reads
+    /// what it takes from there. The queue is one for the whole
+    /// program.</summary>
     internal sealed class QueuedInput : IDisposable
     {
-        private readonly List<InputManager.InjectedEvent> _sent = new();
+        private readonly List<InputManager.InjectedEvent> _taken = new();
         private readonly Int32Rect _desktop;
+
+        /// <summary>How many events of a call it takes. It takes none while a
+        /// prompt for rights or the lock screen has the display.</summary>
+        internal volatile int Takes = int.MaxValue;
 
         internal QueuedInput(RemotePlayDesktop desktop)
         {
             _desktop = desktop.Whole;
             InputManager.FlushPendingInput();
-            InputManager.SentForTest = batch => { lock (_sent) _sent.AddRange(batch); };
+            InputManager.TakenForTest = batch =>
+            {
+                var taken = batch.Take(Takes).ToArray();
+                lock (_taken) _taken.AddRange(taken);
+                return (uint)taken.Length;
+            };
         }
 
-        /// <summary>What went to Windows since it was asked last. A key by its
+        /// <summary>What Windows took since it was asked last. A key by its
         /// place is "1E" or "E048", one by its virtual key "A1/36", and a
         /// character stands in quotes. + is down and - is up.</summary>
         internal string Next()
         {
             InputManager.FlushPendingInput();
-            lock (_sent)
+            lock (_taken)
             {
-                string words = string.Join(" ", _sent.Select(Word));
-                _sent.Clear();
+                string words = string.Join(" ", _taken.Select(Word));
+                _taken.Clear();
                 return words;
             }
         }
@@ -92,8 +102,8 @@ namespace PadForge.Tests
 
         public void Dispose()
         {
+            InputManager.TakenForTest = null;
             InputManager.FlushPendingInput();
-            InputManager.SentForTest = null;
         }
     }
 
@@ -166,6 +176,9 @@ namespace PadForge.Tests
             }
 
             public string Sent() => _sent.Next();
+
+            /// <summary>How many events of a call Windows takes.</summary>
+            public int Takes { set => _sent.Takes = value; }
 
             /// <summary>What the device has heard of the pointer since it was
             /// asked last.</summary>
@@ -626,6 +639,42 @@ namespace PadForge.Tests
                 }
                 Assert.Equal($"{key}+ 11/1D+ 11/1D- {key}-", rig.Sent());
             }
+        }
+
+        /// <summary>The device is gone or stopped while a prompt for rights has
+        /// the display, and Windows takes no key then. What the device held goes up
+        /// once the prompt is gone. Alt opens no menu then either.</summary>
+        [Fact]
+        public void WhatWindowsRefuses_GoesUpLater()
+        {
+            using var rig = new Rig();
+            rig.Key(0x11, true);
+            rig.Button(1, true);
+            Assert.Equal("11+ left+", rig.Sent());
+            rig.Takes = 0;
+            rig.Input.LetGo();
+            Assert.Equal("", rig.Sent());
+            rig.Takes = int.MaxValue;
+            Assert.Equal("left- 11-", rig.Sent());
+
+            rig.Key(0x38, true);
+            Assert.Equal("38+", rig.Sent());
+            rig.Takes = 0;
+            rig.Input.On = false;
+            Assert.Equal("", rig.Sent());
+            rig.Takes = int.MaxValue;
+            Assert.Equal("11/1D+ 11/1D- 38-", rig.Sent());
+
+            // Its up waits already as the user stops the device.
+            rig.Input.On = true;
+            rig.Key(0x11, true);
+            Assert.Equal("11+", rig.Sent());
+            rig.Takes = 0;
+            rig.Key(0x11, false);
+            Assert.Equal("", rig.Sent());
+            rig.Input.On = false;
+            rig.Takes = int.MaxValue;
+            Assert.Equal("11-", rig.Sent());
         }
 
         // ─────────────────────────────────────────────

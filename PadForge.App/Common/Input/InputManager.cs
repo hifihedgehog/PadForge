@@ -2073,13 +2073,14 @@ namespace PadForge.Common.Input
         /// 2 ms), and accumulated delta is never lost, only batched. A queued
         /// key or button ends the wait at once (MouseWorkSignal).
         ///
-        /// <para>At rest it waits with no timeout. Every way in sets the
-        /// signal: the first move or wheel delta after the park
-        /// (SignalMouseWork), the first event queued after an empty queue
-        /// (QueueInputs, QueueMouseMoveTo), and Stop. The signal is static, so
-        /// a loop of a retired run that outlived its join can take a set meant
-        /// for the next run's loop. It sets the signal again on its way out,
-        /// and the loop it took it from wakes and looks again.</para>
+        /// <para>At rest it waits with no timeout, unless Windows refused to let
+        /// a key go (InjectorParkMs). Every way in sets the signal: the first
+        /// move or wheel delta after the park (SignalMouseWork), the first event
+        /// queued after an empty queue (QueueInputs, QueueMouseMoveTo), and
+        /// Stop. The signal is static, so a loop of a retired run that outlived
+        /// its join can take a set meant for the next run's loop. It sets the
+        /// signal again on its way out, and the loop it took it from wakes and
+        /// looks again.</para>
         ///
         /// <para>The poll loop's exit release (ReleaseLatchesOnExit) queues
         /// its ups after this loop may already have seen the stop, so the last
@@ -2120,9 +2121,11 @@ namespace PadForge.Common.Input
             FlushPendingInput(); // everything queued before the stop
         }
 
-        /// <summary>The parked injector's wait: none, since every way in sets
-        /// its signal.</summary>
-        internal const int InjectorParkMs = System.Threading.Timeout.Infinite;
+        /// <summary>How long the parked injector waits: until its signal, since
+        /// every way in sets it. While a key or a button waits to go up that
+        /// Windows refused, it looks ten times a second whether Windows takes it
+        /// now.</summary>
+        internal static int InjectorParkMs => _upsWait ? 100 : System.Threading.Timeout.Infinite;
 
         private int _injectorParks;
 

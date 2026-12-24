@@ -206,15 +206,9 @@ namespace PadForge.Tests
         private static readonly FieldInfo RunningField = typeof(InputManager)
             .GetField("_running", BindingFlags.NonPublic | BindingFlags.Instance);
 
-        /// <summary>The parked injector waits with no timeout, a move after
-        /// the park goes out at once, and Stop's set ends the loop, which
-        /// hands the signal on to the next run's loop as it leaves. The wait
-        /// is read from the loop's constant: the signal is static, and a test
-        /// in another collection that queues input may set it during this
-        /// one, so a count of parks over time would not be this loop's
-        /// alone.</summary>
-        [Fact]
-        public void TheParkedInjector_WaitsForASignalAlone_AndStopEndsIt()
+        /// <summary>Runs the injector's loop as a start of the engine does, and
+        /// ends it as Stop does.</summary>
+        private static void WhileTheInjectorRuns(Action<InputManager> body)
         {
             var im = new InputManager();
             RunningField.SetValue(im, true);
@@ -224,11 +218,7 @@ namespace PadForge.Tests
             thread.Start();
             try
             {
-                Assert.Equal(Timeout.Infinite, InputManager.InjectorParkMs);
-                Assert.True(SpinWait.SpinUntil(() => im.InjectorParksForTest > 0, 5000), "the injector parked");
-
-                InputManager.AccumulateMouseMoveInput(MarkA, 0, OutputCause.Own);
-                Assert.True(SpinWait.SpinUntil(() => Mine().Any(e => !e.Keyboard && e.Dx == MarkA), 1000), "the move went out");
+                body(im);
             }
             finally
             {
@@ -237,7 +227,187 @@ namespace PadForge.Tests
                 InputManager.MouseWorkSignal.Set();
                 Assert.True(thread.Join(2000), "Stop's set ended the loop");
             }
+        }
+
+        /// <summary>The parked injector waits with no timeout, a move after
+        /// the park goes out at once, and Stop's set ends the loop, which
+        /// hands the signal on to the next run's loop as it leaves. The wait
+        /// is read from what the loop reads: the signal is static, and a test
+        /// in another collection that queues input may set it during this
+        /// one, so a count of parks over time would not be this loop's
+        /// alone.</summary>
+        [Fact]
+        public void TheParkedInjector_WaitsForASignalAlone_AndStopEndsIt()
+        {
+            WhileTheInjectorRuns(im =>
+            {
+                Assert.Equal(Timeout.Infinite, InputManager.InjectorParkMs);
+                Assert.True(SpinWait.SpinUntil(() => im.InjectorParksForTest > 0, 5000), "the injector parked");
+
+                InputManager.AccumulateMouseMoveInput(MarkA, 0, OutputCause.Own);
+                Assert.True(SpinWait.SpinUntil(() => Mine().Any(e => !e.Keyboard && e.Dx == MarkA), 1000), "the move went out");
+            });
             Assert.True(InputManager.MouseWorkSignal.WaitOne(0), "the leaving loop set the signal again");
+        }
+
+        // ─────────────────────────────────────────────
+        //  While Windows takes no input
+        // ─────────────────────────────────────────────
+
+        private const uint ByPlace = 0x0008;
+
+        private static void Key(ushort place, bool on)
+            => InputManager.QueueKeyboardOutput(0, place, on ? ByPlace : ByPlace | KeyUp, OutputCause.Own);
+
+        /// <summary>A prompt for rights or the lock screen has the display, and
+        /// Windows takes no input of a program. A key and a button that were let go
+        /// meanwhile go up once it takes input again, in their order, once, and
+        /// ahead of what comes next. One that is still held stays
+        /// down.</summary>
+        [Fact]
+        public void AnUpThatWindowsRefuses_GoesOutBeforeTheNextKey()
+        {
+            using var windows = new QueuedInput(new StandInDesktop());
+            Key(0x11, true);
+            Key(0x2A, true);
+            MacroButton(MacroMouseButton.X2, down: true);
+            Assert.Equal("11+ 2A+ x2+", windows.Next());
+
+            windows.Takes = 0;
+            MacroButton(MacroMouseButton.X2, down: false);
+            Key(0x11, true);
+            Key(0x11, false);
+            Key(0x2A, true);
+            Assert.Equal("", windows.Next());
+            Assert.Equal("", windows.Next());
+
+            windows.Takes = int.MaxValue;
+            Key(0x1E, true);
+            Assert.Equal("x2- 11- 1E+", windows.Next());
+            Key(0x2A, false);
+            Key(0x1E, false);
+            Assert.Equal("2A- 1E-", windows.Next());
+        }
+
+        /// <summary>Windows takes some of a call's events and refuses the rest.
+        /// Of those, only the keys that are down go up, each once.</summary>
+        [Fact]
+        public void OfACallThatWindowsTakesInPart_TheRestGoesUp()
+        {
+            using var windows = new QueuedInput(new StandInDesktop()) { Takes = 2 };
+            InputManager.QueueKeyboardOutputs([(0, 0x1D, ByPlace), (0, 0x2A, ByPlace), (0, 0x1E, ByPlace),
+                (0, 0x1E, ByPlace | KeyUp), (0, 0x2A, ByPlace | KeyUp), (0, 0x1D, ByPlace | KeyUp)], OutputCause.Own);
+            Assert.Equal("1D+ 2A+ 2A- 1D-", windows.Next());
+
+            windows.Takes = int.MaxValue;
+            foreach (ushort place in new ushort[] { 0x1D, 0x2A, 0x1E }) Key(place, true);
+            Assert.Equal("1D+ 2A+ 1E+", windows.Next());
+            windows.Takes = 0;
+            foreach (ushort place in new ushort[] { 0x1E, 0x2A, 0x1D }) Key(place, false);
+            Assert.Equal("", windows.Next());
+            windows.Takes = 1;
+            Assert.Equal("1E-", windows.Next());
+            Assert.Equal("2A-", windows.Next());
+            Assert.Equal("1D-", windows.Next());
+            Assert.Equal("", windows.Next());
+        }
+
+        /// <summary>A key that is pressed again before its up is out stays down
+        /// until it goes up again, whether Windows refuses that press too or takes
+        /// it.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AKeyThatIsPressedAgainMeanwhile_StaysDown(bool taken)
+        {
+            using var windows = new QueuedInput(new StandInDesktop());
+            Key(0x11, true);
+            MacroButton(MacroMouseButton.X2, down: true);
+            Assert.Equal("11+ x2+", windows.Next());
+            windows.Takes = 0;
+            Key(0x11, false);
+            MacroButton(MacroMouseButton.X2, down: false);
+            Assert.Equal("", windows.Next());
+
+            // The prompt goes away after the ups were refused once more, and just before the press.
+            InputManager.SentForTest = batch => { if (taken && batch[0].Flags == ByPlace) windows.Takes = int.MaxValue; };
+            Key(0x11, true);
+            MacroButton(MacroMouseButton.X2, down: true);
+            Assert.Equal(taken ? "11+ x2- x2+" : "", windows.Next());
+            windows.Takes = int.MaxValue;
+            Assert.Equal("", windows.Next());
+            Key(0x11, false);
+            MacroButton(MacroMouseButton.X2, down: false);
+            Assert.Equal("11- x2-", windows.Next());
+        }
+
+        /// <summary>A click, a tap in one call, a move, a wheel's turn and text
+        /// that Windows refused do not come later. A button's up alone would do
+        /// something: the right one opens a context menu, and an X button goes a
+        /// page back.</summary>
+        [Fact]
+        public void WhatWasRefusedWhole_ComesNoLater()
+        {
+            using var windows = new QueuedInput(new StandInDesktop()) { Takes = 0 };
+            InputManager.AccumulateMouseMoveInput(5, 5, OutputCause.Own);
+            MacroButton(MacroMouseButton.Right, down: true);
+            InputManager.AccumulateMouseScrollInput(120, OutputCause.Own);
+            MacroButton(MacroMouseButton.Right, down: false);
+            MacroText("x\t\n");
+            InputManager.AccumulateMouseMoveInput(5, 5, OutputCause.Own);
+            InputManager.AccumulateMouseScrollHInput(120, OutputCause.Own);
+            Assert.Equal("", windows.Next());
+            windows.Takes = int.MaxValue;
+            Assert.Equal("", windows.Next());
+
+            // The next click is a whole one.
+            MacroButton(MacroMouseButton.Right, down: true);
+            MacroButton(MacroMouseButton.Right, down: false);
+            Assert.Equal("right+ right-", windows.Next());
+        }
+
+        /// <summary>Alt or the Windows key alone opens a menu as it goes up. The
+        /// key that was pressed with it may be long gone by then, so a tap of Ctrl
+        /// comes before it.</summary>
+        [Theory]
+        [InlineData(0x38, 0u, "38")]
+        [InlineData(0x38, 1u, "E038")]
+        [InlineData(0x5B, 1u, "E05B")]
+        [InlineData(0x5C, 1u, "E05C")]
+        public void AltAndTheWindowsKey_OpenNoMenuAsTheyGoUpLate(int place, uint extended, string key)
+        {
+            using var windows = new QueuedInput(new StandInDesktop());
+            InputManager.QueueKeyboardOutput(0, (ushort)place, ByPlace | extended, OutputCause.Own);
+            Assert.Equal(key + "+", windows.Next());
+            windows.Takes = 0;
+            InputManager.QueueKeyboardOutput(0, (ushort)place, ByPlace | extended | KeyUp, OutputCause.Own);
+            Assert.Equal("", windows.Next());
+            Assert.Equal("", windows.Next());
+            windows.Takes = int.MaxValue;
+            Assert.Equal($"11/1D+ 11/1D- {key}-", windows.Next());
+        }
+
+        /// <summary>Nothing new comes, and the up goes out all the same. The
+        /// injector looks ten times a second while one waits, and waits for its
+        /// signal alone after that.</summary>
+        [Fact]
+        public void TheInjector_GivesAnUpAgainByItself()
+        {
+            using var windows = new QueuedInput(new StandInDesktop());
+            Key(0x11, true);
+            Assert.Equal("11+", windows.Next());
+            windows.Takes = 0;
+            int given = 0;
+            InputManager.SentForTest = batch => { if (batch[0].Flags == (ByPlace | KeyUp)) Interlocked.Increment(ref given); };
+            WhileTheInjectorRuns(_ =>
+            {
+                Key(0x11, false);
+                Assert.True(SpinWait.SpinUntil(() => Volatile.Read(ref given) >= 4, 5000), "the up is given again");
+                Assert.NotEqual(Timeout.Infinite, InputManager.InjectorParkMs);
+                windows.Takes = int.MaxValue;
+                Assert.True(SpinWait.SpinUntil(() => InputManager.InjectorParkMs == Timeout.Infinite, 5000), "nothing waits any more");
+            });
+            Assert.Equal("11-", windows.Next());
         }
 
         /// <summary>Each producer's batch goes out as its own SendInput call,

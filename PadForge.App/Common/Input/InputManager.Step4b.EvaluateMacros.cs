@@ -7631,6 +7631,16 @@ namespace PadForge.Common.Input
         private static readonly object _injectDrainLock = new();
         private static readonly INPUT[] _injectSendBuf = new INPUT[MaxEventsPerEntry];
 
+        // What Windows refused, under _injectDrainLock. While a prompt for
+        // rights or the lock screen has the display, it takes no input of a
+        // program. A key whose up got lost there would stay down until somebody
+        // presses it again, so that up waits here, in its order, until Windows
+        // takes it. The down of a mouse button that was refused is noted beside
+        // them and never sent, so that a click that was refused whole leaves no
+        // up: alone it would open a context menu or go a page back.
+        private static readonly List<((uint Flags, uint What) Which, bool Up, INPUT Event)> _refused = new();
+        private static volatile bool _upsWait;
+
         // A batch's events (a Text Block's slice, an On-Screen Keyboard tap, a
         // character of a device that watches), built here under its lock
         // before they are queued as one entry.
@@ -7787,7 +7797,7 @@ namespace PadForge.Common.Input
                 for (int entries = _injectEntryCount; entries > 0; entries--)
                 {
                     int n = TakeEntry(out var whose);
-                    bool stays = whose.Raw != cause.Raw || n == 1 && IsUp(_injectQueue[_injectQueueHead], out var up) && ups.Add(up);
+                    bool stays = whose.Raw != cause.Raw || n == 1 && IsPress(_injectQueue[_injectQueueHead], out var which, out bool up) && up && ups.Add(which);
                     for (int i = 0; i < n; i++)
                     {
                         var e = TakeQueued();
@@ -7798,17 +7808,20 @@ namespace PadForge.Common.Input
             }
         }
 
-        /// <summary>Whether an event lets a key or a button go, and
-        /// which.</summary>
-        private static bool IsUp(in INPUT e, out (uint Flags, uint What) which)
+        /// <summary>Whether an event presses a key or a button or lets it go, and
+        /// which one that is. A character that is typed is no key.</summary>
+        private static bool IsPress(in INPUT e, out (uint Flags, uint What) which, out bool up)
         {
             if (e.type == INPUT_KEYBOARD)
             {
-                which = (e.u.ki.dwFlags, (uint)e.u.ki.wVk << 16 | e.u.ki.wScan);
-                return (which.Flags & KEYEVENTF_KEYUP) != 0;
+                up = (e.u.ki.dwFlags & KEYEVENTF_KEYUP) != 0;
+                which = (e.u.ki.dwFlags & ~KEYEVENTF_KEYUP, (uint)e.u.ki.wVk << 16 | e.u.ki.wScan);
+                return (which.Flags & KEYEVENTF_UNICODE) == 0;
             }
-            which = (e.u.mi.dwFlags, e.u.mi.mouseData);
-            return (which.Flags & (MOUSEEVENTF_LEFTUP | MOUSEEVENTF_RIGHTUP | MOUSEEVENTF_MIDDLEUP | MOUSEEVENTF_XUP)) != 0;
+            // A button's up is the flag next to its down.
+            up = (e.u.mi.dwFlags & MouseDowns << 1) != 0;
+            which = (up ? e.u.mi.dwFlags : e.u.mi.dwFlags << 1, e.u.mi.mouseData);
+            return (which.Flags & MouseDowns << 1) != 0;
         }
 
         /// <summary>How many events wait for the injector.</summary>
@@ -7962,7 +7975,11 @@ namespace PadForge.Common.Input
         /// while a drainer holds the drain lock goes out with that drain.
         /// That is what lets <paramref name="lockWaitMs"/> bound the wait: a
         /// caller that cannot take the drain lock in time leaves its events
-        /// to the drain that holds it.</para></summary>
+        /// to the drain that holds it.</para>
+        ///
+        /// <para>A key or a button that Windows did not let go is tried again
+        /// before each entry. That does not count as sent, so the injector
+        /// parks meanwhile (<see cref="InjectorParkMs"/>).</para></summary>
         internal static bool FlushPendingInput(int lockWaitMs = Timeout.Infinite)
         {
             if (!Monitor.TryEnter(_injectDrainLock, lockWaitMs)) return false;
@@ -7972,6 +7989,7 @@ namespace PadForge.Common.Input
                 bool motionSent = false;
                 while (true)
                 {
+                    if (_upsWait) GiveUpsAgain();
                     int n = 0, dx = 0, dy = 0, scroll = 0, scrollH = 0;
                     int mdx = 0, mdy = 0, mscroll = 0, mscrollH = 0;
                     var cause = OutputCause.Own;
@@ -8175,6 +8193,12 @@ namespace PadForge.Common.Input
                 (keyUp ? KEYEVENTF_KEYUP : 0u) | (extended ? KEYEVENTF_EXTENDEDKEY : 0u));
         }
 
+        /// <summary>Whether a key opens a menu when it goes down and up alone. It
+        /// is known by its virtual key, or by its place when it has
+        /// none.</summary>
+        internal static bool IsAltOrWindows(ushort vk, ushort scan, bool extended)
+            => vk is 0x12 or 0xA4 or 0xA5 or 0x5B or 0x5C || vk == 0 && (scan == 0x38 || extended && scan is 0x5B or 0x5C);
+
         private static void SendKeyInput(ushort virtualKeyCode, bool keyUp)
             => SendKeyInput(virtualKeyCode, keyUp, _currentMacroCause);
 
@@ -8273,16 +8297,17 @@ namespace PadForge.Common.Input
         private const uint MAPVK_VK_TO_VSC = 0;
         private const ushort VK_TAB = 0x09;
         private const ushort VK_RETURN = 0x0D;
+        private const ushort VK_CONTROL = 0x11;
 
         [DllImport("user32.dll", SetLastError = true, EntryPoint = "SendInput")]
         private static extern uint SendInputNative(uint nInputs, INPUT[] pInputs, int cbSize);
 
         /// <summary>The one way PadForge's output queue and move lanes reach
-        /// Windows. The test host injects none
-        /// (InputHookManager.DesktopInputOffLimits) and is answered no event
-        /// sent, as when the input is blocked.</summary>
+        /// Windows, which answers how many of the events it took. The test host
+        /// injects none (InputHookManager.DesktopInputOffLimits), and there
+        /// <see cref="TakenForTest"/> answers.</summary>
         private static uint SendInput(uint nInputs, INPUT[] pInputs, int cbSize)
-            => PadForge.Engine.Common.InputHookManager.DesktopInputOffLimits ? 0 : SendInputNative(nInputs, pInputs, cbSize);
+            => PadForge.Engine.Common.InputHookManager.DesktopInputOffLimits ? TakenForTest?.Invoke(Decode(pInputs, nInputs)) ?? nInputs : SendInputNative(nInputs, pInputs, cbSize);
 
         /// <summary>The drain's send (<see cref="FlushPendingInput"/>), never
         /// the poll thread's: the first <paramref name="count"/> events of
@@ -8294,11 +8319,53 @@ namespace PadForge.Common.Input
             if (!cause.IsOwn) count = KeepWhatTheGateAllows(inputs, count, cause);
             if (count == 0) return;
             SentForTest?.Invoke(Decode(inputs, (uint)count));
-            SendInput((uint)count, inputs, Marshal.SizeOf<INPUT>());
+            int taken = (int)SendInput((uint)count, inputs, Marshal.SizeOf<INPUT>());
+            // Nearly every call ends here: Windows took all of it, and nothing waits from before.
+            if (taken == count + _refused.Count) return;
+            NoteRefused(inputs, count, taken);
         }
 
-        private const uint MouseDownsAndWheels = MOUSEEVENTF_LEFTDOWN | MOUSEEVENTF_RIGHTDOWN | MOUSEEVENTF_MIDDLEDOWN
-            | MOUSEEVENTF_XDOWN | MOUSEEVENTF_WHEEL | MOUSEEVENTF_HWHEEL;
+        /// <summary>Goes over a call of which Windows took the first
+        /// <paramref name="taken"/> events. An up that it refused waits from now
+        /// on. One that waits is done with once it is out, or once its key is
+        /// pressed again, since that press ends with an up of its own.</summary>
+        private static void NoteRefused(INPUT[] inputs, int count, int taken)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var e = inputs[i];
+                if (!IsPress(e, out var which, out bool up)) continue;
+                int at = _refused.FindIndex(r => r.Which == which);
+                if (at < 0)
+                {
+                    if (i >= taken) _refused.Add((which, up, e));
+                }
+                else if (i < taken || _refused[at].Up != up) _refused.RemoveAt(at);
+            }
+            // A key that is held repeats its down, so one that was refused says nothing of an up that comes in a later call.
+            _refused.RemoveAll(r => !r.Up && r.Event.type == INPUT_KEYBOARD);
+            _upsWait = _refused.Exists(r => r.Up);
+        }
+
+        /// <summary>Gives Windows the ups that it refused once more, in their
+        /// order. Alt or the Windows key would open a menu if it goes up alone, and
+        /// what was pressed with it may be long gone, so a tap of Ctrl comes before
+        /// it.</summary>
+        private static void GiveUpsAgain()
+        {
+            var again = new List<INPUT>();
+            foreach (var (_, up, e) in _refused)
+            {
+                if (!up) continue;
+                if (e.type == INPUT_KEYBOARD && IsAltOrWindows(e.u.ki.wVk, e.u.ki.wScan, (e.u.ki.dwFlags & KEYEVENTF_EXTENDEDKEY) != 0))
+                    AppendVkPair(again, VK_CONTROL);
+                again.Add(e);
+            }
+            SendQueued(again.ToArray(), again.Count, OutputCause.Own);
+        }
+
+        private const uint MouseDowns = MOUSEEVENTF_LEFTDOWN | MOUSEEVENTF_RIGHTDOWN | MOUSEEVENTF_MIDDLEDOWN | MOUSEEVENTF_XDOWN;
+        private const uint MouseDownsAndWheels = MouseDowns | MOUSEEVENTF_WHEEL | MOUSEEVENTF_HWHEEL;
 
         /// <summary>
         /// Takes out of the first <paramref name="count"/> events what the
@@ -8398,6 +8465,10 @@ namespace PadForge.Common.Input
         /// <summary>Test seam: sees each <see cref="SendQueued"/> call's events
         /// in order, on the calling thread. Null in the app.</summary>
         internal static Action<InjectedEvent[]> SentForTest;
+
+        /// <summary>Test seam: stands in for Windows, and answers how many of a
+        /// call's events it takes. With none it takes them all.</summary>
+        internal static Func<InjectedEvent[], uint> TakenForTest;
 
         private static InjectedEvent[] Decode(INPUT[] inputs, uint count)
         {

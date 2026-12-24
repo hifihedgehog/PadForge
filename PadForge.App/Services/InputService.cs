@@ -4433,6 +4433,7 @@ namespace PadForge.Services
 
         private readonly List<(string Family, string Finish)> _stillsWanted = new();
         private bool _stillPosted;
+        private SceneDevice _scenes;
 
         /// <summary>Asks for a model's still. One is made at a time, the
         /// first started when the interface next has nothing to do, so the
@@ -4457,6 +4458,11 @@ namespace PadForge.Services
                 _stillPosted = false;
                 return;
             }
+            if (_scenes == null)
+            {
+                _scenes = new SceneDevice(MakeNextStill);
+                return;
+            }
             var (family, finish) = _stillsWanted[0];
             _stillsWanted.RemoveAt(0);
             StagePictures.MakeStillOnAWorker(family, finish, Dispatcher.CurrentDispatcher, StillMade);
@@ -4467,6 +4473,9 @@ namespace PadForge.Services
             _stillPosted = false;
             RefreshPictures();
             PostNextStill();
+            if (_stillPosted) return;
+            _scenes.Dispose();
+            _scenes = null;
         }
 
         /// <summary>Gives every Home card, the Devices page's panel and

@@ -37,7 +37,9 @@ namespace PadForge.Tests
 
         // UiContextMenu: the library's keyed menu style, which its own implicit
         // ContextMenu style is based on (wpfui src/Wpf.Ui/Controls/ContextMenu/ContextMenu.xaml:13 and :80).
-        private static readonly HashSet<string> LibraryKeys = new(StringComparer.Ordinal) { "TitleTextBlockStyle", "UiContextMenu" };
+        // ProgressThicknessConverter: the width of the ring's line, an internal class of the library
+        // (wpfui src/Wpf.Ui/Controls/ProgressRing/ProgressRing.xaml:14), which the app's ring takes by its key.
+        private static readonly HashSet<string> LibraryKeys = new(StringComparer.Ordinal) { "TitleTextBlockStyle", "UiContextMenu", "ProgressThicknessConverter" };
 
         /// <summary>Strips XML comments before scanning. Prose inside them
         /// mentions resources in passing ("the StaticResource font is only

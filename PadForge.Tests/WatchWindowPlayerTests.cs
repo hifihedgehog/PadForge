@@ -175,10 +175,10 @@ namespace PadForge.Tests
         }, TimeSpan.FromMinutes(3), "the test of the window with its player timed out");
 
         /// <summary>The other PC's screen comes into the window, on all of its
-        /// place, and with what the user picked. The network stands still for a
-        /// while. The last picture lies behind the words then, and the screen is
-        /// there again afterward. When the window closes, the other PC hears of
-        /// it.</summary>
+        /// place, and with what the user picked. WPF itself has nothing to draw
+        /// while it runs. The network stands still for a while. The last picture
+        /// lies behind the words then, and the screen is there again afterward.
+        /// When the window closes, the other PC hears of it.</summary>
         [Fact]
         public void TheOtherPcsScreen_IsInTheWindow() => Run(pc =>
         {
@@ -191,6 +191,8 @@ namespace PadForge.Tests
             Assert.True(window.Stage.ActualHeight > 300);
             Assert.Equal(((int)Math.Round(window.Stage.ActualWidth * scale.DpiScaleX), (int)Math.Round(window.Stage.ActualHeight * scale.DpiScaleY)),
                 ((WatchHost)pc.Player.Element).Size);
+
+            Until(() => !ProgressRingTests.Draws, "WPF goes on drawing under the picture");
 
             Assert.Equal((true, 0.5, false), (pc.Player.Sound, pc.Player.Volume, pc.Player.Fill));
             (window.Session.Sound, window.Session.Volume, window.Session.Fit) = (false, 25, RemotePlayFit.Fill);

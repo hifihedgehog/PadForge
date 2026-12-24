@@ -1523,6 +1523,83 @@
             </Style>
 
             <!--
+                The ring that turns while something goes on. wpf-ui's own
+                pauses its storyboard when nobody sees it
+                (wpfui src/Wpf.Ui/Controls/ProgressRing/ProgressRing.xaml:96-104),
+                and WPF draws at every frame while a storyboard is paused
+                (wpf PresentationCore/System/Windows/Media/Animation/Clock.cs:3000).
+                So a window that had shown a ring once never came to rest again.
+                This is wpf-ui's ring with a storyboard that ends when the ring
+                goes. WPF counts a ring in a minimized window as seen, so the
+                arc hides there. It turns whatever IsIndeterminate says, since
+                PadForge has no ring that shows how far something is.
+            -->
+            <Style TargetType="{x:Type uictrl:ProgressRing}">
+                <Setter Property="Height" Value="60"/>
+                <Setter Property="Width" Value="60"/>
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Foreground" Value="{DynamicResource ProgressRingForegroundThemeBrush}"/>
+                <Setter Property="CoverRingStroke" Value="{DynamicResource ProgressRingBackgroundThemeBrush}"/>
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+                <Setter Property="OverridesDefaultStyle" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type uictrl:ProgressRing}">
+                            <Grid Width="{TemplateBinding Width}" Height="{TemplateBinding Height}">
+                                <uictrl:Arc
+                                    EndAngle="359"
+                                    StartAngle="0"
+                                    Stroke="{TemplateBinding CoverRingStroke}"
+                                    StrokeThickness="{Binding Path=Height, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource ProgressThicknessConverter}}"
+                                    Visibility="{TemplateBinding CoverRingVisibility}"/>
+                                <uictrl:Arc
+                                    x:Name="Arc"
+                                    EndAngle="{TemplateBinding IndeterminateAngle}"
+                                    RenderTransformOrigin="0.5, 0.5"
+                                    StartAngle="0"
+                                    Stroke="{TemplateBinding Foreground}"
+                                    StrokeThickness="{Binding Path=Height, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource ProgressThicknessConverter}}">
+                                    <uictrl:Arc.RenderTransform>
+                                        <RotateTransform/>
+                                    </uictrl:Arc.RenderTransform>
+                                </uictrl:Arc>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Value="Minimized">
+                                    <Setter TargetName="Arc" Property="Visibility" Value="Hidden"/>
+                                </DataTrigger>
+                                <Trigger SourceName="Arc" Property="IsVisible" Value="True">
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard Name="Turn">
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    RepeatBehavior="Forever"
+                                                    Storyboard.TargetName="Arc"
+                                                    Storyboard.TargetProperty="(Canvas.RenderTransform).(RotateTransform.Angle)"
+                                                    To="360"
+                                                    Duration="0:0:2"/>
+                                                <DoubleAnimation
+                                                    AutoReverse="True"
+                                                    RepeatBehavior="Forever"
+                                                    Storyboard.TargetName="Arc"
+                                                    Storyboard.TargetProperty="EndAngle"
+                                                    From="100"
+                                                    To="320"
+                                                    Duration="0:0:5"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <RemoveStoryboard BeginStoryboardName="Turn"/>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!--
                 Keyboard focus (#175 final sweep): Wpf.Ui's stock focus rect
                 is a 1px neutral stroke (Resources/DefaultFocusVisualStyle.xaml,
                 KeyboardFocusBorderColorBrush). Replace it with an ember ring

@@ -552,6 +552,24 @@ namespace PadForge.Tests
             Assert.True(Tap(VkB));
         }
 
+        /// <summary>Win+L locks a handheld, one of whose buttons types Win+D.
+        /// The Windows key comes up where the hooks see nothing. Afterwards a D
+        /// is a letter and not that button, and a button that was down when the
+        /// PC was locked is up.</summary>
+        [Fact]
+        public void AnotherDesktop_LeavesNoHandheldsButtonDown()
+        {
+            var engine = Handheld([VkWindows, VkD]);
+            Assert.False(Key(VkWindows, true));
+            InputHookManager.OnDesktopSwitch(_ => false);
+            Assert.False(Tap(VkD));
+
+            Assert.False(Key(VkWindows, true));
+            Assert.True(Key(VkD, true) && engine.IsButtonDown(1));
+            InputHookManager.OnDesktopSwitch(_ => false);
+            Assert.False(engine.IsButtonDown(1));
+        }
+
         /// <summary>The hooks go in while the user holds Shift, for example to
         /// click with it. Shift went down on this PC, so it comes up here. It
         /// counts for the shortcut.</summary>

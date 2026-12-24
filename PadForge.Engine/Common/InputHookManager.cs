@@ -848,6 +848,8 @@ namespace PadForge.Engine.Common
             Capture.Lose(WatchCaptureEnd.OtherDesktop);
             ClearHookedState();
             NoteHeldKeys(isHeld);
+            // One that learns a button ends by itself when no key comes.
+            if (_chordEngine is { IsCapturing: false } chords) chords.Reset();
         }
 
         // ─────────────────────────────────────────────
